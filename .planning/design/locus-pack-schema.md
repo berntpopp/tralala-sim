@@ -54,7 +54,7 @@ These are errors unless marked as warnings:
 5. A catalogued variant with no reachable allowed unit is a **warning** (MUC1: insA_pos54, insG_pos54). Placing it needs explicit targets.
 6. Edits must stay within the bounds of every allowed unit, applied in order.
 7. Segment ids are unique. Variant, rule and range segment references must exist.
-8. `start0 < end` for each build, and patches lie inside the interval.
+8. `start0 < end` for each build, and patches lie inside the interval (so they never touch the reference flanks; the segments supply the sequence).
 9. Every present data section has provenance, and every provenance pointer resolves.
 
 Negative tests: six broken packs (unknown state, dead end, missing provenance, bad interval, non-ACGT unit, dangling pointer) are each rejected with the right error.

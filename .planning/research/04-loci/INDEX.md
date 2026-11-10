@@ -15,7 +15,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 5 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
 | CPEO_POLG | POLG | CTG | interrupted_str |  |  | chr15:89333589-89333628 | 10/10/10 | [CPEO_POLG.md](CPEO_POLG.md) |
 | CPUM_TYMS | TYMS | GATGGT | interrupted_str | AR | 210 | chr18:666891-667632 | 123.5/123.5/111.7 | [CPUM_TYMS.md](CPUM_TYMS.md) |
-| DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 72 | chr16:17470907-17470922 | 16/16/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
+| DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 110 | chr16:17470907-17470922 | 16/16/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
 | DM1_DMPK | DMPK | CAG | interrupted_str | AD | 50 | chr19:45770204-45770264 | 20/20/5 | [DM1_DMPK.md](DM1_DMPK.md) |
 | DM2_CNBP | CNBP | CAGG | complex | AD | 75 | chr3:129172576-129172732 | 20/20/18 | [DM2_CNBP.md](DM2_CNBP.md) |
 | DMD_DMD | DMD | TTC | pure_str | XR | 59 | chrX:31284557-31284605 | 16/16/22 | [DMD_DMD.md](DMD_DMD.md) |

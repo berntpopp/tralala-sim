@@ -14,8 +14,10 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
   `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`.
 - **Builds:** each build (hg19, hg38, T2T-CHM13, or any other) has its own coordinate block
-  (0-based, half-open), reference-allele description and optional patches. Flanks always come from
-  the reference FASTA named in the run config. `reverse: true` marks a build whose reference reads
+  (0-based, half-open), reference-allele description and optional patches. Patches must lie inside
+  the locus interval, which the sampled segments replace: they record what a build lacks (XYLT1 in
+  hg19/hg38) and never change the flanks. Flanks always come from the reference FASTA named in the
+  run config. `reverse: true` marks a build whose reference reads
   the other strand (e.g. NIPA1, on a segment inverted between hg19 and hg38): the sampled body is
   inserted reverse-complemented between the reference flanks, and that build's
   `reference_allele.structure` is written in unit orientation.

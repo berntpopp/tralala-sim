@@ -867,15 +867,25 @@
    "value": null
   },
   "pathogenic_min": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   "provenance": [
+    {
+     "note": "conflict length_model.pathogenic_min: STRchive 72, STRipy 110; Phase 1 chose 110",
+     "source": "tralala curation"
+    }
+   ],
+   "reason": "apply the recorded conflict decision (conflicts: chosen 110, 'use 110 for definite, flag 72-109'); 72-109 becomes an uncertain gap",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    "value": 72
    },
-   "value": 72
+   "value": 110
   }
  },
  "links": {

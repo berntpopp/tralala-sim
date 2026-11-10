@@ -315,6 +315,18 @@
      "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=17477909;end=17478165"
     }
    ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "override",
+   "value": 110,
+   "reason": "apply the recorded conflict decision (conflicts: chosen 110, 'use 110 for definite, flag 72-109'); 72-109 becomes an uncertain gap",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "conflict length_model.pathogenic_min: STRchive 72, STRipy 110; Phase 1 chose 110"
+    }
+   ]
   }
  ],
  "conflicts": [

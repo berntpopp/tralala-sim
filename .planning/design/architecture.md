@@ -44,7 +44,8 @@ reference FASTA(.fai) per build ──┘                │
                         (config or length model) → unit chain via the conditioned sampler
  3. apply variants      unit-level edits in order → mutated sequence + coordinate map
                         (haplotype base ↔ segment/unit/offset ↔ reference coordinate in the flanks)
- 4. assemble            flank5 (reference, with build patches) + segments + flank3 → haplotype FASTA record
+ 4. assemble            flank5 (reference) + segments + flank3 → haplotype FASTA record (patches lie inside the
+                        replaced interval, so they document the corrected reference and change no bytes)
  5. library             wgs: quantity_i = coverage × fraction_i × (per-copy share);
                         amplicon: primers from the pack → amplicon per haplotype → PCR weight
                         w_i ∝ fraction_i·(1+E(len_i))^cycles → read counts
@@ -123,7 +124,7 @@ ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `
 ## 8. Builds
 
 - **Run config:** `[reference.<build>] fasta = ".."` plus an optional `chrom_alias` map (`chr1` ↔ `1`). A `.fai` file is required, read with std only. The engine fetches `[start0 − flank, end + flank)` by seeking.
-- **Pack:** a `builds.<build>` block holds the coordinates, the reference allele description and optional `patches`, for loci that are missing or truncated in that build (XYLT1 in hg19/hg38).
+- **Pack:** a `builds.<build>` block holds the coordinates, the reference allele description and optional `patches`, for loci that are missing or truncated in that build (XYLT1 in hg19/hg38). Patches must lie inside the locus interval, which the sampled segments replace, so they record what the build lacks (and the pack's fixed segments supply it); they never alter flanks.
 - A build that a pack lacks is a validation error for runs that select that build. Nothing falls back to liftover.
 
 ## 9. What is deliberately not here
