@@ -304,6 +304,22 @@ fn failures_are_simulator_errors() {
         .unwrap_err()
         .to_string();
     assert!(e.contains("no output matches"), "{e}");
+    // A version flag the tool rejects (PBSIM3 3.0.5 and `--version`) is an error, not "unknown".
+    let probe = fake(
+        |d| {
+            sh(&["-c", "true"], 0)(d);
+            d.version_cmd = vec!["-c".into(), "echo bad flag >&2; exit 3".into()];
+        },
+        &w,
+    );
+    let e = probe
+        .simulate(&HaploidJob {
+            record: "v",
+            ..job(&s, Quantity::Reads(1))
+        })
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("version probe") && e.contains("bad flag"), "{e}");
     assert!(
         fake(|_| {}, &w)
             .simulate(&HaploidJob {
@@ -357,4 +373,55 @@ fn maf_origins() {
     assert_eq!(m["S1_2"], (40, 43, '-'));
     assert_eq!(m["S1_3"], (5, 10, '-'));
     assert!(parse_maf("a\ns hap1 x 5 + 100 A\n").is_err());
+}
+
+/// G14 argv contract: every shipped command adapter renders this fixed job to the argv in
+/// `fixtures/argv/expected.json` (`argv[0]` as written in the TOML). Re-bless with
+/// `TRALALA_BLESS=1 make test` after a deliberate template change.
+#[test]
+fn shipped_adapters_render_expected_argv() {
+    let seq = vec![b'A'; 1000];
+    let (out, input) = (Path::new("/w/hap1"), Path::new("/w/hap1/hap1.fa"));
+    let work = TempDir::new("g14");
+    let mut got = serde_json::Map::new();
+    let mut files: Vec<PathBuf> = fs::read_dir(adapters_dir())
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|e| e == "toml"))
+        .collect();
+    files.sort();
+    for f in files {
+        let def = AdapterDef::from_toml(&fs::read_to_string(&f).unwrap()).unwrap();
+        if def.kind != AdapterKind::Command {
+            continue;
+        }
+        let exe = def.executable.clone().unwrap();
+        let a = CommandAdapter::new(def, &adapters_dir(), &work.0).unwrap();
+        let mut per = serde_json::Map::new();
+        for (name, q) in [
+            ("coverage", Quantity::Coverage(12.5)),
+            ("reads", Quantity::Reads(40)),
+        ] {
+            let j = HaploidJob {
+                seed: 12_345_678_901_234_567_890,
+                threads: 2,
+                ..job(&seq, q)
+            };
+            let mut argv = a.render(&a.values(&j, out, input).unwrap()).unwrap();
+            argv[0].clone_from(&exe);
+            per.insert(name.into(), argv.into());
+        }
+        got.insert(a.def.id.clone(), per.into());
+    }
+    let path = adapters_dir().join("../fixtures/argv/expected.json");
+    let got = serde_json::to_string_pretty(&got).unwrap() + "\n";
+    if std::env::var_os("TRALALA_BLESS").is_some() {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, &got).unwrap();
+    }
+    let want = fs::read_to_string(&path).unwrap_or_default();
+    assert!(
+        got == want,
+        "argv contract changed; re-bless with TRALALA_BLESS=1 if deliberate:\n{got}"
+    );
 }
