@@ -9,6 +9,7 @@ fn read_adapter(name: &str) -> &'static str {
         "fake" => include_str!("../../../../adapters/fake.toml"),
         "reseq2" => include_str!("../../../../adapters/reseq2.toml"),
         "pbsim3_clr" => include_str!("../../../../adapters/pbsim3_clr.toml"),
+        "pbsim3_hifi" => include_str!("../../../../adapters/pbsim3_hifi.toml"),
         "nanosim" => include_str!("../../../../adapters/nanosim.toml"),
         "pbsim3_ont" => include_str!("../../../../adapters/pbsim3_ont.toml"),
         _ => unreachable!(),
@@ -17,14 +18,16 @@ fn read_adapter(name: &str) -> &'static str {
 
 #[test]
 fn shipped_adapters_parse() {
-    for name in [
+    let names = [
         "native_basic",
         "fake",
         "reseq2",
         "pbsim3_clr",
+        "pbsim3_hifi",
         "nanosim",
         "pbsim3_ont",
-    ] {
+    ];
+    for name in names {
         let def = AdapterDef::from_toml(read_adapter(name)).unwrap();
         assert_eq!(def.id, name);
     }
@@ -112,6 +115,17 @@ fn validation_rejects_bad_templates() {
         AdapterDef::from_toml(&format!("bogus = 1\n{FAKE}")),
         Err(crate::Error::Toml(_))
     ));
+}
+
+#[test]
+fn maf_zmw_needs_truth() {
+    let p = problems(&FAKE.replace("haplotype_only", "maf_zmw"));
+    assert_eq!(p, vec!["origin maf_zmw needs outputs.truth".to_string()]);
+    let zmw = FAKE.replace(
+        "format = \"fastq\"",
+        "format = \"fastq\"\ntruth = \"{out_dir}/s.maf\"",
+    );
+    assert!(AdapterDef::from_toml(&zmw.replace("haplotype_only", "maf_zmw")).is_ok());
 }
 
 #[test]

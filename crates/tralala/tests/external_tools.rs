@@ -1,10 +1,11 @@
-//! Real PBSIM3 and ReSeq2 through `tralala simulate` on the toy fixture (issue #21).
+//! Real PBSIM3 (single pass, and multi-pass + `ccs`) and ReSeq2 through `tralala simulate` on the toy fixture
+//! (issues #21, #22).
 //!
 //! `#[ignore]`d: plain `make test` skips them, `make test-external` (and the CI `external` job)
 //! runs them with `--run-ignored only`, where a missing tool, model or profile is a failure, not a
-//! skip. Inputs: `pbsim` and `reseq2` on PATH, `TRALALA_PBSIM3_MODEL` (ERRHMM-SEQUEL.model),
-//! `TRALALA_PBSIM3_ONT_MODEL` (QSHMM-ONT-HQ.model), `TRALALA_RESEQ2_PROFILE` (a `.reseq` profile)
-//! and `TRALALA_RESEQ2_IPF` (its `.ipf`).
+//! skip. Inputs: `pbsim`, `ccs`, `samtools` and `reseq2` on PATH, `TRALALA_PBSIM3_MODEL`
+//! (ERRHMM-SEQUEL.model), `TRALALA_PBSIM3_ONT_MODEL` (QSHMM-ONT-HQ.model), `TRALALA_RESEQ2_PROFILE`
+//! (a `.reseq` profile) and `TRALALA_RESEQ2_IPF` (its `.ipf`).
 
 #![allow(
     clippy::expect_used,
@@ -415,5 +416,58 @@ fn reseq2_reads_trace_to_their_haplotype() {
         read_files(&a),
         read_files(&b),
         "ReSeq2 -j 1 vs -j 4 is byte-identical"
+    );
+}
+
+#[test]
+#[ignore = "needs pbsim, ccs, samtools and TRALALA_PBSIM3_MODEL; run: make test-external"]
+fn pbsim3_hifi_reads_trace_to_their_haplotype() {
+    need_tool("pbsim", &[]);
+    need_tool("ccs", &["--version"]);
+    need_tool("samtools", &["--version"]); // PBSIM3 multi-pass pipes its SAM through it
+    let model = need_env("TRALALA_PBSIM3_MODEL");
+    let dir = adapters_dir("hifi");
+    adapter_with(
+        &dir,
+        "pbsim3_hifi",
+        &format!(
+            "model = {model:?}, pass_num = \"10\", length_mean = \"2000\", length_sd = \"800\", \
+             accuracy_mean = \"0.85\", min_passes = \"3\", min_rq = \"0.99\""
+        ),
+    );
+    let a = run("hifi-a", &dir, "pbsim3_hifi", 1);
+    let t = check_traceable(&a, "pbsim3_hifi");
+    assert_eq!(t.unplaced, 0, "every HiFi read has its ZMW's MAF origin");
+    assert!(
+        t.reads >= 10,
+        "{} HiFi reads for 10x over two ~3.9 kb haplotypes",
+        t.reads
+    );
+    eprintln!(
+        "pbsim3_hifi: {} of {} reads match both ends exactly",
+        t.exact_ends, t.reads
+    );
+    assert!(
+        t.exact_ends * 2 >= t.reads,
+        "{} of {} ends exact",
+        t.exact_ends,
+        t.reads
+    );
+    // HiFi-like quality: real Phred values (not PBSIM3's all-'!'), mean at least Q20.
+    let reads = fastq_full(&a.join("reads/L0.pbsim3_hifi.R1.fastq"));
+    let (mut sum, mut n) = (0u64, 0u64);
+    for (name, _, q) in &reads {
+        assert!(q.bytes().any(|b| b != b'!'), "{name}: all-'!' qualities");
+        sum += q.bytes().map(|b| u64::from(b - 33)).sum::<u64>();
+        n += q.len() as u64;
+    }
+    eprintln!("pbsim3_hifi: Phred sum {sum} over {n} bases");
+    assert!(sum >= 20 * n, "mean Phred below 20: {sum} over {n} bases");
+    // Declared exact: PBSIM3 is seeded and ccs has no RNG, so -j 3 must not change a byte.
+    let b = run("hifi-b", &dir, "pbsim3_hifi", 3);
+    assert_eq!(
+        read_files(&a),
+        read_files(&b),
+        "PBSIM3 + ccs rerun (-j 1 vs -j 3) is byte-identical"
     );
 }
