@@ -7,7 +7,7 @@ IMAGE ?= ghcr.io/berntpopp/tralala-sim
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
 BIN := target/release/tralala
 
-.PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke image image-scan \
+.PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke packs packs-check smoke-packs image image-scan \
 	release-verify release-patch release-minor release-major
 
 help: ## List targets
@@ -49,6 +49,28 @@ smoke: ## End-to-end run on the toy fixture, no external tools
 	cargo build --release --locked
 	$(BIN) validate fixtures/toy/toy.pack.json
 	$(BIN) simulate --force fixtures/toy/toy.run.toml
+
+# Generated packs (tools/build_pack.py). GDPAG_GLS is held back: its draft MONDO disagrees with GeneFoundry.
+PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF713 FTDALS1_C9orf72 \
+	HDL2_JPH3 HMNR7_VWA1 JBS_CBL NME_NAXE OPDM5_ABCD3 OPDM_FAM193B OPML1_NUTM2B-AS1 SBMA_AR \
+	SCA12_PPP2R2B SCA6_CACNA1A SCA7_ATXN7
+GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
+need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
+
+packs: ## Rebuild generated packs from the merged drafts (HG19= HG38= T2T= FASTAs with .fai)
+	$(need-genomes)
+	python3 -I tools/build_pack.py $(GENOMES) $(PURE_STR)
+
+packs-check: ## Rebuild generated packs in memory and compare byte for byte (HG19= HG38= T2T=)
+	$(need-genomes)
+	python3 -I tools/build_pack.py --check $(GENOMES) $(PURE_STR)
+
+# ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI
+smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with the reference (HG19= HG38= T2T=)
+	$(need-genomes)
+	cargo build --release --locked
+	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES) \
+		$(foreach id,$(PURE_STR),packs/$(id)/pack.json)
 
 image: ## Build the container image
 	docker build -t $(IMAGE):$(VERSION) .

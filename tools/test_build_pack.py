@@ -1,0 +1,142 @@
+"""Unit tests for tools/build_pack.py on tiny synthetic sequences (no genomes needed).
+
+    python3 -I -m unittest discover -s tools
+"""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import build_pack as bp
+
+FLANK5 = "ACGTAACGTAACGTAACGTAACGTAACGTAACGTAACGTA"  # 40 bp, no CTG
+FLANK3 = "ACAATCAATCAATCAATCAATCAATCAATCAATCAATCAA"
+GENOME = FLANK5 + "G" + "CTG" * 10 + "C" + FLANK3  # interval 40-72: partial G, (CTG)10, partial C
+
+
+def f(v):
+    return {"value": v, "provenance": {"source": "STRchive", "commit": bp.COMMIT, "field": "x",
+                                       "file": "data/STRchive-loci.json"}}
+
+
+DRAFT = {
+    "schema": "tralala-locus-draft/1", "strchive_id": "TOY_GENE1",
+    "model": {"class": "pure_str", "engine_features": ["methylation", "sex_dependent_copy_number"]},
+    "identity": {"id": f("TOY_GENE1"), "gene": f("GENE1"), "hgnc_id": f("HGNC:1"), "gene_strand": f("-"),
+                 "mane_select": f({"ensembl": "ENST00000000001.1", "refseq": "NM_000001.1"}),
+                 "location_in_gene": f("Intron 1"), "omim_gene": f(["100000"])},
+    "disease": {"disease": f("Toy disease"), "inheritance": f(["AD"]), "mondo": f(["0000001"]),
+                "omim": f(["100001"]), "evidence": f(["Definitive"]), "association_type": f(["Mendelian"])},
+    "motifs": {"reference_motif_reference_orientation": f(["CTG"]), "motif_len": f(3),
+               "pathogenic_motif_reference_orientation": f(["CTG"]),
+               "pathogenic_motif_gene_orientation": f(["CAG"])},
+    "length_model": {"benign_min": f(5), "benign_max": f(30), "pathogenic_min": f(40), "pathogenic_max": f(100)},
+    "coordinates": {"hg38": {"chrom": "chr1", "start0": 40, "end": 72, "convention": "0-based half-open",
+                             "provenance": [f(0)["provenance"]]}},
+    "reference_alleles": {"hg38": {"copies": 10.67, "normal": True, "structure": "(CAG)10"}},
+}
+LOOKUPS = {"lookups": [
+    {"tool": "hgnc_resolve_symbol", "arguments": {"query": "GENE1"}, "request_id": "r1", "date": "d",
+     "result": {"hgnc_id": "HGNC:1", "approved_symbol": "GENE1"}},
+    {"tool": "hgnc_get_gene_cross_references", "arguments": {"query": "HGNC:1"}, "request_id": "r2", "date": "d",
+     "result": {"hgnc_id": "HGNC:1", "omim_id": ["100000"]}},
+    {"tool": "mondo_get_disease", "arguments": {"term": "MONDO:0000001"}, "request_id": "r3", "date": "d",
+     "result": {"mondo_id": "MONDO:0000001", "name": "toy disease", "mondo_version": "v",
+                "omim_exact_match": ["100001"]}}]}
+
+
+class ParseBody(unittest.TestCase):
+    def test_exact(self):
+        self.assertEqual(bp.parse_body("CAG" * 5, "TT", "TT", "CAG"), ("CAG", 5, [5], 0, 0))
+
+    def test_partial_units_are_trimmed(self):
+        self.assertEqual(bp.parse_body("G" + "CTG" * 4 + "C", "AA", "AA", "CTG"), ("CTG", 4, [4], 1, 1))
+
+    def test_rotation_that_tiles_wins(self):  # G(CAG)3CA is (GCA)4: four whole units, not three
+        self.assertEqual(bp.parse_body("GCA" * 4, "TT", "TT", "CAG"), ("GCA", 4, [4], 0, 0))
+
+    def test_tie_prefers_reference_motif(self):
+        self.assertEqual(bp.parse_body("G" + "CCG" * 7 + "C", "AA", "AA", "CCG"), ("CCG", 7, [7], 1, 1))
+
+    def test_not_a_run(self):
+        with self.assertRaisesRegex(bp.BuildError, "not a run"):
+            bp.parse_body("TTTCAGTTTT", "", "", "CAG")
+
+    def test_run_continuing_into_flank(self):
+        with self.assertRaisesRegex(bp.BuildError, "continues past"):
+            bp.parse_body("CAG" * 3, "TTCAG", "TT", "CAG")
+
+    def test_interrupted_reference_is_described(self):
+        unit, n, toks, tl, tr = bp.parse_body("CAG" * 3 + "CAC" + "CAG" * 2, "TT", "TT", "CAG")
+        self.assertEqual((unit, n, tl, tr), ("CAG", 5, 0, 0))
+        self.assertEqual(bp.structure(unit, toks), "(CAG)3 CAC (CAG)2")
+
+    def test_revcomp(self):
+        self.assertEqual(bp.revcomp("CAGT"), "ACTG")
+
+
+class Builder(unittest.TestCase):
+    def setUp(self):
+        tmp = Path(tempfile.mkdtemp())
+        fa = tmp / "toy.fa"
+        lines = [GENOME[i:i + 30] for i in range(0, len(GENOME), 30)]  # multi-line FASTA
+        fa.write_text(">chr1\n" + "\n".join(lines) + "\n")
+        (tmp / "toy.fa.fai").write_text(f"chr1\t{len(GENOME)}\t6\t30\t31\n")
+        (tmp / "lk.json").write_text(json.dumps(LOOKUPS))
+        self.genomes, self.lk = {"hg38": bp.Fasta(fa)}, bp.Lookups(tmp / "lk.json")
+
+    def build(self, draft):
+        return bp.build_pack("TOY_GENE1", draft, self.genomes, ["hg38"], self.lk)
+
+    def test_fai_fetch(self):
+        self.assertEqual(self.genomes["hg38"].fetch("chr1", 25, 45), GENOME[25:45])
+
+    def test_pack(self):
+        pack, (kept, dropped) = self.build(DRAFT)
+        blk = pack["builds"]["hg38"]
+        self.assertEqual((blk["start0"], blk["end"]), (41, 71))
+        self.assertEqual(blk["reference_allele"], {"copies": 10, "normal": True, "structure": "(CTG)10"})
+        self.assertEqual(pack["units"], {"CTG": "CTG"})
+        self.assertEqual(pack["identity"]["region_type"], "intron")
+        self.assertEqual([(b["label"], b["min"], b["max"]) for b in pack["ranges"]["bands"]],
+                         [("normal", 5, 30), ("uncertain", 31, 39), ("pathogenic", 40, None)])
+        self.assertEqual(pack["diseases"][0]["omim"], "100001")
+        self.assertEqual(dropped, ["methylation"])
+        self.assertEqual(kept, ["sex_dependent_copy_number -> chrom_class"])
+        self.assertEqual(bp.dump(pack), bp.dump(self.build(copy.deepcopy(DRAFT))[0]))  # deterministic
+
+    def test_copy_mismatch_is_an_error(self):
+        d = copy.deepcopy(DRAFT)
+        d["reference_alleles"]["hg38"]["copies"] = 12
+        with self.assertRaisesRegex(bp.BuildError, "draft 12 != genome 10"):
+            self.build(d)
+
+    def test_refuted_has_no_pathogenic_band(self):
+        d = copy.deepcopy(DRAFT)
+        d["disease"]["evidence"] = f(["Refuted"])
+        pack, _ = self.build(d)
+        self.assertEqual([b["label"] for b in pack["ranges"]["bands"]], ["normal", "uncertain", "uncertain"])
+        self.assertEqual(pack["diseases"][0]["association"], "refuted")
+
+    def test_unsupported_class(self):
+        d = copy.deepcopy(DRAFT)
+        d["model"]["class"] = "vntr"
+        with self.assertRaisesRegex(bp.BuildError, "class vntr not supported yet"):
+            self.build(d)
+
+    def test_lookup_disagreement(self):
+        d = copy.deepcopy(DRAFT)
+        d["identity"]["hgnc_id"] = f("HGNC:2")
+        with self.assertRaisesRegex(bp.BuildError, "GeneFoundry"):
+            self.build(d)
+
+    def test_missing_provenance(self):
+        d = copy.deepcopy(DRAFT)
+        d["identity"]["gene"] = {"value": "GENE1"}
+        with self.assertRaisesRegex(bp.BuildError, "no provenance"):
+            self.build(d)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1965,11 +1965,13 @@
    "normal": true
   },
   "t2t": {
-   "copies": 18,
+   "copies": 17,
+   "evidence": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr18;start=55789234;end=55789288",
    "interruptions": [
     "CAC"
    ],
-   "normal": true
+   "normal": true,
+   "reason": "copies = counted pure units in the unit phase that tiles hg19/hg38 (GCA): hs1 chr18:55789234-55789288 reads GCAGCAGCAGCAGCAGCAGCAGCACCAGCAGCAGCAGCAGCAGCAGCAGCAGCA = (GCA)8 CCA (GCA)9, i.e. G (CAG)7 CAC (CAG)9 CA; 18 counted the CAC triplet (tralala build_pack, 2026-11-10)"
   }
  },
  "schema": "tralala-locus-draft/1",

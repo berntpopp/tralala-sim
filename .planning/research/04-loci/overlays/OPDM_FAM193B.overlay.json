@@ -279,9 +279,11 @@
       "normal": true
     },
     "t2t": {
-      "copies": 14.67,
+      "copies": 14,
       "normal": true,
-      "note": "13 pure + interrupted prefix"
+      "note": "interrupted 5' edge (2-bp GC between units)",
+      "reason": "copies = counted pure units in the unit phase that tiles hg19/hg38 (CGC): hs1 chr5:178096748-178096792 reads CGCCGCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGC = (CGC)2 GC (CGC)12; 14.67 was interval length / 3 (tralala build_pack, 2026-11-10)",
+      "evidence": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr5;start=178096748;end=178096792"
     }
   },
   "gaps": [

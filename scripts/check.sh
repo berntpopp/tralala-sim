@@ -40,6 +40,7 @@ step_schemas() {
   shopt -u nullglob
   ((${#files[@]})) || { echo "    no packs to validate"; return 0; }
   python3 -I .planning/research/tools/validate_pack.py schemas/locus-pack.schema.json "${files[@]}"
+  python3 -I -m unittest discover -s tools -q # pack builder parse/trim/orientation logic, no genomes
 }
 
 step_loc() {
