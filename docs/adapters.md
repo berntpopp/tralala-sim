@@ -9,7 +9,13 @@ came from.
 - **Command adapters:** one TOML file per simulator under `adapters/` (ReSeq2, PBSIM3, ...).
   The file declares the argv template, the outputs to collect, how read origins are recovered and
   the tool's determinism class (`exact`, `sorted_exact`, `none`). Adding a simulator means adding a
-  file, not Rust code.
+  file, not Rust code. Outputs may be gzipped (`.fq.gz`, `.maf.gz`); tralala decompresses them.
+- **Reads or coverage:** if a tool accepts only one of the two (PBSIM3 takes depth only), set
+  `read_len_param` to the `params` key holding its mean read length. tralala then converts
+  `reads = ceil(coverage × hap_len / bases)` or `coverage = reads × bases / hap_len`, with
+  `bases` = read length (single-end) or twice it (paired, one read = one pair), and records
+  requested and passed values in `provenance.json` (`reads[].conversions`). Without it, such a job
+  stops with an error.
 - **Safety:** argv is rendered without a shell, from run-config values and resolved paths only,
   never from pack strings.
 - **Determinism:** a run's provenance records the weakest class among its adapters;

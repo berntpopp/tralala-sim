@@ -12,6 +12,7 @@ publish = false
 
 # Every dependency is justified in docs/adr/. Add none without an ADR.
 [workspace.dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
 lexopt = "0.3"
 rand_chacha = { version = "0.10", default-features = false }
 serde = { version = "1.0", features = ["derive"] }
