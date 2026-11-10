@@ -170,10 +170,33 @@ jobs:
           tool: cargo-nextest@0.9.151
       - run: scripts/check.sh external
 
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks scans the history
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: typos@1.52.1,actionlint@1.7.12,zizmor@1.31.1,gitleaks@8.30.1
+      - run: typos
+      - run: actionlint
+      - run: zizmor --offline .github/workflows
+      - run: gitleaks git --no-banner --redact .
+      - name: Conventional Commits PR title
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|docs|ci|chore|test|refactor|perf|build|style|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          [[ "$TITLE" =~ $re ]] || { echo "PR title is not a Conventional Commit: $TITLE"; exit 1; }
+
   ci-ok:
     # The single required check: fails if any job failed or was cancelled.
     if: always()
-    needs: [fmt, clippy, nextest, deny, schemas, coverage, musl, external]
+    needs: [fmt, clippy, nextest, deny, schemas, coverage, musl, external, hygiene]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
