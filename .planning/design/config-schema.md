@@ -82,19 +82,20 @@ id          = "pbsim3_hifi"
 platform    = "pacbio"                     # illumina | ont | pacbio
 kind        = "command"                    # command | native
 executable  = "pbsim"                      # resolved on PATH; absolute path allowed
-version_cmd = ["--version"]
+version_cmd = []                           # [] = no version flag (PBSIM3 3.0.5); a failing probe is an error
 args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--genome", "{input}", "--depth", "{coverage}", "--length-mean", "{param.length_mean}",
-        "--length-sd", "{param.length_sd}", "--seed", "{seed}", "--prefix", "{prefix}"]
+        "--length-sd", "{param.length_sd}", "--accuracy-mean", "{param.accuracy_mean}",
+        "--seed", "{seed}", "--prefix", "{prefix}"]
 optional_pairs = []                        # [flag, placeholder] pairs dropped when unset
 quantity    = ["coverage"]                 # coverage | reads the tool accepts natively
 read_len_param = "length_mean"             # params key with the mean read length (conversion)
-params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000" }
+params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000", accuracy_mean = "0.99" }
 timeout_s   = 0                            # 0 = none (MucOneUp's hard 60 s timeouts dropped)
 
 [seed]
 mode        = "flag"                       # flag | unsupported
-min         = 1
+min         = 0
 max         = 2147483647                   # tralala maps the derived u64 into [min, max]
 determinism = "exact"                      # exact | sorted_exact | none
 thread_sensitive = false
@@ -106,7 +107,11 @@ truth  = "{prefix}_0001.maf.gz"
 
 [origin]
 kind = "maf"                               # name_regex | maf | sam | haplotype_only
+# name_regex only: regex = "<name template>", coord_base = 0 | 1, and
+# descending_is_reverse = true when the tool marks reverse strand by printing end before start.
 ```
+
+**Version probe.** `version_cmd` runs once per job; its first non-empty output line is the recorded `tool_version`. A probe that exits non-zero or prints nothing stops the run. A tool without a version flag declares `version_cmd = []` and is recorded as `"unknown"`.
 
 **Placeholders.** These are filled only from the run config and resolved paths, never from pack data, and argv is never passed to a shell:
 `{input} {out_dir} {prefix} {seed} {threads} {coverage} {reads} {param.<k>}`
@@ -117,7 +122,7 @@ kind = "maf"                               # name_regex | maf | sam | haplotype_
 
 **Model files.** Any `param` value that names an existing file is hashed into the fingerprint (fixes MucOneUp finding A5).
 
-**Worked entries.** File 03 §3.3 has worked entries for ReSeq2 (`sorted_exact`), NanoSim (`determinism = "none"`, recorded as such) and PBSIM3 (`exact`, one record per call). They ship as `adapters/*.toml` in Phase 4, together with `native_basic.toml` (`kind = "native"`), which needs no executable.
+**Worked entries.** File 03 §3.3 has worked entries for ReSeq2 (`sorted_exact`), NanoSim (`determinism = "none"`, recorded as such) and PBSIM3 (`exact`, one record per call). They ship as `adapters/*.toml` in Phase 4 (ReSeq2 and PBSIM3 corrected after real runs, file 03 §3.4), together with `native_basic.toml` (`kind = "native"`), which needs no executable.
 
 ## 4. Outputs
 

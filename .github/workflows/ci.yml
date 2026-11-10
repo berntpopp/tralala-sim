@@ -116,10 +116,60 @@ jobs:
       - run: make musl
       - run: file target/x86_64-unknown-linux-musl/release/tralala | grep -E 'static(-pie)? linked'
 
+  external:
+    # Real PBSIM3 + ReSeq2 through `tralala simulate` (issue #21): the #[ignore]d tests in
+    # crates/tralala/tests/external_tools.rs, where a missing tool or model is a failure.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0} # login shell: activates the micromamba env
+    env:
+      # ReSeq profile: trained by the ReSeq author on public NovaSeq data (PRJEB33197); the repo
+      # has no licence file, so it is downloaded here and never committed (docs/adapters.md).
+      PROFILE_URL: https://github.com/schmeing/ReSeq-profiles/raw/3512c1347a0c78cadc6f42191a11b42b70586369/profiles
+      PROFILE_DIR: ${{ github.workspace }}/.reseq-profiles
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          micromamba-version: 2.9.0-0
+          environment-file: conda/external-tools.yml
+          cache-environment: true
+          post-cleanup: none
+      - name: Check the PBSIM3 model shipped by the bioconda package
+        run: |
+          echo "a37433096ac8f59cba072dfd86394e82fbfef70f647d410fd8917dc858c7297a  $CONDA_PREFIX/data/ERRHMM-SEQUEL.model" | sha256sum -c
+          echo "TRALALA_PBSIM3_MODEL=$CONDA_PREFIX/data/ERRHMM-SEQUEL.model" >> "$GITHUB_ENV"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .reseq-profiles
+          key: reseq-profile-Hs-Nova-TruSeq-3512c13
+      - name: Fetch and check the ReSeq profile
+        run: |
+          mkdir -p "$PROFILE_DIR" && cd "$PROFILE_DIR"
+          for f in Hs-Nova-TruSeq.reseq Hs-Nova-TruSeq.reseq.ipf; do
+            [ -f "$f" ] || curl -sSfL --retry 3 -o "$f" "$PROFILE_URL/$f"
+          done
+          sha256sum -c <<'EOF'
+          c0705e8097342b74240e96d227eeb6d87453712ec98e83641c7bf275a3c13fa0  Hs-Nova-TruSeq.reseq
+          900280b219a542bf4cadb751199078eb64fcb0354ee3755075189c6c22dbbb59  Hs-Nova-TruSeq.reseq.ipf
+          EOF
+          echo "TRALALA_RESEQ2_PROFILE=$PROFILE_DIR/Hs-Nova-TruSeq.reseq" >> "$GITHUB_ENV"
+          echo "TRALALA_RESEQ2_IPF=$PROFILE_DIR/Hs-Nova-TruSeq.reseq.ipf" >> "$GITHUB_ENV"
+      - run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: cargo-nextest@0.9.151
+      - run: scripts/check.sh external
+
   ci-ok:
     # The single required check: fails if any job failed or was cancelled.
     if: always()
-    needs: [fmt, clippy, nextest, deny, schemas, coverage, musl]
+    needs: [fmt, clippy, nextest, deny, schemas, coverage, musl, external]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
