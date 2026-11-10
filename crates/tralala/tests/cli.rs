@@ -258,3 +258,71 @@ fn coverage_is_converted_for_a_reads_only_adapter() {
         );
     }
 }
+
+/// `m` with every `*.gz` entry gunzipped and renamed without `.gz`.
+fn gunzipped(m: &BTreeMap<String, Vec<u8>>) -> BTreeMap<String, Vec<u8>> {
+    m.iter()
+        .map(|(name, bytes)| match name.strip_suffix(".gz") {
+            Some(plain) => {
+                let mut text = Vec::new();
+                std::io::Read::read_to_end(
+                    &mut flate2::read::GzDecoder::new(&bytes[..]),
+                    &mut text,
+                )
+                .expect("gunzip");
+                (plain.to_owned(), text)
+            }
+            None => (name.clone(), bytes.clone()),
+        })
+        .collect()
+}
+
+#[test]
+fn gzip_output_decodes_to_the_plain_run() {
+    let (plain_cfg, plain) = toy_config("gz-plain", 1);
+    let mut gz = Vec::new();
+    for (tag, threads) in [("gz1", 1), ("gz4", 4)] {
+        let (cfg, out) = toy_config(tag, threads);
+        let text = fs::read_to_string(&cfg).expect("cfg");
+        let text = text.replacen("[run]\n", "[run]\ngzip = true\n", 1);
+        assert!(text.contains("gzip = true"), "toy config has no [run] line");
+        fs::write(&cfg, text).expect("write cfg");
+        gz.push((cfg, out));
+    }
+    for c in [&plain_cfg, &gz[0].0, &gz[1].0] {
+        let r = tralala(&["simulate", c.to_str().expect("utf8")]);
+        assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    }
+    let (want, got) = (content_hashes(&plain), content_hashes(&gz[0].1));
+    assert_eq!(got, content_hashes(&gz[1].1), "threads changed .gz bytes");
+    let gz_names: Vec<&String> = got.keys().filter(|n| n.contains(".fastq")).collect();
+    assert!(
+        gz_names.len() >= 2 && gz_names.iter().all(|n| n.ends_with(".fastq.gz")),
+        "{gz_names:?}"
+    );
+    assert_eq!(
+        gunzipped(&got),
+        want,
+        "gzip run does not decode to the plain run"
+    );
+    let prov = |o: &Path| -> serde_json::Value {
+        serde_json::from_str(&fs::read_to_string(o.join("provenance.json")).expect("prov"))
+            .expect("json")
+    };
+    let (p, g) = (prov(&plain), prov(&gz[0].1));
+    assert_eq!(
+        p["fingerprint"], g["fingerprint"],
+        "gzip changed the fingerprint"
+    );
+    assert_eq!(
+        (p.get("gzip"), &g["gzip"]),
+        (None, &serde_json::json!(true))
+    );
+    let again = tralala(&["simulate", gz[0].0.to_str().expect("utf8"), "--force"]);
+    assert!(
+        again.status.success(),
+        "{}",
+        String::from_utf8_lossy(&again.stderr)
+    );
+    assert_eq!(got, content_hashes(&gz[0].1), "gzip rerun changed bytes");
+}

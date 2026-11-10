@@ -32,6 +32,9 @@ pub struct Run {
     /// Parallelism only; never changes output bytes.
     #[serde(default = "one")]
     pub threads: u32,
+    /// Write `reads/*.fastq.gz` instead of plain `.fastq`; decoded bytes are identical.
+    #[serde(default)]
+    pub gzip: bool,
 }
 
 const fn one() -> u32 {

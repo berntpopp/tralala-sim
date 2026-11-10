@@ -114,7 +114,7 @@ pub trait ReadSimulator { fn id(&self) -> &str;
 |---|---|
 | `haplotypes.fa` | one record per haplotype: `{locus}.{hap}` |
 | `truth.json` | per haplotype: class, segments, unit chain, lengths per segment, variants placed, labels (band, rule), coordinate map, mosaic fraction |
-| `reads/{adapter}.R1.fastq[.R2]` | renamed reads, concatenated in haplotype order |
+| `reads/L{lib}.{adapter}.R1.fastq[.R2]` (`.fastq.gz` with `[run] gzip = true`) | renamed reads, concatenated in haplotype order |
 | `reads/{adapter}.manifest.tsv` | read_id, hap, orig_name, hap_start, hap_end, strand, first_unit, last_unit, variants, spans_repeat |
 | `provenance.json` | tralala version, fingerprint, seeds by stream, inputs with SHA-256, adapter argv, version and determinism, timings |
 

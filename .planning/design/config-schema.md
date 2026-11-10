@@ -14,6 +14,7 @@
 seed     = 42                  # u64; required (no implicit random seed: reproducibility first)
 out_dir  = "out/muc1_dupC"
 threads  = 4                   # parallelism only; never changes output bytes
+gzip     = false               # true: reads/*.fastq.gz (deterministic gzip, same decoded bytes)
 
 [reference.hg38]               # one table per build used; any build name a pack defines
 fasta = "/data/ref/hg38.fa"    # .fai required (samtools faidx)
@@ -129,4 +130,5 @@ kind = "maf"                               # name_regex | maf | sam | haplotype_
 
 These are listed in architecture.md §7.
 - **File names** are fixed, so a sweep writes one subdirectory per child run (`out_dir/sweep-0007/`), and the parent writes `sweep.tsv` (index, swept values, child fingerprint).
+- **Gzip output:** `[run] gzip = true` writes `reads/L{lib}.{adapter}.R{1,2}.fastq.gz` instead of `.fastq` (flate2 level 6, header mtime 0), which decode to exactly the plain run's bytes. Like `threads` and `out_dir`, the flag is left out of the fingerprint, so read names do not change; `provenance.json` records `"gzip": true`. Manifest, truth and provenance stay plain text.
 - **Existing output:** writing into a non-empty `out_dir` is an error unless `--force` is given. tralala never deletes files it did not create.
