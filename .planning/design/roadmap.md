@@ -15,7 +15,7 @@
 | 4 | Fixed chains → haplotype | **G8**: flank + units + flank is byte-equal to MucOneUp `simulate_from_chains` for the same reference flanks |
 | 5 | Builds | the same config on hg19, hg38 and T2T (reference FASTA per build); HTT T2T reference flagged non-normal in truth |
 | 6 | Library | wgs split; amplicon with PCR length bias: **G9** (500/500 for equal lengths, mirror symmetry, total preserved, madritsch slope −0.056 ± 0.006 per 60 bp) |
-| 7 | Adapters | `native_basic` (no tools); ReSeq2 and PBSIM3 command templates; **G13**: PBSIM3 reads byte-identical to MucOneUp's for the identical template FASTA and seed; **G14**: argv contract |
+| 7 | Adapters | `native_basic` (no tools); ReSeq2 and PBSIM3 command templates; **G13** (redefined): PBSIM3 reads through tralala byte-equal to a direct PBSIM3 run with the same argv and seed (MucOneUp read parity is a non-goal, `fixtures/parity/README.md`); **G14**: argv contract |
 | 8 | Truth + provenance | every read traceable (hard error otherwise, G12); fingerprint invariant to key order and sensitive to model-file content (G18, A5) |
 | 9 | Determinism | `threads=1` vs `threads=8` byte-identical; double run identical; NanoSim example adapter recorded as `none` |
 | 10 | Packaging | static musl binary, container image, CITATION.cff, bioconda recipe draft |

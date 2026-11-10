@@ -19,7 +19,7 @@
 | Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
 | gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); tralala's own outputs are plain FASTQ/TSV | first run whose outputs exceed about 1 GB: write `.gz` and stream instead of buffering |
 | BAM/SAM parsing for origins | MAF and name-regex origins; plain-text SAM | first adapter that emits only BAM |
-| ccs (PacBio multi-pass → HiFi) | pbsim3 single pass with a HiFi-like ERRHMM | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |
+| ccs (PacBio multi-pass → HiFi) | `pbsim3_clr`: single pass, ERRHMM at 0.85 (CLR-like, Phred-0 qualities); no HiFi adapter | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |
 | SNaPshot and ORF/toxic-protein modules | stored in `pack.modules`, not executed | v0.2 plugin: `tralala assay <module>` reading `truth.json` |
 | Fitting transitions from structures (`fit-transitions`) | transitions taken from MucOneUp's table | v0.2 core tool, for building packs from HPRC/T2T structures |
 | Ploidy > 2 for autosomes, aneuploidy | from sample sex + chrom_class (1 or 2 copies) | when requested |

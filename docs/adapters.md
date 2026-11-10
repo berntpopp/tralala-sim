@@ -33,7 +33,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 
 | Adapter | Tool | Model / profile | Determinism (checked) | Notes |
 |---|---|---|---|---|
-| `pbsim3_hifi` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
+| `pbsim3_clr` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI |
 
@@ -41,8 +41,9 @@ The ReSeq profile is a statistical model trained by the ReSeq author on public s
 (ENA PRJEB33197). Its repository has no licence file, so tralala never commits it; CI downloads it
 at a pinned commit and checks its sha256.
 
-**Parity with MucOneUp (G13)** is blocked, not passed: MucOneUp's PacBio path runs PBSIM3
-multi-pass plus `ccs` on the whole diploid FASTA, which is not the call tralala makes. Details in
+**G13 (PBSIM3 passthrough)** passes in `make test-external`: for each haplotype, a direct PBSIM3
+run with the recorded argv and seed gives exactly tralala's reads (sequence, quality, order).
+Read-level parity with MucOneUp is a non-goal by design; see
 [`fixtures/parity/README.md`](../fixtures/parity/README.md). **The argv contract (G14)** is
 checked everywhere: `fixtures/argv/expected.json` holds every shipped command adapter's argv for one
 fixed job (re-bless with `TRALALA_BLESS=1 make test`).

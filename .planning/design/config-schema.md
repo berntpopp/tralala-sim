@@ -40,14 +40,14 @@ flank_bp = 10000               # overrides pack.flank_bp
 [[library]]
 kind     = "wgs"               # wgs | amplicon
 coverage = 30.0                # total over all copies; split by copy and fraction
-adapters = ["reseq2", "pbsim3_hifi"]
+adapters = ["reseq2", "pbsim3_clr"]
 
 [[library]]
 kind     = "amplicon"
 assay    = "wenzel2018_lr_pcr" # pack.assays.amplicon[].name
 reads    = 2000
 pcr      = { e_max = 0.95, alpha = 5e-5, cycles = 25 }   # overrides pack defaults
-adapters = ["pbsim3_hifi"]
+adapters = ["pbsim3_clr"]
 
 [emit]
 wildtype_twin = true           # also write the same run without variants (paired negative control)
@@ -78,7 +78,7 @@ Validation, all errors:
 ## 3. Adapter files (`adapters/<id>.toml`)
 
 ```toml
-id          = "pbsim3_hifi"
+id          = "pbsim3_clr"
 platform    = "pacbio"                     # illumina | ont | pacbio
 kind        = "command"                    # command | native
 executable  = "pbsim"                      # resolved on PATH; absolute path allowed
