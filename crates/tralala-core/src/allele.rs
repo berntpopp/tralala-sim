@@ -86,40 +86,35 @@ pub(crate) fn revcomp(seq: &[u8]) -> crate::Result<Vec<u8>> {
         .collect()
 }
 
-/// Reference coordinate of `flank3[0]`: the end of the build whose region starts right after
-/// flank5. ponytail: inferred from `pack.builds` because the contract passes no build; upgrade:
-/// pass the build (or `flank3_start0`) explicitly if two builds ever share a start.
-fn flank3_start0(pack: &Pack, region_start0: u64) -> crate::Result<u64> {
-    let mut ends: Vec<u64> = pack
+/// Reference coordinates `(flank5[0], flank3[0])` for `build`.
+fn flank_starts(pack: &Pack, build: &str, flank5_len: usize) -> crate::Result<(u64, u64)> {
+    let bad = |problem: String| crate::Error::InvalidPack {
+        id: pack.id.clone(),
+        problems: vec![problem],
+    };
+    let b = pack
         .builds
-        .values()
-        .filter(|b| b.start0 == region_start0)
-        .map(|b| b.end)
-        .collect();
-    ends.dedup();
-    match ends[..] {
-        [end] => Ok(end),
-        _ => Err(crate::Error::InvalidPack {
-            id: pack.id.clone(),
-            problems: vec![format!(
-                "assembly: {} builds start at {region_start0}; cannot place flank3",
-                ends.len()
-            )],
-        }),
-    }
+        .get(build)
+        .ok_or_else(|| bad(format!("no build {build:?}")))?;
+    let start = b.start0.checked_sub(flank5_len as u64).ok_or_else(|| {
+        bad(format!(
+            "builds.{build}: flank5 of {flank5_len} bp runs past position 0"
+        ))
+    })?;
+    Ok((start, b.end))
 }
 
 /// Assemble flank5 + segments + flank3 in reference orientation. With
 /// `unit_orientation = gene` on a minus-strand pack, the unit chain is reversed and each unit
-/// reverse-complemented. `flank5_start0` is the reference coordinate of `flank5[0]`.
+/// reverse-complemented. `flank5` ends at `builds[build].start0`, `flank3` starts at its `end`.
 pub fn assemble(
     pack: &Pack,
     haplotype: &Haplotype,
+    build: &str,
     flank5: &[u8],
-    flank5_start0: u64,
     flank3: &[u8],
 ) -> crate::Result<Assembled> {
-    let region_start0 = flank5_start0 + flank5.len() as u64;
+    let (flank5_start0, flank3_start0) = flank_starts(pack, build, flank5.len())?;
     let mut parts: Vec<(Vec<u8>, MapKind)> = Vec::new();
     for seg in &haplotype.segments {
         for (i, u) in seg.units.iter().enumerate() {
@@ -150,8 +145,12 @@ pub fn assemble(
         );
     }
     if !flank3.is_empty() {
-        let ref_start0 = flank3_start0(pack, region_start0)?;
-        parts.push((flank3.to_vec(), MapKind::Flank { ref_start0 }));
+        parts.push((
+            flank3.to_vec(),
+            MapKind::Flank {
+                ref_start0: flank3_start0,
+            },
+        ));
     }
 
     let mut sequence = Vec::new();
@@ -259,7 +258,7 @@ mod tests {
 
     #[test]
     fn plus_strand_with_flanks() {
-        let a = assemble(&pack("+", "reference"), &hap(), b"GGGG", 96, b"CC").expect("asm");
+        let a = assemble(&pack("+", "reference"), &hap(), "b", b"GGGG", b"CC").expect("asm");
         assert_eq!(a.sequence, b"GGGGAACGGTTTCC");
         check_map(&a);
         assert_eq!(a.map[0].kind, MapKind::Flank { ref_start0: 96 });
@@ -272,7 +271,7 @@ mod tests {
 
     #[test]
     fn minus_strand_round_trip() {
-        let a = assemble(&pack("-", "gene"), &hap(), b"", 100, b"").expect("asm");
+        let a = assemble(&pack("-", "gene"), &hap(), "b", b"", b"").expect("asm");
         check_map(&a);
         // Reverse-complement back to gene orientation gives the plain concatenation.
         assert_eq!(revcomp(&a.sequence).expect("rc"), b"AACGGTTT");
@@ -280,12 +279,13 @@ mod tests {
         assert!(matches!(&a.map[2].kind, MapKind::Unit { index: 1, symbol, .. } if symbol == "A"));
         assert_eq!(&a.sequence[5..8], b"GTT");
         // Gene orientation on a plus strand is not flipped.
-        let p = assemble(&pack("+", "gene"), &hap(), b"", 100, b"").expect("asm");
+        let p = assemble(&pack("+", "gene"), &hap(), "b", b"", b"").expect("asm");
         assert_eq!(p.sequence, b"AACGGTTT");
     }
 
     #[test]
-    fn flank3_needs_a_matching_build() {
-        assert!(assemble(&pack("+", "reference"), &hap(), b"G", 10, b"C").is_err());
+    fn build_must_exist_and_fit_flank5() {
+        assert!(assemble(&pack("+", "reference"), &hap(), "nope", b"G", b"C").is_err());
+        assert!(assemble(&pack("+", "reference"), &hap(), "b", &[b'G'; 101], b"C").is_err());
     }
 }

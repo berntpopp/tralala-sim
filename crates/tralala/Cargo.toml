@@ -14,7 +14,6 @@ path = "src/main.rs"
 
 [dependencies]
 lexopt.workspace = true
-serde.workspace = true
 serde_json.workspace = true
 toml.workspace = true
 tralala-core.workspace = true

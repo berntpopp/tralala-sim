@@ -62,7 +62,7 @@ Validation, all errors:
 - The selected build has a `[reference]` table, and every pack defines that build.
 - The copy count matches the pack's `chrom_class` and the sample's sex (e.g. AR with XY needs 1 copy).
 - Fractions per copy sum to 1 ± 1e-9.
-- Lengths lie within the length model support and can be reached by the chain (sampler table).
+- Explicit lengths only need to be reachable by the chain (sampler table). The length model only governs *sampled* lengths, so benchmark expansions (e.g. HTT 45 CAG) stay possible.
 - Variant names exist, units are within range and allowed, and there are no duplicate targets.
 - Adapter ids resolve to files under `adapters/`. Amplicon primers are found exactly once on each haplotype; an assay that would fail is reported before any simulation runs.
 

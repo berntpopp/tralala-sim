@@ -1,0 +1,209 @@
+//! End-to-end tests of the `tralala` binary on the synthetic toy fixture (no external tools).
+
+#![allow(
+    clippy::expect_used,
+    clippy::unwrap_used,
+    reason = "integration test: a failed expect is the assertion"
+)]
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+fn root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+
+fn tralala(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_tralala"))
+        .args(args)
+        .current_dir(root())
+        .output()
+        .expect("run tralala")
+}
+
+/// A copy of the toy run config writing to a fresh temp dir with `threads`.
+fn toy_config(tag: &str, threads: u32) -> (PathBuf, PathBuf) {
+    let dir = std::env::temp_dir().join(format!("tralala-cli-{tag}-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).expect("temp dir");
+    let out = dir.join("out");
+    let text = fs::read_to_string(root().join("fixtures/toy/toy.run.toml"))
+        .expect("toy config")
+        .replace(
+            "out_dir = \"out/toy\"",
+            &format!("out_dir = {:?}", out.display().to_string()),
+        )
+        .replace("threads = 1", &format!("threads = {threads}"));
+    assert!(
+        text.contains(&out.display().to_string()),
+        "out_dir not replaced"
+    );
+    let cfg = dir.join("run.toml");
+    fs::write(&cfg, text).expect("write config");
+    (cfg, out)
+}
+
+fn read_fasta(p: &Path) -> BTreeMap<String, String> {
+    let mut m = BTreeMap::new();
+    let mut name = String::new();
+    for line in fs::read_to_string(p).expect("fasta").lines() {
+        if let Some(n) = line.strip_prefix('>') {
+            n.clone_into(&mut name);
+            m.insert(name.clone(), String::new());
+        } else if let Some(s) = m.get_mut(&name) {
+            s.push_str(line);
+        }
+    }
+    m
+}
+
+fn read_fastq(p: &Path) -> BTreeMap<String, String> {
+    let text = fs::read_to_string(p).expect("fastq");
+    let lines: Vec<&str> = text.lines().collect();
+    lines
+        .chunks(4)
+        .map(|r| (r[0][1..].to_owned(), r[1].to_owned()))
+        .collect()
+}
+
+fn revcomp(s: &str) -> String {
+    s.bytes()
+        .rev()
+        .map(|b| match b {
+            b'A' => 'T',
+            b'C' => 'G',
+            b'G' => 'C',
+            _ => 'A',
+        })
+        .collect()
+}
+
+#[test]
+fn validate_accepts_shipped_inputs_and_rejects_garbage() {
+    let ok = tralala(&[
+        "validate",
+        "packs/ADTKD_MUC1/pack.json",
+        "packs/HD_HTT/pack.json",
+        "fixtures/toy/toy.pack.json",
+        "fixtures/toy/toy.run.toml",
+        "adapters/native_basic.toml",
+        "adapters/fake.toml",
+        "adapters/reseq2.toml",
+        "adapters/pbsim3_hifi.toml",
+        "adapters/nanosim.toml",
+    ]);
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    let bad = std::env::temp_dir().join(format!("tralala-bad-{}.json", std::process::id()));
+    fs::write(&bad, "{\"schema\": \"nope\"}").expect("write");
+    let out = tralala(&["validate", bad.to_str().expect("utf8")]);
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(tralala(&["frobnicate"]).status.code(), Some(2));
+    let _ = fs::remove_file(bad);
+}
+
+#[test]
+fn every_read_is_traceable_to_its_haplotype() {
+    let (cfg, out) = toy_config("trace", 1);
+    let run = tralala(&["simulate", cfg.to_str().expect("utf8")]);
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let haps = read_fasta(&out.join("haplotypes.fa"));
+    assert_eq!(haps.len(), 2, "two copies of an autosomal locus");
+    for adapter in ["native_basic", "fake"] {
+        let reads = read_fastq(&out.join(format!("reads/L0.{adapter}.R1.fastq")));
+        let manifest =
+            fs::read_to_string(out.join(format!("reads/L0.{adapter}.manifest.tsv"))).expect("tsv");
+        let rows: Vec<Vec<&str>> = manifest
+            .lines()
+            .skip(1)
+            .map(|l| l.split('\t').collect())
+            .collect();
+        assert_eq!(
+            rows.len(),
+            reads.len(),
+            "{adapter}: one manifest row per read"
+        );
+        assert!(!rows.is_empty(), "{adapter}: no reads");
+        for r in &rows {
+            let (id, hap, start, end, strand) = (r[0], r[1], r[3], r[4], r[5]);
+            let seq = &reads[id];
+            let (s, e): (usize, usize) = (start.parse().expect("start"), end.parse().expect("end"));
+            let src = &haps[hap][s..e];
+            let target = if strand == "+" {
+                src.to_owned()
+            } else {
+                revcomp(src)
+            };
+            let mism = seq
+                .bytes()
+                .zip(target.bytes())
+                .filter(|(a, b)| a != b)
+                .count();
+            // native_basic substitutes at 0.1 %; 150-bp reads should carry <= 5 errors.
+            assert!(
+                mism <= 5,
+                "{adapter} {id}: {mism} mismatches against {hap}:{s}-{e}{strand}"
+            );
+        }
+    }
+    let prov: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out.join("provenance.json")).expect("prov"))
+            .expect("json");
+    assert_eq!(prov["determinism"], "exact");
+    assert!(
+        prov["fingerprint"]
+            .as_str()
+            .expect("fp")
+            .starts_with("sha256:")
+    );
+}
+
+fn content_hashes(out: &Path) -> BTreeMap<String, Vec<u8>> {
+    let mut m = BTreeMap::new();
+    for name in ["haplotypes.fa", "truth.json"] {
+        m.insert(name.to_owned(), fs::read(out.join(name)).expect("read"));
+    }
+    for e in fs::read_dir(out.join("reads")).expect("reads") {
+        let p = e.expect("entry").path();
+        m.insert(
+            p.file_name().expect("name").to_string_lossy().into_owned(),
+            fs::read(&p).expect("read"),
+        );
+    }
+    m
+}
+
+#[test]
+fn output_is_independent_of_threads_and_reruns() {
+    let (c1, o1) = toy_config("det1", 1);
+    let (c4, o4) = toy_config("det4", 4);
+    for c in [&c1, &c4] {
+        let r = tralala(&["simulate", c.to_str().expect("utf8")]);
+        assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    }
+    let first = content_hashes(&o1);
+    assert_eq!(first, content_hashes(&o4), "threads changed output bytes");
+
+    let again = tralala(&["simulate", c1.to_str().expect("utf8")]);
+    assert_eq!(
+        again.status.code(),
+        Some(1),
+        "non-empty out_dir must be refused"
+    );
+    let forced = tralala(&["simulate", c1.to_str().expect("utf8"), "--force"]);
+    assert!(
+        forced.status.success(),
+        "{}",
+        String::from_utf8_lossy(&forced.stderr)
+    );
+    assert_eq!(first, content_hashes(&o1), "rerun changed output bytes");
+}

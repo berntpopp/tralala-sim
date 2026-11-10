@@ -102,8 +102,17 @@ pub struct VariantPlacement {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Library {
-    Wgs { coverage: f64, adapters: Vec<String> },
-    Amplicon { assay: String, reads: u64, #[serde(default)] pcr: Option<PcrParams>, adapters: Vec<String> },
+    Wgs {
+        coverage: f64,
+        adapters: Vec<String>,
+    },
+    Amplicon {
+        assay: String,
+        reads: u64,
+        #[serde(default)]
+        pcr: Option<PcrParams>,
+        adapters: Vec<String>,
+    },
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
