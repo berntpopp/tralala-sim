@@ -1,0 +1,16 @@
+# minimap2 2.30 -x map-ont for Oxford Nanopore reads, as MucOneUp aligns (minimap2 -ax map-ont
+# -R @RG | samtools sort, then samtools index). Verified with bioconda minimap2 2.30 and samtools
+# 1.23 (conda/external-tools.yml, `make test-external`); output does not depend on -t (checked).
+# tralala drops the @PG lines when it rewrites {sam}; samtools runs with --no-PG.
+id           = "minimap2_ont"
+executable   = "minimap2"
+index_format = "minimap2"   # genome mode needs a .mmi built with this preset (header-checked)
+preset       = "map-ont"
+determinism  = "exact"
+versions = [{ cmd = ["minimap2", "--version"] }, { cmd = ["samtools", "--version"] }]
+# Region mode: minimap2 indexes the small region FASTA in memory, so no index step.
+args = ["-a", "-x", "{preset}", "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}",
+        "{reference}", "{r1}", "{r2}"]
+post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
+        ["samtools", "index", "{output}"]]
+timeout_s = 0

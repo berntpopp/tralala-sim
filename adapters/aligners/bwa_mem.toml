@@ -1,0 +1,18 @@
+# bwa mem 0.7.18 for Illumina reads (paired or single-end), as MucOneUp aligns
+# (bwa mem -R @RG | samtools sort, then samtools index). Verified with bioconda bwa 0.7.18 and
+# samtools 1.23 (conda/external-tools.yml, `make test-external`).
+# -K fixes the batch size so output does not depend on -t (bwa mem: "for reproducibility").
+# tralala drops the @PG lines (they hold argv with paths and -t) when it rewrites {sam};
+# samtools runs with --no-PG, so the BAM bytes depend on the reads and reference only.
+id           = "bwa_mem"
+executable   = "bwa"
+index_format = "bwa"        # genome mode needs <fasta>.{amb,ann,bwt,pac,sa}
+determinism  = "exact"
+# bwa has no version flag: `bwa` prints its usage with "Version: ..." and exits 1.
+versions = [{ cmd = ["bwa"], line = "Version:" }, { cmd = ["samtools", "--version"] }]
+index    = [["bwa", "index", "{reference}"]]   # region mode: index the small region FASTA
+args = ["mem", "-t", "{threads}", "-K", "100000000", "-R", "{read_group}", "-o", "{sam}",
+        "{reference}", "{r1}", "{r2}"]
+post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
+        ["samtools", "index", "{output}"]]
+timeout_s = 0

@@ -10,6 +10,7 @@
 //! [`library`] (per-haplotype read quantities) → [`adapter::ReadSimulator`] → [`truth`].
 
 pub mod adapter;
+pub mod aligner;
 pub mod allele;
 pub mod config;
 pub mod error;

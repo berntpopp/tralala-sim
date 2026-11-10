@@ -8,4 +8,7 @@ dependencies:
   - pbsim3=3.0.5=h9948957_2   # ships ERRHMM-SEQUEL.model in $CONDA_PREFIX/data/ (GPL-2.0)
   - reseq2=2.0.3=h49d0829_1
   - pbccs=6.4.0=h9ee0642_0      # ccs for pbsim3_hifi (BSD-3-Clause-Clear, prebuilt binary)
-  - samtools=1.23=h96c455f_0    # PBSIM3 multi-pass pipes its SAM through `samtools view -b`
+  # Aligners for the alignment stage (adapters/aligners/, docs/adapters.md).
+  - bwa=0.7.18=h577a1d6_2
+  - minimap2=2.30=h577a1d6_0
+  - samtools=1.23=h96c455f_0    # sort/index after alignment; PBSIM3 multi-pass pipes SAM through it
