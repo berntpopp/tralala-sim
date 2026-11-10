@@ -103,8 +103,10 @@ fn validation_rejects_bad_templates() {
     assert!(p[0].contains("post commands must not be empty"), "{p:?}");
     let p = problems(&format!("post = [[\"ccs\", \"{{bogus}}\"]]\n{FAKE}"));
     assert!(p[0].contains("unknown placeholder {bogus}"), "{p:?}");
-    let p = problems(&FAKE.replace("haplotype_only", "sam"));
+    let p = problems(&FAKE.replace("haplotype_only", "bam"));
     assert!(p[0].contains("unsupported"), "{p:?}");
+    let p = problems(&FAKE.replace("haplotype_only", "sam"));
+    assert_eq!(p, ["origin sam needs outputs.truth"]);
     let p = problems("id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nexecutable = \"y\"\n");
     assert_eq!(
         p,

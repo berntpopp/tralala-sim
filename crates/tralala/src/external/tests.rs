@@ -264,7 +264,7 @@ fn maf_zmw_maps_ccs_reads_to_their_zmw() {
         })
         .unwrap_err()
         .to_string();
-    assert!(e.contains("read S1/3/ccs not in MAF"), "{e}");
+    assert!(e.contains("read S1/3/ccs not in the truth file"), "{e}");
 }
 
 #[test]
@@ -556,4 +556,30 @@ fn mates_pair_by_name() {
         .to_string();
     assert!(e.contains("mate 2") && e.contains("\"z\""), "{e}");
     assert!(a.check_mates(&r1, &[rec("x/2")]).is_err(), "count");
+}
+
+#[test]
+fn sam_origins() {
+    // Pair p: R1 + at 11 (10M), R2 - at 41 (5M2D3M -> 10 bp); secondary record ignored.
+    // Single s: reverse, soft clip and insertion do not consume the reference. Unmapped u.
+    let sam = "@HD\tVN:1.6\n\
+        p\t99\thap\t11\t60\t10M\t=\t41\t40\tACGTACGTAC\t*\n\
+        p\t147\thap\t41\t60\t5M2D3M\t=\t11\t-40\tACGTACGT\t*\n\
+        p\t355\thap\t90\t0\t10M\t*\t0\t0\tACGTACGTAC\t*\n\
+        s\t16\thap\t5\t60\t2S3M1I4M\t*\t0\t0\tACGTACGTAC\t*\n\
+        u\t4\t*\t0\t0\t*\t*\t0\t0\tACGT\t*\n";
+    let m = parse_sam(sam).unwrap();
+    assert_eq!(m["p"], Some((10, 50, '+')));
+    assert_eq!(m["s"], Some((4, 11, '-')));
+    assert_eq!(m["u"], None);
+    assert_eq!(mate_key("p/1"), "p");
+    assert!(
+        parse_sam("r\t0\thap\t0\t60\t3M\t*\t0\t0\tACG\t*\n").is_err(),
+        "POS 0"
+    );
+    assert!(
+        parse_sam("r\t0\thap\t1\t60\t3Q\t*\t0\t0\tACG\t*\n").is_err(),
+        "CIGAR"
+    );
+    assert!(parse_sam("r\t0\thap\n").is_err(), "short");
 }
