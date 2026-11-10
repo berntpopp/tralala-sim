@@ -1072,6 +1072,63 @@
   "note": "Three motif states (TTTTA, TTTCA, TTGTA). Canonical and small-insertion forms are two ordered segments; the PME and 'hidden' forms need a multi-state Markov body."
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:40200849",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:31664039",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41268177",
+     "source": "PubMed"
+    },
+    {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "pathogenic_canonical": {
+     "significance": "pathogenic",
+     "stop": "total 650-1035 units reported, not the split between the TTTTA and TTTCA blocks (PMID:31664039)"
+    },
+    "pathogenic_complex": {
+     "significance": "pathogenic",
+     "stop": "order and sizes of TTTTA/TTGTA/TTTCA blocks not reported (PMID:41268177)"
+    },
+    "pathogenic_hidden": {
+     "significance": "pathogenic",
+     "stop": "distribution of embedded TTTCA blocks not reported (PMID:41268177)"
+    },
+    "pathogenic_small_insertion": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 454,
+        "min": 388
+       },
+       "unit": "TTTTA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 11,
+        "min": 5
+       },
+       "unit": "TTTCA"
+      }
+     ],
+     "significance": "pathogenic",
+     "src": "(TTTTA)388-454 (TTTCA)5-11, segregating with cortical myoclonus in 8 affected (PMID:40200849)"
+    }
+   }
+  },
   "grammar": {
    "provenance": [
     {
@@ -1381,21 +1438,24 @@
  },
  "reference_alleles": {
   "hg19": {
-   "copies": 12,
+   "copies": 13,
    "motif": "TTTTA",
    "normal": true,
+   "note": "genome parse (TTTAT)13 TTT (rotation of TTTTA that tiles the interval; STRchive 13.6 incl. partial); TTTTA phase 12",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr5;start=10356455;end=10356523"
   },
   "hg38": {
-   "copies": 12,
+   "copies": 13,
    "motif": "TTTTA",
    "normal": true,
+   "note": "genome parse (TTTAT)13 TTT (rotation of TTTTA that tiles the interval; STRchive 13.6 incl. partial); TTTTA phase 12",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr5;start=10356343;end=10356411"
   },
   "t2t": {
-   "copies": 12,
+   "copies": 13,
    "motif": "TTTTA",
    "normal": true,
+   "note": "genome parse (TTTAT)13 TTT (rotation of TTTTA that tiles the interval; STRchive 13.6 incl. partial); TTTTA phase 12",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr5;start=10295525;end=10295593"
   }
  },

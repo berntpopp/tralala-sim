@@ -971,6 +971,39 @@
   "note": "Three ordered segments, each a self-transitioning state; fits prefix/body/suffix grammar directly."
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:29507423",
+     "source": "PubMed"
+    },
+    {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "benign_expanded": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 120,
+        "min": 40
+       },
+       "unit": "TTTTA"
+      }
+     ],
+     "significance": "benign",
+     "src": "(TTTTA)40-120 in 9 healthy subjects (STRchive details, PMID:29507423)"
+    },
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)22 (TTTCA)~1100 (TTTTA)exp: suffix size unknown, TTTCA a single-family point estimate (PMID:29507423)"
+    }
+   }
+  },
   "grammar": {
    "provenance": [
     {

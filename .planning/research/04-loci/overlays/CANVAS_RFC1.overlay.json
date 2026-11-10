@@ -232,17 +232,19 @@
     {
       "path": "motifs.unit_alphabet",
       "action": "add",
-      "value": [
-        "AAAAG",
-        "AAAGG",
-        "AAGGG",
-        "ACAGG",
-        "AGGGC",
-        "AAGAG",
-        "AGAGG",
-        "AAGGC",
-        "AAAGGG"
-      ],
+      "value": {
+        "reference_orientation": [
+          "AAAAG",
+          "AAAGG",
+          "AAGGG",
+          "ACAGG",
+          "AGGGC",
+          "AAGAG",
+          "AGAGG",
+          "AAGGC",
+          "AAAGGG"
+        ]
+      },
       "provenance": [
         {
           "source": "GeneReviews",
@@ -258,6 +260,10 @@
         {
           "source": "PubMed",
           "id": "PMID:37450567"
+        },
+        {
+          "source": "tralala curation",
+          "note": "the list is in reference orientation (AAAAG is the reference-orientation reference motif); explicit key so tools/build_pack.py does not reverse-complement it"
         }
       ]
     },
@@ -677,15 +683,29 @@
     },
     {
       "path": "disease.omim",
-      "action": "confirm",
-      "note": "STRchive also lists 608088 (unverified)",
+      "action": "override",
+      "value": [
+        "614575"
+      ],
       "provenance": [
         {
           "source": "GeneFoundry/mondo",
+          "tool": "mondo_get_disease",
+          "id": "MONDO:0044720",
+          "request_id": "da932cb1efe5",
+          "date": "2026-11-10",
+          "note": "OMIM:614575 exactMatch; OMIM:608088 obo xref only"
+        },
+        {
+          "source": "GeneFoundry/mondo",
           "tool": "mondo_resolve_disease",
-          "id": "OMIM:614575"
+          "id": "OMIM:608088",
+          "request_id": "bb9a8d81d518",
+          "date": "2026-11-10",
+          "note": "match_type xref -> MONDO:0044720"
         }
-      ]
+      ],
+      "reason": "OMIM:608088 is only an obo xref of MONDO:0044720, not an exactMatch; MONDO policy keeps the exactMatch OMIM (614575)"
     },
     {
       "path": "disease.clingen_validity",
@@ -1001,6 +1021,22 @@
         {
           "source": "PubMed",
           "id": "PMID:31194863"
+        }
+      ]
+    },
+    {
+      "path": "motifs.reference_class",
+      "action": "add",
+      "value": "ref_AAAAG",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK564656",
+          "note": "0004"
+        },
+        {
+          "source": "tralala curation",
+          "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments"
         }
       ]
     }

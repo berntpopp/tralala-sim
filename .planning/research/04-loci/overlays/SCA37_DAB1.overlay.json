@@ -238,21 +238,57 @@
   {
    "path": "motifs.allele_classes",
    "action": "add",
-   "value": [
-    {
-     "class": "normal",
-     "structure": "(ATTTT)7-400, no ATTTC; 93% <=30; 3% AT-rich interruptions"
+   "value": {
+    "normal": {
+     "significance": "benign",
+     "structure": "(ATTTT)7-400, no ATTTC; 93% <=30"
     },
-    {
-     "class": "pathogenic_insertion",
-     "structure": "(ATTTT)n(ATTTC)31-75(ATTTT)n, uninterrupted"
+    "pathogenic_insertion": {
+     "orientation": "gene",
+     "significance": "pathogenic",
+     "segments": [
+      {
+       "unit": "ATTTT",
+       "length": {
+        "dist": "uniform",
+        "min": 60,
+        "max": 79
+       }
+      },
+      {
+       "unit": "ATTTC",
+       "length": {
+        "dist": "uniform",
+        "min": 31,
+        "max": 75
+       }
+      },
+      {
+       "unit": "ATTTT",
+       "length": {
+        "dist": "uniform",
+        "min": 58,
+        "max": 90
+       }
+      }
+     ],
+     "src": "[(ATTTT)60-79(ATTTC)31-75(ATTTT)58-90] (ClinVar VCV000430691; GeneReviews NBK541729:0003)"
     }
-   ],
+   },
    "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+     "id": "VCV000430691",
+     "note": "[(ATTTT)60-79(ATTTC)31-75(ATTTT)58-90]"
+    },
     {
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages",
      "id": "NBK541729:0003"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
     }
    ]
   },
@@ -338,6 +374,17 @@
     {
      "source": "inferred",
      "note": "short reads/RP-PCR unreliable (seed detection note)"
+    }
+   ]
+  },
+  {
+   "path": "motifs.reference_class",
+   "action": "add",
+   "value": "normal",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "the normal class is the reference allele: the pack's base segments"
     }
    ]
   }

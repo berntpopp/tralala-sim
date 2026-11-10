@@ -1795,24 +1795,41 @@
    ]
   },
   "omim": {
-   "confirmed_by": [
+   "provenance": [
     {
-     "id": "OMIM:614575",
+     "date": "2026-11-10",
+     "id": "MONDO:0044720",
+     "note": "OMIM:614575 exactMatch; OMIM:608088 obo xref only",
+     "request_id": "da932cb1efe5",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_get_disease"
+    },
+    {
+     "date": "2026-11-10",
+     "id": "OMIM:608088",
+     "note": "match_type xref -> MONDO:0044720",
+     "request_id": "bb9a8d81d518",
      "source": "GeneFoundry/mondo",
      "tool": "mondo_resolve_disease"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "omim",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   "reason": "OMIM:608088 is only an obo xref of MONDO:0044720, not an exactMatch; MONDO policy keeps the exactMatch OMIM (614575)",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "omim",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": [
+     "614575",
+     "608088"
+    ]
    },
    "value": [
-    "614575",
-    "608088"
+    "614575"
    ]
   },
   "orphanet": {
@@ -2913,6 +2930,20 @@
    },
    "value": 11
   },
+  "reference_class": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": "0004",
+     "source": "GeneReviews"
+    },
+    {
+     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
+     "source": "tralala curation"
+    }
+   ],
+   "value": "ref_AAAAG"
+  },
   "reference_motif_reference_orientation": {
    "confirmed_by": [
     {
@@ -2950,19 +2981,25 @@
     {
      "id": "PMID:37450567",
      "source": "PubMed"
+    },
+    {
+     "note": "the list is in reference orientation (AAAAG is the reference-orientation reference motif); explicit key so tools/build_pack.py does not reverse-complement it",
+     "source": "tralala curation"
     }
    ],
-   "value": [
-    "AAAAG",
-    "AAAGG",
-    "AAGGG",
-    "ACAGG",
-    "AGGGC",
-    "AAGAG",
-    "AGAGG",
-    "AAGGC",
-    "AAAGGG"
-   ]
+   "value": {
+    "reference_orientation": [
+     "AAAAG",
+     "AAAGG",
+     "AAGGG",
+     "ACAGG",
+     "AGGGC",
+     "AAGAG",
+     "AGAGG",
+     "AAGGC",
+     "AAAGGG"
+    ]
+   }
   },
   "unit_length_per_class": {
    "provenance": [

@@ -427,6 +427,41 @@
      "url": "https://api.stripy.org/locus/TNRC6A"
     }
    ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": {
+    "benign_expanded": {
+     "orientation": "gene",
+     "significance": "benign",
+     "segments": [
+      {
+       "unit": "TTTTA",
+       "length": {
+        "dist": "uniform",
+        "min": 40,
+        "max": 120
+       }
+      }
+     ],
+     "src": "(TTTTA)40-120 in 9 healthy subjects (STRchive details, PMID:29507423)"
+    },
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)22 (TTTCA)~1100 (TTTTA)exp: suffix size unknown, TTTCA a single-family point estimate (PMID:29507423)"
+    }
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    }
+   ]
   }
  ],
  "conflicts": [

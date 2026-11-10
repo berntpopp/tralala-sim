@@ -106,12 +106,14 @@
   {
    "path": "motifs.unit_alphabet",
    "action": "add",
-   "value": [
-    "TAAAA",
-    "TGAAA",
-    "TAA",
-    "TCAAA"
-   ],
+   "value": {
+    "reference_orientation": [
+     "TAAAA",
+     "TGAAA",
+     "TAA",
+     "TCAAA"
+    ]
+   },
    "provenance": [
     {
      "source": "this work",
@@ -128,6 +130,10 @@
     {
      "source": "PubMed",
      "id": "PMID:32973343"
+    },
+    {
+     "source": "tralala curation",
+     "note": "explicit reference_orientation key (a bare list is read as gene orientation)"
     }
    ]
   },
@@ -492,6 +498,96 @@
      "url": "https://api.stripy.org/locus/SAMD12"
     }
    ]
+  },
+  {
+   "path": "length_model.count_convention",
+   "action": "add",
+   "value": "total units of the reference tract (TAAAA and the truncated TAA unit); STRchive counts TAAAA only",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units"
+    }
+   ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": {
+    "pathogenic_canonical": {
+     "orientation": "gene",
+     "significance": "pathogenic",
+     "segments": [
+      {
+       "unit": "TTTTA",
+       "length": {
+        "dist": "normal",
+        "mean": 498,
+        "sd": 196
+       }
+      },
+      {
+       "unit": "TTTCA",
+       "length": {
+        "dist": "normal",
+        "mean": 356,
+        "sd": 110
+       }
+      }
+     ],
+     "src": "(TTTTA)exp(TTTCA)exp, TTTTA block first in gene orientation; mean TTTTA 498+-196, TTTCA 356+-110 (PMID:39569876); e.g. (TTTTA)446(TTTCA)149 (PMID:32973343)"
+    },
+    "benign_expanded": {
+     "significance": "benign",
+     "stop": "no length distribution of TTTTA-only expansions reported (draft gap; PMID:38467733 polymorphic)"
+    },
+    "pathogenic_mosaic_block": {
+     "significance": "pathogenic",
+     "stop": "one family, approximate block sizes (TTTTA)~879 (TTTCA)3 (TTTTA)7 (TTTCA)7 (PMID:36740228): no length model"
+    },
+    "pathogenic_tttga": {
+     "significance": "pathogenic",
+     "stop": "TTTGA interruption positions and frequency not reported (PMID:41219789)"
+    },
+    "second_configuration": {
+     "significance": "pathogenic",
+     "stop": "sequence not reported (PMID:29507423, PMID:33791773; issue #13)"
+    }
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:39569876"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:32973343"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:36740228"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:38467733"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:33791773"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar; units in gene orientation as published"
+    }
+   ]
   }
  ],
  "conflicts": [
@@ -553,22 +649,25 @@
  },
  "reference_alleles": {
   "hg19": {
-   "copies": 20,
+   "copies": 21,
    "motif": "TAAAA",
    "normal": true,
-   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr8;start=119379051;end=119379157"
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr8;start=119379051;end=119379157",
+   "note": "21 = (TAAAA)13 TAA (TAAAA)7: all units (STRchive 21.6 includes the 3-bp partial unit); TAAAA-only count 20"
   },
   "hg38": {
-   "copies": 20,
+   "copies": 21,
    "motif": "TAAAA",
    "normal": true,
-   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr8;start=118366812;end=118366918"
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr8;start=118366812;end=118366918",
+   "note": "21 = (TAAAA)13 TAA (TAAAA)7: all units (STRchive 21.6 includes the 3-bp partial unit); TAAAA-only count 20"
   },
   "t2t": {
-   "copies": 20,
+   "copies": 21,
    "motif": "TAAAA",
    "normal": true,
-   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr8;start=119495247;end=119495353"
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr8;start=119495247;end=119495353",
+   "note": "21 = (TAAAA)13 TAA (TAAAA)7: all units (STRchive 21.6 includes the 3-bp partial unit); TAAAA-only count 20"
   }
  },
  "gaps": [

@@ -1131,21 +1131,57 @@
   "allele_classes": {
    "provenance": [
     {
+     "id": "VCV000430691",
+     "note": "[(ATTTT)60-79(ATTTC)31-75(ATTTT)58-90]",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)"
+    },
+    {
      "id": "NBK541729:0003",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
-    }
-   ],
-   "value": [
-    {
-     "class": "normal",
-     "structure": "(ATTTT)7-400, no ATTTC; 93% <=30; 3% AT-rich interruptions"
     },
     {
-     "class": "pathogenic_insertion",
-     "structure": "(ATTTT)n(ATTTC)31-75(ATTTT)n, uninterrupted"
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
     }
-   ]
+   ],
+   "value": {
+    "normal": {
+     "significance": "benign",
+     "structure": "(ATTTT)7-400, no ATTTC; 93% <=30"
+    },
+    "pathogenic_insertion": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 79,
+        "min": 60
+       },
+       "unit": "ATTTT"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 75,
+        "min": 31
+       },
+       "unit": "ATTTC"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 90,
+        "min": 58
+       },
+       "unit": "ATTTT"
+      }
+     ],
+     "significance": "pathogenic",
+     "src": "[(ATTTT)60-79(ATTTC)31-75(ATTTT)58-90] (ClinVar VCV000430691; GeneReviews NBK541729:0003)"
+    }
+   }
   },
   "grammar": {
    "provenance": [
@@ -1263,6 +1299,15 @@
     "url": "https://strchive.org/loci/SCA37_DAB1"
    },
    "value": 0.0
+  },
+  "reference_class": {
+   "provenance": [
+    {
+     "note": "the normal class is the reference allele: the pack's base segments",
+     "source": "tralala curation"
+    }
+   ],
+   "value": "normal"
   },
   "reference_motif_reference_orientation": {
    "provenance": {

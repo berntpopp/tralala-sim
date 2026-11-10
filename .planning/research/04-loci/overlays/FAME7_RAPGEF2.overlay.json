@@ -424,6 +424,30 @@
      "url": "https://api.stripy.org/locus/RAPGEF2"
     }
    ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": {
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)exp (TTTCA)exp (TTTTA)n: only TTTCA 60-2200 is reported; the TTTTA block sizes are not (PMID:29507423, PMID:30351492)"
+    }
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:30351492"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    }
+   ]
   }
  ],
  "conflicts": [],

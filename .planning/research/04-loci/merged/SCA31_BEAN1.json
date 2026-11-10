@@ -1169,22 +1169,22 @@
      "field": "details",
      "file": "data/STRchive-loci.json",
      "source": "STRchive"
+    },
+    {
+     "note": "structured from the free-text class list",
+     "source": "tralala curation"
     }
    ],
-   "value": [
-    {
-     "class": "no_insertion",
-     "structure": "(TAAAA)n reference"
+   "value": {
+    "benign_insertion": {
+     "significance": "benign",
+     "stop": "1.5-2.0 kb insertion lacking (TGGAA)n: composition not reported (issue #13)"
     },
-    {
-     "class": "benign_insertion",
-     "structure": "1.5-2.0 kb insertion lacking (TGGAA)n"
-    },
-    {
-     "class": "pathogenic_insertion",
-     "structure": "2.5-3.8 kb insertion with (TGGAA)110-760"
+    "pathogenic_insertion": {
+     "significance": "pathogenic",
+     "stop": "2.5-3.8 kb insertion with (TGGAA)110-760: block order and per-block lengths not reported (issue #13)"
     }
-   ]
+   }
   },
   "grammar": {
    "provenance": [

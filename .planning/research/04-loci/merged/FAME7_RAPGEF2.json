@@ -937,6 +937,28 @@
   "note": "Three ordered segments; the 5' TTTTA segment carries a fixed-position TATTA interruption from the reference."
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:29507423",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:30351492",
+     "source": "PubMed"
+    },
+    {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)exp (TTTCA)exp (TTTTA)n: only TTTCA 60-2200 is reported; the TTTTA block sizes are not (PMID:29507423, PMID:30351492)"
+    }
+   }
+  },
   "grammar": {
    "provenance": [
     {

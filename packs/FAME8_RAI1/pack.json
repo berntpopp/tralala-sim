@@ -1,0 +1,709 @@
+{
+ "allele_classes": [
+  {
+   "id": "pathogenic",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "TTTTA"
+      ],
+      "start": {
+       "TTTTA": 1.0
+      },
+      "transitions": {
+       "TTTTA": {
+        "TTTTA": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 773,
+      "min": 278
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "TTTCA"
+      ],
+      "start": {
+       "TTTCA": 1.0
+      },
+      "transitions": {
+       "TTTCA": {
+        "TTTCA": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 334,
+      "min": 9
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus FAME8_RAI1 at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr17",
+   "end": 17711771,
+   "reference_allele": {
+    "copies": 21,
+    "normal": true,
+    "structure": "(TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8"
+   },
+   "start0": 17711673
+  },
+  "hg38": {
+   "chrom": "chr17",
+   "end": 17808457,
+   "reference_allele": {
+    "copies": 21,
+    "normal": true,
+    "structure": "(TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8"
+   },
+   "start0": 17808359
+  },
+  "t2t": {
+   "chrom": "chr17",
+   "end": 17755050,
+   "reference_allele": {
+    "copies": 19,
+    "normal": true,
+    "structure": "(TTTTA)3 TA (TTTTA)2 TTA (TTTTA)6 TTA (TTTTA)5"
+   },
+   "start0": 17754962
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "total units of the reference tract (TTTTA and the truncated TA/TTA units); STRchive counts TTTTA only; allele classes replace ['body', 'body2'] with their own units",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "name": "Familial adult myoclonic epilepsy type 8"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "FAME8_RAI1",
+ "identity": {
+  "gene": "RAI1",
+  "hgnc_id": "HGNC:9834",
+  "mane_select": "ENST00000353383",
+  "refseq_select": "NM_030665.4",
+  "region_type": "intron",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "PMID:37994247",
+    "source": "PubMed"
+   },
+   {
+    "note": "structured from motifs.grammar; the expanded TTTTA block is modelled pure",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation gene",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/builds/hg19": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "note": "18 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr17;start=17711672;end=17711774"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr17:17711672-17711774 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 17711672-17711774 to whole TTTTA units 17711673-17711771; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr17;start=17711673;end=17711771"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8 in reference orientation; copies = all units",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr17;start=17711673;end=17711771"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/FAME8_RAI1.overlay.json",
+    "note": "draft copies 21",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "note": "18 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr17;start=17808358;end=17808460"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr17:17808358-17808460 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 17808358-17808460 to whole TTTTA units 17808359-17808457; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr17;start=17808359;end=17808457"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8 in reference orientation; copies = all units",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr17;start=17808359;end=17808457"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/FAME8_RAI1.overlay.json",
+    "note": "draft copies 21",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "note": "16 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr17;start=17754961;end=17755053"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr17:17754961-17755053 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 17754961-17755053 to whole TTTTA units 17754962-17755050; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr17;start=17754962;end=17755050"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)6 TTA (TTTTA)5 in reference orientation; copies = all units",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr17;start=17754962;end=17755050"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/FAME8_RAI1.overlay.json",
+    "note": "draft copies 19",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr17 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units",
+    "source": "tralala curation"
+   },
+   {
+    "note": "reference copies count total units",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:9834",
+    "request_id": "f758439028e7",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:9834",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:9834",
+    "request_id": "f758439028e7",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/identity/region_type": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "Intron 4/5 of MANE (hg38 chr17:17803850-17809389)",
+    "source": "Ensembl REST"
+   },
+   {
+    "note": "mapped from location_in_gene 'Intron 4'",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "every segment id: the total units of the allele",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/note": [
+   {
+    "note": "draft ranges {'pathogenic_max': 334, 'pathogenic_min': 9} count motif-specific units (TTTTA or ['TTTCA']); a band list over the total of ['body', 'body2'] cannot express them",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "source": "STRipy API",
+    "url": "https://api.stripy.org/locus/RAI1"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AD -> monoallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/FAME8_RAI1.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "note": "reference = gene orientation; TA/TTA are truncated reference units.",
+    "source": "this work"
+   },
+   {
+    "id": "PMID:37994247",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:41874439",
+    "source": "PubMed"
+   },
+   {
+    "note": "reference = gene orientation; TA/TTA are truncated reference units.",
+    "source": "this work"
+   },
+   {
+    "id": "PMID:37994247",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:41874439",
+    "source": "PubMed"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8; hg38 (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)5 TTA (TTTTA)8; t2t (TTTTA)3 TA (TTTTA)2 TTA (TTTTA)6 TTA (TTTTA)5",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr17;start=17711673;end=17711771"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr17;start=17808359;end=17808457"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr17;start=17754962;end=17755050"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "no normal range in the draft: uniform over the reference alleles' copies [19, 21, 21]",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: placeholder length model (issue #10); upgrade: population length distribution",
+    "source": "tralala design"
+   }
+  ],
+  "/segments/1": [
+   {
+    "note": "empty placeholder; allele classes with 2 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME8_RAI1"
+   },
+   {
+    "note": "reference orientation; gene orientation TTTTA",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "reference = gene orientation; TA/TTA are truncated reference units.",
+    "source": "this work"
+   },
+   {
+    "id": "PMID:37994247",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:41874439",
+    "source": "PubMed"
+   },
+   {
+    "note": "reference = gene orientation; TA/TTA are truncated reference units.",
+    "source": "this work"
+   },
+   {
+    "id": "PMID:37994247",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:41874439",
+    "source": "PubMed"
+   }
+  ]
+ },
+ "ranges": {
+  "counted_segments": [
+   "body",
+   "body2"
+  ],
+  "note": "motif-gated: classify by allele class label (allele_classes[].label); no length bands",
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "motif_replacement",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "TTTTA"
+    ],
+    "start": {
+     "TTTTA": 1.0
+    },
+    "transitions": {
+     "TA": {
+      "TTTTA": 1.0
+     },
+     "TTA": {
+      "TTTTA": 1.0
+     },
+     "TTTTA": {
+      "TA": 0.061224489795918366,
+      "TTA": 0.12244897959183673,
+      "TTTTA": 0.8163265306122449
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 21,
+    "min": 19
+   }
+  },
+  {
+   "id": "body2",
+   "kind": "fixed",
+   "sequence": ""
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "TA": "TA",
+  "TTA": "TTA",
+  "TTTCA": "TTTCA",
+  "TTTTA": "TTTTA"
+ },
+ "version": "0.1.0"
+}

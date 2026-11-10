@@ -952,6 +952,28 @@
   "note": "Two ordered segments; simplest member of the family."
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:31539032",
+     "source": "PubMed"
+    },
+    {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "benign_expanded": {
+     "significance": "benign",
+     "stop": "lengths not reported (4/1116 Thai controls, PMID:31539032)"
+    },
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)exp (TTTCA)~1000: TTTTA block size and segment order not reported; one family (PMID:31539032)"
+    }
+   }
+  },
   "grammar": {
    "provenance": [
     {

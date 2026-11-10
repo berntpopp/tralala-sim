@@ -431,6 +431,30 @@
      "url": "https://api.stripy.org/locus/STARD7"
     }
    ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": {
+    "benign_expanded": {
+     "significance": "benign",
+     "stop": "(ATTTT)n lengths not reported (PMID:31664034)"
+    },
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(ATTTT)exp [N] (ATTTC)exp: the linker [N] sequence is unknown (RP-PCR inference only, PMID:31664034; issue #13)"
+    }
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664034"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    }
+   ]
   }
  ],
  "conflicts": [

@@ -1756,27 +1756,52 @@
      "id": "NBK599589:0001",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "structured from the free-text class list; pathogenic_pure length from length_model ranges",
+     "source": "tralala curation"
     }
    ],
-   "value": [
-    {
-     "class": "normal",
+   "value": {
+    "benign_hexamer": {
+     "significance": "benign",
+     "stop": "(GAAGGA)n expansion length not reported (equal frequency in patients and controls, Mohren 2024)"
+    },
+    "interrupted": {
+     "significance": "uncertain",
+     "stop": "GCA/GAG/complex interruption positions and frequencies not quantified (draft gap)"
+    },
+    "normal": {
+     "significance": "benign",
      "structure": "(GAA)6-249 (reference GRCh38 50, CHM13 81)"
     },
-    {
-     "class": "pathogenic_pure",
-     "structure": "(GAA)>=250 pure"
-    },
-    {
-     "class": "benign_hexamer",
-     "note": "equal frequency in patients and controls (Mohren 2024)",
-     "structure": "(GAAGGA)n expansion"
-    },
-    {
-     "class": "interrupted",
-     "structure": "(GAA)n with GCA/GAG/complex interruptions incl. somatic mosaic interruptions (mDRILS)"
+    "pathogenic_pure": {
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 937,
+        "min": 250
+       },
+       "unit": "GAA"
+      }
+     ],
+     "significance": {
+      "by_length": [
+       {
+        "label": "pathogenic_reduced_penetrance",
+        "max": 300,
+        "min": 250
+       },
+       {
+        "label": "pathogenic",
+        "min": 301
+       }
+      ]
+     },
+     "src": "(GAA)>=250 pure; 250-300 likely pathogenic with reduced penetrance, >300 pathogenic (GeneReviews NBK599589); 937 = STRchive pathogenic_max"
     }
-   ]
+   }
   },
   "benign_motif_gene_orientation": {
    "provenance": {
@@ -1889,6 +1914,15 @@
     "url": "https://strchive.org/loci/SCA27B_FGF14"
    },
    "value": 50.3
+  },
+  "reference_class": {
+   "provenance": [
+    {
+     "note": "the normal class is the reference allele: the pack's base segments",
+     "source": "tralala curation"
+    }
+   ],
+   "value": "normal"
   },
   "reference_motif_reference_orientation": {
    "provenance": {

@@ -63,7 +63,11 @@ INTERRUPTED_STR := CHNG3_MIR7-2 DM1_DMPK DRPLA_ATN1 FRAXE_AFF2 FRAXG_BCLAF3 FRDA
 # Batch 3 (polyalanine, GCN codon alphabet); ALS_NIPA1 has a reverse hg19 build (inverted segment).
 POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II HFG_HOXA13-III HPE5_ZIC2 \
 	HSAN-VIII_PRDM12 OPMD_PABPN1 PRTS_ARX SPD1_HOXD13 TOF_TBX1 VACTERLX_ZIC3 XLID_SOX3
-GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA)
+# Batch 4 (motif_replacement: reference allele + allele classes, tools/pack_classes.py).
+# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id), FAME2_STARD7, FAME4_YEATS2, FAME7_RAPGEF2 and
+# SCA31_BEAN1 (no buildable allele class: block sizes or insertion sequence unreported, #13).
+MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME3_MARCHF6 FAME6_TNRC6A FAME8_RAI1 SCA27B_FGF14 SCA37_DAB1
+GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA) $(MOTIF_REPLACEMENT)
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
 need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
 

@@ -399,6 +399,30 @@
      "url": "https://api.stripy.org/locus/YEATS2"
     }
    ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": {
+    "benign_expanded": {
+     "significance": "benign",
+     "stop": "lengths not reported (4/1116 Thai controls, PMID:31539032)"
+    },
+    "pathogenic": {
+     "significance": "pathogenic",
+     "stop": "(TTTTA)exp (TTTCA)~1000: TTTTA block size and segment order not reported; one family (PMID:31539032)"
+    }
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31539032"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    }
+   ]
   }
  ],
  "conflicts": [],

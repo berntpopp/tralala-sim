@@ -237,25 +237,46 @@
   {
    "path": "motifs.allele_classes",
    "action": "add",
-   "value": [
-    {
-     "class": "normal",
+   "value": {
+    "normal": {
+     "significance": "benign",
      "structure": "(GAA)6-249 (reference GRCh38 50, CHM13 81)"
     },
-    {
-     "class": "pathogenic_pure",
-     "structure": "(GAA)>=250 pure"
+    "pathogenic_pure": {
+     "significance": {
+      "by_length": [
+       {
+        "label": "pathogenic_reduced_penetrance",
+        "min": 250,
+        "max": 300
+       },
+       {
+        "label": "pathogenic",
+        "min": 301
+       }
+      ]
+     },
+     "segments": [
+      {
+       "unit": "GAA",
+       "length": {
+        "dist": "uniform",
+        "min": 250,
+        "max": 937
+       }
+      }
+     ],
+     "src": "(GAA)>=250 pure; 250-300 likely pathogenic with reduced penetrance, >300 pathogenic (GeneReviews NBK599589); 937 = STRchive pathogenic_max"
     },
-    {
-     "class": "benign_hexamer",
-     "structure": "(GAAGGA)n expansion",
-     "note": "equal frequency in patients and controls (Mohren 2024)"
+    "benign_hexamer": {
+     "significance": "benign",
+     "stop": "(GAAGGA)n expansion length not reported (equal frequency in patients and controls, Mohren 2024)"
     },
-    {
-     "class": "interrupted",
-     "structure": "(GAA)n with GCA/GAG/complex interruptions incl. somatic mosaic interruptions (mDRILS)"
+    "interrupted": {
+     "significance": "uncertain",
+     "stop": "GCA/GAG/complex interruption positions and frequencies not quantified (draft gap)"
     }
-   ],
+   },
    "provenance": [
     {
      "source": "PubMed",
@@ -269,6 +290,10 @@
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages",
      "id": "NBK599589:0001"
+    },
+    {
+     "source": "tralala curation",
+     "note": "structured from the free-text class list; pathogenic_pure length from length_model ranges"
     }
    ]
   },
@@ -337,6 +362,17 @@
     {
      "source": "inferred",
      "note": "generic; short reads cannot size beyond ~50 triplets (GeneReviews)"
+    }
+   ]
+  },
+  {
+   "path": "motifs.reference_class",
+   "action": "add",
+   "value": "normal",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "the normal class is the reference allele: the pack's base segments"
     }
    ]
   }
