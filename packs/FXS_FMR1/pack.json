@@ -1,4 +1,376 @@
 {
+ "allele_classes": [
+  {
+   "id": "one_AGG",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 33,
+      "min": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "three_AGG",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body6",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body7",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 11,
+      "min": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "two_AGG",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 10,
+      "min": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 22,
+      "min": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "zero_AGG",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 44,
+      "min": 5
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus FXS_FMR1 at commit 84a798a3; re-structured by tralala"
  ],
@@ -35,7 +407,7 @@
   }
  },
  "chrom_class": "X",
- "count_convention": "total units CGG+AGG (clinical labs count all triplets incl. interruptions)",
+ "count_convention": "total units CGG+AGG (clinical labs count all triplets incl. interruptions); allele classes replace ['body', 'body2', 'body3', 'body4', 'body5', 'body6', 'body7'] with their own units",
  "diseases": [
   {
    "association": "mendelian",
@@ -71,6 +443,202 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body3 takes the remaining length, uniform 1-33, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
+  "/allele_classes/1": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body7 takes the remaining length, uniform 1-11, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
+  "/allele_classes/2": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body5 takes the remaining length, uniform 1-22, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/2/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
+  "/allele_classes/3": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body takes the remaining length, uniform 5-44, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/3/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
   "/builds/hg19": [
    {
     "note": "(CGG)10 AGG (CGG)9",
@@ -810,8 +1378,8 @@
   ],
   "/ranges/counted_segments": [
    {
-    "note": "single repeat segment",
-    "source": "tralala design"
+    "note": "every segment id: the bands count the total units of the allele, every class",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/zygosity_rule": [
@@ -940,6 +1508,42 @@
     "source": "tralala design"
    }
   ],
+  "/segments/1": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/2": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/3": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/4": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/5": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/6": [
+   {
+    "note": "empty placeholder; allele classes with 7 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
   "/unit_orientation": [
    {
     "note": "units in reference orientation, verified against the genome",
@@ -1004,7 +1608,13 @@
    }
   ],
   "counted_segments": [
-   "body"
+   "body",
+   "body2",
+   "body3",
+   "body4",
+   "body5",
+   "body6",
+   "body7"
   ],
   "zygosity_rule": "monoallelic"
  },
@@ -1036,6 +1646,36 @@
     "max": 44,
     "min": 5
    }
+  },
+  {
+   "id": "body2",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body3",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body4",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body5",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body6",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body7",
+   "kind": "fixed",
+   "sequence": ""
   }
  ],
  "unit_orientation": "reference",
