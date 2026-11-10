@@ -1,0 +1,29 @@
+# PBSIM3 single pass with a HiFi-like ERRHMM model (config-schema §3, research 03 §3.3).
+# Depth is per record, so one haplotype per call. Not run in CI (needs pbsim).
+# ponytail: PBSIM3 writes .fq.gz/.maf.gz, which tralala v0.1 refuses (no gzip); upgrade: flate2.
+id          = "pbsim3_hifi"
+platform    = "pacbio"
+kind        = "command"
+executable  = "pbsim"
+version_cmd = ["--version"]
+args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
+        "--genome", "{input}", "--depth", "{coverage}", "--length-mean", "{param.length_mean}",
+        "--length-sd", "{param.length_sd}", "--seed", "{seed}", "--prefix", "{prefix}"]
+quantity    = ["coverage"]
+params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000" }
+timeout_s   = 0
+
+[seed]
+mode        = "flag"
+min         = 1
+max         = 2147483647   # atoi -> unsigned int (pbsim.cpp:417)
+determinism = "exact"      # single-threaded libc rand(); libc-specific
+thread_sensitive = false
+
+[outputs]
+reads  = ["{prefix}*.fq.gz"]
+format = "fastq"
+truth  = "{prefix}*.maf.gz"
+
+[origin]
+kind = "maf"   # per-read reference start/strand from MAF 's' lines

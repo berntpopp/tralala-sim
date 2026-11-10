@@ -1,0 +1,140 @@
+{
+ "attribution": [
+  "synthetic fixture; no external data"
+ ],
+ "builds": {
+  "toy": {
+   "chrom": "chrT",
+   "end": 2060,
+   "reference_allele": {
+    "copies": 10,
+    "normal": true,
+    "structure": "(AAG)10 GTACGT (TTCC)6",
+    "tiles_cleanly": true
+   },
+   "start0": 2000
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "AAG units of segment 'aag'",
+ "flank_bp": 500,
+ "id": "TOY_STR",
+ "identity": {
+  "gene": "TOY",
+  "region_type": "synthetic",
+  "strand": "+"
+ },
+ "licence": "CC0-1.0",
+ "provenance": {
+  "/builds/toy": [
+   {
+    "file": "fixtures/toy/make_toy_ref.py",
+    "note": "locus inserted at [2000, 2060) of the LCG reference",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/identity": [
+   {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/ranges": [
+   {
+    "note": "made-up bands for tests",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/segments": [
+   {
+    "note": "pure STR, fixed interruption, second repeat",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/units": [
+   {
+    "source": "synthetic fixture"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 20,
+    "min": 0
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 21
+   }
+  ],
+  "counted_segments": [
+   "aag"
+  ],
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "pure_str",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "AAG"
+    ],
+    "start": {
+     "AAG": 1.0
+    },
+    "transitions": {
+     "AAG": {
+      "AAG": 1.0
+     }
+    }
+   },
+   "id": "aag",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 20,
+    "min": 5
+   }
+  },
+  {
+   "id": "spacer",
+   "kind": "fixed",
+   "sequence": "GTACGT"
+  },
+  {
+   "chain": {
+    "end_states": [
+     "TTCC"
+    ],
+    "start": {
+     "TTCC": 1.0
+    },
+    "transitions": {
+     "TTCC": {
+      "TTCC": 1.0
+     }
+    }
+   },
+   "id": "ttcc",
+   "kind": "repeat",
+   "length": {
+    "kind": "fixed",
+    "value": 6
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "AAG": "AAG",
+  "TTCC": "TTCC"
+ },
+ "version": "0.1.0"
+}
