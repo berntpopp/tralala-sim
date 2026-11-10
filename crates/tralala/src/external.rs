@@ -4,21 +4,22 @@
 //! data) and spawned without a shell. One job runs in its own empty directory.
 
 use std::collections::BTreeMap;
-use std::fs::{self, File};
-use std::io::{Read, Seek, SeekFrom};
+use std::fs;
+use std::io::Read;
 
 use flate2::read::MultiGzDecoder;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
 
 use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, Quantity, ReadSimulator,
-    SimReads, placeholders,
+    SimReads,
 };
 use tralala_core::{Error, Result};
 
 use crate::io::{read_fastq, write_fasta};
+
+mod cmd;
+pub(crate) use cmd::Cmd;
 
 type Origin = Option<(u64, u64, char)>;
 
@@ -54,17 +55,16 @@ impl CommandAdapter {
         }
     }
 
-    fn executable(&self) -> PathBuf {
-        self.resolve(self.def.executable.as_deref().unwrap_or_default())
+    fn cmd(&self) -> Cmd<'_> {
+        Cmd {
+            dir: &self.adapter_dir,
+            timeout_s: self.def.timeout_s,
+        }
     }
 
-    /// A relative path containing `/` resolves against the adapter directory; a bare name uses PATH.
-    fn resolve(&self, exe: &str) -> PathBuf {
-        if exe.contains('/') && Path::new(exe).is_relative() {
-            self.adapter_dir.join(exe)
-        } else {
-            PathBuf::from(exe)
-        }
+    fn executable(&self) -> PathBuf {
+        self.cmd()
+            .resolve(self.def.executable.as_deref().unwrap_or_default())
     }
 
     /// Placeholder values for one job; unset quantities are simply absent.
@@ -132,53 +132,11 @@ impl CommandAdapter {
         token: &str,
         values: &BTreeMap<String, String>,
     ) -> Result<Option<String>> {
-        let mut out = token.to_string();
-        for name in placeholders(token).map_err(|e| self.err(e))? {
-            let Some(v) = values.get(name) else {
-                return Ok(None);
-            };
-            out = out.replace(&format!("{{{name}}}"), v);
-        }
-        Ok(Some(out))
+        Cmd::render_token(token, values).map_err(|e| self.err(e))
     }
 
-    /// Run one command in `out_dir`; its output goes to `{log}.stdout.log` / `{log}.stderr.log`.
     fn run(&self, argv: &[String], out_dir: &Path, log: &str) -> Result<()> {
-        let io = |e: std::io::Error| self.err(format!("{}: {e}", argv[0]));
-        let stderr_path = out_dir.join(format!("{log}.stderr.log"));
-        let mut child = Command::new(&argv[0])
-            .args(&argv[1..])
-            .current_dir(out_dir)
-            .stdin(Stdio::null())
-            .stdout(File::create(out_dir.join(format!("{log}.stdout.log"))).map_err(io)?)
-            .stderr(File::create(&stderr_path).map_err(io)?)
-            .spawn()
-            .map_err(io)?;
-        let status = if self.def.timeout_s > 0 {
-            // ponytail: poll try_wait every 50 ms; upgrade: a wait-with-timeout crate if it matters.
-            let deadline = Instant::now() + Duration::from_secs(self.def.timeout_s);
-            loop {
-                if let Some(s) = child.try_wait().map_err(io)? {
-                    break s;
-                }
-                if Instant::now() >= deadline {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return Err(self.err(format!("timed out after {} s", self.def.timeout_s)));
-                }
-                std::thread::sleep(Duration::from_millis(50));
-            }
-        } else {
-            child.wait().map_err(io)?
-        };
-        if status.success() {
-            return Ok(());
-        }
-        Err(self.err(format!(
-            "{}: {status}; stderr tail: {}",
-            argv[0],
-            tail(&stderr_path, 2000)
-        )))
+        self.cmd().run(argv, out_dir, log).map_err(|e| self.err(e))
     }
 
     /// First non-empty output line of `version_cmd`. An empty `version_cmd` declares that the
@@ -187,28 +145,11 @@ impl CommandAdapter {
         if self.def.version_cmd.is_empty() {
             return Ok("unknown".into());
         }
-        let out = Command::new(self.executable())
-            .args(&self.def.version_cmd)
-            .stdin(Stdio::null())
-            .output()
-            .map_err(|e| self.err(format!("version probe: {e}")))?;
-        let text = String::from_utf8_lossy(if out.stdout.is_empty() {
-            &out.stderr
-        } else {
-            &out.stdout
+        Cmd::version(&self.executable(), &self.def.version_cmd, None).map_err(|e| {
+            self.err(format!(
+                "{e}; set version_cmd = [] if the tool has no version flag"
+            ))
         })
-        .into_owned();
-        let line = text.lines().map(str::trim).find(|l| !l.is_empty());
-        match line {
-            Some(l) if out.status.success() => Ok(l.to_string()),
-            _ => Err(self.err(format!(
-                "version probe {:?} failed ({}): {}; set version_cmd = [] if the tool has no \
-                 version flag",
-                self.def.version_cmd,
-                out.status,
-                line.unwrap_or("no output")
-            ))),
-        }
     }
 
     /// Files matching a rendered output pattern, sorted.
@@ -339,12 +280,10 @@ impl ReadSimulator for CommandAdapter {
         self.run(&argv, &out_dir, "tralala")?;
         let mut post_argv = Vec::with_capacity(self.def.post.len());
         for (i, cmd) in self.def.post.iter().enumerate() {
-            let mut a = vec![self.resolve(&cmd[0]).to_string_lossy().into_owned()];
-            for token in &cmd[1..] {
-                a.push(self.render_token(token, &values)?.ok_or_else(|| {
-                    self.err(format!("post[{i}]: placeholder in {token:?} is unset"))
-                })?);
-            }
+            let a = self
+                .cmd()
+                .render_all(cmd, &values, &format!("post[{i}]"))
+                .map_err(|e| self.err(e))?;
             self.run(&a, &out_dir, &format!("tralala.post{i}"))?;
             post_argv.push(a);
         }
@@ -432,18 +371,6 @@ pub(crate) fn tool_quantity(
         Quantity::Coverage(c) => return Err(format!("invalid coverage {c}")),
     };
     Ok((passed, Some(bases)))
-}
-
-/// Last `max` bytes of a file, lossy UTF-8, trimmed.
-fn tail(path: &Path, max: u64) -> String {
-    let Ok(mut f) = File::open(path) else {
-        return String::new();
-    };
-    let len = f.metadata().map_or(0, |m| m.len());
-    let _ = f.seek(SeekFrom::Start(len.saturating_sub(max)));
-    let mut buf = Vec::new();
-    let _ = f.read_to_end(&mut buf);
-    String::from_utf8_lossy(&buf).trim().to_string()
 }
 
 /// `*` matches any run of characters (including none); everything else is literal.
