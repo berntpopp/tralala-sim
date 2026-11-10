@@ -70,6 +70,8 @@ MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME3_MARCHF6 FAME8_RAI1 SCA27B_FG
 # Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
 # Not built: EPM_CSNK1E and OPDM_TBC1D7 (#14), XDP_TAF1 (#13), MODY8_CEL (#15), MRUPAV_PLIN4 (#16), CPUM_TYMS (no MONDO/OMIM).
 SEGMENTED := CCD_RUNX2 CJD_PRNP DBQD2_XYLT1 DM2_CNBP EPM1_CSTB RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
+# Hand-made packs the smoke can parse (ADTKD_MUC1 and HD_HTT are covered by their own tests).
+HANDMADE_SMOKE := REGION_ARX
 GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA) $(MOTIF_REPLACEMENT) $(SEGMENTED)
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
 need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
@@ -87,7 +89,7 @@ smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with 
 	$(need-genomes)
 	cargo build --release --locked
 	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES) \
-		$(foreach id,$(GENERATED),packs/$(id)/pack.json)
+		$(foreach id,$(GENERATED) $(HANDMADE_SMOKE),packs/$(id)/pack.json)
 
 image: ## Build the container image
 	docker build -t $(IMAGE):$(VERSION) .
