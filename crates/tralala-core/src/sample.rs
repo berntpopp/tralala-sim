@@ -221,6 +221,27 @@ fn resolve_one(
                 .collect::<Vec<_>>()
         };
         let inst = match seg {
+            Segment::Fixed {
+                sequence,
+                unit_bp: Some(k),
+                ..
+            } if *k > 0 => SegmentInstance {
+                id: id.clone(),
+                repeat: false,
+                // validate() checks that k divides the length; DNA is ASCII, so the chunks are whole
+                units: sequence
+                    .as_bytes()
+                    .chunks(*k as usize)
+                    .map(|c| {
+                        let unit = String::from_utf8_lossy(c).into_owned();
+                        UnitInstance {
+                            symbol: unit.clone(),
+                            sequence: unit,
+                            variant: None,
+                        }
+                    })
+                    .collect(),
+            },
             Segment::Fixed { sequence, .. } => SegmentInstance {
                 id: id.clone(),
                 repeat: false,
@@ -621,6 +642,33 @@ mod tests {
         let mut bad = spec(1);
         bad.class = Some("nope".into());
         assert!(resolve(&pack, &xx(), &[bad], 9).is_err());
+    }
+
+    #[test]
+    fn fixed_unit_bp_splits_into_counted_units() {
+        let mut pack = htt();
+        if let Segment::Fixed { unit_bp, .. } = &mut pack.segments[1] {
+            *unit_bp = Some(3);
+        }
+        let haps = resolve(&pack, &xx(), &[spec(1)], 9).expect("resolve");
+        let syms: Vec<&str> = haps[0].segments[1]
+            .units
+            .iter()
+            .map(|u| u.symbol.as_str())
+            .collect();
+        assert_eq!(
+            syms,
+            ["CAA", "CAG", "CCG", "CCA"],
+            "one unit per 3 bp, symbol = sequence"
+        );
+        assert!(!haps[0].segments[1].repeat);
+        let mut whole = htt();
+        if let Segment::Fixed { unit_bp, .. } = &mut whole.segments[1] {
+            *unit_bp = None;
+        }
+        let one = resolve(&whole, &xx(), &[spec(1)], 9).expect("resolve");
+        assert_eq!(one[0].segments[1].units.len(), 1, "default: one unit");
+        assert_eq!(one[0].segments[1].units[0].symbol, "interruption");
     }
 
     #[test]

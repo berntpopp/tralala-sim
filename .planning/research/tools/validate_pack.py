@@ -56,6 +56,8 @@ def check(pack):
                 err.append(f"builds.{b}: patch outside locus interval")
     reach_all = set()
     for seg in pack["segments"] + [s for ac in pack.get("allele_classes", []) for s in ac["segments"]]:
+        if seg["kind"] == "fixed" and len(seg["sequence"]) % seg.get("unit_bp", 1):
+            err.append(f"segment {seg['id']}: unit_bp {seg['unit_bp']} does not divide the sequence length")
         if seg["kind"] != "repeat":
             continue
         ch, ln = seg["chain"], seg["length"]

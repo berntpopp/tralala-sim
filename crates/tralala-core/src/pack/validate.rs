@@ -378,9 +378,26 @@ fn weight(path: &str, w: f64, allow_zero: bool, r: &mut Report) {
     }
 }
 
+/// `unit_bp` (when given) is > 0 and divides the fixed sequence.
+fn check_unit_bp(path: &str, sequence: &str, unit_bp: Option<u32>, r: &mut Report) {
+    if let Some(k) = unit_bp
+        && (k == 0 || !sequence.len().is_multiple_of(k as usize))
+    {
+        r.errors.push(format!(
+            "{path}/unit_bp: {k} must be > 0 and divide the sequence length {}",
+            sequence.len()
+        ));
+    }
+}
+
 fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
     match seg {
-        Segment::Fixed { sequence, .. } => dna(&format!("{path}/sequence"), sequence, true, r),
+        Segment::Fixed {
+            sequence, unit_bp, ..
+        } => {
+            dna(&format!("{path}/sequence"), sequence, true, r);
+            check_unit_bp(path, sequence, *unit_bp, r);
+        }
         Segment::Choice { options, .. } => {
             for (i, o) in options.iter().enumerate() {
                 dna(
@@ -588,6 +605,22 @@ mod tests {
             &mut r,
         );
         assert_eq!(r.errors.len(), 5, "{:?}", r.errors);
+    }
+
+    #[test]
+    fn fixed_unit_bp_must_divide_the_sequence() {
+        let fixed = |unit_bp| Segment::Fixed {
+            id: "f".into(),
+            sequence: "CAGCAA".into(),
+            unit_bp,
+        };
+        let mut r = Report::default();
+        check_segment("s", &fixed(None), &mut r);
+        check_segment("s", &fixed(Some(3)), &mut r);
+        assert!(r.errors.is_empty(), "{:?}", r.errors);
+        check_segment("s", &fixed(Some(4)), &mut r);
+        check_segment("s", &fixed(Some(0)), &mut r);
+        assert_eq!(r.errors.len(), 2, "{:?}", r.errors);
     }
 
     #[test]

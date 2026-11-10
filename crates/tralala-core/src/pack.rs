@@ -161,6 +161,10 @@ pub enum Segment {
     Fixed {
         id: String,
         sequence: String,
+        /// Split `sequence` into units of this many bp (counted, one map entry each, symbol = the
+        /// unit sequence); absent = the whole sequence is one unit.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        unit_bp: Option<u32>,
     },
     Choice {
         id: String,

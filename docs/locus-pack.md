@@ -7,7 +7,9 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   [`schemas/locus-pack.schema.json`](../schemas/locus-pack.schema.json).
 - **Segments:** a region is an ordered list of `fixed`, `choice` and `repeat` segments. A repeat is a
   Markov chain over a unit alphabet; a pure STR is a one-state self-loop. Allele classes replace
-  segments for motif-replacement and insertion alleles.
+  segments for motif-replacement and insertion alleles. A fixed segment with `unit_bp: k` is split
+  into counted units of k bp (truth lists each with its sequence as symbol), for spacers the count
+  convention includes (e.g. the ATXN3 CAG CAG CAA AAG CAG CAA prefix); without it, it is one unit.
 - **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
   `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`.
