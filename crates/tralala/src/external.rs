@@ -253,6 +253,35 @@ impl CommandAdapter {
         }
     }
 
+    /// R1 and R2 pair by position; counts must match and names agree up to a /1, /2 suffix.
+    fn check_mates(&self, r1: &[FastqRecord], r2: &[FastqRecord]) -> Result<()> {
+        if r2.len() != r1.len() {
+            return Err(self.err("R1 and R2 have different read counts"));
+        }
+        // Mates pair by position; their names must agree up to a /1, /2 suffix.
+        let key = |n: &str| {
+            n.strip_suffix("/1")
+                .or_else(|| n.strip_suffix("/2"))
+                .unwrap_or(n)
+                .to_string()
+        };
+        if let Some((i, (a, b))) = r1
+            .iter()
+            .zip(r2)
+            .enumerate()
+            .find(|(_, (a, b))| key(&a.name) != key(&b.name))
+        {
+            return Err(self.err(format!(
+                "mate {}: R1 {:?} and R2 {:?} differ",
+                i + 1,
+                a.name,
+                b.name
+            )));
+        }
+
+        Ok(())
+    }
+
     /// Fresh `work_dir/{record}` with the haplotype written as `{record}.fa`.
     fn prepare(&self, job: &HaploidJob<'_>) -> Result<(PathBuf, PathBuf)> {
         let r = job.record;
@@ -293,7 +322,9 @@ impl ReadSimulator for CommandAdapter {
             .as_ref()
             .ok_or_else(|| self.err("no [outputs]"))?;
         if outputs.interleaved {
-            return Err(self.err("interleaved output is unsupported in v0.1"));
+            // Every shipped paired-end tool writes R1 and R2 files; tralala pairs mates by order
+            // and checks their names. ponytail: no interleaved reader; upgrade: split by order.
+            return Err(self.err("interleaved output is unsupported; list R1 and R2 files"));
         }
         let tool_version = self.version()?;
         let post_argv = self.render_post(&values)?;
@@ -307,8 +338,8 @@ impl ReadSimulator for CommandAdapter {
             .get(1)
             .map(|p| self.reads(p, &values))
             .transpose()?;
-        if r2.as_ref().is_some_and(|r2| r2.len() != r1.len()) {
-            return Err(self.err("R1 and R2 have different read counts"));
+        if let Some(r2) = &r2 {
+            self.check_mates(&r1, r2)?;
         }
         let mut origins = self.origins(&r1, &values)?;
         let determinism = self

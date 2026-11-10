@@ -650,5 +650,23 @@ fn write_provenance(
     if cfg.run.gzip {
         prov["gzip"] = json!(true); // only when set, so plain runs keep their provenance bytes
     }
+    // Paths under the run's out_dir are recorded relative to it, the root once (issue #38).
+    let root = fs::canonicalize(&cfg.run.out_dir).map_err(ctx(&cfg.run.out_dir))?;
+    relativize(&mut prov, &format!("{}/", root.display()));
+    prov["out_dir"] = json!(root.display().to_string());
     write_json(&dir.join("provenance.json"), &prov)
+}
+
+/// Strip `prefix` (an absolute directory ending in `/`) from every string that starts with it.
+fn relativize(v: &mut Value, prefix: &str) {
+    match v {
+        Value::String(s) => {
+            if let Some(rest) = s.strip_prefix(prefix) {
+                *s = rest.to_string();
+            }
+        }
+        Value::Array(a) => a.iter_mut().for_each(|x| relativize(x, prefix)),
+        Value::Object(o) => o.values_mut().for_each(|x| relativize(x, prefix)),
+        _ => {}
+    }
 }

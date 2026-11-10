@@ -293,3 +293,14 @@ fn native_reads_match_origins() {
     });
     assert!(diffs.count() > 0);
 }
+
+#[test]
+fn seed_bounds_accept_decimal_strings() {
+    let with = |max: &str| FAKE.replace("max = 9", &format!("max = {max}"));
+    assert!(FAKE.contains("max = 9"), "FAKE layout changed");
+    let def = AdapterDef::from_toml(&with("\"18446744073709551615\"")).unwrap();
+    assert_eq!(def.seed.unwrap().max, u64::MAX);
+    assert!(AdapterDef::from_toml(&with("\"18446744073709551616\"")).is_err());
+    assert!(AdapterDef::from_toml(&with("\"ten\"")).is_err());
+    assert!(AdapterDef::from_toml(&with("-1")).is_err());
+}

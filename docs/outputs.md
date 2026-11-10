@@ -9,7 +9,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin), and BAM + `.bai` when a library aligns |
-| `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism |
+| `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 
 ## Sweeps (`[sweep]`)
