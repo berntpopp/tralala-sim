@@ -1,0 +1,269 @@
+//! Tests for adapter definitions, name templates and `NativeBasic`.
+
+use super::native::revcomp;
+use super::*;
+
+fn read_adapter(name: &str) -> &'static str {
+    match name {
+        "native_basic" => include_str!("../../../../adapters/native_basic.toml"),
+        "fake" => include_str!("../../../../adapters/fake.toml"),
+        "reseq2" => include_str!("../../../../adapters/reseq2.toml"),
+        "pbsim3_hifi" => include_str!("../../../../adapters/pbsim3_hifi.toml"),
+        "nanosim" => include_str!("../../../../adapters/nanosim.toml"),
+        _ => unreachable!(),
+    }
+}
+
+#[test]
+fn shipped_adapters_parse() {
+    for name in ["native_basic", "fake", "reseq2", "pbsim3_hifi", "nanosim"] {
+        let def = AdapterDef::from_toml(read_adapter(name)).unwrap();
+        assert_eq!(def.id, name);
+    }
+    let nanosim = AdapterDef::from_toml(read_adapter("nanosim")).unwrap();
+    assert_eq!(nanosim.seed.unwrap().determinism, Determinism::None);
+    let native = AdapterDef::from_toml(read_adapter("native_basic")).unwrap();
+    let nb = NativeBasic::from_def(&native).unwrap();
+    assert_eq!(
+        (nb.read_len, nb.fragment_mean, nb.qual),
+        (150, Some(400), 30)
+    );
+}
+
+const FAKE: &str = r#"
+id = "t"
+platform = "illumina"
+kind = "command"
+executable = "x"
+args = ["--in", "{input}", "--seed", "{seed}", "-p", "{param.opt}"]
+optional_pairs = [["-p", "{param.opt}"]]
+quantity = ["coverage"]
+[seed]
+mode = "flag"
+min = 5
+max = 9
+determinism = "exact"
+[outputs]
+reads = ["{out_dir}/r.fq"]
+format = "fastq"
+[origin]
+kind = "haplotype_only"
+"#;
+
+fn problems(text: &str) -> Vec<String> {
+    match AdapterDef::from_toml(text) {
+        Err(crate::Error::InvalidAdapter { problems, .. }) => problems,
+        other => panic!("expected InvalidAdapter, got {other:?}"),
+    }
+}
+
+#[test]
+fn validation_rejects_bad_templates() {
+    assert!(AdapterDef::from_toml(FAKE).is_ok());
+    let p = problems(&FAKE.replace("{seed}\"", "{sed}\""));
+    assert!(p[0].contains("unknown placeholder {sed}"), "{p:?}");
+    let p = problems(&FAKE.replace("optional_pairs = [[\"-p\", \"{param.opt}\"]]", ""));
+    assert!(p[0].contains("{param.opt} is not in params"), "{p:?}");
+    let p = problems(&FAKE.replace("min = 5", "min = 10"));
+    assert!(p[0].contains("seed.min 10 > seed.max 9"), "{p:?}");
+    assert!(
+        problems(&FAKE.replace(
+            "[seed]\nmode = \"flag\"\nmin = 5\nmax = 9\ndeterminism = \"exact\"\n",
+            ""
+        ))
+        .contains(&"command adapter needs [seed]".to_string())
+    );
+    let p = problems(&FAKE.replace("executable = \"x\"\n", ""));
+    assert!(
+        p.contains(&"command adapter needs executable".to_string()),
+        "{p:?}"
+    );
+    let p = problems(&FAKE.replace(
+        "kind = \"command\"",
+        "kind = \"command\"\nread_len_param = \"l\"",
+    ));
+    assert!(p[0].contains("read_len_param \"l\""), "{p:?}");
+    let p = problems(&FAKE.replace(
+        "kind = \"haplotype_only\"",
+        "kind = \"haplotype_only\"\ndescending_is_reverse = true",
+    ));
+    assert!(p[0].contains("needs kind name_regex"), "{p:?}");
+    let p = problems(&FAKE.replace("haplotype_only", "sam"));
+    assert!(p[0].contains("unsupported"), "{p:?}");
+    let p = problems("id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nexecutable = \"y\"\n");
+    assert_eq!(
+        p,
+        vec!["native adapter must not set executable".to_string()]
+    );
+    // Unknown keys are TOML errors, not silently ignored.
+    assert!(matches!(
+        AdapterDef::from_toml(&format!("bogus = 1\n{FAKE}")),
+        Err(crate::Error::Toml(_))
+    ));
+}
+
+#[test]
+fn map_seed_ranges() {
+    let mut def = AdapterDef::from_toml(FAKE).unwrap();
+    assert_eq!(def.map_seed(0), 5);
+    assert_eq!(def.map_seed(4), 9);
+    assert_eq!(def.map_seed(u64::MAX), 5); // u64::MAX % 5 == 0
+    let s = def.seed.as_mut().unwrap();
+    (s.min, s.max) = (0, u64::MAX);
+    assert_eq!(def.map_seed(u64::MAX), u64::MAX);
+    let s = def.seed.as_mut().unwrap();
+    (s.min, s.max) = (1, u64::MAX);
+    assert_eq!(def.map_seed(u64::MAX), 1); // u64::MAX % u64::MAX == 0
+    assert_eq!(def.map_seed(3), 4);
+    let s = def.seed.as_mut().unwrap();
+    (s.min, s.max) = (7, 7);
+    assert_eq!(def.map_seed(123_456), 7);
+}
+
+fn origin(t: &str, base: u8) -> OriginSpec {
+    OriginSpec {
+        kind: "name_regex".into(),
+        regex: Some(t.into()),
+        coord_base: base,
+        descending_is_reverse: false,
+    }
+}
+
+#[test]
+fn name_templates() {
+    let fake = origin("fake{_}:{start}-{end}:{strand}", 0);
+    assert_eq!(
+        fake.name_origin("fake12:599-639:-"),
+        Ok(Some((599, 639, '-')))
+    );
+    assert!(fake.name_origin("fake1:5-x:+").is_err());
+    assert!(fake.name_origin("other1:5-9:+").is_err());
+    let mut reseq = origin("tll{_}_{_}:{start}:{_}:{end}:{_}", 1);
+    let name = "tll0_17:101:hap_1:250:1:1337:1337";
+    assert_eq!(reseq.name_origin(name), Ok(Some((100, 250, '.'))));
+    assert!(reseq.name_origin("tll1_1:562:hap1:1:0:1337:1337").is_err());
+    // Real ReSeq2 2.0.3 names: a reverse-strand fragment prints its end first.
+    reseq.descending_is_reverse = true;
+    assert_eq!(reseq.name_origin(name), Ok(Some((100, 250, '+'))));
+    let rev = "tll1_1:562:TOY_STR.c1.1:1:0:1337:1337";
+    assert_eq!(reseq.name_origin(rev), Ok(Some((0, 562, '-'))));
+    assert_eq!(
+        reseq.name_origin("tll0_3:0:Adapter:0:1:1337:1337"),
+        Ok(None)
+    );
+    // Backtracking: `{_}` may contain the delimiter.
+    let nano = origin("{_}_{start}_aligned_{_}_{strand}_{_}_{len}_{_}", 0);
+    assert_eq!(
+        nano.name_origin("hap_1_40_aligned_7_R_0_120_3"),
+        Ok(Some((40, 160, '-')))
+    );
+    assert!(parse_template("{start}").is_err());
+    assert!(parse_template("{start}{end}{foo}").is_err());
+    assert!(parse_template("{start}-{end}-{len}").is_err());
+}
+
+fn us(x: u64) -> usize {
+    usize::try_from(x).unwrap()
+}
+
+fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
+    NativeBasic {
+        id: "nb".into(),
+        read_len: 50,
+        fragment_mean,
+        fragment_sd: 20,
+        error_rate,
+        qual: 30,
+    }
+}
+
+#[test]
+fn native_from_def_validates() {
+    let def = |params: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ {params} }}\n"
+        ))
+        .unwrap()
+    };
+    let nb = NativeBasic::from_def(&def("read_len = \"100\"")).unwrap();
+    assert_eq!((nb.fragment_mean, nb.fragment_sd, nb.qual), (None, 0, 30));
+    for bad in [
+        "read_len = \"0\"",
+        "read_len = \"x\"",
+        "read_len = \"9\", error_rate = \"2\"",
+        "read_len = \"9\", qual = \"94\"",
+        "read_len = \"9\", foo = \"1\"",
+    ] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn native_read_counts() {
+    assert_eq!(
+        native(None, 0.0)
+            .count(Quantity::Coverage(10.0), 1000)
+            .unwrap(),
+        200
+    );
+    assert_eq!(
+        native(Some(300), 0.0)
+            .count(Quantity::Coverage(10.0), 1001)
+            .unwrap(),
+        101
+    );
+    assert_eq!(
+        native(None, 0.0).count(Quantity::Reads(7), 1000).unwrap(),
+        7
+    );
+    assert!(
+        native(None, 0.0)
+            .count(Quantity::Coverage(f64::NAN), 10)
+            .is_err()
+    );
+    assert_eq!(revcomp(b"AACGT"), b"ACGTT");
+}
+
+#[test]
+fn native_reads_match_origins() {
+    let seq: Vec<u8> = (0..2000u32)
+        .map(|i| b"ACGT"[(i * 7 % 13 % 4) as usize])
+        .collect();
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Coverage(5.0),
+        seed: 42,
+        threads: 1,
+    };
+    let sim = native(Some(120), 0.0);
+    let out = sim.simulate(&job).unwrap();
+    assert_eq!(out, sim.simulate(&job).unwrap(), "same seed, same reads");
+    let r2 = out.r2.as_ref().unwrap();
+    assert_eq!(out.r1.len(), 100);
+    for ((a, b), o) in out.r1.iter().zip(r2).zip(&out.origins) {
+        let (s, e, strand) = o.unwrap();
+        let frag = &seq[us(s)..us(e)];
+        let rl = frag.len().min(50);
+        let (fwd, rev) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
+        let (x, y) = if strand == '+' {
+            (fwd.to_vec(), rev)
+        } else {
+            (rev, fwd.to_vec())
+        };
+        assert_eq!((&a.seq, &b.seq), (&x, &y));
+        assert_eq!(a.name, b.name);
+    }
+    let noisy = native(None, 0.5).simulate(&job).unwrap();
+    let diffs = noisy.r1.iter().zip(&noisy.origins).filter(|(r, o)| {
+        let (s, e, strand) = o.unwrap();
+        let t = &seq[us(s)..us(e)];
+        let truth = if strand == '+' {
+            t.to_vec()
+        } else {
+            revcomp(t)
+        };
+        r.seq != truth
+    });
+    assert!(diffs.count() > 0);
+}

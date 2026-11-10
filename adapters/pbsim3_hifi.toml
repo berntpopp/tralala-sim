@@ -1,29 +1,38 @@
-# PBSIM3 single pass with a HiFi-like ERRHMM model (config-schema §3, research 03 §3.3).
-# Depth is per record, so one haplotype per call. Not run in CI (needs pbsim).
+# PBSIM3 3.0.5 single pass, ERRHMM-SEQUEL model at 0.99 mean accuracy (config-schema §3,
+# research 03 §3.3). Verified against bioconda pbsim3 3.0.5 (docs/adapters.md, `make test-external`).
+# Depth is per FASTA record (pbsim.cpp:705), so one haplotype per call is exact.
 # PBSIM3 writes .fq.gz/.maf.gz; tralala gunzips them (flate2, ADR 0008). Amplicon read counts are
 # converted to --depth with length_mean (read_len_param, config-schema §3).
+# ponytail: single pass only, so qualities are all '!' (ERRHMM emits none) and errors are CLR-like
+# indels at 0.99 accuracy; upgrade: multi-pass SAM + ccs (issue #22).
+# Reads longer than the haplotype are clipped to it (pbsim.cpp:1754). A narrow length
+# distribution (seen: mean 1000, sd 100) breaks PBSIM3's gamma table and exits 255 with "length
+# parameters are not appropriate" (pbsim.cpp:1997-2024); that is a hard error here too.
 id          = "pbsim3_hifi"
 platform    = "pacbio"
 kind        = "command"
 executable  = "pbsim"
-version_cmd = ["--version"]
+# PBSIM3 3.0.5 has no version flag (`--version` exits 255), so no probe; provenance says "unknown".
+version_cmd = []
 args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--genome", "{input}", "--depth", "{coverage}", "--length-mean", "{param.length_mean}",
-        "--length-sd", "{param.length_sd}", "--seed", "{seed}", "--prefix", "{prefix}"]
+        "--length-sd", "{param.length_sd}", "--accuracy-mean", "{param.accuracy_mean}",
+        "--seed", "{seed}", "--prefix", "{prefix}"]
 quantity    = ["coverage"]
 read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean read length
-params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000" }
+# model: PBSIM3's own ERRHMM-SEQUEL.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
+params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000", accuracy_mean = "0.99" }
 timeout_s   = 0
 
 [seed]
 mode        = "flag"
-min         = 1
-max         = 2147483647   # atoi -> unsigned int (pbsim.cpp:417)
-determinism = "exact"      # single-threaded libc rand(); libc-specific
+min         = 0
+max         = 2147483647   # (unsigned int)atoi(optarg) (pbsim.cpp:417); atoi overflows above INT_MAX
+determinism = "exact"      # single-threaded srand/rand (pbsim.cpp:543); byte-identical on one libc
 thread_sensitive = false
 
 [outputs]
-reads  = ["{prefix}*.fq.gz"]
+reads  = ["{prefix}*.fq.gz"]   # {prefix}_0001.fq.gz
 format = "fastq"
 truth  = "{prefix}*.maf.gz"
 

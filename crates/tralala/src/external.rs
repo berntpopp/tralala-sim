@@ -175,6 +175,8 @@ impl CommandAdapter {
         )))
     }
 
+    /// First non-empty output line of `version_cmd`. An empty `version_cmd` declares that the
+    /// tool has no version flag (recorded as "unknown"); a probe that fails is a hard error.
     fn version(&self) -> Result<String> {
         if self.def.version_cmd.is_empty() {
             return Ok("unknown".into());
@@ -190,12 +192,17 @@ impl CommandAdapter {
             &out.stdout
         })
         .into_owned();
-        Ok(text
-            .lines()
-            .map(str::trim)
-            .find(|l| !l.is_empty())
-            .unwrap_or("unknown")
-            .to_string())
+        let line = text.lines().map(str::trim).find(|l| !l.is_empty());
+        match line {
+            Some(l) if out.status.success() => Ok(l.to_string()),
+            _ => Err(self.err(format!(
+                "version probe {:?} failed ({}): {}; set version_cmd = [] if the tool has no \
+                 version flag",
+                self.def.version_cmd,
+                out.status,
+                line.unwrap_or("no output")
+            ))),
+        }
     }
 
     /// Files matching a rendered output pattern, sorted.
