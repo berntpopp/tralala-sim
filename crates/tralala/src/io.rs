@@ -1,6 +1,7 @@
-//! File formats (std only): `.fai` region fetch, FASTA writer, plain FASTQ reader/writer.
+//! File formats: `.fai` region fetch, FASTA writer, plain FASTQ reader/writer, gzip writer.
 //!
-//! ponytail: plain text only (no gzip, no BGZF); upgrade: flate2 when files get large.
+//! ponytail: plain gzip only, no BGZF (no random access); upgrade: BGZF blocks if a reader needs
+//! indexed FASTQ.
 //! ponytail: `.fai` required, tralala does not index FASTA itself.
 
 use std::collections::BTreeMap;
@@ -124,6 +125,14 @@ pub(crate) fn write_fastq(w: &mut impl Write, records: &[FastqRecord]) -> io::Re
         w.write_all(b"\n")?;
     }
     Ok(())
+}
+
+/// Gzip `bytes` deterministically: flate2's header has mtime 0, no name and a fixed OS byte, and
+/// the level is fixed, so equal input gives equal output.
+pub(crate) fn gzip(bytes: &[u8]) -> io::Result<Vec<u8>> {
+    let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::new(6));
+    enc.write_all(bytes)?;
+    enc.finish()
 }
 
 /// Parse plain 4-line FASTQ. The name is the header up to the first whitespace.
@@ -257,6 +266,14 @@ pub(crate) mod tests {
         let mut buf = Vec::new();
         write_fastq(&mut buf, &recs).unwrap();
         assert_eq!(read_fastq(buf.as_slice()).unwrap(), recs);
+        let gz = gzip(&buf).unwrap();
+        assert_eq!(&gz[4..8], &[0, 0, 0, 0], "gzip mtime is 0");
+        assert_eq!(gz, gzip(&buf).unwrap());
+        let mut back = Vec::new();
+        flate2::read::MultiGzDecoder::new(&gz[..])
+            .read_to_end(&mut back)
+            .unwrap();
+        assert_eq!(back, buf);
         let with_comment = b"@r1 cigar E0\nACGT\n+\nIIII\n";
         assert_eq!(read_fastq(&with_comment[..]).unwrap()[0].name, "r1");
         assert!(read_fastq(&b"@r1\nACGT\n+\nIII\n"[..]).is_err());
