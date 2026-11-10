@@ -320,6 +320,7 @@ fn somatic_clamps_and_validates() {
         chain,
         not_repeat,
         somatic(1.0, 0, 0.0),
+        somatic(1.0, 1001, 0.0),
         somatic(-1.0, 5, 0.0),
         somatic(f64::NAN, 5, 0.0),
         somatic(1.0, 5, f64::INFINITY),
