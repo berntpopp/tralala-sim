@@ -10,6 +10,10 @@ Copy 1 must equal the reference interval plus flanks byte for byte; each haploty
 its truth.json chain + flank. A pure_str build whose reference is interrupted (tiles_cleanly false)
 cannot be written as a chain: copy 1 then gets the reference copies as a length and is not compared.
 On a `reverse` build the chain is in unit orientation and the body is its reverse complement.
+A segmented pack (fixed sequence or several repeats, e.g. HD_HTT) parses the reference interval (with the
+build's patches applied) with its own segments and chains: the parse must be unique and match
+reference_allele (structure and copies of the counted segments); copy 1 gets every repeat's chain and must
+equal the patched reference byte for byte.
 Each allele class (any weight) is run once more with copy 1 forced to it: the haplotype must be flank +
 its segments + flank, and every repeat segment of the class must hold only its chain's units, starting
 and ending where the chain allows, in the pack's segment order (a structural check of the class layout).
@@ -24,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_pack import Fasta, revcomp  # noqa: E402
+from pack_segments import copies, parse, structure  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLANK = 200
@@ -78,9 +83,55 @@ def chain_of(structure):
     return out
 
 
+def segmented(pack):
+    """Ordered segments with real fixed sequence or several repeats (not a body + empty class placeholders)."""
+    return any(s["kind"] == "fixed" and s["sequence"] for s in pack["segments"]) or \
+        sum(s["kind"] == "repeat" for s in pack["segments"]) > 1
+
+
+def ref_body(blk, fa):
+    """The reference interval with the build's patches applied."""
+    s, e = blk["start0"], blk["end"]
+    body = fa.fetch(blk["chrom"], s, e)
+    for p in sorted(blk.get("patches", []), key=lambda p: -p["start0"]):
+        body = body[:p["start0"] - s] + p["sequence"] + body[p["end"] - s:]
+    return body
+
+
+def squash(structure):
+    """Structure text without spacing or segment bars (hand-built packs such as HD_HTT space it differently)."""
+    return re.sub(r"[ |]", "", structure)
+
+
+def seg_reference(pack, blk, fa):
+    """Parse the (patched) reference body with the pack's own segments and chains -> (chains, error)."""
+    specs = []
+    for s in pack["segments"]:
+        if s["kind"] == "repeat":
+            ch = s["chain"]
+            states = set(ch["start"]) | set(ch["transitions"]) | {u for r in ch["transitions"].values() for u in r}
+            ln = s["length"]
+            specs.append({"id": s["id"], "kind": "repeat", "units": {u: pack["units"][u] for u in states},
+                          "first": sorted(ch["start"]), "last": ch.get("end_states") or sorted(states),
+                          "length": {"dist": "fixed", "value": ln["value"]} if ln["kind"] == "fixed" else {}})
+        else:
+            specs.append(dict(s))
+    got = parse(ref_body(blk, fa), specs)
+    if len(got) != 1:
+        return None, f"the reference has {len(got)} (not 1) decompositions into the pack's segments"
+    ra, (p,) = blk["reference_allele"], got
+    counted = [dict(sp, counted=sp["id"] in pack["ranges"]["counted_segments"]) for sp in specs]
+    if copies(counted, p) != ra["copies"] or squash(structure(specs, p)) != squash(ra["structure"]):
+        return None, f"reference parses to {structure(specs, p)} ({copies(counted, p)} copies), pack says " \
+                     f"{ra['structure']} ({ra['copies']})"
+    return {s["id"]: list(u) for s, u in zip(specs, p) if s["kind"] == "repeat"}, None
+
+
 def smoke(tralala, work, pack_path, build, fa):
     pack = json.loads(Path(pack_path).read_text())
     blk = pack["builds"][build]
+    if segmented(pack):
+        return smoke_segments(tralala, work, pack_path, pack, build, fa)
     ra = blk["reference_allele"]
     pure = ra.get("tiles_cleanly", True)  # an interrupted pure_str reference cannot be a chain
     ref_chain = chain_of(ra["structure"])
@@ -99,7 +150,44 @@ def smoke(tralala, work, pack_path, build, fa):
         if seqs[t["haplotype"]] != flanked(pack, blk, fa, t):
             errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
     classes = pack.get("allele_classes", [])
-    for cl in classes:
+    errs += class_runs(tralala, work, pack_path, pack, build, fa, blk)
+    ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
+    return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units" + \
+        (f"; {len(classes)} allele classes forced on copy 1" if classes else "") + ")"
+
+
+def smoke_segments(tralala, work, pack_path, pack, build, fa):
+    """Copy 1 = every repeat segment's reference chain; it must equal the (patched) reference byte for byte."""
+    blk = pack["builds"][build]
+    chains, err = seg_reference(pack, blk, fa)
+    if err:
+        return err
+    copy1 = "chain = { " + ", ".join(f'{k} = [' + ", ".join(f'"{u}"' for u in v) + "]" for k, v in chains.items()) + " }"
+    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1)
+    if err:
+        return err
+    seqs, truth = out
+    s, e, c = blk["start0"], blk["end"], blk["chrom"]
+    ref_seq = fa.fetch(c, s - FLANK, s) + ref_body(blk, fa) + fa.fetch(c, e, e + FLANK)
+    errs = []
+    for t in truth:
+        if t["copy"] == 1 and seqs[t["haplotype"]] != ref_seq:
+            errs.append("copy 1 (explicit reference chains) differs from the reference interval" +
+                        (" (patched)" if blk.get("patches") else ""))
+        if seqs[t["haplotype"]] != flanked(pack, blk, fa, t):
+            errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
+    classes = pack.get("allele_classes", [])
+    errs += class_runs(tralala, work, pack_path, pack, build, fa, blk)
+    units = {ts["id"]: ts["units"] for ts in truth[-1]["segments"]}
+    return "; ".join(errs) or f"ok (copy 1 = reference {blk['reference_allele']['structure']}" + \
+        (" (patched)" if blk.get("patches") else "") + f"; copy 2: {units} units" + \
+        (f"; {len(classes)} allele classes forced on copy 1" if classes else "") + ")"
+
+
+def class_runs(tralala, work, pack_path, pack, build, fa, blk):
+    """Each allele class forced once on copy 1: truth class, layout and haplotype must match."""
+    errs = []
+    for cl in pack.get("allele_classes", []):
         out, err = run(tralala, work / pack["id"] / build / f"class-{cl['id']}", build, fa, pack_path,
                        f'class = "{cl["id"]}"')
         if not err:
@@ -109,9 +197,7 @@ def smoke(tralala, work, pack_path, build, fa):
                 err = "haplotype is not flank + its segments + flank"
         if err:
             errs.append(f"class {cl['id']}: {err}")
-    ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
-    return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units" + \
-        (f"; {len(classes)} allele classes forced on copy 1" if classes else "") + ")"
+    return errs
 
 
 def segments_of(pack, cls):
