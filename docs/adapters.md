@@ -22,6 +22,10 @@ came from.
   verified by running twice and comparing bytes: the e2e tests do this for `native_basic`, and
   `make test-external` for PBSIM3 and ReSeq2. Do the same for a new adapter.
 
+- **Post commands:** `post = [[argv], ...]` runs extra commands in the job directory after the
+  tool, in order, with the same placeholders (e.g. `samtools view` then `ccs` on PBSIM3 multi-pass
+  output). A failing step stops the run and names the command. Provenance records them as
+  `post_argv`; each step logs to `tralala.post<i>.std{out,err}.log`.
 - **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
   an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
 

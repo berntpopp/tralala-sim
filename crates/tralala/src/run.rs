@@ -256,6 +256,8 @@ struct ReadsInfo {
     determinism: Determinism,
     tool_version: String,
     argv: Vec<Vec<String>>,
+    /// Per haplotype, the adapter's `post` commands as run.
+    post_argv: Vec<Vec<Vec<String>>>,
     reads: usize,
     /// Jobs whose quantity was converted to the one the tool accepts.
     conversions: Vec<Value>,
@@ -411,6 +413,7 @@ fn simulate_adapter(
 ) -> Res<ReadsInfo> {
     let (mut r1, mut r2, mut rows) = (Vec::new(), Vec::new(), Vec::<ManifestRow>::new());
     let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
+    let mut post_argv = Vec::new();
     let mut conversions = Vec::new();
     // ponytail: haplotypes run sequentially (run.threads is passed to the tool only);
     // upgrade: std::thread::scope over jobs, output kept in job order.
@@ -436,6 +439,7 @@ fn simulate_adapter(
             ));
         }
         argv.push(std::mem::take(&mut out.argv));
+        post_argv.push(std::mem::take(&mut out.post_argv));
         version = std::mem::take(&mut out.tool_version);
         collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
     }
@@ -462,6 +466,7 @@ fn simulate_adapter(
         determinism,
         tool_version: version,
         argv,
+        post_argv,
         reads: rows.len(),
         conversions,
     })
@@ -554,10 +559,16 @@ fn write_provenance(
         "seed": cfg.run.seed,
         "determinism": weakest,
         "inputs": inputs,
-        "reads": reads.iter().map(|r| json!({
-            "file": r.file, "adapter": r.adapter, "reads": r.reads, "determinism": r.determinism,
-            "tool_version": r.tool_version, "argv": r.argv, "conversions": r.conversions,
-        })).collect::<Vec<_>>(),
+        "reads": reads.iter().map(|r| {
+            let mut v = json!({
+                "file": r.file, "adapter": r.adapter, "reads": r.reads, "determinism": r.determinism,
+                "tool_version": r.tool_version, "argv": r.argv, "conversions": r.conversions,
+            });
+            if r.post_argv.iter().any(|p| !p.is_empty()) {
+                v["post_argv"] = json!(r.post_argv);
+            }
+            v
+        }).collect::<Vec<_>>(),
     });
     write_json(&dir.join("provenance.json"), &prov)
 }

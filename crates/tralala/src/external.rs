@@ -55,7 +55,11 @@ impl CommandAdapter {
     }
 
     fn executable(&self) -> PathBuf {
-        let exe = self.def.executable.as_deref().unwrap_or_default();
+        self.resolve(self.def.executable.as_deref().unwrap_or_default())
+    }
+
+    /// A relative path containing `/` resolves against the adapter directory; a bare name uses PATH.
+    fn resolve(&self, exe: &str) -> PathBuf {
         if exe.contains('/') && Path::new(exe).is_relative() {
             self.adapter_dir.join(exe)
         } else {
@@ -138,14 +142,15 @@ impl CommandAdapter {
         Ok(Some(out))
     }
 
-    fn run(&self, argv: &[String], out_dir: &Path) -> Result<()> {
+    /// Run one command in `out_dir`; its output goes to `{log}.stdout.log` / `{log}.stderr.log`.
+    fn run(&self, argv: &[String], out_dir: &Path, log: &str) -> Result<()> {
         let io = |e: std::io::Error| self.err(format!("{}: {e}", argv[0]));
-        let stderr_path = out_dir.join("tralala.stderr.log");
+        let stderr_path = out_dir.join(format!("{log}.stderr.log"));
         let mut child = Command::new(&argv[0])
             .args(&argv[1..])
             .current_dir(out_dir)
             .stdin(Stdio::null())
-            .stdout(File::create(out_dir.join("tralala.stdout.log")).map_err(io)?)
+            .stdout(File::create(out_dir.join(format!("{log}.stdout.log"))).map_err(io)?)
             .stderr(File::create(&stderr_path).map_err(io)?)
             .spawn()
             .map_err(io)?;
@@ -170,7 +175,8 @@ impl CommandAdapter {
             return Ok(());
         }
         Err(self.err(format!(
-            "{status}; stderr tail: {}",
+            "{}: {status}; stderr tail: {}",
+            argv[0],
             tail(&stderr_path, 2000)
         )))
     }
@@ -330,7 +336,18 @@ impl ReadSimulator for CommandAdapter {
             return Err(self.err("interleaved output is unsupported in v0.1"));
         }
         let tool_version = self.version()?;
-        self.run(&argv, &out_dir)?;
+        self.run(&argv, &out_dir, "tralala")?;
+        let mut post_argv = Vec::with_capacity(self.def.post.len());
+        for (i, cmd) in self.def.post.iter().enumerate() {
+            let mut a = vec![self.resolve(&cmd[0]).to_string_lossy().into_owned()];
+            for token in &cmd[1..] {
+                a.push(self.render_token(token, &values)?.ok_or_else(|| {
+                    self.err(format!("post[{i}]: placeholder in {token:?} is unset"))
+                })?);
+            }
+            self.run(&a, &out_dir, &format!("tralala.post{i}"))?;
+            post_argv.push(a);
+        }
         let mut r1 = self.reads(&outputs.reads[0], &values)?;
         let mut r2 = outputs
             .reads
@@ -361,6 +378,7 @@ impl ReadSimulator for CommandAdapter {
             determinism,
             tool_version,
             argv,
+            post_argv,
         })
     }
 }

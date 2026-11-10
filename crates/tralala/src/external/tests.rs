@@ -425,3 +425,45 @@ fn shipped_adapters_render_expected_argv() {
         "argv contract changed; re-bless with TRALALA_BLESS=1 if deliberate:\n{got}"
     );
 }
+
+#[test]
+fn post_commands_run_in_order_and_fail_hard() {
+    let s = seq();
+    let w = TempDir::new("post");
+    // The tool writes fake_reads.fq; two post steps move it to the declared output.
+    let moved = fake(
+        |d| {
+            d.outputs.as_mut().unwrap().reads = vec!["{out_dir}/final.fq".into()];
+            d.post = vec![
+                vec![
+                    "mv".into(),
+                    "{out_dir}/fake_reads.fq".into(),
+                    "{out_dir}/mid.fq".into(),
+                ],
+                vec![
+                    "mv".into(),
+                    "{out_dir}/mid.fq".into(),
+                    "{out_dir}/final.fq".into(),
+                ],
+            ];
+        },
+        &w,
+    );
+    let out = moved.simulate(&job(&s, Quantity::Reads(5))).unwrap();
+    assert_eq!(out.r1.len(), 5);
+    assert_eq!(out.post_argv.len(), 2);
+    assert!(
+        out.post_argv[1][2].ends_with("hap1/final.fq"),
+        "{:?}",
+        out.post_argv
+    );
+    let failing = fake(|d| d.post = vec![vec!["false".into()]], &w);
+    let e = failing
+        .simulate(&HaploidJob {
+            record: "p",
+            ..job(&s, Quantity::Reads(1))
+        })
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("false") && e.contains("exit status"), "{e}");
+}

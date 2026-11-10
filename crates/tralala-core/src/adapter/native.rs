@@ -202,6 +202,7 @@ impl ReadSimulator for NativeBasic {
             determinism: Determinism::Exact,
             tool_version: concat!("tralala-native/", env!("CARGO_PKG_VERSION")).to_string(),
             argv: Vec::new(),
+            post_argv: Vec::new(),
         })
     }
 }
