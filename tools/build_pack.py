@@ -10,7 +10,8 @@ structures must agree with it. Identifiers are checked against tools/genefoundry
 Every pack field carries the provenance of the draft field it came from. Any problem is a hard
 error; nothing is written unless every requested locus builds. --check compares instead of writing.
 Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
-reference alleles). Others stop with "class X not supported yet".
+reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py). Others stop with
+"class X not supported yet"; loci held back by maintainer decision are listed in EXCLUDED.
 """
 import argparse
 import json
@@ -19,15 +20,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from pack_seq import (BuildError, Fasta, expand, fit_chain, parse_body,  # noqa: E402,F401
-                      revcomp, rotations, split_literals, structure, tokenize)
+from pack_seq import (BuildError, Fasta, codon_structure, expand, fit_chain, parse_body,  # noqa: E402,F401
+                      parse_codons, revcomp, rotations, split_literals, structure, tokenize)
+from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_cite, interval, note,  # noqa: E402
+                        overlay_prov, prov, value)
+from pack_codon import codon_region, is_codon_locus  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-COMMIT = "84a798a36d63c9916faa7f6a47c683342c60ec85"
-UCSC_DB = {"hg19": "hg19", "hg38": "hg38", "t2t": "hs1"}
-GENOME_URL = {"hg19": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
-              "hg38": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
-              "t2t": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz"}
 PLACEHOLDER = "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)"
 INHERITANCE = {"AD", "AR", "XD", "XR"}
 CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogenic": "pathogenic",
@@ -35,11 +34,12 @@ CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogeni
                   "questionable": "uncertain", "mutable_normal": "intermediate",
                   "full_penetrance": "pathogenic", "intermediate_reduced_penetrance": "reduced_penetrance",
                   "intermediate_incomplete_penetrance": "reduced_penetrance", "full_penetrance_pure": "pathogenic",
-                  "intermediate_pure": "intermediate"}
+                  "intermediate_pure": "intermediate", "premutation": "premutation"}
 # Conditional or overlapping categories a band list cannot express; left out and reported.
 CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
-CHAIN_NOTE = ("ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); "
-              "replace with population structures (issue #11)")
+# Loci held back by maintainer decision: no pack until the reason is resolved.
+EXCLUDED = {"CPEO_POLG": "held back (issue #53): evidence Disputed, no inheritance, no pathogenic range, and the "
+                         "only normal length is 10; no pack until real length or disease data exists"}
 REGION_TYPE = [(r"^Coding(,| )", "coding_exon"), (r"^5' UTR$", "five_prime_utr"), (r"^3' UTR$", "three_prime_utr"),
                (r"^Intron \d+$", "intron"), (r"^Exon \d+ of lncRNA", "noncoding_exon")]
 # model.engine_features: prefix -> pack field it is normalised into, or None (no schema field yet).
@@ -62,63 +62,10 @@ FEATURES = {
     "allele_motif_class": None, "penetrance_depends_on_motif": None, "purity_dependent_classification": None,
     "somatic_instability": None, "gc_bias_in_amplicon_model": None, "interruption_loss_class": None,
     "anticipation": None, "two_state_markov": None, "phase_shift_fragments": None, "label_set_limited": None,
+    "codon_alphabet": "units", "in_frame_dup_of_ref_window": None, "zygosity_dependent_pathogenicity": None,
+    "sub_unit_frameshift_indels": None, "multi_tract_locus": None, "genotype_dependent_label": None,
+    "x_inactivation_skew": None,
 }
-
-
-def documented_units(d, strand):
-    """Interruption units the draft documents, in reference orientation -> provenance of the field."""
-    m, out = d["motifs"], {}
-
-    def add(seqs, gene, field):
-        for s in seqs:
-            if isinstance(s, str) and re.fullmatch("[ACGT]+", s):
-                out.setdefault(revcomp(s) if gene and strand == "-" else s, prov(m[field], f"motifs.{field}"))
-    for field, gene in (("interruption_reference_orientation", False), ("interruption_gene_orientation", True)):
-        if field in m:
-            add(m[field]["value"], gene, field)
-    ua = m.get("unit_alphabet", {}).get("value")
-    if isinstance(ua, list):  # a bare list is in gene orientation (codons)
-        add(ua, True, "unit_alphabet")
-    elif isinstance(ua, dict):
-        for key, val in sorted(ua.items()):
-            if key in ("reference_orientation", "interruptions_reference_orientation"):
-                add(val, False, "unit_alphabet")
-            elif key in ("gene_orientation", "interruptions_gene_orientation"):
-                add(val, True, "unit_alphabet")
-            elif key == "units" and isinstance(val, dict):
-                add(sorted(val), not str(ua.get("orientation", "")).startswith("reference"), "unit_alphabet")
-            elif key == "units":
-                add(val, True, "unit_alphabet")
-    return out
-
-
-def prov(field, what):
-    """Provenance list of a draft field ({value, provenance, confirmed_by}); hard error if absent."""
-    if not isinstance(field, dict) or not field.get("provenance"):
-        raise BuildError(f"{what}: draft field has no provenance")
-    out = []
-    for p in ([field["provenance"]] if isinstance(field["provenance"], dict) else field["provenance"]) + \
-            field.get("confirmed_by", []):
-        if "source" not in p:
-            raise BuildError(f"{what}: provenance entry {p} has no source")
-        if p.get("source") == "STRchive" and p.get("commit") != COMMIT:
-            raise BuildError(f"{what}: STRchive provenance at commit {p.get('commit')}, expected {COMMIT[:8]}")
-        if p not in out:
-            out.append(dict(p))
-    return out
-
-
-def value(d, path, what=None):
-    node = d
-    for p in path.split("."):
-        if not isinstance(node, dict) or p not in node:
-            raise BuildError(f"draft field {path} missing")
-        node = node[p]
-    return node["value"], prov(node, what or path)
-
-
-def note(src, text, **kw):
-    return {"source": src, "note": text, **kw}
 
 
 class Lookups:
@@ -143,10 +90,6 @@ class Lookups:
         p = {"source": "GeneFoundry/" + tool.split("_")[0], "tool": tool, "id": res.get("hgnc_id") or res.get("mondo_id"),
              "request_id": e["request_id"], "date": e["date"]}
         return res, dict(p, mondo_version=res["mondo_version"]) if "mondo_version" in res else p
-
-
-def overlay_prov(oid, field):
-    return {"source": "tralala curation", "file": f"04-loci/overlays/{oid}.overlay.json", "field": field}
 
 
 def build_identity(d, oid, lk, P):
@@ -233,7 +176,28 @@ def build_diseases(d, oid, lk, P):
         P[base + "/inheritance"] = pi
         P[base + "/association"] = pa + pe + ([note("tralala build_pack", f"STRchive evidence {evidence[0]}: association {assoc}")] if ev else [])
         out.append(entry)
+    out += extra_diseases(d, lk, P, len(out))
     return out, moi[0], ev, "/".join(evidence)
+
+
+def extra_diseases(d, lk, P, first):
+    """Curated further disease entries (overlay disease.additional: mondo, inheritance, association);
+    the name is the MONDO label from GeneFoundry, never free text."""
+    if "additional" not in d["disease"]:
+        return []
+    extra, px = value(d, "disease.additional")
+    out = []
+    for i, e in enumerate(extra, first):
+        if set(e) != {"mondo", "inheritance", "association"} or e["inheritance"] not in INHERITANCE | {"unknown"} \
+                or e["association"] not in ("mendelian", "risk", "modifier"):
+            raise BuildError(f"disease.additional entry {e!r}: needs mondo, inheritance and association")
+        res, gf = lk.get("mondo_get_disease", e["mondo"])
+        out.append({"name": res["name"], "mondo": e["mondo"], "inheritance": e["inheritance"],
+                    "association": e["association"]})
+        for k in ("name", "mondo"):
+            P[f"/diseases/{i}/{k}"] = px + [gf]
+        P[f"/diseases/{i}/inheritance"] = P[f"/diseases/{i}/association"] = px
+    return out
 
 
 def check_motifs(d, unit, strand):
@@ -253,11 +217,7 @@ def check_motifs(d, unit, strand):
 
 def build_coords(d, oid, b, fa, motif, alphabet, P):
     """Parse one build's interval; returns (build block, unit, copies, trimmed bases, genome cite)."""
-    c = d["coordinates"][b]
-    v = c.get("value", c)
-    chrom, s, e = v["chrom"], v["start0"], v["end"]
-    if v.get("convention", "0-based half-open") != "0-based half-open" or s >= e:
-        raise BuildError(f"{b}: bad interval {chrom}:{s}-{e}")
+    chrom, s, e, p = interval(d, oid, b)
     k = len(motif)
     seq = fa.fetch(chrom, s, e)
     try:
@@ -266,17 +226,7 @@ def build_coords(d, oid, b, fa, motif, alphabet, P):
     except BuildError as err:
         raise BuildError(f"{b} {chrom}:{s}-{e}: {err}") from None
     s2, e2 = s + tl, e - tr
-    p = prov(c, f"coordinates.{b}")
-    orig = c.get("replaces", v)
-    if "replaces" in c:
-        p += [note("tralala curation", c["reason"], file=f"04-loci/overlays/{oid}.overlay.json",
-                   field=f"coordinates.{b}")]
-        p += [dict(q, note="replaced value") for q in c["replaces"]["provenance"]]
-    p.append(note("STRchive", f"original STRchive interval {orig['chrom']}:{orig['start0']}-{orig['end']} "
-                  "(0-based half-open)", commit=COMMIT, file="data/STRchive-loci.json"))
-    url = (f"https://api.genome.ucsc.edu/getData/sequence?genome={UCSC_DB[b]};chrom={chrom};"
-           f"start={s2};end={e2}")
-    gcite = {"source": f"UCSC {UCSC_DB[b]} sequence", "file": fa.path.name, "genome_url": GENOME_URL[b], "url": url}
+    gcite = genome_cite(b, fa, chrom, s2, e2)
     if tl or tr:
         p.append(note("tralala build_pack", f"trimmed {s}-{e} to whole {unit} units {s2}-{e2}; partial unit "
                       f"bases {seq[:tl]!r} (left) and {seq[len(seq) - tr:]!r} (right) stay in the reference flank"))
@@ -340,8 +290,11 @@ def length_model(d, P):
 
 
 def pair(d, a):
-    if f"{a}_min" not in d["length_model"]:
+    have = [f"{a}_{x}" in d["length_model"] for x in ("min", "max")]
+    if not any(have):
         return None
+    if not all(have):
+        raise BuildError(f"length_model has only one of {a}_min/{a}_max: a band needs both ends")
     lo, plo = value(d, f"length_model.{a}_min")
     hi, phi = value(d, f"length_model.{a}_max")
     return lo, hi, plo + phi
@@ -377,11 +330,10 @@ def build_bands(d, k, refuted, level, P, info):
                               pr + [note("tralala build_pack", "frame rule applied to the observed copy numbers only")]])
     else:
         for label, a in (("contraction_pathogenic", "contraction_pathogenic"), ("normal", "benign"),
-                         ("intermediate", "intermediate"), ("risk", "premutation"), ("pathogenic", "pathogenic")):
+                         ("intermediate", "intermediate"), ("premutation", "premutation"), ("pathogenic", "pathogenic")):
             if pair(d, a):
                 lo, hi, p = pair(d, a)
-                bands.append([label, lo, hi, a if a == "premutation" else None,
-                              p + ([note("tralala build_pack", "premutation -> risk")] if a == "premutation" else [])])
+                bands.append([label, lo, hi, None, p])
     if "phenotype_by_length" in lm:
         pbl, pp = value(d, "length_model.phenotype_by_length")
         split = []
@@ -443,27 +395,70 @@ def engine_features(d):
 def build_pack(oid, d, genomes, builds, lk):
     if d.get("schema") != "tralala-locus-draft/1" or d.get("strchive_id") != oid:
         raise BuildError("not a tralala-locus-draft/1 for this id")
+    if oid in EXCLUDED:
+        raise BuildError(f"excluded from the catalogue: {EXCLUDED[oid]}")
     cls = d["model"]["class"]
     if cls not in ("pure_str", "interrupted_str"):
         raise BuildError(f"class {cls} not supported yet")
     motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
+    codon = cls == "interrupted_str" and is_codon_locus(d, motif)
     if cls == "interrupted_str":
-        class_stops(d, motif)
-    if len(motif) != 1 or not re.fullmatch("[ACGT]+", motif[0]):
+        class_stops(d)
+    if len(motif) != 1 or not re.fullmatch("[ACGTN]+" if codon else "[ACGT]+", motif[0]):
         raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
     features, info = engine_features(d), []
     P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
     ident = build_identity(d, oid, lk, P)
     diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
     bands, normal_band = build_bands(d, len(motif[0]), refuted, level, P, info)
-    documented = documented_units(d, ident["strand"]) if cls == "interrupted_str" else {}
-    missing = sorted(set(builds) - set(genomes))
+    missing = sorted(set(builds) - set(genomes)) + [f"coordinates.{b}" for b in builds if b not in d["coordinates"]]
     if missing:
-        raise BuildError(f"no --genome for build(s) {missing}")
+        raise BuildError(f"no --genome or draft {missing}")
+    if codon:
+        blocks, chain, used, conv_default = codon_region(d, oid, builds, genomes, ident["strand"], normal_band, pmotif, P, info)
+        mode = None
+    else:
+        blocks, chain, used, conv_default, mode = str_region(d, oid, cls, motif, pmotif, builds, genomes, ident,
+                                                             normal_band, P, info)
+    chroms = {blk["chrom"] for blk in blocks.values()}
+    if len(chroms) != 1:
+        raise BuildError(f"builds on different chromosomes {sorted(chroms)}")
+    chrom = chroms.pop().removeprefix("chr")
+    chrom_class = {"X": "X", "Y": "Y", "M": "MT", "MT": "MT"}.get(chrom, "autosome")
+    P["/chrom_class"] = [note("tralala build_pack", f"from chromosome chr{chrom} of every build")]
+    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P), "chain": chain}
+    conv_field = next((f for f in ("count_convention", "counting_convention") if f in d["length_model"]), None)
+    if conv_field:
+        conv, P["/count_convention"] = value(d, f"length_model.{conv_field}")
+    else:
+        conv, P["/count_convention"] = conv_default, list(pmotif)
+    if mode:
+        P["/count_convention"] = P["/count_convention"] + [note("tralala build_pack", f"reference copies count {mode} units")]
+    zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
+    P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
+        "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
+    P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")]
+    P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
+    P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
+    pack = {
+        "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
+        "attribution": [f"STRchive (https://strchive.org), CC BY 4.0, locus {oid} at commit {COMMIT[:8]}; "
+                        "re-structured by tralala"],
+        "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
+        "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
+        "units": {u: u for u in sorted(used)}, "segments": [seg],
+        "ranges": {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg},
+        "provenance": P,
+    }
+    return pack, features, info
+
+
+def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, P, info):
+    """pure_str / interrupted_str body: parse every build into motif units; returns (blocks, chain,
+    used units, count convention default, count mode)."""
+    documented = documented_units(d, ident["strand"]) if cls == "interrupted_str" else {}
     parsed, errs = {}, []
     for b in builds:
-        if b not in d["coordinates"]:
-            raise BuildError(f"draft has no coordinates for {b}")
         try:
             parsed[b] = build_coords(d, oid, b, genomes[b], motif[0], set(documented) if documented or
                                      cls == "interrupted_str" else None, P)
@@ -488,12 +483,6 @@ def build_pack(oid, d, genomes, builds, lk):
     if errs:
         raise BuildError("\n  ".join(errs))
     gene_unit = check_motifs(d, unit, ident["strand"])
-    chroms = {blk["chrom"] for blk in blocks.values()}
-    if len(chroms) != 1:
-        raise BuildError(f"builds on different chromosomes {sorted(chroms)}")
-    chrom = chroms.pop().removeprefix("chr")
-    chrom_class = {"X": "X", "Y": "Y", "M": "MT", "MT": "MT"}.get(chrom, "autosome")
-    P["/chrom_class"] = [note("tralala build_pack", f"from chromosome chr{chrom} of every build")]
     P["/units"] = pmotif + [note("tralala build_pack", f"reference orientation; gene orientation {gene_unit}")]
     if unit != motif[0]:
         P["/units"].append(note("tralala build_pack", f"{unit} is the rotation of {motif[0]} that tiles the interval"))
@@ -512,40 +501,13 @@ def build_pack(oid, d, genomes, builds, lk):
             note("tralala build_pack", "fitted from " + "; ".join(f"{b} {structure(unit, parsed[b][3])}" for b in sorted(parsed)))
         ] + [parsed[b][5] for b in sorted(parsed)]
         P["/units"] += [q for a in doc_used for q in documented[a] if q not in P["/units"]]
-    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P), "chain": chain}
-    conv_field = next((f for f in ("count_convention", "counting_convention") if f in d["length_model"]), None)
-    if conv_field:
-        conv, P["/count_convention"] = value(d, f"length_model.{conv_field}")
-    else:
-        conv = f"pure {unit} units of segment 'body' (gene orientation {gene_unit})" if mode != "total" else \
-            f"all units of segment 'body' ({unit} and interruptions; gene orientation {gene_unit})"
-        P["/count_convention"] = list(pmotif)
-    if mode:
-        P["/count_convention"] = P["/count_convention"] + [note("tralala build_pack", f"reference copies count {mode} units")]
-    zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
-    P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
-        "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
-    P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")]
-    P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
-    P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
-    pack = {
-        "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
-        "attribution": [f"STRchive (https://strchive.org), CC BY 4.0, locus {oid} at commit {COMMIT[:8]}; "
-                        "re-structured by tralala"],
-        "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
-        "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
-        "units": {u: u for u in sorted(used)}, "segments": [seg],
-        "ranges": {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg},
-        "provenance": P,
-    }
-    return pack, features, info
+    conv = f"pure {unit} units of segment 'body' (gene orientation {gene_unit})" if mode != "total" else \
+        f"all units of segment 'body' ({unit} and interruptions; gene orientation {gene_unit})"
+    return blocks, chain, used, conv, mode
 
 
-def class_stops(d, motif):
+def class_stops(d):
     """interrupted_str loci this builder must not force (reported, built elsewhere or after curation)."""
-    ua = d["motifs"].get("unit_alphabet", {}).get("value")
-    if not re.fullmatch("[ACGT]+", motif[0]) or (isinstance(ua, dict) and ua.get("amino_acid") == "Ala"):
-        raise BuildError("polyalanine / codon-based (GCN) locus: batch 3, not supported yet")
     if any("build_dependent_strand" in f for f in d["model"].get("engine_features", [])):
         raise BuildError("build-dependent strand: one unit orientation per pack cannot express it")
     for b, ra in sorted((d.get("reference_alleles") or {}).items()):

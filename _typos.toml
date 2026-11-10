@@ -20,3 +20,4 @@ mosaicism = "mosaicism"
 premutation = "premutation" # FMR1 55-200 CGG
 als = "als" # amyotrophic lateral sclerosis
 tru = "tru" # TruSeq (Illumina library kit)
+hpe = "hpe" # holoprosencephaly (STRchive HPE5_ZIC2)

@@ -541,17 +541,40 @@
    ]
   },
   "mondo": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "mondo",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/XLID_SOX3"
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "note": "STRchive MONDO:0010252 and MONDO:0800474",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0010712",
+     "note": "STRchive OMIM 312000 (PHPX) resolves to MONDO:0010712 (exactMatch, mondo_get_disease request 6473ab0419b8); MONDO:0800474 (ClinGen's gene-level SOX3 umbrella term, Moderate) has no OMIM xref (request 770ef9cbb713)",
+     "request_id": "7bd7337aeacb",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "reason": "Each STRchive OMIM phenotype gets its exactMatch MONDO term: 300123 -> MONDO:0010252, 312000 -> MONDO:0010712. The umbrella MONDO:0800474 (ClinGen gene-level curation) is replaced; manual review.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XLID_SOX3"
+    },
+    "value": [
+     "0010252",
+     "0800474"
+    ]
    },
    "value": [
     "0010252",
-    "0800474"
+    "0010712"
    ]
   },
   "omim": {
@@ -798,6 +821,22 @@
     },
     {
      "id": "PMID:21289259",
+     "source": "PubMed"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "notes.details",
+     "source": "STRchive seed",
+     "url": "https://strchive.org/loci/XLID_SOX3/"
+    }
+   ],
+   "value": 8
+  },
+  "contraction_pathogenic_min": {
+   "provenance": [
+    {
+     "id": "PMID:21289259",
+     "note": "7-Ala deletion: 15 -> 8 Ala (hypopituitarism); the only contraction allele reported, so the band is 8-8",
      "source": "PubMed"
     },
     {

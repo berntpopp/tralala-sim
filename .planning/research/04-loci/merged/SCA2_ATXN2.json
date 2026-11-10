@@ -2853,6 +2853,47 @@
   }
  },
  "disease": {
+  "additional": {
+   "provenance": [
+    {
+     "id": "NBK1275:0001",
+     "note": "Amyotrophic lateral sclerosis-risk alleles: alleles with 30, 31, or 32 repeats [Neuenschwander et al 2014]; they overlap the normal band (<=31) and the uncertain allele (32)",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1275:0034",
+     "note": "Risk alleles. Amyotrophic lateral sclerosis risk alleles have 30, 31, or 32 repeats",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "MONDO:0800224",
+     "note": "query ALS13 is ambiguous between MONDO:0008458 (SCA2) and MONDO:0800224; MONDO:0800224 'amyotrophic lateral sclerosis, susceptibility to, 13' (synonym ALS13, parent 'inherited disease susceptibility') is the exact term. OMIM lists ALS13 susceptibility under 183090, which is the exactMatch of MONDO:0008458, so this entry carries no OMIM id",
+     "request_id": "026645d7ffcb",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    },
+    {
+     "id": "HGNC:10555",
+     "note": "GenCC has only MONDO:0008458 (AD) for ATXN2 and ClinGen no ALS13 assertion: no curated inheritance for the susceptibility, so inheritance unknown",
+     "request_id": "399bacc77cae",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_find_curations"
+    },
+    {
+     "note": "issue #51: second disease entry, association risk",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "value": [
+    {
+     "association": "risk",
+     "inheritance": "unknown",
+     "mondo": "MONDO:0800224"
+    }
+   ]
+  },
   "age_onset": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -3073,30 +3114,40 @@
    ]
   },
   "inheritance": {
-   "confirmed_by": [
+   "provenance": [
     {
+     "id": "NBK1275:0001",
+     "note": "Dominant SCA2-causing alleles: 33 or more CAG repeats (heterozygous). Recessive SCA2-causing alleles: homozygous 31/31 repeat alleles [Tojima et al 2018], kept as this note only",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1275:0034",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "issue #51: dominant inheritance only; the homozygous-31 report is a note",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "reason": "The schema allows one inheritance per disease entry. Maintainer decision (issue #51): AD only; the homozygous 31/31 recessive report (GeneReviews NBK1275:0001, Tojima et al 2018) is recorded as a provenance note.",
+   "replaces": {
+    "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "inheritance",
      "file": "data/STRchive-loci.json",
-     "source": "STRchive"
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA2_ATXN2"
     },
-    {
-     "id": "NBK1275:diagnosis",
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages"
-    }
-   ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "inheritance",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA2_ATXN2"
+    "value": [
+     "AD",
+     "AR"
+    ]
    },
    "value": [
-    "AD",
-    "AR"
+    "AD"
    ]
   },
   "malacard": {
@@ -3498,32 +3549,35 @@
   "categories": {
    "provenance": [
     {
-     "id": "NBK1275:diagnosis",
+     "id": "NBK1275:0034",
+     "note": "Normal alleles have 31 or fewer CAG repeats; 32 is of uncertain clinical significance; reduced penetrance 33-34; full penetrance more than 34",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1275:0001",
      "source": "GeneReviews",
      "tool": "genereviews_search_passages"
     },
     {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "details",
+     "field": "benign_min",
      "file": "data/STRchive-loci.json",
+     "note": "normal band minimum 14 from STRchive",
      "source": "STRchive"
+    },
+    {
+     "note": "issue #51: bands per GeneReviews NBK1275:0034. ALS risk alleles 30-32 overlap the normal band, so they are a second disease entry (disease.additional), not a band",
+     "source": "tralala maintainer decision"
     }
    ],
    "value": {
-    "als_risk_tag": [
-     29,
-     32
-    ],
     "full_penetrance": [
      35,
      500
     ],
     "normal": [
      14,
-     31
-    ],
-    "recessive_homozygous": [
-     31,
      31
     ],
     "reduced_penetrance": [
