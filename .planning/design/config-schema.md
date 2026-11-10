@@ -88,6 +88,7 @@ args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--length-sd", "{param.length_sd}", "--seed", "{seed}", "--prefix", "{prefix}"]
 optional_pairs = []                        # [flag, placeholder] pairs dropped when unset
 quantity    = ["coverage"]                 # coverage | reads the tool accepts natively
+read_len_param = "length_mean"             # params key with the mean read length (conversion)
 params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000" }
 timeout_s   = 0                            # 0 = none (MucOneUp's hard 60 s timeouts dropped)
 
@@ -109,6 +110,10 @@ kind = "maf"                               # name_regex | maf | sam | haplotype_
 
 **Placeholders.** These are filled only from the run config and resolved paths, never from pack data, and argv is never passed to a shell:
 `{input} {out_dir} {prefix} {seed} {threads} {coverage} {reads} {param.<k>}`
+
+**Reads ↔ coverage.** When a job asks for a quantity the tool does not accept (a WGS coverage for a reads-only tool, an amplicon read count for PBSIM3), tralala converts it with the mean read length `L` from `params[read_len_param]` and the length `H` of the haplotype or amplicon passed: `coverage = reads × B / H` and `reads = ceil(coverage × H / B)`, where `B = L` for single-end and `B = 2L` for paired adapters (two `outputs.reads` entries; a read is a pair, as in the manifest and `native_basic`). Rounding up never delivers less than the requested coverage. Coverage is passed in Rust's shortest round-trip float format, like unconverted coverage. Without `read_len_param` the job is a hard error that says to add it. Each conversion is recorded in `provenance.json` under `reads[].conversions` as `{haplotype, requested, passed, bases_per_read}`.
+
+**Gzip.** Output and truth files whose name ends in `.gz` are gunzipped on read (multi-member gzip accepted); a corrupt file stops the run and names the file.
 
 **Model files.** Any `param` value that names an existing file is hashed into the fingerprint (fixes MucOneUp finding A5).
 
