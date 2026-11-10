@@ -46,6 +46,8 @@ def check(pack):
     seg_ids = [s["id"] for s in pack["segments"]]
     if len(set(seg_ids)) != len(seg_ids):
         err.append("duplicate segment ids")
+    if pack["builds"] and all(c.get("reverse") for c in pack["builds"].values()):
+        err.append("builds: every build is reverse; write the units in their orientation instead")
     for b, c in pack["builds"].items():
         if c["start0"] >= c["end"]:
             err.append(f"builds.{b}: start0 >= end")

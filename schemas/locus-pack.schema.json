@@ -205,6 +205,7 @@
         "chrom": {"type": "string"},
         "start0": {"type": "integer", "minimum": 0},
         "end": {"type": "integer", "minimum": 1},
+        "reverse": {"type": "boolean", "description": "true: this build's reference reads the reverse complement of the orientation the units are written in (locus on a segment inverted between assemblies); the body is inserted reverse-complemented and reference_allele.structure is in unit orientation. Not every build may be reverse"},
         "reference_allele": {
           "type": "object",
           "properties": {

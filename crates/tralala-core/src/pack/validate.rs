@@ -129,6 +129,12 @@ impl Pack {
     }
 
     fn check_builds(&self, r: &mut Report) {
+        if !self.builds.is_empty() && self.builds.values().all(|c| c.reverse) {
+            r.errors.push(
+                "builds: every build is reverse; write the units in their orientation instead"
+                    .into(),
+            );
+        }
         for (b, c) in &self.builds {
             if c.start0 >= c.end {
                 r.errors.push(format!("builds.{b}: start0 >= end"));
