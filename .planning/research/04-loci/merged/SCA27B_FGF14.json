@@ -1436,15 +1436,51 @@
    "value": 249
   },
   "benign_min": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+     "source": "GeneReviews",
+     "tool": "genereviews_get_passages_batch"
+    }
+   ],
+   "reason": "GeneReviews NBK599589:0001 gives normal 6-249 (STRchive 8); maintainer rule: GeneReviews bands",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    "value": 8
    },
-   "value": 8
+   "value": 6
+  },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+     "source": "GeneReviews",
+     "tool": "genereviews_get_passages_batch"
+    }
+   ],
+   "value": {
+    "full_penetrance": [
+     301,
+     937
+    ],
+    "normal": [
+     6,
+     249
+    ],
+    "reduced_penetrance": [
+     250,
+     300
+    ]
+   }
   },
   "counting_convention": {
    "provenance": [

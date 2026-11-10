@@ -375,6 +375,46 @@
      "note": "the normal class is the reference allele: the pack's base segments"
     }
    ]
+  },
+  {
+   "path": "length_model.benign_min",
+   "action": "override",
+   "value": 6,
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_get_passages_batch",
+     "id": "NBK599589:0001",
+     "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, Méreaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)"
+    }
+   ],
+   "reason": "GeneReviews NBK599589:0001 gives normal 6-249 (STRchive 8); maintainer rule: GeneReviews bands"
+  },
+  {
+   "path": "length_model.categories",
+   "action": "add",
+   "value": {
+    "normal": [
+     6,
+     249
+    ],
+    "reduced_penetrance": [
+     250,
+     300
+    ],
+    "full_penetrance": [
+     301,
+     937
+    ]
+   },
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_get_passages_batch",
+     "id": "NBK599589:0001",
+     "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, Méreaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)"
+    }
+   ]
   }
  ],
  "conflicts": [
