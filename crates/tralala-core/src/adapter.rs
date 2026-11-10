@@ -61,7 +61,8 @@ pub struct SimReads {
 }
 
 /// Anything that turns one haploid sequence into reads.
-pub trait ReadSimulator {
+/// `Sync`: the binary runs one simulator on several haplotypes at once.
+pub trait ReadSimulator: Sync {
     fn id(&self) -> &str;
     fn simulate(&self, job: &HaploidJob<'_>) -> crate::Result<SimReads>;
 }

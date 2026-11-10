@@ -94,6 +94,13 @@ aligner is a TOML file (config-schema.md §3a).
   with `--no-PG`, bwa with a fixed `-K`. Provenance has every step's argv and tool versions under
   `reads[].alignment`.
 
+## Threads
+
+`[run] threads` runs one adapter's haplotype jobs on up to `threads` workers at once, merged in job
+order, so output bytes never change. Each job's `{threads}` is `threads / workers` (at least 1);
+an adapter whose `[seed] thread_sensitive = true` always gets 1. Libraries, adapters and the
+alignment stage still run one after another (ponytail).
+
 ## Running the external tests
 
 The real-tool tests in `crates/tralala/tests/external_tools.rs` are `#[ignore]`d, so `make test`

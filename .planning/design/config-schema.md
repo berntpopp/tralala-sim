@@ -13,7 +13,8 @@
 [run]
 seed     = 42                  # u64; required (no implicit random seed: reproducibility first)
 out_dir  = "out/muc1_dupC"
-threads  = 4                   # parallelism only; never changes output bytes
+threads  = 4                   # parallelism only; never changes output bytes. Haplotype jobs of one adapter run on
+                               # min(threads, jobs) workers; each tool gets threads/workers ({threads}), 1 if thread_sensitive
 gzip     = false               # true: reads/*.fastq.gz (deterministic gzip, same decoded bytes)
 
 [reference.hg38]               # one table per build used; any build name a pack defines
