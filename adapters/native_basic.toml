@@ -1,0 +1,6 @@
+# Native simulator (no external tool): uniform fragments, substitution errors, fixed Phred.
+id       = "native_basic"
+platform = "illumina"
+kind     = "native"
+# fragment_mean absent = single-end; error_rate is per base; qual is Phred (0-93).
+params   = { read_len = "150", fragment_mean = "400", fragment_sd = "50", error_rate = "0.001", qual = "30" }
