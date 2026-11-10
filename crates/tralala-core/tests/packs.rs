@@ -125,7 +125,7 @@ fn schema_patterns() {
         ),
         // ECMA `$` is strict; Python's `re` `$` would accept a trailing newline here.
         (|v| v["version"] = json!("0.1.0\n"), "version: \"0.1.0\\n\""),
-        // ECMA `\d` is ASCII; Python's `re` `\d` would accept these Arabic-Indic digits.
+        // The schema says `[0-9]`, so Python rejects these Arabic-Indic digits too.
         (|v| v["version"] = json!("٠.١.٠"), "version: \"٠.١.٠\""),
         (
             |v| v["identity"]["hgnc_id"] = json!("4851"),

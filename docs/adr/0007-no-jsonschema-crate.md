@@ -9,8 +9,9 @@
 ## Decision
 `tralala validate` uses serde types with `deny_unknown_fields` plus a hand-written `validate()` for the
 semantic rules (probabilities sum to 1, motif alphabet, coordinates in range) and the schema's
-string `pattern`s, ported by hand as std char-class checks with ECMA semantics (ASCII `\d`, strict
-`$`; Python's `re` is looser on both). The committed
+string `pattern`s, ported by hand as std char-class checks with ECMA semantics (ASCII digits, strict
+`$`). The schema spells digits `[0-9]` so Python agrees; only `$` differs (Python's `re` also
+matches before a final newline), and Rust is the stricter side. The committed
 `schemas/*.schema.json` serve external users and are checked in CI and `make schemas` with Python
 `jsonschema==4.26.0` (`.planning/research/tools/validate_pack.py`), which is also the executable
 specification the Rust port follows.

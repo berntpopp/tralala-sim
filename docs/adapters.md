@@ -18,8 +18,9 @@ came from.
   stops with an error.
 - **Safety:** argv is rendered without a shell, from run-config values and resolved paths only,
   never from pack strings.
-- **Determinism:** a run's provenance records the weakest class among its adapters;
-  `simulate --check-determinism` runs each adapter twice and compares hashes.
+- **Determinism:** a run's provenance records the weakest class among its adapters. The class is
+  verified by running twice and comparing bytes: the e2e tests do this for `native_basic`, and
+  `make test-external` for PBSIM3 and ReSeq2. Do the same for a new adapter.
 
 - **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
   an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
@@ -33,7 +34,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 | Adapter | Tool | Model / profile | Determinism (checked) | Notes |
 |---|---|---|---|---|
 | `pbsim3_hifi` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
-| `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | without `ipf` ReSeq2 re-fits and writes `<stats>.ipf` next to the profile |
+| `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI |
 
 The ReSeq profile is a statistical model trained by the ReSeq author on public sequencing data

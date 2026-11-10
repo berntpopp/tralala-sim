@@ -3,7 +3,7 @@
 //! `#[ignore]`d: plain `make test` skips them, `make test-external` (and the CI `external` job)
 //! runs them with `--run-ignored only`, where a missing tool, model or profile is a failure, not a
 //! skip. Inputs: `pbsim` and `reseq2` on PATH, `TRALALA_PBSIM3_MODEL` (ERRHMM-SEQUEL.model),
-//! `TRALALA_RESEQ2_PROFILE` (a `.reseq` profile) and optionally `TRALALA_RESEQ2_IPF`.
+//! `TRALALA_RESEQ2_PROFILE` (a `.reseq` profile) and `TRALALA_RESEQ2_IPF` (its `.ipf`).
 
 #![allow(
     clippy::expect_used,
@@ -257,15 +257,13 @@ fn pbsim3_reads_trace_to_their_haplotype() {
 }
 
 #[test]
-#[ignore = "needs reseq2 (ReSeq2 2.0.3) and TRALALA_RESEQ2_PROFILE; run: make test-external"]
+#[ignore = "needs reseq2 (ReSeq2 2.0.3), TRALALA_RESEQ2_PROFILE and _IPF; run: make test-external"]
 fn reseq2_reads_trace_to_their_haplotype() {
     need_tool("reseq2", &["--version"]);
     let stats = need_env("TRALALA_RESEQ2_PROFILE");
-    let ipf = std::env::var("TRALALA_RESEQ2_IPF")
-        .map(|p| format!(", ipf = {p:?}"))
-        .unwrap_or_default();
+    let ipf = need_env("TRALALA_RESEQ2_IPF");
     let dir = adapters_dir("reseq2");
-    adapter_with(&dir, "reseq2", &format!("stats = {stats:?}{ipf}"));
+    adapter_with(&dir, "reseq2", &format!("stats = {stats:?}, ipf = {ipf:?}"));
     let a = run("rs-a", &dir, "reseq2", 1);
     let t = check_traceable(&a, "reseq2");
     assert!(
