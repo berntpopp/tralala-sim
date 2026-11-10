@@ -1,0 +1,30 @@
+# Toy end-to-end run: synthetic reference + toy pack, no external tools.
+# Paths are relative to the repository root.
+[run]
+seed    = 42
+out_dir = "out/toy"
+threads = 1
+
+[reference.toy]
+fasta = "fixtures/toy/toy.fa"   # index: fixtures/toy/toy.fa.fai
+
+[sample]
+build = "toy"
+sex   = "XX"
+
+[[locus]]
+pack     = "fixtures/toy/toy.pack.json"
+flank_bp = 300
+
+  [[locus.haplotype]]
+  copy    = 1
+  lengths = { aag = 8 }
+
+  [[locus.haplotype]]
+  copy    = 2
+  lengths = { aag = 18 }
+
+[[library]]
+kind     = "wgs"
+coverage = 10.0
+adapters = ["native_basic", "fake"]

@@ -1,0 +1,33 @@
+# ReSeq2 illuminaPE on one haplotype (research 03 §3.3). Output order varies with -j > 1, so
+# determinism is sorted_exact and tralala sorts reads by name. Not run in CI (needs reseq2).
+id          = "reseq2"
+platform    = "illumina"
+kind        = "command"
+executable  = "reseq2"
+version_cmd = ["--version"]
+args = ["illuminaPE", "-j", "{threads}", "-r", "{input}", "-s", "{param.stats}",
+        "-p", "{param.ipf}", "--refBias", "no", "-c", "{coverage}",
+        "--numReads", "{reads}", "--recordBaseIdentifier", "tll",
+        "--seed", "{seed}", "-1", "{out_dir}/R1.fq", "-2", "{out_dir}/R2.fq"]
+optional_pairs = [["-c", "{coverage}"], ["--numReads", "{reads}"], ["-p", "{param.ipf}"]]
+quantity    = ["coverage", "reads"]
+params      = { stats = "/models/reseq2/profile.reseq" }   # add ipf = "<file>.ipf" to skip re-fitting
+timeout_s   = 0
+
+[seed]
+mode        = "flag"
+min         = 0
+max         = 9223372036854775807   # TOML integers are i64; ReSeq2 accepts the full u64 range
+determinism = "sorted_exact"
+thread_sensitive = false
+
+[outputs]
+reads  = ["{out_dir}/R1.fq", "{out_dir}/R2.fq"]   # two entries = R1, R2
+format = "fastq"
+
+[origin]
+kind       = "name_regex"
+# Name template, not a regex: tll{block}_{n}:{start}:{ref}:{end}:{tile}:1337:1337 (1-based, inclusive end).
+# No strand in the name, so it is recorded as unknown. start 0 = adapter-only pair = no origin.
+regex      = "tll{_}_{_}:{start}:{_}:{end}:{_}"
+coord_base = 1

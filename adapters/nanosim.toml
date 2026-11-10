@@ -1,0 +1,32 @@
+# NanoSim genome mode (research 03 §3.3). Reproducibility is impossible upstream: simulator.py
+# reseeds from the OS per worker (:1590-1591), so determinism is "none" and recorded as such.
+# Not run in CI (needs NanoSim + a trained model).
+id          = "nanosim"
+platform    = "ont"
+kind        = "command"
+executable  = "simulator.py"
+version_cmd = ["--version"]
+args = ["genome", "-rg", "{input}", "-c", "{param.model_prefix}", "-o", "{prefix}",
+        "-x", "{coverage}", "-n", "{reads}", "-t", "{threads}", "-dna_type", "linear",
+        "--seed", "{seed}", "--fastq"]
+optional_pairs = [["-x", "{coverage}"], ["-n", "{reads}"]]
+quantity    = ["coverage", "reads"]
+params      = { model_prefix = "/models/nanosim/training" }
+timeout_s   = 0
+
+[seed]
+mode        = "flag"
+min         = 1            # 0 is skipped by `if args.seed:`
+max         = 4294967295
+determinism = "none"
+thread_sensitive = true
+
+[outputs]
+# One glob matches {prefix}_aligned_reads.fastq and {prefix}_unaligned_reads.fastq (sorted, concatenated).
+reads  = ["{prefix}_*aligned_reads.fastq"]
+format = "fastq"
+
+[origin]
+# Unaligned reads carry a meaningless position and the name embeds the record name (may contain
+# '_'), so v0.1 records the haplotype only. ponytail: upgrade to a name template for aligned reads.
+kind = "haplotype_only"

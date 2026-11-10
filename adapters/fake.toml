@@ -1,0 +1,29 @@
+# Test-only command adapter around fixtures/fake-sim.sh (POSIX sh + awk), so CI exercises the
+# full command-template path without external tools.
+id          = "fake"
+platform    = "illumina"
+kind        = "command"
+executable  = "../fixtures/fake-sim.sh"   # a relative path with '/' resolves against adapters/
+version_cmd = ["--version"]
+args = ["--input", "{input}", "--seed", "{seed}", "--out", "{out_dir}",
+        "--coverage", "{coverage}", "--reads", "{reads}", "--len", "{param.read_len}"]
+optional_pairs = [["--coverage", "{coverage}"], ["--reads", "{reads}"]]
+quantity    = ["coverage", "reads"]
+params      = { read_len = "50" }
+timeout_s   = 60
+
+[seed]
+mode        = "flag"
+min         = 1
+max         = 1000000
+determinism = "exact"
+
+[outputs]
+reads  = ["{out_dir}/fake_reads.fq"]
+format = "fastq"
+
+[origin]
+kind       = "name_regex"
+# Name template, not a regex: {start} {end} {len} = digits, {strand} = one of + - F R, {_} = anything.
+regex      = "fake{_}:{start}-{end}:{strand}"
+coord_base = 0
