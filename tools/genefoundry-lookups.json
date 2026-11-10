@@ -2061,6 +2061,521 @@
     ]
    },
    "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "query": "PHOX2B"
+   },
+   "date": "2026-11-10",
+   "request_id": "21d7d5f70666",
+   "result": {
+    "approved_symbol": "PHOX2B",
+    "hgnc_id": "HGNC:9143"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:9143"
+   },
+   "date": "2026-11-10",
+   "request_id": "6565d675648c",
+   "result": {
+    "hgnc_id": "HGNC:9143",
+    "omim_id": [
+     "603851"
+    ],
+    "symbol": "PHOX2B"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ARX"
+   },
+   "date": "2026-11-10",
+   "request_id": "14d7b2cd00b3",
+   "result": {
+    "approved_symbol": "ARX",
+    "hgnc_id": "HGNC:18060"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:18060"
+   },
+   "date": "2026-11-10",
+   "request_id": "d85467fc4d98",
+   "result": {
+    "hgnc_id": "HGNC:18060",
+    "omim_id": [
+     "300382"
+    ],
+    "symbol": "ARX"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "HOXA13"
+   },
+   "date": "2026-11-10",
+   "request_id": "6a648dcb6cb2",
+   "result": {
+    "approved_symbol": "HOXA13",
+    "hgnc_id": "HGNC:5102"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:5102"
+   },
+   "date": "2026-11-10",
+   "request_id": "ed6e4cf15f90",
+   "result": {
+    "hgnc_id": "HGNC:5102",
+    "omim_id": [
+     "142959"
+    ],
+    "symbol": "HOXA13"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ZIC2"
+   },
+   "date": "2026-11-10",
+   "request_id": "cf6306637786",
+   "result": {
+    "approved_symbol": "ZIC2",
+    "hgnc_id": "HGNC:12873"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:12873"
+   },
+   "date": "2026-11-10",
+   "request_id": "7ca5187cf798",
+   "result": {
+    "hgnc_id": "HGNC:12873",
+    "omim_id": [
+     "603073"
+    ],
+    "symbol": "ZIC2"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "HOXD13"
+   },
+   "date": "2026-11-10",
+   "request_id": "1b37df927141",
+   "result": {
+    "approved_symbol": "HOXD13",
+    "hgnc_id": "HGNC:5136"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:5136"
+   },
+   "date": "2026-11-10",
+   "request_id": "25bb2c09122d",
+   "result": {
+    "hgnc_id": "HGNC:5136",
+    "omim_id": [
+     "142989"
+    ],
+    "symbol": "HOXD13"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "TBX1"
+   },
+   "date": "2026-11-10",
+   "request_id": "50a61f2a34f5",
+   "result": {
+    "approved_symbol": "TBX1",
+    "hgnc_id": "HGNC:11592"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:11592"
+   },
+   "date": "2026-11-10",
+   "request_id": "6c6708b9f844",
+   "result": {
+    "hgnc_id": "HGNC:11592",
+    "omim_id": [
+     "602054"
+    ],
+    "symbol": "TBX1"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ZIC3"
+   },
+   "date": "2026-11-10",
+   "request_id": "0505195b76ac",
+   "result": {
+    "approved_symbol": "ZIC3",
+    "hgnc_id": "HGNC:12874"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:12874"
+   },
+   "date": "2026-11-10",
+   "request_id": "bedb2f7c22e4",
+   "result": {
+    "hgnc_id": "HGNC:12874",
+    "omim_id": [
+     "300265"
+    ],
+    "symbol": "ZIC3"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "PRDM12"
+   },
+   "date": "2026-11-10",
+   "request_id": "c78e2c9f0197",
+   "result": {
+    "approved_symbol": "PRDM12",
+    "hgnc_id": "HGNC:13997"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:13997"
+   },
+   "date": "2026-11-10",
+   "request_id": "21c15f43a222",
+   "result": {
+    "hgnc_id": "HGNC:13997",
+    "omim_id": [
+     "616458"
+    ],
+    "symbol": "PRDM12"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "SOX3"
+   },
+   "date": "2026-11-10",
+   "request_id": "64884e993842",
+   "result": {
+    "approved_symbol": "SOX3",
+    "hgnc_id": "HGNC:11199"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:11199"
+   },
+   "date": "2026-11-10",
+   "request_id": "d81dcce770c1",
+   "result": {
+    "hgnc_id": "HGNC:11199",
+    "omim_id": [
+     "313430"
+    ],
+    "symbol": "SOX3"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0800224"
+   },
+   "date": "2026-11-10",
+   "request_id": "baaccae62bb3",
+   "result": {
+    "mondo_id": "MONDO:0800224",
+    "mondo_version": "releases/2026-10-06",
+    "name": "amyotrophic lateral sclerosis, susceptibility to, 13",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0800026"
+   },
+   "date": "2026-11-10",
+   "request_id": "bbf70c649415",
+   "result": {
+    "mondo_id": "MONDO:0800026",
+    "mondo_version": "releases/2026-10-06",
+    "name": "central hypoventilation syndrome, congenital, 1, with or without Hirschsprung disease",
+    "omim_exact_match": [
+     "209880"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010632"
+   },
+   "date": "2026-11-10",
+   "request_id": "afc6722f764e",
+   "result": {
+    "mondo_id": "MONDO:0010632",
+    "mondo_version": "releases/2026-10-06",
+    "name": "developmental and epileptic encephalopathy, 1",
+    "omim_exact_match": [
+     "308350"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010317"
+   },
+   "date": "2026-11-10",
+   "request_id": "cb6bb8cf68ba",
+   "result": {
+    "mondo_id": "MONDO:0010317",
+    "mondo_version": "releases/2026-10-06",
+    "name": "intellectual disability, X-linked, with or without seizures, ARX-related",
+    "omim_exact_match": [
+     "300419"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007698"
+   },
+   "date": "2026-11-10",
+   "request_id": "0b8cbb8d83f4",
+   "result": {
+    "mondo_id": "MONDO:0007698",
+    "mondo_version": "releases/2026-10-06",
+    "name": "hand-foot-genital syndrome",
+    "omim_exact_match": [
+     "140000"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0012322"
+   },
+   "date": "2026-11-10",
+   "request_id": "e1f24e9e749c",
+   "result": {
+    "mondo_id": "MONDO:0012322",
+    "mondo_version": "releases/2026-10-06",
+    "name": "holoprosencephaly 5",
+    "omim_exact_match": [
+     "609637"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010654"
+   },
+   "date": "2026-11-10",
+   "request_id": "6dc25dc70e58",
+   "result": {
+    "mondo_id": "MONDO:0010654",
+    "mondo_version": "releases/2026-10-06",
+    "name": "Partington syndrome",
+    "omim_exact_match": [
+     "309510"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0008513"
+   },
+   "date": "2026-11-10",
+   "request_id": "0f788a4c87f5",
+   "result": {
+    "mondo_id": "MONDO:0008513",
+    "mondo_version": "releases/2026-10-06",
+    "name": "synpolydactyly type 1",
+    "omim_exact_match": [
+     "186000"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0008542"
+   },
+   "date": "2026-11-10",
+   "request_id": "15648b3bfe34",
+   "result": {
+    "mondo_id": "MONDO:0008542",
+    "mondo_version": "releases/2026-10-06",
+    "name": "tetralogy of fallot",
+    "omim_exact_match": [
+     "187500"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010752"
+   },
+   "date": "2026-11-10",
+   "request_id": "9fcc2ce05abf",
+   "result": {
+    "mondo_id": "MONDO:0010752",
+    "mondo_version": "releases/2026-10-06",
+    "name": "VACTERL association, X-linked, with or without hydrocephalus",
+    "omim_exact_match": [
+     "314390"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0014662"
+   },
+   "date": "2026-11-10",
+   "request_id": "bdcf6e8bab28",
+   "result": {
+    "mondo_id": "MONDO:0014662",
+    "mondo_version": "releases/2026-10-06",
+    "name": "congenital insensitivity to pain-hypohidrosis syndrome",
+    "omim_exact_match": [
+     "616488"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010252"
+   },
+   "date": "2026-11-10",
+   "request_id": "f5d4ebb8c7aa",
+   "result": {
+    "mondo_id": "MONDO:0010252",
+    "mondo_version": "releases/2026-10-06",
+    "name": "intellectual disability, X-linked, with panhypopituitarism",
+    "omim_exact_match": [
+     "300123"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010712"
+   },
+   "date": "2026-11-10",
+   "request_id": "6473ab0419b8",
+   "result": {
+    "mondo_id": "MONDO:0010712",
+    "mondo_version": "releases/2026-10-06",
+    "name": "panhypopituitarism, X-linked",
+    "omim_exact_match": [
+     "312000"
+    ]
+   },
+   "tool": "mondo_get_disease"
   }
  ],
  "mondo_version": "releases/2026-10-06",

@@ -85,7 +85,7 @@
             "additionalProperties": false,
             "required": ["label", "min", "max"],
             "properties": {
-              "label": {"enum": ["normal", "intermediate", "reduced_penetrance", "uncertain", "pathogenic", "risk", "contraction_pathogenic"]},
+              "label": {"enum": ["normal", "intermediate", "premutation", "reduced_penetrance", "uncertain", "pathogenic", "risk", "contraction_pathogenic"]},
               "min": {"type": "integer", "minimum": 0},
               "max": {"type": ["integer", "null"], "minimum": 0},
               "phenotype": {"type": "string"}

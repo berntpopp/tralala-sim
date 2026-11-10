@@ -26,7 +26,7 @@
 | `units` | yes | symbol → DNA | alphabet |
 | `segments[]` | yes | ordered `fixed`, `choice` or `repeat` (chain + length) | structure sampling |
 | `allele_classes[]` | no | allele-level alternatives that replace segments by id, with a weight (0 = only when explicitly requested) and a label | motif replacement (RFC1, FAME, BEAN1), insertion alleles (TAF1 SVA), LOI (HTT) |
-| `ranges` | no | `bands[]` (label, min, max, phenotype), `counted_segments`, `zygosity_rule` | truth labels only |
+| `ranges` | no | `bands[]` (label, min, max, phenotype), `counted_segments`, `zygosity_rule`; band labels: normal, intermediate, premutation (unstable carrier range, e.g. FMR1 55-200), reduced_penetrance, uncertain, pathogenic, risk, contraction_pathogenic | truth labels only |
 | `variants` | no | catalogue: segment, allowed_units, optional allowed_indices, `edits[{start, del_len, ins}]`, class, citation, strict | variant placement |
 | `variant_rules[]` | no | class rules such as `net_len_mod3` and `allowed_indices` | truth labels |
 | `paralogs[]` | no | build, chrom, interval, note | v0.2 background reads |

@@ -350,6 +350,49 @@
      "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
     }
    ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "override",
+   "value": [
+    "0010252",
+    "0010712"
+   ],
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "note": "STRchive MONDO:0010252 and MONDO:0800474"
+    },
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "MONDO:0010712",
+     "request_id": "7bd7337aeacb",
+     "note": "STRchive OMIM 312000 (PHPX) resolves to MONDO:0010712 (exactMatch, mondo_get_disease request 6473ab0419b8); MONDO:0800474 (ClinGen's gene-level SOX3 umbrella term, Moderate) has no OMIM xref (request 770ef9cbb713)"
+    }
+   ],
+   "reason": "Each STRchive OMIM phenotype gets its exactMatch MONDO term: 300123 -> MONDO:0010252, 312000 -> MONDO:0010712. The umbrella MONDO:0800474 (ClinGen gene-level curation) is replaced; manual review."
+  },
+  {
+   "path": "length_model.contraction_pathogenic_min",
+   "action": "add",
+   "value": 8,
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:21289259",
+     "note": "7-Ala deletion: 15 -> 8 Ala (hypopituitarism); the only contraction allele reported, so the band is 8-8"
+    },
+    {
+     "source": "STRchive seed",
+     "field": "notes.details",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "url": "https://strchive.org/loci/XLID_SOX3/"
+    }
+   ]
   }
  ],
  "conflicts": [
