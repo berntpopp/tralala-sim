@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use tralala, please cite it as below."
+type: software
+title: "tralala"
+abstract: >-
+  A config-driven, truth-tracked diploid tandem-repeat haplotype and read
+  simulator. It generalises MucOneUp from the MUC1 VNTR to any tandem-repeat
+  locus described by a data-only locus pack.
+version: 0.1.0
+date-released: "2026-11-10"
+repository-code: "https://github.com/berntpopp/tralala"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.64898/2026.05.08.723876"
+    description: "MucOneUp preprint (tralala generalises MucOneUp); cite it until a tralala paper exists"
+keywords:
+  - tandem repeats
+  - VNTR
+  - STR
+  - read simulation
+  - bioinformatics
+  - genomics
+authors:
+  - family-names: Popp
+    given-names: Bernt
+    orcid: "https://orcid.org/0000-0002-3679-1081"

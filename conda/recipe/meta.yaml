@@ -1,0 +1,45 @@
+{% set version = "0.1.0" %}
+
+package:
+  name: tralala
+  version: {{ version }}
+
+source:
+  url: https://github.com/berntpopp/tralala/archive/v{{ version }}.tar.gz
+  # ponytail: placeholder until v0.1.0 is tagged; upgrade: sha256 of the release tarball.
+  sha256: 0000000000000000000000000000000000000000000000000000000000000000
+
+build:
+  number: 0
+  run_exports:
+    - {{ pin_subpackage('tralala', max_pin="x.x") }}
+
+requirements:
+  build:
+    - {{ compiler('rust') }}
+    - {{ stdlib('c') }}
+    - cargo-bundle-licenses
+
+test:
+  commands:
+    - tralala --version
+    - tralala validate --help
+
+about:
+  home: https://github.com/berntpopp/tralala
+  license: MIT
+  license_family: MIT
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
+  summary: Config-driven diploid truth-tracked tandem-repeat haplotype and read simulator
+  dev_url: https://github.com/berntpopp/tralala
+
+extra:
+  additional-platforms:
+    - linux-aarch64
+    - osx-arm64
+  identifiers:
+    - doi:10.64898/2026.05.08.723876
+  recipe-maintainers:
+    - berntpopp

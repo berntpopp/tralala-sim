@@ -1,0 +1,27 @@
+Locus pack data licence
+=======================
+
+The locus packs in `packs/` are data, not software. They are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The code in this repository is licensed separately under the MIT licence (see LICENSE).
+Each pack names its own SPDX licence (`licence`) and required attribution lines
+(`attribution`); tralala copies both into the provenance of every run that uses it.
+
+Copyright (c) 2026 Bernt Popp, for the tralala-specific structure and curation of the packs.
+
+STRchive attribution
+--------------------
+
+Locus data derived from STRchive (https://strchive.org, https://github.com/dashnowlab/STRchive,
+version 2.28.0, commit 84a798a) by Harriet Dashnow et al., licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Modified by tralala: fields remapped to the
+tralala locus-pack schema and supplemented with other sources. Cite: Hiatt L. et al.,
+Genome Medicine 2025, doi:10.1186/s13073-025-01454-4.
+
+Other sources
+-------------
+
+`packs/ADTKD_MUC1/` also uses the MUC1 repeat-unit model of MucOneUp
+(https://github.com/berntpopp/MucOneUp, commit e85ccdf, MIT).
