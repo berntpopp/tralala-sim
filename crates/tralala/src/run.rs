@@ -9,8 +9,8 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 use tralala_core::adapter::{
-    AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, NativeBasic, Quantity,
-    ReadSimulator, SimReads,
+    AdapterDef, AdapterKind, Determinism, FastqRecord, NativeBasic, Quantity, ReadSimulator,
+    SimReads,
 };
 use tralala_core::allele::{Assembled, assemble};
 use tralala_core::config::{Library, Reference, RunConfig};
@@ -27,9 +27,11 @@ use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
 
 mod fingerprint;
+mod jobs;
 mod snps;
 mod truth;
 use fingerprint::run_fingerprint;
+use jobs::simulate_jobs;
 use truth::truth_json;
 
 /// Bin-level errors are messages with their context already attached.
@@ -494,23 +496,10 @@ fn simulate_adapter(
     let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
     let mut post_argv = Vec::new();
     let mut conversions = Vec::new();
-    // ponytail: haplotypes run sequentially (run.threads is passed to the tool only);
-    // upgrade: std::thread::scope over jobs, output kept in job order.
-    for job in jobs {
-        let seed = derive_seed(
-            c.cfg.run.seed,
-            &format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name),
-        );
-        let slice = &job.asm.sequence[job.offset..job.offset + job.len];
-        let hj = HaploidJob {
-            record: &job.asm.name,
-            sequence: slice,
-            quantity: job.quantity,
-            seed,
-            threads: c.cfg.run.threads,
-        };
+    let outs = simulate_jobs(c, def, sim, jobs);
+    for (job, out) in jobs.iter().zip(outs) {
         conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
-        let mut out: SimReads = sim.simulate(&hj).map_err(ctx(c.adapter))?;
+        let mut out: SimReads = out.map_err(ctx(c.adapter))?;
         if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
             return Err(format!(
                 "{}: mixed single- and paired-end output",
