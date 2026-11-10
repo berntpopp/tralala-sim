@@ -264,7 +264,14 @@
                        "start": {"$ref": "#/$defs/weights"},
                        "end_states": {"type": "array", "items": {"type": "string"}, "description": "Chain must end in one of these; sampling is conditioned on exact length"},
                        "transitions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/weights"}}}},
-           "length": {"$ref": "#/$defs/length"}}}
+           "length": {"$ref": "#/$defs/length"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "kind", "builds"],
+         "description": "A reference-genome interval inside builds.<b> [start0, end), copied verbatim from the reference FASTA at run time; never counted, never a unit",
+         "properties": {
+           "id": {"type": "string"}, "kind": {"const": "reference"},
+           "builds": {"type": "object", "minProperties": 1,
+                      "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["start0", "end"],
+                                               "properties": {"start0": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}}}}}}
       ]
     }
   }

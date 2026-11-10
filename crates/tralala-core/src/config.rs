@@ -207,7 +207,7 @@ pub struct Snps {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SnpRegion {
-    /// The reference flanks only.
+    /// Bases copied from the reference: the flanks and any `reference` segments.
     #[default]
     Flanks,
     /// The units of every segment (between the flanks).

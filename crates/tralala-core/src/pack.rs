@@ -175,6 +175,21 @@ pub enum Segment {
         chain: Chain,
         length: LengthModel,
     },
+    /// A reference-genome interval, copied verbatim from the reference at run time (per build,
+    /// inside that build's `[start0, end)`). Never counted and never a unit: in the coordinate map
+    /// it is a [`crate::allele::MapKind::Flank`] record, always in reference orientation.
+    Reference {
+        id: String,
+        builds: BTreeMap<String, Span>,
+    },
+}
+
+/// A 0-based half-open reference interval of one build.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Span {
+    pub start0: u64,
+    pub end: u64,
 }
 
 impl Segment {
@@ -182,7 +197,10 @@ impl Segment {
     #[must_use]
     pub fn id(&self) -> &str {
         match self {
-            Self::Fixed { id, .. } | Self::Choice { id, .. } | Self::Repeat { id, .. } => id,
+            Self::Fixed { id, .. }
+            | Self::Choice { id, .. }
+            | Self::Repeat { id, .. }
+            | Self::Reference { id, .. } => id,
         }
     }
 }
@@ -367,4 +385,5 @@ pub struct Report {
     pub warnings: Vec<String>,
 }
 
+mod reference;
 mod validate;

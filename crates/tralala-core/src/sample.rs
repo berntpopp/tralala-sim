@@ -251,10 +251,7 @@ fn unit_seq<'a>(pack: &'a Pack, symbol: &str) -> crate::Result<&'a String> {
     })
 }
 
-#[expect(
-    clippy::too_many_lines,
-    reason = "one match over the three segment kinds"
-)]
+#[expect(clippy::too_many_lines, reason = "one match over the segment kinds")]
 fn resolve_one(
     pack: &Pack,
     spec: &HaplotypeSpec,
@@ -324,6 +321,12 @@ fn resolve_one(
                 id: id.clone(),
                 repeat: false,
                 units: one(sequence),
+            },
+            // Copied from the reference at assembly time; no units.
+            Segment::Reference { .. } => SegmentInstance {
+                id: id.clone(),
+                repeat: false,
+                units: Vec::new(),
             },
             Segment::Choice { options, .. } => {
                 let w: Vec<f64> = options.iter().map(|o| o.weight).collect();

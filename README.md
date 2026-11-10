@@ -43,7 +43,8 @@ The toy run uses the built-in `native_basic` simulator, so it needs no NanoSim, 
 
 - **Locus packs** (`packs/<STRchive_ID>/pack.json`): JSON data that describes one region. No locus
   has code of its own. See [docs/locus-pack.md](docs/locus-pack.md).
-- **Segments:** a region is an ordered list of `fixed`, `choice` and `repeat` segments. A repeat is
+- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat` and `reference`
+  (a reference interval copied per build, for region packs) segments. A repeat is
   a Markov chain over repeat units, sampled conditioned on exact length and end state; a pure STR
   is a one-state self-loop.
 - **Adapters:** read simulators. `native_basic` is built in; external tools are TOML command

@@ -1,6 +1,8 @@
 //! Variant edits and haplotype assembly with an exact coordinate map.
 
-use crate::pack::{Edit, Orientation, Pack, Strand};
+use std::collections::BTreeMap;
+
+use crate::pack::{Edit, Orientation, Pack, Segment, Span, Strand};
 use crate::sample::Haplotype;
 
 /// Apply edits in order to one unit (positions refer to the current, already-edited unit).
@@ -86,38 +88,88 @@ pub(crate) fn revcomp(seq: &[u8]) -> crate::Result<Vec<u8>> {
         .collect()
 }
 
-/// Reference coordinates `(flank5[0], flank3[0])` and the `reverse` flag for `build`.
-fn flank_starts(pack: &Pack, build: &str, flank5_len: usize) -> crate::Result<(u64, u64, bool)> {
-    let bad = |problem: String| crate::Error::InvalidPack {
+/// Reference bases around and inside the pack interval of one build.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct RefSlices<'a> {
+    /// Ends at `builds[build].start0`.
+    pub flank5: &'a [u8],
+    /// The pack interval `[start0, end)`; `reference` segments are cut from it.
+    pub body: &'a [u8],
+    /// Starts at `builds[build].end`.
+    pub flank3: &'a [u8],
+}
+
+fn bad(pack: &Pack, problem: String) -> crate::Error {
+    crate::Error::InvalidPack {
         id: pack.id.clone(),
         problems: vec![problem],
-    };
-    let b = pack
-        .builds
+    }
+}
+
+/// The bases of `reference` segment `id` (`builds` is its per-build interval), cut from `body`.
+fn reference_bytes(
+    pack: &Pack,
+    build: &str,
+    id: &str,
+    builds: &BTreeMap<String, Span>,
+    body: &[u8],
+) -> crate::Result<(Vec<u8>, MapKind)> {
+    let start0 = pack.builds.get(build).map_or(0, |b| b.start0);
+    let sp = builds
         .get(build)
-        .ok_or_else(|| bad(format!("no build {build:?}")))?;
-    let start = b.start0.checked_sub(flank5_len as u64).ok_or_else(|| {
-        bad(format!(
-            "builds.{build}: flank5 of {flank5_len} bp runs past position 0"
-        ))
+        .ok_or_else(|| bad(pack, format!("segment {id}: no interval for {build}")))?;
+    let at = |p: u64| usize::try_from(p.saturating_sub(start0)).unwrap_or(usize::MAX);
+    let bytes = body.get(at(sp.start0)..at(sp.end)).ok_or_else(|| {
+        bad(
+            pack,
+            format!(
+                "segment {id}: the reference body ({} bp) does not cover [{}, {})",
+                body.len(),
+                sp.start0,
+                sp.end
+            ),
+        )
     })?;
-    Ok((start, b.end, b.reverse))
+    let kind = MapKind::Flank {
+        ref_start0: sp.start0,
+    };
+    Ok((bytes.to_vec(), kind))
 }
 
 /// Assemble flank5 + segments + flank3 in reference orientation. With
-/// `unit_orientation = gene` on a minus-strand pack, the unit chain is reversed and each unit
+/// `unit_orientation = gene` on a minus-strand pack, the segment order is reversed and each unit
 /// reverse-complemented; `builds[build].reverse` flips that once more (this build's reference reads
-/// the other strand). `flank5` ends at `builds[build].start0`, `flank3` starts at its `end`.
+/// the other strand). `reference` segments are genome sequence: cut from `refs.body`, they move
+/// with the segment order but are never reverse-complemented.
 pub fn assemble(
     pack: &Pack,
     haplotype: &Haplotype,
     build: &str,
-    flank5: &[u8],
-    flank3: &[u8],
+    refs: &RefSlices<'_>,
 ) -> crate::Result<Assembled> {
-    let (flank5_start0, flank3_start0, reverse) = flank_starts(pack, build, flank5.len())?;
-    let mut parts: Vec<(Vec<u8>, MapKind)> = Vec::new();
+    let b = pack
+        .builds
+        .get(build)
+        .ok_or_else(|| bad(pack, format!("no build {build:?}")))?;
+    let (flank5, flank3) = (refs.flank5, refs.flank3);
+    let flank5_start0 = b.start0.checked_sub(flank5.len() as u64).ok_or_else(|| {
+        bad(
+            pack,
+            format!(
+                "builds.{build}: flank5 of {} bp runs past position 0",
+                flank5.len()
+            ),
+        )
+    })?;
+    // (sequence, map kind, genomic: copied from the reference, never reverse-complemented)
+    let mut parts: Vec<(Vec<u8>, MapKind, bool)> = Vec::new();
     for seg in &haplotype.segments {
+        let base = pack.segments.iter().find(|s| s.id() == seg.id);
+        if let Some(Segment::Reference { builds, .. }) = base {
+            let (bytes, kind) = reference_bytes(pack, build, &seg.id, builds, refs.body)?;
+            parts.push((bytes, kind, true));
+            continue;
+        }
         for (i, u) in seg.units.iter().enumerate() {
             let kind = MapKind::Unit {
                 segment: seg.id.clone(),
@@ -125,40 +177,36 @@ pub fn assemble(
                 symbol: u.symbol.clone(),
                 variant: u.variant.clone(),
             };
-            parts.push((u.sequence.as_bytes().to_vec(), kind));
+            parts.push((u.sequence.as_bytes().to_vec(), kind, false));
         }
     }
     let gene_minus =
         pack.unit_orientation == Orientation::Gene && pack.identity.strand == Strand::Minus;
-    if gene_minus != reverse {
+    if gene_minus != b.reverse {
         parts.reverse();
-        for (seq, _) in &mut parts {
-            *seq = revcomp(seq)?;
+        for (seq, _, genomic) in &mut parts {
+            if !*genomic {
+                *seq = revcomp(seq)?;
+            }
         }
     }
     if !flank5.is_empty() {
-        parts.insert(
-            0,
-            (
-                flank5.to_vec(),
-                MapKind::Flank {
-                    ref_start0: flank5_start0,
-                },
-            ),
-        );
+        let kind = MapKind::Flank {
+            ref_start0: flank5_start0,
+        };
+        parts.insert(0, (flank5.to_vec(), kind, true));
     }
     if !flank3.is_empty() {
-        parts.push((
-            flank3.to_vec(),
-            MapKind::Flank {
-                ref_start0: flank3_start0,
-            },
-        ));
+        parts.push((flank3.to_vec(), MapKind::Flank { ref_start0: b.end }, true));
     }
+    Ok(concat(&haplotype.name, parts))
+}
 
+/// Join the parts into one sequence with its gap-free coordinate map.
+fn concat(name: &str, parts: Vec<(Vec<u8>, MapKind, bool)>) -> Assembled {
     let mut sequence = Vec::new();
     let mut map = Vec::with_capacity(parts.len());
-    for (seq, kind) in parts {
+    for (seq, kind, _) in parts {
         let hap_start = sequence.len() as u64;
         sequence.extend_from_slice(&seq);
         map.push(MapRecord {
@@ -167,11 +215,11 @@ pub fn assemble(
             kind,
         });
     }
-    Ok(Assembled {
-        name: haplotype.name.clone(),
+    Assembled {
+        name: name.to_owned(),
         sequence,
         map,
-    })
+    }
 }
 
 #[cfg(test)]
@@ -262,9 +310,23 @@ mod tests {
         assert_eq!(pos, a.sequence.len() as u64);
     }
 
+    fn sl<'a>(flank5: &'a [u8], body: &'a [u8], flank3: &'a [u8]) -> RefSlices<'a> {
+        RefSlices {
+            flank5,
+            body,
+            flank3,
+        }
+    }
+
     #[test]
     fn plus_strand_with_flanks() {
-        let a = assemble(&pack("+", "reference"), &hap(), "b", b"GGGG", b"CC").expect("asm");
+        let a = assemble(
+            &pack("+", "reference"),
+            &hap(),
+            "b",
+            &sl(b"GGGG", b"", b"CC"),
+        )
+        .expect("asm");
         assert_eq!(a.sequence, b"GGGGAACGGTTTCC");
         check_map(&a);
         assert_eq!(a.map[0].kind, MapKind::Flank { ref_start0: 96 });
@@ -277,7 +339,8 @@ mod tests {
 
     #[test]
     fn minus_strand_round_trip() {
-        let a = assemble(&pack("-", "gene"), &hap(), "b", b"", b"").expect("asm");
+        let none = RefSlices::default();
+        let a = assemble(&pack("-", "gene"), &hap(), "b", &none).expect("asm");
         check_map(&a);
         // Reverse-complement back to gene orientation gives the plain concatenation.
         assert_eq!(revcomp(&a.sequence).expect("rc"), b"AACGGTTT");
@@ -285,7 +348,7 @@ mod tests {
         assert!(matches!(&a.map[2].kind, MapKind::Unit { index: 1, symbol, .. } if symbol == "A"));
         assert_eq!(&a.sequence[5..8], b"GTT");
         // Gene orientation on a plus strand is not flipped.
-        let p = assemble(&pack("+", "gene"), &hap(), "b", b"", b"").expect("asm");
+        let p = assemble(&pack("+", "gene"), &hap(), "b", &none).expect("asm");
         assert_eq!(p.sequence, b"AACGGTTT");
     }
 
@@ -293,7 +356,7 @@ mod tests {
     fn reversed_build() {
         let mut p = pack("+", "reference");
         p.builds.get_mut("b").expect("build").reverse = true;
-        let a = assemble(&p, &hap(), "b", b"GGGG", b"CC").expect("asm");
+        let a = assemble(&p, &hap(), "b", &sl(b"GGGG", b"", b"CC")).expect("asm");
         check_map(&a);
         // Body = revcomp(AAC GGT TT) between the untouched reference flanks.
         assert_eq!(a.sequence, b"GGGGAAACCGTTCC");
@@ -310,13 +373,76 @@ mod tests {
     fn reversed_build_of_gene_minus_pack_cancels_out() {
         let mut g = pack("-", "gene");
         g.builds.get_mut("b").expect("build").reverse = true;
-        let a = assemble(&g, &hap(), "b", b"", b"").expect("asm");
+        let a = assemble(&g, &hap(), "b", &RefSlices::default()).expect("asm");
         assert_eq!(a.sequence, b"AACGGTTT");
     }
 
     #[test]
     fn build_must_exist_and_fit_flank5() {
-        assert!(assemble(&pack("+", "reference"), &hap(), "nope", b"G", b"C").is_err());
-        assert!(assemble(&pack("+", "reference"), &hap(), "b", &[b'G'; 101], b"C").is_err());
+        let p = pack("+", "reference");
+        assert!(assemble(&p, &hap(), "nope", &sl(b"G", b"", b"C")).is_err());
+        assert!(assemble(&p, &hap(), "b", &sl(&[b'G'; 101], b"", b"C")).is_err());
+    }
+
+    /// `hap()` with a `reference` segment `g` over `[102, 105)` between the repeat and `f`.
+    fn with_reference(strand: &str, orientation: &str) -> (Pack, Haplotype) {
+        let mut p = pack(strand, orientation);
+        p.segments.push(Segment::Reference {
+            id: "g".into(),
+            builds: BTreeMap::from([(
+                "b".into(),
+                Span {
+                    start0: 102,
+                    end: 105,
+                },
+            )]),
+        });
+        let mut h = hap();
+        h.segments.insert(
+            1,
+            SegmentInstance {
+                id: "g".into(),
+                repeat: false,
+                units: Vec::new(),
+            },
+        );
+        (p, h)
+    }
+
+    // The pack interval [100, 108) of the reference; `g` is its bases 2..5, "GTA".
+    const BODY: &[u8] = b"ACGTACGT";
+
+    #[test]
+    fn reference_segment_is_copied_from_the_body() {
+        let (p, h) = with_reference("+", "reference");
+        let a = assemble(&p, &h, "b", &sl(b"GG", BODY, b"CC")).expect("asm");
+        check_map(&a);
+        assert_eq!(a.sequence, b"GGAACGGTGTATTCC");
+        assert_eq!(a.map[3].kind, MapKind::Flank { ref_start0: 102 });
+        assert_eq!(&a.sequence[8..11], b"GTA");
+    }
+
+    #[test]
+    fn reference_segment_keeps_reference_orientation_when_flipped() {
+        let (g, h) = with_reference("-", "gene");
+        let mut r = with_reference("+", "reference").0;
+        r.builds.get_mut("b").expect("build").reverse = true;
+        for p in [g, r] {
+            let a = assemble(&p, &h, "b", &sl(b"", BODY, b"")).expect("asm");
+            check_map(&a);
+            // revcomp(TT) GTA revcomp(GGT) revcomp(AAC): the units flip, the genome does not.
+            assert_eq!(a.sequence, b"AAGTAACCGTT");
+            assert_eq!(a.map[1].kind, MapKind::Flank { ref_start0: 102 });
+            assert_eq!(&a.sequence[2..5], &BODY[2..5]);
+        }
+    }
+
+    #[test]
+    fn reference_segment_needs_its_bases() {
+        let (p, h) = with_reference("+", "reference");
+        assert!(assemble(&p, &h, "b", &sl(b"", b"ACGT", b"")).is_err());
+        let mut q = p.clone();
+        q.builds.insert("c".into(), q.builds["b"].clone());
+        assert!(assemble(&q, &h, "c", &sl(b"", BODY, b"")).is_err());
     }
 }

@@ -32,6 +32,7 @@ impl Pack {
         self.check_patterns(&mut r);
         self.check_segment_refs(&mut r);
         self.check_builds(&mut r);
+        self.check_reference_segments(&mut r);
         self.check_sequences_and_weights(&mut r);
         let reach_all = self.check_repeats(&mut r);
         for u in self.units.keys().filter(|u| !reach_all.contains(*u)) {
@@ -450,6 +451,7 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
                 _ => {}
             }
         }
+        Segment::Reference { .. } => {}
     }
 }
 
