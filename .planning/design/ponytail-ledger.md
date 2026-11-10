@@ -19,7 +19,7 @@
 | Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
 | gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); tralala's own outputs are plain FASTQ/TSV | first run whose outputs exceed about 1 GB: write `.gz` and stream instead of buffering |
 | BAM/SAM parsing for origins | MAF and name-regex origins; plain-text SAM | first adapter that emits only BAM |
-| ccs (PacBio multi-pass → HiFi) | `pbsim3_clr`: single pass, ERRHMM at 0.85 (CLR-like, Phred-0 qualities); no HiFi adapter | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |
+| ccs (PacBio multi-pass → HiFi) | `pbsim3_hifi` (issue #22): PBSIM3 multi-pass (10 passes, ERRHMM 0.85), then ccs 6.4.0 writes FASTQ; origins via `origin.kind = "maf_zmw"` (a ccs read takes its ZMW's subread span). ccs has no seed but was byte-identical across reruns and `-j 1/2/4`, so the adapter declares `exact` and `make test-external` re-checks it. ccs's version is not probed (only the executable's is); delivered coverage is below `--depth` by the ZMWs ccs drops at `--min-rq` | a rerun that differs: downgrade to `sorted_exact`/`none`; per-post version probes; yield-corrected depth |
 | SNaPshot and ORF/toxic-protein modules | stored in `pack.modules`, not executed | v0.2 plugin: `tralala assay <module>` reading `truth.json` |
 | Fitting transitions from structures (`fit-transitions`) | transitions taken from MucOneUp's table | v0.2 core tool, for building packs from HPRC/T2T structures |
 | Ploidy > 2 for autosomes, aneuploidy | from sample sex + chrom_class (1 or 2 copies) | when requested |

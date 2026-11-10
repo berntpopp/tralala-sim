@@ -309,10 +309,12 @@ fn origin_problems(o: &OriginSpec, outputs: Option<&OutputSpec>, p: &mut Vec<Str
         p.push("origin.descending_is_reverse needs kind name_regex".into());
     }
     match o.kind.as_str() {
-        "maf" if outputs.is_some_and(|out| out.truth.is_none()) => {
-            p.push("origin maf needs outputs.truth".into());
+        k @ ("maf" | "maf_zmw") if outputs.is_some_and(|out| out.truth.is_none()) => {
+            p.push(format!("origin {k} needs outputs.truth"));
         }
-        "haplotype_only" | "maf" => {}
+        // maf_zmw: PacBio consensus reads (`movie/zmw/ccs`) take the span their ZMW's subreads
+        // (`movie/zmw/<pass>`) share in the MAF.
+        "haplotype_only" | "maf" | "maf_zmw" => {}
         "name_regex" => match o.regex.as_deref().map(parse_template) {
             None => p.push("origin name_regex needs regex (a name template)".into()),
             Some(Err(e)) => p.push(e),
@@ -325,7 +327,7 @@ fn origin_problems(o: &OriginSpec, outputs: Option<&OutputSpec>, p: &mut Vec<Str
         },
         // ponytail: no SAM/BAM origins in v0.1; upgrade: plain SAM parser, then noodles for BAM.
         k => p.push(format!(
-            "origin.kind {k:?} unsupported (name_regex, maf, haplotype_only)"
+            "origin.kind {k:?} unsupported (name_regex, maf, maf_zmw, haplotype_only)"
         )),
     }
 }

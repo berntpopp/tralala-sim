@@ -202,6 +202,72 @@ fn gzip_fastq_and_maf() {
 }
 
 #[test]
+fn zmw_spans_from_subreads() {
+    assert_eq!(zmw("S1/7/ccs"), Ok("S1/7"));
+    assert_eq!(zmw("m64011_190830/12/0_812"), Ok("m64011_190830/12"));
+    assert!(zmw("S1_7").is_err() && zmw("7/ccs").is_err());
+    // PBSIM3 multi-pass: one block per pass, all on the ZMW's template.
+    let maf = "a\ns hap1 10 5 + 300 ACGTA\ns S1/1/0 0 5 + 5 ACGTA\n\n\
+               a\ns hap1 10 5 + 300 ACGTA\ns S1/1/1 0 5 + 5 ACGTA\n\n\
+               a\ns hap1 40 3 + 300 ACG\ns S1/2/0 0 3 - 3 ACG\n";
+    let spans = zmw_spans(&parse_maf(maf).unwrap()).unwrap();
+    assert_eq!(
+        spans,
+        BTreeMap::from([
+            ("S1/1".to_string(), (10, 15, '+')),
+            ("S1/2".to_string(), (40, 43, '-'))
+        ])
+    );
+    let split = maf.replace("S1/2/0", "S1/1/2");
+    let e = zmw_spans(&parse_maf(&split).unwrap()).unwrap_err();
+    assert!(e.contains("ZMW S1/1: subreads disagree"), "{e}");
+    let flat = maf.replace("S1/2/0", "S1_2");
+    assert!(zmw_spans(&parse_maf(&flat).unwrap()).is_err());
+}
+
+#[test]
+fn maf_zmw_maps_ccs_reads_to_their_zmw() {
+    let s = seq();
+    let (src, w) = (TempDir::new("zmwsrc"), TempDir::new("zmw"));
+    let fq = "@S1/2/ccs np=10 rq=0.999\nACG\n+\n~~~\n@S1/1/ccs np=9 rq=0.998\nACGTA\n+\n~~~~~\n";
+    fs::write(src.0.join("sim.hifi.fastq"), fq).unwrap();
+    let maf = "a\ns hap1 10 5 + 300 ACGTA\ns S1/1/0 0 5 + 5 ACGTA\n\n\
+               a\ns hap1 10 5 + 300 ACGTA\ns S1/1/1 0 5 + 5 ACGTA\n\n\
+               a\ns hap1 40 3 + 300 ACG\ns S1/2/0 0 3 - 3 ACG\n";
+    fs::write(src.0.join("sim_0001.maf.gz"), gz(&[maf])).unwrap();
+    let copy = sh(
+        &[
+            "-c",
+            &format!("cp {}/* \"$0\"", src.0.display()),
+            "{out_dir}",
+        ],
+        0,
+    );
+    let hifi = |d: &mut AdapterDef| {
+        copy(d);
+        d.outputs.as_mut().unwrap().reads = vec!["{prefix}.hifi.fastq".into()];
+        d.outputs.as_mut().unwrap().truth = Some("{prefix}_0001.maf.gz".into());
+        d.origin.as_mut().unwrap().kind = "maf_zmw".into();
+    };
+    let out = fake(hifi, &w)
+        .simulate(&job(&s, Quantity::Reads(2)))
+        .unwrap();
+    let names: Vec<&str> = out.r1.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, ["S1/2/ccs", "S1/1/ccs"]);
+    assert_eq!(out.origins, [Some((40, 43, '-')), Some((10, 15, '+'))]);
+    // A consensus read whose ZMW has no subread in the MAF is a hard error.
+    fs::write(src.0.join("sim.hifi.fastq"), "@S1/3/ccs\nA\n+\n~\n").unwrap();
+    let e = fake(hifi, &w)
+        .simulate(&HaploidJob {
+            record: "lost",
+            ..job(&s, Quantity::Reads(1))
+        })
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("read S1/3/ccs not in MAF"), "{e}");
+}
+
+#[test]
 fn fake_sim_end_to_end() {
     let s = seq();
     let (w1, w2) = (TempDir::new("e2e1"), TempDir::new("e2e2"));
@@ -407,9 +473,14 @@ fn shipped_adapters_render_expected_argv() {
                 threads: 2,
                 ..job(&seq, q)
             };
-            let mut argv = a.render(&a.values(&j, out, input).unwrap()).unwrap();
+            let values = a.values(&j, out, input).unwrap();
+            let mut argv = a.render(&values).unwrap();
             argv[0].clone_from(&exe);
             per.insert(name.into(), argv.into());
+            // `post` steps are part of the contract too (only when present).
+            if !a.def.post.is_empty() && name == "coverage" {
+                per.insert("post".into(), a.render_post(&values).unwrap().into());
+            }
         }
         got.insert(a.def.id.clone(), per.into());
     }
