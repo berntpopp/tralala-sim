@@ -84,6 +84,10 @@ pub struct AdapterDef {
     pub quantity: Vec<String>,
     #[serde(default)]
     pub params: BTreeMap<String, String>,
+    /// Key in `params` holding the mean read length in bases, used to convert reads <-> coverage
+    /// when the job's quantity is not in `quantity`. Left out of the fingerprint when unset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub read_len_param: Option<String>,
     #[serde(default)]
     pub timeout_s: u64,
     #[serde(default)]
@@ -177,6 +181,14 @@ impl AdapterDef {
         for q in &self.quantity {
             if q != "coverage" && q != "reads" {
                 p.push(format!("unknown quantity {q:?}"));
+            }
+        }
+        if let Some(k) = &self.read_len_param {
+            let len = self.params.get(k).and_then(|v| v.parse::<u64>().ok());
+            if len.is_none_or(|n| n == 0) {
+                p.push(format!(
+                    "read_len_param {k:?} must name a params entry with a length > 0"
+                ));
             }
         }
         match self.kind {
@@ -494,6 +506,11 @@ kind = "haplotype_only"
             p.contains(&"command adapter needs executable".to_string()),
             "{p:?}"
         );
+        let p = problems(&FAKE.replace(
+            "kind = \"command\"",
+            "kind = \"command\"\nread_len_param = \"l\"",
+        ));
+        assert!(p[0].contains("read_len_param \"l\""), "{p:?}");
         let p = problems(&FAKE.replace("haplotype_only", "sam"));
         assert!(p[0].contains("unsupported"), "{p:?}");
         let p = problems("id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nexecutable = \"y\"\n");

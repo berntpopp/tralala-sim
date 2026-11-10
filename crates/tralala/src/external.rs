@@ -5,7 +5,9 @@
 
 use std::collections::BTreeMap;
 use std::fs::{self, File};
-use std::io::{BufReader, Read, Seek, SeekFrom};
+use std::io::{Read, Seek, SeekFrom};
+
+use flate2::read::MultiGzDecoder;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
@@ -68,16 +70,11 @@ impl CommandAdapter {
         out_dir: &Path,
         input: &Path,
     ) -> Result<BTreeMap<String, String>> {
-        let accepts = |q: &str| self.def.quantity.iter().any(|x| x == q);
-        let (key, value) = match job.quantity {
-            Quantity::Coverage(c) if accepts("coverage") => ("coverage", c.to_string()),
-            Quantity::Reads(n) if accepts("reads") => ("reads", n.to_string()),
-            q => {
-                return Err(self.err(format!(
-                    "quantity {q:?} not accepted (accepts {:?})",
-                    self.def.quantity
-                )));
-            }
+        let (q, _) =
+            tool_quantity(&self.def, job.quantity, job.sequence.len()).map_err(|e| self.err(e))?;
+        let (key, value) = match q {
+            Quantity::Coverage(c) => ("coverage", c.to_string()),
+            Quantity::Reads(n) => ("reads", n.to_string()),
         };
         let path = |p: &Path| {
             p.to_str()
@@ -201,7 +198,7 @@ impl CommandAdapter {
             .to_string())
     }
 
-    /// Files matching a rendered output pattern, sorted; plain text only.
+    /// Files matching a rendered output pattern, sorted.
     fn files(&self, pattern: &str, values: &BTreeMap<String, String>) -> Result<Vec<PathBuf>> {
         let rendered = self.render_token(pattern, values)?.ok_or_else(|| {
             self.err(format!(
@@ -212,25 +209,31 @@ impl CommandAdapter {
         if files.is_empty() {
             return Err(self.err(format!("no output matches {rendered}")));
         }
-        if let Some(gz) = files
-            .iter()
-            .find(|f| f.extension().is_some_and(|e| e == "gz"))
-        {
-            // ponytail: no gzip in v0.1; upgrade: flate2 + zlib-rs.
-            return Err(self.err(format!(
-                "{}: gzip output is unsupported in v0.1 (ponytail: plain text only)",
-                gz.display()
-            )));
-        }
         Ok(files)
+    }
+
+    /// Whole output file, gunzipped when it ends in `.gz` (multi-member gzip included).
+    // ponytail: buffers the file (reads are collected in memory anyway); upgrade: stream into
+    // read_fastq when outputs reach GBs.
+    fn read_output(&self, f: &Path) -> Result<Vec<u8>> {
+        let err = |e: std::io::Error| self.err(format!("{}: {e}", f.display()));
+        let raw = fs::read(f).map_err(err)?;
+        if f.extension().is_none_or(|e| e != "gz") {
+            return Ok(raw);
+        }
+        let mut out = Vec::new();
+        MultiGzDecoder::new(raw.as_slice())
+            .read_to_end(&mut out)
+            .map_err(err)?;
+        Ok(out)
     }
 
     fn reads(&self, pattern: &str, values: &BTreeMap<String, String>) -> Result<Vec<FastqRecord>> {
         let mut out = Vec::new();
         for f in self.files(pattern, values)? {
-            let file = File::open(&f).map_err(|e| self.err(format!("{}: {e}", f.display())))?;
+            let bytes = self.read_output(&f)?;
             out.extend(
-                read_fastq(BufReader::new(file))
+                read_fastq(bytes.as_slice())
                     .map_err(|e| self.err(format!("{}: {e}", f.display())))?,
             );
         }
@@ -258,7 +261,7 @@ impl CommandAdapter {
                 let truth = truth.ok_or_else(|| self.err("origin maf needs outputs.truth"))?;
                 let mut map = BTreeMap::new();
                 for f in self.files(truth, values)? {
-                    let text = fs::read_to_string(&f)
+                    let text = String::from_utf8(self.read_output(&f)?)
                         .map_err(|e| self.err(format!("{}: {e}", f.display())))?;
                     map.extend(
                         parse_maf(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?,
@@ -353,6 +356,57 @@ impl ReadSimulator for CommandAdapter {
             argv,
         })
     }
+}
+
+/// The quantity passed to the tool for a job over `len` bases, and the bases per read used when
+/// it had to be converted (`None` = passed as requested). A read is a pair for paired adapters.
+/// coverage = reads * bases / len; reads = ceil(coverage * len / bases), as `NativeBasic` counts.
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "coverage is checked finite and >= 0; counts and lengths fit f64 exactly below 2^53"
+)]
+pub(crate) fn tool_quantity(
+    def: &AdapterDef,
+    q: Quantity,
+    len: usize,
+) -> std::result::Result<(Quantity, Option<u64>), String> {
+    let accepts = |k: &str| def.quantity.iter().any(|x| x == k);
+    if matches!(q, Quantity::Coverage(_)) && accepts("coverage")
+        || matches!(q, Quantity::Reads(_)) && accepts("reads")
+    {
+        return Ok((q, None));
+    }
+    // ponytail: uses the declared mean read length, so reads clipped at haplotype ends (long
+    // reads on short amplicons) undershoot; upgrade: min(read_len, len) or a per-tool model.
+    let not_accepted = format!("quantity {q:?} not accepted (accepts {:?})", def.quantity);
+    let read_len = def
+        .read_len_param
+        .as_ref()
+        .and_then(|k| def.params.get(k))
+        .and_then(|v| v.parse::<u64>().ok())
+        .ok_or_else(|| {
+            format!(
+                "{not_accepted}; to convert, set read_len_param to a params key holding the \
+                 mean read length in bases"
+            )
+        })?;
+    let paired = def.outputs.as_ref().is_some_and(|o| o.reads.len() == 2);
+    let bases = read_len * if paired { 2 } else { 1 };
+    if len == 0 {
+        return Err(format!(
+            "{not_accepted}; cannot convert for an empty haplotype"
+        ));
+    }
+    let passed = match q {
+        Quantity::Reads(n) => Quantity::Coverage(n as f64 * bases as f64 / len as f64),
+        Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
+            Quantity::Reads((c * len as f64 / bases as f64).ceil() as u64)
+        }
+        Quantity::Coverage(c) => return Err(format!("invalid coverage {c}")),
+    };
+    Ok((passed, Some(bases)))
 }
 
 /// Last `max` bytes of a file, lossy UTF-8, trimmed.
