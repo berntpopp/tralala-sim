@@ -29,6 +29,7 @@ impl Pack {
                 self.schema
             ));
         }
+        self.check_patterns(&mut r);
         self.check_segment_refs(&mut r);
         self.check_builds(&mut r);
         self.check_sequences_and_weights(&mut r);
@@ -41,6 +42,54 @@ impl Pack {
         self.check_variants(&reach_all, &mut r);
         self.check_provenance(&mut r);
         r
+    }
+
+    /// The schema's string `pattern`s that serde cannot express (ACGT ones live in [`dna`]).
+    fn check_patterns(&self, r: &mut Report) {
+        let id_ok = self
+            .id
+            .bytes()
+            .next()
+            .is_some_and(|b| b.is_ascii_alphanumeric())
+            && self.id.bytes().all(name_byte);
+        pattern("id", &self.id, id_ok, "^[A-Za-z0-9][A-Za-z0-9_.-]*$", r);
+        let v: Vec<&str> = self.version.split('.').collect();
+        let semver = v.len() == 3 && v.iter().all(|p| digits(p));
+        pattern("version", &self.version, semver, "^\\d+\\.\\d+\\.\\d+$", r);
+        if let Some(h) = &self.identity.hgnc_id {
+            let ok = h.strip_prefix("HGNC:").is_some_and(digits);
+            pattern("identity/hgnc_id", h, ok, "^HGNC:\\d+$", r);
+        }
+        for (i, d) in self.diseases.iter().enumerate() {
+            if let Some(m) = &d.mondo {
+                let ok = m
+                    .strip_prefix("MONDO:")
+                    .is_some_and(|n| n.len() == 7 && digits(n));
+                pattern(&format!("diseases/{i}/mondo"), m, ok, "^MONDO:\\d{7}$", r);
+            }
+            if let Some(o) = &d.omim {
+                let ok = o.len() == 6 && digits(o);
+                pattern(&format!("diseases/{i}/omim"), o, ok, "^\\d{6}$", r);
+            }
+        }
+        for b in self.builds.keys() {
+            let ok = !b.is_empty() && b.bytes().all(name_byte);
+            pattern("builds (key)", b, ok, "^[A-Za-z0-9_.-]+$", r);
+        }
+        for (k, m) in &self.modules {
+            let ok = m.module.split_once('/').is_some_and(|(name, n)| {
+                !name.is_empty()
+                    && name
+                        .bytes()
+                        .all(|b| matches!(b, b'a'..=b'z' | b'0'..=b'9' | b'-'))
+                    && digits(n)
+            });
+            let path = format!("modules/{k}/module");
+            pattern(&path, &m.module, ok, "^[a-z0-9-]+/\\d+$", r);
+        }
+        for k in self.provenance.keys() {
+            pattern("provenance (key)", k, k.starts_with('/'), "^/", r);
+        }
     }
 
     fn base_ids(&self) -> BTreeSet<&str> {
@@ -293,6 +342,24 @@ fn dna(path: &str, seq: &str, allow_empty: bool, r: &mut Report) {
     }
 }
 
+/// One string `pattern` of the schema, checked by hand (ECMA semantics: ASCII `\d`, strict `$`).
+fn pattern(path: &str, value: &str, ok: bool, pat: &str, r: &mut Report) {
+    if !ok {
+        r.errors
+            .push(format!("{path}: {value:?} does not match {pat}"));
+    }
+}
+
+/// `^\d+$` with ASCII digits only (Python's `re` would also accept other Unicode digits).
+fn digits(s: &str) -> bool {
+    !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// `[A-Za-z0-9_.-]`
+fn name_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'-')
+}
+
 fn weight(path: &str, w: f64, allow_zero: bool, r: &mut Report) {
     if !w.is_finite() || w < 0.0 || (w <= 0.0 && !allow_zero) {
         let bound = if allow_zero { ">= 0" } else { "> 0" };
@@ -332,6 +399,13 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
             match length {
                 LengthModel::Empirical { pmf } => {
                     for (k, w) in pmf {
+                        pattern(
+                            &format!("{path}/length/pmf (key)"),
+                            k,
+                            digits(k),
+                            "^\\d+$",
+                            r,
+                        );
                         weight(&format!("{path}/length/pmf/{k}"), *w, true, r);
                     }
                 }

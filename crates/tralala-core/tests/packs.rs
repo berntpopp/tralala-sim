@@ -53,7 +53,7 @@ fn rejects(edit: impl FnOnce(&mut Value), needle: &str) {
     edit(&mut v);
     match Pack::from_json(&v.to_string()) {
         Err(Error::InvalidPack { id, problems }) => {
-            assert_eq!(id, "HD_HTT");
+            assert_eq!(id, v["id"].as_str().unwrap());
             assert!(
                 problems.iter().any(|p| p.contains(needle)),
                 "{needle:?} not in {problems:?}"
@@ -111,6 +111,69 @@ fn dangling_provenance_pointer() {
         |v| v["provenance"]["/segments/9"] = json!([{"source": "test"}]),
         "provenance key /segments/9 points at nothing",
     );
+}
+
+/// One negative case per schema string `pattern` ported to `Pack::validate`.
+#[test]
+fn schema_patterns() {
+    type Breaker = fn(&mut Value);
+    let cases: [(Breaker, &str); 13] = [
+        (|v| v["id"] = json!("_HTT"), "id: \"_HTT\" does not match"),
+        (
+            |v| v["version"] = json!("0.1"),
+            "version: \"0.1\" does not match",
+        ),
+        // ECMA `$` is strict; Python's `re` `$` would accept a trailing newline here.
+        (|v| v["version"] = json!("0.1.0\n"), "version: \"0.1.0\\n\""),
+        // ECMA `\d` is ASCII; Python's `re` `\d` would accept these Arabic-Indic digits.
+        (|v| v["version"] = json!("٠.١.٠"), "version: \"٠.١.٠\""),
+        (
+            |v| v["identity"]["hgnc_id"] = json!("4851"),
+            "identity/hgnc_id: \"4851\"",
+        ),
+        (
+            |v| v["diseases"][0]["mondo"] = json!("MONDO:773"),
+            "diseases/0/mondo",
+        ),
+        (
+            |v| v["diseases"][0]["omim"] = json!("14310"),
+            "diseases/0/omim",
+        ),
+        (
+            |v| v["builds"]["hg 38"] = v["builds"]["hg38"].clone(),
+            "builds (key): \"hg 38\"",
+        ),
+        (
+            |v| v["modules"] = json!({"m": {"module": "Assay/1", "params": {}}}),
+            "modules/m/module: \"Assay/1\"",
+        ),
+        (
+            |v| v["modules"] = json!({"m": {"module": "assay/v1", "params": {}}}),
+            "modules/m/module: \"assay/v1\"",
+        ),
+        (
+            |v| v["provenance"]["units"] = json!([{"source": "test"}]),
+            "provenance (key): \"units\"",
+        ),
+        (
+            |v| {
+                v["segments"][0]["length"] =
+                    json!({"kind": "empirical", "pmf": {"+5": 1, "10": 1}});
+            },
+            "segments/0/length/pmf (key): \"+5\"",
+        ),
+        (
+            |v| v["segments"][0]["length"] = json!({"kind": "empirical", "pmf": {"": 1}}),
+            "segments/0/length/pmf (key): \"\"",
+        ),
+    ];
+    for (edit, needle) in cases {
+        rejects(edit, needle);
+    }
+    let mut v: Value = serde_json::from_str(&pack_text("HD_HTT")).unwrap();
+    v["modules"] = json!({"m": {"module": "assay-x/12", "params": {}}});
+    v["provenance"]["/modules"] = json!([{"source": "test"}]);
+    Pack::from_json(&v.to_string()).unwrap();
 }
 
 /// No locus names in core code; tests (after the first `#[cfg(test)]`) may use them.
