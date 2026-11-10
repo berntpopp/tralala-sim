@@ -18,7 +18,7 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
 Check a pack:
 
 ```bash
-tralala validate packs/HD_HTT/pack.json   # the Rust validator
+tralala validate packs/HD_HTT/pack.json   # the Rust validator (schema shape, patterns, semantic rules)
 make schemas                              # JSON Schema + semantic rules via Python
 ```
 
