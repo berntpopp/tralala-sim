@@ -221,31 +221,40 @@ impl CommandAdapter {
                 .iter()
                 .map(|r| spec.name_origin(&r.name).map_err(|e| self.err(e)))
                 .collect(),
-            "maf" | "maf_zmw" => {
+            "maf" | "maf_zmw" | "sam" => {
                 let truth = self.def.outputs.as_ref().and_then(|o| o.truth.as_deref());
-                let truth = truth.ok_or_else(|| self.err("origin maf needs outputs.truth"))?;
+                let truth = truth.ok_or_else(|| self.err("this origin needs outputs.truth"))?;
+                let parse = if spec.kind == "sam" {
+                    parse_sam
+                } else {
+                    maf_origins
+                };
                 let mut map = BTreeMap::new();
                 for f in self.files(truth, values)? {
                     let text = String::from_utf8(self.read_output(&f)?)
                         .map_err(|e| self.err(format!("{}: {e}", f.display())))?;
                     map.extend(
-                        parse_maf(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?,
+                        parse(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?,
                     );
                 }
                 if spec.kind == "maf_zmw" {
-                    map = zmw_spans(&map).map_err(|e| self.err(e))?;
+                    let spans = map.into_iter().filter_map(|(k, v)| Some((k, v?))).collect();
+                    map = zmw_spans(&spans)
+                        .map_err(|e| self.err(e))?
+                        .into_iter()
+                        .map(|(k, v)| (k, Some(v)))
+                        .collect();
                 }
                 r1.iter()
                     .map(|r| {
-                        let key = if spec.kind == "maf_zmw" {
-                            zmw(&r.name).map_err(|e| self.err(e))?
-                        } else {
-                            &r.name
+                        let key = match spec.kind.as_str() {
+                            "maf_zmw" => zmw(&r.name).map_err(|e| self.err(e))?,
+                            "sam" => mate_key(&r.name),
+                            _ => &r.name,
                         };
-                        map.get(key)
-                            .copied()
-                            .map(Some)
-                            .ok_or_else(|| self.err(format!("read {} not in MAF", r.name)))
+                        map.get(key).copied().ok_or_else(|| {
+                            self.err(format!("read {} not in the truth file", r.name))
+                        })
                     })
                     .collect()
             }
@@ -501,6 +510,79 @@ fn parse_maf(text: &str) -> std::result::Result<BTreeMap<String, (u64, u64, char
                 }
             }
             _ => {}
+        }
+    }
+    Ok(out)
+}
+
+/// `parse_maf` with every read placed.
+fn maf_origins(text: &str) -> std::result::Result<BTreeMap<String, Origin>, String> {
+    Ok(parse_maf(text)?
+        .into_iter()
+        .map(|(k, v)| (k, Some(v)))
+        .collect())
+}
+
+/// A read name without a `/1` or `/2` mate suffix.
+fn mate_key(name: &str) -> &str {
+    name.strip_suffix("/1")
+        .or_else(|| name.strip_suffix("/2"))
+        .unwrap_or(name)
+}
+
+/// Template origins from a truth SAM (Mason, ART): primary records only (no 0x100/0x800); a
+/// template spans its mates' reference extents and takes the strand of its first (or only) read;
+/// an unmapped template (all mates 0x4) has no origin. POS is 1-based; reference length from the
+/// CIGAR (M, D, N, =, X).
+fn parse_sam(text: &str) -> std::result::Result<BTreeMap<String, Origin>, String> {
+    let mut out: BTreeMap<String, Origin> = BTreeMap::new();
+    let mut first_strand: BTreeMap<String, char> = BTreeMap::new();
+    for (i, line) in text.lines().enumerate() {
+        if line.starts_with('@') || line.is_empty() {
+            continue;
+        }
+        let bad = |what: &str| format!("line {}: SAM {what}", i + 1);
+        let f: Vec<&str> = line.split('\t').collect();
+        if f.len() < 11 {
+            return Err(bad("record has fewer than 11 fields"));
+        }
+        let flag: u16 = f[1].parse().map_err(|_| bad("FLAG"))?;
+        if flag & 0x900 != 0 {
+            continue;
+        }
+        let name = mate_key(f[0]).to_string();
+        let slot = out.entry(name.clone()).or_insert(None);
+        if flag & 0x4 != 0 {
+            continue;
+        }
+        let pos: u64 = f[3]
+            .parse()
+            .ok()
+            .filter(|&p| p > 0)
+            .ok_or_else(|| bad("POS"))?;
+        let mut len = 0_u64;
+        let mut num = 0_u64;
+        for c in f[5].chars() {
+            match c {
+                '0'..='9' => num = num * 10 + u64::from(c as u8 - b'0'),
+                'M' | 'D' | 'N' | '=' | 'X' => (len, num) = (len + num, 0),
+                'I' | 'S' | 'H' | 'P' => num = 0,
+                _ => return Err(bad("CIGAR")),
+            }
+        }
+        let (start, end) = (pos - 1, pos - 1 + len);
+        let strand = if flag & 0x10 != 0 { '-' } else { '+' };
+        if flag & 0x80 == 0 {
+            first_strand.insert(name.clone(), strand);
+        }
+        *slot = Some(match *slot {
+            Some((lo, hi, st)) => (lo.min(start), hi.max(end), st),
+            None => (start, end, strand),
+        });
+    }
+    for (name, st) in first_strand {
+        if let Some(Some(o)) = out.get_mut(&name) {
+            o.2 = st;
         }
     }
     Ok(out)

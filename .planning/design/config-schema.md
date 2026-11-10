@@ -114,7 +114,9 @@ format = "fastq"
 truth  = "{prefix}_0001.maf.gz"
 
 [origin]
-kind = "maf"                               # name_regex | maf | maf_zmw | haplotype_only
+kind = "maf"                               # name_regex | maf | maf_zmw | sam | haplotype_only
+# sam (Mason, ART truth SAM in outputs.truth): primary records; a template spans its mates, strand of
+# read 1; read names match with a /1, /2 suffix dropped; an unmapped template has no origin. No BAM.
 # maf_zmw (PacBio ccs, pbsim3_hifi): read movie/zmw/ccs takes the span all MAF subreads
 # movie/zmw/<pass> share; subreads that disagree, or a ZMW missing from the MAF, are errors.
 # name_regex only: regex = "<name template>", coord_base = 0 | 1, and
