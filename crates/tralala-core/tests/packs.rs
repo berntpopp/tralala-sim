@@ -1,0 +1,134 @@
+//! Shipped packs validate exactly as the Python spec says; broken packs are rejected by name.
+#![allow(
+    clippy::unwrap_used,
+    clippy::panic,
+    reason = "test helpers; a failure should panic"
+)]
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde_json::{Value, json};
+use tralala_core::Error;
+use tralala_core::pack::Pack;
+
+fn root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+
+fn pack_text(id: &str) -> String {
+    fs::read_to_string(root().join("packs").join(id).join("pack.json")).unwrap()
+}
+
+#[test]
+fn muc1_pack_matches_python_validator() {
+    let (pack, report) = Pack::from_json(&pack_text("ADTKD_MUC1")).unwrap();
+    assert_eq!(pack.id, "ADTKD_MUC1");
+    assert_eq!(report.errors, Vec::<String>::new());
+    let mut expected: Vec<String> = ["5C", "K", "M", "O", "S", "W", "aH", "bJ"]
+        .iter()
+        .map(|u| {
+            format!(
+                "unit '{u}' is unreachable by any chain (only placeable via explicit structure)"
+            )
+        })
+        .collect();
+    for v in ["insA_pos54", "insG_pos54"] {
+        expected.push(format!(
+            "variant {v}: no allowed unit is reachable; random placement impossible"
+        ));
+    }
+    assert_eq!(report.warnings, expected);
+}
+
+#[test]
+fn htt_pack_is_clean() {
+    let (_, report) = Pack::from_json(&pack_text("HD_HTT")).unwrap();
+    assert_eq!(report, tralala_core::pack::Report::default());
+}
+
+/// Break the HTT pack with `edit`, then expect an `InvalidPack` error containing `needle`.
+fn rejects(edit: impl FnOnce(&mut Value), needle: &str) {
+    let mut v: Value = serde_json::from_str(&pack_text("HD_HTT")).unwrap();
+    edit(&mut v);
+    match Pack::from_json(&v.to_string()) {
+        Err(Error::InvalidPack { id, problems }) => {
+            assert_eq!(id, "HD_HTT");
+            assert!(
+                problems.iter().any(|p| p.contains(needle)),
+                "{needle:?} not in {problems:?}"
+            );
+        }
+        other => panic!("expected InvalidPack containing {needle:?}, got {other:?}"),
+    }
+}
+
+#[test]
+fn unknown_chain_state() {
+    rejects(
+        |v| v["segments"][0]["chain"]["transitions"]["CAG"]["XYZ"] = json!(1.0),
+        "segment cag: state 'XYZ' has no unit sequence",
+    );
+}
+
+#[test]
+fn dead_end_end_states() {
+    rejects(
+        |v| v["segments"][0]["chain"]["end_states"] = json!(["CCG"]),
+        "segment cag: no chain of allowed length reaches an end state",
+    );
+}
+
+#[test]
+fn missing_ranges_provenance() {
+    rejects(
+        |v| {
+            v["provenance"].as_object_mut().unwrap().remove("/ranges");
+        },
+        "provenance: section /ranges has no provenance entry",
+    );
+}
+
+#[test]
+fn bad_build_interval() {
+    rejects(
+        |v| v["builds"]["hg38"]["start0"] = v["builds"]["hg38"]["end"].clone(),
+        "builds.hg38: start0 >= end",
+    );
+}
+
+#[test]
+fn non_acgt_unit() {
+    rejects(
+        |v| v["units"]["CAG"] = json!("CAX"),
+        "units/CAG: non-ACGT character 'X'",
+    );
+}
+
+#[test]
+fn dangling_provenance_pointer() {
+    rejects(
+        |v| v["provenance"]["/segments/9"] = json!([{"source": "test"}]),
+        "provenance key /segments/9 points at nothing",
+    );
+}
+
+/// No locus names in core code; tests (after the first `#[cfg(test)]`) may use them.
+#[test]
+fn no_locus_names_in_core_src() {
+    const GENES: [&str; 6] = ["MUC1", "HTT", "FMR1", "RFC1", "CEL", "PLIN4"];
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut hits = Vec::new();
+    for entry in fs::read_dir(&src).unwrap() {
+        let path = entry.unwrap().path();
+        let text = fs::read_to_string(&path).unwrap();
+        let code = text.split("#[cfg(test)]").next().unwrap_or_default();
+        let words = code.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+        hits.extend(
+            words
+                .filter(|w| GENES.contains(w))
+                .map(|w| format!("{}: {w}", path.display())),
+        );
+    }
+    assert!(hits.is_empty(), "locus names in core code: {hits:?}");
+}
