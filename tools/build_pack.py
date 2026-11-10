@@ -11,7 +11,8 @@ Every pack field carries the provenance of the draft field it came from. Any pro
 error; nothing is written unless every requested locus builds. --check compares instead of writing.
 Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
 reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py) and motif_replacement
-(batch 4: the reference allele plus allele classes, tools/pack_classes.py). Others stop with
+(batch 4: the reference allele plus allele classes, tools/pack_classes.py; interrupted_str loci with a
+curated class map get opt-in classes the same way, issue #54). Others stop with
 "class X not supported yet"; loci held back by maintainer decision are listed in EXCLUDED.
 MONDO policy: each draft OMIM phenotype is kept on its OMIM exactMatch MONDO term, unless MONDO marks
 that term obsoletion_candidate (then a reviewed exception in genefoundry-lookups.json "accepted", as GLS).
@@ -28,7 +29,7 @@ from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, ex
 from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_cite, interval, note,  # noqa: E402
                         overlay_prov, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
-from pack_classes import base_length, class_ranges, motif_classes, seg_id  # noqa: E402
+from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)"
@@ -461,9 +462,10 @@ def build_pack(oid, d, genomes, builds, lk):
     seg = {"id": "body", "kind": "repeat", "length": length_model(d, P) if normal_band else base_length(d, blocks, P),
            "chain": chain}
     segs, classes, ids = [seg], [], ["body"]
-    if cls == "motif_replacement":
+    if cls == "motif_replacement" or (cls == "interrupted_str" and has_classes(d)):
         unit = next(iter(chain["start"]))  # every reference allele starts with a whole reference unit
-        classes, n_seg, cused = motif_classes(d, unit, motif[0], ident["strand"], P, info)
+        classes, n_seg, cused = motif_classes(d, unit, motif[0], ident["strand"], P, info, seg["length"],
+                                              bands is not None)
         used |= cused
         ids = [seg_id(i) for i in range(n_seg)]
         for i in range(1, n_seg):
@@ -480,8 +482,9 @@ def build_pack(oid, d, genomes, builds, lk):
     zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
     P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
         "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
-    P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")]
-    ranges = {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg} if bands is not None else \
+    P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")] if ids == ["body"] else \
+        [note("tralala build_pack", "every segment id: the bands count the total units of the allele, every class")]
+    ranges = {"bands": bands, "counted_segments": ids, "zygosity_rule": zyg} if bands is not None else \
         class_ranges(d, classes, unit, ids, zyg, P)
     if classes:
         conv += f"; allele classes replace {ids} with their own units"

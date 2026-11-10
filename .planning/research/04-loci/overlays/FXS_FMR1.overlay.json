@@ -271,38 +271,9 @@
       "path": "motifs.allele_classes",
       "action": "add",
       "value": {
-        "two_AGG": {
+        "zero_AGG": {
+          "orientation": "reference",
           "segments": [
-            {
-              "unit": "CGG",
-              "length": {
-                "dist": "empirical",
-                "support": {
-                  "9": 0.5,
-                  "10": 0.5
-                },
-                "placeholder": true
-              }
-            },
-            {
-              "unit": "AGG",
-              "length": 1
-            },
-            {
-              "unit": "CGG",
-              "length": {
-                "dist": "empirical",
-                "support": {
-                  "9": 0.8,
-                  "12": 0.2
-                },
-                "placeholder": true
-              }
-            },
-            {
-              "unit": "AGG",
-              "length": 1
-            },
             {
               "unit": "CGG",
               "length": {
@@ -312,21 +283,22 @@
           ]
         },
         "one_AGG": {
+          "orientation": "reference",
           "segments": [
             {
               "unit": "CGG",
               "length": {
-                "dist": "empirical",
-                "support": {
-                  "9": 0.5,
-                  "10": 0.5
-                },
-                "placeholder": true
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
               }
             },
             {
               "unit": "AGG",
-              "length": 1
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
             },
             {
               "unit": "CGG",
@@ -336,8 +308,39 @@
             }
           ]
         },
-        "zero_AGG": {
+        "two_AGG": {
+          "orientation": "reference",
           "segments": [
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "unit": "AGG",
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
+            },
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "unit": "AGG",
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
+            },
             {
               "unit": "CGG",
               "length": {
@@ -347,26 +350,87 @@
           ]
         },
         "three_AGG": {
-          "segments": "placeholder"
+          "orientation": "reference",
+          "segments": [
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "unit": "AGG",
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
+            },
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "unit": "AGG",
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
+            },
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "uniform",
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "unit": "AGG",
+              "length": {
+                "dist": "fixed",
+                "value": 1
+              }
+            },
+            {
+              "unit": "CGG",
+              "length": {
+                "dist": "from_total_length"
+              }
+            }
+          ]
         }
       },
       "provenance": [
         {
           "source": "PubMed",
-          "id": "PMID:7987398"
+          "id": "PMID:7987398",
+          "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)"
         },
         {
           "source": "PubMed",
           "id": "PMID:7911740"
         },
         {
-          "source": "GeneReviews",
-          "id": "NBK1384",
-          "note": "0026"
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1384:0026",
+          "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats"
         },
         {
-          "source": "inferred",
-          "note": "segment weights placeholder"
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1384:0003",
+          "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats"
+        },
+        {
+          "source": "tralala curation",
+          "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)"
         }
       ]
     },

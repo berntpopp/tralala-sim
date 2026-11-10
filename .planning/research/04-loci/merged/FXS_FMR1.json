@@ -7187,6 +7187,7 @@
    "provenance": [
     {
      "id": "PMID:7987398",
+     "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
      "source": "PubMed"
     },
     {
@@ -7194,31 +7195,39 @@
      "source": "PubMed"
     },
     {
-     "id": "NBK1384",
-     "note": "0026",
-     "source": "GeneReviews"
+     "id": "NBK1384:0026",
+     "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     },
     {
-     "note": "segment weights placeholder",
-     "source": "inferred"
+     "id": "NBK1384:0003",
+     "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+     "source": "tralala curation"
     }
    ],
    "value": {
     "one_AGG": {
+     "orientation": "reference",
      "segments": [
       {
        "length": {
-        "dist": "empirical",
-        "placeholder": true,
-        "support": {
-         "10": 0.5,
-         "9": 0.5
-        }
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
        },
        "unit": "CGG"
       },
       {
-       "length": 1,
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
        "unit": "AGG"
       },
       {
@@ -7230,38 +7239,92 @@
      ]
     },
     "three_AGG": {
-     "segments": "placeholder"
-    },
-    "two_AGG": {
+     "orientation": "reference",
      "segments": [
       {
        "length": {
-        "dist": "empirical",
-        "placeholder": true,
-        "support": {
-         "10": 0.5,
-         "9": 0.5
-        }
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
        },
        "unit": "CGG"
       },
       {
-       "length": 1,
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
        "unit": "AGG"
       },
       {
        "length": {
-        "dist": "empirical",
-        "placeholder": true,
-        "support": {
-         "12": 0.2,
-         "9": 0.8
-        }
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
        },
        "unit": "CGG"
       },
       {
-       "length": 1,
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "from_total_length"
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "two_AGG": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 10,
+        "min": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
        "unit": "AGG"
       },
       {
@@ -7273,6 +7336,7 @@
      ]
     },
     "zero_AGG": {
+     "orientation": "reference",
      "segments": [
       {
        "length": {
