@@ -181,6 +181,13 @@ class Builder(unittest.TestCase):
         with self.assertRaisesRegex(bp.BuildError, "has no source"):
             self.build(d)
 
+    def test_pathogenic_below_normal_is_a_contraction(self):
+        d = copy.deepcopy(DRAFT)
+        d["length_model"]["pathogenic_min"], d["length_model"]["pathogenic_max"] = f(2), f(3)
+        pack, _, _ = self.build(d)
+        self.assertEqual([(b["label"], b["min"], b["max"]) for b in pack["ranges"]["bands"]],
+                         [("contraction_pathogenic", 2, 3), ("uncertain", 4, 4), ("normal", 5, 30)])
+
     def test_unsupported_class(self):
         d = copy.deepcopy(DRAFT)
         d["model"]["class"] = "vntr"

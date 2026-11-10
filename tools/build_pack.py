@@ -412,6 +412,10 @@ def build_bands(d, k, refuted, level, P, info):
         if refuted:
             b[0] = "uncertain"
             b[4] = b[4] + [note("tralala build_pack", f"reported label pathogenic; evidence {level}, so not emitted")]
+    for b in pb:  # same label as COMP's explicit contraction band, whatever the draft calls it
+        if b[0] == "pathogenic" and b[2] is not None and b[2] < normal[0]:
+            b[0] = "contraction_pathogenic"
+            b[4] = b[4] + [note("tralala build_pack", "reported as pathogenic; below the normal band, so contraction_pathogenic")]
     for a, b in list(zip(bands, bands[1:])):  # never invent a boundary inside a gap
         if b[1] > a[2] + 1:
             bands.append(["uncertain", a[2] + 1, b[1] - 1, None, [note("tralala build_pack", "gap between reported ranges")]])

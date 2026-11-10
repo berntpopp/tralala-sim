@@ -121,7 +121,8 @@
         },
         {
           "id": "PMID:39868092",
-          "note": "bioRxiv 2025, not 2026"
+          "note": "bioRxiv 2025, not 2026",
+          "source": "PubMed"
         }
       ]
     },
@@ -171,10 +172,12 @@
       ],
       "provenance": [
         {
-          "id": "PMID:39868092"
+          "id": "PMID:39868092",
+          "source": "PubMed"
         },
         {
-          "id": "PMID:42326780"
+          "id": "PMID:42326780",
+          "source": "PubMed"
         }
       ]
     },
@@ -188,7 +191,8 @@
       },
       "provenance": [
         {
-          "id": "PMID:39868092"
+          "id": "PMID:39868092",
+          "source": "PubMed"
         }
       ]
     },

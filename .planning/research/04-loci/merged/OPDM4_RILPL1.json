@@ -1182,10 +1182,12 @@
   "assays": {
    "provenance": [
     {
-     "id": "PMID:35148830"
+     "id": "PMID:35148830",
+     "source": "PubMed"
     },
     {
-     "id": "PMID:35700120"
+     "id": "PMID:35700120",
+     "source": "PubMed"
     }
    ],
    "value": [
