@@ -85,16 +85,120 @@ fn render_drops_optional_pairs() {
     // A required placeholder that is unset is an error, not a silently dropped token.
     let strict = fake(|d| d.optional_pairs.clear(), &work);
     assert!(strict.render(&q).is_err());
-    let cov_only = fake(|d| d.quantity = vec!["coverage".into()], &work);
-    assert!(
-        cov_only
-            .values(
-                &job(&s, Quantity::Reads(3)),
-                Path::new("/o"),
-                Path::new("/o/h.fa")
-            )
-            .is_err()
+    // A coverage-only tool with a declared read length gets reads converted to coverage.
+    let cov_only = fake(
+        |d| {
+            d.quantity = vec!["coverage".into()];
+            d.read_len_param = Some("read_len".into());
+        },
+        &work,
     );
+    let v = cov_only
+        .values(
+            &job(&s, Quantity::Reads(3)),
+            Path::new("/o"),
+            Path::new("/o/h.fa"),
+        )
+        .unwrap();
+    assert_eq!(v["coverage"], "0.5"); // 3 * 50 / 300
+    assert!(!v.contains_key("reads"));
+}
+
+#[test]
+fn quantity_conversion() {
+    let def = |accepts: &str, len: Option<&str>, mates: usize| {
+        let mut d = AdapterDef::from_toml(include_str!("../../../../adapters/fake.toml")).unwrap();
+        d.quantity = vec![accepts.into()];
+        d.read_len_param = len.map(String::from);
+        d.outputs.as_mut().unwrap().reads = vec!["{out_dir}/r.fq".into(); mates];
+        d
+    };
+    let reads_only = def("reads", Some("read_len"), 1);
+    // ceil(2.5 * 300 / 50) = 15 exactly; 2.51 rounds up to 16; native quantities pass through.
+    let q = |d: &AdapterDef, q, len| tool_quantity(d, q, len).unwrap();
+    assert_eq!(
+        q(&reads_only, Quantity::Coverage(2.5), 300),
+        (Quantity::Reads(15), Some(50))
+    );
+    assert_eq!(
+        q(&reads_only, Quantity::Coverage(2.51), 300),
+        (Quantity::Reads(16), Some(50))
+    );
+    assert_eq!(
+        q(&reads_only, Quantity::Reads(4), 300),
+        (Quantity::Reads(4), None)
+    );
+    // Paired output: a read is a pair, 2 x 50 bases.
+    assert_eq!(
+        q(
+            &def("reads", Some("read_len"), 2),
+            Quantity::Coverage(1.0),
+            1000
+        ),
+        (Quantity::Reads(10), Some(100))
+    );
+    assert_eq!(
+        q(
+            &def("coverage", Some("read_len"), 2),
+            Quantity::Reads(3),
+            400
+        ),
+        (Quantity::Coverage(0.75), Some(100))
+    );
+    let e = tool_quantity(&def("coverage", None, 1), Quantity::Reads(3), 300).unwrap_err();
+    assert!(
+        e.contains("not accepted") && e.contains("set read_len_param"),
+        "{e}"
+    );
+    assert!(tool_quantity(&reads_only, Quantity::Coverage(f64::NAN), 300).is_err());
+    assert!(tool_quantity(&reads_only, Quantity::Coverage(1.0), 0).is_err());
+}
+
+/// gzip `parts` as one member each, concatenated (multi-member, as some tools write).
+fn gz(parts: &[&str]) -> Vec<u8> {
+    use std::io::Write;
+    let mut out = Vec::new();
+    for p in parts {
+        let mut e = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        e.write_all(p.as_bytes()).unwrap();
+        out.extend(e.finish().unwrap());
+    }
+    out
+}
+
+#[test]
+fn gzip_fastq_and_maf() {
+    let s = seq();
+    let (src, w) = (TempDir::new("gzsrc"), TempDir::new("gz"));
+    let fq = "@S1_1\nACGTA\n+\nIIIII\n";
+    let fq2 = "@S1_2\nACG\n+\nIII\n";
+    fs::write(src.0.join("sim_0001.fq.gz"), gz(&[fq, fq2])).unwrap();
+    let maf = "a\ns hap1 10 5 + 300 ACGTA\ns S1_1 0 5 + 5 ACGTA\n\n\
+               a\ns hap1 40 3 + 300 ACG\ns S1_2 0 3 - 3 ACG\n";
+    fs::write(src.0.join("sim_0001.maf.gz"), gz(&[maf])).unwrap();
+    let script = format!("cp {}/* \"$0\"", src.0.display());
+    let copy = sh(&["-c", &script, "{out_dir}"], 0);
+    let maf_adapter = |d: &mut AdapterDef| {
+        copy(d);
+        d.outputs.as_mut().unwrap().truth = Some("{out_dir}/*.maf.gz".into());
+        d.origin.as_mut().unwrap().kind = "maf".into();
+    };
+    let out = fake(maf_adapter, &w)
+        .simulate(&job(&s, Quantity::Reads(2)))
+        .unwrap();
+    let names: Vec<&str> = out.r1.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, ["S1_1", "S1_2"]);
+    assert_eq!(out.origins, [Some((10, 15, '+')), Some((40, 43, '-'))]);
+    // A corrupt .gz is a hard error naming the file.
+    fs::write(src.0.join("sim_0001.maf.gz"), b"not gzip").unwrap();
+    let e = fake(maf_adapter, &w)
+        .simulate(&HaploidJob {
+            record: "bad",
+            ..job(&s, Quantity::Reads(2))
+        })
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("bad/sim_0001.maf.gz"), "{e}");
 }
 
 #[test]
@@ -160,12 +264,13 @@ fn sorted_exact_sorts_by_name() {
 }
 
 /// Turn the fake adapter into `sh -c <script>` with a gz output glob.
-fn sh(args: &'static [&'static str], timeout_s: u64) -> impl Fn(&mut AdapterDef) {
+fn sh(args: &[&str], timeout_s: u64) -> impl Fn(&mut AdapterDef) + use<> {
+    let args: Vec<String> = args.iter().map(|a| (*a).to_string()).collect();
     move |d: &mut AdapterDef| {
         d.executable = Some("sh".into());
         d.version_cmd.clear();
         d.optional_pairs.clear();
-        d.args = args.iter().map(|a| (*a).to_string()).collect();
+        d.args.clone_from(&args);
         d.timeout_s = timeout_s;
         d.outputs.as_mut().unwrap().reads = vec!["{out_dir}/*.fq.gz".into()];
     }
@@ -181,15 +286,6 @@ fn failures_are_simulator_errors() {
         .unwrap_err()
         .to_string();
     assert!(e.contains("failing on request"), "{e}");
-    let gz = fake(sh(&["-c", "touch {out_dir}/x.fq.gz"], 0), &w);
-    let e = gz
-        .simulate(&HaploidJob {
-            record: "g",
-            ..job(&s, Quantity::Reads(1))
-        })
-        .unwrap_err()
-        .to_string();
-    assert!(e.contains("gzip output is unsupported"), "{e}");
     let slow = fake(sh(&["-c", "sleep 10"], 1), &w);
     let e = slow
         .simulate(&HaploidJob {

@@ -21,7 +21,7 @@ use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
-use crate::external::CommandAdapter;
+use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, read_fai, write_fasta, write_fastq};
 
 /// Bin-level errors are messages with their context already attached.
@@ -257,6 +257,26 @@ struct ReadsInfo {
     tool_version: String,
     argv: Vec<Vec<String>>,
     reads: usize,
+    /// Jobs whose quantity was converted to the one the tool accepts.
+    conversions: Vec<Value>,
+}
+
+/// Provenance record of a command job whose quantity the tool does not accept natively.
+fn conversion(def: &AdapterDef, job: &Job<'_>) -> Result<Option<Value>, String> {
+    let q = |q: Quantity| match q {
+        Quantity::Coverage(c) => json!({ "coverage": c }),
+        Quantity::Reads(n) => json!({ "reads": n }),
+    };
+    if def.kind != AdapterKind::Command {
+        return Ok(None);
+    }
+    let (passed, bases) = tool_quantity(def, job.quantity, job.len)?;
+    Ok(bases.map(|b| {
+        json!({
+            "haplotype": job.asm.name, "requested": q(job.quantity), "passed": q(passed),
+            "bases_per_read": b,
+        })
+    }))
 }
 
 fn write_run(
@@ -391,6 +411,7 @@ fn simulate_adapter(
 ) -> Res<ReadsInfo> {
     let (mut r1, mut r2, mut rows) = (Vec::new(), Vec::new(), Vec::<ManifestRow>::new());
     let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
+    let mut conversions = Vec::new();
     // ponytail: haplotypes run sequentially (run.threads is passed to the tool only);
     // upgrade: std::thread::scope over jobs, output kept in job order.
     for job in jobs {
@@ -406,6 +427,7 @@ fn simulate_adapter(
             seed,
             threads: c.cfg.run.threads,
         };
+        conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
         let mut out: SimReads = sim.simulate(&hj).map_err(ctx(c.adapter))?;
         if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
             return Err(format!(
@@ -441,6 +463,7 @@ fn simulate_adapter(
         tool_version: version,
         argv,
         reads: rows.len(),
+        conversions,
     })
 }
 
@@ -533,7 +556,7 @@ fn write_provenance(
         "inputs": inputs,
         "reads": reads.iter().map(|r| json!({
             "file": r.file, "adapter": r.adapter, "reads": r.reads, "determinism": r.determinism,
-            "tool_version": r.tool_version, "argv": r.argv,
+            "tool_version": r.tool_version, "argv": r.argv, "conversions": r.conversions,
         })).collect::<Vec<_>>(),
     });
     write_json(&dir.join("provenance.json"), &prov)
