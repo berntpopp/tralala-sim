@@ -131,17 +131,21 @@ class Interrupted(unittest.TestCase):
 
 class Codons(unittest.TestCase):
     def test_parse(self):
-        self.assertEqual(bp.parse_codons(TRACT, "GTA", "ACA", "+"), ["GCG"] * 3 + ["GCA"] + ["GCG"] * 2)
-        self.assertEqual(bp.parse_codons(bp.revcomp(TRACT), "TGT", "TAC", "-")[0], "CGC")
+        self.assertEqual(bp.parse_codons(TRACT, "+"), ["GCG"] * 3 + ["GCA"] + ["GCG"] * 2)
+        self.assertEqual(bp.parse_codons(bp.revcomp(TRACT), "-")[0], "CGC")
 
     def test_errors(self):
-        for seq, before, after, strand, msg in (
-                (TRACT + "G", "GTA", "ACA", "+", "not whole codons"),
-                (TRACT + "GGC", "GTA", "ACA", "+", "do not encode Ala"),
-                (TRACT, "GTA", "ACA", "-", "do not encode Ala"),  # GCN read as NGC on a minus strand
-                (TRACT, "GCT", "ACA", "+", "continues past the interval")):
+        for seq, strand, msg in ((TRACT + "G", "+", "not whole codons"), (TRACT + "GGC", "+", "do not encode Ala"),
+                                 (TRACT, "-", "do not encode Ala")):  # GCN read as NGC on a minus strand
             with self.assertRaisesRegex(bp.BuildError, msg):
-                bp.parse_codons(seq, before, after, strand)
+                bp.parse_codons(seq, strand)
+
+    def test_flanks(self):
+        with self.assertRaisesRegex(bp.BuildError, "continues past the interval"):
+            bp.check_flank_codons("GCG", "ACA", {"GCG", "GCA"}, "+")
+        self.assertEqual(bp.check_flank_codons("GCA", "GCC", {"GCG"}, "+"),  # NIPA1: (GCG)n inside a longer Ala run
+                         ["left flank codon GCA also encodes Ala but is not a tract unit",
+                          "right flank codon GCC also encodes Ala but is not a tract unit"])
 
     def test_structure(self):
         self.assertEqual(bp.codon_structure(["CGC", "CGC", "GGC", "CGC"]), "(CGC)2 GGC CGC")
@@ -149,18 +153,22 @@ class Codons(unittest.TestCase):
 
 class Genome(unittest.TestCase):
     genome = GENOME
+    extra = {}  # further builds: name -> chr1 sequence
 
     def setUp(self):
         tmp = Path(tempfile.mkdtemp())
-        fa = tmp / "toy.fa"
-        lines = [self.genome[i:i + 30] for i in range(0, len(self.genome), 30)]  # multi-line FASTA
-        fa.write_text(">chr1\n" + "\n".join(lines) + "\n")
-        (tmp / "toy.fa.fai").write_text(f"chr1\t{len(self.genome)}\t6\t30\t31\n")
+        self.genomes = {}
+        for b, g in {"hg38": self.genome, **self.extra}.items():
+            fa = tmp / f"{b}.fa"
+            lines = [g[i:i + 30] for i in range(0, len(g), 30)]  # multi-line FASTA
+            fa.write_text(">chr1\n" + "\n".join(lines) + "\n")
+            (tmp / f"{b}.fa.fai").write_text(f"chr1\t{len(g)}\t6\t30\t31\n")
+            self.genomes[b] = bp.Fasta(fa)
         (tmp / "lk.json").write_text(json.dumps(LOOKUPS))
-        self.genomes, self.lk = {"hg38": bp.Fasta(fa)}, bp.Lookups(tmp / "lk.json")
+        self.lk = bp.Lookups(tmp / "lk.json")
 
     def build(self, draft):
-        return bp.build_pack("TOY_GENE1", draft, self.genomes, ["hg38"], self.lk)
+        return bp.build_pack("TOY_GENE1", draft, self.genomes, sorted(self.genomes), self.lk)
 
 
 class Builder(Genome):
@@ -255,6 +263,17 @@ class Builder(Genome):
         with self.assertRaisesRegex(bp.BuildError, "disease.additional entry"):
             self.build(d)
 
+    def test_same_disease_second_inheritance(self):  # OPMD: one MONDO, AD and AR
+        d = copy.deepcopy(DRAFT)
+        e = {"mondo": "MONDO:0000001", "omim": "100001", "inheritance": "AR", "association": "mendelian"}
+        d["disease"]["additional"] = f([e])
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["diseases"][1], dict(e, name="Toy disease"))  # name of the first entry
+        for bad, msg in (({"inheritance": "AD"}, "already an entry"), ({"omim": "100002"}, "not an exactMatch")):
+            d["disease"]["additional"]["value"] = [dict(e, **bad)]
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                self.build(d)
+
     def test_excluded_locus(self):
         d = copy.deepcopy(DRAFT)
         d["strchive_id"] = "CPEO_POLG"
@@ -296,10 +315,46 @@ class CodonBuilder(Genome):
         with self.assertRaisesRegex(bp.BuildError, "do not encode Ala"):  # GCN codons read as NGC
             self.build(d)
 
+    def test_flank_codon_in_alphabet_is_an_error(self):
+        d = codon_draft()
+        d["coordinates"]["hg38"].update(start0=43)  # the first GCG becomes flank: still a tract unit
+        d["reference_alleles"]["hg38"].update(copies=5, codons=TRACT[3:])
+        with self.assertRaisesRegex(bp.BuildError, "continues past the interval"):
+            self.build(d)
+
     def test_copy_mismatch_is_an_error(self):
         d = codon_draft()
         d["reference_alleles"]["hg38"]["copies"] = 7
         with self.assertRaisesRegex(bp.BuildError, "draft 7 != genome 6 Ala codons"):
+            self.build(d)
+
+
+class ReverseBuild(Genome):  # hg19 holds the same locus on the other strand (inverted assembly segment)
+    genome = FLANK5 + TRACT + FLANK3
+    extra = {"hg19": bp.revcomp(FLANK5 + TRACT + FLANK3)}
+
+    def draft(self):
+        d = codon_draft()
+        n = len(self.genome)
+        d["coordinates"]["hg19"] = dict(d["coordinates"]["hg38"], start0=n - 58, end=n - 40)
+        d["reference_alleles"]["hg19"] = dict(d["reference_alleles"]["hg38"])
+        d["identity"]["gene_strand_by_build"] = f({"hg19": "-", "hg38": "+"})
+        return d
+
+    def test_reverse_build(self):
+        pack, _, _ = self.build(self.draft())
+        self.assertEqual(pack["builds"]["hg19"]["reverse"], True)
+        self.assertNotIn("reverse", pack["builds"]["hg38"])
+        self.assertEqual(pack["builds"]["hg19"]["reference_allele"], pack["builds"]["hg38"]["reference_allele"])
+        self.assertIn("/builds/hg19/reverse", pack["provenance"])
+
+    def test_strand_map_must_cover_builds(self):
+        d = self.draft()
+        d["identity"]["gene_strand_by_build"] = f({"hg19": "-"})
+        with self.assertRaisesRegex(bp.BuildError, "gene_strand_by_build"):
+            self.build(d)
+        del d["identity"]["gene_strand_by_build"]  # without it hg19 reads CGC: not Ala on the + strand
+        with self.assertRaisesRegex(bp.BuildError, "do not encode Ala"):
             self.build(d)
 
 
