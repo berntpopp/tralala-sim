@@ -54,23 +54,28 @@ smoke: ## End-to-end run on the toy fixture, no external tools
 PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF713 FTDALS1_C9orf72 GDPAG_GLS \
 	HDL2_JPH3 HMNR7_VWA1 JBS_CBL NME_NAXE OPDM5_ABCD3 OPDM_FAM193B OPML1_NUTM2B-AS1 SBMA_AR \
 	SCA12_PPP2R2B SCA6_CACNA1A SCA7_ATXN7
+# Batch 2 (interrupted_str). Held back, see the batch-2 report: ALS_NIPA1 CPEO_POLG CPUM_TYMS FRAXE_AFF2
+# HSAN-VIII_PRDM12 NIID_NOTCH2NLC SCA10_ATXN10 SCA2_ATXN2 XLID_SOX3.
+INTERRUPTED_STR := CHNG3_MIR7-2 DM1_DMPK DRPLA_ATN1 FRAXG_BCLAF3 FRDA_FXN FXS_FMR1 OPDM1_LRP12 OPDM2_GIPC1 \
+	OPDM4_RILPL1 SCA1_ATXN1 SCA36_NOP56 SCA3_ATXN3 SCA4_ZFHX3 SCA51_THAP11 SCA_EP400
+GENERATED := $(PURE_STR) $(INTERRUPTED_STR)
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
 need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
 
 packs: ## Rebuild generated packs from the merged drafts (HG19= HG38= T2T= FASTAs with .fai)
 	$(need-genomes)
-	python3 -I tools/build_pack.py $(GENOMES) $(PURE_STR)
+	python3 -I tools/build_pack.py $(GENOMES) $(GENERATED)
 
 packs-check: ## Rebuild generated packs in memory and compare byte for byte (HG19= HG38= T2T=)
 	$(need-genomes)
-	python3 -I tools/build_pack.py --check $(GENOMES) $(PURE_STR)
+	python3 -I tools/build_pack.py --check $(GENOMES) $(GENERATED)
 
 # ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI
 smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with the reference (HG19= HG38= T2T=)
 	$(need-genomes)
 	cargo build --release --locked
 	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES) \
-		$(foreach id,$(PURE_STR),packs/$(id)/pack.json)
+		$(foreach id,$(GENERATED),packs/$(id)/pack.json)
 
 image: ## Build the container image
 	docker build -t $(IMAGE):$(VERSION) .

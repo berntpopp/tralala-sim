@@ -76,6 +76,55 @@ class ParseBody(unittest.TestCase):
         self.assertEqual(bp.revcomp("CAGT"), "ACTG")
 
 
+class Interrupted(unittest.TestCase):
+    """interrupted_str: documented alphabet, chain fitting, count convention."""
+
+    def test_strict_alphabet_splits_interruptions(self):
+        seq = "CAG" * 2 + "CAACAA" + "CAG" * 3 + "CA"
+        unit, n, toks, tl, tr = bp.parse_body(seq, "TT", "TT", "CAG", {"CAA"})
+        self.assertEqual((unit, n, toks, tl, tr), ("CAG", 5, [2, "CAA", "CAA", 3], 0, 2))
+        self.assertEqual(bp.structure(unit, toks), "(CAG)2 CAA CAA (CAG)3")
+
+    def test_undocumented_interruption_is_an_error(self):
+        with self.assertRaisesRegex(bp.BuildError, "not a run"):
+            bp.parse_body("CAG" * 2 + "CAT" + "CAG" * 2, "TT", "TT", "CAG", {"CAA"})
+
+    def test_alphabet_picks_the_phase_whose_literals_are_documented(self):
+        # CTG frame: (CTG)3 TTG (CTG)2; the TGC frame would need undocumented TGT
+        unit, n, toks, _, _ = bp.parse_body("CTG" * 3 + "TTG" + "CTG" * 2, "AA", "AA", "CTG", {"TTG"})
+        self.assertEqual((unit, toks), ("CTG", [3, "TTG", 2]))
+
+    def test_interruptions_rotate_with_the_motif(self):  # motif CGG documented AGG; reference tiles as GCG/GAG
+        unit, _, toks, _, _ = bp.parse_body("GCG" * 2 + "GAG" + "GCG" * 2, "TT", "TT", "CGG", {"AGG"})
+        self.assertEqual((unit, toks), ("GCG", [2, "GAG", 2]))
+
+    def test_fit_chain(self):
+        a = ["CAG", "CAG", "CAA", "CAG"]
+        b = ["CAG", "CAA", "CAG", "CAG", "CAG"]
+        chain = bp.fit_chain([a, a, b])
+        self.assertEqual(chain["start"], {"CAG": 1.0})
+        self.assertEqual(chain["end_states"], ["CAG"])
+        self.assertEqual(chain["transitions"]["CAA"], {"CAG": 1.0})
+        self.assertEqual(chain["transitions"]["CAG"], {"CAA": 3 / 7, "CAG": 4 / 7})
+
+    def test_expand(self):
+        self.assertEqual(bp.expand("CAG", [2, "CAA", 1]), ["CAG", "CAG", "CAA", "CAG"])
+
+    def test_documented_units_orientation(self):
+        d = {"motifs": {"unit_alphabet": f(["CAG", "CAA"]), "interruption_reference_orientation": f(["TTG"])}}
+        self.assertEqual(sorted(bp.documented_units(d, "-")), ["CTG", "TTG"])  # gene-orientation list reversed
+        self.assertEqual(sorted(bp.documented_units(d, "+")), ["CAA", "CAG", "TTG"])
+
+    def test_count_mode(self):
+        toks = [3, "CAA", 2]
+        parsed = {"hg38": ({}, "CAG", 5, toks, 0, {})}
+        d = {"length_model": {}, "reference_alleles": {"hg38": {"copies": 6}}}
+        self.assertEqual(bp.count_mode(d, "CAG", parsed), "total")
+        d["length_model"]["count_convention"] = f("pure CAG count")
+        with self.assertRaisesRegex(bp.BuildError, "pure units"):
+            bp.count_mode(d, "CAG", parsed)
+
+
 class Builder(unittest.TestCase):
     def setUp(self):
         tmp = Path(tempfile.mkdtemp())
@@ -93,7 +142,7 @@ class Builder(unittest.TestCase):
         self.assertEqual(self.genomes["hg38"].fetch("chr1", 25, 45), GENOME[25:45])
 
     def test_pack(self):
-        pack, (kept, dropped) = self.build(DRAFT)
+        pack, (kept, dropped), _ = self.build(DRAFT)
         blk = pack["builds"]["hg38"]
         self.assertEqual((blk["start0"], blk["end"]), (41, 71))
         self.assertEqual(blk["reference_allele"], {"copies": 10, "normal": True, "structure": "(CTG)10"})
@@ -115,14 +164,14 @@ class Builder(unittest.TestCase):
     def test_refuted_has_no_pathogenic_band(self):
         d = copy.deepcopy(DRAFT)
         d["disease"]["evidence"] = f(["Refuted"])
-        pack, _ = self.build(d)
+        pack, _, _ = self.build(d)
         self.assertEqual([b["label"] for b in pack["ranges"]["bands"]], ["normal", "uncertain", "uncertain"])
         self.assertEqual(pack["diseases"][0]["association"], "refuted")
 
     def test_zero_band_start_samples_from_one(self):
         d = copy.deepcopy(DRAFT)
         d["length_model"]["benign_min"] = f(0)
-        pack, _ = self.build(d)
+        pack, _, _ = self.build(d)
         self.assertEqual(pack["segments"][0]["length"], {"kind": "uniform", "min": 1, "max": 30})
         self.assertEqual(pack["ranges"]["bands"][0]["min"], 0)
 

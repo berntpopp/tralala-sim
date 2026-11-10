@@ -9,7 +9,8 @@ and parsed in reference orientation into whole units; the draft's reference copi
 structures must agree with it. Identifiers are checked against tools/genefoundry-lookups.json.
 Every pack field carries the provenance of the draft field it came from. Any problem is a hard
 error; nothing is written unless every requested locus builds. --check compares instead of writing.
-Supported draft classes: pure_str (batch 1). Others stop with "class X not supported yet".
+Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
+reference alleles). Others stop with "class X not supported yet".
 """
 import argparse
 import json
@@ -17,20 +18,29 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from pack_seq import (BuildError, Fasta, expand, fit_chain, parse_body,  # noqa: E402,F401
+                      revcomp, rotations, split_literals, structure, tokenize)
+
 ROOT = Path(__file__).resolve().parent.parent
 COMMIT = "84a798a36d63c9916faa7f6a47c683342c60ec85"
 UCSC_DB = {"hg19": "hg19", "hg38": "hg38", "t2t": "hs1"}
 GENOME_URL = {"hg19": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
               "hg38": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
               "t2t": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz"}
-COMP = str.maketrans("ACGT", "TGCA")
 PLACEHOLDER = "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)"
 INHERITANCE = {"AD", "AR", "XD", "XR"}
 CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogenic": "pathogenic",
                   "reduced_penetrance": "reduced_penetrance", "uncertain": "uncertain",
                   "questionable": "uncertain", "mutable_normal": "intermediate",
-                  "full_penetrance": "pathogenic"}
-REGION_TYPE = [(r"^Coding(,| )", "coding_exon"), (r"^5' UTR$", "five_prime_utr"),
+                  "full_penetrance": "pathogenic", "intermediate_reduced_penetrance": "reduced_penetrance",
+                  "intermediate_incomplete_penetrance": "reduced_penetrance", "full_penetrance_pure": "pathogenic",
+                  "intermediate_pure": "intermediate"}
+# Conditional or overlapping categories a band list cannot express; left out and reported.
+CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
+CHAIN_NOTE = ("ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); "
+              "replace with population structures (issue #11)")
+REGION_TYPE = [(r"^Coding(,| )", "coding_exon"), (r"^5' UTR$", "five_prime_utr"), (r"^3' UTR$", "three_prime_utr"),
                (r"^Intron \d+$", "intron"), (r"^Exon \d+ of lncRNA", "noncoding_exon")]
 # model.engine_features: prefix -> pack field it is normalised into, or None (no schema field yet).
 FEATURES = {
@@ -43,89 +53,43 @@ FEATURES = {
     "gc_extreme_coverage_bias": None, "very_long_alleles": None, "large_expansion_lengths": None,
     "strand_aware_motif": None, "antisense_transcript_annotation": None,
     "paralog_aware_background": None, "reduced_penetrance_label": None,
-    "optional_interruption_state": None,
+    "optional_interruption_state": None, "x_linked_ploidy": "chrom_class",
+    "biallelic_genotype_label": "ranges/zygosity_rule", "per_build_reference_allele": "builds/reference_allele",
+    "risk_allele_label": None, "variant_catalog_in_unit_snv": None, "germline_instability": None,
+    "allele_level_interruption_flag": None, "paternal_expansion_bias": None, "x_inactivation_skew_metadata": None,
+    "interruption_states": None, "homopolymer_adjacent_flank": None, "ordered_segments": None,
+    "allele_class_level": None, "methylation_attribute": None, "somatic_mosaicism_mixture": None, "gc_bias": None,
+    "allele_motif_class": None, "penetrance_depends_on_motif": None, "purity_dependent_classification": None,
+    "somatic_instability": None, "gc_bias_in_amplicon_model": None, "interruption_loss_class": None,
+    "anticipation": None, "two_state_markov": None, "phase_shift_fragments": None, "label_set_limited": None,
 }
 
 
-class BuildError(Exception):
-    pass
+def documented_units(d, strand):
+    """Interruption units the draft documents, in reference orientation -> provenance of the field."""
+    m, out = d["motifs"], {}
 
-
-def revcomp(s):
-    return s.translate(COMP)[::-1]
-
-
-def rotations(s):
-    return [s[i:] + s[:i] for i in range(len(s))]
-
-
-class Fasta:
-    """Random access through the .fai index; never reads the whole file."""
-
-    def __init__(self, path):
-        self.path = Path(path)
-        self.index = {}
-        for line in Path(str(path) + ".fai").read_text().splitlines():
-            name, length, offset, linebases, linewidth = line.split("\t")[:5]
-            self.index[name] = tuple(map(int, (length, offset, linebases, linewidth)))
-
-    def fetch(self, chrom, start, end):
-        if chrom not in self.index:
-            raise BuildError(f"{self.path.name}: no sequence {chrom}")
-        length, offset, lb, lw = self.index[chrom]
-        if not 0 <= start < end <= length:
-            raise BuildError(f"{self.path.name}: {chrom}:{start}-{end} outside 0-{length}")
-        a, b = offset + start // lb * lw + start % lb, offset + (end - 1) // lb * lw + (end - 1) % lb
-        with open(self.path, "rb") as f:
-            f.seek(a)
-            raw = f.read(b - a + 1)
-        return raw.decode("ascii").replace("\n", "").replace("\r", "").upper()
-
-
-def tokenize(seq, unit):
-    """Greedy scan: runs of unit become ints, anything else accumulates into literal strings."""
-    k, toks, i = len(unit), [], 0
-    while i < len(seq):
-        tok = 1 if seq[i:i + k] == unit else seq[i]
-        i += k if tok == 1 else 1
-        if toks and type(toks[-1]) is type(tok):
-            toks[-1] += tok
-        else:
-            toks.append(tok)
-    return toks
-
-
-def parse_body(seq, before, after, motif):
-    """Describe seq in reference orientation as partial + unit runs (with interruptions) + partial.
-    Picks the rotation of motif and the left trim with the most whole units, then the fewest
-    interruption bases (ties: motif itself). Partial ends must be pieces of the unit (< k bases),
-    the body must start and end with a whole unit, and the run must not continue into the flanks.
-    Returns (unit, copies, tokens, trim_left, trim_right); tokens alternate int runs and literals."""
-    k, best = len(motif), None
-    for r, unit in enumerate(rotations(motif)):
-        for off in range(k):
-            if seq[:off] != unit[k - off:]:
-                continue
-            toks = tokenize(seq[off:], unit)
-            tail = len(toks[-1]) if toks and isinstance(toks[-1], str) else 0
-            if tail and (tail >= k or not unit.startswith(toks[-1])):
-                continue
-            toks = toks[:-1] if tail else toks
-            if not toks or not isinstance(toks[0], int):
-                continue
-            n = sum(t for t in toks if isinstance(t, int))
-            cand = (n, -sum(len(t) for t in toks if isinstance(t, str)), r == 0, unit, off, tail, toks)
-            best = max(best, cand) if best else cand
-    if not best:
-        raise BuildError(f"interval {seq!r} is not a run of {motif} (or a rotation)")
-    n, _, _, unit, off, tail, toks = best
-    if (before + seq[:off])[-k:] == unit or (seq[len(seq) - tail:] + after)[:k] == unit:
-        raise BuildError(f"the {unit} run continues past the interval ({before[-k:]}|{seq}|{after[:k]})")
-    return unit, n, toks, off, tail
-
-
-def structure(unit, toks):
-    return " ".join(f"({unit}){t}" if isinstance(t, int) else t for t in toks)
+    def add(seqs, gene, field):
+        for s in seqs:
+            if isinstance(s, str) and re.fullmatch("[ACGT]+", s):
+                out.setdefault(revcomp(s) if gene and strand == "-" else s, prov(m[field], f"motifs.{field}"))
+    for field, gene in (("interruption_reference_orientation", False), ("interruption_gene_orientation", True)):
+        if field in m:
+            add(m[field]["value"], gene, field)
+    ua = m.get("unit_alphabet", {}).get("value")
+    if isinstance(ua, list):  # a bare list is in gene orientation (codons)
+        add(ua, True, "unit_alphabet")
+    elif isinstance(ua, dict):
+        for key, val in sorted(ua.items()):
+            if key in ("reference_orientation", "interruptions_reference_orientation"):
+                add(val, False, "unit_alphabet")
+            elif key in ("gene_orientation", "interruptions_gene_orientation"):
+                add(val, True, "unit_alphabet")
+            elif key == "units" and isinstance(val, dict):
+                add(sorted(val), not str(ua.get("orientation", "")).startswith("reference"), "unit_alphabet")
+            elif key == "units":
+                add(val, True, "unit_alphabet")
+    return out
 
 
 def prov(field, what):
@@ -287,7 +251,7 @@ def check_motifs(d, unit, strand):
     return gene_unit
 
 
-def build_coords(d, oid, b, fa, motif, P):
+def build_coords(d, oid, b, fa, motif, alphabet, P):
     """Parse one build's interval; returns (build block, unit, copies, trimmed bases, genome cite)."""
     c = d["coordinates"][b]
     v = c.get("value", c)
@@ -297,7 +261,8 @@ def build_coords(d, oid, b, fa, motif, P):
     k = len(motif)
     seq = fa.fetch(chrom, s, e)
     try:
-        unit, n, toks, tl, tr = parse_body(seq, fa.fetch(chrom, s - 2 * k, s), fa.fetch(chrom, e, e + 2 * k), motif)
+        unit, n, toks, tl, tr = parse_body(seq, fa.fetch(chrom, s - 2 * k, s), fa.fetch(chrom, e, e + 2 * k), motif,
+                                           alphabet)
     except BuildError as err:
         raise BuildError(f"{b} {chrom}:{s}-{e}: {err}") from None
     s2, e2 = s + tl, e - tr
@@ -319,17 +284,19 @@ def build_coords(d, oid, b, fa, motif, P):
     return {"chrom": chrom, "start0": s2, "end": e2}, unit, n, toks, tl + tr, gcite
 
 
-def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gcite, P):
+def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gcite, P, mode=None):
+    """n = counted copies (pure units, or all units when mode is 'total'). mode None = pure_str."""
     ra = (d.get("reference_alleles") or {}).get(b)
     if not ra:
         raise BuildError(f"{b}: reference_alleles.{b} missing in draft")
     errs = []
     k, draft, struct = len(unit), ra.get("copies"), structure(unit, toks)
     pure = len(toks) == 1
+    counted = {"total": "all units", "pure": f"pure {unit} units", None: f"{unit} units"}[mode]
     partial = bool(trimmed) and draft is not None and abs(draft - (n + trimmed / k)) < 0.01
     if draft != n and not partial:
-        errs.append(f"{b}: reference copies draft {draft} != genome {n} counted {unit} units ({struct})")
-    if ra.get("interruptions") and pure:  # literals depend on the unit phase, so check presence only
+        errs.append(f"{b}: reference copies draft {draft} != genome {n} counted {counted} ({struct})")
+    if mode is None and ra.get("interruptions") and pure:  # literals depend on the unit phase, so check presence only
         errs.append(f"{b}: draft interruptions {ra.get('interruptions')} vs genome {struct}")
     m = re.match(r"\(([ACGT]+)\)(\d+)", ra.get("structure", ""))
     if pure and m and (int(m[2]) != n or (m[1] != unit and revcomp(m[1]) != unit)):
@@ -342,13 +309,13 @@ def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gci
     if errs:
         raise BuildError("\n  ".join(errs))
     out = {"copies": n, "normal": normal, "structure": struct}
-    if not pure:
+    if not pure and mode is None:  # pure_str: the pure chain cannot reach this reference
         out["tiles_cleanly"] = False
         out["note"] = "interrupted reference allele; copies count the pure units; the simulated chain is pure"
     gene = f"; gene orientation {structure(revcomp(unit), [t if isinstance(t, int) else revcomp(t) for t in toks[::-1]])}" \
         if strand == "-" else ""
     P[f"/builds/{b}/reference_allele"] = [
-        dict(gcite, note=f"parsed {struct} in reference orientation{gene}"),
+        dict(gcite, note=f"parsed {struct} in reference orientation{gene}" + (f"; copies = {counted}" if mode else "")),
         dict(overlay_prov(oid, f"reference_alleles.{b}"),
              note=f"draft copies {draft}" + (" (includes a partial unit, trimmed)" if partial else ""))]
     return out
@@ -380,7 +347,7 @@ def pair(d, a):
     return lo, hi, plo + phi
 
 
-def build_bands(d, k, refuted, level, P):
+def build_bands(d, k, refuted, level, P, info):
     """Classification bands from length_model; returns (bands, (benign_min, benign_max))."""
     lm = d["length_model"]
     normal, path = pair(d, "benign"), pair(d, "pathogenic")
@@ -388,7 +355,9 @@ def build_bands(d, k, refuted, level, P):
     if "categories" in lm:
         cats, pc = value(d, "length_model.categories")
         for key, rng in sorted(cats.items()):
-            if key in ("rule", "sex_rule"):
+            if key in CATEGORY_DROP:
+                if key not in ("rule", "sex_rule"):
+                    info.append(f"category {key} {rng} left out (conditional or overlapping)")
                 continue
             if key not in CATEGORY_LABEL:
                 raise BuildError(f"length_model.categories: unknown category {key!r}")
@@ -408,10 +377,11 @@ def build_bands(d, k, refuted, level, P):
                               pr + [note("tralala build_pack", "frame rule applied to the observed copy numbers only")]])
     else:
         for label, a in (("contraction_pathogenic", "contraction_pathogenic"), ("normal", "benign"),
-                         ("intermediate", "intermediate"), ("pathogenic", "pathogenic")):
+                         ("intermediate", "intermediate"), ("risk", "premutation"), ("pathogenic", "pathogenic")):
             if pair(d, a):
                 lo, hi, p = pair(d, a)
-                bands.append([label, lo, hi, None, p])
+                bands.append([label, lo, hi, a if a == "premutation" else None,
+                              p + ([note("tralala build_pack", "premutation -> risk")] if a == "premutation" else [])])
     if "phenotype_by_length" in lm:
         pbl, pp = value(d, "length_model.phenotype_by_length")
         split = []
@@ -434,7 +404,7 @@ def build_bands(d, k, refuted, level, P):
     pb = [b for b in bands if b[0] == "pathogenic"]
     if not pb or (path and pb[0][1] != path[0]):
         raise BuildError(f"lowest pathogenic band {pb[0][1] if pb else None} != pathogenic_min {path and path[0]}")
-    if path:  # STRchive pathogenic_max is the largest reported allele, not an upper limit
+    if path and pb[-1][1] > normal[1]:  # STRchive pathogenic_max is the largest reported allele, not a limit
         pb[-1][4] = pb[-1][4] + [note("tralala build_pack", f"open-ended; reported pathogenic_max {pb[-1][2]}")]
         pb[-1][2] = None
     for b in pb:
@@ -470,37 +440,49 @@ def build_pack(oid, d, genomes, builds, lk):
     if d.get("schema") != "tralala-locus-draft/1" or d.get("strchive_id") != oid:
         raise BuildError("not a tralala-locus-draft/1 for this id")
     cls = d["model"]["class"]
-    if cls != "pure_str":
+    if cls not in ("pure_str", "interrupted_str"):
         raise BuildError(f"class {cls} not supported yet")
-    features = engine_features(d)
+    motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
+    if cls == "interrupted_str":
+        class_stops(d, motif)
+    if len(motif) != 1 or not re.fullmatch("[ACGT]+", motif[0]):
+        raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
+    features, info = engine_features(d), []
     P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
     ident = build_identity(d, oid, lk, P)
     diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
-    motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
-    if len(motif) != 1 or not re.fullmatch("[ACGT]+", motif[0]):
-        raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
-    bands, normal_band = build_bands(d, len(motif[0]), refuted, level, P)
+    bands, normal_band = build_bands(d, len(motif[0]), refuted, level, P, info)
+    documented = documented_units(d, ident["strand"]) if cls == "interrupted_str" else {}
     missing = sorted(set(builds) - set(genomes))
     if missing:
         raise BuildError(f"no --genome for build(s) {missing}")
-    blocks, units, errs = {}, set(), []
+    parsed, errs = {}, []
     for b in builds:
         if b not in d["coordinates"]:
             raise BuildError(f"draft has no coordinates for {b}")
         try:
-            blk, unit, n, toks, trimmed, gcite = build_coords(d, oid, b, genomes[b], motif[0], P)
-            blk["reference_allele"] = check_ref_allele(d, oid, b, unit, n, toks, trimmed, ident["strand"],
-                                                       normal_band, gcite, P)
+            parsed[b] = build_coords(d, oid, b, genomes[b], motif[0], set(documented) if documented or
+                                     cls == "interrupted_str" else None, P)
         except BuildError as e:
             errs.append(str(e))
-            continue
-        units.add(unit)
-        blocks[b] = blk
     if errs:
         raise BuildError("\n  ".join(errs))
+    units = {u for _, u, _, _, _, _ in parsed.values()}
     if len(units) != 1:
         raise BuildError(f"builds parse to different unit phases {sorted(units)}")
     unit = units.pop()
+    mode = count_mode(d, unit, parsed) if cls == "interrupted_str" else None
+    blocks = {}
+    for b, (blk, _, n, toks, trimmed, gcite) in parsed.items():
+        copies = len(expand(unit, toks)) if mode == "total" else n
+        try:
+            blk["reference_allele"] = check_ref_allele(d, oid, b, unit, copies, toks, trimmed, ident["strand"],
+                                                       normal_band, gcite, P, mode)
+        except BuildError as e:
+            errs.append(str(e))
+        blocks[b] = blk
+    if errs:
+        raise BuildError("\n  ".join(errs))
     gene_unit = check_motifs(d, unit, ident["strand"])
     chroms = {blk["chrom"] for blk in blocks.values()}
     if len(chroms) != 1:
@@ -511,14 +493,31 @@ def build_pack(oid, d, genomes, builds, lk):
     P["/units"] = pmotif + [note("tralala build_pack", f"reference orientation; gene orientation {gene_unit}")]
     if unit != motif[0]:
         P["/units"].append(note("tralala build_pack", f"{unit} is the rotation of {motif[0]} that tiles the interval"))
-    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P),
-           "chain": {"start": {unit: 1.0}, "transitions": {unit: {unit: 1.0}}, "end_states": [unit]}}
-    P["/segments/0"] = pmotif + [note("tralala build_pack", f"pure {unit} self-loop")]
-    if "count_convention" in d["length_model"]:
-        conv, P["/count_convention"] = value(d, "length_model.count_convention")
+    if cls == "pure_str":
+        chain, used = {"start": {unit: 1.0}, "transitions": {unit: {unit: 1.0}}, "end_states": [unit]}, {unit}
+        P["/segments/0"] = pmotif + [note("tralala build_pack", f"pure {unit} self-loop")]
     else:
-        conv = f"pure {unit} units of segment 'body' (gene orientation {gene_unit})"
-        P["/count_convention"] = pmotif
+        seqs = {b: expand(unit, p[3]) for b, p in sorted(parsed.items())}
+        chain, used = fit_chain(list(seqs.values())), {u for s in seqs.values() for u in s}
+        r = rotations(motif[0]).index(unit)
+        doc_used = sorted(a for a in documented if {a, a[r:] + a[:r]} & (used - {unit}))
+        for a in sorted(set(documented) - set(doc_used) - {motif[0], unit}):
+            info.append(f"documented unit {a} is in no reference allele: no transition (candidate zero-weight allele class)")
+        P["/segments/0"] = pmotif + [q for a in doc_used for q in documented[a]] + [
+            note("tralala build_pack", CHAIN_NOTE),
+            note("tralala build_pack", "fitted from " + "; ".join(f"{b} {structure(unit, parsed[b][3])}" for b in sorted(parsed)))
+        ] + [parsed[b][5] for b in sorted(parsed)]
+        P["/units"] += [q for a in doc_used for q in documented[a] if q not in P["/units"]]
+    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P), "chain": chain}
+    conv_field = next((f for f in ("count_convention", "counting_convention") if f in d["length_model"]), None)
+    if conv_field:
+        conv, P["/count_convention"] = value(d, f"length_model.{conv_field}")
+    else:
+        conv = f"pure {unit} units of segment 'body' (gene orientation {gene_unit})" if mode != "total" else \
+            f"all units of segment 'body' ({unit} and interruptions; gene orientation {gene_unit})"
+        P["/count_convention"] = list(pmotif)
+    if mode:
+        P["/count_convention"] = P["/count_convention"] + [note("tralala build_pack", f"reference copies count {mode} units")]
     zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
     P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
         "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
@@ -531,11 +530,44 @@ def build_pack(oid, d, genomes, builds, lk):
                         "re-structured by tralala"],
         "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
-        "units": {unit: unit}, "segments": [seg],
+        "units": {u: u for u in sorted(used)}, "segments": [seg],
         "ranges": {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg},
         "provenance": P,
     }
-    return pack, features
+    return pack, features, info
+
+
+def class_stops(d, motif):
+    """interrupted_str loci this builder must not force (reported, built elsewhere or after curation)."""
+    ua = d["motifs"].get("unit_alphabet", {}).get("value")
+    if not re.fullmatch("[ACGT]+", motif[0]) or (isinstance(ua, dict) and ua.get("amino_acid") == "Ala"):
+        raise BuildError("polyalanine / codon-based (GCN) locus: batch 3, not supported yet")
+    if any("build_dependent_strand" in f for f in d["model"].get("engine_features", [])):
+        raise BuildError("build-dependent strand: one unit orientation per pack cannot express it")
+    for b, ra in sorted((d.get("reference_alleles") or {}).items()):
+        if "paralog" in str(ra.get("note", "")):
+            raise BuildError(f"{b} coordinates point at a paralog ({ra['note']}; issue #6)")
+
+
+def count_mode(d, unit, parsed):
+    """'total' or 'pure' units, from the draft count convention, else from the draft reference copies."""
+    lm = d["length_model"]
+    text = str((lm.get("count_convention") or lm.get("counting_convention") or {}).get("value", "")).lower()
+    mode = "total" if "total" in text else "pure" if "pure" in text else None
+    if mode is None:
+        fits = set()
+        for b, (_, _, n, toks, trimmed, _) in parsed.items():
+            draft, k = d["reference_alleles"][b].get("copies"), len(unit)
+            ok = {m for m, c in (("pure", n), ("total", len(expand(unit, toks))))
+                  if draft is not None and abs(draft - c - (trimmed / k if draft != c else 0)) < 0.01}
+            fits.add(frozenset(ok))
+        common = frozenset.intersection(*fits) if fits else frozenset()
+        mode = "total" if "total" in common else "pure" if "pure" in common else "total"  # mismatch reported later
+    interrupted = any(isinstance(t, str) for p in parsed.values() for t in p[3])
+    if mode == "pure" and interrupted:
+        raise BuildError("count convention counts pure units, but the reference alleles are interrupted and the "
+                         "engine counts every unit of segment 'body'")
+    return mode
 
 
 def dump(pack):
@@ -562,13 +594,15 @@ def main():
     for oid in a.ids:
         try:
             draft = json.loads((a.drafts / f"{oid}.json").read_text())
-            pack, (kept, dropped) = build_pack(oid, draft, genomes, a.builds.split(","), lk)
+            pack, (kept, dropped), info = build_pack(oid, draft, genomes, a.builds.split(","), lk)
         except (BuildError, FileNotFoundError) as e:
             print(f"{oid}: ERROR: {e}")
             bad += 1
             continue
         built[oid] = dump(pack)
         print(f"{oid}: ok; engine_features normalised {kept or '-'}; dropped {dropped or '-'}")
+        for line in info:
+            print(f"  {oid}: {line}")
     if bad:
         sys.exit(f"{bad} locus/loci failed; nothing written")
     for oid, text in built.items():
