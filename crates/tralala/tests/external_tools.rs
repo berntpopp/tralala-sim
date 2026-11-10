@@ -209,6 +209,89 @@ fn read_files(out: &Path) -> BTreeMap<String, Vec<u8>> {
     m
 }
 
+/// `(name, seq, qual)` of every record in a plain or gzipped FASTQ.
+fn fastq_full(p: &Path) -> Vec<(String, String, String)> {
+    let bytes = fs::read(p).unwrap();
+    let mut text = String::new();
+    if p.extension().is_some_and(|e| e == "gz") {
+        std::io::Read::read_to_string(
+            &mut flate2::read::MultiGzDecoder::new(&bytes[..]),
+            &mut text,
+        )
+        .unwrap();
+    } else {
+        text = String::from_utf8(bytes).unwrap();
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    lines
+        .chunks(4)
+        .map(|c| (c[0][1..].to_string(), c[1].to_string(), c[3].to_string()))
+        .collect()
+}
+
+/// G13 (redefined, issue #21): rerun PBSIM3 directly with the argv tralala recorded for each
+/// haplotype (only `--prefix` moved) and require tralala's reads to be the tool's reads, in order,
+/// byte-equal in sequence and quality, with `orig_name` mapping tralala's names back.
+fn check_passthrough(out: &Path, adapter: &str) {
+    let prov: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out.join("provenance.json")).unwrap()).unwrap();
+    let entry = prov["reads"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["adapter"] == adapter)
+        .expect("provenance entry for the adapter");
+    let ours = fastq_full(&out.join(format!("reads/L0.{adapter}.R1.fastq")));
+    let tsv = fs::read_to_string(out.join(format!("reads/L0.{adapter}.manifest.tsv"))).unwrap();
+    let rows: Vec<Vec<&str>> = tsv
+        .lines()
+        .skip(1)
+        .map(|l| l.split('\t').collect())
+        .collect();
+    let mut checked = 0;
+    for (h, argv) in entry["argv"].as_array().unwrap().iter().enumerate() {
+        let mut argv: Vec<String> = argv
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|a| a.as_str().unwrap().to_string())
+            .collect();
+        let direct = out.join(format!("g13-direct-{h}"));
+        fs::create_dir_all(&direct).unwrap();
+        let i = argv.iter().position(|a| a == "--prefix").unwrap() + 1;
+        argv[i] = direct.join("sim").display().to_string();
+        let o = Command::new(&argv[0])
+            .args(&argv[1..])
+            .current_dir(&direct)
+            .output()
+            .unwrap();
+        assert!(
+            o.status.success(),
+            "direct pbsim: {}",
+            String::from_utf8_lossy(&o.stderr)
+        );
+        let theirs = fastq_full(&direct.join("sim_0001.fq.gz"));
+        let hap = argv
+            .iter()
+            .find(|a| Path::new(a).extension().is_some_and(|e| e == "fa"))
+            .unwrap();
+        let hap = Path::new(hap).file_stem().unwrap().to_str().unwrap();
+        let mine: Vec<(String, String, String)> = ours
+            .iter()
+            .zip(&rows)
+            .filter(|(_, r)| r[1] == hap)
+            .map(|((_, s, q), r)| (r[2].to_string(), s.clone(), q.clone()))
+            .collect();
+        assert!(!theirs.is_empty(), "{hap}: direct run made no reads");
+        assert_eq!(
+            mine, theirs,
+            "{hap}: tralala reads differ from a direct PBSIM3 run"
+        );
+        checked += theirs.len();
+    }
+    assert!(checked > 0, "G13 compared no reads");
+}
+
 fn adapters_dir(tag: &str) -> PathBuf {
     let d = std::env::temp_dir().join(format!("tralala-ext-adapters-{tag}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&d);
@@ -224,13 +307,13 @@ fn pbsim3_reads_trace_to_their_haplotype() {
     let dir = adapters_dir("pbsim3");
     adapter_with(
         &dir,
-        "pbsim3_hifi",
+        "pbsim3_clr",
         &format!(
             "model = {model:?}, length_mean = \"2000\", length_sd = \"800\", accuracy_mean = \"0.99\""
         ),
     );
-    let a = run("pb-a", &dir, "pbsim3_hifi", 1);
-    let t = check_traceable(&a, "pbsim3_hifi");
+    let a = run("pb-a", &dir, "pbsim3_clr", 1);
+    let t = check_traceable(&a, "pbsim3_clr");
     assert_eq!(t.unplaced, 0, "every PBSIM3 read has a MAF origin");
     assert!(
         t.reads >= 20,
@@ -248,7 +331,8 @@ fn pbsim3_reads_trace_to_their_haplotype() {
         t.exact_ends,
         t.reads
     );
-    let b = run("pb-b", &dir, "pbsim3_hifi", 3);
+    check_passthrough(&a, "pbsim3_clr");
+    let b = run("pb-b", &dir, "pbsim3_clr", 3);
     assert_eq!(
         read_files(&a),
         read_files(&b),

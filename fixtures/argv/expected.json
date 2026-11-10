@@ -67,7 +67,7 @@
       "--fastq"
     ]
   },
-  "pbsim3_hifi": {
+  "pbsim3_clr": {
     "coverage": [
       "pbsim",
       "--strategy",
@@ -85,7 +85,7 @@
       "--length-sd",
       "3000",
       "--accuracy-mean",
-      "0.99",
+      "0.85",
       "--seed",
       "1797196498",
       "--prefix",
@@ -108,7 +108,7 @@
       "--length-sd",
       "3000",
       "--accuracy-mean",
-      "0.99",
+      "0.85",
       "--seed",
       "1797196498",
       "--prefix",

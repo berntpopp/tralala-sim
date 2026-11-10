@@ -26,31 +26,24 @@ madritsch2025_r10 slopes (ln(n_long/n_short) per 60 bp at 10⁶ reads): −0.059
 Limits: G8 compares units only (no flanks, no variants); G9 covers two alleles (MucOneUp's
 model is two-allele only) and skips exact .5 ties, where Python rounds half to even.
 
-## G13 (PBSIM3 reads byte-identical to MucOneUp): blocked
+## G13 (PBSIM3 passthrough): passes in `make test-external`
 
-No fixture is committed, because no MucOneUp output is comparable to what tralala produces.
-Checked against MucOneUp `940f8ee` with bioconda pbsim3 3.0.5 (issue #21):
+**Redefined** (maintainer decision, issue #21). For each haplotype, PBSIM3 is rerun directly with
+the argv and seed tralala recorded in `provenance.json` (only `--prefix` moved). tralala's reads
+for that haplotype must be the tool's reads in the same order, byte-equal in sequence and quality,
+with the manifest's `orig_name` mapping the renamed reads back
+(`crates/tralala/tests/external_tools.rs`, `check_passthrough`). This proves tralala neither drops,
+reorders nor alters simulator output.
 
-1. **Multi-pass only.** MucOneUp's PacBio path (`read_simulator/pacbio_pipeline.py:202-269`)
-   rejects `pass_num` outside 2..50 (`constants.py:150-154`), so PBSIM3 writes multi-pass
-   `{prefix}_0001.sam`/`.bam` subreads that go to `ccs`, never the single-pass `.fq.gz` that
-   `pbsim3_hifi` reads. The number of passes changes the `rand()` draws, so even the first read
-   differs. Comparable only once tralala reads SAM/BAM and runs `ccs` (issue #22).
-2. **One call vs one call per haplotype.** MucOneUp runs PBSIM3 once on the diploid FASTA with one
+**Non-goal: read-level parity with MucOneUp.** It cannot hold by design, even after `ccs` (#22).
+Checked against MucOneUp `940f8ee` with bioconda pbsim3 3.0.5:
+
+1. **One call vs one call per haplotype.** MucOneUp runs PBSIM3 once on the diploid FASTA with one
    seed and `--depth coverage/records` (`pacbio_pipeline.py:252-269`), so haplotype 2's reads depend
-   on haplotype 1's draws. tralala calls PBSIM3 once per haplotype with its own derived seed. At
-   best the first record could match, and only with tralala's seed forced to MucOneUp's.
-3. **Different argv.** MucOneUp passes `--pass-num`, `--accuracy-mean 0.85`, `--length-sd 5000`,
-   `--length-min 5000`, `--length-max 30000` (`wrappers/pbsim3_wrapper.py:316-345`, defaults in
-   `constants.py:48-71`); `pbsim3_hifi` passes neither the pass number nor the length bounds (see
-   `fixtures/argv/expected.json`).
-4. **The golden test is amplicon mode.** `tests/e2e/test_legacy_amplicon_golden.py` hashes
-   `reads amplicon` output: PBSIM3 `--strategy templ` on a template FASTA with one record per
-   read, followed by `ccs` for PacBio. tralala gives a simulator one haploid record per job, so a
-   templ-mode adapter cannot express it.
-
-What holds instead: PBSIM3 is byte-reproducible for the same FASTA, argv and seed (two runs, same
-`.fq.gz`/`.maf.gz` md5), and `make test-external` checks that `pbsim3_hifi` reads rerun
-byte-identically through tralala. If G13 is wanted, the smallest comparable target after #22 is
-MucOneUp's `run_pbsim3_simulation` on a one-record FASTA with tralala's seed, compared as
-sequence + quality (read names differ by design).
+   on haplotype 1's draws. tralala calls PBSIM3 once per haplotype with its own derived seed.
+2. **Multi-pass only.** MucOneUp's PacBio path rejects `pass_num` outside 2..50
+   (`constants.py:150-154`) and sends multi-pass SAM/BAM to `ccs`; `pbsim3_clr` is single pass.
+3. **Different argv.** MucOneUp passes `--pass-num`, `--length-sd 5000`, `--length-min 5000`,
+   `--length-max 30000` (`wrappers/pbsim3_wrapper.py:316-345`, `constants.py:48-71`).
+4. **Its golden test is amplicon mode** (`--strategy templ`, one record per read, then `ccs`),
+   which a one-record-per-job adapter cannot express.
