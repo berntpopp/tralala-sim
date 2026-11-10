@@ -115,6 +115,71 @@
       "/w/hap1/sim"
     ]
   },
+  "pbsim3_hifi": {
+    "coverage": [
+      "pbsim",
+      "--strategy",
+      "wgs",
+      "--method",
+      "errhmm",
+      "--errhmm",
+      "/models/ERRHMM-SEQUEL.model",
+      "--genome",
+      "/w/hap1/hap1.fa",
+      "--depth",
+      "12.5",
+      "--pass-num",
+      "10",
+      "--length-mean",
+      "15000",
+      "--length-sd",
+      "5000",
+      "--accuracy-mean",
+      "0.85",
+      "--seed",
+      "1797196498",
+      "--prefix",
+      "/w/hap1/sim"
+    ],
+    "post": [
+      [
+        "ccs",
+        "/w/hap1/sim_0001.bam",
+        "/w/hap1/sim.hifi.fastq",
+        "--min-passes",
+        "3",
+        "--min-rq",
+        "0.99",
+        "-j",
+        "2"
+      ]
+    ],
+    "reads": [
+      "pbsim",
+      "--strategy",
+      "wgs",
+      "--method",
+      "errhmm",
+      "--errhmm",
+      "/models/ERRHMM-SEQUEL.model",
+      "--genome",
+      "/w/hap1/hap1.fa",
+      "--depth",
+      "600",
+      "--pass-num",
+      "10",
+      "--length-mean",
+      "15000",
+      "--length-sd",
+      "5000",
+      "--accuracy-mean",
+      "0.85",
+      "--seed",
+      "1797196498",
+      "--prefix",
+      "/w/hap1/sim"
+    ]
+  },
   "reseq2": {
     "coverage": [
       "reseq2",

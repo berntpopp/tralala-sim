@@ -1,0 +1,50 @@
+# PacBio HiFi: PBSIM3 3.0.5 multi-pass subreads, then ccs 6.4.0 consensus (issue #22).
+# Verified against bioconda pbsim3 3.0.5 + pbccs 6.4.0 + samtools 1.23 (docs/adapters.md,
+# `make test-external`). Depth is per FASTA record and counts templates (ZMWs), so {coverage} is
+# the HiFi template coverage before ccs filtering.
+# PBSIM3 pipes multi-pass SAM through `samtools view -b -o <bam> -` itself, so it writes
+# {prefix}_0001.bam directly and needs samtools on PATH; without it it dies with SIGPIPE
+# ("samtools: not found"), a hard error here. ccs reads that BAM and writes plain FASTQ.
+# Defaults follow MucOneUp (accuracy 0.85, ccs --min-passes 3 --min-rq 0.99) except pass_num:
+# MucOneUp's 3 passes at 0.85 gave 0 of 21 ZMWs at rq >= 0.99 (5 passes: 6 of 24; 10: 18 of 18).
+# ponytail: ccs drops ZMWs below --min-rq, so delivered coverage is under {coverage} by that
+# fraction (ccs writes its report into the job directory); upgrade: scale depth by a measured
+# yield.
+id          = "pbsim3_hifi"
+platform    = "pacbio"
+kind        = "command"
+executable  = "pbsim"
+# PBSIM3 3.0.5 has no version flag, so no probe ("unknown").
+# ponytail: version_cmd probes the executable only, so ccs's version (6.4.0, `ccs --version`) is
+# not in provenance; upgrade: a version probe per post command.
+version_cmd = []
+args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
+        "--genome", "{input}", "--depth", "{coverage}", "--pass-num", "{param.pass_num}",
+        "--length-mean", "{param.length_mean}", "--length-sd", "{param.length_sd}",
+        "--accuracy-mean", "{param.accuracy_mean}", "--seed", "{seed}", "--prefix", "{prefix}"]
+post = [["ccs", "{prefix}_0001.bam", "{prefix}.hifi.fastq", "--min-passes", "{param.min_passes}",
+         "--min-rq", "{param.min_rq}", "-j", "{threads}"]]
+quantity    = ["coverage"]
+read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean template length
+# model: PBSIM3's own ERRHMM-SEQUEL.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
+params      = { model = "/models/ERRHMM-SEQUEL.model", pass_num = "10", length_mean = "15000", length_sd = "5000", accuracy_mean = "0.85", min_passes = "3", min_rq = "0.99" }
+timeout_s   = 0
+
+[seed]
+mode        = "flag"
+min         = 0
+max         = 2147483647   # (unsigned int)atoi(optarg) (pbsim.cpp:417)
+# PBSIM3 is exact for a seed. ccs takes no seed but has no RNG in its path: measured twice with
+# -j 1, 2 and 4 on the same BAM, byte-identical FASTQ in the same order (docs/adapters.md).
+# ponytail: measured on one build and small inputs, PacBio documents no guarantee; upgrade:
+# `sorted_exact` or `none` if a rerun ever differs (the external test checks it).
+determinism = "exact"
+thread_sensitive = false
+
+[outputs]
+reads  = ["{prefix}.hifi.fastq"]   # ccs names: S1/<zmw>/ccs, header carries np= and rq=
+format = "fastq"
+truth  = "{prefix}_0001.maf.gz"    # one block per subread S1/<zmw>/<pass>
+
+[origin]
+kind = "maf_zmw"   # a ccs read takes the template span its ZMW's subreads share in the MAF

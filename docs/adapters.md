@@ -20,11 +20,11 @@ came from.
   never from pack strings.
 - **Determinism:** a run's provenance records the weakest class among its adapters. The class is
   verified by running twice and comparing bytes: the e2e tests do this for `native_basic`, and
-  `make test-external` for PBSIM3 and ReSeq2. Do the same for a new adapter.
+  `make test-external` for PBSIM3 (CLR and HiFi) and ReSeq2. Do the same for a new adapter.
 
 - **Post commands:** `post = [[argv], ...]` runs extra commands in the job directory after the
-  tool, in order, with the same placeholders (e.g. `samtools view` then `ccs` on PBSIM3 multi-pass
-  output). A failing step stops the run and names the command. Provenance records them as
+  tool, in order, with the same placeholders (e.g. `ccs` on PBSIM3 multi-pass output in
+  `pbsim3_hifi`). A failing step stops the run and names the command. Provenance records them as
   `post_argv`; each step logs to `tralala.post<i>.std{out,err}.log`.
 - **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
   an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
@@ -38,6 +38,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 | Adapter | Tool | Model / profile | Determinism (checked) | Notes |
 |---|---|---|---|---|
 | `pbsim3_clr` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
+| `pbsim3_hifi` | PBSIM3 3.0.5 multi-pass (10 passes) + ccs 6.4.0 (`post`) | same `ERRHMM-SEQUEL.model` | `exact`: PBSIM3 is seeded; ccs has no seed but two runs and `-j 1/2/4` gave identical bytes | HiFi FASTQ with real qualities; origins via `maf_zmw` (ccs `S1/<zmw>/ccs` takes its subreads' MAF span); PBSIM3 needs `samtools` on PATH (it pipes multi-pass SAM to BAM itself); coverage counts templates, so ccs's `--min-rq 0.99` filter delivers less; ccs's version is not recorded |
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI |
 
@@ -67,7 +68,8 @@ make test-external
 
 Each test runs the toy fixture through `tralala simulate` and checks that every read has one
 manifest row, that its origin lies on its haplotype and matches the read on the recorded strand,
-and that a second run (ReSeq2: with `-j 4`) is byte-identical.
+and that a second run (ReSeq2: with `-j 4`, HiFi: with `-j 3`) is byte-identical. The HiFi test
+also requires real qualities with mean Phred ≥ 20.
 
 Full specification: [`.planning/design/config-schema.md`](../.planning/design/config-schema.md) §3 and
 [`.planning/design/architecture.md`](../.planning/design/architecture.md) §5.

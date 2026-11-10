@@ -127,6 +127,21 @@ impl CommandAdapter {
         Ok(argv)
     }
 
+    /// The `post` commands as they will run (`argv[0]` resolved like `executable`).
+    fn render_post(&self, values: &BTreeMap<String, String>) -> Result<Vec<Vec<String>>> {
+        let mut out = Vec::with_capacity(self.def.post.len());
+        for (i, cmd) in self.def.post.iter().enumerate() {
+            let mut a = vec![self.resolve(&cmd[0]).to_string_lossy().into_owned()];
+            for token in &cmd[1..] {
+                a.push(self.render_token(token, values)?.ok_or_else(|| {
+                    self.err(format!("post[{i}]: placeholder in {token:?} is unset"))
+                })?);
+            }
+            out.push(a);
+        }
+        Ok(out)
+    }
+
     fn render_token(
         &self,
         token: &str,
@@ -269,7 +284,7 @@ impl CommandAdapter {
                 .iter()
                 .map(|r| spec.name_origin(&r.name).map_err(|e| self.err(e)))
                 .collect(),
-            "maf" => {
+            "maf" | "maf_zmw" => {
                 let truth = self.def.outputs.as_ref().and_then(|o| o.truth.as_deref());
                 let truth = truth.ok_or_else(|| self.err("origin maf needs outputs.truth"))?;
                 let mut map = BTreeMap::new();
@@ -280,9 +295,17 @@ impl CommandAdapter {
                         parse_maf(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?,
                     );
                 }
+                if spec.kind == "maf_zmw" {
+                    map = zmw_spans(&map).map_err(|e| self.err(e))?;
+                }
                 r1.iter()
                     .map(|r| {
-                        map.get(&r.name)
+                        let key = if spec.kind == "maf_zmw" {
+                            zmw(&r.name).map_err(|e| self.err(e))?
+                        } else {
+                            &r.name
+                        };
+                        map.get(key)
                             .copied()
                             .map(Some)
                             .ok_or_else(|| self.err(format!("read {} not in MAF", r.name)))
@@ -336,17 +359,10 @@ impl ReadSimulator for CommandAdapter {
             return Err(self.err("interleaved output is unsupported in v0.1"));
         }
         let tool_version = self.version()?;
+        let post_argv = self.render_post(&values)?;
         self.run(&argv, &out_dir, "tralala")?;
-        let mut post_argv = Vec::with_capacity(self.def.post.len());
-        for (i, cmd) in self.def.post.iter().enumerate() {
-            let mut a = vec![self.resolve(&cmd[0]).to_string_lossy().into_owned()];
-            for token in &cmd[1..] {
-                a.push(self.render_token(token, &values)?.ok_or_else(|| {
-                    self.err(format!("post[{i}]: placeholder in {token:?} is unset"))
-                })?);
-            }
-            self.run(&a, &out_dir, &format!("tralala.post{i}"))?;
-            post_argv.push(a);
+        for (i, a) in post_argv.iter().enumerate() {
+            self.run(a, &out_dir, &format!("tralala.post{i}"))?;
         }
         let mut r1 = self.reads(&outputs.reads[0], &values)?;
         let mut r2 = outputs
@@ -529,6 +545,33 @@ fn parse_maf(text: &str) -> std::result::Result<BTreeMap<String, (u64, u64, char
                 }
             }
             _ => {}
+        }
+    }
+    Ok(out)
+}
+
+/// The ZMW of a read name, `movie/zmw/...` -> `movie/zmw` (ccs `m/7/ccs`, subread `m/7/0`).
+fn zmw(name: &str) -> std::result::Result<&str, String> {
+    match name.rsplit_once('/') {
+        Some((z, _)) if z.contains('/') => Ok(z),
+        _ => Err(format!("read name {name:?} is not movie/zmw/...")),
+    }
+}
+
+/// Per-ZMW template spans from per-subread MAF origins. All subreads of a ZMW must share one
+/// span and strand, otherwise the consensus read's origin would be a guess.
+fn zmw_spans(
+    subreads: &BTreeMap<String, (u64, u64, char)>,
+) -> std::result::Result<BTreeMap<String, (u64, u64, char)>, String> {
+    let mut out = BTreeMap::new();
+    for (name, o) in subreads {
+        let z = zmw(name)?;
+        if let Some(prev) = out.insert(z.to_string(), *o)
+            && prev != *o
+        {
+            return Err(format!(
+                "ZMW {z}: subreads disagree on the template ({prev:?} vs {o:?} at {name})"
+            ));
         }
     }
     Ok(out)
