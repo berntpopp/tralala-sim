@@ -3,7 +3,8 @@
 # (-s, trained elsewhere); --refBias no drops the profile's per-reference biases. Output order
 # varies with -j > 1 but the sorted reads do not (checked with -j 1/4/8), so determinism is
 # sorted_exact and tralala sorts reads by name.
-# Without ipf, ReSeq2 re-fits the probabilities (slow) and writes <stats>.ipf next to the profile.
+# ipf is required: without it ReSeq2 re-fits (slow) and writes <stats>.ipf next to the profile,
+# outside the job directory, where parallel runs would race (issue #46).
 id          = "reseq2"
 platform    = "illumina"
 kind        = "command"
@@ -13,11 +14,11 @@ args = ["illuminaPE", "-j", "{threads}", "-r", "{input}", "-s", "{param.stats}",
         "-p", "{param.ipf}", "--refBias", "no", "-c", "{coverage}",
         "--numReads", "{reads}", "--recordBaseIdentifier", "tll",
         "--seed", "{seed}", "-1", "{out_dir}/R1.fq", "-2", "{out_dir}/R2.fq"]
-optional_pairs = [["-c", "{coverage}"], ["--numReads", "{reads}"], ["-p", "{param.ipf}"]]
+optional_pairs = [["-c", "{coverage}"], ["--numReads", "{reads}"]]
 quantity    = ["coverage", "reads"]
 # stats: a .reseq profile, e.g. Hs-Nova-TruSeq.reseq from github.com/schmeing/ReSeq-profiles
-# (no licence file; downloaded, never committed). Add ipf = "<stats>.ipf" to skip re-fitting.
-params      = { stats = "/models/reseq2/profile.reseq" }
+# (no licence file; downloaded, never committed); ipf: its fitted .ipf, shipped alongside.
+params      = { stats = "/models/reseq2/profile.reseq", ipf = "/models/reseq2/profile.reseq.ipf" }
 timeout_s   = 0
 
 [seed]

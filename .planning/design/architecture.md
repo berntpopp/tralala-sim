@@ -106,7 +106,7 @@ pub trait ReadSimulator { fn id(&self) -> &str;
 
 - **Seed derivation:** `seed(path) = u64_le(SHA-256("tralala/1\0" ‖ master_le ‖ path))`. Example path: `reads/pbsim3/hap2/rep0`. Each stream is a fresh ChaCha8 generator. Distributions are hand-rolled and pinned by test vectors.
 - **Fingerprint:** SHA-256 over the canonical JSON (sorted keys, no whitespace) of {the resolved run config, the content of every pack, every adapter TOML}, plus the SHA-256 of the extracted reference region and of every model file named in adapter params. The seed is part of the run config. Errors fail the run; there is no `error:` sentinel (removes MucOneUp finding A9).
-- **Determinism class:** adapters declare their class. A run's provenance records the weakest class it used, and `simulate --check-determinism` runs each adapter twice and compares hashes. NanoSim is `None`.
+- **Determinism class:** adapters declare their class. A run's provenance records the weakest class it used (verified by double runs in the e2e and `make test-external` tests). NanoSim is `None`.
 
 ## 7. Outputs (run directory)
 
@@ -118,7 +118,7 @@ pub trait ReadSimulator { fn id(&self) -> &str;
 | `reads/{adapter}.manifest.tsv` | read_id, hap, orig_name, hap_start, hap_end, strand, first_unit, last_unit, variants, spans_repeat |
 | `provenance.json` | tralala version, fingerprint, seeds by stream, inputs with SHA-256, adapter argv, version and determinism, timings |
 
-ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `.maf.gz`) are read with flate2 + zlib-rs (ADR 0008). Write `.gz` when files get large. Truth VCF and caller catalogues (ExpansionHunter, TRGT, LongTR) come in v0.2 (see roadmap).
+ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `.maf.gz`) are read with flate2 + miniz_oxide (ADR 0008). Write `.gz` when files get large. Truth VCF and caller catalogues (ExpansionHunter, TRGT, LongTR) come in v0.2 (see roadmap).
 
 ## 8. Builds
 
