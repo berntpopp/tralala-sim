@@ -1,4 +1,78 @@
 {
+ "allele_classes": [
+  {
+   "id": "interrupted_tome2018",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CAG"
+      ],
+      "start": {
+       "CAG": 1.0
+      },
+      "transitions": {
+       "CAG": {
+        "CAG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 140,
+      "min": 93
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CTG"
+      ],
+      "start": {
+       "CTG": 1.0
+      },
+      "transitions": {
+       "CTG": {
+        "CTG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CAG"
+      ],
+      "start": {
+       "CAG": 1.0
+      },
+      "transitions": {
+       "CAG": {
+        "CAG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 31,
+      "min": 29
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus DM1_DMPK at commit 84a798a3; re-structured by tralala"
  ],
@@ -35,7 +109,7 @@
   }
  },
  "chrom_class": "autosome",
- "count_convention": "all units of segment 'body' (CAG and interruptions; gene orientation CTG)",
+ "count_convention": "all units of segment 'body' (CAG and interruptions; gene orientation CTG); allele classes replace ['body', 'body2', 'body3'] with their own units",
  "diseases": [
   {
    "association": "mendelian",
@@ -57,6 +131,32 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "PMID:29664219",
+    "note": "Tome et al. 2018, family A: a unique CAG interruption in 5' of the expanded CTG repeat, (CTG)29-31 CAG (CTG)n (gene orientation), total 125-170 repeats in six members",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:35008780",
+    "note": "Peric et al. 2021, Table 1 (Tome et al. 2018 rows A1-A4.3: (CTG)31/29/31/31/30 CAG (CTG)n, repeat numbers 170/150/140/125/130/125)",
+    "source": "PubMed"
+   },
+   {
+    "note": "open-ended (CTG)n: 93-140 = the reported totals 125-170 minus the (CTG)29-31 CAG prefix; label pathogenic (all carriers in the DM1 range); no frequency: weight 0 (maintainer decision, #54)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation gene; reversed and reverse-complemented (minus strand)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
   "/builds/hg19": [
    {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -590,8 +690,8 @@
   ],
   "/ranges/counted_segments": [
    {
-    "note": "single repeat segment",
-    "source": "tralala design"
+    "note": "every segment id: the bands count the total units of the allele, every class",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/zygosity_rule": [
@@ -689,6 +789,18 @@
     "source": "tralala design"
    }
   ],
+  "/segments/1": [
+   {
+    "note": "empty placeholder; allele classes with 3 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/2": [
+   {
+    "note": "empty placeholder; allele classes with 3 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
   "/unit_orientation": [
    {
     "note": "units in reference orientation, verified against the genome",
@@ -729,7 +841,9 @@
    }
   ],
   "counted_segments": [
-   "body"
+   "body",
+   "body2",
+   "body3"
   ],
   "zygosity_rule": "monoallelic"
  },
@@ -757,11 +871,22 @@
     "max": 34,
     "min": 5
    }
+  },
+  {
+   "id": "body2",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body3",
+   "kind": "fixed",
+   "sequence": ""
   }
  ],
  "unit_orientation": "reference",
  "units": {
-  "CAG": "CAG"
+  "CAG": "CAG",
+  "CTG": "CTG"
  },
  "version": "0.1.0"
 }

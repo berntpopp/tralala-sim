@@ -1,4 +1,34 @@
 {
+ "allele_classes": [
+  {
+   "id": "gaagga_nonpathogenic",
+   "label": "benign",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "GAAGGA"
+      ],
+      "start": {
+       "GAAGGA": 1.0
+      },
+      "transitions": {
+       "GAAGGA": {
+        "GAAGGA": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 65
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus FRDA_FXN at commit 84a798a3; re-structured by tralala"
  ],
@@ -35,7 +65,7 @@
   }
  },
  "chrom_class": "autosome",
- "count_convention": "all units of segment 'body' (GAA and interruptions; gene orientation GAA)",
+ "count_convention": "all units of segment 'body' (GAA and interruptions; gene orientation GAA); allele classes replace ['body'] with their own units",
  "diseases": [
   {
    "association": "mendelian",
@@ -57,6 +87,28 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "NBK1281:0020",
+    "note": "an expanded allele with ~65 tandem GAAGGA hexanucleotides (~130 GAA triplets) is non-pathogenic (Ohshima 1999, Santoro 2020)",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "length fixed at the reported ~65 hexamers (no range given); label benign; the bands count units, so 65 hexamers fall in a GAA band: the class label decides; weight 0 (maintainer decision, #54)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
   "/builds/hg19": [
    {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -694,7 +746,8 @@
  ],
  "unit_orientation": "reference",
  "units": {
-  "GAA": "GAA"
+  "GAA": "GAA",
+  "GAAGGA": "GAAGGA"
  },
  "version": "0.1.0"
 }
