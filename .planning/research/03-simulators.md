@@ -167,7 +167,7 @@ coord_base = 1         # start 0 means adapter-only pair (Simulator.cpp:604-605)
 ```
 
 Notes on ReSeq2:
-- The `--refBias no` choice and passing a haplotype as `-r` together with a foreign `.reseq` profile are inferred from `cli/illumina_pe.cpp:139-143,525-560`. Neither has been run.
+- The `--refBias no` choice and passing a haplotype as `-r` together with a foreign `.reseq` profile are inferred from `cli/illumina_pe.cpp:139-143,525-560`. **Verified 2026-11-10** with bioconda reseq2 2.0.3 and `Hs-Nova-TruSeq.reseq` + `.ipf` from schmeing/ReSeq-profiles (see "Run results" below).
 - `-p` loads the `.ipf` (default `<statsIn>.ipf`) and resumes the fit, so a cached file avoids re-estimating on every call (`illumina_pe.cpp:377-380`).
 - The `seqToIllumina` path (tralala fragments, ReSeq2 adds errors, IDs preserved) is the better long-term route. It needs tralala to write the systematic-error FASTA headers (`docs/user-guide/error-model.md:22-50`).
 
@@ -219,6 +219,38 @@ kind = "maf"              # per-read ref start/strand from MAF 's' lines
 ```
 
 Command rendering must refuse placeholders that come from untrusted pack data. Only run config and resolved paths may fill a placeholder, and argv is never passed through a shell.
+
+### 3.4 Run results (2026-11-10, issue #21)
+
+Run for real with bioconda `pbsim3 3.0.5` (h9948957_2) and `reseq2 2.0.3` (h49d0829_1) on the toy
+haplotypes; `crates/tralala/tests/external_tools.rs` (`make test-external`) repeats it. Corrections
+to the claims above:
+
+- **ReSeq2 read names encode strand by order.** A reverse-strand fragment prints its end first:
+  `tll1_1:562:hap:1:...` is the fragment 1-562 on `-` (`Simulator.cpp:657-663`). The sketch's
+  regex (and the first adapter template) rejected or mis-placed half the reads; the adapter now sets
+  `origin.descending_is_reverse = true`. The CIGAR and `E{n}` after the space are a FASTQ comment.
+- **ReSeq2 `-j > 1`:** confirmed. Output order differs between -j 1, 4 and 8 (and between two -j 4
+  runs); the reads sorted by name are byte-identical, so `sorted_exact` holds.
+- **ReSeq2 seed:** the full u64 range is accepted (`18446744073709551615` runs, `2^64` is rejected);
+  the adapter stops at i64::MAX only because TOML integers are i64 (issue #26).
+- **ReSeq2 without `-p`:** it re-fits the probabilities and writes `<stats>.ipf` next to the profile
+  (`-P` defaults to `-p`, which defaults to `<statsIn>.ipf`), i.e. outside the job directory. The
+  upstream `.ipf` loads as is ("Precision aim already met"); the output is identical to the `.ipf`
+  MucOneUp re-fitted locally.
+- **PBSIM3 has no `--version`** (3.0.5 prints usage and exits 255). The adapter declares
+  `version_cmd = []`; a failing probe is now a hard error.
+- **PBSIM3 depth is per record:** confirmed, `len_quota = depth * genome.len` inside the per-record
+  loop (`pbsim.cpp:700-705`); two records of 654 and 5000 bp at depth 10 got ~9x each.
+- **PBSIM3 determinism:** two runs with the same seed give identical `.fq.gz`/`.maf.gz` bytes (glibc).
+  Seed 0 is valid (`srand(0)`), so the range is 0..2147483647.
+- **PBSIM3 single pass with ERRHMM writes Phred 0 (`!`) qualities** (`pbsim.cpp:4008`) and needs
+  `gzip` on PATH (it `popen`s `gzip > out.fq.gz`, `:707-711`). Reads longer than the record are
+  clipped to it (`:1754`). A narrow length distribution (mean 1000, sd 100) fails with "length
+  parameters are not appropriate" (`:1997-2024`), exit 255.
+- **MucOneUp's PacBio path is not single pass:** `pass_num` must be 2..50 (`constants.py:150-154`),
+  so its pbsim3 call writes SAM/BAM for `ccs`, never the `.fq.gz` tralala reads. This blocks G13
+  (`fixtures/parity/README.md`).
 
 ---
 
