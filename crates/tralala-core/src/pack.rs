@@ -236,6 +236,9 @@ pub struct AlleleClass {
     pub weight: f64,
     #[serde(default)]
     pub label: Option<String>,
+    /// Default fraction of `CpG` sites methylated for haplotypes of this class, in [0, 1].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub methylation: Option<f64>,
     /// Segments that replace the base segment with the same id.
     pub segments: Vec<Segment>,
 }

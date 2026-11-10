@@ -123,6 +123,25 @@ pub struct HaplotypeSpec {
     /// Mosaic fraction of this component within its copy; components of a copy sum to 1.
     #[serde(default = "full")]
     pub fraction: f64,
+    /// Fraction of `CpG` sites methylated, in [0, 1]; default the allele class's `methylation`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub methylation: Option<f64>,
+    /// Expand this spec into a somatic length distribution of mosaic components.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub somatic: Option<Somatic>,
+}
+
+/// `somatic = { segment, sd, components, shift }`: `components` equal-fraction components whose
+/// `segment` lengths are `max(1, round(normal(lengths[segment] + shift, sd)))`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Somatic {
+    pub segment: String,
+    pub sd: f64,
+    pub components: u32,
+    /// Mean expansion bias in units.
+    #[serde(default)]
+    pub shift: f64,
 }
 
 const fn full() -> f64 {

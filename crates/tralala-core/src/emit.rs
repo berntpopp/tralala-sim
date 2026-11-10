@@ -158,7 +158,8 @@ fn interval(l: &LocusTruth<'_>) -> crate::Result<(u64, u64)> {
 }
 
 /// The truth VCF. `meta` adds `##key=value` header lines (fingerprint, build). Per copy, GT takes
-/// the component with the largest fraction (the first on ties).
+/// the component with the largest fraction (the first on ties, or the median-length draw of a somatic copy). A `METH` FORMAT field is
+/// added only when some GT component carries a methylation level, so other runs keep their bytes.
 ///
 /// ponytail: mosaic minor components are not in the VCF (they are in truth.json); no MS/AP
 /// fields; one record per locus, not per EH `VariantId`. upgrade: when a benchmark needs them.
@@ -186,13 +187,22 @@ pub fn truth_vcf(
         "##FORMAT=<ID=AL,Number=.,Type=Integer,Description=\"Allele length in bp without the padding base, in GT order\">\n",
         "##FORMAT=<ID=MC,Number=.,Type=String,Description=\"Repeat units per motif (_-joined, MOTIFS order) per allele, in GT order\">\n",
         "##FORMAT=<ID=REPCN,Number=1,Type=String,Description=\"Counted repeat units (pack count_convention) per allele, /-joined in GT order\">\n",
-        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t",
     ));
+    let mut has_meth = false;
+    for l in &loci {
+        has_meth |= gt_components(l)?
+            .iter()
+            .any(|(h, _)| h.methylation.is_some());
+    }
+    if has_meth {
+        out.push_str("##FORMAT=<ID=METH,Number=.,Type=Float,Description=\"Fraction of CpGs methylated per allele, in GT order (. = not set)\">\n");
+    }
+    out.push_str("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t");
     out.push_str(sample);
     out.push('\n');
     let mut recs: Vec<(&str, u64, String)> = Vec::new();
     for l in loci {
-        if let Some(rec) = vcf_record(l)? {
+        if let Some(rec) = vcf_record(l, has_meth)? {
             recs.push((l.chrom, interval(l)?.0, rec));
         }
         recs.extend(snv_records(l)?.into_iter().map(|(p, r)| (l.chrom, p, r)));
@@ -205,16 +215,25 @@ pub fn truth_vcf(
     Ok(out)
 }
 
-/// Per copy (1, 2, ...), the component with the largest fraction (the first on ties).
+/// Per copy (1, 2, ...), the component with the largest fraction. On ties the first, unless all
+/// tied components are somatic draws: then the median by allele length (the lower median for an
+/// even count, the first among equal lengths), the centre of the distribution, not a random draw.
 fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'a [u8])>> {
     let copies = l.haps.iter().map(|(h, _)| h.copy).max().unwrap_or(0);
     (1..=copies)
         .map(|c| {
-            l.haps
-                .iter()
-                .filter(|(h, _)| h.copy == c)
+            let comps = l.haps.iter().filter(|(h, _)| h.copy == c);
+            let top = comps.clone().map(|(h, _)| h.fraction).fold(0.0, f64::max);
+            let mut tied: Vec<_> = comps.filter(|(h, _)| h.fraction >= top).copied().collect();
+            let mut pick = 0;
+            if tied.iter().all(|(h, _)| h.somatic.is_some()) {
+                tied.sort_by_key(|(_, a)| a.len()); // stable
+                #[expect(clippy::integer_division, reason = "lower median index")]
+                let mid = tied.len().saturating_sub(1) / 2;
+                pick = mid;
+            }
+            tied.get(pick)
                 .copied()
-                .reduce(|a, b| if b.0.fraction > a.0.fraction { b } else { a })
                 .ok_or_else(|| bad(l.pack, format!("copy {c} has no haplotype")))
         })
         .collect()
@@ -265,7 +284,8 @@ fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
 }
 
 /// One locus line, or `None` when the sample carries no copy (e.g. chrY in XX).
-fn vcf_record(l: &LocusTruth<'_>) -> crate::Result<Option<String>> {
+#[expect(clippy::too_many_lines, reason = "one VCF line, field by field")]
+fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     let (start0, end) = interval(l)?;
     let gt_haps = gt_components(l)?;
     if gt_haps.is_empty() {
@@ -280,8 +300,9 @@ fn vcf_record(l: &LocusTruth<'_>) -> crate::Result<Option<String>> {
     let up = |s: &[u8]| String::from_utf8_lossy(s).to_ascii_uppercase();
     let (pad, ref_body) = (up(&l.ref_padded[..1]), up(&l.ref_padded[1..]));
     let motifs = motifs(l.pack, l.build)?;
-    let (mut alts, mut gt, mut al, mut mc, mut cn) = (
+    let (mut alts, mut gt, mut al, mut mc, mut cn, mut me) = (
         Vec::<String>::new(),
+        Vec::new(),
         Vec::new(),
         Vec::new(),
         Vec::new(),
@@ -301,7 +322,13 @@ fn vcf_record(l: &LocusTruth<'_>) -> crate::Result<Option<String>> {
         al.push(a.len().to_string());
         mc.push(motif_counts(l, &motifs, h)?);
         cn.push(repcn(l.pack, h).to_string());
+        me.push(h.methylation.map_or_else(|| ".".into(), |m| m.to_string()));
     }
+    let (meth_key, meth_val) = if meth {
+        (":METH", format!(":{}", me.join(",")))
+    } else {
+        ("", String::new())
+    };
     let alt = if alts.is_empty() {
         ".".into()
     } else {
@@ -311,7 +338,7 @@ fn vcf_record(l: &LocusTruth<'_>) -> crate::Result<Option<String>> {
             .join(",")
     };
     Ok(Some(format!(
-        "{}\t{start0}\t{id}\t{pad}{ref_body}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN\t{}:{}:{}:{}\n",
+        "{}\t{start0}\t{id}\t{pad}{ref_body}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN{meth_key}\t{}:{}:{}:{}{meth_val}\n",
         l.chrom,
         motifs.join(","),
         gt.join("|"),

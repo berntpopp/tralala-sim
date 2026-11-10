@@ -164,6 +164,10 @@ impl Pack {
         }
         for (i, ac) in self.allele_classes.iter().enumerate() {
             weight(&format!("allele_classes/{i}/weight"), ac.weight, true, r);
+            if let Some(m) = ac.methylation.filter(|m| !(0.0..=1.0).contains(m)) {
+                r.errors
+                    .push(format!("allele_classes/{i}/methylation: {m} not in [0, 1]"));
+            }
             for (j, seg) in ac.segments.iter().enumerate() {
                 check_segment(&format!("allele_classes/{i}/segments/{j}"), seg, r);
             }

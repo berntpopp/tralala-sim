@@ -67,6 +67,7 @@
           "id": {"type": "string"},
           "weight": {"type": "number", "minimum": 0},
           "label": {"enum": ["benign", "pathogenic", "uncertain", "risk"]},
+          "methylation": {"type": "number", "minimum": 0, "maximum": 1, "description": "Default fraction of CpGs methylated for haplotypes of this class"},
           "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}}
         }
       }

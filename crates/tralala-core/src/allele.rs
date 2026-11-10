@@ -247,6 +247,9 @@ mod tests {
                     units: vec![u("f", "TT")],
                 },
             ],
+
+            methylation: None,
+            somatic: None,
         }
     }
 
