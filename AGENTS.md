@@ -15,7 +15,7 @@ written in Rust (edition 2024, toolchain pinned in `rust-toolchain.toml`, which 
 3. **Data-only loci.** No locus names (`MUC1`, `HTT`, ...) in code outside tests and fixtures.
    A new locus is a pack in `packs/`; a new simulator is a TOML file in `adapters/`.
 4. **Dependency policy.** The workspace dependencies are fixed: serde, serde_json, toml, thiserror,
-   sha2, rand_chacha, lexopt. Adding one needs an ADR in `docs/adr/` (licence, version, last
+   sha2, rand_chacha, lexopt, flate2 (zlib-rs backend, binary only). Adding one needs an ADR in `docs/adr/` (licence, version, last
    release, justification, rejected alternative) and must pass `cargo deny check`. Prefer std.
 5. **Synthetic data only.** Public reference sequence snippets are fine. Never commit data from real
    individuals or patients.
