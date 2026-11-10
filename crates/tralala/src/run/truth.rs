@@ -98,7 +98,13 @@ pub(super) fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled, snps: &[Snp]) 
         "haplotype": h.name, "locus": l.pack.id, "copy": h.copy, "fraction": h.fraction,
         "class": h.class, "length_bp": a.sequence.len(), "segments": segments, "map": map,
     });
-    // Only when there are SNPs, so runs without them keep their truth.json bytes.
+    // Optional keys only when set, so runs without them keep their truth.json bytes.
+    if let Some(m) = h.methylation {
+        row["methylation"] = json!(m);
+    }
+    if let Some(s) = &h.somatic {
+        row["somatic"] = json!(s);
+    }
     if !snps.is_empty() {
         row["snps"] = snps
             .iter()

@@ -46,6 +46,9 @@ fn hap(copy: u32, fraction: f64, units: &[&str]) -> Haplotype {
                 units: vec![unit(&"GG")],
             },
         ],
+
+        methylation: None,
+        somatic: None,
     }
 }
 
@@ -172,4 +175,47 @@ fn flank_snps_are_phased_snv_records() {
     assert_eq!(recs[0], "c\t3\t.\tA\tG,T\t.\tPASS\t.\tGT\t1|2");
     assert!(recs[1].starts_with("c\t10\tT_G\t"));
     assert_eq!(recs[2], "c\t20\t.\tA\tC\t.\tPASS\t.\tGT\t0|1");
+}
+
+#[test]
+fn somatic_copy_reports_median_and_meth_field() {
+    let p = pack(false);
+    let so = crate::config::Somatic {
+        segment: "r".into(),
+        sd: 1.0,
+        components: 3,
+        shift: 0.0,
+    };
+    let mut h1 = hap(1, 1.0, &["CAG"]);
+    h1.methylation = Some(0.9);
+    let mut c2: Vec<Haplotype> = [3, 1, 2].map(|n| hap(2, 1.0 / 3.0, &vec!["CAG"; n])).into();
+    for h in &mut c2 {
+        h.somatic = Some(so.clone());
+    }
+    let alleles = ["CTGCTGCTG", "CTG", "CTGCTG"];
+    let mut haps = vec![(&h1, b"CTG".as_slice())];
+    haps.extend(c2.iter().zip(alleles).map(|(h, a)| (h, a.as_bytes())));
+    let l = LocusTruth {
+        pack: &p,
+        build: "b",
+        chrom: "c",
+        chrom_len: 100,
+        ref_padded: b"ACTGCTG",
+        haps: &haps,
+        snps: &[],
+    };
+    let vcf = truth_vcf(&[l], "S", &[]).expect("vcf");
+    assert!(vcf.contains("##FORMAT=<ID=METH,"));
+    // Copy 2: the median-length draw (2 units), not the first (3 units).
+    assert!(
+        vcf.lines()
+            .last()
+            .expect("rec")
+            .ends_with("\tGT:AL:MC:REPCN:METH\t1|0:3,6:0_1,0_2:1/2:0.9,."),
+        "{vcf}"
+    );
+    let plain = hap(1, 1.0, &["CAG"]);
+    let haps = [(&plain, b"CTG".as_slice())];
+    let vcf = truth_vcf(&[LocusTruth { haps: &haps, ..l }], "S", &[]).expect("vcf");
+    assert!(!vcf.contains("METH"), "no METH without methylation");
 }

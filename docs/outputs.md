@@ -5,7 +5,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | File | Contents |
 |---|---|
 | `haplotypes.fa` | every assembled haplotype (flank + allele + flank, reference orientation) |
-| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map |
+| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation` and `somatic` only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin), and BAM + `.bai` when a library aligns |
@@ -71,9 +71,13 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
   - `AL`: allele length in bp without the padding base;
   - `MC`: repeat units per motif, `_`-joined in `MOTIFS` order;
   - `REPCN`: counted units under the pack's `count_convention` (`ranges.counted_segments`, else
-    every repeat segment), `/`-joined like ExpansionHunter.
+    every repeat segment), `/`-joined like ExpansionHunter;
+  - `METH` (only when some reported allele has a methylation level): the fraction of CpG sites
+    methylated, `.` where unset.
 - Flank SNPs (above) add `GT`-only SNV records, sorted with the repeat records by position.
 - A copy with mosaic components reports its largest component only; `truth.json` has them all.
+  A somatic copy (equal fractions) reports its median-length draw (the lower median for an even
+  count), not its first draw and not the base length, which no simulated molecule need carry.
   A locus with no copy in the sample (chrY in XX) has no record.
 
 ## catalogs/
@@ -110,3 +114,13 @@ exactly, and `bcftools norm --check-ref e` accepts every `REF`.
 
 ExpansionHunter is PolyForm Strict 1.0.0 (noncommercial use permitted) and is installed, never
 shipped. TRGT's licence limits it to PacBio-instrument data, so it is not run here (issue #4).
+
+## Methylation and somatic distributions
+
+`methylation` on a `[[locus.haplotype]]` (or an allele class's `methylation` in the pack) is an
+allele attribute in [0, 1], independent of length. It appears as `methylation` on each
+`truth.json` row and as `METH` in `truth.vcf`. Reads carry no MM/ML tags (that needs BAM output).
+
+`somatic` expands one spec into equal-fraction components drawn around a base length (see
+`.planning/design/config-schema.md`). Each component is an ordinary `truth.json` row
+(`{pack}.c{copy}.{k}`) and also lists the `somatic` parameters it was drawn from.

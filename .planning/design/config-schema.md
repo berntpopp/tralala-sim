@@ -38,7 +38,13 @@ flank_bp = 10000               # overrides pack.flank_bp
   variants = [{ name = "dupC", unit = 20 }]   # 1-based unit index within the segment
   class    = "default"         # allele class id (pack.allele_classes); default = base segments
   fraction = 1.0               # mosaicism: fractions of components sharing `copy` sum to 1
+  methylation = 0.9            # optional, in [0, 1]: fraction of CpG sites methylated; default the class's
   copy     = 1
+
+  [[locus.haplotype]]          # optional somatic length distribution (needs lengths.<segment>)
+  copy    = 1                  # (a second component of copy 1 would need fractions summing to 1)
+  lengths = { vntr = 60 }      # the base length
+  somatic = { segment = "vntr", sd = 3.0, components = 20, shift = 1.0 }   # shift optional, default 0
 
   [[locus.haplotype]]
   copy = 2                     # fully sampled: length from the pack, no variant
@@ -81,6 +87,16 @@ Validation, all errors:
 | `lengths.<seg>` | segment length model | `hap/{copy}/len/{seg}` |
 | `chain.<seg>` | conditioned sampler, given the length | `hap/{copy}/chain/{seg}` |
 | variant `unit` | uniform over the positions in that haplotype whose unit is in `allowed_units` (and in `allowed_indices`, if set); no such position is an error, never a silent unit swap | `hap/{copy}/var/{name}` |
+| `methylation` | the allele class's `methylation`, else absent (never invented) | none |
+
+**Somatic expansion.** A spec with `somatic = { segment, sd, components, shift = 0 }` becomes
+`components` mosaic components of its copy, before any other resolution, each with fraction
+`fraction / components` and `lengths.<segment> = max(1, round(normal(base + shift, sd)))`, where the
+base is the spec's `lengths.<segment>` (required; `chain.<segment>` is an error). Draws come from
+the stream `somatic/{copy}/{spec index}` (index in the locus's `haplotype` list), so no other stream
+moves. Every component is then resolved and validated like a written-out one (its own
+`hap/{copy}/{component}/...` streams, e.g. for the chain). `components >= 1`, `sd >= 0` and a finite
+`shift` are required.
 
 ## 3. Adapter files (`adapters/<id>.toml`)
 

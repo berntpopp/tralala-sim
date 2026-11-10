@@ -90,6 +90,8 @@ fn g8_fixed_chains() {
             chain: BTreeMap::from([("vntr".to_owned(), chain)]),
             variants: Vec::new(),
             fraction: 1.0,
+            methylation: None,
+            somatic: None,
         };
         let haps = resolve(&pack, &sample, &[spec], 7).expect("resolve");
         let asm = assemble(&pack, &haps[0], "hg38", b"", b"").expect("assemble");

@@ -10,8 +10,8 @@
 | Capture / target-enrichment model | `wgs` coverage over the extracted region only | first exome benchmark. Add a per-segment capture weight applied when fragments are sampled, in haplotype space (replaces MucOneUp's alignment-time penalty, which is dropped; see 01 §3) |
 | Molecule artefacts (smear, chimera, concatemer, off-target, stutter) | none; amplicon = clean template + PCR length bias | first ONT amplicon parity test. Port the MucOneUp molecule model spec (01 §2.8) as a core `library` stage |
 | Empirical error channel (MucOneUp native) | `NativeBasic`: substitutions only, fixed Phred | when a native long-read simulator is needed without pbsim. Implement as a second native `ReadSimulator` |
-| Methylation output (MM/ML tags, bisulfite) | allele attribute recorded in `truth.json` only | FMR1/C9orf72/FRA benchmarks. Needs BAM/uBAM output |
-| Somatic mosaicism beyond fixed fractions (length distributions per tissue) | fixed fractions per component | DMPK/HTT instability benchmarks. Replace fixed components with a length pmf |
+| Methylation output (MM/ML tags, bisulfite) | done (issue #33): config/class allele attribute in [0, 1], in `truth.json` and `truth.vcf` `METH`; no read tags (`ponytail:` in `sample.rs`); no shipped pack sets a class value | FMR1/C9orf72/FRA benchmarks. MM/ML need BAM/uBAM output |
+| Somatic mosaicism beyond fixed fractions (length distributions per tissue) | done (issue #33): `somatic = { segment, sd, components, shift }` expands one spec into equal-fraction components, lengths `max(1, round(normal(base + shift, sd)))`; one segment, one rounded normal, no per-tissue model; VCF reports the median draw | DMPK/HTT instability benchmarks needing skewed or empirical shapes: a length pmf per spec |
 | Region packs with distant loci (`reference` segment kind) | multi-segment packs with literal `fixed` spacers | ARX, HOXA13 and RUNX2 packs (v0.2) |
 | Structural variant kinds (CEL-HYB, PLIN4 block duplication) | unit edits only | CEL and PLIN4 packs (v0.2) |
 | Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |

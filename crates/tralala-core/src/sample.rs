@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::Error;
-use crate::config::{HaplotypeSpec, Sample};
+use crate::config::{HaplotypeSpec, Sample, Somatic};
 use crate::grammar::{ChainSampler, sample_length};
 use crate::pack::{ChromClass, Pack, Segment};
 use crate::rng::Stream;
@@ -42,6 +42,13 @@ pub struct Haplotype {
     pub class: String,
     /// Segments in pack (unit) orientation.
     pub segments: Vec<SegmentInstance>,
+    /// Fraction of `CpG` sites methylated: the config value, else the allele class default.
+    ///
+    /// ponytail: carried in truth.json and truth.vcf only; reads get no MM/ML tags (they need
+    /// BAM output from the simulators). upgrade: MM/ML on aligned reads once BAM carries them.
+    pub methylation: Option<f64>,
+    /// The somatic distribution this component was drawn from, if any.
+    pub somatic: Option<Somatic>,
 }
 
 fn config_err(msg: String) -> Error {
@@ -82,8 +89,9 @@ pub fn resolve(
     master_seed: u64,
 ) -> crate::Result<Vec<Haplotype>> {
     let copies = copy_number(pack, sample)?;
+    let specs = expand_somatic(pack, specs, master_seed)?;
     let mut by_copy: BTreeMap<u32, Vec<&HaplotypeSpec>> = BTreeMap::new();
-    for s in specs {
+    for s in &specs {
         if s.copy == 0 || s.copy > copies {
             return Err(config_err(format!(
                 "{}: haplotype copy {} outside 1..={copies} (chrom_class {:?}, sex {})",
@@ -94,6 +102,12 @@ pub fn resolve(
             return Err(config_err(format!(
                 "{}: copy {} fraction {} not in (0, 1]",
                 pack.id, s.copy, s.fraction
+            )));
+        }
+        if let Some(m) = s.methylation.filter(|m| !(0.0..=1.0).contains(m)) {
+            return Err(config_err(format!(
+                "{}: copy {} methylation {m} not in [0, 1]",
+                pack.id, s.copy
             )));
         }
         by_copy.entry(s.copy).or_default().push(s);
@@ -123,8 +137,60 @@ pub fn resolve(
                 chain: BTreeMap::new(),
                 variants: Vec::new(),
                 fraction: 1.0,
+                methylation: None,
+                somatic: None,
             };
             out.push(resolve_one(pack, &spec, master_seed, copy, 1)?);
+        }
+    }
+    Ok(out)
+}
+
+/// Expand each `somatic` spec into `components` equal-fraction components of its copy, with
+/// lengths drawn from the stream `somatic/{copy}/{spec index}`; other specs pass through.
+fn expand_somatic(
+    pack: &Pack,
+    specs: &[HaplotypeSpec],
+    master: u64,
+) -> crate::Result<Vec<HaplotypeSpec>> {
+    let mut out = Vec::with_capacity(specs.len());
+    for (i, spec) in specs.iter().enumerate() {
+        let Some(so) = &spec.somatic else {
+            out.push(spec.clone());
+            continue;
+        };
+        let bad = |m: String| config_err(format!("{}: copy {} somatic: {m}", pack.id, spec.copy));
+        if so.components == 0 || !(so.sd.is_finite() && so.sd >= 0.0) || !so.shift.is_finite() {
+            return Err(bad(format!(
+                "need components >= 1, finite sd >= 0 and finite shift, got {so:?}"
+            )));
+        }
+        if spec.chain.contains_key(&so.segment) {
+            return Err(bad(format!("chain.{} fixes the length", so.segment)));
+        }
+        let base = *spec.lengths.get(&so.segment).ok_or_else(|| {
+            bad(format!(
+                "lengths.{} (the base length) is required",
+                so.segment
+            ))
+        })?;
+        // ponytail: one segment, a rounded normal, every component a full simulated haplotype;
+        // upgrade: a length pmf per spec (skewed instability shapes), shared simulation of components.
+        let mut rng = Stream::new(master, &format!("somatic/{}/{i}", spec.copy));
+        for _ in 0..so.components {
+            let draw = rng
+                .normal(f64::from(base) + so.shift, so.sd)
+                .round()
+                .max(1.0);
+            let mut c = spec.clone();
+            #[expect(
+                clippy::cast_possible_truncation,
+                clippy::cast_sign_loss,
+                reason = "draw >= 1; `as` saturates at u32::MAX"
+            )]
+            c.lengths.insert(so.segment.clone(), draw as u32);
+            c.fraction = spec.fraction / f64::from(so.components);
+            out.push(c);
         }
     }
     Ok(out)
@@ -190,6 +256,10 @@ fn resolve_one(
 ) -> crate::Result<Haplotype> {
     let stream = |what: &str| Stream::new(master, &format!("hap/{copy}/{component}/{what}"));
     let (class, segs) = pick_class(pack, spec, || stream("class"))?;
+    let methylation = spec.methylation.or_else(|| {
+        let ac = pack.allele_classes.iter().find(|c| c.id == class);
+        ac.and_then(|c| c.methylation)
+    });
 
     let repeat_ids: BTreeSet<&str> = segs
         .iter()
@@ -303,6 +373,8 @@ fn resolve_one(
         fraction: spec.fraction,
         class,
         segments,
+        methylation,
+        somatic: spec.somatic.clone(),
     })
 }
 
@@ -441,251 +513,4 @@ pub fn wildtype_twin(pack: &Pack, haplotypes: &[Haplotype]) -> Vec<Haplotype> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::config::VariantPlacement;
-
-    fn load(text: &str) -> Pack {
-        serde_json::from_str(text).expect("pack parses")
-    }
-    fn muc1() -> Pack {
-        load(include_str!("../../../packs/ADTKD_MUC1/pack.json"))
-    }
-    fn htt() -> Pack {
-        load(include_str!("../../../packs/HD_HTT/pack.json"))
-    }
-    fn xx() -> Sample {
-        Sample {
-            build: "hg38".into(),
-            sex: "XX".into(),
-            name: None,
-        }
-    }
-    fn spec(copy: u32) -> HaplotypeSpec {
-        HaplotypeSpec {
-            copy,
-            class: None,
-            lengths: BTreeMap::new(),
-            chain: BTreeMap::new(),
-            variants: Vec::new(),
-            fraction: 1.0,
-        }
-    }
-    fn place(name: &str, unit: Option<u32>) -> VariantPlacement {
-        VariantPlacement {
-            name: name.into(),
-            unit,
-        }
-    }
-
-    #[test]
-    fn copies_by_chrom_class() {
-        let mut p = htt();
-        let sex = |s: &str| Sample {
-            build: "hg38".into(),
-            sex: s.into(),
-            name: None,
-        };
-        assert_eq!(copy_number(&p, &sex("XY")).ok(), Some(2));
-        p.chrom_class = ChromClass::X;
-        assert_eq!(copy_number(&p, &sex("XY")).ok(), Some(1));
-        assert_eq!(copy_number(&p, &sex("XXY")).ok(), Some(2));
-        p.chrom_class = ChromClass::Y;
-        assert_eq!(copy_number(&p, &sex("XX")).ok(), Some(0));
-        p.chrom_class = ChromClass::Mt;
-        assert_eq!(copy_number(&p, &sex("XY")).ok(), Some(1));
-        assert!(copy_number(&p, &sex("male")).is_err());
-    }
-
-    #[test]
-    fn muc1_explicit_and_sampled() {
-        let pack = muc1();
-        let mut s = spec(1);
-        s.lengths.insert("vntr".into(), 60);
-        s.variants = vec![place("dupC", None)];
-        let haps = resolve(&pack, &xx(), std::slice::from_ref(&s), 42).expect("resolve");
-        assert_eq!(haps.len(), 2, "copy 2 is sampled");
-        assert_eq!(haps[0].name, "ADTKD_MUC1.c1.1");
-        assert_eq!(haps[1].name, "ADTKD_MUC1.c2.1");
-        let units = &haps[0].segments[0].units;
-        assert_eq!(units.len(), 60);
-        let hit: Vec<_> = units.iter().filter(|u| u.variant.is_some()).collect();
-        assert_eq!(hit.len(), 1);
-        assert_eq!(hit[0].symbol, "X");
-        let x = &pack.units["X"];
-        assert_eq!(hit[0].sequence, format!("{}C{}", &x[..59], &x[59..])); // insert before base 60
-        let l2 = haps[1].segments[0].units.len();
-        assert!((20..=130).contains(&l2));
-        // Deterministic for a seed.
-        assert_eq!(resolve(&pack, &xx(), &[s], 42).expect("again"), haps);
-
-        let twins = wildtype_twin(&pack, &haps);
-        let wt = &twins[0].segments[0].units;
-        assert!(
-            wt.iter()
-                .all(|u| u.variant.is_none() && u.sequence == pack.units[&u.symbol])
-        );
-        assert_eq!(wt.len(), 60);
-        assert_eq!(twins[1], haps[1]);
-    }
-
-    #[test]
-    fn variant_strictness() {
-        let pack = muc1();
-        let chain: Vec<String> = [
-            "1", "2", "3", "4", "5", "C", "X", "X", "V", "6", "7", "8", "9",
-        ]
-        .iter()
-        .map(|s| (*s).to_owned())
-        .collect();
-        let with = |vars: Vec<VariantPlacement>| {
-            let mut s = spec(1);
-            s.chain.insert("vntr".into(), chain.clone());
-            s.variants = vars;
-            resolve(&pack, &xx(), &[s, spec(2)], 1)
-        };
-        let ok = with(vec![place("dupC", Some(7)), place("dupC", None)]).expect("two X units");
-        let marked: Vec<usize> = ok[0].segments[0]
-            .units
-            .iter()
-            .enumerate()
-            .filter(|(_, u)| u.variant.is_some())
-            .map(|(i, _)| i + 1)
-            .collect();
-        assert_eq!(marked, vec![7, 8]);
-        assert!(
-            matches!(
-                with(vec![place("dupC", Some(1))]),
-                Err(Error::Variant { .. })
-            ),
-            "not X"
-        );
-        assert!(
-            matches!(
-                with(vec![place("dupC", Some(14))]),
-                Err(Error::Variant { .. })
-            ),
-            "range"
-        );
-        let dup = with(vec![place("dupC", Some(7)), place("dupA", Some(7))]);
-        assert!(
-            matches!(dup, Err(Error::Variant { .. })),
-            "duplicate target"
-        );
-        let three = with(vec![
-            place("dupC", None),
-            place("dupC", None),
-            place("dupC", None),
-        ]);
-        assert!(three.is_err(), "only two X units");
-        assert!(with(vec![place("nope", None)]).is_err());
-        assert!(with(vec![place("ins16bp", None)]).is_ok(), "C at unit 6");
-    }
-
-    #[test]
-    fn config_errors() {
-        let pack = muc1();
-        let mut half = spec(1);
-        half.fraction = 0.5;
-        assert!(
-            resolve(&pack, &xx(), std::slice::from_ref(&half), 1).is_err(),
-            "sum 0.5"
-        );
-        let mut other = spec(1);
-        other.fraction = 0.5;
-        assert_eq!(
-            resolve(&pack, &xx(), &[half, other], 1)
-                .expect("mosaic")
-                .len(),
-            3
-        );
-        assert!(
-            resolve(&pack, &xx(), &[spec(3)], 1).is_err(),
-            "copy 3 on an autosome"
-        );
-        let mut bad_chain = spec(1);
-        bad_chain
-            .chain
-            .insert("vntr".into(), vec!["1".into(), "9".into()]);
-        assert!(
-            resolve(&pack, &xx(), &[bad_chain], 1).is_err(),
-            "1 -> 9 not allowed"
-        );
-        let mut short = spec(1);
-        short.lengths.insert("vntr".into(), 5);
-        assert!(matches!(
-            resolve(&pack, &xx(), &[short], 1),
-            Err(Error::NoChainOfLength { .. })
-        ));
-        let mut unknown = spec(1);
-        unknown.lengths.insert("nope".into(), 5);
-        assert!(resolve(&pack, &xx(), &[unknown], 1).is_err());
-    }
-
-    #[test]
-    fn htt_classes_and_fixed() {
-        let pack = htt();
-        let mut s = spec(1);
-        s.lengths.insert("cag".into(), 45); // expansion beyond the normal-band length model
-        s.class = Some("loss_of_interruption".into());
-        let haps = resolve(&pack, &xx(), &[s], 9).expect("resolve");
-        let h = &haps[0];
-        assert_eq!(h.class, "loss_of_interruption");
-        assert_eq!(h.segments[0].units.len(), 45);
-        assert!(h.segments[0].units.iter().all(|u| u.sequence == "CAG"));
-        assert_eq!(h.segments[1].units[0].sequence, "CAGCAGCCGCCA");
-        assert!(!h.segments[1].repeat);
-        assert_eq!(h.segments[2].units.len(), 7);
-        // A weight-0 class is never sampled.
-        assert_eq!(haps[1].class, "default");
-        assert_eq!(haps[1].segments[1].units[0].sequence, "CAACAGCCGCCA");
-        let mut bad = spec(1);
-        bad.class = Some("nope".into());
-        assert!(resolve(&pack, &xx(), &[bad], 9).is_err());
-    }
-
-    #[test]
-    fn fixed_unit_bp_splits_into_counted_units() {
-        let mut pack = htt();
-        if let Segment::Fixed { unit_bp, .. } = &mut pack.segments[1] {
-            *unit_bp = Some(3);
-        }
-        let haps = resolve(&pack, &xx(), &[spec(1)], 9).expect("resolve");
-        let syms: Vec<&str> = haps[0].segments[1]
-            .units
-            .iter()
-            .map(|u| u.symbol.as_str())
-            .collect();
-        assert_eq!(
-            syms,
-            ["CAA", "CAG", "CCG", "CCA"],
-            "one unit per 3 bp, symbol = sequence"
-        );
-        assert!(!haps[0].segments[1].repeat);
-        let mut whole = htt();
-        if let Segment::Fixed { unit_bp, .. } = &mut whole.segments[1] {
-            *unit_bp = None;
-        }
-        let one = resolve(&whole, &xx(), &[spec(1)], 9).expect("resolve");
-        assert_eq!(one[0].segments[1].units.len(), 1, "default: one unit");
-        assert_eq!(one[0].segments[1].units[0].symbol, "interruption");
-    }
-
-    #[test]
-    fn empty_fixed_placeholder_is_no_unit() {
-        let mut pack = htt();
-        if let Segment::Fixed { sequence, .. } = &mut pack.segments[1] {
-            sequence.clear();
-        }
-        let haps = resolve(&pack, &xx(), &[spec(1)], 9).expect("resolve");
-        assert!(
-            haps[0].segments[1].units.is_empty(),
-            "no copy, no map record"
-        );
-        assert_eq!(
-            haps[0].segments.len(),
-            3,
-            "the segment itself stays, in order"
-        );
-    }
-}
+mod tests;
