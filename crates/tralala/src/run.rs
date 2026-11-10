@@ -29,6 +29,7 @@ use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
 mod fingerprint;
 mod jobs;
 mod snps;
+mod sweep;
 mod truth;
 use fingerprint::run_fingerprint;
 use jobs::simulate_jobs;
@@ -68,24 +69,28 @@ pub(crate) struct Opts {
     pub(crate) force: bool,
 }
 
-/// Run a simulation; returns the output directory and any pack warnings.
+/// Run a simulation (or a sweep of them); returns the output directory and any pack warnings.
 pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     let text = fs::read_to_string(&opts.config).map_err(ctx(opts.config.display()))?;
     let cfg = RunConfig::from_toml(&text).map_err(ctx(opts.config.display()))?;
-    if !cfg.sweep.is_empty() {
-        // ponytail: sweeps are specified (config-schema.md) but not run in v0.1; upgrade: expand
-        // the Cartesian product into child runs with seed H(seed, "sweep", i).
-        return Err("[sweep] is not implemented in v0.1".into());
+    let kids = tralala_core::sweep::expand(&cfg).map_err(ctx(opts.config.display()))?;
+    if kids.is_empty() {
+        return simulate_one(&cfg, opts).map(|(out, warnings, _)| (out, warnings));
     }
+    sweep::run(&cfg, &kids, opts)
+}
+
+/// One run; returns its output directory, pack warnings and fingerprint.
+fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, String)> {
     let out = PathBuf::from(&cfg.run.out_dir);
     prepare_out_dir(&out, opts.force)?;
 
     let mut warnings = Vec::new();
     let mut loci = Vec::new();
     let mut inputs = BTreeMap::new();
-    let snp_specs = snps::read_file(&cfg, &mut inputs)?;
+    let snp_specs = snps::read_file(cfg, &mut inputs)?;
     for (i, spec) in cfg.locus.iter().enumerate() {
-        let (locus, region_sha, warn) = load_locus(&cfg, i, &snp_specs)?;
+        let (locus, region_sha, warn) = load_locus(cfg, i, &snp_specs)?;
         inputs.insert(
             format!("region/{}", locus.pack.id),
             Value::String(region_sha),
@@ -101,7 +106,7 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     // Tools run inside their job directory, so every path handed to them must be absolute.
     let abs = |p: &Path| fs::canonicalize(p).map_err(ctx(p.display()));
     let work_root = abs(&out)?.join("work");
-    let sims = load_adapters(&cfg, &abs(&opts.adapters)?, &work_root)?;
+    let sims = load_adapters(cfg, &abs(&opts.adapters)?, &work_root)?;
     for (id, (def, _)) in &sims {
         for (k, v) in &def.params {
             if Path::new(v).is_file() {
@@ -113,8 +118,8 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
             }
         }
     }
-    let stage = align::stage(&cfg, &abs(&opts.adapters)?)?;
-    let fp = run_fingerprint(&cfg, &loci, &sims, &inputs)?;
+    let stage = align::stage(cfg, &abs(&opts.adapters)?)?;
+    let fp = run_fingerprint(cfg, &loci, &sims, &inputs)?;
     // Alignment post-processes the reads, so it stays out of the fingerprint (and the read names);
     // provenance records each aligner definition's hash with the other inputs instead.
     for (id, d) in stage.iter().flat_map(|s| &s.defs) {
@@ -124,7 +129,7 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     let align_work = work_root.join("align");
     // The twin reuses haplotype names, so its command adapters get their own job directories.
     let twin_sims = (cfg.emit.wildtype_twin)
-        .then(|| load_adapters(&cfg, &abs(&opts.adapters)?, &work_root.join("wildtype")))
+        .then(|| load_adapters(cfg, &abs(&opts.adapters)?, &work_root.join("wildtype")))
         .transpose()?;
     let mut runs = vec![(out.clone(), loci, align_work.clone(), &sims)];
     if let Some(ts) = &twin_sims {
@@ -133,10 +138,10 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     }
     for (dir, loci, work, sims) in &runs {
         let align = stage.as_ref().map(|s| (s, work.as_path()));
-        let reads = write_run(dir, &cfg, loci, sims, &fp, align)?;
-        write_provenance(dir, &cfg, &fp, &inputs, &reads)?;
+        let reads = write_run(dir, cfg, loci, sims, &fp, align)?;
+        write_provenance(dir, cfg, &fp, &inputs, &reads)?;
     }
-    Ok((out, warnings))
+    Ok((out, warnings, fp))
 }
 
 fn prepare_out_dir(out: &Path, force: bool) -> Res<()> {

@@ -12,6 +12,26 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 
+## Sweeps (`[sweep]`)
+
+```toml
+[sweep]
+"locus.0.haplotype.1.lengths.aag" = [5, 9, 13]
+"locus.0.flank_bp" = [200, 300]
+```
+
+Each key is a dotted config path (numeric parts index arrays, missing map keys are created) with a
+list of values. The run is the Cartesian product, keys in sorted order with the last one varying
+fastest. Child `i` is written to `out_dir/sweep-NNNN/` as an ordinary run, with
+`run.seed = derive_seed(seed, "sweep/i")` (unless `run.seed` itself is swept, e.g. for
+replicates). Each child config is re-validated, so a wrong type or an unknown key is an error;
+`run.out_dir` cannot be swept. `out_dir/sweep.tsv` lists `index`, each swept value, the child
+fingerprint and its directory. A child is byte-identical to a plain run of its own config (apart
+from absolute paths in `provenance.json`).
+
+Limits (`ponytail`): children run one after another; values are explicit lists (no `a-b:step`
+ranges like MucOneUp's `--simulate-series`).
+
 ## SNPs (`[emit.snps]`)
 
 ```toml

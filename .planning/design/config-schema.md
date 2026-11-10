@@ -60,7 +60,7 @@ adapters = ["pbsim3_clr"]
 wildtype_twin = true           # also write the same run without variants (paired negative control)
 snps          = { file = "snps.tsv", random_per_kb = 0.0, region = "flanks" }  # flanks | repeat | all; see docs/outputs.md
 
-[sweep]                        # optional Cartesian product; child seed = H(seed, "sweep", index)
+[sweep]                        # optional Cartesian product; child seed = derive_seed(seed, "sweep/<index>"); docs/outputs.md
 "locus.0.haplotype.0.lengths.vntr" = [40, 60, 80]
 "locus.0.haplotype.0.variants.0.unit" = [1, 10, 20]
 ```
