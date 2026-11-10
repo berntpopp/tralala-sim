@@ -45,7 +45,7 @@ musl: ## Static x86_64 musl release binary
 smoke: ## End-to-end run on the toy fixture, no external tools
 	cargo build --release --locked
 	$(BIN) validate fixtures/toy/toy.pack.json
-	$(BIN) simulate fixtures/toy/toy.run.toml
+	$(BIN) simulate --force fixtures/toy/toy.run.toml
 
 image: ## Build the container image
 	docker build -t $(IMAGE):$(VERSION) .
