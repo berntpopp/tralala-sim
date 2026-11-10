@@ -114,15 +114,26 @@ def seg_reference(pack, blk, fa):
             specs.append({"id": s["id"], "kind": "repeat", "units": {u: pack["units"][u] for u in states},
                           "first": sorted(ch["start"]), "last": ch.get("end_states") or sorted(states),
                           "length": {"dist": "fixed", "value": ln["value"]} if ln["kind"] == "fixed" else {}})
+        elif s["kind"] == "reference":  # genome bases copied as is: a literal, never counted
+            iv = s["builds"][build_of(pack, blk)]
+            specs.append({"id": s["id"], "kind": "fixed", "sequence": fa.fetch(blk["chrom"], iv["start0"], iv["end"]),
+                          "counted": False})
         else:
             specs.append(dict(s))
     got = parse(ref_body(blk, fa), specs)
     if len(got) != 1:
         return None, f"the reference has {len(got)} (not 1) decompositions into the pack's segments"
     ra, (p,) = blk["reference_allele"], got
-    counted = [dict(sp, counted=sp["id"] in pack["ranges"]["counted_segments"]) for sp in specs]
-    if copies(counted, p) != ra["copies"] or squash(structure(specs, p)) != squash(ra["structure"]):
-        return None, f"reference parses to {structure(specs, p)} ({copies(counted, p)} copies), pack says " \
+    ranges = pack.get("ranges") or {}
+    counted = [dict(sp, counted=sp["id"] in ranges.get("counted_segments", [sp["id"]]) and sp.get("counted", True))
+               for sp in specs]
+    text = structure(specs, p)
+    for s in pack["segments"]:  # a reference segment is written `[reference N bp]` in the pack
+        if s["kind"] == "reference":
+            lit = next(sp["sequence"] for sp in specs if sp["id"] == s["id"])
+            text = text.replace(lit, f"[reference {len(lit)} bp]", 1)
+    if copies(counted, p) != ra["copies"] or squash(text) != squash(ra["structure"]):
+        return None, f"reference parses to {text} ({copies(counted, p)} copies), pack says " \
                      f"{ra['structure']} ({ra['copies']})"
     return {s["id"]: list(u) for s, u in zip(specs, p) if s["kind"] == "repeat"}, None
 
@@ -206,13 +217,27 @@ def segments_of(pack, cls):
     return [over.get(s["id"], s) for s in pack["segments"]]
 
 
+def build_of(pack, blk):
+    """The build name whose block is `blk`."""
+    return next(b for b, v in pack["builds"].items() if v is blk)
+
+
 def flanked(pack, blk, fa, t):
-    """flank + haplotype body from truth.json (repeat units; fixed sequences of its class) + flank."""
+    """flank + haplotype body from truth.json (repeat units; fixed sequences of its class; reference segments
+    from the genome, never reverse-complemented) + flank."""
     segs = {s["id"]: s for s in segments_of(pack, t["class"])}
-    b = "".join("".join(pack["units"][u] for u in ts["chain"]) if ts["repeat"] else segs[ts["id"]]["sequence"]
-                for ts in t["segments"])
     s, e, c = blk["start0"], blk["end"], blk["chrom"]
-    return fa.fetch(c, s - FLANK, s) + (revcomp(b) if blk.get("reverse") else b) + fa.fetch(c, e, e + FLANK)
+    parts = []
+    for ts in t["segments"]:
+        seg = segs[ts["id"]]
+        if seg["kind"] == "reference":
+            iv = seg["builds"][build_of(pack, blk)]
+            parts.append((fa.fetch(c, iv["start0"], iv["end"]), True))
+        else:
+            parts.append(("".join(pack["units"][u] for u in ts["chain"]) if ts["repeat"] else seg["sequence"], False))
+    if blk.get("reverse"):
+        parts = [(q if genomic else revcomp(q), genomic) for q, genomic in reversed(parts)]
+    return fa.fetch(c, s - FLANK, s) + "".join(q for q, _ in parts) + fa.fetch(c, e, e + FLANK)
 
 
 def class_layout(pack, cls, t):
