@@ -10,6 +10,9 @@ Copy 1 must equal the reference interval plus flanks byte for byte; each haploty
 its truth.json chain + flank. A pure_str build whose reference is interrupted (tiles_cleanly false)
 cannot be written as a chain: copy 1 then gets the reference copies as a length and is not compared.
 On a `reverse` build the chain is in unit orientation and the body is its reverse complement.
+Each allele class (any weight) is run once more with copy 1 forced to it: the haplotype must be flank +
+its segments + flank, and every repeat segment of the class must hold only its chain's units, starting
+and ending where the chain allows, in the pack's segment order (a structural check of the class layout).
 ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI.
 """
 import argparse
@@ -78,12 +81,72 @@ def chain_of(structure):
 def smoke(tralala, work, pack_path, build, fa):
     pack = json.loads(Path(pack_path).read_text())
     blk = pack["builds"][build]
-    units, ra = pack["units"], blk["reference_allele"]
+    ra = blk["reference_allele"]
     pure = ra.get("tiles_cleanly", True)  # an interrupted pure_str reference cannot be a chain
     ref_chain = chain_of(ra["structure"])
     copy1 = ("chain = { body = [" + ", ".join(f'"{u}"' for u in ref_chain) + "] }") if pure else \
         f"lengths = {{ body = {ra['copies']} }}"
-    d = work / pack["id"] / build
+    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1)
+    if err:
+        return err
+    seqs, truth = out
+    s, e, c = blk["start0"], blk["end"], blk["chrom"]
+    ref_seq = fa.fetch(c, s - FLANK, e + FLANK)
+    errs = []
+    for t in truth:
+        if t["copy"] == 1 and pure and (t["segments"][0]["chain"] != ref_chain or seqs[t["haplotype"]] != ref_seq):
+            errs.append("copy 1 (explicit reference chain) differs from the reference interval")
+        if seqs[t["haplotype"]] != flanked(pack, blk, fa, t):
+            errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
+    classes = pack.get("allele_classes", [])
+    for cl in classes:
+        out, err = run(tralala, work / pack["id"] / build / f"class-{cl['id']}", build, fa, pack_path,
+                       f'class = "{cl["id"]}"')
+        if not err:
+            t = next(t for t in out[1] if t["copy"] == 1)
+            err = f"truth class {t['class']}" if t["class"] != cl["id"] else class_layout(pack, cl["id"], t)
+            if not err and out[0][t["haplotype"]] != flanked(pack, blk, fa, t):
+                err = "haplotype is not flank + its segments + flank"
+        if err:
+            errs.append(f"class {cl['id']}: {err}")
+    ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
+    return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units" + \
+        (f"; {len(classes)} allele classes forced on copy 1" if classes else "") + ")"
+
+
+def segments_of(pack, cls):
+    """Base segments with the allele class's replacements (by id), in base order."""
+    over = {s["id"]: s for c in pack.get("allele_classes", []) if c["id"] == cls for s in c["segments"]}
+    return [over.get(s["id"], s) for s in pack["segments"]]
+
+
+def flanked(pack, blk, fa, t):
+    """flank + haplotype body from truth.json (repeat units; fixed sequences of its class) + flank."""
+    segs = {s["id"]: s for s in segments_of(pack, t["class"])}
+    b = "".join("".join(pack["units"][u] for u in ts["chain"]) if ts["repeat"] else segs[ts["id"]]["sequence"]
+                for ts in t["segments"])
+    s, e, c = blk["start0"], blk["end"], blk["chrom"]
+    return fa.fetch(c, s - FLANK, s) + (revcomp(b) if blk.get("reverse") else b) + fa.fetch(c, e, e + FLANK)
+
+
+def class_layout(pack, cls, t):
+    """Every repeat segment of the class holds only its chain's units, from a start to an end state."""
+    segs = segments_of(pack, cls)
+    if [ts["id"] for ts in t["segments"]] != [s["id"] for s in segs]:
+        return f"segments {[ts['id'] for ts in t['segments']]} != pack order {[s['id'] for s in segs]}"
+    for s, ts in zip(segs, t["segments"]):
+        if s["kind"] != "repeat":
+            continue
+        ch = s["chain"]
+        states = set(ch["start"]) | set(ch["transitions"]) | {u for row in ch["transitions"].values() for u in row}
+        if not ts["chain"] or set(ts["chain"]) - states or ts["chain"][0] not in ch["start"] or \
+                ts["chain"][-1] not in ch.get("end_states", states):
+            return f"segment {s['id']}: units {sorted(set(ts['chain']))} do not follow its chain"
+    return None
+
+
+def run(tralala, d, build, fa, pack_path, copy1):
+    """One simulate run; -> ((haplotype sequences, truth), None) or (None, error)."""
     d.mkdir(parents=True, exist_ok=True)
     cfg = d / "run.toml"
     cfg.write_text(RUN.format(out=d / "out", build=build, fasta=fa.path.resolve(), pack=Path(pack_path).resolve(),
@@ -91,20 +154,11 @@ def smoke(tralala, work, pack_path, build, fa):
     r = subprocess.run([tralala, "simulate", str(cfg), "--adapters", str(ROOT / "adapters"), "--force"],
                        capture_output=True, text=True)
     if r.returncode:
-        return f"simulate failed: {r.stderr.strip()[-500:]}"
+        return None, f"simulate failed: {r.stderr.strip()[-500:]}"
     seqs, truth = read_fasta(d / "out" / "haplotypes.fa"), json.loads((d / "out" / "truth.json").read_text())
-    s, e, c = blk["start0"], blk["end"], blk["chrom"]
-    f5, body, f3 = fa.fetch(c, s - FLANK, s), fa.fetch(c, s, e), fa.fetch(c, e, e + FLANK)
-    errs = [] if sorted(t["copy"] for t in truth) == [1, 2] else [f"truth.json copies {[t['copy'] for t in truth]}"]
-    for t in truth:
-        chain = t["segments"][0]["chain"]
-        if t["copy"] == 1 and pure and (chain != ref_chain or seqs[t["haplotype"]] != f5 + body + f3):
-            errs.append("copy 1 (explicit reference chain) differs from the reference interval")
-        body_of = "".join(units[u] for u in chain)
-        if seqs[t["haplotype"]] != f5 + (revcomp(body_of) if blk.get("reverse") else body_of) + f3:
-            errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
-    ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
-    return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units)"
+    if sorted(t["copy"] for t in truth) != [1, 2]:
+        return None, f"truth.json copies {[t['copy'] for t in truth]}"
+    return (seqs, truth), None
 
 
 def main():
