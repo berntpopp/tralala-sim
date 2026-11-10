@@ -14,6 +14,7 @@ use serde_json::json;
 use crate::allele::revcomp;
 use crate::pack::{Orientation, Pack, Segment, Strand};
 use crate::sample::Haplotype;
+use crate::snp::{Snp, Target};
 
 /// One locus as the run resolved it.
 #[derive(Debug, Clone, Copy)]
@@ -28,6 +29,8 @@ pub struct LocusTruth<'a> {
     /// Each haplotype component with its allele (the bases between the flanks, reference
     /// orientation).
     pub haps: &'a [(&'a Haplotype, &'a [u8])],
+    /// SNPs by haplotype name; flank SNPs become SNV records, unit SNPs are in the alleles.
+    pub snps: &'a [(&'a str, &'a Snp)],
 }
 
 fn bad(pack: &Pack, problem: String) -> crate::Error {
@@ -187,8 +190,16 @@ pub fn truth_vcf(
     ));
     out.push_str(sample);
     out.push('\n');
+    let mut recs: Vec<(&str, u64, String)> = Vec::new();
     for l in loci {
-        let Some(rec) = vcf_record(l)? else { continue };
+        if let Some(rec) = vcf_record(l)? {
+            recs.push((l.chrom, interval(l)?.0, rec));
+        }
+        recs.extend(snv_records(l)?.into_iter().map(|(p, r)| (l.chrom, p, r)));
+    }
+    // Stable: a flank SNV on the padding base stays after its repeat record.
+    recs.sort_by_key(|r| (r.0, r.1));
+    for (_, _, rec) in recs {
         out.push_str(&rec);
     }
     Ok(out)
@@ -207,6 +218,50 @@ fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'
                 .ok_or_else(|| bad(l.pack, format!("copy {c} has no haplotype")))
         })
         .collect()
+}
+
+/// Flank SNPs of the GT components as phased SNV records `(POS, line)`, one per position.
+fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
+    let gt_haps = gt_components(l)?;
+    let mut at: BTreeMap<u64, (u8, Vec<u8>)> = BTreeMap::new();
+    for (ci, (h, _)) in gt_haps.iter().enumerate() {
+        for (_, s) in l.snps.iter().filter(|(n, _)| *n == h.name) {
+            if let Target::Flank { ref_pos } = s.target {
+                let e = at
+                    .entry(ref_pos)
+                    .or_insert_with(|| (s.ref_base, vec![s.ref_base; gt_haps.len()]));
+                e.1[ci] = s.alt;
+            }
+        }
+    }
+    Ok(at
+        .into_iter()
+        .map(|(pos, (r, per_copy))| {
+            let mut alts: Vec<u8> = Vec::new();
+            let gt: Vec<String> = per_copy
+                .iter()
+                .map(|&b| {
+                    if b == r {
+                        return "0".to_string();
+                    }
+                    let i = alts.iter().position(|&a| a == b).unwrap_or_else(|| {
+                        alts.push(b);
+                        alts.len() - 1
+                    });
+                    (i + 1).to_string()
+                })
+                .collect();
+            let alt: Vec<String> = alts.iter().map(|&a| char::from(a).to_string()).collect();
+            let line = format!(
+                "{}\t{pos}\t.\t{}\t{}\t.\tPASS\t.\tGT\t{}\n",
+                l.chrom,
+                char::from(r),
+                alt.join(","),
+                gt.join("|")
+            );
+            (pos, line)
+        })
+        .collect())
 }
 
 /// One locus line, or `None` when the sample carries no copy (e.g. chrY in XX).

@@ -8,6 +8,7 @@ use tralala_core::allele::{Assembled, MapKind};
 use tralala_core::config::RunConfig;
 use tralala_core::emit::{LocusTruth, catalogs, truth_vcf};
 use tralala_core::sample::Haplotype;
+use tralala_core::snp::{Snp, position};
 
 use super::{Locus, Res, ctx};
 
@@ -29,16 +30,27 @@ pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp
                 .collect()
         })
         .collect();
+    let snps: Vec<Vec<(&str, &Snp)>> = loci
+        .iter()
+        .map(|l| {
+            let named = l.asm.iter().zip(&l.snps);
+            named
+                .flat_map(|(a, s)| s.iter().map(move |x| (a.name.as_str(), x)))
+                .collect()
+        })
+        .collect();
     let views: Vec<LocusTruth<'_>> = loci
         .iter()
         .zip(&alleles)
-        .map(|(l, haps)| LocusTruth {
+        .zip(&snps)
+        .map(|((l, haps), snps)| LocusTruth {
             pack: &l.pack,
             build: &l.build,
             chrom: &l.chrom,
             chrom_len: l.chrom_len,
             ref_padded: &l.ref_padded,
             haps,
+            snps,
         })
         .collect();
     let source = format!("tralala-{}", env!("CARGO_PKG_VERSION"));
@@ -58,7 +70,7 @@ pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp
     Ok(())
 }
 
-pub(super) fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled) -> Value {
+pub(super) fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled, snps: &[Snp]) -> Value {
     let segments: Vec<Value> = h
         .segments
         .iter()
@@ -82,8 +94,20 @@ pub(super) fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled) -> Value {
             }
         })
         .collect();
-    json!({
+    let mut row = json!({
         "haplotype": h.name, "locus": l.pack.id, "copy": h.copy, "fraction": h.fraction,
         "class": h.class, "length_bp": a.sequence.len(), "segments": segments, "map": map,
-    })
+    });
+    // Only when there are SNPs, so runs without them keep their truth.json bytes.
+    if !snps.is_empty() {
+        row["snps"] = snps
+            .iter()
+            .map(|s| {
+                let mut v = json!(s);
+                v["pos"] = json!(position(a, &s.target).map(|p| p + 1));
+                v
+            })
+            .collect();
+    }
+    row
 }

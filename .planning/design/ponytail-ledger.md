@@ -33,7 +33,7 @@
 |---|---|
 | Forced end block | replaced by the conditioned sampler (A1) |
 | Silent random unit conversion | strict by default (A7) |
-| SNP back-translation heuristics | coordinate map (A6) |
+| SNP back-translation heuristics | coordinate map (A6); SNPs done (v0.2, docs/outputs.md): no SNPs in variant-edited units; mosaic components draw independently | per-copy draw; SNPs inside edited units via edit-aware offsets |
 | Second truth system (source tracking from read names/BAMs) | single manifest from the coordinate map (A10) |
 | Capture penalty + ratio downsampling after alignment | haplotype-space capture model later (A12) |
 | Seeds spread over about 8 keys, implicit 42 | one seed, derived streams (A8) |

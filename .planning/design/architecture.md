@@ -80,7 +80,7 @@ ponytail: first-order chains only. Higher order is done by expanding states in t
   - `allowed_indices` expresses position rules such as CEL's proximal repeats.
   - Duplicate targets are errors.
 - **Coordinate map:** step 3 emits one record per haplotype segment and unit: `[hap_start, hap_end) → (segment, unit index, unit symbol, edited?)`. Flanks map back to reference coordinates.
-  - SNPs are applied in the same pass.
+  - SNPs are placed through the map after assembly, as flank or unit targets, so the twin gets the same ones (`crate::snp`, docs/outputs.md).
   - The read manifest is computed from this map, so there is no back-translation heuristic (removes MucOneUp finding A6).
 - **Pathogenicity classes:** `variant_rules` such as MUC1's net +1 (mod 3) indel, together with `ranges.bands` and `zygosity_rule`, label each haplotype and genotype in the truth file. The labels never influence sampling.
 
