@@ -43,11 +43,17 @@ fn files(dir: &Path) -> Vec<(String, Vec<u8>)> {
     for sub in ["", "reads", "catalogs"] {
         for e in fs::read_dir(dir.join(sub)).unwrap() {
             let p = e.unwrap().path();
-            // provenance.json records argv with absolute work paths, which name the out_dir.
-            if p.is_file() && !p.ends_with("provenance.json") {
+            if p.is_file() {
+                let mut bytes = fs::read(&p).unwrap();
+                if p.ends_with("provenance.json") {
+                    // Identical apart from the absolute out_dir root, recorded once (#38).
+                    let mut v: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+                    v["out_dir"] = serde_json::Value::Null;
+                    bytes = v.to_string().into_bytes();
+                }
                 v.push((
                     format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()),
-                    fs::read(&p).unwrap(),
+                    bytes,
                 ));
             }
         }

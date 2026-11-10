@@ -104,12 +104,12 @@ timeout_s   = 0                            # 0 = none (MucOneUp's hard 60 s time
 [seed]
 mode        = "flag"                       # flag | unsupported
 min         = 0
-max         = 2147483647                   # tralala maps the derived u64 into [min, max]
+max         = 2147483647                   # tralala maps the derived u64 into [min, max]; above i64::MAX write a string ("18446744073709551615")
 determinism = "exact"                      # exact | sorted_exact | none
 thread_sensitive = false
 
 [outputs]
-reads  = ["{prefix}_0001.fq.gz"]
+reads  = ["{prefix}_0001.fq.gz"]           # two entries = R1, R2: equal counts, names equal up to /1, /2; interleaved = true is rejected
 format = "fastq"
 truth  = "{prefix}_0001.maf.gz"
 

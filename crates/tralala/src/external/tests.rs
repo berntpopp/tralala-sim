@@ -538,3 +538,22 @@ fn post_commands_run_in_order_and_fail_hard() {
         .to_string();
     assert!(e.contains("false") && e.contains("exit status"), "{e}");
 }
+
+#[test]
+fn mates_pair_by_name() {
+    let w = TempDir::new("mates");
+    let a = fake(|_| {}, &w);
+    let rec = |n: &str| FastqRecord {
+        name: n.into(),
+        seq: b"A".to_vec(),
+        qual: b"I".to_vec(),
+    };
+    let r1 = [rec("x/1"), rec("y")];
+    assert!(a.check_mates(&r1, &[rec("x/2"), rec("y")]).is_ok());
+    let e = a
+        .check_mates(&r1, &[rec("x/2"), rec("z")])
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("mate 2") && e.contains("\"z\""), "{e}");
+    assert!(a.check_mates(&r1, &[rec("x/2")]).is_err(), "count");
+}

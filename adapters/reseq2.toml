@@ -24,9 +24,9 @@ timeout_s   = 0
 [seed]
 mode        = "flag"
 min         = 0
-# ponytail: TOML integers are i64, so the range stops at i64::MAX although ReSeq2 accepts all of
-# u64 (18446744073709551615 runs, 2^64 is rejected); upgrade: string bounds (issue #26).
-max         = 9223372036854775807
+# ReSeq2 accepts all of u64 (18446744073709551615 runs, 2^64 is rejected); a string, because
+# TOML integers stop at i64::MAX (issue #26).
+max         = "18446744073709551615"
 determinism = "sorted_exact"
 thread_sensitive = false
 

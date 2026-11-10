@@ -231,6 +231,22 @@ fn fastq_full(p: &Path) -> Vec<(String, String, String)> {
         .collect()
 }
 
+/// One recorded argv; paths under `out_dir` are relative to it (issue #38), so rejoin them.
+fn recorded_argv(argv: &serde_json::Value, root: &Path) -> Vec<String> {
+    let token = |a: &str| {
+        if a.starts_with("work/") {
+            root.join(a).display().to_string()
+        } else {
+            a.to_string()
+        }
+    };
+    argv.as_array()
+        .unwrap()
+        .iter()
+        .map(|a| token(a.as_str().unwrap()))
+        .collect()
+}
+
 /// G13 (redefined, issue #21): rerun PBSIM3 directly with the argv tralala recorded for each
 /// haplotype (only `--prefix` moved) and require tralala's reads to be the tool's reads, in order,
 /// byte-equal in sequence and quality, with `orig_name` mapping tralala's names back.
@@ -243,6 +259,7 @@ fn check_passthrough(out: &Path, adapter: &str) {
         .iter()
         .find(|r| r["adapter"] == adapter)
         .expect("provenance entry for the adapter");
+    let root = Path::new(prov["out_dir"].as_str().unwrap());
     let ours = fastq_full(&out.join(format!("reads/L0.{adapter}.R1.fastq")));
     let tsv = fs::read_to_string(out.join(format!("reads/L0.{adapter}.manifest.tsv"))).unwrap();
     let rows: Vec<Vec<&str>> = tsv
@@ -252,12 +269,7 @@ fn check_passthrough(out: &Path, adapter: &str) {
         .collect();
     let mut checked = 0;
     for (h, argv) in entry["argv"].as_array().unwrap().iter().enumerate() {
-        let mut argv: Vec<String> = argv
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|a| a.as_str().unwrap().to_string())
-            .collect();
+        let mut argv = recorded_argv(argv, root);
         let direct = out.join(format!("g13-direct-{h}"));
         fs::create_dir_all(&direct).unwrap();
         let i = argv.iter().position(|a| a == "--prefix").unwrap() + 1;

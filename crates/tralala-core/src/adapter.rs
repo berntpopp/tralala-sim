@@ -113,11 +113,29 @@ pub enum AdapterKind {
     Native,
 }
 
+fn u64_bound<'de, D: serde::Deserializer<'de>>(d: D) -> Result<u64, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Bound {
+        Int(u64),
+        Text(String),
+    }
+    match Bound::deserialize(d)? {
+        Bound::Int(n) => Ok(n),
+        Bound::Text(s) => s.parse().map_err(|_| {
+            serde::de::Error::custom(format!("seed bound {s:?} is not an integer in 0..=2^64-1"))
+        }),
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SeedSpec {
     pub mode: String,
+    /// An integer, or a decimal string for values above `i64::MAX` (TOML integers are i64).
+    #[serde(deserialize_with = "u64_bound")]
     pub min: u64,
+    #[serde(deserialize_with = "u64_bound")]
     pub max: u64,
     pub determinism: Determinism,
     #[serde(default)]
