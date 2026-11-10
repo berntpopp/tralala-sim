@@ -2,7 +2,6 @@
 //!
 //! ponytail: plain text only (no gzip, no BGZF); upgrade: flate2 when files get large.
 //! ponytail: `.fai` required, tralala does not index FASTA itself.
-#![allow(dead_code, reason = "wired into run.rs by the lead after merge")]
 
 use std::collections::BTreeMap;
 use std::fs::File;

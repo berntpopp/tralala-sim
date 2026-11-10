@@ -117,10 +117,21 @@ fn dangling_provenance_pointer() {
 #[test]
 fn no_locus_names_in_core_src() {
     const GENES: [&str; 6] = ["MUC1", "HTT", "FMR1", "RFC1", "CEL", "PLIN4"];
-    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut todo = vec![Path::new(env!("CARGO_MANIFEST_DIR")).join("src")];
+    let mut files = Vec::new();
+    while let Some(dir) = todo.pop() {
+        for entry in fs::read_dir(&dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                todo.push(path);
+            } else if path.extension().is_some_and(|e| e == "rs") {
+                files.push(path);
+            }
+        }
+    }
+    assert!(files.len() > 10, "walked too few files: {files:?}");
     let mut hits = Vec::new();
-    for entry in fs::read_dir(&src).unwrap() {
-        let path = entry.unwrap().path();
+    for path in files {
         let text = fs::read_to_string(&path).unwrap();
         let code = text.split("#[cfg(test)]").next().unwrap_or_default();
         let words = code.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));

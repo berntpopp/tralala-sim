@@ -1,6 +1,12 @@
 //! Parity against MucOneUp (commit e85ccdf), via fixtures written by
 //! `fixtures/parity/generate.py` (see `fixtures/parity/README.md`).
 
+#![allow(
+    clippy::expect_used,
+    clippy::unwrap_used,
+    reason = "integration test: a failed expect is the assertion"
+)]
+
 use std::collections::BTreeMap;
 
 use tralala_core::allele::{apply_edits, assemble};
@@ -85,7 +91,7 @@ fn g8_fixed_chains() {
             fraction: 1.0,
         };
         let haps = resolve(&pack, &sample, &[spec], 7).expect("resolve");
-        let asm = assemble(&pack, &haps[0], b"", 0, b"").expect("assemble");
+        let asm = assemble(&pack, &haps[0], "hg38", b"", b"").expect("assemble");
         // tralala assembles minus-strand MUC1 in reference orientation; MucOneUp in gene orientation.
         let gene = revcomp(&asm.sequence);
         assert_eq!(
@@ -100,7 +106,7 @@ fn g8_fixed_chains() {
 #[test]
 fn g9_pcr_split() {
     let rows = tsv(include_str!("../../../fixtures/parity/g9_pcr.tsv"));
-    assert!(!rows.is_empty());
+    assert_ne!(rows.len(), 0, "no fixture rows");
     for r in rows {
         let num = |i: usize| r[i].parse::<f64>().expect("number");
         let int = |i: usize| r[i].parse::<u64>().expect("integer");
@@ -129,7 +135,7 @@ fn g9_pcr_split() {
     }
 }
 
-/// MucOneUp's slope definition (test_pcr_bias.py `_slope_per_unit`):
+/// MucOneUp's slope definition (`test_pcr_bias.py::_slope_per_unit`):
 /// `ln(n_long / n_short) / ((long_bp − short_bp) / 60)` at a total of 10⁶ reads.
 #[test]
 fn g9_madritsch_slope() {
