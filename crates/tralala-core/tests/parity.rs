@@ -9,7 +9,7 @@
 
 use std::collections::BTreeMap;
 
-use tralala_core::allele::{apply_edits, assemble};
+use tralala_core::allele::{RefSlices, apply_edits, assemble};
 use tralala_core::config::{HaplotypeSpec, Sample};
 use tralala_core::library::pcr_counts;
 use tralala_core::pack::{Pack, PcrParams};
@@ -94,7 +94,7 @@ fn g8_fixed_chains() {
             somatic: None,
         };
         let haps = resolve(&pack, &sample, &[spec], 7).expect("resolve");
-        let asm = assemble(&pack, &haps[0], "hg38", b"", b"").expect("assemble");
+        let asm = assemble(&pack, &haps[0], "hg38", &RefSlices::default()).expect("assemble");
         // tralala assembles minus-strand MUC1 in reference orientation; MucOneUp in gene orientation.
         let gene = revcomp(&asm.sequence);
         assert_eq!(

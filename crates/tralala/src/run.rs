@@ -12,7 +12,7 @@ use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, NativeBasic, Quantity, ReadSimulator,
     SimReads,
 };
-use tralala_core::allele::{Assembled, assemble};
+use tralala_core::allele::{Assembled, RefSlices, assemble};
 use tralala_core::config::{Library, Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::library;
@@ -216,7 +216,12 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let master = derive_seed(cfg.run.seed, &format!("locus/{}", pack.id));
     let haps = resolve(&pack, &cfg.sample, &spec.haplotype, master).map_err(ctx(&pack.id))?;
     let copies = copy_number(&pack, &cfg.sample).map_err(ctx(&pack.id))?;
-    let mut asm = assemble_all(&pack, &haps, build_name, &flank5, &flank3)?;
+    let refs = RefSlices {
+        flank5: &flank5,
+        body: &ref_padded[1..],
+        flank3: &flank3,
+    };
+    let mut asm = assemble_all(&pack, &haps, build_name, &refs)?;
     let snps = snps::place(cfg, master, &mut asm, snp_specs).map_err(ctx(&pack.id))?;
     let locus = Locus {
         pack,
@@ -239,16 +244,20 @@ fn assemble_all(
     p: &Pack,
     haps: &[Haplotype],
     b: &str,
-    f5: &[u8],
-    f3: &[u8],
+    refs: &RefSlices<'_>,
 ) -> Res<Vec<Assembled>> {
-    let asm = haps.iter().map(|h| assemble(p, h, b, f5, f3));
+    let asm = haps.iter().map(|h| assemble(p, h, b, refs));
     asm.collect::<Result<_, _>>().map_err(ctx(&p.id))
 }
 
 fn twin_locus(l: &Locus) -> Res<Locus> {
     let haps = wildtype_twin(&l.pack, &l.haps);
-    let mut asm = assemble_all(&l.pack, &haps, &l.build, &l.flank5, &l.flank3)?;
+    let refs = RefSlices {
+        flank5: &l.flank5,
+        body: &l.ref_padded[1..],
+        flank3: &l.flank3,
+    };
+    let mut asm = assemble_all(&l.pack, &haps, &l.build, &refs)?;
     for (a, s) in asm.iter_mut().zip(&l.snps) {
         tralala_core::snp::apply(a, s).map_err(ctx(format!("wildtype twin {}", a.name)))?;
     }

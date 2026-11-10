@@ -47,12 +47,14 @@ snps = { file = "snps.tsv", random_per_kb = 1.0, region = "flanks" }  # flanks |
   rounded stochastically; positions are drawn without replacement and the alt is uniform over the
   other three bases. Eligible bases are in `region`, are A/C/G/T (soft-masked bases count), and are
   not already file SNPs. Each haplotype draws from its own stream (`snp/<haplotype>`).
+- `region = "flanks"` means every base copied from the reference: the flanks and any `reference`
+  segment of a region pack (`repeat` = the units).
 - Every SNP is placed through the coordinate map as a flank base (reference position) or a unit base
   (segment, unit, offset), and applied to the base in its own case. The wildtype twin gets the same
   SNPs. SNPs never fall in a variant-edited unit: a file SNP there is an error, random SNPs skip it.
 - Truth: each `truth.json` row lists its `snps` (target, ref, alt, `source` file/random, 1-based
-  `pos`). In `truth.vcf`, flank SNPs are phased SNV records (`GT` only); SNPs inside the repeat are
-  part of the repeat record's alleles. Mosaic components of one copy draw independent SNPs
+  `pos`). In `truth.vcf`, flank SNPs are phased SNV records (`GT` only); SNPs inside the pack
+  interval (in the repeat or in a `reference` segment) are part of the locus record's alleles. Mosaic components of one copy draw independent SNPs
   (ponytail; upgrade: one draw per copy).
 
 ## truth.vcf

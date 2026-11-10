@@ -5,6 +5,10 @@
 //! ponytail: every record uses the pack interval `[start0, end)` (the region tralala varies),
 //! not STRchive's own interval, which differs by a few bp for some loci; join on the STRchive id.
 //! upgrade: a structured STRchive interval per build, then pad REF/ALT out to it.
+//!
+//! ponytail: a region pack (several tracts with `reference` segments between them) is one record
+//! and one catalogue entry over its whole interval, with REPCN summed over the tracts.
+//! upgrade: one record per repeat segment, cut at the reference segments' coordinates.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -239,13 +243,17 @@ fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'
         .collect()
 }
 
-/// Flank SNPs of the GT components as phased SNV records `(POS, line)`, one per position.
+/// Flank SNPs of the GT components as phased SNV records `(POS, line)`, one per position. SNPs
+/// in a `reference` segment lie inside the pack interval, so they are already in the locus allele.
 fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
     let gt_haps = gt_components(l)?;
+    let (start0, end) = interval(l)?;
     let mut at: BTreeMap<u64, (u8, Vec<u8>)> = BTreeMap::new();
     for (ci, (h, _)) in gt_haps.iter().enumerate() {
         for (_, s) in l.snps.iter().filter(|(n, _)| *n == h.name) {
-            if let Target::Flank { ref_pos } = s.target {
+            if let Target::Flank { ref_pos } = s.target
+                && (ref_pos <= start0 || ref_pos > end)
+            {
                 let e = at
                     .entry(ref_pos)
                     .or_insert_with(|| (s.ref_base, vec![s.ref_base; gt_haps.len()]));

@@ -26,8 +26,9 @@ pub struct ManifestRow {
 
 /// Annotate one read interval against a haplotype's coordinate map.
 ///
-/// Every non-flank map record counts as a unit (the map has no segment kinds), so
-/// `spans_repeat` means the read covers `[first unit start - 1, last unit end + 1)`.
+/// Every non-flank map record counts as a unit (the map has no segment kinds; `reference`
+/// segments of a region pack are flank records), so `spans_repeat` means the read covers
+/// `[first unit start - 1, last unit end + 1)`, every tract and the reference between them.
 #[must_use]
 pub fn annotate(
     hap: &Assembled,
