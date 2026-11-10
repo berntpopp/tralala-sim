@@ -54,7 +54,7 @@ error handling, determinism and correctness stay.
 
 ## Output format
 - Write exactly the file(s) your brief names under
-  /home/bernt-popp/development/tralala/.planning/research/. Write nothing else in
+  /home/bernt-popp/development/tralala-sim/.planning/research/. Write nothing else in
   the repo (scratch work goes to /tmp/claude-1000/... scratchpad or nowhere).
 - Each file opens with a summary of at most 10 lines, then detail.
 - Tables for comparisons. No filler.
