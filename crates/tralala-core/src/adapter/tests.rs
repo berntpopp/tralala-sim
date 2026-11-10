@@ -88,6 +88,10 @@ fn validation_rejects_bad_templates() {
         "kind = \"haplotype_only\"\ndescending_is_reverse = true",
     ));
     assert!(p[0].contains("needs kind name_regex"), "{p:?}");
+    let p = problems(&format!("post = [[]]\n{FAKE}"));
+    assert!(p[0].contains("post commands must not be empty"), "{p:?}");
+    let p = problems(&format!("post = [[\"ccs\", \"{{bogus}}\"]]\n{FAKE}"));
+    assert!(p[0].contains("unknown placeholder {bogus}"), "{p:?}");
     let p = problems(&FAKE.replace("haplotype_only", "sam"));
     assert!(p[0].contains("unsupported"), "{p:?}");
     let p = problems("id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nexecutable = \"y\"\n");

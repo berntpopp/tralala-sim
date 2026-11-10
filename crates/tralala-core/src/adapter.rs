@@ -56,6 +56,8 @@ pub struct SimReads {
     pub determinism: Determinism,
     pub tool_version: String,
     pub argv: Vec<String>,
+    /// The `post` commands as run, in order (empty for adapters without `post`).
+    pub post_argv: Vec<Vec<String>>,
 }
 
 /// Anything that turns one haploid sequence into reads.
@@ -80,6 +82,11 @@ pub struct AdapterDef {
     /// `[flag, placeholder]` pairs dropped together when the placeholder is unset.
     #[serde(default)]
     pub optional_pairs: Vec<[String; 2]>,
+    /// Extra commands run in order in the job directory after `args`, e.g. `ccs` on the
+    /// tool's output. Each is a full argv (`argv[0]` resolves like `executable`) with the same
+    /// placeholders; every one must exit 0.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub post: Vec<Vec<String>>,
     #[serde(default)]
     pub quantity: Vec<String>,
     #[serde(default)]
@@ -248,11 +255,15 @@ impl AdapterDef {
             .outputs
             .iter()
             .flat_map(|o| o.reads.iter().chain(&o.truth));
+        if self.post.iter().any(Vec::is_empty) {
+            p.push("post commands must not be empty".into());
+        }
         let tokens = self
             .args
             .iter()
             .chain(outputs)
-            .chain(self.optional_pairs.iter().flatten());
+            .chain(self.optional_pairs.iter().flatten())
+            .chain(self.post.iter().flatten());
         for token in tokens {
             match placeholders(token) {
                 Err(e) => p.push(e),

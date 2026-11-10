@@ -88,6 +88,7 @@ args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--length-sd", "{param.length_sd}", "--accuracy-mean", "{param.accuracy_mean}",
         "--seed", "{seed}", "--prefix", "{prefix}"]
 optional_pairs = []                        # [flag, placeholder] pairs dropped when unset
+post        = []   # extra argv lists run in order after args (e.g. [["ccs", ...]]); same placeholders; each must exit 0; recorded as post_argv in provenance
 quantity    = ["coverage"]                 # coverage | reads the tool accepts natively
 read_len_param = "length_mean"             # params key with the mean read length (conversion)
 params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000", accuracy_mean = "0.99" }
