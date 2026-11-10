@@ -1969,6 +1969,10 @@
     {
      "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
      "source": "tralala curation"
+    },
+    {
+     "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
+     "source": "tralala curation"
     }
    ],
    "value": {
@@ -1997,8 +2001,7 @@
        },
        "unit": "CTG"
       }
-     ],
-     "significance": "benign"
+     ]
     }
    }
   },
