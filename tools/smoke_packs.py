@@ -244,7 +244,24 @@ def run(tralala, d, build, fa, pack_path, copy1):
     seqs, truth = read_fasta(d / "out" / "haplotypes.fa"), json.loads((d / "out" / "truth.json").read_text())
     if sorted(t["copy"] for t in truth) != [1, 2]:
         return None, f"truth.json copies {[t['copy'] for t in truth]}"
-    return (seqs, truth), None
+    err = check_vcf(d / "out" / "truth.vcf", json.loads(Path(pack_path).read_text())["builds"][build], fa, seqs, truth)
+    return ((seqs, truth), None) if not err else (None, err)
+
+
+def check_vcf(path, blk, fa, seqs, truth):
+    """truth.vcf: REF is padding base + reference interval; each GT allele is its copy's body."""
+    rec = path.read_text().splitlines()[-1].split("\t")
+    s, e = blk["start0"], blk["end"]
+    if (rec[0], int(rec[1])) != (blk["chrom"], s) or f";END={e};" not in rec[7]:
+        return f"truth.vcf record at {rec[0]}:{rec[1]} {rec[7]}"
+    if rec[3] != fa.fetch(blk["chrom"], s - 1, e).upper():
+        return "truth.vcf REF is not the reference interval"
+    alleles = [rec[3]] + rec[4].split(",")
+    for i, gt in enumerate(rec[9].split(":")[0].split("|")):
+        body = next(seqs[t["haplotype"]] for t in truth if t["copy"] == i + 1)[FLANK:-FLANK].upper()
+        if alleles[int(gt)][1:] != body or (int(gt) == 0) != (body == rec[3][1:]):
+            return f"truth.vcf allele {gt} of copy {i + 1} is not that haplotype"
+    return None
 
 
 def main():

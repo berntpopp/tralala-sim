@@ -171,15 +171,17 @@ fn every_read_is_traceable_to_its_haplotype() {
 
 fn content_hashes(out: &Path) -> BTreeMap<String, Vec<u8>> {
     let mut m = BTreeMap::new();
-    for name in ["haplotypes.fa", "truth.json"] {
+    for name in ["haplotypes.fa", "truth.json", "truth.vcf"] {
         m.insert(name.to_owned(), fs::read(out.join(name)).expect("read"));
     }
-    for e in fs::read_dir(out.join("reads")).expect("reads") {
-        let p = e.expect("entry").path();
-        m.insert(
-            p.file_name().expect("name").to_string_lossy().into_owned(),
-            fs::read(&p).expect("read"),
-        );
+    for sub in ["reads", "catalogs"] {
+        for e in fs::read_dir(out.join(sub)).expect(sub) {
+            let p = e.expect("entry").path();
+            m.insert(
+                format!("{sub}/{}", p.file_name().expect("name").to_string_lossy()),
+                fs::read(&p).expect("read"),
+            );
+        }
     }
     m
 }
@@ -208,6 +210,55 @@ fn output_is_independent_of_threads_and_reruns() {
         String::from_utf8_lossy(&forced.stderr)
     );
     assert_eq!(first, content_hashes(&o1), "rerun changed output bytes");
+}
+
+/// Each VCF allele, by its GT index, is the haplotype between its flanks (from truth.json),
+/// and REF is the reference from the padding base to END.
+#[test]
+fn truth_vcf_alleles_match_the_haplotypes() {
+    let (cfg, out) = toy_config("vcf", 1);
+    let r = tralala(&["simulate", cfg.to_str().expect("utf8")]);
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let haps = read_fasta(&out.join("haplotypes.fa"));
+    let truth: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).expect("truth"))
+            .expect("json");
+    let reference = read_fasta(&root().join("fixtures/toy/toy.fa"));
+    let vcf = fs::read_to_string(out.join("truth.vcf")).expect("vcf");
+    let rec: Vec<&str> = vcf.lines().last().expect("record").split('\t').collect();
+    let pos: usize = rec[1].parse().expect("pos");
+    let end: usize = rec[7]
+        .split(';')
+        .find_map(|f| f.strip_prefix("END="))
+        .expect("END")
+        .parse()
+        .expect("end");
+    let chrom_ref = &reference[&format!("{} synthetic toy reference", rec[0])];
+    assert_eq!(rec[3], chrom_ref[pos - 1..end].to_ascii_uppercase());
+    let alleles: Vec<&str> = std::iter::once(rec[3]).chain(rec[4].split(',')).collect();
+    let gt: Vec<usize> = rec[9]
+        .split(':')
+        .next()
+        .expect("gt")
+        .split('|')
+        .map(|g| g.parse().expect("idx"))
+        .collect();
+    let rows = truth.as_array().expect("rows");
+    assert_eq!(gt.len(), rows.len());
+    for (row, idx) in rows.iter().zip(gt) {
+        let map = row["map"].as_array().expect("map");
+        let (a, b) = (
+            map[0]["hap"][1].as_u64().expect("f5"),
+            map[map.len() - 1]["hap"][0].as_u64().expect("f3"),
+        );
+        let seq = &haps[row["haplotype"].as_str().expect("name")];
+        assert_eq!(
+            &alleles[idx][1..],
+            &seq[usize::try_from(a).expect("a")..usize::try_from(b).expect("b")],
+            "{}",
+            row["haplotype"]
+        );
+    }
 }
 
 #[test]

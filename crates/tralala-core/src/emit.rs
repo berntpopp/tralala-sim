@@ -1,0 +1,304 @@
+//! Caller-facing truth: a truth VCF (TRGT-style `TRID`/`AL`/`MC`, EH-style `REPCN`) and locus
+//! catalogues for ExpansionHunter, TRGT, `LongTR`, `straglr` and `strkit`. Formats follow
+//! `.planning/research/02-locus-sources.md` §3; column layouts mirror STRchive's catalogues.
+//!
+//! ponytail: every record uses the pack interval `[start0, end)` (the region tralala varies),
+//! not STRchive's own interval, which differs by a few bp for some loci; join on the STRchive id.
+//! upgrade: a structured STRchive interval per build, then pad REF/ALT out to it.
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+
+use serde_json::json;
+
+use crate::allele::revcomp;
+use crate::pack::{Orientation, Pack, Segment, Strand};
+use crate::sample::Haplotype;
+
+/// One locus as the run resolved it.
+#[derive(Debug, Clone, Copy)]
+pub struct LocusTruth<'a> {
+    pub pack: &'a Pack,
+    pub build: &'a str,
+    /// Reference contig name (after `chrom_alias`).
+    pub chrom: &'a str,
+    pub chrom_len: u64,
+    /// Reference bases `[start0 - 1, end)`: the VCF padding base, then the pack interval.
+    pub ref_padded: &'a [u8],
+    /// Each haplotype component with its allele (the bases between the flanks, reference
+    /// orientation).
+    pub haps: &'a [(&'a Haplotype, &'a [u8])],
+}
+
+fn bad(pack: &Pack, problem: String) -> crate::Error {
+    crate::Error::InvalidPack {
+        id: pack.id.clone(),
+        problems: vec![problem],
+    }
+}
+
+/// Repeat-unit symbols of a chain: start states by weight (highest first, ties by name), then
+/// every other state.
+fn chain_symbols(seg: &Segment) -> Vec<&str> {
+    let Segment::Repeat { chain, .. } = seg else {
+        return Vec::new();
+    };
+    let mut start: Vec<(&str, f64)> = chain.start.iter().map(|(s, w)| (s.as_str(), *w)).collect();
+    start.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(b.0)));
+    let mut out: Vec<&str> = start.into_iter().map(|s| s.0).collect();
+    for (from, to) in &chain.transitions {
+        for s in std::iter::once(from).chain(to.keys()) {
+            if !out.contains(&s.as_str()) {
+                out.push(s);
+            }
+        }
+    }
+    out
+}
+
+/// Symbol → motif in reference orientation for this build.
+fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
+    let seq = pack
+        .units
+        .get(symbol)
+        .ok_or_else(|| bad(pack, format!("unit {symbol:?} is not in units")))?;
+    let reverse = pack.builds.get(build).is_some_and(|b| b.reverse);
+    let gene_minus =
+        pack.unit_orientation == Orientation::Gene && pack.identity.strand == Strand::Minus;
+    let bytes = if gene_minus == reverse {
+        seq.as_bytes().to_vec()
+    } else {
+        revcomp(seq.as_bytes())?
+    };
+    Ok(String::from_utf8_lossy(&bytes).to_ascii_uppercase())
+}
+
+/// Locus motifs in reference orientation, deduplicated. The first is the primary motif (for
+/// single-motif catalogues): the top start state of the first repeat segment of the first
+/// `pathogenic`-labelled allele class, else of the base segments.
+///
+/// ponytail: one primary motif; EH gets `(motif)*` over the whole interval, which is exact for
+/// pure STRs only. upgrade: per-segment EH regions from a parsed reference allele.
+pub fn motifs(pack: &Pack, build: &str) -> crate::Result<Vec<String>> {
+    let pathogenic = pack
+        .allele_classes
+        .iter()
+        .filter(|c| c.label.as_deref() == Some("pathogenic"))
+        .flat_map(|c| &c.segments)
+        .flat_map(chain_symbols)
+        .take(1);
+    let rest = pack
+        .segments
+        .iter()
+        .chain(pack.allele_classes.iter().flat_map(|c| &c.segments))
+        .flat_map(chain_symbols);
+    let mut out: Vec<String> = Vec::new();
+    for s in pathogenic.chain(rest) {
+        let m = oriented(pack, build, s)?;
+        if !out.contains(&m) {
+            out.push(m);
+        }
+    }
+    if out.is_empty() {
+        return Err(bad(pack, "no repeat segment, so no motif".into()));
+    }
+    Ok(out)
+}
+
+/// Counted repeat units: units of `ranges.counted_segments`, else of every repeat segment.
+fn repcn(pack: &Pack, h: &Haplotype) -> usize {
+    let counted = pack
+        .ranges
+        .as_ref()
+        .map(|r| &r.counted_segments)
+        .filter(|c| !c.is_empty());
+    h.segments
+        .iter()
+        .filter(|s| counted.map_or(s.repeat, |c| c.contains(&s.id)))
+        .map(|s| s.units.len())
+        .sum()
+}
+
+/// Units of repeat segments per motif, `_`-joined in `motifs` order.
+fn motif_counts(l: &LocusTruth<'_>, motifs: &[String], h: &Haplotype) -> crate::Result<String> {
+    let mut n = vec![0_usize; motifs.len()];
+    for u in h
+        .segments
+        .iter()
+        .filter(|s| s.repeat)
+        .flat_map(|s| &s.units)
+    {
+        let m = oriented(l.pack, l.build, &u.symbol)?;
+        if let Some(i) = motifs.iter().position(|x| *x == m) {
+            n[i] += 1;
+        }
+    }
+    Ok(n.iter()
+        .map(ToString::to_string)
+        .collect::<Vec<_>>()
+        .join("_"))
+}
+
+/// Loci sorted by (contig, start), the order of every emitted file.
+fn sorted<'a>(loci: &'a [LocusTruth<'a>]) -> Vec<&'a LocusTruth<'a>> {
+    let mut v: Vec<&LocusTruth<'_>> = loci.iter().collect();
+    v.sort_by_key(|l| (l.chrom, l.pack.builds.get(l.build).map(|b| b.start0)));
+    v
+}
+
+fn interval(l: &LocusTruth<'_>) -> crate::Result<(u64, u64)> {
+    l.pack
+        .builds
+        .get(l.build)
+        .map(|b| (b.start0, b.end))
+        .ok_or_else(|| bad(l.pack, format!("no build {:?}", l.build)))
+}
+
+/// The truth VCF. `meta` adds `##key=value` header lines (fingerprint, build). Per copy, GT takes
+/// the component with the largest fraction (the first on ties).
+///
+/// ponytail: mosaic minor components are not in the VCF (they are in truth.json); no MS/AP
+/// fields; one record per locus, not per EH `VariantId`. upgrade: when a benchmark needs them.
+pub fn truth_vcf(
+    loci: &[LocusTruth<'_>],
+    sample: &str,
+    meta: &[(&str, &str)],
+) -> crate::Result<String> {
+    let mut out = String::from("##fileformat=VCFv4.2\n");
+    for (k, v) in meta {
+        let _ = writeln!(out, "##{k}={v}");
+    }
+    let loci = sorted(loci);
+    let mut contigs: Vec<(&str, u64)> = loci.iter().map(|l| (l.chrom, l.chrom_len)).collect();
+    contigs.dedup();
+    for (c, len) in contigs {
+        let _ = writeln!(out, "##contig=<ID={c},length={len}>");
+    }
+    out.push_str(concat!(
+        "##INFO=<ID=TRID,Number=1,Type=String,Description=\"Locus pack id (STRchive id)\">\n",
+        "##INFO=<ID=END,Number=1,Type=Integer,Description=\"End of the repeat region (1-based, inclusive)\">\n",
+        "##INFO=<ID=MOTIFS,Number=.,Type=String,Description=\"Motifs in reference orientation, the order of MC\">\n",
+        "##INFO=<ID=STRUC,Number=1,Type=String,Description=\"Structure of the region\">\n",
+        "##FORMAT=<ID=GT,Number=1,Type=String,Description=\"Phased genotype, copy 1 first\">\n",
+        "##FORMAT=<ID=AL,Number=.,Type=Integer,Description=\"Allele length in bp without the padding base, in GT order\">\n",
+        "##FORMAT=<ID=MC,Number=.,Type=String,Description=\"Repeat units per motif (_-joined, MOTIFS order) per allele, in GT order\">\n",
+        "##FORMAT=<ID=REPCN,Number=1,Type=String,Description=\"Counted repeat units (pack count_convention) per allele, /-joined in GT order\">\n",
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t",
+    ));
+    out.push_str(sample);
+    out.push('\n');
+    for l in loci {
+        let Some(rec) = vcf_record(l)? else { continue };
+        out.push_str(&rec);
+    }
+    Ok(out)
+}
+
+/// Per copy (1, 2, ...), the component with the largest fraction (the first on ties).
+fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'a [u8])>> {
+    let copies = l.haps.iter().map(|(h, _)| h.copy).max().unwrap_or(0);
+    (1..=copies)
+        .map(|c| {
+            l.haps
+                .iter()
+                .filter(|(h, _)| h.copy == c)
+                .copied()
+                .reduce(|a, b| if b.0.fraction > a.0.fraction { b } else { a })
+                .ok_or_else(|| bad(l.pack, format!("copy {c} has no haplotype")))
+        })
+        .collect()
+}
+
+/// One locus line, or `None` when the sample carries no copy (e.g. chrY in XX).
+fn vcf_record(l: &LocusTruth<'_>) -> crate::Result<Option<String>> {
+    let (start0, end) = interval(l)?;
+    let gt_haps = gt_components(l)?;
+    if gt_haps.is_empty() {
+        return Ok(None);
+    }
+    if l.ref_padded.len() as u64 != end - start0 + 1 {
+        return Err(bad(
+            l.pack,
+            "reference slice does not cover the interval plus padding base".into(),
+        ));
+    }
+    let up = |s: &[u8]| String::from_utf8_lossy(s).to_ascii_uppercase();
+    let (pad, ref_body) = (up(&l.ref_padded[..1]), up(&l.ref_padded[1..]));
+    let motifs = motifs(l.pack, l.build)?;
+    let (mut alts, mut gt, mut al, mut mc, mut cn) = (
+        Vec::<String>::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+    );
+    for (h, allele) in &gt_haps {
+        let a = up(allele);
+        let idx = if a == ref_body {
+            0
+        } else if let Some(i) = alts.iter().position(|x| *x == a) {
+            i + 1
+        } else {
+            alts.push(a.clone());
+            alts.len()
+        };
+        gt.push(idx.to_string());
+        al.push(a.len().to_string());
+        mc.push(motif_counts(l, &motifs, h)?);
+        cn.push(repcn(l.pack, h).to_string());
+    }
+    let alt = if alts.is_empty() {
+        ".".into()
+    } else {
+        alts.iter()
+            .map(|a| format!("{pad}{a}"))
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+    Ok(Some(format!(
+        "{}\t{start0}\t{id}\t{pad}{ref_body}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN\t{}:{}:{}:{}\n",
+        l.chrom,
+        motifs.join(","),
+        gt.join("|"),
+        al.join(","),
+        mc.join(","),
+        cn.join("/"),
+        id = l.pack.id,
+    )))
+}
+
+/// Caller catalogues, file name → content, in (contig, start) order.
+pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str, String>> {
+    let (mut trgt, mut longtr, mut straglr, mut strkit, mut eh) = (
+        String::new(),
+        String::new(),
+        String::new(),
+        String::new(),
+        Vec::new(),
+    );
+    for l in sorted(loci) {
+        let (s, e) = interval(l)?;
+        let (c, id) = (l.chrom, &l.pack.id);
+        let m = motifs(l.pack, l.build)?;
+        let all = m.join(",");
+        let _ = writeln!(trgt, "{c}\t{s}\t{e}\tID={id};MOTIFS={all};STRUC=<TR>");
+        let _ = writeln!(longtr, "{c}\t{}\t{e}\t{all}\t{id}", s + 1);
+        let _ = writeln!(straglr, "{c}\t{s}\t{e}\t{}\t{id}\t{id}", m[0]);
+        let _ = writeln!(strkit, "{c}\t{s}\t{e}\tID={id};MOTIF={}", m[0]);
+        eh.push(json!({
+            "LocusId": id, "LocusStructure": format!("({})*", m[0]),
+            "ReferenceRegion": format!("{c}:{s}-{e}"), "VariantType": "Repeat",
+        }));
+    }
+    let eh = serde_json::to_string_pretty(&eh)? + "\n";
+    Ok(BTreeMap::from([
+        ("expansionhunter.json", eh),
+        ("longtr.bed", longtr),
+        ("straglr.bed", straglr),
+        ("strkit.bed", strkit),
+        ("trgt.bed", trgt),
+    ]))
+}
+
+#[cfg(test)]
+mod tests;
