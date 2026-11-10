@@ -43,7 +43,9 @@ CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogeni
 CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
 # Loci held back by maintainer decision: no pack until the reason is resolved.
 EXCLUDED = {"CPEO_POLG": "held back (issue #53): evidence Disputed, no inheritance, no pathogenic range, and the "
-                         "only normal length is 10; no pack until real length or disease data exists"}
+                         "only normal length is 10; no pack until real length or disease data exists",
+            "FAME6_TNRC6A": "held back (maintainer decision, #30): the pathogenic TTTCA block size is not "
+                            "reported, so no pathogenic class; as FAME4/FAME7, rebuild when it is found"}
 REGION_TYPE = [(r"^Coding(,| )", "coding_exon"), (r"^5' UTR$", "five_prime_utr"), (r"^3' UTR$", "three_prime_utr"),
                (r"^Intron \d+$", "intron"), (r"^Exon \d+ of lncRNA", "noncoding_exon")]
 # model.engine_features: prefix -> pack field it is normalised into, or None (no schema field yet).
