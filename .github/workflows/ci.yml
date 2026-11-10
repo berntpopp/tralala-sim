@@ -143,6 +143,8 @@ jobs:
         run: |
           echo "a37433096ac8f59cba072dfd86394e82fbfef70f647d410fd8917dc858c7297a  $CONDA_PREFIX/data/ERRHMM-SEQUEL.model" | sha256sum -c
           echo "TRALALA_PBSIM3_MODEL=$CONDA_PREFIX/data/ERRHMM-SEQUEL.model" >> "$GITHUB_ENV"
+          echo "8300ad79a7982d74e1fe6fa51b0df019b0b20e228906c483b385d69327d22c7f  $CONDA_PREFIX/data/QSHMM-ONT-HQ.model" | sha256sum -c
+          echo "TRALALA_PBSIM3_ONT_MODEL=$CONDA_PREFIX/data/QSHMM-ONT-HQ.model" >> "$GITHUB_ENV"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .reseq-profiles

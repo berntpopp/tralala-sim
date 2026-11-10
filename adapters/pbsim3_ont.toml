@@ -1,0 +1,48 @@
+# PBSIM3 3.0.5 single pass Oxford Nanopore reads, QSHMM-ONT-HQ model (MucOneUp's ONT pbsim3 model,
+# config.json ont_amplicon_params). Verified against bioconda pbsim3 3.0.5 (docs/adapters.md,
+# `make test-external`). QSHMM writes real Phred qualities (seen: '#'..'{'), unlike ERRHMM.
+# Defaults follow MucOneUp: accuracy_mean 0.95; lengths moment-match its log-normal fragment model
+# (median 5000, sigma 0.5 -> mean 5666, sd 3021) to PBSIM3's gamma; length_min 100 is
+# DEFAULT_ONT_MIN_READ_LENGTH. PBSIM3 3.0.5 has no --accuracy-sd/--accuracy-min (exits 255).
+# difference_ratio 39:24:36 is PBSIM3's own recommendation for ONT (`pbsim` usage); MucOneUp leaves
+# it unset, i.e. PBSIM3's RS II default 6:55:39.
+# Depth is per FASTA record (pbsim.cpp:705), so one haplotype per call is exact.
+# PBSIM3 writes .fq.gz/.maf.gz; tralala gunzips them (flate2, ADR 0008). Amplicon read counts are
+# converted to --depth with length_mean (read_len_param, config-schema §3).
+# Reads longer than the haplotype are clipped to it (pbsim.cpp:1754), and a read can end a few
+# bases under length_min after errors (seen: 97). A narrow length distribution breaks PBSIM3's
+# gamma table and exits 255 (pbsim.cpp:1997-2024); that is a hard error here too.
+# ponytail: genomic wgs reads with a generic length model, no adaptive sampling or R10 calibration
+# (MucOneUp's empirical error profiles); upgrade: a calibrated ONT adapter when realism matters.
+id          = "pbsim3_ont"
+platform    = "ont"
+kind        = "command"
+executable  = "pbsim"
+# PBSIM3 3.0.5 has no version flag (`--version` exits 255), so no probe; provenance says "unknown".
+version_cmd = []
+args = ["--strategy", "wgs", "--method", "qshmm", "--qshmm", "{param.model}",
+        "--genome", "{input}", "--depth", "{coverage}", "--length-mean", "{param.length_mean}",
+        "--length-sd", "{param.length_sd}", "--length-min", "{param.length_min}",
+        "--length-max", "{param.length_max}", "--accuracy-mean", "{param.accuracy_mean}",
+        "--difference-ratio", "{param.difference_ratio}",
+        "--seed", "{seed}", "--prefix", "{prefix}"]
+quantity    = ["coverage"]
+read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean read length
+# model: PBSIM3's own QSHMM-ONT-HQ.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
+params      = { model = "/models/QSHMM-ONT-HQ.model", length_mean = "5666", length_sd = "3021", length_min = "100", length_max = "1000000", accuracy_mean = "0.95", difference_ratio = "39:24:36" }
+timeout_s   = 0
+
+[seed]
+mode        = "flag"
+min         = 0
+max         = 2147483647   # (unsigned int)atoi(optarg) (pbsim.cpp:417); atoi overflows above INT_MAX
+determinism = "exact"      # single-threaded srand/rand (pbsim.cpp:543); byte-identical on one libc
+thread_sensitive = false
+
+[outputs]
+reads  = ["{prefix}*.fq.gz"]   # {prefix}_0001.fq.gz
+format = "fastq"
+truth  = "{prefix}*.maf.gz"
+
+[origin]
+kind = "maf"   # per-read reference start/strand from MAF 's' lines

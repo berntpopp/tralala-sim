@@ -93,6 +93,7 @@ fn validate_accepts_shipped_inputs_and_rejects_garbage() {
         "adapters/reseq2.toml",
         "adapters/pbsim3_clr.toml",
         "adapters/nanosim.toml",
+        "adapters/pbsim3_ont.toml",
     ]);
     assert!(
         ok.status.success(),
