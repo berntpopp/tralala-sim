@@ -28,8 +28,7 @@ step_typos() { need typos typos-cli; typos; }
 step_deny() { need cargo-deny cargo-deny; cargo deny check; }
 step_cov() {
   need cargo-llvm-cov cargo-llvm-cov
-  # ponytail: floor is 85% while the Phase 4 skeleton fills in; target is 90%. upgrade: raise to 90 once reached.
-  cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 85
+  cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
   rm -rf target/llvm-cov-target
 }
 
