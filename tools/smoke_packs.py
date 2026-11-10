@@ -9,6 +9,7 @@ explicit reference chain (from reference_allele.structure) and copy 2 sampled fr
 Copy 1 must equal the reference interval plus flanks byte for byte; each haplotype must be flank +
 its truth.json chain + flank. A pure_str build whose reference is interrupted (tiles_cleanly false)
 cannot be written as a chain: copy 1 then gets the reference copies as a length and is not compared.
+On a `reverse` build the chain is in unit orientation and the body is its reverse complement.
 ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI.
 """
 import argparse
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_pack import Fasta  # noqa: E402
+from build_pack import Fasta, revcomp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLANK = 200
@@ -99,7 +100,8 @@ def smoke(tralala, work, pack_path, build, fa):
         chain = t["segments"][0]["chain"]
         if t["copy"] == 1 and pure and (chain != ref_chain or seqs[t["haplotype"]] != f5 + body + f3):
             errs.append("copy 1 (explicit reference chain) differs from the reference interval")
-        if seqs[t["haplotype"]] != f5 + "".join(units[u] for u in chain) + f3:
+        body_of = "".join(units[u] for u in chain)
+        if seqs[t["haplotype"]] != f5 + (revcomp(body_of) if blk.get("reverse") else body_of) + f3:
             errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
     ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
     return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units)"

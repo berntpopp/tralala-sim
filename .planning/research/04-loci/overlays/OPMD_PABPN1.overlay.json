@@ -176,34 +176,42 @@
    "path": "disease.mondo",
    "action": "override",
    "value": [
-    "0958176",
-    "0008116"
+    "0958176"
    ],
-   "reason": "add parent OPMD term used by GenCC Definitive curations",
    "provenance": [
     {
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease",
-     "id": "MONDO:0008116"
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "note": "STRchive MONDO:0958176 and MONDO:0008116"
     },
     {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "release": "2026-11-08"
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_get_disease",
+     "id": "MONDO:0958176",
+     "request_id": "98d616d5026b",
+     "note": "OMIM 164300 exactMatch; the umbrella MONDO:0008116 has no OMIM xref (request 3a0c30fb3103)"
     }
-   ]
+   ],
+   "reason": "One disease (OPMD, OMIM 164300) on its OMIM exactMatch MONDO term; the umbrella term MONDO:0008116 is dropped."
   },
   {
    "path": "length_model.pathogenic_min",
-   "action": "confirm",
+   "action": "override",
+   "value": 11,
    "provenance": [
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_chapter_section",
-     "id": "NBK1126",
-     "passage": "NBK1126:0001"
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]"
+    },
+    {
+     "source": "tralala maintainer decision"
     }
-   ]
+   ],
+   "reason": "GeneReviews NBK1126:0001: expanded alleles are GCN[11_18]; a single 11 is often mild (penetrance by size and zygosity)"
   },
   {
    "path": "length_model.intermediate_min",
@@ -395,6 +403,88 @@
     {
      "source": "inferred",
      "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
+    }
+   ]
+  },
+  {
+   "path": "disease.inheritance",
+   "action": "override",
+   "value": [
+    "AD"
+   ],
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]"
+    },
+    {
+     "source": "tralala maintainer decision",
+     "note": "OPMD: one disease listed twice, AD and AR"
+    }
+   ],
+   "reason": "One inheritance per disease entry: the AD entry here, the AR entry in disease.additional (same MONDO)."
+  },
+  {
+   "path": "disease.additional",
+   "action": "add",
+   "value": [
+    {
+     "mondo": "MONDO:0958176",
+     "omim": "164300",
+     "inheritance": "AR",
+     "association": "mendelian"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0033",
+     "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity"
+    },
+    {
+     "source": "tralala maintainer decision",
+     "note": "second entry, AR (biallelic)"
+    }
+   ]
+  },
+  {
+   "path": "length_model.categories",
+   "action": "add",
+   "value": {
+    "normal": [
+     10,
+     10
+    ],
+    "pathogenic": [
+     11,
+     18
+    ]
+   },
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1126:0033",
+     "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity"
+    },
+    {
+     "source": "tralala maintainer decision",
+     "note": "bands per GeneReviews NBK1126:0001: normal 10, pathogenic 11+ (open)"
     }
    ]
   }

@@ -374,6 +374,28 @@
      "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
     }
    ]
+  },
+  {
+   "path": "disease.omim",
+   "action": "override",
+   "value": [],
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "omim",
+     "note": "STRchive gives OMIM 105400"
+    },
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "MONDO:0007103",
+     "request_id": "3fcd7185267c",
+     "note": "OMIM 105400 is 'amyotrophic lateral sclerosis type 1' (exactMatch MONDO:0007103), the SOD1 form; the draft MONDO:0004976 (amyotrophic lateral sclerosis) has no OMIM exactMatch (request de1263e6b997)"
+    }
+   ],
+   "reason": "OMIM 105400 is ALS1 (SOD1), not a NIPA1 phenotype; the pack keeps the umbrella term MONDO:0004976 for the disputed NIPA1 GCG modifier association and carries no OMIM id."
   }
  ],
  "conflicts": [

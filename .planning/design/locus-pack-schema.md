@@ -21,7 +21,7 @@
 | `chrom_class` | yes | autosome, X, Y or MT | copy number from sample sex |
 | `count_convention` | yes | what one counted unit is, in prose | docs; `ranges.counted_segments` is the machine form |
 | `unit_orientation` | yes | `reference` or `gene` (gene + `-` strand means the engine reverse-complements) | assembly |
-| `builds.<build>` | ≥1 | `chrom`, `start0`, `end`, `reference_allele` (copies, normal, structure), `patches[]` | region fetch, reference-allele truth, patching |
+| `builds.<build>` | ≥1 | `chrom`, `start0`, `end`, `reference_allele` (copies, normal, structure), `patches[]`, optional `reverse` (this build's reference is the reverse complement of the unit orientation; the body is inserted reverse-complemented; not every build may be reverse) | region fetch, reference-allele truth, patching, assembly orientation |
 | `flank_bp` | no | default flank length (the run config overrides it) | assembly |
 | `units` | yes | symbol → DNA | alphabet |
 | `segments[]` | yes | ordered `fixed`, `choice` or `repeat` (chain + length) | structure sampling |
