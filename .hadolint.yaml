@@ -1,0 +1,3 @@
+---
+# Hadolint configuration. No ignores: the image uses no package manager.
+failure-threshold: warning

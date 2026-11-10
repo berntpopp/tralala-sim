@@ -1,0 +1,18 @@
+[files]
+# Pack data, fixtures and locus research hold DNA strings and unit labels, not prose.
+extend-exclude = ["packs/", "fixtures/", ".planning/research/04-loci/", "Cargo.lock"]
+
+[default]
+# DNA/RNA strings of 6+ bases (ACGT, IUPAC N) are sequence, not typos.
+extend-ignore-re = ["\\b[ACGTUNacgtun]{6,}\\b"]
+
+[default.extend-words]
+# Bioinformatics vocabulary and project terms.
+fasta = "fasta"
+fastq = "fastq"
+strchive = "strchive"
+stripy = "stripy"
+muc = "muc" # MUC1, MucOneUp
+pbsim = "pbsim"
+nanosim = "nanosim"
+mosaicism = "mosaicism"
