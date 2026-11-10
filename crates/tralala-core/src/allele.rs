@@ -86,8 +86,8 @@ pub(crate) fn revcomp(seq: &[u8]) -> crate::Result<Vec<u8>> {
         .collect()
 }
 
-/// Reference coordinates `(flank5[0], flank3[0])` for `build`.
-fn flank_starts(pack: &Pack, build: &str, flank5_len: usize) -> crate::Result<(u64, u64)> {
+/// Reference coordinates `(flank5[0], flank3[0])` and the `reverse` flag for `build`.
+fn flank_starts(pack: &Pack, build: &str, flank5_len: usize) -> crate::Result<(u64, u64, bool)> {
     let bad = |problem: String| crate::Error::InvalidPack {
         id: pack.id.clone(),
         problems: vec![problem],
@@ -101,12 +101,13 @@ fn flank_starts(pack: &Pack, build: &str, flank5_len: usize) -> crate::Result<(u
             "builds.{build}: flank5 of {flank5_len} bp runs past position 0"
         ))
     })?;
-    Ok((start, b.end))
+    Ok((start, b.end, b.reverse))
 }
 
 /// Assemble flank5 + segments + flank3 in reference orientation. With
 /// `unit_orientation = gene` on a minus-strand pack, the unit chain is reversed and each unit
-/// reverse-complemented. `flank5` ends at `builds[build].start0`, `flank3` starts at its `end`.
+/// reverse-complemented; `builds[build].reverse` flips that once more (this build's reference reads
+/// the other strand). `flank5` ends at `builds[build].start0`, `flank3` starts at its `end`.
 pub fn assemble(
     pack: &Pack,
     haplotype: &Haplotype,
@@ -114,7 +115,7 @@ pub fn assemble(
     flank5: &[u8],
     flank3: &[u8],
 ) -> crate::Result<Assembled> {
-    let (flank5_start0, flank3_start0) = flank_starts(pack, build, flank5.len())?;
+    let (flank5_start0, flank3_start0, reverse) = flank_starts(pack, build, flank5.len())?;
     let mut parts: Vec<(Vec<u8>, MapKind)> = Vec::new();
     for seg in &haplotype.segments {
         for (i, u) in seg.units.iter().enumerate() {
@@ -127,7 +128,9 @@ pub fn assemble(
             parts.push((u.sequence.as_bytes().to_vec(), kind));
         }
     }
-    if pack.unit_orientation == Orientation::Gene && pack.identity.strand == Strand::Minus {
+    let gene_minus =
+        pack.unit_orientation == Orientation::Gene && pack.identity.strand == Strand::Minus;
+    if gene_minus != reverse {
         parts.reverse();
         for (seq, _) in &mut parts {
             *seq = revcomp(seq)?;
@@ -281,6 +284,31 @@ mod tests {
         // Gene orientation on a plus strand is not flipped.
         let p = assemble(&pack("+", "gene"), &hap(), "b", b"", b"").expect("asm");
         assert_eq!(p.sequence, b"AACGGTTT");
+    }
+
+    #[test]
+    fn reversed_build() {
+        let mut p = pack("+", "reference");
+        p.builds.get_mut("b").expect("build").reverse = true;
+        let a = assemble(&p, &hap(), "b", b"GGGG", b"CC").expect("asm");
+        check_map(&a);
+        // Body = revcomp(AAC GGT TT) between the untouched reference flanks.
+        assert_eq!(a.sequence, b"GGGGAAACCGTTCC");
+        assert_eq!(a.map[0].kind, MapKind::Flank { ref_start0: 96 });
+        assert!(matches!(&a.map[1].kind, MapKind::Unit { segment, .. } if segment == "f"));
+        assert!(matches!(&a.map[2].kind, MapKind::Unit { index: 2, symbol, .. } if symbol == "B"));
+        assert_eq!(&a.sequence[6..9], b"ACC"); // revcomp(GGT)
+        assert!(matches!(&a.map[3].kind, MapKind::Unit { index: 1, symbol, .. } if symbol == "A"));
+        assert_eq!(&a.sequence[9..12], b"GTT"); // revcomp(AAC)
+        assert_eq!(a.map[4].kind, MapKind::Flank { ref_start0: 108 });
+    }
+
+    #[test]
+    fn reversed_build_of_gene_minus_pack_cancels_out() {
+        let mut g = pack("-", "gene");
+        g.builds.get_mut("b").expect("build").reverse = true;
+        let a = assemble(&g, &hap(), "b", b"", b"").expect("asm");
+        assert_eq!(a.sequence, b"AACGGTTT");
     }
 
     #[test]

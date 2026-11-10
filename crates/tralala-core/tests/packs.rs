@@ -106,6 +106,18 @@ fn bad_build_interval() {
 }
 
 #[test]
+fn every_build_reverse() {
+    rejects(
+        |v| {
+            for b in v["builds"].as_object_mut().unwrap().values_mut() {
+                b["reverse"] = json!(true);
+            }
+        },
+        "builds: every build is reverse",
+    );
+}
+
+#[test]
 fn non_acgt_unit() {
     rejects(
         |v| v["units"]["CAG"] = json!("CAX"),

@@ -13,7 +13,10 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`.
 - **Builds:** each build (hg19, hg38, T2T-CHM13, or any other) has its own coordinate block
   (0-based, half-open), reference-allele description and optional patches. Flanks always come from
-  the reference FASTA named in the run config.
+  the reference FASTA named in the run config. `reverse: true` marks a build whose reference reads
+  the other strand (e.g. NIPA1, on a segment inverted between hg19 and hg38): the sampled body is
+  inserted reverse-complemented between the reference flanks, and that build's
+  `reference_allele.structure` is written in unit orientation.
 - **Provenance and licence:** every data section carries provenance; `licence` and `attribution`
   are copied into each run's provenance. STRchive-derived packs are CC BY 4.0 (see
   [`LICENSE-DATA`](../LICENSE-DATA)).
