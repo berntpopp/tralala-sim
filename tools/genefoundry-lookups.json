@@ -1,0 +1,1019 @@
+{
+ "lookups": [
+  {
+   "arguments": {
+    "query": "DMD"
+   },
+   "date": "2026-11-10",
+   "request_id": "c714f221593b",
+   "result": {
+    "approved_symbol": "DMD",
+    "hgnc_id": "HGNC:2928",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:2928"
+   },
+   "date": "2026-11-10",
+   "request_id": "22ec73f6438f",
+   "result": {
+    "hgnc_id": "HGNC:2928",
+    "omim_id": [
+     "300377"
+    ],
+    "symbol": "DMD"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "COMP"
+   },
+   "date": "2026-11-10",
+   "request_id": "89ba4b1a8e00",
+   "result": {
+    "approved_symbol": "COMP",
+    "hgnc_id": "HGNC:2227",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:2227"
+   },
+   "date": "2026-11-10",
+   "request_id": "2ce484af99fd",
+   "result": {
+    "hgnc_id": "HGNC:2227",
+    "omim_id": [
+     "600310"
+    ],
+    "symbol": "COMP"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "TCF4"
+   },
+   "date": "2026-11-10",
+   "request_id": "520ae8ca0ee3",
+   "result": {
+    "approved_symbol": "TCF4",
+    "hgnc_id": "HGNC:11634",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:11634"
+   },
+   "date": "2026-11-10",
+   "request_id": "743e0e51adc4",
+   "result": {
+    "hgnc_id": "HGNC:11634",
+    "omim_id": [
+     "602272"
+    ],
+    "symbol": "TCF4"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "DIP2B"
+   },
+   "date": "2026-11-10",
+   "request_id": "4e7a094a9ba7",
+   "result": {
+    "approved_symbol": "DIP2B",
+    "hgnc_id": "HGNC:29284",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:29284"
+   },
+   "date": "2026-11-10",
+   "request_id": "04c5c062b90f",
+   "result": {
+    "hgnc_id": "HGNC:29284",
+    "omim_id": [
+     "611379"
+    ],
+    "symbol": "DIP2B"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "AFF3"
+   },
+   "date": "2026-11-10",
+   "request_id": "e31be9b329dc",
+   "result": {
+    "approved_symbol": "AFF3",
+    "hgnc_id": "HGNC:6473",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:6473"
+   },
+   "date": "2026-11-10",
+   "request_id": "6c4b6eb28df1",
+   "result": {
+    "hgnc_id": "HGNC:6473",
+    "omim_id": [
+     "601464"
+    ],
+    "symbol": "AFF3"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ZNF713"
+   },
+   "date": "2026-11-10",
+   "request_id": "a4ff8bfeae4c",
+   "result": {
+    "approved_symbol": "ZNF713",
+    "hgnc_id": "HGNC:22043",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:22043"
+   },
+   "date": "2026-11-10",
+   "request_id": "7f0244ab6ad5",
+   "result": {
+    "hgnc_id": "HGNC:22043",
+    "omim_id": [
+     "616181"
+    ],
+    "symbol": "ZNF713"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "C9orf72"
+   },
+   "date": "2026-11-10",
+   "request_id": "b280652ccacd",
+   "result": {
+    "approved_symbol": "C9orf72",
+    "hgnc_id": "HGNC:28337",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:28337"
+   },
+   "date": "2026-11-10",
+   "request_id": "472254d6ccc8",
+   "result": {
+    "hgnc_id": "HGNC:28337",
+    "omim_id": [
+     "614260"
+    ],
+    "symbol": "C9orf72"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "GLS"
+   },
+   "date": "2026-11-10",
+   "request_id": "7f9daf7db007",
+   "result": {
+    "approved_symbol": "GLS",
+    "hgnc_id": "HGNC:4331",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:4331"
+   },
+   "date": "2026-11-10",
+   "request_id": "de1e5a6da3a8",
+   "result": {
+    "hgnc_id": "HGNC:4331",
+    "omim_id": [
+     "138280"
+    ],
+    "symbol": "GLS"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "JPH3"
+   },
+   "date": "2026-11-10",
+   "request_id": "720210e2ff0a",
+   "result": {
+    "approved_symbol": "JPH3",
+    "hgnc_id": "HGNC:14203",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:14203"
+   },
+   "date": "2026-11-10",
+   "request_id": "daf2ac7c6dff",
+   "result": {
+    "hgnc_id": "HGNC:14203",
+    "omim_id": [
+     "605268"
+    ],
+    "symbol": "JPH3"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "VWA1"
+   },
+   "date": "2026-11-10",
+   "request_id": "2b9bd0ffcea4",
+   "result": {
+    "approved_symbol": "VWA1",
+    "hgnc_id": "HGNC:30910",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:30910"
+   },
+   "date": "2026-11-10",
+   "request_id": "556a70336faf",
+   "result": {
+    "hgnc_id": "HGNC:30910",
+    "omim_id": [
+     "611901"
+    ],
+    "symbol": "VWA1"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "CBL"
+   },
+   "date": "2026-11-10",
+   "request_id": "a2334ba265ca",
+   "result": {
+    "approved_symbol": "CBL",
+    "hgnc_id": "HGNC:1541",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:1541"
+   },
+   "date": "2026-11-10",
+   "request_id": "9831714ab762",
+   "result": {
+    "hgnc_id": "HGNC:1541",
+    "omim_id": [
+     "165360"
+    ],
+    "symbol": "CBL"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "NAXE"
+   },
+   "date": "2026-11-10",
+   "request_id": "ec9fef8105aa",
+   "result": {
+    "approved_symbol": "NAXE",
+    "hgnc_id": "HGNC:18453",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:18453"
+   },
+   "date": "2026-11-10",
+   "request_id": "70f397e25ddf",
+   "result": {
+    "hgnc_id": "HGNC:18453",
+    "omim_id": [
+     "608862"
+    ],
+    "symbol": "NAXE"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ABCD3"
+   },
+   "date": "2026-11-10",
+   "request_id": "a7a24aec5d67",
+   "result": {
+    "approved_symbol": "ABCD3",
+    "hgnc_id": "HGNC:67",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:67"
+   },
+   "date": "2026-11-10",
+   "request_id": "d2c27144f0b1",
+   "result": {
+    "hgnc_id": "HGNC:67",
+    "omim_id": [
+     "170995"
+    ],
+    "symbol": "ABCD3"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "FAM193B"
+   },
+   "date": "2026-11-10",
+   "request_id": "4ac71a215dbb",
+   "result": {
+    "approved_symbol": "FAM193B",
+    "hgnc_id": "HGNC:25524",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:25524"
+   },
+   "date": "2026-11-10",
+   "request_id": "5677d21a7011",
+   "result": {
+    "hgnc_id": "HGNC:25524",
+    "omim_id": [
+     "615813"
+    ],
+    "symbol": "FAM193B"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "NUTM2B-AS1"
+   },
+   "date": "2026-11-10",
+   "request_id": "c24ec1259e19",
+   "result": {
+    "approved_symbol": "NUTM2B-AS1",
+    "hgnc_id": "HGNC:51204",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:51204"
+   },
+   "date": "2026-11-10",
+   "request_id": "892abafbeb24",
+   "result": {
+    "hgnc_id": "HGNC:51204",
+    "omim_id": [
+     "618639"
+    ],
+    "symbol": "NUTM2B-AS1"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "AR"
+   },
+   "date": "2026-11-10",
+   "request_id": "cfd276a91ff8",
+   "result": {
+    "approved_symbol": "AR",
+    "hgnc_id": "HGNC:644",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:644"
+   },
+   "date": "2026-11-10",
+   "request_id": "fcb5df0eeec9",
+   "result": {
+    "hgnc_id": "HGNC:644",
+    "omim_id": [
+     "313700"
+    ],
+    "symbol": "AR"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "PPP2R2B"
+   },
+   "date": "2026-11-10",
+   "request_id": "b333e2cb4201",
+   "result": {
+    "approved_symbol": "PPP2R2B",
+    "hgnc_id": "HGNC:9305",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:9305"
+   },
+   "date": "2026-11-10",
+   "request_id": "472752543cf8",
+   "result": {
+    "hgnc_id": "HGNC:9305",
+    "omim_id": [
+     "604325"
+    ],
+    "symbol": "PPP2R2B"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "CACNA1A"
+   },
+   "date": "2026-11-10",
+   "request_id": "6679391efbf6",
+   "result": {
+    "approved_symbol": "CACNA1A",
+    "hgnc_id": "HGNC:1388",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:1388"
+   },
+   "date": "2026-11-10",
+   "request_id": "348c8a75f5b1",
+   "result": {
+    "hgnc_id": "HGNC:1388",
+    "omim_id": [
+     "601011"
+    ],
+    "symbol": "CACNA1A"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "ATXN7"
+   },
+   "date": "2026-11-10",
+   "request_id": "76843057692a",
+   "result": {
+    "approved_symbol": "ATXN7",
+    "hgnc_id": "HGNC:10560",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:10560"
+   },
+   "date": "2026-11-10",
+   "request_id": "8f31fea37b4e",
+   "result": {
+    "hgnc_id": "HGNC:10560",
+    "omim_id": [
+     "607640"
+    ],
+    "symbol": "ATXN7"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010679"
+   },
+   "date": "2026-11-10",
+   "request_id": "75bf92a0185a",
+   "result": {
+    "mondo_id": "MONDO:0010679",
+    "mondo_version": "releases/2026-10-06",
+    "name": "Duchenne muscular dystrophy",
+    "omim_exact_match": [
+     "310200"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0008322"
+   },
+   "date": "2026-11-10",
+   "request_id": "4aef2c0200ae",
+   "result": {
+    "mondo_id": "MONDO:0008322",
+    "mondo_version": "releases/2026-10-06",
+    "name": "pseudoachondroplasia",
+    "omim_exact_match": [
+     "177170"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007561"
+   },
+   "date": "2026-11-10",
+   "request_id": "e41a69a65886",
+   "result": {
+    "mondo_id": "MONDO:0007561",
+    "mondo_version": "releases/2026-10-06",
+    "name": "multiple epiphyseal dysplasia type 1",
+    "omim_exact_match": [
+     "132400"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0013203"
+   },
+   "date": "2026-11-10",
+   "request_id": "62f5b8a7cdc0",
+   "result": {
+    "mondo_id": "MONDO:0013203",
+    "mondo_version": "releases/2026-10-06",
+    "name": "corneal dystrophy, Fuchs endothelial, 3",
+    "omim_exact_match": [
+     "613267"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007634"
+   },
+   "date": "2026-11-10",
+   "request_id": "c80980acdef6",
+   "result": {
+    "mondo_id": "MONDO:0007634",
+    "mondo_version": "releases/2026-10-06",
+    "name": "intellectual disability, FRA12A type",
+    "omim_exact_match": [
+     "136630"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0005258"
+   },
+   "date": "2026-11-10",
+   "request_id": "90da3e808a9d",
+   "result": {
+    "mondo_id": "MONDO:0005258",
+    "mondo_version": "releases/2026-10-06",
+    "name": "autism spectrum disorder",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0005260"
+   },
+   "date": "2026-11-10",
+   "request_id": "47cde8125446",
+   "result": {
+    "mondo_id": "MONDO:0005260",
+    "mondo_version": "releases/2026-10-06",
+    "name": "autism",
+    "omim_exact_match": [
+     "209850"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007105"
+   },
+   "date": "2026-11-10",
+   "request_id": "94b4cfdca0e7",
+   "result": {
+    "mondo_id": "MONDO:0007105",
+    "mondo_version": "releases/2026-10-06",
+    "name": "frontotemporal dementia and/or amyotrophic lateral sclerosis 1",
+    "omim_exact_match": [
+     "105550"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0004976"
+   },
+   "date": "2026-11-10",
+   "request_id": "de1263e6b997",
+   "result": {
+    "mondo_id": "MONDO:0004976",
+    "mondo_version": "releases/2026-10-06",
+    "name": "amyotrophic lateral sclerosis",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0600001"
+   },
+   "date": "2026-11-10",
+   "request_id": "0d56d0e0fdcb",
+   "result": {
+    "mondo_id": "MONDO:0600001",
+    "mondo_version": "releases/2026-10-06",
+    "name": "glutaminase deficiency",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0011671"
+   },
+   "date": "2026-11-10",
+   "request_id": "dbe9ec5dabd5",
+   "result": {
+    "mondo_id": "MONDO:0011671",
+    "mondo_version": "releases/2026-10-06",
+    "name": "Huntington disease-like 2",
+    "omim_exact_match": [
+     "606438"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0030977"
+   },
+   "date": "2026-11-10",
+   "request_id": "1e19cb4a653c",
+   "result": {
+    "mondo_id": "MONDO:0030977",
+    "mondo_version": "releases/2026-10-06",
+    "name": "neuronopathy, distal hereditary motor, autosomal recessive 7",
+    "omim_exact_match": [
+     "619216"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007838"
+   },
+   "date": "2026-11-10",
+   "request_id": "c3393015ae9d",
+   "result": {
+    "mondo_id": "MONDO:0007838",
+    "mondo_version": "releases/2026-10-06",
+    "name": "Jacobsen syndrome",
+    "omim_exact_match": [
+     "147791"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0020781"
+   },
+   "date": "2026-11-10",
+   "request_id": "a5e5ee918f9c",
+   "result": {
+    "mondo_id": "MONDO:0020781",
+    "mondo_version": "releases/2026-10-06",
+    "name": "encephalopathy, progressive, early-onset, with brain edema and/or leukoencephalopathy, 1",
+    "omim_exact_match": [
+     "617186"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0980937"
+   },
+   "date": "2026-11-10",
+   "request_id": "528affc7a171",
+   "result": {
+    "mondo_id": "MONDO:0980937",
+    "mondo_version": "releases/2026-10-06",
+    "name": "oculopharyngodistal myopathy 5",
+    "omim_exact_match": [
+     "621446"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0025193"
+   },
+   "date": "2026-11-10",
+   "request_id": "36e4a8efe6a4",
+   "result": {
+    "mondo_id": "MONDO:0025193",
+    "mondo_version": "releases/2026-10-06",
+    "name": "oculopharyngodistal myopathy",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0032843"
+   },
+   "date": "2026-11-10",
+   "request_id": "05c83291b9f4",
+   "result": {
+    "mondo_id": "MONDO:0032843",
+    "mondo_version": "releases/2026-10-06",
+    "name": "oculopharyngeal myopathy with leukoencephalopathy 1",
+    "omim_exact_match": [
+     "618637"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0010735"
+   },
+   "date": "2026-11-10",
+   "request_id": "468540eb6398",
+   "result": {
+    "mondo_id": "MONDO:0010735",
+    "mondo_version": "releases/2026-10-06",
+    "name": "Kennedy disease",
+    "omim_exact_match": [
+     "313200"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0011439"
+   },
+   "date": "2026-11-10",
+   "request_id": "34cb371296eb",
+   "result": {
+    "mondo_id": "MONDO:0011439",
+    "mondo_version": "releases/2026-10-06",
+    "name": "spinocerebellar ataxia type 12",
+    "omim_exact_match": [
+     "604326"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0008457"
+   },
+   "date": "2026-11-10",
+   "request_id": "7ce550e461ff",
+   "result": {
+    "mondo_id": "MONDO:0008457",
+    "mondo_version": "releases/2026-10-06",
+    "name": "spinocerebellar ataxia type 6",
+    "omim_exact_match": [
+     "183086"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0016163"
+   },
+   "date": "2026-11-10",
+   "request_id": "4c99faaddce8",
+   "result": {
+    "mondo_id": "MONDO:0016163",
+    "mondo_version": "releases/2026-10-06",
+    "name": "spinocerebellar ataxia 7",
+    "omim_exact_match": [
+     "164500"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0032733"
+   },
+   "date": "2026-11-10",
+   "request_id": "34b618561265",
+   "result": {
+    "mondo_id": "MONDO:0032733",
+    "mondo_version": "releases/2026-10-06",
+    "name": "global developmental delay, progressive ataxia, and elevated glutamine",
+    "omim_exact_match": [
+     "618412"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "query": "FRA2A fragile site intellectual disability"
+   },
+   "date": "2026-11-10",
+   "note": "FRA2A_AFF3 has no repeat-specific MONDO/OMIM in the draft; confirms the gap",
+   "request_id": "1c2505b065fd",
+   "result": {
+    "error_code": "not_found"
+   },
+   "tool": "mondo_resolve_disease"
+  }
+ ],
+ "mondo_version": "releases/2026-10-06",
+ "note": "Copied from live GeneFoundry responses. omim_exact_match = mondo_get_disease xrefs.OMIM with predicate exactMatch. tools/build_pack.py reads only this file (offline, deterministic).",
+ "schema": "tralala-genefoundry-lookups/1",
+ "source": "GeneFoundry MCP router (hgnc, mondo backends)"
+}
