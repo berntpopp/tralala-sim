@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
-repository = "https://github.com/berntpopp/tralala"
+repository = "https://github.com/berntpopp/tralala-sim"
 publish = false
 
 # Every dependency is justified in docs/adr/. Add none without an ADR.

@@ -21,7 +21,7 @@ make musl                             # static x86_64 musl binary
 ```
 
 Release binaries (static musl, with `SHA256SUMS`) are attached to each GitHub Release, and a
-container image is published to `ghcr.io/berntpopp/tralala`. A bioconda recipe is in preparation
+container image is published to `ghcr.io/berntpopp/tralala-sim`. A bioconda recipe is in preparation
 (`conda/recipe/`).
 
 ## Smoke test (no external tools)

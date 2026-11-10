@@ -3,7 +3,7 @@
 SHELL := /bin/bash
 
 MUSL_TARGET := x86_64-unknown-linux-musl
-IMAGE ?= ghcr.io/berntpopp/tralala
+IMAGE ?= ghcr.io/berntpopp/tralala-sim
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
 BIN := target/release/tralala
 
