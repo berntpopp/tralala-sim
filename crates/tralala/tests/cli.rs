@@ -207,3 +207,53 @@ fn output_is_independent_of_threads_and_reruns() {
     );
     assert_eq!(first, content_hashes(&o1), "rerun changed output bytes");
 }
+
+#[test]
+fn coverage_is_converted_for_a_reads_only_adapter() {
+    let (cfg, out) = toy_config("conv", 1);
+    let adapters = cfg.with_file_name("adapters");
+    fs::create_dir_all(&adapters).expect("adapters dir");
+    let exe = root().join("fixtures/fake-sim.sh").display().to_string();
+    let fake = fs::read_to_string(root().join("adapters/fake.toml"))
+        .expect("fake.toml")
+        .replace("\"../fixtures/fake-sim.sh\"", &format!("{exe:?}"))
+        .replace(
+            "quantity    = [\"coverage\", \"reads\"]",
+            "quantity = [\"reads\"]\nread_len_param = \"read_len\"",
+        );
+    assert!(fake.contains("read_len_param"), "fake.toml layout changed");
+    fs::write(adapters.join("fake.toml"), fake).expect("write adapter");
+    let text = fs::read_to_string(&cfg)
+        .expect("cfg")
+        .replace("[\"native_basic\", \"fake\"]", "[\"fake\"]");
+    fs::write(&cfg, text).expect("write cfg");
+    let run = tralala(&[
+        "simulate",
+        cfg.to_str().expect("utf8"),
+        "--adapters",
+        adapters.to_str().expect("utf8"),
+    ]);
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let read = |f: &str| -> serde_json::Value {
+        serde_json::from_str(&fs::read_to_string(out.join(f)).expect(f)).expect("json")
+    };
+    let (prov, truth) = (read("provenance.json"), read("truth.json"));
+    let conv = prov["reads"][0]["conversions"]
+        .as_array()
+        .expect("conversions");
+    assert_eq!(conv.len(), 2, "{conv:?}");
+    for (c, t) in conv.iter().zip(truth.as_array().expect("truth")) {
+        assert_eq!(c["haplotype"], t["haplotype"]);
+        assert_eq!(c["bases_per_read"], 50);
+        let asked = c["requested"]["coverage"].as_f64().expect("coverage");
+        let len = t["length_bp"].as_f64().expect("len");
+        assert_eq!(
+            c["passed"]["reads"].as_f64(),
+            Some((asked * len / 50.0).ceil())
+        );
+    }
+}
