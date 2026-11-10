@@ -135,10 +135,8 @@ def prov(field, what):
     out = []
     for p in ([field["provenance"]] if isinstance(field["provenance"], dict) else field["provenance"]) + \
             field.get("confirmed_by", []):
-        if "source" not in p:  # some overlays give a bare {"id": "PMID:n"}
-            if not str(p.get("id", "")).startswith("PMID:"):
-                raise BuildError(f"{what}: provenance entry {p} has no source")
-            p = {"source": "PubMed", **p}
+        if "source" not in p:
+            raise BuildError(f"{what}: provenance entry {p} has no source")
         if p.get("source") == "STRchive" and p.get("commit") != COMMIT:
             raise BuildError(f"{what}: STRchive provenance at commit {p.get('commit')}, expected {COMMIT[:8]}")
         if p not in out:
@@ -165,6 +163,13 @@ class Lookups:
         for e in json.loads(Path(path).read_text())["lookups"]:
             a = e["arguments"]
             self.by_key[(e["tool"], a.get("query", a.get("term")))] = e
+        self.exceptions = {(x["locus"], x["omim"]): x for x in json.loads(Path(path).read_text()).get("accepted", [])}
+        for x in self.exceptions.values():
+            if not x.get("reason") or not x.get("evidence"):
+                raise BuildError(f"accepted exception for {x['locus']} needs a reason and evidence")
+
+    def accepted(self, locus, omim):
+        return self.exceptions.get((locus, omim))
 
     def get(self, tool, query):
         e = self.by_key.get((tool, query))
@@ -235,6 +240,9 @@ def build_diseases(d, oid, lk, P):
     omim_of = {}
     for o in omims:  # each draft OMIM must be an exactMatch xref of exactly one draft MONDO term
         hits = [m for m, (res, _) in terms.items() if o in res["omim_exact_match"]]
+        acc = lk.accepted(oid, o)  # reviewed exception: OMIM kept on a non-exactMatch MONDO term
+        if not hits and acc and acc["mondo"] in terms:
+            hits = [acc["mondo"]]
         if len(hits) != 1:
             raise BuildError(f"disease: OMIM:{o} is an exactMatch xref of {hits or 'none'} of the draft MONDO "
                              f"terms {mondo_ids} (GeneFoundry mondo_get_disease)")
@@ -252,7 +260,9 @@ def build_diseases(d, oid, lk, P):
                 P[base + "/name"] = [gf, note("tralala build_pack", f"STRchive name {name!r} covers {len(mondo_ids)} MONDO terms")]
             if m in omim_of:
                 entry["omim"] = omim_of[m]
-                P[base + "/omim"] = pom + [dict(gf, note=f"OMIM:{omim_of[m]} exactMatch xref of {m}")]
+                acc = lk.accepted(oid, omim_of[m])
+                why = f"accepted exception: {acc['reason']} Evidence: {'; '.join(acc['evidence'])}" if acc else f"OMIM:{omim_of[m]} exactMatch xref of {m}"
+                P[base + "/omim"] = pom + [dict(gf, note=why)]
         if "name" not in entry:
             entry["name"] = name
             P[base + "/name"] = pname
@@ -356,6 +366,9 @@ def length_model(d, P):
     lo, plo = value(d, "length_model.benign_min")
     hi, phi = value(d, "length_model.benign_max")
     P["/segments/0/length"] = plo + phi + [note("tralala design", PLACEHOLDER)]
+    if lo == 0:  # the normal band keeps 0; the engine samples at least one unit
+        P["/segments/0/length"].append(note("tralala design", "sampling floor 1 unit: the band starts at 0, a repeat has at least 1 unit"))
+        lo = 1
     return {"kind": "uniform", "min": lo, "max": hi}
 
 
