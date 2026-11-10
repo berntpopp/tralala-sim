@@ -1,0 +1,654 @@
+{
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus TOF_TBX1 at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr22",
+   "end": 19754330,
+   "reference_allele": {
+    "copies": 15,
+    "normal": true,
+    "structure": "(GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2"
+   },
+   "start0": 19754285
+  },
+  "hg38": {
+   "chrom": "chr22",
+   "end": 19766807,
+   "reference_allele": {
+    "copies": 15,
+    "normal": true,
+    "structure": "(GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2"
+   },
+   "start0": 19766762
+  },
+  "t2t": {
+   "chrom": "chr22",
+   "end": 20143660,
+   "reference_allele": {
+    "copies": 15,
+    "normal": true,
+    "structure": "(GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2"
+   },
+   "start0": 20143615
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene orientation, GCN in reference orientation)",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0008542",
+   "name": "Tetralogy of Fallot",
+   "omim": "187500"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "TOF_TBX1",
+ "identity": {
+  "gene": "TBX1",
+  "hgnc_id": "HGNC:11592",
+  "mane_select": "ENST00000649276.2",
+  "refseq_select": "NM_001379200.1",
+  "region_type": "coding_exon",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg19": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "GCC GCC GCG GCC GCC GCC GCC GCT GCC GCA GCT GCC GCG GCC GCC",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=19754255;end=19754360"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr22:19754285-19754330 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=19754285;end=19754330"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2 in reference orientation; copies = Ala codons",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=19754285;end=19754330"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/TOF_TBX1.overlay.json",
+    "note": "draft copies 15",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "GCC GCC GCG GCC GCC GCC GCC GCT GCC GCA GCT GCC GCG GCC GCC",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766732;end=19766837"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr22:19766762-19766807 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766762;end=19766807"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2 in reference orientation; copies = Ala codons",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766762;end=19766807"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/TOF_TBX1.overlay.json",
+    "note": "draft copies 15",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "GCC GCC GCG GCC GCC GCC GCC GCT GCC GCA GCT GCC GCG GCC GCC",
+    "source": "UCSC t2t sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=20143585;end=20143690"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr22:20143615-20143660 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=20143615;end=20143660"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2 in reference orientation; copies = Ala codons",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=20143615;end=20143660"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/TOF_TBX1.overlay.json",
+    "note": "draft copies 15",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr22 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "source": "STRchive seed",
+    "url": "https://strchive.org/loci/TOF_TBX1/"
+   },
+   {
+    "snapshot": "2026-10-19",
+    "source": "GeneFoundry/clingen",
+    "tool": "clingen_get_gene_validity"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/diseases/0/mondo": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0008542",
+    "mondo_version": "releases/2026-10-06",
+    "request_id": "15648b3bfe34",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/diseases/0/omim": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0008542",
+    "mondo_version": "releases/2026-10-06",
+    "note": "OMIM:187500 exactMatch xref of MONDO:0008542",
+    "request_id": "15648b3bfe34",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:11592",
+    "request_id": "50a61f2a34f5",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:11592",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:11592",
+    "request_id": "50a61f2a34f5",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "id": "HGNC:11592",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "id": "HGNC:11592",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/region_type": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "mapped from location_in_gene 'Coding Exon 9'",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/ranges/bands/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/ranges/bands/1": [
+   {
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/bands/2": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "open-ended; reported pathogenic_max 25",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "STRchive evidence level Limited",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "single repeat segment",
+    "source": "tralala design"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AD -> monoallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/TOF_TBX1.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766732;end=19766837"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2; hg38 (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2; t2t (GCC)2 GCG (GCC)4 GCT GCC GCA GCT GCC GCG (GCC)2",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=19754285;end=19754330"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766762;end=19766807"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=20143615;end=20143660"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
+    "source": "tralala design"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=19766732;end=19766837"
+   },
+   {
+    "note": "Ala codons present in the reference alleles, reference orientation (GCN); gene orientation ['GCA', 'GCC', 'GCG', 'GCT']",
+    "source": "tralala build_pack"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 15,
+    "min": 15
+   },
+   {
+    "label": "uncertain",
+    "max": 24,
+    "min": 16
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 25
+   }
+  ],
+  "counted_segments": [
+   "body"
+  ],
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "interrupted_str",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "GCC"
+    ],
+    "start": {
+     "GCC": 1.0
+    },
+    "transitions": {
+     "GCA": {
+      "GCT": 1.0
+     },
+     "GCC": {
+      "GCA": 0.1111111111111111,
+      "GCC": 0.5555555555555556,
+      "GCG": 0.2222222222222222,
+      "GCT": 0.1111111111111111
+     },
+     "GCG": {
+      "GCC": 1.0
+     },
+     "GCT": {
+      "GCC": 1.0
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 15,
+    "min": 15
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "GCA": "GCA",
+  "GCC": "GCC",
+  "GCG": "GCG",
+  "GCT": "GCT"
+ },
+ "version": "0.1.0"
+}

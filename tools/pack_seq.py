@@ -135,3 +135,35 @@ def fit_chain(seqs):
         return {k: v / total for k, v in sorted(c.items())}
     return {"start": norm(start), "transitions": {a: norm(c) for a, c in sorted(trans.items())},
             "end_states": sorted(ends)}
+
+
+def is_ala(codon, strand):
+    """GCN in gene orientation; on a minus-strand gene the reference shows its reverse complement NGC."""
+    return len(codon) == 3 and set(codon) <= set("ACGT") and (codon[:2] == "GC" if strand == "+" else codon[1:] == "GC")
+
+
+def parse_codons(seq, before, after, strand):
+    """In-frame polyalanine tract in reference orientation: the interval starts on a codon boundary and
+    every codon encodes Ala; the codon on either side must not (else the tract continues past the
+    interval). Returns the codons in reference orientation."""
+    if len(seq) % 3:
+        raise BuildError(f"interval is {len(seq)} bp, not whole codons")
+    codons = [seq[i:i + 3] for i in range(0, len(seq), 3)]
+    bad = sorted({c for c in codons if not is_ala(c, strand)})
+    if bad:
+        raise BuildError(f"codons {bad} in {seq!r} do not encode Ala (strand {strand})")
+    for side, c in (("left", before[-3:]), ("right", after[:3])):
+        if is_ala(c, strand):
+            raise BuildError(f"the Ala tract continues past the interval ({side} flank codon {c})")
+    return codons
+
+
+def codon_structure(codons):
+    """['CGC', 'CGC', 'GGC'] -> '(CGC)2 GGC': runs of one codon as (X)n, single codons bare."""
+    runs = []
+    for c in codons:
+        if runs and runs[-1][0] == c:
+            runs[-1][1] += 1
+        else:
+            runs.append([c, 1])
+    return " ".join(f"({c}){n}" if n > 1 else c for c, n in runs)
