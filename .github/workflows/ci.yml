@@ -117,7 +117,7 @@ jobs:
       - run: file target/x86_64-unknown-linux-musl/release/tralala | grep -E 'static(-pie)? linked'
 
   external:
-    # Real PBSIM3 + ReSeq2 through `tralala simulate` (issue #21): the #[ignore]d tests in
+    # Real PBSIM3 (CLR, HiFi via ccs) + ReSeq2 through `tralala simulate` (issues #21, #22): the #[ignore]d tests in
     # crates/tralala/tests/external_tools.rs, where a missing tool or model is a failure.
     runs-on: ubuntu-latest
     timeout-minutes: 30
