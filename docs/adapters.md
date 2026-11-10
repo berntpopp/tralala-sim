@@ -52,6 +52,46 @@ Read-level parity with MucOneUp is a non-goal by design; see
 checked everywhere: `fixtures/argv/expected.json` holds every shipped command adapter's argv for one
 fixed job (re-bless with `TRALALA_BLESS=1 make test`).
 
+## Aligned BAM output
+
+No simulator writes genome-aligned BAM files, so tralala aligns, as MucOneUp does (bwa mem for
+Illumina, minimap2 for long reads, then `samtools sort` and `samtools index`). A library names
+the aligner per adapter, and the run needs a sample name for the read group:
+
+```toml
+[sample]
+build = "hg38"
+sex   = "XX"
+name  = "sim01"                  # @RG SM
+
+[[library]]
+kind     = "wgs"
+coverage = 30.0
+adapters = ["reseq2", "pbsim3_clr"]
+align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }
+```
+
+This writes `reads/L0.reseq2.bam` and `reads/L0.pbsim3_clr.bam`, each with a `.bai`, read group
+`ID:L{lib}.{adapter} SM:<name> PL:ILLUMINA|ONT|PACBIO`. Shipped aligners (`adapters/aligners/`):
+`bwa_mem`, `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`; `fake_align` is test-only. A new
+aligner is a TOML file (config-schema.md §3a).
+
+- **Region mode (default).** All reads come from the locus ± `flank_bp`, so tralala aligns
+  against the locus ± `align_pad_bp` (default `flank_bp + 10000`), extracted from the run's
+  reference FASTA and indexed per job (bwa: under a second; minimap2: in memory). The SAM is then
+  lifted to genome coordinates with the genome's full `@SQ` header, so the BAM opens against the
+  normal genome FASTA in IGV, TRGT or ExpansionHunter. No genome index is loaded.
+- **Genome mode** (`[reference.<build>] align = "genome"`) aligns against the whole genome's
+  prebuilt index: bwa's `.bwt` etc. next to the FASTA, or a minimap2 `.mmi` built with the
+  aligner's preset (declared as `mmi = ...` or found as `<fasta>.<preset>.mmi` / `<fasta>.mmi`; its
+  header is checked). A missing index is an error that prints the build command; tralala never
+  indexes a whole genome. Use it when off-target mismapping matters (paralogs such as NOTCH2NLC,
+  GOLGA8A): region mode cannot place a read outside the region.
+- **Determinism.** BAM and `.bai` bytes are identical across reruns, thread counts and output
+  directories: tralala drops the aligner's `@PG` lines (argv with paths and `-t`), samtools runs
+  with `--no-PG`, bwa with a fixed `-K`. Provenance has every step's argv and tool versions under
+  `reads[].alignment`.
+
 ## Running the external tests
 
 The real-tool tests in `crates/tralala/tests/external_tools.rs` are `#[ignore]`d, so `make test`
@@ -68,6 +108,13 @@ make test-external
 Each test runs the toy fixture through `tralala simulate` and checks that every read has one
 manifest row, that its origin lies on its haplotype and matches the read on the recorded strand,
 and that a second run (ReSeq2: with `-j 4`) is byte-identical.
+
+`tests/align_tools.rs` runs HD_HTT (copy 1 at 45 CAG) on `fixtures/htt/`, 40 kb of GRCh38 chr4
+around HTT, with `native_basic` reads aligned by `bwa_mem` (paired 150 bp) and `minimap2_hifi`
+(single-end 1.5 kb). It checks `samtools quickcheck`/`idxstats`, the read group, that every read
+is in the BAM, that reads from a flank start at the reference position `truth.json` maps them to
+(±5 bp), that reads spanning the repeat carry the +78 bp insertion (45 − 19 CAG), and that a
+rerun with `-t 4` into another directory is byte-identical. Needs `bwa`, `minimap2` and `samtools`.
 
 Full specification: [`.planning/design/config-schema.md`](../.planning/design/config-schema.md) §3 and
 [`.planning/design/architecture.md`](../.planning/design/architecture.md) §5.

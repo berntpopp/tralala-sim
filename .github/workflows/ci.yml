@@ -118,7 +118,9 @@ jobs:
 
   external:
     # Real PBSIM3 + ReSeq2 through `tralala simulate` (issue #21): the #[ignore]d tests in
-    # crates/tralala/tests/external_tools.rs, where a missing tool or model is a failure.
+    # crates/tralala/tests/external_tools.rs, where a missing tool or model is a failure, and
+    # bwa mem / minimap2 + samtools alignment in tests/align_tools.rs (region mode on the
+    # committed 40 kb HTT snippet, fixtures/htt/; no genome download).
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

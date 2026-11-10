@@ -430,6 +430,7 @@ mod tests {
         Sample {
             build: "hg38".into(),
             sex: "XX".into(),
+            name: None,
         }
     }
     fn spec(copy: u32) -> HaplotypeSpec {
@@ -455,6 +456,7 @@ mod tests {
         let sex = |s: &str| Sample {
             build: "hg38".into(),
             sex: s.into(),
+            name: None,
         };
         assert_eq!(copy_number(&p, &sex("XY")).ok(), Some(2));
         p.chrom_class = ChromClass::X;

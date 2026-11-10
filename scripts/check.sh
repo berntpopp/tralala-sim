@@ -21,7 +21,7 @@ step_lint() { cargo lint; }
 step_docs() { RUSTDOCFLAGS="-D warnings" cargo docs; }
 step_doctest() { cargo test --workspace --all-features --locked --doc; }
 step_test() { need cargo-nextest cargo-nextest; cargo t; }
-# Real PBSIM3 + ReSeq2 (the #[ignore]d tests); a missing tool or model fails. See docs/adapters.md.
+# Real PBSIM3, ReSeq2, bwa, minimap2, samtools (the #[ignore]d tests); a missing tool or model fails. See docs/adapters.md.
 step_external() { need cargo-nextest cargo-nextest; cargo t --run-ignored only; }
 step_shear() { need cargo-shear cargo-shear; cargo shear; }
 step_typos() { need typos typos-cli; typos; }

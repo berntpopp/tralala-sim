@@ -1,0 +1,12 @@
+# Test-only aligner around fixtures/fake-align.sh (POSIX sh + awk), so CI exercises the whole
+# alignment stage (index, align, SAM lift, post, provenance) without bwa, minimap2 or samtools.
+# Its "BAM" is the lifted SAM copied, and its ".bai" is empty.
+id           = "fake_align"
+executable   = "../../fixtures/fake-align.sh"   # a relative path with '/' resolves against this dir
+index_format = "bwa"                             # `index` writes empty <ref>.{amb,ann,bwt,pac,sa}
+determinism  = "exact"
+versions = [{ cmd = ["../../fixtures/fake-align.sh", "--version"] }]
+index    = [["../../fixtures/fake-align.sh", "index", "{reference}"]]
+args     = ["align", "{reference}", "{read_group}", "{sam}", "{r1}", "{r2}"]
+post     = [["../../fixtures/fake-align.sh", "sort", "{sam}", "{output}"]]
+timeout_s = 60
