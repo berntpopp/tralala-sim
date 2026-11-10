@@ -7,7 +7,7 @@ IMAGE ?= ghcr.io/berntpopp/tralala-sim
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
 BIN := target/release/tralala
 
-.PHONY: help check check-full test lint fmt deny cov schemas musl smoke image image-scan \
+.PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke image image-scan \
 	release-verify release-patch release-minor release-major
 
 help: ## List targets
@@ -21,6 +21,9 @@ check-full: ## Full gate: fast + doctest docs shear typos deny schemas
 
 test: ## Run tests (nextest)
 	scripts/check.sh test
+
+test-external: ## Run real PBSIM3 + ReSeq2 tests (needs conda/external-tools.yml env, see docs/adapters.md)
+	scripts/check.sh external
 
 lint: ## Clippy, warnings are errors
 	scripts/check.sh lint
