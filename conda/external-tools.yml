@@ -1,0 +1,9 @@
+# External read simulators for `make test-external` and the CI `external` job (issue #21).
+# Exact bioconda builds, the ones the adapters in adapters/ were verified against.
+name: tralala-external
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - pbsim3=3.0.5=h9948957_2   # ships ERRHMM-SEQUEL.model in $CONDA_PREFIX/data/ (GPL-2.0)
+  - reseq2=2.0.3=h49d0829_1
