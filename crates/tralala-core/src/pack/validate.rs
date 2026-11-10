@@ -207,7 +207,11 @@ impl Pack {
             match length_bounds(length) {
                 Err(e) => r.errors.push(format!("segment {id}: {e}")),
                 Ok((lo, hi)) if lo > hi => r.errors.push(format!("segment {id}: length min > max")),
-                Ok((lo, hi)) if !can_end(chain, lo.max(1), hi) => r.errors.push(format!(
+                // The sampler emits at least one unit; a 0 would fail mid-run, not here.
+                Ok((0, _)) => r.errors.push(format!(
+                    "segment {id}: length model allows 0 units (a repeat has at least 1)"
+                )),
+                Ok((lo, hi)) if !can_end(chain, lo, hi) => r.errors.push(format!(
                     "segment {id}: no chain of allowed length reaches an end state"
                 )),
                 Ok(_) => {}

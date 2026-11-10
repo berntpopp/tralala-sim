@@ -119,6 +119,19 @@ class Builder(unittest.TestCase):
         self.assertEqual([b["label"] for b in pack["ranges"]["bands"]], ["normal", "uncertain", "uncertain"])
         self.assertEqual(pack["diseases"][0]["association"], "refuted")
 
+    def test_zero_band_start_samples_from_one(self):
+        d = copy.deepcopy(DRAFT)
+        d["length_model"]["benign_min"] = f(0)
+        pack, _ = self.build(d)
+        self.assertEqual(pack["segments"][0]["length"], {"kind": "uniform", "min": 1, "max": 30})
+        self.assertEqual(pack["ranges"]["bands"][0]["min"], 0)
+
+    def test_bare_pmid_provenance_is_an_error(self):
+        d = copy.deepcopy(DRAFT)
+        d["identity"]["gene"]["confirmed_by"] = [{"id": "PMID:1"}]
+        with self.assertRaisesRegex(bp.BuildError, "has no source"):
+            self.build(d)
+
     def test_unsupported_class(self):
         d = copy.deepcopy(DRAFT)
         d["model"]["class"] = "vntr"

@@ -50,8 +50,8 @@ smoke: ## End-to-end run on the toy fixture, no external tools
 	$(BIN) validate fixtures/toy/toy.pack.json
 	$(BIN) simulate --force fixtures/toy/toy.run.toml
 
-# Generated packs (tools/build_pack.py). GDPAG_GLS is held back: its draft MONDO disagrees with GeneFoundry.
-PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF713 FTDALS1_C9orf72 \
+# Generated packs (tools/build_pack.py).
+PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF713 FTDALS1_C9orf72 GDPAG_GLS \
 	HDL2_JPH3 HMNR7_VWA1 JBS_CBL NME_NAXE OPDM5_ABCD3 OPDM_FAM193B OPML1_NUTM2B-AS1 SBMA_AR \
 	SCA12_PPP2R2B SCA6_CACNA1A SCA7_ATXN7
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)

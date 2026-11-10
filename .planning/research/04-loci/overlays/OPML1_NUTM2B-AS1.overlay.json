@@ -168,7 +168,8 @@
           "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16"
         },
         {
-          "id": "PMID:31332380"
+          "id": "PMID:31332380",
+          "source": "PubMed"
         }
       ]
     },
@@ -181,7 +182,8 @@
           "url": "https://api.stripy.org/locus/NUTM2B-AS1"
         },
         {
-          "id": "PMID:38159879"
+          "id": "PMID:38159879",
+          "source": "PubMed"
         }
       ]
     },
@@ -233,10 +235,12 @@
       ],
       "provenance": [
         {
-          "id": "PMID:39308795"
+          "id": "PMID:39308795",
+          "source": "PubMed"
         },
         {
-          "id": "PMID:38159879"
+          "id": "PMID:38159879",
+          "source": "PubMed"
         }
       ]
     },

@@ -746,7 +746,8 @@
      "tool": "panelapp_get_panel_genes"
     },
     {
-     "id": "PMID:31332380"
+     "id": "PMID:31332380",
+     "source": "PubMed"
     }
    ],
    "provenance": {
@@ -788,7 +789,8 @@
      "url": "https://api.stripy.org/locus/NUTM2B-AS1"
     },
     {
-     "id": "PMID:38159879"
+     "id": "PMID:38159879",
+     "source": "PubMed"
     }
    ],
    "provenance": {
@@ -1032,10 +1034,12 @@
   "assays": {
    "provenance": [
     {
-     "id": "PMID:39308795"
+     "id": "PMID:39308795",
+     "source": "PubMed"
     },
     {
-     "id": "PMID:38159879"
+     "id": "PMID:38159879",
+     "source": "PubMed"
     }
    ],
    "value": [

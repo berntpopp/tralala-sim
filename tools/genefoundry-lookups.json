@@ -1,4 +1,18 @@
 {
+ "accepted": [
+  {
+   "decided": "tralala lead, 2026-11-10",
+   "evidence": [
+    "GeneFoundry mondo_get_disease MONDO:0032733 (request 6cec4430f1fa)",
+    "GeneFoundry clingen_get_gene_validity GLS",
+    "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_1eedd351-1520-4354-9608-cf8d56ce9bd9-2021-07-09T170141.305Z"
+   ],
+   "locus": "GDPAG_GLS",
+   "mondo": "MONDO:0600001",
+   "omim": "618412",
+   "reason": "OMIM:618412 (GDPAG) is an exactMatch of MONDO:0032733, which MONDO marks obsoletion_candidate; ClinGen curates GLS with the umbrella term MONDO:0600001 (glutaminase deficiency, Definitive AR). Keep the stable ClinGen term and record the OMIM phenotype."
+  }
+ ],
  "lookups": [
   {
    "arguments": {
@@ -1010,6 +1024,43 @@
     "error_code": "not_found"
    },
    "tool": "mondo_resolve_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM",
+     "subsets"
+    ],
+    "term": "MONDO:0032733"
+   },
+   "date": "2026-11-10",
+   "request_id": "6cec4430f1fa",
+   "result": {
+    "mondo_id": "MONDO:0032733",
+    "mondo_version": "releases/2026-10-06",
+    "name": "global developmental delay, progressive ataxia, and elevated glutamine",
+    "omim_exact_match": [
+     "618412"
+    ],
+    "subsets": [
+     "obsoletion_candidate"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "gene_symbol": "GLS"
+   },
+   "date": "2026-11-10",
+   "request_id": null,
+   "result": {
+    "classification": "Definitive",
+    "moi": "AR",
+    "mondo": "MONDO:0600001",
+    "permalink": "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_1eedd351-1520-4354-9608-cf8d56ce9bd9-2021-07-09T170141.305Z"
+   },
+   "tool": "clingen_get_gene_validity"
   }
  ],
  "mondo_version": "releases/2026-10-06",

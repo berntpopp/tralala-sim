@@ -772,7 +772,8 @@
      "url": "https://api.stripy.org/locus/ABCD3"
     },
     {
-     "id": "PMID:39068203"
+     "id": "PMID:39068203",
+     "source": "PubMed"
     }
    ],
    "provenance": {
@@ -819,7 +820,8 @@
      "tool": "panelapp_get_panel_genes"
     },
     {
-     "id": "PMID:39068203"
+     "id": "PMID:39068203",
+     "source": "PubMed"
     }
    ],
    "provenance": {
@@ -1057,7 +1059,8 @@
   "assays": {
    "provenance": [
     {
-     "id": "PMID:39068203"
+     "id": "PMID:39068203",
+     "source": "PubMed"
     }
    ],
    "value": [
@@ -1068,7 +1071,8 @@
   "callers": {
    "provenance": [
     {
-     "id": "PMID:39068203"
+     "id": "PMID:39068203",
+     "source": "PubMed"
     }
    ],
    "value": {

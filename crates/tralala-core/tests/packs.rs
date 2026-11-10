@@ -72,6 +72,14 @@ fn unknown_chain_state() {
 }
 
 #[test]
+fn zero_unit_length() {
+    rejects(
+        |v| v["segments"][0]["length"] = json!({"kind": "uniform", "min": 0, "max": 26}),
+        "segment cag: length model allows 0 units",
+    );
+}
+
+#[test]
 fn dead_end_end_states() {
     rejects(
         |v| v["segments"][0]["chain"]["end_states"] = json!(["CCG"]),
