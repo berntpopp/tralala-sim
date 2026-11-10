@@ -5,7 +5,7 @@ package:
   version: {{ version }}
 
 source:
-  url: https://github.com/berntpopp/tralala/archive/v{{ version }}.tar.gz
+  url: https://github.com/berntpopp/tralala-sim/archive/v{{ version }}.tar.gz
   # ponytail: placeholder until v0.1.0 is tagged; upgrade: sha256 of the release tarball.
   sha256: 0000000000000000000000000000000000000000000000000000000000000000
 
@@ -26,14 +26,14 @@ test:
     - tralala validate --help
 
 about:
-  home: https://github.com/berntpopp/tralala
+  home: https://github.com/berntpopp/tralala-sim
   license: MIT
   license_family: MIT
   license_file:
     - LICENSE
     - THIRDPARTY.yml
   summary: Config-driven diploid truth-tracked tandem-repeat haplotype and read simulator
-  dev_url: https://github.com/berntpopp/tralala
+  dev_url: https://github.com/berntpopp/tralala-sim
 
 extra:
   additional-platforms:
