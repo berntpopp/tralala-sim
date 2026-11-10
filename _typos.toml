@@ -17,3 +17,4 @@ muc = "muc" # MUC1, MucOneUp
 pbsim = "pbsim"
 nanosim = "nanosim"
 mosaicism = "mosaicism"
+tru = "tru" # TruSeq (Illumina library kit)

@@ -21,5 +21,47 @@ came from.
 - **Determinism:** a run's provenance records the weakest class among its adapters;
   `simulate --check-determinism` runs each adapter twice and compares hashes.
 
+- **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
+  an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
+
+## Shipped external adapters
+
+Verified with the exact bioconda builds in [`conda/external-tools.yml`](../conda/external-tools.yml).
+Set the model or profile paths in the adapter's `params` (or a copy of `adapters/` passed with
+`--adapters`).
+
+| Adapter | Tool | Model / profile | Determinism (checked) | Notes |
+|---|---|---|---|---|
+| `pbsim3_hifi` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
+| `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | without `ipf` ReSeq2 re-fits and writes `<stats>.ipf` next to the profile |
+| `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI |
+
+The ReSeq profile is a statistical model trained by the ReSeq author on public sequencing data
+(ENA PRJEB33197). Its repository has no licence file, so tralala never commits it; CI downloads it
+at a pinned commit and checks its sha256.
+
+**Parity with MucOneUp (G13)** is blocked, not passed: MucOneUp's PacBio path runs PBSIM3
+multi-pass plus `ccs` on the whole diploid FASTA, which is not the call tralala makes. Details in
+[`fixtures/parity/README.md`](../fixtures/parity/README.md). **The argv contract (G14)** is
+checked everywhere: `fixtures/argv/expected.json` holds every shipped command adapter's argv for one
+fixed job (re-bless with `TRALALA_BLESS=1 make test`).
+
+## Running the external tests
+
+The real-tool tests in `crates/tralala/tests/external_tools.rs` are `#[ignore]`d, so `make test`
+never needs the tools. `make test-external` runs only them; there a missing tool, model or profile
+is a **failure**, not a skip. CI runs them in the `external` job.
+
+```sh
+micromamba create -f conda/external-tools.yml && micromamba activate tralala-external
+export TRALALA_PBSIM3_MODEL=$CONDA_PREFIX/data/ERRHMM-SEQUEL.model
+export TRALALA_RESEQ2_PROFILE=/path/Hs-Nova-TruSeq.reseq TRALALA_RESEQ2_IPF=/path/Hs-Nova-TruSeq.reseq.ipf
+make test-external
+```
+
+Each test runs the toy fixture through `tralala simulate` and checks that every read has one
+manifest row, that its origin lies on its haplotype and matches the read on the recorded strand,
+and that a second run (ReSeq2: with `-j 4`) is byte-identical.
+
 Full specification: [`.planning/design/config-schema.md`](../.planning/design/config-schema.md) §3 and
 [`.planning/design/architecture.md`](../.planning/design/architecture.md) §5.
