@@ -137,7 +137,8 @@
       "action": "confirm",
       "provenance": [
         {
-          "id": "PMID:37864208"
+          "id": "PMID:37864208",
+          "source": "PubMed"
         },
         {
           "source": "GeneFoundry/panelapp",
@@ -155,7 +156,8 @@
           "url": "https://api.stripy.org/locus/RILPL1"
         },
         {
-          "id": "PMID:35148830"
+          "id": "PMID:35148830",
+          "source": "PubMed"
         }
       ]
     },

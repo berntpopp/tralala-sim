@@ -4,13 +4,16 @@
     python3 -I tools/smoke_packs.py --tralala target/release/tralala --work /tmp/x \
         --genome hg19=hg19.fa --genome hg38=hg38.fa --genome t2t=hs1.fa packs/A/pack.json...
 
-Per pack and build: a tiny native_basic run (XX sample, 2x coverage) with copy 1 fixed to the
-reference copies and copy 2 sampled from the pack. Copy 1 must equal the reference interval plus
-flanks byte for byte; copy 2 must be flank + unit^n + flank with n from truth.json.
+Per pack and build: a tiny native_basic run (XX sample, 2x coverage) with copy 1 given as the
+explicit reference chain (from reference_allele.structure) and copy 2 sampled from the pack.
+Copy 1 must equal the reference interval plus flanks byte for byte; each haplotype must be flank +
+its truth.json chain + flank. A pure_str build whose reference is interrupted (tiles_cleanly false)
+cannot be written as a chain: copy 1 then gets the reference copies as a length and is not compared.
 ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -39,7 +42,7 @@ flank_bp = {flank}
 
   [[locus.haplotype]]
   copy    = 1
-  lengths = {{ body = {copies} }}
+  {copy1}
 
   [[locus.haplotype]]
   copy = 2
@@ -62,15 +65,28 @@ def read_fasta(path):
     return {k: "".join(v) for k, v in recs.items()}
 
 
+def chain_of(structure):
+    """'(CAG)3 CAA (CAG)2' -> ['CAG', 'CAG', 'CAG', 'CAA', 'CAG', 'CAG']."""
+    out = []
+    for tok in structure.split():
+        m = re.fullmatch(r"\(([ACGT]+)\)(\d+)", tok)
+        out += [m[1]] * int(m[2]) if m else [tok]
+    return out
+
+
 def smoke(tralala, work, pack_path, build, fa):
     pack = json.loads(Path(pack_path).read_text())
     blk = pack["builds"][build]
-    (unit,) = pack["units"].values()
+    units, ra = pack["units"], blk["reference_allele"]
+    pure = ra.get("tiles_cleanly", True)  # an interrupted pure_str reference cannot be a chain
+    ref_chain = chain_of(ra["structure"])
+    copy1 = ("chain = { body = [" + ", ".join(f'"{u}"' for u in ref_chain) + "] }") if pure else \
+        f"lengths = {{ body = {ra['copies']} }}"
     d = work / pack["id"] / build
     d.mkdir(parents=True, exist_ok=True)
     cfg = d / "run.toml"
     cfg.write_text(RUN.format(out=d / "out", build=build, fasta=fa.path.resolve(), pack=Path(pack_path).resolve(),
-                              flank=FLANK, copies=blk["reference_allele"]["copies"]))
+                              flank=FLANK, copy1=copy1))
     r = subprocess.run([tralala, "simulate", str(cfg), "--adapters", str(ROOT / "adapters"), "--force"],
                        capture_output=True, text=True)
     if r.returncode:
@@ -79,16 +95,13 @@ def smoke(tralala, work, pack_path, build, fa):
     s, e, c = blk["start0"], blk["end"], blk["chrom"]
     f5, body, f3 = fa.fetch(c, s - FLANK, s), fa.fetch(c, s, e), fa.fetch(c, e, e + FLANK)
     errs = [] if sorted(t["copy"] for t in truth) == [1, 2] else [f"truth.json copies {[t['copy'] for t in truth]}"]
-    pure = blk["reference_allele"].get("tiles_cleanly", True)  # an interrupted reference cannot match a pure chain
     for t in truth:
-        n = t["segments"][0]["units"]
-        if t["copy"] == 1 and n != blk["reference_allele"]["copies"]:
-            errs.append(f"copy 1 has {n} units, not the reference copies")
-        if t["copy"] == 1 and pure and seqs[t["haplotype"]] != f5 + body + f3:
-            errs.append("copy 1 differs from the reference interval")
-        if seqs[t["haplotype"]] != f5 + unit * n + f3:
-            errs.append(f"copy {t['copy']} is not flank + {unit}x{n} + flank")
-    ref = "copy 1 = reference" if pure else f"interrupted reference {blk['reference_allele']['structure']}: copy 1 not compared"
+        chain = t["segments"][0]["chain"]
+        if t["copy"] == 1 and pure and (chain != ref_chain or seqs[t["haplotype"]] != f5 + body + f3):
+            errs.append("copy 1 (explicit reference chain) differs from the reference interval")
+        if seqs[t["haplotype"]] != f5 + "".join(units[u] for u in chain) + f3:
+            errs.append(f"copy {t['copy']} is not flank + its truth chain + flank")
+    ref = "copy 1 = reference" if pure else f"interrupted reference {ra['structure']}: copy 1 not compared"
     return "; ".join(errs) or f"ok ({ref}; copy 2: {truth[-1]['segments'][0]['units']} units)"
 
 

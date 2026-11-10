@@ -842,7 +842,8 @@
   "benign_max": {
    "confirmed_by": [
     {
-     "id": "PMID:37864208"
+     "id": "PMID:37864208",
+     "source": "PubMed"
     },
     {
      "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
@@ -889,7 +890,8 @@
      "url": "https://api.stripy.org/locus/RILPL1"
     },
     {
-     "id": "PMID:35148830"
+     "id": "PMID:35148830",
+     "source": "PubMed"
     }
    ],
    "provenance": {

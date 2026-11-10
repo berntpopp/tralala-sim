@@ -4,3 +4,4 @@
 junit.xml
 .planning/research/tools/.cache/
 .claude/
+__pycache__/
