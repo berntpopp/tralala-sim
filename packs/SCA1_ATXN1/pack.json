@@ -31,7 +31,6 @@
   },
   {
    "id": "pure_mutable_normal",
-   "label": "benign",
    "segments": [
     {
      "chain": {
@@ -142,6 +141,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    }
@@ -177,7 +180,15 @@
     "source": "tralala curation"
    },
    {
+    "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
     "source": "tralala build_pack"
    }
   ],
