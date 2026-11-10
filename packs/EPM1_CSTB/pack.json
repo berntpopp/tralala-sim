@@ -1,0 +1,723 @@
+{
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus EPM1_CSTB at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr21",
+   "end": 45196360,
+   "reference_allele": {
+    "copies": 3,
+    "normal": true,
+    "structure": "(CGCGGGGCGGGG)3"
+   },
+   "start0": 45196324
+  },
+  "hg38": {
+   "chrom": "chr21",
+   "end": 43776479,
+   "reference_allele": {
+    "copies": 3,
+    "normal": true,
+    "structure": "(CGCGGGGCGGGG)3"
+   },
+   "start0": 43776443
+  },
+  "t2t": {
+   "chrom": "chr21",
+   "end": 42132091,
+   "reference_allele": {
+    "copies": 3,
+    "normal": true,
+    "structure": "(CGCGGGGCGGGG)3"
+   },
+   "start0": 42132055
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "number of 12-mer copies",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AR",
+   "mondo": "MONDO:0009698",
+   "name": "Progressive Myoclonic Epilepsy Type 1 (EPM1), a.k.a. Unverricht-Lundborg Disease (ULD)",
+   "omim": "254800"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "EPM1_CSTB",
+ "identity": {
+  "gene": "CSTB",
+  "hgnc_id": "HGNC:2482",
+  "mane_select": "ENST00000291568.7",
+  "refseq_select": "NM_000100.4",
+  "strand": "-"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg19": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "CGCGGGGCGGGG x3 (36 bp)",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr21;start=45196324;end=45196360"
+   },
+   {
+    "field": "coordinates.hg19",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "STRchive start0 45196323 (and STRipy 1-based 45196324) includes one extra flanking plus-strand G; pure 3x12 span starts one base later. Phasing alternative GCGCGGGGCGGG x3 + G is equally valid.",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr21:45196323-45196360 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr21;start=45196324;end=45196360"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed (CGCGGGGCGGGG)3 in reference orientation; copies = units of ['body']",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr21;start=45196324;end=45196360"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "draft copies 3",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "CGCGGGGCGGGG x3 (36 bp)",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr21;start=43776443;end=43776479"
+   },
+   {
+    "field": "coordinates.hg38",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "STRchive start0 43776442 (and STRipy 1-based 43776443) includes one extra flanking plus-strand G; pure 3x12 span starts one base later. Phasing alternative GCGCGGGGCGGG x3 + G is equally valid.",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr21:43776442-43776479 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr21;start=43776443;end=43776479"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed (CGCGGGGCGGGG)3 in reference orientation; copies = units of ['body']",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr21;start=43776443;end=43776479"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "draft copies 3",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "CGCGGGGCGGGG x3 (36 bp)",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr21;start=42132055;end=42132091"
+   },
+   {
+    "field": "coordinates.t2t",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "STRchive start0 42132054 (and STRipy 1-based 42132055) includes one extra flanking plus-strand G; pure 3x12 span starts one base later. Phasing alternative GCGCGGGGCGGG x3 + G is equally valid.",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr21:42132054-42132091 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr21;start=42132055;end=42132091"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed (CGCGGGGCGGGG)3 in reference orientation; copies = units of ['body']",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr21;start=42132055;end=42132091"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "note": "draft copies 3",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr21 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "id": "NBK1142",
+    "source": "GeneReviews"
+   },
+   {
+    "note": "reference copies count the units of ['body']",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "PMID:9126745",
+    "source": "PubMed"
+   }
+  ],
+  "/diseases/0/mondo": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "id": "MONDO:0009698",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_resolve_disease"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0009698",
+    "mondo_version": "releases/2026-10-06",
+    "request_id": "a1e21467fc84",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   }
+  ],
+  "/diseases/0/omim": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0009698",
+    "mondo_version": "releases/2026-10-06",
+    "note": "OMIM:254800 exactMatch xref of MONDO:0009698",
+    "request_id": "a1e21467fc84",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:2482",
+    "request_id": "50ca7bbb4cc8",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:2482",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:2482",
+    "request_id": "50ca7bbb4cc8",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "id": "HGNC:2482",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "id": "HGNC:2482",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   }
+  ],
+  "/ranges/bands/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1142",
+    "source": "GeneReviews"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1142",
+    "source": "GeneReviews"
+   }
+  ],
+  "/ranges/bands/1": [
+   {
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/bands/2": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1142",
+    "source": "GeneReviews"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "open-ended; reported pathogenic_max 125",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "STRchive evidence level Definitive",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1142:0033",
+    "note": "normal 2-3, uncertain 12-17, full penetrance >= 30",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "segments the count convention counts",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AR -> biallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EPM1_CSTB"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "PMID:9126745",
+    "source": "PubMed"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/EPM1_CSTB.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1142:0033",
+    "note": "normal 2-3, uncertain 12-17, full penetrance >= 30",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (CGCGGGGCGGGG)3; hg38 (CGCGGGGCGGGG)3; t2t (CGCGGGGCGGGG)3",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr21;start=45196324;end=45196360"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr21;start=43776443;end=43776479"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr21;start=42132055;end=42132091"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1142:0033",
+    "note": "normal 2-3, uncertain 12-17, full penetrance >= 30",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1142:0033",
+    "note": "normal 2-3, uncertain 12-17, full penetrance >= 30",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "reference orientation; the units of the reference parses",
+    "source": "tralala build_pack"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 3,
+    "min": 2
+   },
+   {
+    "label": "uncertain",
+    "max": 29,
+    "min": 4
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 30
+   }
+  ],
+  "counted_segments": [
+   "body"
+  ],
+  "zygosity_rule": "biallelic"
+ },
+ "repeat_class": "vntr",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "CGCGGGGCGGGG"
+    ],
+    "start": {
+     "CGCGGGGCGGGG": 1.0
+    },
+    "transitions": {
+     "CGCGGGGCGGGG": {
+      "CGCGGGGCGGGG": 1.0
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "empirical",
+    "pmf": {
+     "2": 0.32,
+     "3": 0.68
+    }
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "CGCGGGGCGGGG": "CGCGGGGCGGGG"
+ },
+ "version": "0.1.0"
+}

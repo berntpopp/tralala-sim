@@ -418,12 +418,18 @@
     {
       "path": "length_model.pathogenic_min",
       "action": "override",
-      "value": 8,
-      "reason": "Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold",
+      "value": 5,
+      "reason": "GeneReviews is the authority for bands: 5-16 octarepeats; Brennecke 2021 (>= 8) kept in provenance only (earlier curation: Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold)",
       "provenance": [
         {
           "source": "PubMed",
           "id": "PMID:34578375"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1229:0040",
+          "note": "normal alleles: one nonapeptide + four octapeptide repeats; an additional 1-12 repeats cause genetic prion disease"
         }
       ]
     },
@@ -788,6 +794,43 @@
           "source": "STRchive",
           "file": "data/catalogs/",
           "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.segments",
+      "action": "add",
+      "value": [
+        {
+          "id": "r1",
+          "kind": "fixed",
+          "sequence": "CCTCAGGGCGGTGGTGGCTGGGGGCAG",
+          "counted": false
+        },
+        {
+          "id": "body",
+          "kind": "repeat",
+          "units": {
+            "R2": "CCTCATGGTGGTGGCTGGGGGCAG",
+            "R2a": "CCTCATGGTGGTGGCTGGGGACAG",
+            "R2c": "CCTCATGGCGGTGGCTGGGGGCAG",
+            "R3": "CCCCATGGTGGTGGCTGGGGACAG",
+            "R3g": "CCCCATGGTGGTGGCTGGGGGCAG"
+          },
+          "length": {
+            "dist": "from_total_length"
+          }
+        },
+        {
+          "id": "r4",
+          "kind": "fixed",
+          "sequence": "CCTCATGGTGGTGGCTGGGGTCAA"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "draft motifs.unit_alphabet R1-R4 (plus strand = reference): fixed R1 nonapeptide (not counted), octarepeat body, fixed R4 (counted); the draft's hand-estimated insertion transitions are not used"
         }
       ]
     }

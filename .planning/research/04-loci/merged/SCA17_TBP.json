@@ -2282,6 +2282,87 @@
     "CAG"
    ]
   },
+  "segment_classes": {
+   "provenance": [
+    {
+     "id": "NBK1438:0002",
+     "note": "the CAA CAG CAA block is present in stably transmitted alleles and absent in unstable families; no frequency: weight 0, no label (the bands classify)",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": {
+    "mid_lost": {
+     "segments": [
+      {
+       "id": "mid",
+       "kind": "fixed",
+       "sequence": ""
+      }
+     ]
+    }
+   }
+  },
+  "segments": {
+   "provenance": [
+    {
+     "note": "draft motifs.grammar (CAG)3 (CAA)3 (CAG)x CAA CAG CAA (CAG)y CAA CAG; fixed blocks count their triplets (unit_bp 3): the whole CAG/CAA tract is counted (GeneReviews NBK1438 convention)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1438:0001",
+     "note": "total CAG + CAA triplets of the polyQ tract",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "id": "s1",
+     "kind": "fixed",
+     "sequence": "CAGCAGCAG",
+     "unit_bp": 3
+    },
+    {
+     "id": "s2",
+     "kind": "fixed",
+     "sequence": "CAACAACAA",
+     "unit_bp": 3
+    },
+    {
+     "id": "x",
+     "kind": "repeat",
+     "length": {
+      "dist": "reference"
+     },
+     "units": [
+      "CAG"
+     ]
+    },
+    {
+     "id": "mid",
+     "kind": "fixed",
+     "sequence": "CAACAGCAA",
+     "unit_bp": 3
+    },
+    {
+     "id": "y",
+     "kind": "repeat",
+     "length": {
+      "dist": "from_total_length"
+     },
+     "units": [
+      "CAG"
+     ]
+    },
+    {
+     "id": "tail",
+     "kind": "fixed",
+     "sequence": "CAACAG",
+     "unit_bp": 3
+    }
+   ]
+  },
   "unit_alphabet": {
    "provenance": [
     {

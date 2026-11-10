@@ -9,15 +9,15 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | ALS_NIPA1 | NIPA1 | CGG | interrupted_str | AD | 11 | chr15:22786677-22786701 | 8/8/8 | [ALS_NIPA1.md](ALS_NIPA1.md) |
 | BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 15 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
 | CANVAS_RFC1 | RFC1 | AAAAG | motif_replacement | AR | 250 | chr4:39348424-39348479 | 11/11/11 | [RFC1.md](RFC1.md) |
-| CCD_RUNX2 | RUNX2 | GCN | complex | AD | 20 | chr6:45422750-45422801 | 17/17/17 | [CCD_RUNX2.md](CCD_RUNX2.md) |
+| CCD_RUNX2 | RUNX2 | GCN | complex | AD | 20 | chr6:45422678-45422801 | 17/17/17 | [CCD_RUNX2.md](CCD_RUNX2.md) |
 | CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 24 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
 | CHNG3_MIR7-2 | MIR7-2 | TTTG | interrupted_str | AD | 3 | chr15:88569433-88569452 | 4/4/4 | [CHNG3_MIR7-2.md](CHNG3_MIR7-2.md) |
-| CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 8 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
+| CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 5 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
 | CPEO_POLG | POLG | CTG | interrupted_str |  |  | chr15:89333589-89333628 | 10/10/10 | [CPEO_POLG.md](CPEO_POLG.md) |
 | CPUM_TYMS | TYMS | GATGGT | interrupted_str | AR | 210 | chr18:666891-667632 | 123.5/123.5/111.7 | [CPUM_TYMS.md](CPUM_TYMS.md) |
-| DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 72 | chr16:17470907-17470922 | 5/5/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
+| DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 72 | chr16:17470907-17470922 | 16/16/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
 | DM1_DMPK | DMPK | CAG | interrupted_str | AD | 50 | chr19:45770204-45770264 | 20/20/5 | [DM1_DMPK.md](DM1_DMPK.md) |
-| DM2_CNBP | CNBP | CAGG | complex | AD | 75 | chr3:129172576-129172656 | 17/17/16 | [DM2_CNBP.md](DM2_CNBP.md) |
+| DM2_CNBP | CNBP | CAGG | complex | AD | 75 | chr3:129172576-129172732 | 20/20/18 | [DM2_CNBP.md](DM2_CNBP.md) |
 | DMD_DMD | DMD | TTC | pure_str | XR | 59 | chrX:31284557-31284605 | 16/16/22 | [DMD_DMD.md](DMD_DMD.md) |
 | DRPLA_ATN1 | ATN1 | CAG | interrupted_str | AD | 48 | chr12:6936716-6936773 | 19/19/12 | [DRPLA_ATN1.md](DRPLA_ATN1.md) |
 | EDM1-PSACH_COMP | COMP | GTC | pure_str | AD | 6 | chr19:18786034-18786049 | 5/5/5 | [EDM1-PSACH_COMP.md](EDM1-PSACH_COMP.md) |
@@ -79,7 +79,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | SCA51_THAP11 | THAP11 | CAG | interrupted_str | AD | 45 | chr16:67842863-67842950 | 29/29/29 | [SCA51_THAP11.md](SCA51_THAP11.md) |
 | SCA6_CACNA1A | CACNA1A | CTG | pure_str | AD | 21 | chr19:13207858-13207897 | 13/13/13 | [SCA6_CACNA1A.md](SCA6_CACNA1A.md) |
 | SCA7_ATXN7 | ATXN7 | CAG | pure_str | AD | 37 | chr3:63912685-63912715 | 10/10/10 | [SCA7_ATXN7.md](SCA7_ATXN7.md) |
-| SCA8_ATXN8OS | ATXN8OS | CTG | complex | AD | 71 | chr13:70139383-70139428 | 15/15/9 | [SCA8_ATXN8OS.md](SCA8_ATXN8OS.md) |
+| SCA8_ATXN8OS | ATXN8OS | CTG | complex | AD | 71 | chr13:70139353-70139428 | 25/25/18 | [SCA8_ATXN8OS.md](SCA8_ATXN8OS.md) |
 | SCA_EP400 | EP400 | CAG | interrupted_str | AD | 71 | chr12:132062524-132062611 | 29/29/30 | [SCA_EP400.md](SCA_EP400.md) |
 | SPD1_HOXD13 | HOXD13 | GCN | interrupted_str | AD | 22 | chr2:176093058-176093103 | 15/15/15 | [SPD1_HOXD13.md](SPD1_HOXD13.md) |
 | TOF_TBX1 | TBX1 | GCN | interrupted_str | AD | 25 | chr22:19766762-19766807 | 15/15/15 | [TOF_TBX1.md](TOF_TBX1.md) |

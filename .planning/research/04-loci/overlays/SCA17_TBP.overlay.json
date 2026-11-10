@@ -520,6 +520,91 @@
      "id": "NBK1438:diagnosis"
     }
    ]
+  },
+  {
+   "path": "motifs.segments",
+   "action": "add",
+   "value": [
+    {
+     "id": "s1",
+     "kind": "fixed",
+     "sequence": "CAGCAGCAG",
+     "unit_bp": 3
+    },
+    {
+     "id": "s2",
+     "kind": "fixed",
+     "sequence": "CAACAACAA",
+     "unit_bp": 3
+    },
+    {
+     "id": "x",
+     "kind": "repeat",
+     "units": [
+      "CAG"
+     ],
+     "length": {
+      "dist": "reference"
+     }
+    },
+    {
+     "id": "mid",
+     "kind": "fixed",
+     "sequence": "CAACAGCAA",
+     "unit_bp": 3
+    },
+    {
+     "id": "y",
+     "kind": "repeat",
+     "units": [
+      "CAG"
+     ],
+     "length": {
+      "dist": "from_total_length"
+     }
+    },
+    {
+     "id": "tail",
+     "kind": "fixed",
+     "sequence": "CAACAG",
+     "unit_bp": 3
+    }
+   ],
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "draft motifs.grammar (CAG)3 (CAA)3 (CAG)x CAA CAG CAA (CAG)y CAA CAG; fixed blocks count their triplets (unit_bp 3): the whole CAG/CAA tract is counted (GeneReviews NBK1438 convention)"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1438:0001",
+     "note": "total CAG + CAA triplets of the polyQ tract"
+    }
+   ]
+  },
+  {
+   "path": "motifs.segment_classes",
+   "action": "add",
+   "value": {
+    "mid_lost": {
+     "segments": [
+      {
+       "id": "mid",
+       "kind": "fixed",
+       "sequence": ""
+      }
+     ]
+    }
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1438:0002",
+     "note": "the CAA CAG CAA block is present in stably transmitted alleles and absent in unstable families; no frequency: weight 0, no label (the bands classify)"
+    }
+   ]
   }
  ],
  "conflicts": [

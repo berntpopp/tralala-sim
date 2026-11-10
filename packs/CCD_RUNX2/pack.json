@@ -1,0 +1,868 @@
+{
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus CCD_RUNX2 at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr6",
+   "end": 45390538,
+   "reference_allele": {
+    "copies": 17,
+    "normal": true,
+    "structure": "CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA"
+   },
+   "start0": 45390415
+  },
+  "hg38": {
+   "chrom": "chr6",
+   "end": 45422801,
+   "reference_allele": {
+    "copies": 17,
+    "normal": true,
+    "structure": "CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA"
+   },
+   "start0": 45422678
+  },
+  "t2t": {
+   "chrom": "chr6",
+   "end": 45257618,
+   "reference_allele": {
+    "copies": 17,
+    "normal": true,
+    "structure": "CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA"
+   },
+   "start0": 45257495
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "all units of segments ['polyA']",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0007340",
+   "name": "Cleidocranial dysplasia",
+   "omim": "119600"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "CCD_RUNX2",
+ "identity": {
+  "gene": "RUNX2",
+  "hgnc_id": "HGNC:10472",
+  "mane_select": "ENST00000647337.2",
+  "refseq_select": "NM_001024630.4",
+  "region_type": "coding_exon",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg19": [
+   {
+    "note": "(CAG/CAA)23 GAG (GCN)17",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "field": "coordinates.hg19",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "STRchive interval covers the polyA (GCN)17 only; extended 5' over the adjacent (CAG/CAA)23 polyQ tract and the GAG spacer so both coding tracts are ordered segments (draft motifs.grammar coords0; hg19 offsets verified here; the draft T2T polyQ start 45257497 is 2 bp late, the sequence starts CAA at 45257495)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr6:45390487-45390538 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA in reference orientation; copies = units of ['polyA']",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "draft copies 17",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "note": "(CAG/CAA)23 GAG (GCN)17",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "field": "coordinates.hg38",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "STRchive interval covers the polyA (GCN)17 only; extended 5' over the adjacent (CAG/CAA)23 polyQ tract and the GAG spacer so both coding tracts are ordered segments (draft motifs.grammar coords0; hg19 offsets verified here; the draft T2T polyQ start 45257497 is 2 bp late, the sequence starts CAA at 45257495)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr6:45422750-45422801 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA in reference orientation; copies = units of ['polyA']",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "draft copies 17",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "note": "(CAG/CAA)23 GAG (GCN)17",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "field": "coordinates.t2t",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "STRchive interval covers the polyA (GCN)17 only; extended 5' over the adjacent (CAG/CAA)23 polyQ tract and the GAG spacer so both coding tracts are ordered segments (draft motifs.grammar coords0; hg19 offsets verified here; the draft T2T polyQ start 45257497 is 2 bp late, the sequence starts CAA at 45257495)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr6:45257567-45257618 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6 | GAG | (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA in reference orientation; copies = units of ['polyA']",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "note": "draft copies 17",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr6 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "reference copies count the units of ['polyA']",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   }
+  ],
+  "/diseases/0/mondo": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "id": "OMIM xref",
+    "note": "releases/2026-10-06",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_resolve_disease"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0007340",
+    "mondo_version": "releases/2026-10-06",
+    "request_id": "95745cef7949",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   }
+  ],
+  "/diseases/0/omim": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0007340",
+    "mondo_version": "releases/2026-10-06",
+    "note": "OMIM:119600 exactMatch xref of MONDO:0007340",
+    "request_id": "95745cef7949",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:10472",
+    "request_id": "9c9a29bcab8d",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:10472",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:10472",
+    "request_id": "9c9a29bcab8d",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "id": "HGNC:10472",
+    "note": "via call_tool",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "id": "HGNC:10472",
+    "note": "via call_tool",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references"
+   }
+  ],
+  "/identity/region_type": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "note": "mapped from location_in_gene 'Coding Exon 3'",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "Ala run found only in this strand's frame",
+    "source": "inferred"
+   }
+  ],
+  "/ranges/bands/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "note": "cross-check only",
+    "source": "STRipy",
+    "url": "https://api.stripy.org/locus/RUNX2"
+   }
+  ],
+  "/ranges/bands/1": [
+   {
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/bands/2": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "note": "cross-check only",
+    "source": "STRipy",
+    "url": "https://api.stripy.org/locus/RUNX2"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   },
+   {
+    "note": "open-ended; reported pathogenic_max 27",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "STRchive evidence level Definitive",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "segments the count convention counts",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AD -> monoallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCD_RUNX2"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/CCD_RUNX2.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6; hg38 CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6; t2t CAA (CAG)3 CAA (CAG)4 CAA (CAG)6 CAA (CAG)6",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "ponytail: uniform over the reference alleles' copies (no population data, issue #10): [23, 23, 23]",
+    "source": "tralala design"
+   }
+  ],
+  "/segments/1": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "identical in every build",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   }
+  ],
+  "/segments/2": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA; hg38 (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA; t2t (GCG)4 GCT (GCG)5 GCT (GCG)3 GCA GCT GCA",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   }
+  ],
+  "/segments/2/length": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "ponytail: polyA takes the normal band 4-17 minus the other counted segments: uniform 4-17 (placeholder, issue #10; the engine has no total-length constraint across segments); at least 2 units (chain)",
+    "source": "tralala design"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "note": "plus-strand gene: polyQ (CAG/CAA) | GAG (Glu) | polyA (GCN); only the polyA codons are counted (the bands count alanines); GCN codon alphabet as in batch 3",
+    "source": "tralala curation"
+   },
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=45390415;end=45390538"
+   },
+   {
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=45422678;end=45422801"
+   },
+   {
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
+   },
+   {
+    "note": "reference orientation; the units of the reference parses",
+    "source": "tralala build_pack"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 17,
+    "min": 4
+   },
+   {
+    "label": "uncertain",
+    "max": 19,
+    "min": 18
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 20
+   }
+  ],
+  "counted_segments": [
+   "polyA"
+  ],
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "complex",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "CAG"
+    ],
+    "start": {
+     "CAA": 1.0
+    },
+    "transitions": {
+     "CAA": {
+      "CAG": 1.0
+     },
+     "CAG": {
+      "CAA": 0.16666666666666666,
+      "CAG": 0.8333333333333334
+     }
+    }
+   },
+   "id": "polyQ",
+   "kind": "repeat",
+   "length": {
+    "kind": "fixed",
+    "value": 23
+   }
+  },
+  {
+   "id": "spacer",
+   "kind": "fixed",
+   "sequence": "GAG"
+  },
+  {
+   "chain": {
+    "end_states": [
+     "GCA"
+    ],
+    "start": {
+     "GCG": 1.0
+    },
+    "transitions": {
+     "GCA": {
+      "GCT": 1.0
+     },
+     "GCG": {
+      "GCA": 0.08333333333333333,
+      "GCG": 0.75,
+      "GCT": 0.16666666666666666
+     },
+     "GCT": {
+      "GCA": 0.3333333333333333,
+      "GCG": 0.6666666666666666
+     }
+    }
+   },
+   "id": "polyA",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 17,
+    "min": 4
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "CAA": "CAA",
+  "CAG": "CAG",
+  "GCA": "GCA",
+  "GCG": "GCG",
+  "GCT": "GCT"
+ },
+ "version": "0.1.0"
+}

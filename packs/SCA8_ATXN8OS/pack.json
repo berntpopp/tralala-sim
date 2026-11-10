@@ -1,0 +1,796 @@
+{
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus SCA8_ATXN8OS at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr13",
+   "end": 70713560,
+   "reference_allele": {
+    "copies": 25,
+    "normal": true,
+    "structure": "(CTA)10 | (CTG)15"
+   },
+   "start0": 70713485
+  },
+  "hg38": {
+   "chrom": "chr13",
+   "end": 70139428,
+   "reference_allele": {
+    "copies": 25,
+    "normal": true,
+    "structure": "(CTA)10 | (CTG)15"
+   },
+   "start0": 70139353
+  },
+  "t2t": {
+   "chrom": "chr13",
+   "end": 69361270,
+   "reference_allele": {
+    "copies": 18,
+    "normal": true,
+    "structure": "(CTA)9 | (CTG)9"
+   },
+   "start0": 69361216
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "combined (CTA)n + (CTG)n repeat count (GeneReviews NBK1268); STRchive interval spans the CTG tract only",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0012116",
+   "name": "Spinocerebellar ataxia type 8",
+   "omim": "608768"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "SCA8_ATXN8OS",
+ "identity": {
+  "gene": "ATXN8OS",
+  "hgnc_id": "HGNC:10561",
+  "mane_select": "ENST00000424524.3",
+  "refseq_select": "NR_185841.1",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg19": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "(CTG)15; seed end included 1 bp (C) of the 3' flank",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713515;end=70713560"
+   },
+   {
+    "note": "hg19 chr13:70713515-70713560",
+    "source": "STRipy",
+    "url": "https://api.stripy.org/locus/ATXN8OS"
+   },
+   {
+    "note": "(CTA)n (CTG)n",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560"
+   },
+   {
+    "field": "coordinates.hg19",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg19 end 70713560.)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr13:70713515-70713561 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed (CTA)10 | (CTG)15 in reference orientation; copies = units of ['cta', 'ctg']",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "draft copies 25",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "(CTG)15, preceded by (CTA)10 outside interval",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139383;end=70139428"
+   },
+   {
+    "note": "hg38 chr13:70139383-70139428",
+    "source": "STRipy",
+    "url": "https://api.stripy.org/locus/ATXN8OS"
+   },
+   {
+    "note": "(CTA)n (CTG)n",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428"
+   },
+   {
+    "field": "coordinates.hg38",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg38 end 70139428.)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr13:70139383-70139429 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed (CTA)10 | (CTG)15 in reference orientation; copies = units of ['cta', 'ctg']",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "draft copies 25",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "note": "(CTA)n (CTG)n",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270"
+   },
+   {
+    "field": "coordinates.t2t",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build)",
+    "source": "tralala curation"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "note": "replaced value",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr13:69361243-69361270 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed (CTA)9 | (CTG)9 in reference orientation; copies = units of ['cta', 'ctg']",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "note": "draft copies 18",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr13 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "id": "NBK1268:0036",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1268:0035",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "reference copies count the units of ['cta', 'ctg']",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/diseases/0/mondo": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0012116",
+    "mondo_version": "releases/2026-10-06",
+    "request_id": "0b0931110c82",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/diseases/0/omim": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0012116",
+    "mondo_version": "releases/2026-10-06",
+    "note": "OMIM:608768 exactMatch xref of MONDO:0012116",
+    "request_id": "0b0931110c82",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:10561",
+    "request_id": "3cf6c9fa3c4e",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:10561",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:10561",
+    "request_id": "3cf6c9fa3c4e",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "id": "HGNC:10561",
+    "note": "mane_select",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references (call_tool)"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "id": "HGNC:10561",
+    "note": "mane_select",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_get_gene_cross_references (call_tool)"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/ranges/bands/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1268:0037",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   }
+  ],
+  "/ranges/bands/1": [
+   {
+    "id": "NBK1268:0037",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/ranges/bands/2": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1268:0037",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "NBK1268:0037",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "open-ended; reported pathogenic_max 1300",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "STRchive evidence level Definitive",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "segments the count convention counts",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AD -> monoallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (CTA)10; hg38 (CTA)10; t2t (CTA)9",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   }
+  ],
+  "/segments/1": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "fitted from hg19 (CTG)15; hg38 (CTG)15; t2t (CTG)9",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270"
+   }
+  ],
+  "/segments/1/length": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "ponytail: ctg takes the normal band 15-50 minus the other counted segments: uniform 14-29 (placeholder, issue #10; the engine has no total-length constraint across segments)",
+    "source": "tralala design"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1268",
+    "note": "combined CTA + CTG count",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "reference orientation; the units of the reference parses",
+    "source": "tralala build_pack"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 50,
+    "min": 15
+   },
+   {
+    "label": "intermediate",
+    "max": 70,
+    "min": 51
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 71
+   }
+  ],
+  "counted_segments": [
+   "cta",
+   "ctg"
+  ],
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "complex",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "CTA"
+    ],
+    "start": {
+     "CTA": 1.0
+    },
+    "transitions": {
+     "CTA": {
+      "CTA": 1.0
+     }
+    }
+   },
+   "id": "cta",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 21,
+    "min": 1
+   }
+  },
+  {
+   "chain": {
+    "end_states": [
+     "CTG"
+    ],
+    "start": {
+     "CTG": 1.0
+    },
+    "transitions": {
+     "CTG": {
+      "CTG": 1.0
+     }
+    }
+   },
+   "id": "ctg",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 29,
+    "min": 14
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "CTA": "CTA",
+  "CTG": "CTG"
+ },
+ "version": "0.1.0"
+}

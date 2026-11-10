@@ -685,6 +685,38 @@
           "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
         }
       ]
+    },
+    {
+      "path": "motifs.segments",
+      "action": "add",
+      "value": [
+        {
+          "id": "body",
+          "kind": "repeat",
+          "units": [
+            "CGCGGGGCGGGG"
+          ],
+          "length": {
+            "dist": "empirical",
+            "pmf": {
+              "2": 0.32,
+              "3": 0.68
+            }
+          }
+        }
+      ],
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1142:0033",
+          "note": "normal 2-3, uncertain 12-17, full penetrance >= 30"
+        }
+      ]
     }
   ],
   "conflicts": [

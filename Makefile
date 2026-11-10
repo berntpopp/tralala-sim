@@ -67,7 +67,10 @@ POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II
 # Not built: aFTLD-U_GOLGA8A (no inheritance or disease id), FAME2_STARD7, FAME4_YEATS2, FAME7_RAPGEF2 and
 # SCA31_BEAN1 (no buildable allele class: block sizes or insertion sequence unreported, #13).
 MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME3_MARCHF6 FAME8_RAI1 SCA27B_FGF14 SCA37_DAB1
-GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA) $(MOTIF_REPLACEMENT)
+# Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
+# Not built: EPM_CSNK1E and OPDM_TBC1D7 (#14), XDP_TAF1 (#13), MODY8_CEL (#15), MRUPAV_PLIN4 (#16), CPUM_TYMS (no MONDO/OMIM).
+SEGMENTED := CCD_RUNX2 CJD_PRNP DBQD2_XYLT1 DM2_CNBP EPM1_CSTB RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
+GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA) $(MOTIF_REPLACEMENT) $(SEGMENTED)
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
 need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
 

@@ -1373,6 +1373,78 @@
     "CCTCGCTGTGCCGCTGCCGA"
    ]
   },
+  "segment_classes": {
+   "provenance": [
+    {
+     "note": "draft motifs.structure.pathogenic_pattern A C{12,13} A B (Favaro 2014 via STRipy); no frequency: weight 0",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "c_expanded": {
+     "label": "pathogenic",
+     "segments": [
+      {
+       "id": "body",
+       "kind": "repeat",
+       "length": {
+        "dist": "uniform",
+        "max": 13,
+        "min": 12
+       },
+       "units": [
+        "C"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "segments": {
+   "provenance": [
+    {
+     "note": "minus-strand gene: gene-orientation prefix A, body, suffix A B (draft motifs.structure) in reference orientation (reverse order, units reverse-complemented); ids name the gene-orientation parts",
+     "source": "tralala curation"
+    }
+   ],
+   "value": [
+    {
+     "id": "suffix",
+     "kind": "repeat",
+     "length": {
+      "dist": "fixed",
+      "value": 2
+     },
+     "units": {
+      "A": "CCTCGCTGTGCCGCTGCCGA",
+      "B": "CCTCGCTGCCGCTGCCGA"
+     }
+    },
+    {
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "dist": "from_total_length"
+     },
+     "units": {
+      "A": "CCTCGCTGTGCCGCTGCCGA",
+      "B": "CCTCGCTGCCGCTGCCGA",
+      "C": "CCTCGCTGCGCCGCTGCCGA"
+     }
+    },
+    {
+     "id": "prefix",
+     "kind": "repeat",
+     "length": {
+      "dist": "fixed",
+      "value": 1
+     },
+     "units": {
+      "A": "CCTCGCTGTGCCGCTGCCGA"
+     }
+    }
+   ]
+  },
   "structure": {
    "provenance": [
     {

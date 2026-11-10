@@ -12,7 +12,8 @@ error; nothing is written unless every requested locus builds. --check compares 
 Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
 reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py) and motif_replacement
 (batch 4: the reference allele plus allele classes, tools/pack_classes.py; interrupted_str loci with a
-curated class map get opt-in classes the same way, issue #54). Others stop with
+curated class map get opt-in classes the same way, issue #54), and any draft with a curated motifs.segments
+(batch 5, complex/vntr and counted fixed spacers: tools/pack_segments.py). Others stop with
 "class X not supported yet"; loci held back by maintainer decision are listed in EXCLUDED.
 MONDO policy: each draft OMIM phenotype is kept on its OMIM exactMatch MONDO term, unless MONDO marks
 that term obsoletion_candidate (then a reviewed exception in genefoundry-lookups.json "accepted", as GLS).
@@ -30,6 +31,7 @@ from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_ci
                         overlay_prov, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
 from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
+import pack_segments  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)"
@@ -82,7 +84,7 @@ FEATURES = {
     "purity_based_labelling": None, "somatic_mosaic_interruptions": None, "flank_haplotype_variation": None,
     "insertion_segment_grammar": "allele_classes/segments", "kb_scale_length_model": None,
     "paternal_instability": None, "linker_segment": None, "paralog_mappability": None,
-}
+} | pack_segments.FEATURES
 
 
 class Lookups:
@@ -428,7 +430,11 @@ def build_pack(oid, d, genomes, builds, lk):
         raise BuildError("not a tralala-locus-draft/1 for this id")
     if oid in EXCLUDED:
         raise BuildError(f"excluded from the catalogue: {EXCLUDED[oid]}")
+    if oid in pack_segments.STOPPED:
+        raise BuildError(f"not buildable yet: {pack_segments.STOPPED[oid]}")
     cls = d["model"]["class"]
+    if "segments" in d["motifs"]:
+        return segmented_pack(oid, d, cls, genomes, builds, lk)
     if cls not in ("pure_str", "interrupted_str", "motif_replacement"):
         raise BuildError(f"class {cls} not supported yet")
     motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
@@ -499,6 +505,17 @@ def build_pack(oid, d, genomes, builds, lk):
         "units": {u: u for u in sorted(used)}, "segments": segs, **({"allele_classes": classes} if classes else {}),
         "ranges": ranges, "provenance": P,
     }
+    return pack, features, info
+
+
+def segmented_pack(oid, d, cls, genomes, builds, lk):
+    """complex / vntr loci (and STRs with a counted fixed spacer) from motifs.segments: tools/pack_segments.py."""
+    features, info = engine_features(d), []
+    P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
+    ident = build_identity(d, oid, lk, P)
+    diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
+    bands, normal_band = build_bands(d, 3, refuted, level, P, info)
+    pack = pack_segments.build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, normal_band)
     return pack, features, info
 
 

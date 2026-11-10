@@ -1461,9 +1461,15 @@
     {
      "id": "PMID:34578375",
      "source": "PubMed"
+    },
+    {
+     "id": "NBK1229:0040",
+     "note": "normal alleles: one nonapeptide + four octapeptide repeats; an additional 1-12 repeats cause genetic prion disease",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     }
    ],
-   "reason": "Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold",
+   "reason": "GeneReviews is the authority for bands: 5-16 octarepeats; Brennecke 2021 (>= 8) kept in provenance only (earlier curation: Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold)",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1475,7 +1481,7 @@
     },
     "value": 5
    },
-   "value": 8
+   "value": 5
   },
   "uncertain": {
    "provenance": [
@@ -1746,6 +1752,41 @@
    },
    "value": [
     "GGTGGTGGCTGGGGGCAGCCTCAT"
+   ]
+  },
+  "segments": {
+   "provenance": [
+    {
+     "note": "draft motifs.unit_alphabet R1-R4 (plus strand = reference): fixed R1 nonapeptide (not counted), octarepeat body, fixed R4 (counted); the draft's hand-estimated insertion transitions are not used",
+     "source": "tralala curation"
+    }
+   ],
+   "value": [
+    {
+     "counted": false,
+     "id": "r1",
+     "kind": "fixed",
+     "sequence": "CCTCAGGGCGGTGGTGGCTGGGGGCAG"
+    },
+    {
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "dist": "from_total_length"
+     },
+     "units": {
+      "R2": "CCTCATGGTGGTGGCTGGGGGCAG",
+      "R2a": "CCTCATGGTGGTGGCTGGGGACAG",
+      "R2c": "CCTCATGGCGGTGGCTGGGGGCAG",
+      "R3": "CCCCATGGTGGTGGCTGGGGACAG",
+      "R3g": "CCCCATGGTGGTGGCTGGGGGCAG"
+     }
+    },
+    {
+     "id": "r4",
+     "kind": "fixed",
+     "sequence": "CCTCATGGTGGTGGCTGGGGTCAA"
+    }
    ]
   },
   "structure": {

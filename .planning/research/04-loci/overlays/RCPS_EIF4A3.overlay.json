@@ -679,6 +679,82 @@
           "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
         }
       ]
+    },
+    {
+      "path": "motifs.segments",
+      "action": "add",
+      "value": [
+        {
+          "id": "suffix",
+          "kind": "repeat",
+          "units": {
+            "A": "CCTCGCTGTGCCGCTGCCGA",
+            "B": "CCTCGCTGCCGCTGCCGA"
+          },
+          "length": {
+            "dist": "fixed",
+            "value": 2
+          }
+        },
+        {
+          "id": "body",
+          "kind": "repeat",
+          "units": {
+            "A": "CCTCGCTGTGCCGCTGCCGA",
+            "B": "CCTCGCTGCCGCTGCCGA",
+            "C": "CCTCGCTGCGCCGCTGCCGA"
+          },
+          "length": {
+            "dist": "from_total_length"
+          }
+        },
+        {
+          "id": "prefix",
+          "kind": "repeat",
+          "units": {
+            "A": "CCTCGCTGTGCCGCTGCCGA"
+          },
+          "length": {
+            "dist": "fixed",
+            "value": 1
+          }
+        }
+      ],
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "minus-strand gene: gene-orientation prefix A, body, suffix A B (draft motifs.structure) in reference orientation (reverse order, units reverse-complemented); ids name the gene-orientation parts"
+        }
+      ]
+    },
+    {
+      "path": "motifs.segment_classes",
+      "action": "add",
+      "value": {
+        "c_expanded": {
+          "label": "pathogenic",
+          "segments": [
+            {
+              "id": "body",
+              "kind": "repeat",
+              "units": [
+                "C"
+              ],
+              "length": {
+                "dist": "uniform",
+                "min": 12,
+                "max": 13
+              }
+            }
+          ]
+        }
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "draft motifs.structure.pathogenic_pattern A C{12,13} A B (Favaro 2014 via STRipy); no frequency: weight 0"
+        }
+      ]
     }
   ],
   "conflicts": [
