@@ -44,7 +44,7 @@ flank_bp = 10000               # overrides pack.flank_bp
   [[locus.haplotype]]          # optional somatic length distribution (needs lengths.<segment>)
   copy    = 1                  # (a second component of copy 1 would need fractions summing to 1)
   lengths = { vntr = 60 }      # the base length
-  somatic = { segment = "vntr", sd = 3.0, components = 20, shift = 1.0 }   # shift optional, default 0
+  somatic = { segment = "vntr", sd = 3.0, components = 20, shift = 1.0 }   # components 1..=1000; shift optional, default 0
 
   [[locus.haplotype]]
   copy = 2                     # fully sampled: length from the pack, no variant

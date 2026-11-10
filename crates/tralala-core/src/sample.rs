@@ -146,6 +146,9 @@ pub fn resolve(
     Ok(out)
 }
 
+/// Upper bound on `somatic.components`.
+const MAX_SOMATIC: u32 = 1000;
+
 /// Expand each `somatic` spec into `components` equal-fraction components of its copy, with
 /// lengths drawn from the stream `somatic/{copy}/{spec index}`; other specs pass through.
 fn expand_somatic(
@@ -160,9 +163,14 @@ fn expand_somatic(
             continue;
         };
         let bad = |m: String| config_err(format!("{}: copy {} somatic: {m}", pack.id, spec.copy));
-        if so.components == 0 || !(so.sd.is_finite() && so.sd >= 0.0) || !so.shift.is_finite() {
+        // Each component is a full simulated haplotype, so the count is capped.
+        let ok = (1..=MAX_SOMATIC).contains(&so.components)
+            && so.sd.is_finite()
+            && so.sd >= 0.0
+            && so.shift.is_finite();
+        if !ok {
             return Err(bad(format!(
-                "need components >= 1, finite sd >= 0 and finite shift, got {so:?}"
+                "need 1..={MAX_SOMATIC} components, finite sd >= 0 and finite shift, got {so:?}"
             )));
         }
         if spec.chain.contains_key(&so.segment) {
