@@ -137,5 +137,52 @@ class MotifReplacementBuilder(Genome):
                                 priors={"EUR": {"x": 0.1}}))
 
 
+REST = {"unit": "CTG", "length": {"dist": "from_total_length"}}
+ONE = {"unit": "TTG", "length": {"dist": "fixed", "value": 1}}
+NINE = {"unit": "CTG", "length": {"dist": "uniform", "min": 9, "max": 10}}
+
+
+class RemainingLength(unittest.TestCase):
+    base = {"kind": "uniform", "min": 5, "max": 30}
+
+    def test_rest_keeps_total_in_base(self):
+        segs, label, notes = pc.one_class("c", {"segments": [NINE, ONE, REST]}, "+", 0, 3, {"CTG", "TTG"}, "x",
+                                          self.base, banded=True)
+        self.assertEqual(segs[2]["length"], {"kind": "uniform", "min": 1, "max": 19})  # 11 + 19 = 30
+        self.assertIsNone(label)
+        self.assertTrue(any("remaining length" in n for n in notes))
+
+    def test_errors(self):
+        doc = {"CTG", "TTG"}
+        with self.assertRaisesRegex(pc.BuildError, "one such segment"):
+            pc.one_class("c", {"segments": [REST, ONE, REST]}, "+", 0, 3, doc, "x", self.base, True)
+        with self.assertRaisesRegex(pc.BuildError, "no room"):
+            pc.one_class("c", {"segments": [NINE, ONE, NINE, ONE, NINE, ONE, REST]}, "+", 0, 3, doc, "x",
+                         {"kind": "uniform", "min": 5, "max": 30}, True)
+        with self.assertRaisesRegex(pc.BuildError, "no length bands"):
+            pc.one_class("c", {"segments": [NINE]}, "+", 0, 3, doc, "x", self.base)
+
+
+class InterruptedClasses(Genome):
+    def test_pack(self):  # interrupted_str: bands stay, placeholders, counted segments, no label, conditional prior
+        d = copy.deepcopy(DRAFT)
+        d["model"] = {"class": "interrupted_str", "engine_features": []}
+        d["motifs"]["interruption_reference_orientation"] = f(["TTG"])
+        d["motifs"]["allele_classes"] = f({"pure": {"segments": [REST]},
+                                           "one": {"orientation": "reference", "segments": [NINE, ONE, REST]}})
+        d["motifs"]["class_priors"] = f({"long_range": {"one": 0.7}})
+        pack, _, _ = self.build(d)
+        self.assertEqual([(s["id"], s["kind"]) for s in pack["segments"]],
+                         [("body", "repeat"), ("body2", "fixed"), ("body3", "fixed")])
+        self.assertEqual(pack["ranges"]["counted_segments"], ["body", "body2", "body3"])
+        self.assertIn("bands", pack["ranges"])
+        self.assertEqual([(c["id"], c["weight"], "label" in c) for c in pack["allele_classes"]],
+                         [("one", 0, False), ("pure", 0, False)])
+        self.assertEqual(pack["allele_classes"][1]["segments"][0]["length"], {"kind": "uniform", "min": 5, "max": 30})
+        self.assertIn("length-conditional", str(pack["provenance"]["/allele_classes/0/weight"]))
+        d["motifs"]["allele_classes"] = f([{"class": "free text"}])  # free-text lists are not built
+        self.assertNotIn("allele_classes", self.build(d)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

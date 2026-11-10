@@ -1,4 +1,64 @@
 {
+ "allele_classes": [
+  {
+   "id": "pure",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CTG"
+      ],
+      "start": {
+       "CTG": 1.0
+      },
+      "transitions": {
+       "CTG": {
+        "CTG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 91,
+      "min": 39
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "pure_mutable_normal",
+   "label": "benign",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CTG"
+      ],
+      "start": {
+       "CTG": 1.0
+      },
+      "transitions": {
+       "CTG": {
+        "CTG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 38,
+      "min": 36
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus SCA1_ATXN1 at commit 84a798a3; re-structured by tralala"
  ],
@@ -35,7 +95,7 @@
   }
  },
  "chrom_class": "autosome",
- "count_convention": "Total triplets of the tract (CAG + CAT) from first to last CAG; pathogenicity of 36-44 additionally depends on presence of CAT (GeneReviews NBK1184:0002). Clinically the uninterrupted CAG stretch also matters",
+ "count_convention": "Total triplets of the tract (CAG + CAT) from first to last CAG; pathogenicity of 36-44 additionally depends on presence of CAT (GeneReviews NBK1184:0002). Clinically the uninterrupted CAG stretch also matters; allele classes replace ['body'] with their own units",
  "diseases": [
   {
    "association": "mendelian",
@@ -57,6 +117,76 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "NBK1184:0002",
+    "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1184:0040",
+    "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "note": "pure class upper bound 91",
+    "source": "STRchive"
+   },
+   {
+    "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1": [
+   {
+    "id": "NBK1184:0002",
+    "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1184:0040",
+    "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "note": "pure class upper bound 91",
+    "source": "STRchive"
+   },
+   {
+    "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
   "/builds/hg19": [
    {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

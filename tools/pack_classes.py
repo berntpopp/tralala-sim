@@ -8,7 +8,12 @@ the reference unit phase. Base segments 'body2'... are empty fixed placeholders.
 length_model.class_priors (one ancestry); otherwise 0 (only when requested). Classes the draft cannot
 support (no segments, placeholder-only chains, curated `stop`) are left out with their reason; a locus
 with no buildable class stops. Malformed class data is a hard error.
+interrupted_str loci (issue #54) take the same path when motifs.allele_classes is a class map: the base is
+the fitted reference chain, classes are opt-in, the length bands still count every segment, and a class may
+leave out its significance (no label; the bands classify). One segment per class may take
+{"dist": "from_total_length"}: the base length minus the other segments (REST_NOTE).
 """
+import json
 import re
 
 from pack_draft import note, value
@@ -17,6 +22,11 @@ from pack_seq import BuildError, revcomp, rotations
 PRIOR_NOTE = ("ponytail: class priors for {ancestry} only; other ancestries unknown (issue #17-style data gap); "
               "upgrade: per-ancestry weights in the run config")
 LEN_NOTE = "ponytail: placeholder length model (issue #10); upgrade: population length distribution"
+REST_NOTE = ("ponytail: segment {id} takes the remaining length, uniform {lo}-{hi}, so the allele total stays in "
+             "the base length {blo}-{bhi} (the engine has no total-length constraint across segments; request a "
+             "total by giving this segment's length); upgrade: total-length-conditioned segments")
+COND_NOTE = ("ponytail: class priors {pri} are conditional on the allele length range; the engine has no "
+             "length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights")
 SIGNIFICANCE = {"benign": "benign", "pathogenic": "pathogenic", "pathogenic_reduced_penetrance": "pathogenic",
                 "uncertain": "uncertain", "vus": "uncertain", "unclear": "uncertain", "risk": "risk"}
 LENGTH_KEYS = {"uniform": {"min", "max"}, "fixed": {"value"}, "lognormal": {"p05", "p95", "max"},
@@ -96,10 +106,14 @@ def bounds(length):
     return length["min"], length["max"]
 
 
-def class_label(c, segs, where):
+def class_label(c, segs, where, banded=False):
     """Class label from the draft significance; by_length rules keep a label only when the class's whole
-    sampled range falls in one rule interval, else uncertain."""
+    sampled range falls in one rule interval, else uncertain. No significance: no label (banded packs only)."""
     sig = c.get("significance")
+    if sig is None:
+        if not banded:
+            raise BuildError(f"{where}: no significance, and no length bands to classify the class")
+        return None, ["no significance in the draft: no class label; the length bands classify"]
     if not isinstance(sig, dict):
         return label_of(sig), []
     if set(sig) != {"by_length"} or len(segs) != 1:
@@ -111,7 +125,21 @@ def class_label(c, segs, where):
     return label, [f"significance by length {sig['by_length']}; sampled {lo}-{hi} units -> {label}"]
 
 
-def one_class(cid, c, strand, r, k, doc, where):
+def remaining_length(segs, rest, base, where):
+    """Resolve the one from_total_length segment against the base length (REST_NOTE)."""
+    if len(rest) > 1 or (rest and base is None):
+        raise BuildError(f"{where}: from_total_length needs one such segment and a base length model")
+    (i,) = rest
+    blo, bhi = bounds(base)
+    other = [bounds(s["length"]) for j, s in enumerate(segs) if j != i]
+    lo, hi = max(1, blo - sum(a for a, _ in other)), bhi - sum(b for _, b in other)
+    if lo > hi:
+        raise BuildError(f"{where}: the other segments leave no room in the base length {blo}-{bhi}")
+    segs[i]["length"] = {"kind": "uniform", "min": lo, "max": hi}
+    return REST_NOTE.format(id=segs[i]["id"], lo=lo, hi=hi, blo=blo, bhi=bhi)
+
+
+def one_class(cid, c, strand, r, k, doc, where, base=None, banded=False):
     """One draft class -> (pack segments, label, notes); ClassStop when the draft cannot support it."""
     if "stop" in c:
         raise ClassStop(c["stop"])
@@ -122,7 +150,7 @@ def one_class(cid, c, strand, r, k, doc, where):
     if orient not in ("reference", "gene"):
         raise BuildError(f"{where}: orientation {orient!r}")
     flip = orient == "gene" and strand == "-"
-    segs, notes = [], [f"orientation {orient}" + ("; reversed and reverse-complemented (minus strand)" if flip else "")]
+    segs, rest, notes = [], [], [f"orientation {orient}" + ("; reversed and reverse-complemented (minus strand)" if flip else "")]
     for j, s in enumerate(c["segments"][::-1] if flip else c["segments"]):
         if not set(s) <= {"unit", "unit_chain", "length"} or ("unit" in s) == ("unit_chain" in s):
             raise BuildError(f"{where}/segments/{j}: needs exactly one of unit or unit_chain, and length")
@@ -144,11 +172,17 @@ def one_class(cid, c, strand, r, k, doc, where):
         ru = u[r:] + u[:r]
         if ru != u:
             notes.append(f"{u} rotated to {ru} (reference unit phase)")
-        length, ln = class_length(s["length"], f"{where}/segments/{j}")
-        notes += ln
+        if s["length"] == {"dist": "from_total_length"}:
+            rest.append(j)
+            length = None
+        else:
+            length, ln = class_length(s["length"], f"{where}/segments/{j}")
+            notes += ln
         segs.append({"id": seg_id(j), "kind": "repeat", "length": length,
                      "chain": {"start": {ru: 1.0}, "transitions": {ru: {ru: 1.0}}, "end_states": [ru]}})
-    label, ln = class_label(c, segs, where)
+    if rest:
+        notes.append(remaining_length(segs, rest, base, where))
+    label, ln = class_label(c, segs, where, banded)
     return segs, label, notes + ln
 
 
@@ -176,7 +210,12 @@ def class_priors(d, ids, ref, stopped):
                               f"{p.get(ref)}, other {p.get('other')})")]
 
 
-def motif_classes(d, unit, motif, strand, P, info):
+def has_classes(d):
+    """An interrupted_str draft with a curated class map (lists of free-text classes are not built)."""
+    return isinstance(d["motifs"].get("allele_classes", {}).get("value"), dict)
+
+
+def motif_classes(d, unit, motif, strand, P, info, base=None, banded=False):
     """-> (allele_classes, number of segment ids, units used)."""
     acs, pac = value(d, "motifs.allele_classes")
     if not isinstance(acs, dict):
@@ -191,21 +230,25 @@ def motif_classes(d, unit, motif, strand, P, info):
             info.append(f"class {cid} is the reference allele: the base segments")
             continue
         try:
-            built[cid] = one_class(cid, c, strand, r, k, doc, f"motifs.allele_classes.{cid}")
+            built[cid] = one_class(cid, c, strand, r, k, doc, f"motifs.allele_classes.{cid}", base, banded)
         except ClassStop as e:
             stopped[cid] = str(e)
             info.append(f"class {cid} not built: {e}")
     if not built:
         raise BuildError("no allele class is buildable: " + "; ".join(f"{c}: {why}" for c, why in sorted(stopped.items())))
     weights, ancestry, pw = class_priors(d, built, ref, stopped)
+    cond = []
+    if "class_priors" in d["motifs"]:
+        pri, pcp = value(d, "motifs.class_priors")
+        cond = [note("tralala build_pack", COND_NOTE.format(pri=json.dumps(pri, sort_keys=True)))] + pcp
     out, used = [], set()
     for i, (cid, (segs, label, notes)) in enumerate(built.items()):
-        out.append({"id": cid, "weight": weights.get(cid, 0), "label": label, "segments": segs})
+        out.append({"id": cid, "weight": weights.get(cid, 0), **({"label": label} if label else {}), "segments": segs})
         used |= {u for s in segs for u in s["chain"]["start"]}
         P[f"/allele_classes/{i}"] = pac + [note("tralala build_pack", n) for n in notes]
         P[f"/allele_classes/{i}/weight"] = pw if cid in weights else \
-            [note("tralala build_pack", "no class prior in the draft" + (f" for {ancestry}" if ancestry else "") +
-                  ": weight 0 (only when requested)")]
+            (cond or [note("tralala build_pack", "no class prior in the draft" + (f" for {ancestry}" if ancestry else "") +
+                           ": weight 0 (only when requested)")])
         if ref:
             P[f"/allele_classes/{i}"] = P[f"/allele_classes/{i}"] + pref
     return out, max(len(c["segments"]) for c in out), used
