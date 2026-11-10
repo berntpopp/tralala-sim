@@ -12,6 +12,29 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 
+## SNPs (`[emit.snps]`)
+
+```toml
+[emit]
+snps = { file = "snps.tsv", random_per_kb = 1.0, region = "flanks" }  # flanks | repeat | all
+```
+
+- `file`: TSV `haplotype  pos  ref  alt` (`#` comments; an optional `haplotype` header line). `pos`
+  is 1-based on the haplotype as written to `haplotypes.fa` (SNPs never shift positions); bases are
+  A, C, G or T. A wrong `ref`, an unknown haplotype, a position past the end or two SNPs on one base
+  stop the run. The file's hash is in the fingerprint inputs.
+- `random_per_kb`: per haplotype component, the expected count is eligible bases × rate / 1000,
+  rounded stochastically; positions are drawn without replacement and the alt is uniform over the
+  other three bases. Eligible bases are in `region`, are A/C/G/T (soft-masked bases count), and are
+  not already file SNPs. Each haplotype draws from its own stream (`snp/<haplotype>`).
+- Every SNP is placed through the coordinate map as a flank base (reference position) or a unit base
+  (segment, unit, offset), and applied to the base in its own case. The wildtype twin gets the same
+  SNPs. SNPs never fall in a variant-edited unit: a file SNP there is an error, random SNPs skip it.
+- Truth: each `truth.json` row lists its `snps` (target, ref, alt, `source` file/random, 1-based
+  `pos`). In `truth.vcf`, flank SNPs are phased SNV records (`GT` only); SNPs inside the repeat are
+  part of the repeat record's alleles. Mosaic components of one copy draw independent SNPs
+  (ponytail; upgrade: one draw per copy).
+
 ## truth.vcf
 
 VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carries `source`,
@@ -29,6 +52,7 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
   - `MC`: repeat units per motif, `_`-joined in `MOTIFS` order;
   - `REPCN`: counted units under the pack's `count_convention` (`ranges.counted_segments`, else
     every repeat segment), `/`-joined like ExpansionHunter.
+- Flank SNPs (above) add `GT`-only SNV records, sorted with the repeat records by position.
 - A copy with mosaic components reports its largest component only; `truth.json` has them all.
   A locus with no copy in the sample (chrY in XX) has no record.
 

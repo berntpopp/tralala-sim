@@ -13,19 +13,23 @@ use tralala_core::adapter::{
     ReadSimulator, SimReads,
 };
 use tralala_core::allele::{Assembled, assemble};
-use tralala_core::config::{Library, RunConfig};
+use tralala_core::config::{Library, Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::library;
 use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
+use tralala_core::snp::{Snp, SnpSpec};
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
 use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
 
+mod fingerprint;
+mod snps;
 mod truth;
+use fingerprint::run_fingerprint;
 use truth::truth_json;
 
 /// Bin-level errors are messages with their context already attached.
@@ -48,6 +52,8 @@ struct Locus {
     copies: u32,
     haps: Vec<Haplotype>,
     asm: Vec<Assembled>,
+    /// SNPs applied to each `asm` entry (same order).
+    snps: Vec<Vec<Snp>>,
     /// The locus ± `align_pad_bp` on the reference, aligned against in region mode.
     piece: Piece,
 }
@@ -75,8 +81,9 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     let mut warnings = Vec::new();
     let mut loci = Vec::new();
     let mut inputs = BTreeMap::new();
+    let snp_specs = snps::read_file(&cfg, &mut inputs)?;
     for (i, spec) in cfg.locus.iter().enumerate() {
-        let (locus, region_sha, warn) = load_locus(&cfg, i)?;
+        let (locus, region_sha, warn) = load_locus(&cfg, i, &snp_specs)?;
         inputs.insert(
             format!("region/{}", locus.pack.id),
             Value::String(region_sha),
@@ -84,6 +91,11 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
         warnings.extend(warn.into_iter().map(|w| format!("{}: {w}", spec.pack)));
         loci.push(locus);
     }
+    snps::check_names(
+        &snp_specs,
+        loci.iter()
+            .flat_map(|l| l.haps.iter().map(|h| h.name.as_str())),
+    )?;
     // Tools run inside their job directory, so every path handed to them must be absolute.
     let abs = |p: &Path| fs::canonicalize(p).map_err(ctx(p.display()));
     let work_root = abs(&out)?.join("work");
@@ -125,52 +137,6 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     Ok((out, warnings))
 }
 
-/// Fingerprint of everything that determines the simulated reads (and so the read names).
-fn run_fingerprint(
-    cfg: &RunConfig,
-    loci: &[Locus],
-    sims: &Sims,
-    inputs: &BTreeMap<String, Value>,
-) -> Res<String> {
-    Ok(fingerprint(&json!({
-        "config": content_config(cfg)?,
-        "packs": loci.iter().map(|l| serde_json::to_value(&l.pack).map(|v| (l.pack.id.clone(), v)))
-            .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("pack"))?,
-        "adapters": sims.iter().map(|(id, (d, _))| serde_json::to_value(d).map(|v| (id.clone(), v)))
-            .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("adapter"))?,
-        "inputs": inputs,
-        "tralala": env!("CARGO_PKG_VERSION"),
-    })))
-}
-
-/// The config as it affects the simulated reads: `run.threads`, `run.out_dir`, `run.gzip` (a
-/// container format) and every alignment setting (`reference.*.align|align_pad_bp|mmi`,
-/// `library[].align`, `sample.name`, which only feeds the BAM read group) are excluded, so they
-/// change neither the fingerprint nor the read names derived from it. Provenance records them.
-fn content_config(cfg: &RunConfig) -> Res<Value> {
-    let mut v = serde_json::to_value(cfg).map_err(ctx("config"))?;
-    let strip = |v: &mut Value, keys: &[&str]| {
-        if let Some(o) = v.as_object_mut() {
-            for k in keys {
-                o.remove(*k);
-            }
-        }
-    };
-    strip(&mut v["run"], &["threads", "out_dir", "gzip"]);
-    strip(&mut v["sample"], &["name"]);
-    if let Some(refs) = v.get_mut("reference").and_then(Value::as_object_mut) {
-        for r in refs.values_mut() {
-            strip(r, &["align", "align_pad_bp", "mmi"]);
-        }
-    }
-    if let Some(libs) = v.get_mut("library").and_then(Value::as_array_mut) {
-        for l in libs {
-            strip(l, &["align"]);
-        }
-    }
-    Ok(v)
-}
-
 fn prepare_out_dir(out: &Path, force: bool) -> Res<()> {
     let non_empty = fs::read_dir(out).is_ok_and(|mut d| d.next().is_some());
     if non_empty && !force {
@@ -188,7 +154,24 @@ fn prepare_out_dir(out: &Path, force: bool) -> Res<()> {
     fs::create_dir_all(out.join("reads")).map_err(ctx(out.display()))
 }
 
-fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
+/// The reference contig name for a pack chrom (after `chrom_alias`) and its `.fai` length.
+fn contig(reference: &Reference, fai: &Path, chrom: &str) -> Res<(String, u64)> {
+    let chrom = reference
+        .chrom_alias
+        .get(chrom)
+        .map_or(chrom, String::as_str);
+    let len = read_fai(fai)
+        .map_err(ctx(fai.display()))?
+        .get(chrom)
+        .map(|e| e.len);
+    let len = len.ok_or_else(|| format!("{}: no chrom {chrom:?}", fai.display()))?;
+    Ok((chrom.to_string(), len))
+}
+
+/// A loaded locus, its region hash (an input) and the pack warnings.
+type Loaded = (Locus, String, Vec<String>);
+
+fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let spec = &cfg.locus[i];
     let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
     let (pack, report) = Pack::from_json(&text).map_err(ctx(&spec.pack))?;
@@ -204,16 +187,7 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
     })?;
     let fasta = Path::new(&reference.fasta);
     let fai = PathBuf::from(format!("{}.fai", reference.fasta));
-    let chrom = reference
-        .chrom_alias
-        .get(&build.chrom)
-        .unwrap_or(&build.chrom)
-        .clone();
-    let chrom_len = read_fai(&fai)
-        .map_err(ctx(fai.display()))?
-        .get(&chrom)
-        .map(|e| e.len)
-        .ok_or_else(|| format!("{}: no chrom {chrom:?}", fai.display()))?;
+    let (chrom, chrom_len) = contig(reference, &fai, &build.chrom)?;
     let flank = spec.flank_bp.or(pack.flank_bp).unwrap_or(0);
     let f5_start = build.start0.saturating_sub(flank);
     let f3_end = build.end.saturating_add(flank).min(chrom_len);
@@ -235,7 +209,8 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
     let master = derive_seed(cfg.run.seed, &format!("locus/{}", pack.id));
     let haps = resolve(&pack, &cfg.sample, &spec.haplotype, master).map_err(ctx(&pack.id))?;
     let copies = copy_number(&pack, &cfg.sample).map_err(ctx(&pack.id))?;
-    let asm = assemble_all(&pack, &haps, build_name, &flank5, &flank3)?;
+    let mut asm = assemble_all(&pack, &haps, build_name, &flank5, &flank3)?;
+    let snps = snps::place(cfg, master, &mut asm, snp_specs).map_err(ctx(&pack.id))?;
     let locus = Locus {
         pack,
         build: build_name.clone(),
@@ -247,6 +222,7 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         copies,
         haps,
         asm,
+        snps,
         piece,
     };
     Ok((locus, sha256_hex(&region), report.warnings))
@@ -265,7 +241,10 @@ fn assemble_all(
 
 fn twin_locus(l: &Locus) -> Res<Locus> {
     let haps = wildtype_twin(&l.pack, &l.haps);
-    let asm = assemble_all(&l.pack, &haps, &l.build, &l.flank5, &l.flank3)?;
+    let mut asm = assemble_all(&l.pack, &haps, &l.build, &l.flank5, &l.flank3)?;
+    for (a, s) in asm.iter_mut().zip(&l.snps) {
+        tralala_core::snp::apply(a, s).map_err(ctx(format!("wildtype twin {}", a.name)))?;
+    }
     Ok(Locus {
         haps,
         asm,
@@ -277,6 +256,7 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         chrom_len: l.chrom_len,
         ref_padded: l.ref_padded.clone(),
         copies: l.copies,
+        snps: l.snps.clone(),
         piece: l.piece.clone(),
     })
 }
@@ -371,7 +351,13 @@ fn write_run(
     fs::write(dir.join("haplotypes.fa"), fa).map_err(ctx(dir.display()))?;
     let truth: Vec<Value> = loci
         .iter()
-        .flat_map(|l| l.haps.iter().zip(&l.asm).map(|(h, a)| truth_json(l, h, a)))
+        .flat_map(|l| {
+            l.haps
+                .iter()
+                .zip(&l.asm)
+                .zip(&l.snps)
+                .map(|((h, a), s)| truth_json(l, h, a, s))
+        })
         .collect();
     write_json(&dir.join("truth.json"), &Value::Array(truth))?;
     truth::write_caller_truth(dir, cfg, loci, fp)?;

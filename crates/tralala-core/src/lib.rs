@@ -21,6 +21,7 @@ pub mod library;
 pub mod pack;
 pub mod rng;
 pub mod sample;
+pub mod snp;
 pub mod truth;
 
 pub use error::{Error, Result};

@@ -159,12 +159,41 @@ pub enum Library {
     },
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Emit {
     /// Also emit the same run without variants (paired negative control).
     #[serde(default)]
     pub wildtype_twin: bool,
+    /// SNPs on the haplotypes; left out of the fingerprint when absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub snps: Option<Snps>,
+}
+
+/// `[emit.snps]`: SNPs from a file and/or drawn at random (`crate::snp`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Snps {
+    /// TSV `haplotype pos ref alt` (pos 1-based on the haplotype in `haplotypes.fa`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// Expected random SNPs per kb of `region`, per haplotype component.
+    #[serde(default)]
+    pub random_per_kb: f64,
+    #[serde(default)]
+    pub region: SnpRegion,
+}
+
+/// Where random SNPs may fall.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SnpRegion {
+    /// The reference flanks only.
+    #[default]
+    Flanks,
+    /// The units of every segment (between the flanks).
+    Repeat,
+    All,
 }
 
 impl Library {

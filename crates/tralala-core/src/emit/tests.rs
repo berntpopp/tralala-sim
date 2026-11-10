@@ -77,6 +77,7 @@ fn vcf_record_and_catalogs() {
         chrom_len: 100,
         ref_padded: b"aCTGCTG",
         haps: &haps,
+        snps: &[],
     };
     let vcf = truth_vcf(&[l], "S1", &[("tralala_build", "b")]).expect("vcf");
     let lines: Vec<&str> = vcf.lines().collect();
@@ -116,6 +117,7 @@ fn haploid_and_absent_copies() {
         chrom_len: 100,
         ref_padded: b"ACTGCTG",
         haps: &haps,
+        snps: &[],
     };
     let vcf = truth_vcf(&[l], "S", &[]).expect("vcf");
     assert!(vcf.lines().last().expect("rec").ends_with("\t1:3:0_1:1"));
@@ -125,4 +127,49 @@ fn haploid_and_absent_copies() {
     l.ref_padded = b"ACTG";
     l.haps = &haps;
     assert!(truth_vcf(&[l], "S", &[]).is_err());
+}
+
+#[test]
+fn flank_snps_are_phased_snv_records() {
+    use crate::snp::{Source, Target};
+    let pk = pack(false);
+    let (h1, h2) = (hap(1, 1.0, &["CAG", "CAG"]), hap(2, 1.0, &["CAG", "CAG"]));
+    let haps = [(&h1, b"CTGCTG".as_slice()), (&h2, b"CTGCTG".as_slice())];
+    let snp = |pos: u64, alt: u8| Snp {
+        target: Target::Flank { ref_pos: pos },
+        ref_base: b'A',
+        alt,
+        source: Source::Random,
+    };
+    let (g3, t3, c20) = (snp(3, b'G'), snp(3, b'T'), snp(20, b'C'));
+    let unit = Snp {
+        target: Target::Unit {
+            segment: "r".into(),
+            unit: 1,
+            offset: 0,
+        },
+        ..snp(0, b'G')
+    };
+    let snps = [
+        (h1.name.as_str(), &g3),
+        (h2.name.as_str(), &t3),
+        (h2.name.as_str(), &c20),
+        (h1.name.as_str(), &unit),
+    ];
+    let l = LocusTruth {
+        pack: &pk,
+        build: "b",
+        chrom: "c",
+        chrom_len: 100,
+        ref_padded: b"ACTGCTG",
+        haps: &haps,
+        snps: &snps,
+    };
+    let vcf = truth_vcf(&[l], "S", &[]).expect("vcf");
+    let recs: Vec<&str> = vcf.lines().filter(|r| !r.starts_with('#')).collect();
+    // Sorted by POS around the repeat record at 10; the unit SNP makes no record of its own.
+    assert_eq!(recs.len(), 3);
+    assert_eq!(recs[0], "c\t3\t.\tA\tG,T\t.\tPASS\t.\tGT\t1|2");
+    assert!(recs[1].starts_with("c\t10\tT_G\t"));
+    assert_eq!(recs[2], "c\t20\t.\tA\tC\t.\tPASS\t.\tGT\t0|1");
 }
