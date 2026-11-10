@@ -123,6 +123,11 @@ pub struct Build {
     pub reference_allele: ReferenceAllele,
     #[serde(default)]
     pub patches: Vec<Patch>,
+    /// This build's reference is the reverse complement of the orientation the units are written
+    /// in (e.g. a locus on an assembly segment inverted between builds): the body is inserted
+    /// reverse-complemented with its unit order reversed.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub reverse: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

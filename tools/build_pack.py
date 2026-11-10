@@ -12,6 +12,8 @@ error; nothing is written unless every requested locus builds. --check compares 
 Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
 reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py). Others stop with
 "class X not supported yet"; loci held back by maintainer decision are listed in EXCLUDED.
+MONDO policy: each draft OMIM phenotype is kept on its OMIM exactMatch MONDO term, unless MONDO marks
+that term obsoletion_candidate (then a reviewed exception in genefoundry-lookups.json "accepted", as GLS).
 """
 import argparse
 import json
@@ -20,8 +22,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from pack_seq import (BuildError, Fasta, codon_structure, expand, fit_chain, parse_body,  # noqa: E402,F401
-                      parse_codons, revcomp, rotations, split_literals, structure, tokenize)
+from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, expand, fit_chain,  # noqa: E402,F401
+                      parse_body, parse_codons, revcomp, rotations, split_literals, structure, tokenize)
 from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_cite, interval, note,  # noqa: E402
                         overlay_prov, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
@@ -64,7 +66,7 @@ FEATURES = {
     "anticipation": None, "two_state_markov": None, "phase_shift_fragments": None, "label_set_limited": None,
     "codon_alphabet": "units", "in_frame_dup_of_ref_window": None, "zygosity_dependent_pathogenicity": None,
     "sub_unit_frameshift_indels": None, "multi_tract_locus": None, "genotype_dependent_label": None,
-    "x_inactivation_skew": None,
+    "x_inactivation_skew": None, "build_dependent_strand": "builds/reverse",
 }
 
 
@@ -176,24 +178,33 @@ def build_diseases(d, oid, lk, P):
         P[base + "/inheritance"] = pi
         P[base + "/association"] = pa + pe + ([note("tralala build_pack", f"STRchive evidence {evidence[0]}: association {assoc}")] if ev else [])
         out.append(entry)
-    out += extra_diseases(d, lk, P, len(out))
+    out += extra_diseases(d, lk, P, out)
     return out, moi[0], ev, "/".join(evidence)
 
 
-def extra_diseases(d, lk, P, first):
-    """Curated further disease entries (overlay disease.additional: mondo, inheritance, association);
-    the name is the MONDO label from GeneFoundry, never free text."""
+def extra_diseases(d, lk, P, prior):
+    """Curated further disease entries (overlay disease.additional: mondo, inheritance, association,
+    optional omim). The name is the MONDO label from GeneFoundry, or the name of an earlier entry with
+    the same MONDO (one disease with a second inheritance, e.g. AD and AR OPMD); never free text."""
     if "additional" not in d["disease"]:
         return []
     extra, px = value(d, "disease.additional")
     out = []
-    for i, e in enumerate(extra, first):
-        if set(e) != {"mondo", "inheritance", "association"} or e["inheritance"] not in INHERITANCE | {"unknown"} \
-                or e["association"] not in ("mendelian", "risk", "modifier"):
-            raise BuildError(f"disease.additional entry {e!r}: needs mondo, inheritance and association")
+    for i, e in enumerate(extra, len(prior)):
+        if not {"mondo", "inheritance", "association"} <= set(e) <= {"mondo", "inheritance", "association", "omim"} \
+                or e["inheritance"] not in INHERITANCE | {"unknown"} or e["association"] not in ("mendelian", "risk", "modifier"):
+            raise BuildError(f"disease.additional entry {e!r}: needs mondo, inheritance and association (omim optional)")
         res, gf = lk.get("mondo_get_disease", e["mondo"])
-        out.append({"name": res["name"], "mondo": e["mondo"], "inheritance": e["inheritance"],
+        if "omim" in e and e["omim"] not in res["omim_exact_match"]:
+            raise BuildError(f"disease.additional: OMIM:{e['omim']} is not an exactMatch xref of {e['mondo']}")
+        same = [x for x in prior + out if x.get("mondo") == e["mondo"]]
+        if any(x["inheritance"] == e["inheritance"] for x in same):
+            raise BuildError(f"disease.additional: {e['mondo']} with {e['inheritance']} is already an entry")
+        out.append({"name": same[0]["name"] if same else res["name"], "mondo": e["mondo"],
+                    **({"omim": e["omim"]} if "omim" in e else {}), "inheritance": e["inheritance"],
                     "association": e["association"]})
+        if "omim" in e:
+            P[f"/diseases/{i}/omim"] = px + [dict(gf, note=f"OMIM:{e['omim']} exactMatch xref of {e['mondo']}")]
         for k in ("name", "mondo"):
             P[f"/diseases/{i}/{k}"] = px + [gf]
         P[f"/diseases/{i}/inheritance"] = P[f"/diseases/{i}/association"] = px
@@ -403,7 +414,7 @@ def build_pack(oid, d, genomes, builds, lk):
     motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
     codon = cls == "interrupted_str" and is_codon_locus(d, motif)
     if cls == "interrupted_str":
-        class_stops(d)
+        class_stops(d, codon)
     if len(motif) != 1 or not re.fullmatch("[ACGTN]+" if codon else "[ACGT]+", motif[0]):
         raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
     features, info = engine_features(d), []
@@ -506,10 +517,12 @@ def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, 
     return blocks, chain, used, conv, mode
 
 
-def class_stops(d):
+def class_stops(d, codon):
     """interrupted_str loci this builder must not force (reported, built elsewhere or after curation)."""
-    if any("build_dependent_strand" in f for f in d["model"].get("engine_features", [])):
-        raise BuildError("build-dependent strand: one unit orientation per pack cannot express it")
+    if any("build_dependent_strand" in f for f in d["model"].get("engine_features", [])) and \
+            not (codon and "gene_strand_by_build" in d["identity"]):
+        # ponytail: reverse builds are read for codon loci only; upgrade: revcomp in build_coords too
+        raise BuildError("build-dependent strand: needs identity.gene_strand_by_build on a codon locus")
     for b, ra in sorted((d.get("reference_alleles") or {}).items()):
         if "paralog" in str(ra.get("note", "")):
             raise BuildError(f"{b} coordinates point at a paralog ({ra['note']}; issue #6)")

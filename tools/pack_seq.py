@@ -142,20 +142,29 @@ def is_ala(codon, strand):
     return len(codon) == 3 and set(codon) <= set("ACGT") and (codon[:2] == "GC" if strand == "+" else codon[1:] == "GC")
 
 
-def parse_codons(seq, before, after, strand):
-    """In-frame polyalanine tract in reference orientation: the interval starts on a codon boundary and
-    every codon encodes Ala; the codon on either side must not (else the tract continues past the
-    interval). Returns the codons in reference orientation."""
+def parse_codons(seq, strand):
+    """In-frame polyalanine tract (in the pack's unit orientation): the interval starts on a codon
+    boundary and every codon encodes Ala. Returns the codons."""
     if len(seq) % 3:
         raise BuildError(f"interval is {len(seq)} bp, not whole codons")
     codons = [seq[i:i + 3] for i in range(0, len(seq), 3)]
     bad = sorted({c for c in codons if not is_ala(c, strand)})
     if bad:
         raise BuildError(f"codons {bad} in {seq!r} do not encode Ala (strand {strand})")
-    for side, c in (("left", before[-3:]), ("right", after[:3])):
-        if is_ala(c, strand):
-            raise BuildError(f"the Ala tract continues past the interval ({side} flank codon {c})")
     return codons
+
+
+def check_flank_codons(before, after, alphabet, strand):
+    """The codon on either side of the tract must not be a unit of the alphabet (the run would continue
+    past the interval). Another Ala codon there is allowed (the counted run sits inside a longer Ala
+    stretch, e.g. NIPA1's (GCG)n) and returned as a note."""
+    notes = []
+    for side, c in (("left", before[-3:]), ("right", after[:3])):
+        if c in alphabet:
+            raise BuildError(f"the tract continues past the interval ({side} flank codon {c} is in the alphabet)")
+        if is_ala(c, strand):
+            notes.append(f"{side} flank codon {c} also encodes Ala but is not a tract unit")
+    return notes
 
 
 def codon_structure(codons):
