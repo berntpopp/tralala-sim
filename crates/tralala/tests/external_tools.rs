@@ -3,7 +3,8 @@
 //! `#[ignore]`d: plain `make test` skips them, `make test-external` (and the CI `external` job)
 //! runs them with `--run-ignored only`, where a missing tool, model or profile is a failure, not a
 //! skip. Inputs: `pbsim` and `reseq2` on PATH, `TRALALA_PBSIM3_MODEL` (ERRHMM-SEQUEL.model),
-//! `TRALALA_RESEQ2_PROFILE` (a `.reseq` profile) and `TRALALA_RESEQ2_IPF` (its `.ipf`).
+//! `TRALALA_PBSIM3_ONT_MODEL` (QSHMM-ONT-HQ.model), `TRALALA_RESEQ2_PROFILE` (a `.reseq` profile)
+//! and `TRALALA_RESEQ2_IPF` (its `.ipf`).
 
 #![allow(
     clippy::expect_used,
@@ -337,6 +338,43 @@ fn pbsim3_reads_trace_to_their_haplotype() {
         read_files(&a),
         read_files(&b),
         "PBSIM3 rerun is byte-identical"
+    );
+}
+
+#[test]
+#[ignore = "needs pbsim (PBSIM3 3.0.5) and TRALALA_PBSIM3_ONT_MODEL; run: make test-external"]
+fn pbsim3_ont_reads_trace_and_carry_qualities() {
+    need_tool("pbsim", &[]);
+    let model = need_env("TRALALA_PBSIM3_ONT_MODEL");
+    let dir = adapters_dir("pbsim3_ont");
+    // Shorter reads than the shipped 5666 so the ~3.9 kb toy haplotypes give >= 20 reads.
+    adapter_with(
+        &dir,
+        "pbsim3_ont",
+        &format!(
+            "model = {model:?}, length_mean = \"2000\", length_sd = \"800\", length_min = \"100\", \
+             length_max = \"1000000\", accuracy_mean = \"0.95\", difference_ratio = \"39:24:36\""
+        ),
+    );
+    let a = run("ont-a", &dir, "pbsim3_ont", 1);
+    let t = check_traceable(&a, "pbsim3_ont");
+    assert_eq!(t.unplaced, 0, "every PBSIM3 read has a MAF origin");
+    assert!(
+        t.reads >= 20,
+        "{} reads for 10x over two ~3.9 kb haplotypes",
+        t.reads
+    );
+    let quals = fastq_full(&a.join("reads/L0.pbsim3_ont.R1.fastq"));
+    assert!(
+        quals.iter().any(|(_, _, q)| q.bytes().any(|b| b != b'!')),
+        "QSHMM qualities are all '!'"
+    );
+    check_passthrough(&a, "pbsim3_ont");
+    let b = run("ont-b", &dir, "pbsim3_ont", 3);
+    assert_eq!(
+        read_files(&a),
+        read_files(&b),
+        "PBSIM3 ONT rerun is byte-identical"
     );
 }
 

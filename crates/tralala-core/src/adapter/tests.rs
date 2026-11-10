@@ -10,13 +10,21 @@ fn read_adapter(name: &str) -> &'static str {
         "reseq2" => include_str!("../../../../adapters/reseq2.toml"),
         "pbsim3_clr" => include_str!("../../../../adapters/pbsim3_clr.toml"),
         "nanosim" => include_str!("../../../../adapters/nanosim.toml"),
+        "pbsim3_ont" => include_str!("../../../../adapters/pbsim3_ont.toml"),
         _ => unreachable!(),
     }
 }
 
 #[test]
 fn shipped_adapters_parse() {
-    for name in ["native_basic", "fake", "reseq2", "pbsim3_clr", "nanosim"] {
+    for name in [
+        "native_basic",
+        "fake",
+        "reseq2",
+        "pbsim3_clr",
+        "nanosim",
+        "pbsim3_ont",
+    ] {
         let def = AdapterDef::from_toml(read_adapter(name)).unwrap();
         assert_eq!(def.id, name);
     }

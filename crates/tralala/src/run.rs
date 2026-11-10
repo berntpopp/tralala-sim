@@ -22,7 +22,7 @@ use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
 use crate::external::{CommandAdapter, tool_quantity};
-use crate::io::{fetch, read_fai, write_fasta, write_fastq};
+use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
 
 /// Bin-level errors are messages with their context already attached.
 pub(crate) type Res<T> = Result<T, String>;
@@ -110,13 +110,15 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     Ok((out, warnings))
 }
 
-/// The config as it affects output bytes: `run.threads` and `run.out_dir` are excluded, so
-/// they change neither the fingerprint nor the read names derived from it.
+/// The config as it affects output bytes: `run.threads`, `run.out_dir` and `run.gzip` (a container
+/// format; provenance records it) are excluded, so they change neither the fingerprint nor the read
+/// names derived from it.
 fn content_config(cfg: &RunConfig) -> Res<Value> {
     let mut v = serde_json::to_value(cfg).map_err(ctx("config"))?;
     if let Some(run) = v.get_mut("run").and_then(Value::as_object_mut) {
         run.remove("threads");
         run.remove("out_dir");
+        run.remove("gzip");
     }
     Ok(v)
 }
@@ -444,9 +446,10 @@ fn simulate_adapter(
         collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
     }
     let base = format!("L{}.{}", c.lib, c.adapter);
-    write_reads(dir, &format!("{base}.R1.fastq"), &r1)?;
+    let gz = c.cfg.run.gzip;
+    write_reads(dir, &format!("{base}.R1.fastq"), &r1, gz)?;
     if paired == Some(true) {
-        write_reads(dir, &format!("{base}.R2.fastq"), &r2)?;
+        write_reads(dir, &format!("{base}.R2.fastq"), &r2, gz)?;
     }
     fs::write(
         dir.join("reads").join(format!("{base}.manifest.tsv")),
@@ -500,10 +503,16 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
     }
 }
 
-fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord]) -> Res<()> {
+/// Writes `name`, or `name.gz` when `gz`.
+fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()> {
     let mut buf = Vec::new();
     write_fastq(&mut buf, recs).map_err(ctx(name))?;
-    fs::write(dir.join("reads").join(name), buf).map_err(ctx(name))
+    let (name, buf) = if gz {
+        (format!("{name}.gz"), gzip(&buf).map_err(ctx(name))?)
+    } else {
+        (name.to_owned(), buf)
+    };
+    fs::write(dir.join("reads").join(&name), buf).map_err(ctx(&name))
 }
 
 fn write_json(path: &Path, v: &Value) -> Res<()> {
@@ -553,7 +562,7 @@ fn write_provenance(
         .map(|r| r.determinism)
         .min()
         .unwrap_or(Determinism::Exact);
-    let prov = json!({
+    let mut prov = json!({
         "tralala": env!("CARGO_PKG_VERSION"),
         "fingerprint": fp,
         "seed": cfg.run.seed,
@@ -570,5 +579,8 @@ fn write_provenance(
             v
         }).collect::<Vec<_>>(),
     });
+    if cfg.run.gzip {
+        prov["gzip"] = json!(true); // only when set, so plain runs keep their provenance bytes
+    }
     write_json(&dir.join("provenance.json"), &prov)
 }

@@ -17,7 +17,7 @@
 | Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |
 | GC-dependent coverage | uniform | GC-rich CGG loci (v0.3); per-base weight in the fragment sampler |
 | Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
-| gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); tralala's own outputs are plain FASTQ/TSV | first run whose outputs exceed about 1 GB: write `.gz` and stream instead of buffering |
+| gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); `[run] gzip = true` writes `reads/*.fastq.gz` (plain gzip, not BGZF, compressed in memory); manifest/truth/provenance stay plain | first run whose outputs exceed about 1 GB: stream instead of buffering; BGZF when a reader needs random access |
 | BAM/SAM parsing for origins | MAF and name-regex origins; plain-text SAM | first adapter that emits only BAM |
 | ccs (PacBio multi-pass → HiFi) | `pbsim3_clr`: single pass, ERRHMM at 0.85 (CLR-like, Phred-0 qualities); no HiFi adapter | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |
 | SNaPshot and ORF/toxic-protein modules | stored in `pack.modules`, not executed | v0.2 plugin: `tralala assay <module>` reading `truth.json` |

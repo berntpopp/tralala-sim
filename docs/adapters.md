@@ -38,6 +38,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 | Adapter | Tool | Model / profile | Determinism (checked) | Notes |
 |---|---|---|---|---|
 | `pbsim3_clr` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
+| `pbsim3_ont` | PBSIM3 3.0.5 QSHMM, single pass | `QSHMM-ONT-HQ.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `8300ad…2c7f`) | `exact`: two runs give identical bytes | real Phred qualities; accuracy 0.95 and length model follow MucOneUp, difference ratio 39:24:36 (PBSIM3's ONT recommendation); reads are clipped to the haplotype; no version flag |
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI |
 
@@ -61,6 +62,7 @@ is a **failure**, not a skip. CI runs them in the `external` job.
 ```sh
 micromamba create -f conda/external-tools.yml && micromamba activate tralala-external
 export TRALALA_PBSIM3_MODEL=$CONDA_PREFIX/data/ERRHMM-SEQUEL.model
+export TRALALA_PBSIM3_ONT_MODEL=$CONDA_PREFIX/data/QSHMM-ONT-HQ.model
 export TRALALA_RESEQ2_PROFILE=/path/Hs-Nova-TruSeq.reseq TRALALA_RESEQ2_IPF=/path/Hs-Nova-TruSeq.reseq.ipf
 make test-external
 ```
