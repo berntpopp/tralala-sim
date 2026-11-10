@@ -1,5 +1,6 @@
 //! tralala CLI: `validate`, `simulate`, `version`. File and process I/O live here, never in core.
 
+mod align;
 mod external;
 mod io;
 mod run;

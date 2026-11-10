@@ -21,6 +21,7 @@ use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
+use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
 
@@ -40,6 +41,8 @@ struct Locus {
     copies: u32,
     haps: Vec<Haplotype>,
     asm: Vec<Assembled>,
+    /// The locus ± `align_pad_bp` on the reference, aligned against in region mode.
+    piece: Piece,
 }
 
 /// Options from the command line.
@@ -76,7 +79,8 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     }
     // Tools run inside their job directory, so every path handed to them must be absolute.
     let abs = |p: &Path| fs::canonicalize(p).map_err(ctx(p.display()));
-    let sims = load_adapters(&cfg, &abs(&opts.adapters)?, &abs(&out)?)?;
+    let work_root = abs(&out)?.join("work");
+    let sims = load_adapters(&cfg, &abs(&opts.adapters)?, &work_root)?;
     for (id, (def, _)) in &sims {
         for (k, v) in &def.params {
             if Path::new(v).is_file() {
@@ -88,37 +92,74 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
             }
         }
     }
-    let fp = fingerprint(&json!({
-        "config": content_config(&cfg)?,
+    let stage = align::stage(&cfg, &abs(&opts.adapters)?)?;
+    let fp = run_fingerprint(&cfg, &loci, &sims, &inputs)?;
+    // Alignment post-processes the reads, so it stays out of the fingerprint (and the read names);
+    // provenance records each aligner definition's hash with the other inputs instead.
+    for (id, d) in stage.iter().flat_map(|s| &s.defs) {
+        let v = serde_json::to_value(d).map_err(ctx(id))?;
+        inputs.insert(format!("aligner/{id}"), Value::String(fingerprint(&v)));
+    }
+    let align_work = work_root.join("align");
+    // The twin reuses haplotype names, so its command adapters get their own job directories.
+    let twin_sims = (cfg.emit.wildtype_twin)
+        .then(|| load_adapters(&cfg, &abs(&opts.adapters)?, &work_root.join("wildtype")))
+        .transpose()?;
+    let mut runs = vec![(out.clone(), loci, align_work.clone(), &sims)];
+    if let Some(ts) = &twin_sims {
+        let twin = runs[0].1.iter().map(twin_locus).collect::<Res<Vec<_>>>()?;
+        runs.push((out.join("wildtype"), twin, align_work.join("wildtype"), ts));
+    }
+    for (dir, loci, work, sims) in &runs {
+        let align = stage.as_ref().map(|s| (s, work.as_path()));
+        let reads = write_run(dir, &cfg, loci, sims, &fp, align)?;
+        write_provenance(dir, &cfg, &fp, &inputs, &reads)?;
+    }
+    Ok((out, warnings))
+}
+
+/// Fingerprint of everything that determines the simulated reads (and so the read names).
+fn run_fingerprint(
+    cfg: &RunConfig,
+    loci: &[Locus],
+    sims: &Sims,
+    inputs: &BTreeMap<String, Value>,
+) -> Res<String> {
+    Ok(fingerprint(&json!({
+        "config": content_config(cfg)?,
         "packs": loci.iter().map(|l| serde_json::to_value(&l.pack).map(|v| (l.pack.id.clone(), v)))
             .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("pack"))?,
         "adapters": sims.iter().map(|(id, (d, _))| serde_json::to_value(d).map(|v| (id.clone(), v)))
             .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("adapter"))?,
         "inputs": inputs,
         "tralala": env!("CARGO_PKG_VERSION"),
-    }));
-
-    let mut runs = vec![(out.clone(), loci)];
-    if cfg.emit.wildtype_twin {
-        let twin = runs[0].1.iter().map(twin_locus).collect::<Res<Vec<_>>>()?;
-        runs.push((out.join("wildtype"), twin));
-    }
-    for (dir, loci) in &runs {
-        let reads = write_run(dir, &cfg, loci, &sims, &fp)?;
-        write_provenance(dir, &cfg, &fp, &inputs, &reads)?;
-    }
-    Ok((out, warnings))
+    })))
 }
 
-/// The config as it affects output bytes: `run.threads`, `run.out_dir` and `run.gzip` (a container
-/// format; provenance records it) are excluded, so they change neither the fingerprint nor the read
-/// names derived from it.
+/// The config as it affects the simulated reads: `run.threads`, `run.out_dir`, `run.gzip` (a
+/// container format) and every alignment setting (`reference.*.align|align_pad_bp|mmi`,
+/// `library[].align`, `sample.name`, which only feeds the BAM read group) are excluded, so they
+/// change neither the fingerprint nor the read names derived from it. Provenance records them.
 fn content_config(cfg: &RunConfig) -> Res<Value> {
     let mut v = serde_json::to_value(cfg).map_err(ctx("config"))?;
-    if let Some(run) = v.get_mut("run").and_then(Value::as_object_mut) {
-        run.remove("threads");
-        run.remove("out_dir");
-        run.remove("gzip");
+    let strip = |v: &mut Value, keys: &[&str]| {
+        if let Some(o) = v.as_object_mut() {
+            for k in keys {
+                o.remove(*k);
+            }
+        }
+    };
+    strip(&mut v["run"], &["threads", "out_dir", "gzip"]);
+    strip(&mut v["sample"], &["name"]);
+    if let Some(refs) = v.get_mut("reference").and_then(Value::as_object_mut) {
+        for r in refs.values_mut() {
+            strip(r, &["align", "align_pad_bp", "mmi"]);
+        }
+    }
+    if let Some(libs) = v.get_mut("library").and_then(Value::as_array_mut) {
+        for l in libs {
+            strip(l, &["align"]);
+        }
     }
     Ok(v)
 }
@@ -175,6 +216,8 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         fetch(fasta, &fai, chrom, a, b).map_err(ctx(format!("{}:{chrom}:{a}-{b}", fasta.display())))
     };
     let (flank5, flank3) = (get(f5_start, build.start0)?, get(build.end, f3_end)?);
+    let pad = align::pad(reference, flank).map_err(ctx(format!("config: {}", pack.id)))?;
+    let piece = Piece::around(chrom, build.start0, build.end, pad, chrom_len);
     let region = [flank5.as_slice(), &get(build.start0, build.end)?, &flank3].concat();
 
     // Each locus gets its own master seed so two loci never share a stream.
@@ -194,6 +237,7 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         copies,
         haps,
         asm,
+        piece,
     };
     Ok((locus, sha256_hex(&region), report.warnings))
 }
@@ -213,12 +257,14 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         flank5: l.flank5.clone(),
         flank3: l.flank3.clone(),
         copies: l.copies,
+        piece: l.piece.clone(),
     })
 }
 
 type Sims = BTreeMap<String, (AdapterDef, Box<dyn ReadSimulator>)>;
 
-fn load_adapters(cfg: &RunConfig, dir: &Path, out: &Path) -> Res<Sims> {
+/// Adapters for one run; command adapters get job directories under `work/{id}/`.
+fn load_adapters(cfg: &RunConfig, dir: &Path, work: &Path) -> Res<Sims> {
     let mut sims = Sims::new();
     for lib in &cfg.library {
         let ids = match lib {
@@ -241,8 +287,7 @@ fn load_adapters(cfg: &RunConfig, dir: &Path, out: &Path) -> Res<Sims> {
             let sim: Box<dyn ReadSimulator> = match def.kind {
                 AdapterKind::Native => Box::new(NativeBasic::from_def(&def).map_err(ctx(id))?),
                 AdapterKind::Command => Box::new(
-                    CommandAdapter::new(def.clone(), dir, &out.join("work").join(id))
-                        .map_err(ctx(id))?,
+                    CommandAdapter::new(def.clone(), dir, &work.join(id)).map_err(ctx(id))?,
                 ),
             };
             sims.insert(id.clone(), (def, sim));
@@ -263,6 +308,9 @@ struct ReadsInfo {
     reads: usize,
     /// Jobs whose quantity was converted to the one the tool accepts.
     conversions: Vec<Value>,
+    /// FASTQ file names written to `reads/`: R1, then R2 when paired.
+    fastq: Vec<String>,
+    alignment: Option<align::Info>,
 }
 
 /// Provenance record of a command job whose quantity the tool does not accept natively.
@@ -283,12 +331,17 @@ fn conversion(def: &AdapterDef, job: &Job<'_>) -> Result<Option<Value>, String> 
     }))
 }
 
+#[expect(
+    clippy::too_many_arguments,
+    reason = "one past the limit; a struct would only rename the arguments"
+)]
 fn write_run(
     dir: &Path,
     cfg: &RunConfig,
     loci: &[Locus],
     sims: &Sims,
     fp: &str,
+    align: Option<(&align::Stage, &Path)>,
 ) -> Res<Vec<ReadsInfo>> {
     fs::create_dir_all(dir.join("reads")).map_err(ctx(dir.display()))?;
     let mut fa = Vec::new();
@@ -320,7 +373,24 @@ fn write_run(
                 lib: li,
                 adapter: id,
             };
-            let info = simulate_adapter(dir, &ctx_info, def, sim.as_ref(), &jobs)?;
+            let mut info = simulate_adapter(dir, &ctx_info, def, sim.as_ref(), &jobs)?;
+            if let Some((stage, work)) = align
+                && let Some(aligner) = lib.adapters().1.get(id)
+            {
+                let set = align::ReadSet {
+                    dir,
+                    base: &info.file,
+                    fastq: &info.fastq,
+                    platform: &def.platform,
+                    work,
+                };
+                let pieces = loci.iter().map(|l| l.piece.clone()).collect();
+                let mut a = stage.run(aligner, pieces, &set)?;
+                // A BAM is no more reproducible than the reads it aligns.
+                a.determinism = a.determinism.min(info.determinism);
+                a.json["determinism"] = json!(a.determinism);
+                info.alignment = Some(a);
+            }
             infos.push(info);
         }
     }
@@ -446,33 +516,34 @@ fn simulate_adapter(
         collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
     }
     let base = format!("L{}.{}", c.lib, c.adapter);
-    let gz = c.cfg.run.gzip;
-    write_reads(dir, &format!("{base}.R1.fastq"), &r1, gz)?;
-    if paired == Some(true) {
-        write_reads(dir, &format!("{base}.R2.fastq"), &r2, gz)?;
-    }
+    let fastq = write_lib_reads(dir, &base, [&r1, &r2], paired == Some(true), c.cfg.run.gzip)?;
     fs::write(
         dir.join("reads").join(format!("{base}.manifest.tsv")),
         manifest_tsv(&rows),
     )
     .map_err(ctx(&base))?;
-    let determinism = match def.kind {
-        AdapterKind::Native => Determinism::Exact,
-        AdapterKind::Command => def
-            .seed
-            .as_ref()
-            .map_or(Determinism::None, |s| s.determinism),
-    };
     Ok(ReadsInfo {
         file: base,
         adapter: c.adapter.to_owned(),
-        determinism,
+        determinism: adapter_determinism(def),
         tool_version: version,
         argv,
         post_argv,
         reads: rows.len(),
         conversions,
+        fastq,
+        alignment: None,
     })
+}
+
+fn adapter_determinism(def: &AdapterDef) -> Determinism {
+    match def.kind {
+        AdapterKind::Native => Determinism::Exact,
+        AdapterKind::Command => def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism),
+    }
 }
 
 type Sinks<'s> = (
@@ -504,6 +575,23 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
 }
 
 /// Writes `name`, or `name.gz` when `gz`.
+/// Write R1 (and R2 when paired); returns the file names as written, for the aligner.
+fn write_lib_reads(
+    dir: &Path,
+    base: &str,
+    reads: [&[FastqRecord]; 2],
+    paired: bool,
+    gz: bool,
+) -> Res<Vec<String>> {
+    let ext = if gz { "fastq.gz" } else { "fastq" };
+    let mut names = Vec::new();
+    for (mate, recs) in ["R1", "R2"].iter().zip(reads).take(1 + usize::from(paired)) {
+        write_reads(dir, &format!("{base}.{mate}.fastq"), recs, gz)?;
+        names.push(format!("{base}.{mate}.{ext}"));
+    }
+    Ok(names)
+}
+
 fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()> {
     let mut buf = Vec::new();
     write_fastq(&mut buf, recs).map_err(ctx(name))?;
@@ -559,7 +647,13 @@ fn write_provenance(
 ) -> Res<()> {
     let weakest = reads
         .iter()
-        .map(|r| r.determinism)
+        .flat_map(|r| {
+            [
+                Some(r.determinism),
+                r.alignment.as_ref().map(|a| a.determinism),
+            ]
+        })
+        .flatten()
         .min()
         .unwrap_or(Determinism::Exact);
     let mut prov = json!({
@@ -575,6 +669,9 @@ fn write_provenance(
             });
             if r.post_argv.iter().any(|p| !p.is_empty()) {
                 v["post_argv"] = json!(r.post_argv);
+            }
+            if let Some(a) = &r.alignment {
+                v["alignment"] = a.json.clone();
             }
             v
         }).collect::<Vec<_>>(),
