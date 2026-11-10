@@ -1,0 +1,5 @@
+[toolchain]
+# Bump together with `rust-version` in Cargo.toml (one PR, CI must pass).
+channel = "1.99.1"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]
+profile = "minimal"

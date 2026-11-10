@@ -1,0 +1,5 @@
+[alias]
+# Unified commands shared across local scripts/check.sh and CI.
+lint = "clippy --workspace --all-targets --all-features --locked -- -D warnings"
+t = "nextest run --workspace --all-features --locked"
+docs = "doc --workspace --no-deps --all-features --locked"

@@ -1,0 +1,21 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+allow-print-in-tests = true
+avoid-breaking-exported-api = false
+
+disallowed-methods = [
+  { path = "std::env::set_var", reason = "not thread-safe in Rust 2024; pass configuration explicitly" },
+  { path = "std::env::remove_var", reason = "not thread-safe in Rust 2024; pass configuration explicitly" },
+]
+
+# Size & complexity budgets (matching ../ferrogram-decon & ../ferrogram).
+# Exceed one only with #[expect(clippy::<lint>, reason = "...")] at the item, never by raising these.
+too-many-lines-threshold = 60
+too-many-arguments-threshold = 5
+excessive-nesting-threshold = 6
+cognitive-complexity-threshold = 15
+type-complexity-threshold = 250
+max-fn-params-bools = 2
+max-struct-bools = 3

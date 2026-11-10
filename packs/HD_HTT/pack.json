@@ -1,0 +1,261 @@
+{
+ "allele_classes": [
+  {
+   "id": "loss_of_interruption",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "id": "interruption",
+     "kind": "fixed",
+     "sequence": "CAGCAGCCGCCA"
+    }
+   ],
+   "weight": 0
+  }
+ ],
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus HD_HTT at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr4",
+   "end": 3076693,
+   "reference_allele": {
+    "copies": 19,
+    "normal": true,
+    "structure": "(CAG)19 CAACAG CCGCCA (CCG)7"
+   },
+   "start0": 3076603
+  },
+  "hg38": {
+   "chrom": "chr4",
+   "end": 3074966,
+   "reference_allele": {
+    "copies": 19,
+    "normal": true,
+    "structure": "(CAG)19 CAACAG CCGCCA (CCG)7"
+   },
+   "start0": 3074876
+  },
+  "t2t": {
+   "chrom": "chr4",
+   "end": 3073720,
+   "reference_allele": {
+    "copies": 28,
+    "normal": false,
+    "note": "intermediate allele (27-35): not a normal negative control",
+    "structure": "(CAG)28 CAACAG CCGCCA (CCG)7"
+   },
+   "start0": 3073603
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "pure CAG units of segment 'cag' (the CAA CAG interruption is not counted)",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0007739",
+   "name": "Huntington disease",
+   "omim": "143100"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "HD_HTT",
+ "identity": {
+  "gene": "HTT",
+  "hgnc_id": "HGNC:4851",
+  "mane_select": "ENST00000355072",
+  "refseq_select": "NM_001388492.1",
+  "region_type": "coding_exon",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/allele_classes": [
+   {
+    "note": "LOI: CAG replaces CAA; weight 0 = only when requested explicitly (population frequency is a gap)",
+    "source": "PMID:31398342"
+   }
+  ],
+  "/builds/hg19": [
+   {
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=3076603;end=3076693"
+   },
+   {
+    "field": "start_hg19",
+    "file": "04-loci/overlays/HD_HTT.overlay.json",
+    "note": "STRchive interval covers CAG only; extended through (CCG)7",
+    "source": "STRchive"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "note": "19 CAG verified by tralala lead (Phase 2)",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=3074876;end=3074966"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "note": "28 CAG verified by tralala lead (Phase 2)",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=3073603;end=3073720"
+   }
+  ],
+  "/diseases/0": [
+   {
+    "id": "MONDO:0007739",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_resolve_disease"
+   },
+   {
+    "field": "mondo",
+    "source": "STRchive"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/identity": [
+   {
+    "id": "HGNC:4851",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "file": "04-loci/overlays/HD_HTT.overlay.json",
+    "note": "MANE Select, 2026-11-10",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/ranges": [
+   {
+    "id": "NBK1305",
+    "source": "GeneReviews"
+   },
+   {
+    "field": "benign_max",
+    "source": "STRchive"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (gap)",
+    "source": "tralala design"
+   }
+  ],
+  "/segments/1": [
+   {
+    "note": "CAA CAG CCG CCA between tracts",
+    "source": "UCSC hg38 sequence"
+   },
+   {
+    "note": "loss-of-interruption alleles",
+    "source": "PMID:31398342"
+   }
+  ],
+  "/segments/2/length": [
+   {
+    "note": "(CCG)7 most common",
+    "source": "PMID:8162053"
+   }
+  ],
+  "/units": [
+   {
+    "field": "reference_motif_reference_orientation",
+    "source": "STRchive"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 26,
+    "min": 0
+   },
+   {
+    "label": "intermediate",
+    "max": 35,
+    "min": 27
+   },
+   {
+    "label": "reduced_penetrance",
+    "max": 39,
+    "min": 36
+   },
+   {
+    "label": "pathogenic",
+    "max": null,
+    "min": 40
+   }
+  ],
+  "counted_segments": [
+   "cag"
+  ],
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "complex",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "CAG"
+    ],
+    "start": {
+     "CAG": 1.0
+    },
+    "transitions": {
+     "CAG": {
+      "CAG": 1.0
+     }
+    }
+   },
+   "id": "cag",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 26,
+    "min": 10
+   }
+  },
+  {
+   "id": "interruption",
+   "kind": "fixed",
+   "sequence": "CAACAGCCGCCA"
+  },
+  {
+   "chain": {
+    "end_states": [
+     "CCG"
+    ],
+    "start": {
+     "CCG": 1.0
+    },
+    "transitions": {
+     "CCG": {
+      "CCG": 1.0
+     }
+    }
+   },
+   "id": "ccg",
+   "kind": "repeat",
+   "length": {
+    "kind": "fixed",
+    "value": 7
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "CAG": "CAG",
+  "CCG": "CCG"
+ },
+ "version": "0.1.0"
+}

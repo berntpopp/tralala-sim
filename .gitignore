@@ -1,0 +1,5 @@
+/target
+/out
+*.profraw
+junit.xml
+.planning/research/tools/.cache/

@@ -1,0 +1,348 @@
+//! Locus pack types (`tralala-locus-pack/1`), mirroring `schemas/locus-pack.schema.json`.
+//!
+//! Coordinates are 0-based half-open. Semantic validation lives in [`Pack::validate`]; its
+//! executable specification is `.planning/research/tools/validate_pack.py`.
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
+/// Weights by symbol; normalised by the sampler, so they need not sum to 1.
+pub type Weights = BTreeMap<String, f64>;
+
+/// A complete locus pack.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Pack {
+    pub schema: String,
+    pub id: String,
+    pub version: String,
+    pub licence: String,
+    pub attribution: Vec<String>,
+    #[serde(default)]
+    pub repeat_class: Option<RepeatClass>,
+    pub identity: Identity,
+    #[serde(default)]
+    pub diseases: Vec<Disease>,
+    pub chrom_class: ChromClass,
+    pub count_convention: String,
+    pub unit_orientation: Orientation,
+    pub builds: BTreeMap<String, Build>,
+    #[serde(default)]
+    pub flank_bp: Option<u64>,
+    pub units: BTreeMap<String, String>,
+    pub segments: Vec<Segment>,
+    #[serde(default)]
+    pub allele_classes: Vec<AlleleClass>,
+    #[serde(default)]
+    pub ranges: Option<Ranges>,
+    #[serde(default)]
+    pub variants: BTreeMap<String, Variant>,
+    #[serde(default)]
+    pub variant_rules: Vec<VariantRule>,
+    #[serde(default)]
+    pub paralogs: Vec<Paralog>,
+    #[serde(default)]
+    pub assays: Assays,
+    #[serde(default)]
+    pub modules: BTreeMap<String, Module>,
+    pub provenance: BTreeMap<String, Vec<Provenance>>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RepeatClass {
+    PureStr,
+    InterruptedStr,
+    MotifReplacement,
+    Vntr,
+    Complex,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Identity {
+    pub gene: String,
+    #[serde(default)]
+    pub hgnc_id: Option<String>,
+    #[serde(default)]
+    pub mane_select: Option<String>,
+    #[serde(default)]
+    pub refseq_select: Option<String>,
+    pub strand: Strand,
+    #[serde(default)]
+    pub region_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Strand {
+    #[serde(rename = "+")]
+    Plus,
+    #[serde(rename = "-")]
+    Minus,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Disease {
+    pub name: String,
+    #[serde(default)]
+    pub mondo: Option<String>,
+    #[serde(default)]
+    pub omim: Option<String>,
+    pub inheritance: String,
+    pub association: String,
+}
+
+/// Chromosome class; with the sample's sex chromosomes it sets the copy number.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ChromClass {
+    #[serde(rename = "autosome")]
+    Autosome,
+    X,
+    Y,
+    #[serde(rename = "MT")]
+    Mt,
+}
+
+/// Orientation of `units` sequences. `Gene` on a minus-strand locus is reverse-complemented
+/// (and the chain reversed) when assembling in reference orientation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Orientation {
+    Reference,
+    Gene,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Build {
+    pub chrom: String,
+    pub start0: u64,
+    pub end: u64,
+    pub reference_allele: ReferenceAllele,
+    #[serde(default)]
+    pub patches: Vec<Patch>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReferenceAllele {
+    #[serde(default)]
+    pub copies: Option<f64>,
+    #[serde(default)]
+    pub tiles_cleanly: Option<bool>,
+    #[serde(default)]
+    pub normal: Option<bool>,
+    #[serde(default)]
+    pub structure: Option<String>,
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Patch {
+    pub start0: u64,
+    pub end: u64,
+    pub sequence: String,
+    pub reason: String,
+}
+
+/// One ordered piece of the locus region.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Segment {
+    Fixed { id: String, sequence: String },
+    Choice { id: String, options: Vec<ChoiceOption> },
+    Repeat { id: String, chain: Chain, length: LengthModel },
+}
+
+impl Segment {
+    /// The segment id, whatever its kind.
+    #[must_use]
+    pub fn id(&self) -> &str {
+        match self {
+            Self::Fixed { id, .. } | Self::Choice { id, .. } | Self::Repeat { id, .. } => id,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChoiceOption {
+    pub sequence: String,
+    pub weight: f64,
+}
+
+/// First-order Markov chain over unit symbols.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Chain {
+    pub start: Weights,
+    pub transitions: BTreeMap<String, Weights>,
+    /// Empty means any state may end the chain.
+    #[serde(default)]
+    pub end_states: Vec<String>,
+}
+
+/// Length of a repeat segment, in units of that segment.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum LengthModel {
+    Fixed { value: u32 },
+    Uniform { min: u32, max: u32 },
+    TruncatedNormal { mean: f64, sd: f64, min: u32, max: u32 },
+    /// Keys are unit counts as decimal strings (JSON object keys).
+    Empirical { pmf: BTreeMap<String, f64> },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AlleleClass {
+    pub id: String,
+    /// 0 means "only when requested explicitly".
+    pub weight: f64,
+    #[serde(default)]
+    pub label: Option<String>,
+    /// Segments that replace the base segment with the same id.
+    pub segments: Vec<Segment>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Ranges {
+    #[serde(default)]
+    pub note: Option<String>,
+    #[serde(default)]
+    pub counted_segments: Vec<String>,
+    #[serde(default)]
+    pub zygosity_rule: Option<String>,
+    #[serde(default)]
+    pub bands: Vec<Band>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Band {
+    pub label: String,
+    pub min: u32,
+    pub max: Option<u32>,
+    #[serde(default)]
+    pub phenotype: Option<String>,
+}
+
+/// A catalogued variant: ordered edits applied to one unit.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Variant {
+    pub segment: String,
+    pub allowed_units: Vec<String>,
+    /// 1-based unit indices where placement is allowed; empty = anywhere.
+    #[serde(default)]
+    pub allowed_indices: Vec<u32>,
+    pub edits: Vec<Edit>,
+    #[serde(default)]
+    pub net_len: Option<i64>,
+    pub kind: String,
+    #[serde(default)]
+    pub class: Option<String>,
+    #[serde(default)]
+    pub citation: Option<String>,
+    pub strict: bool,
+}
+
+/// Replace `del_len` bases starting at 1-based `start` of the *current* unit with `ins`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Edit {
+    pub start: u32,
+    pub del_len: u32,
+    pub ins: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VariantRule {
+    pub id: String,
+    pub segment: String,
+    #[serde(default)]
+    pub net_len_mod3: Option<u8>,
+    #[serde(default)]
+    pub allowed_indices: Vec<u32>,
+    pub class: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Paralog {
+    pub build: String,
+    pub chrom: String,
+    pub start0: u64,
+    pub end: u64,
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Assays {
+    #[serde(default)]
+    pub amplicon: Vec<Amplicon>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Amplicon {
+    pub name: String,
+    pub forward_primer: String,
+    pub reverse_primer: String,
+    #[serde(default)]
+    pub pcr_bias: Option<PcrParams>,
+}
+
+/// PCR efficiency `E(L) = e_max * exp(-alpha * L)` over `cycles`.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PcrParams {
+    pub e_max: f64,
+    pub alpha: f64,
+    pub cycles: u32,
+}
+
+/// Optional locus plugin; the core never reads `params`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Module {
+    pub module: String,
+    pub params: serde_json::Value,
+}
+
+/// One provenance source. Only `source` is required; other keys are kept verbatim.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Provenance {
+    pub source: String,
+    #[serde(flatten)]
+    pub detail: BTreeMap<String, serde_json::Value>,
+}
+
+/// Validation outcome: errors make a pack unusable, warnings are reported.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Report {
+    pub errors: Vec<String>,
+    pub warnings: Vec<String>,
+}
+
+impl Pack {
+    /// Parse a pack from JSON and run [`Pack::validate`]; any error becomes [`crate::Error::InvalidPack`].
+    pub fn from_json(text: &str) -> crate::Result<(Self, Report)> {
+        let _ = text;
+        todo!("agent core-model")
+    }
+
+    /// Semantic rules of `.planning/design/locus-pack-schema.md` §3 (schema shape is enforced by serde).
+    #[must_use]
+    pub fn validate(&self) -> Report {
+        todo!("agent core-model")
+    }
+}
