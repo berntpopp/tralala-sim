@@ -530,48 +530,30 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA27B_FGF14"
-   },
-   {
     "id": "NBK599589:0001",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+    "source": "GeneReviews",
+    "tool": "genereviews_get_passages_batch"
    }
   ],
   "/ranges/bands/1": [
    {
     "id": "NBK599589:0001",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "id": "NBK599589:0001",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+    "source": "GeneReviews",
+    "tool": "genereviews_get_passages_batch"
    }
   ],
   "/ranges/bands/2": [
    {
     "id": "NBK599589:0001",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+    "source": "GeneReviews",
+    "tool": "genereviews_get_passages_batch"
    },
    {
-    "id": "PMID:39227614",
-    "source": "PubMed"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA27B_FGF14"
+    "note": "category 'full_penetrance' -> pathogenic",
+    "source": "tralala build_pack"
    },
    {
     "note": "open-ended; reported pathogenic_max 937",
@@ -625,12 +607,10 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA27B_FGF14"
+    "id": "NBK599589:0001",
+    "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
+    "source": "GeneReviews",
+    "tool": "genereviews_get_passages_batch"
    },
    {
     "id": "NBK599589:0001",
@@ -668,10 +648,10 @@
    {
     "label": "normal",
     "max": 249,
-    "min": 8
+    "min": 6
    },
    {
-    "label": "intermediate",
+    "label": "reduced_penetrance",
     "max": 300,
     "min": 250
    },
@@ -708,7 +688,7 @@
    "length": {
     "kind": "uniform",
     "max": 249,
-    "min": 8
+    "min": 6
    }
   }
  ],

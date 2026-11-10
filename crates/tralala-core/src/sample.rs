@@ -208,16 +208,23 @@ fn resolve_one(
     let mut segments = Vec::with_capacity(segs.len());
     for seg in segs {
         let id = seg.id().to_owned();
-        let one = |sequence: &str| UnitInstance {
-            symbol: id.clone(),
-            sequence: sequence.to_owned(),
-            variant: None,
+        // An empty fixed/choice sequence (a class placeholder) is no unit at all, so it never
+        // counts as a copy nor appears in the coordinate map.
+        let one = |sequence: &str| {
+            (!sequence.is_empty())
+                .then(|| UnitInstance {
+                    symbol: id.clone(),
+                    sequence: sequence.to_owned(),
+                    variant: None,
+                })
+                .into_iter()
+                .collect::<Vec<_>>()
         };
         let inst = match seg {
             Segment::Fixed { sequence, .. } => SegmentInstance {
                 id: id.clone(),
                 repeat: false,
-                units: vec![one(sequence)],
+                units: one(sequence),
             },
             Segment::Choice { options, .. } => {
                 let w: Vec<f64> = options.iter().map(|o| o.weight).collect();
@@ -229,7 +236,7 @@ fn resolve_one(
                 SegmentInstance {
                     id: id.clone(),
                     repeat: false,
-                    units: vec![one(&options[i].sequence)],
+                    units: one(&options[i].sequence),
                 }
             }
             Segment::Repeat { chain, length, .. } => {
@@ -614,5 +621,23 @@ mod tests {
         let mut bad = spec(1);
         bad.class = Some("nope".into());
         assert!(resolve(&pack, &xx(), &[bad], 9).is_err());
+    }
+
+    #[test]
+    fn empty_fixed_placeholder_is_no_unit() {
+        let mut pack = htt();
+        if let Segment::Fixed { sequence, .. } = &mut pack.segments[1] {
+            sequence.clear();
+        }
+        let haps = resolve(&pack, &xx(), &[spec(1)], 9).expect("resolve");
+        assert!(
+            haps[0].segments[1].units.is_empty(),
+            "no copy, no map record"
+        );
+        assert_eq!(
+            haps[0].segments.len(),
+            3,
+            "the segment itself stays, in order"
+        );
     }
 }
