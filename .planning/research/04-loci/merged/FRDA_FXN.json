@@ -3389,6 +3389,35 @@
   ]
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "NBK1281:0020",
+     "note": "an expanded allele with ~65 tandem GAAGGA hexanucleotides (~130 GAA triplets) is non-pathogenic (Ohshima 1999, Santoro 2020)",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "length fixed at the reported ~65 hexamers (no range given); label benign; the bands count units, so 65 hexamers fall in a GAA band: the class label decides; weight 0 (maintainer decision, #54)",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "gaagga_nonpathogenic": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 65
+       },
+       "unit": "GAAGGA"
+      }
+     ],
+     "significance": "benign"
+    }
+   }
+  },
   "grammar": {
    "provenance": [
     {

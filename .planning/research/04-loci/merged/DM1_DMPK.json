@@ -3759,6 +3759,55 @@
   ]
  },
  "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:29664219",
+     "note": "Tome et al. 2018, family A: a unique CAG interruption in 5' of the expanded CTG repeat, (CTG)29-31 CAG (CTG)n (gene orientation), total 125-170 repeats in six members",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:35008780",
+     "note": "Peric et al. 2021, Table 1 (Tome et al. 2018 rows A1-A4.3: (CTG)31/29/31/31/30 CAG (CTG)n, repeat numbers 170/150/140/125/130/125)",
+     "source": "PubMed"
+    },
+    {
+     "note": "open-ended (CTG)n: 93-140 = the reported totals 125-170 minus the (CTG)29-31 CAG prefix; label pathogenic (all carriers in the DM1 range); no frequency: weight 0 (maintainer decision, #54)",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "interrupted_tome2018": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 31,
+        "min": 29
+       },
+       "unit": "CTG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "CAG"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 140,
+        "min": 93
+       },
+       "unit": "CTG"
+      }
+     ],
+     "significance": "pathogenic"
+    }
+   }
+  },
   "motif_len": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
