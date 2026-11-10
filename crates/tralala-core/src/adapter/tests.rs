@@ -103,10 +103,6 @@ fn validation_rejects_bad_templates() {
     assert!(p[0].contains("post commands must not be empty"), "{p:?}");
     let p = problems(&format!("post = [[\"ccs\", \"{{bogus}}\"]]\n{FAKE}"));
     assert!(p[0].contains("unknown placeholder {bogus}"), "{p:?}");
-    let p = problems(&FAKE.replace("haplotype_only", "bam"));
-    assert!(p[0].contains("unsupported"), "{p:?}");
-    let p = problems(&FAKE.replace("haplotype_only", "sam"));
-    assert_eq!(p, ["origin sam needs outputs.truth"]);
     let p = problems("id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nexecutable = \"y\"\n");
     assert_eq!(
         p,
@@ -305,4 +301,12 @@ fn seed_bounds_accept_decimal_strings() {
     assert!(AdapterDef::from_toml(&with("\"18446744073709551616\"")).is_err());
     assert!(AdapterDef::from_toml(&with("\"ten\"")).is_err());
     assert!(AdapterDef::from_toml(&with("-1")).is_err());
+}
+
+#[test]
+fn origin_kinds() {
+    let p = problems(&FAKE.replace("haplotype_only", "bam"));
+    assert!(p[0].contains("unsupported"), "{p:?}");
+    let p = problems(&FAKE.replace("haplotype_only", "sam"));
+    assert_eq!(p, ["origin sam needs outputs.truth"]);
 }
