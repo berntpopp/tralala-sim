@@ -10,7 +10,8 @@ structures must agree with it. Identifiers are checked against tools/genefoundry
 Every pack field carries the provenance of the draft field it came from. Any problem is a hard
 error; nothing is written unless every requested locus builds. --check compares instead of writing.
 Supported draft classes: pure_str (batch 1) and interrupted_str (batch 2: chain fitted from the
-reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py). Others stop with
+reference alleles; batch 3: polyalanine GCN codon loci, tools/pack_codon.py) and motif_replacement
+(batch 4: the reference allele plus allele classes, tools/pack_classes.py). Others stop with
 "class X not supported yet"; loci held back by maintainer decision are listed in EXCLUDED.
 MONDO policy: each draft OMIM phenotype is kept on its OMIM exactMatch MONDO term, unless MONDO marks
 that term obsoletion_candidate (then a reviewed exception in genefoundry-lookups.json "accepted", as GLS).
@@ -27,6 +28,7 @@ from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, ex
 from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_cite, interval, note,  # noqa: E402
                         overlay_prov, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
+from pack_classes import base_length, class_ranges, motif_classes, seg_id  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)"
@@ -67,6 +69,16 @@ FEATURES = {
     "codon_alphabet": "units", "in_frame_dup_of_ref_window": None, "zygosity_dependent_pathogenicity": None,
     "sub_unit_frameshift_indels": None, "multi_tract_locus": None, "genotype_dependent_label": None,
     "x_inactivation_skew": None, "build_dependent_strand": "builds/reverse",
+    "per_class_unit_length": "allele_classes/segments", "per_class_length_model": "allele_classes/segments/length",
+    "ancestry_keyed_class_priors": "allele_classes/weight", "recessive_genotype_rule": "ranges/zygosity_rule",
+    "multi_state_segment": None, "strand_aware_segment_order": "allele_classes/segments",
+    "motif_specific_instability": None, "maternal_expansion_bias": None, "micro_rearrangement": None,
+    "fixed_position_interruption": "segments/chain", "variable_unit_length interruption": None,
+    "build_specific_reference_length": "builds/reference_allele", "reference_interruptions_by_position": "segments/chain",
+    "rare insertion segments": None, "build_specific_reference_structure": "builds/reference_allele",
+    "purity_based_labelling": None, "somatic_mosaic_interruptions": None, "flank_haplotype_variation": None,
+    "insertion_segment_grammar": "allele_classes/segments", "kb_scale_length_model": None,
+    "paternal_instability": None, "linker_segment": None, "paralog_mappability": None,
 }
 
 
@@ -136,7 +148,7 @@ def build_diseases(d, oid, lk, P):
     omims, pom = value(d, "disease.omim") if d["disease"].get("omim", {}).get("value") else ([], [])
     evidence, pe = value(d, "disease.evidence")
     assoc_t, pa = value(d, "disease.association_type")
-    if len(moi) != 1 or moi[0] not in INHERITANCE:
+    if not moi or len(moi) != 1 or moi[0] not in INHERITANCE:
         raise BuildError(f"disease.inheritance {moi!r}: exactly one of {sorted(INHERITANCE)} supported")
     ev = {"Refuted": "refuted", "Disputed": "disputed"}.get(evidence[0] if len(evidence) == 1 else None)
     assoc = ev or ("mendelian" if "Mendelian" in assoc_t else None)
@@ -211,13 +223,16 @@ def extra_diseases(d, lk, P, prior):
     return out
 
 
-def check_motifs(d, unit, strand):
-    """Draft motif strings (some in gene orientation) must be rotations of the parsed reference unit."""
+def check_motifs(d, unit, strand, cls=None):
+    """Draft motif strings (some in gene orientation) must be rotations of the parsed reference unit.
+    motif_replacement: pathogenic motifs differ from the reference unit; pack_classes checks them."""
     k = len(unit)
     mlen, _ = value(d, "motifs.motif_len")
     if mlen != k:
         raise BuildError(f"motifs.motif_len {mlen} != parsed unit length {k}")
     gene_unit = unit if strand == "+" else revcomp(unit)
+    if cls == "motif_replacement":
+        return gene_unit
     for field, want in (("pathogenic_motif_reference_orientation", unit),
                         ("pathogenic_motif_gene_orientation", gene_unit)):
         got, _ = value(d, "motifs." + field)
@@ -262,9 +277,11 @@ def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gci
     m = re.match(r"\(([ACGT]+)\)(\d+)", ra.get("structure", ""))
     if pure and m and (int(m[2]) != n or (m[1] != unit and revcomp(m[1]) != unit)):
         errs.append(f"{b}: draft structure {ra['structure']!r} disagrees with genome {struct}")
-    lo, hi = normal_band
-    normal = lo <= n <= hi
-    if ra.get("normal") is not None and ra["normal"] != normal:
+    lo, hi = normal_band or (None, None)
+    normal = lo <= n <= hi if normal_band else ra.get("normal")
+    if normal is None:
+        errs.append(f"{b}: no normal band and no draft reference_alleles.{b}.normal")
+    elif ra.get("normal") is not None and ra["normal"] != normal:
         errs.append(f"{b}: draft normal={ra['normal']} but {n} is {'in' if normal else 'outside'} "
                     f"the normal band {lo}-{hi}")
     if errs:
@@ -284,7 +301,7 @@ def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gci
 
 def length_model(d, P):
     lm = d["length_model"]
-    if "kind" in lm or "weights" in lm:
+    if ("kind" in lm and not str(lm["kind"]["value"]).startswith("per_class")) or "weights" in lm:
         kind, pk = value(d, "length_model.kind")
         weights, pw = value(d, "length_model.weights")
         if kind != "categorical":
@@ -409,11 +426,11 @@ def build_pack(oid, d, genomes, builds, lk):
     if oid in EXCLUDED:
         raise BuildError(f"excluded from the catalogue: {EXCLUDED[oid]}")
     cls = d["model"]["class"]
-    if cls not in ("pure_str", "interrupted_str"):
+    if cls not in ("pure_str", "interrupted_str", "motif_replacement"):
         raise BuildError(f"class {cls} not supported yet")
     motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
     codon = cls == "interrupted_str" and is_codon_locus(d, motif)
-    if cls == "interrupted_str":
+    if cls != "pure_str":
         class_stops(d, codon)
     if len(motif) != 1 or not re.fullmatch("[ACGTN]+" if codon else "[ACGT]+", motif[0]):
         raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
@@ -421,7 +438,9 @@ def build_pack(oid, d, genomes, builds, lk):
     P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
     ident = build_identity(d, oid, lk, P)
     diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
-    bands, normal_band = build_bands(d, len(motif[0]), refuted, level, P, info)
+    banded = cls != "motif_replacement" or one_motif_classes(d, motif[0])
+    bands, normal_band = build_bands(d, len(motif[0]), refuted, level, P, info) if banded else \
+        (None, pair(d, "benign") and pair(d, "benign")[:2])
     missing = sorted(set(builds) - set(genomes)) + [f"coordinates.{b}" for b in builds if b not in d["coordinates"]]
     if missing:
         raise BuildError(f"no --genome or draft {missing}")
@@ -437,7 +456,18 @@ def build_pack(oid, d, genomes, builds, lk):
     chrom = chroms.pop().removeprefix("chr")
     chrom_class = {"X": "X", "Y": "Y", "M": "MT", "MT": "MT"}.get(chrom, "autosome")
     P["/chrom_class"] = [note("tralala build_pack", f"from chromosome chr{chrom} of every build")]
-    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P), "chain": chain}
+    seg = {"id": "body", "kind": "repeat", "length": length_model(d, P) if normal_band else base_length(d, blocks, P),
+           "chain": chain}
+    segs, classes, ids = [seg], [], ["body"]
+    if cls == "motif_replacement":
+        unit = next(iter(chain["start"]))  # every reference allele starts with a whole reference unit
+        classes, n_seg, cused = motif_classes(d, unit, motif[0], ident["strand"], P, info)
+        used |= cused
+        ids = [seg_id(i) for i in range(n_seg)]
+        for i in range(1, n_seg):
+            segs.append({"id": ids[i], "kind": "fixed", "sequence": ""})
+            P[f"/segments/{i}"] = [note("tralala build_pack", f"empty placeholder; allele classes with {n_seg} ordered "
+                                        "segments replace it")]
     conv_field = next((f for f in ("count_convention", "counting_convention") if f in d["length_model"]), None)
     if conv_field:
         conv, P["/count_convention"] = value(d, f"length_model.{conv_field}")
@@ -449,6 +479,10 @@ def build_pack(oid, d, genomes, builds, lk):
     P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
         "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
     P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")]
+    ranges = {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg} if bands is not None else \
+        class_ranges(d, classes, unit, ids, zyg, P)
+    if classes:
+        conv += f"; allele classes replace {ids} with their own units"
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
     P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
     pack = {
@@ -457,22 +491,29 @@ def build_pack(oid, d, genomes, builds, lk):
                         "re-structured by tralala"],
         "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
-        "units": {u: u for u in sorted(used)}, "segments": [seg],
-        "ranges": {"bands": bands, "counted_segments": ["body"], "zygosity_rule": zyg},
-        "provenance": P,
+        "units": {u: u for u in sorted(used)}, "segments": segs, **({"allele_classes": classes} if classes else {}),
+        "ranges": ranges, "provenance": P,
     }
     return pack, features, info
+
+
+def one_motif_classes(d, motif):
+    """Length bands apply to a motif_replacement locus only if every draft class uses the reference
+    motif alone (then the draft ranges count the same units as segment 'body')."""
+    acs = d["motifs"].get("allele_classes", {}).get("value")
+    units = {s.get("unit") for c in (acs.values() if isinstance(acs, dict) else []) for s in c.get("segments", [])}
+    return bool(units) and units <= set(rotations(motif) + rotations(revcomp(motif))) and pair(d, "benign") is not None
 
 
 def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, P, info):
     """pure_str / interrupted_str body: parse every build into motif units; returns (blocks, chain,
     used units, count convention default, count mode)."""
-    documented = documented_units(d, ident["strand"]) if cls == "interrupted_str" else {}
+    documented = documented_units(d, ident["strand"]) if cls != "pure_str" else {}
     parsed, errs = {}, []
     for b in builds:
         try:
             parsed[b] = build_coords(d, oid, b, genomes[b], motif[0], set(documented) if documented or
-                                     cls == "interrupted_str" else None, P)
+                                     cls != "pure_str" else None, P)
         except BuildError as e:
             errs.append(str(e))
     if errs:
@@ -481,7 +522,7 @@ def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, 
     if len(units) != 1:
         raise BuildError(f"builds parse to different unit phases {sorted(units)}")
     unit = units.pop()
-    mode = count_mode(d, unit, parsed) if cls == "interrupted_str" else None
+    mode = count_mode(d, unit, parsed) if cls != "pure_str" else None
     blocks = {}
     for b, (blk, _, n, toks, trimmed, gcite) in parsed.items():
         copies = len(expand(unit, toks)) if mode == "total" else n
@@ -493,11 +534,11 @@ def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, 
         blocks[b] = blk
     if errs:
         raise BuildError("\n  ".join(errs))
-    gene_unit = check_motifs(d, unit, ident["strand"])
+    gene_unit = check_motifs(d, unit, ident["strand"], cls)
     P["/units"] = pmotif + [note("tralala build_pack", f"reference orientation; gene orientation {gene_unit}")]
     if unit != motif[0]:
         P["/units"].append(note("tralala build_pack", f"{unit} is the rotation of {motif[0]} that tiles the interval"))
-    if cls == "pure_str":
+    if cls == "pure_str" or (cls == "motif_replacement" and all(len(p[3]) == 1 for p in parsed.values())):
         chain, used = {"start": {unit: 1.0}, "transitions": {unit: {unit: 1.0}}, "end_states": [unit]}, {unit}
         P["/segments/0"] = pmotif + [note("tralala build_pack", f"pure {unit} self-loop")]
     else:

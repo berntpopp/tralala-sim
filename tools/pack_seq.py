@@ -68,7 +68,9 @@ def split_literals(toks, k, allowed):
             continue
         chunks = [t[i:i + k] for i in range(0, len(t), k)]
         if len(t) % k or any(c not in allowed for c in chunks):
-            return None
+            if t not in allowed:  # a documented unit of another length (e.g. a truncated TTA unit)
+                return None
+            chunks = [t]
         out += chunks
     return out
 
@@ -77,15 +79,16 @@ def parse_body(seq, before, after, motif, alphabet=None):
     """Describe seq in reference orientation as partial + unit runs (with interruptions) + partial.
     alphabet None (pure_str): interruptions are only described. alphabet = set of documented
     interruption units (interrupted_str): every non-motif stretch must split into those units, each
-    taken as written or rotated like the motif. Picks the rotation of motif and the left trim with the
-    most units, then the most motif units, then the fewest literal bases (ties: motif itself).
+    taken as written or rotated like the motif (a unit of another length only as written, whole).
+    Picks the rotation of motif and the left trim with the most units, then the most motif units, then the fewest literal bases (ties: motif itself).
     Partial ends must be pieces of the unit (< k bases), the body must start with a whole motif unit,
     and the run must not continue into the flanks.
     Returns (unit, copies, tokens, trim_left, trim_right); tokens are int runs and literal strings."""
     k, best = len(motif), None
     for r, unit in enumerate(rotations(motif)):
         allowed = None if alphabet is None else \
-            {x for a in alphabet if len(a) == k for x in (a, a[r:] + a[:r])} - {unit}
+            {x for a in alphabet if len(a) == k for x in (a, a[r:] + a[:r])} - {unit} | \
+            {a for a in alphabet if len(a) != k}  # other lengths only as written
         for off in range(k):
             if seq[:off] != unit[k - off:]:
                 continue
