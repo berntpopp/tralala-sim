@@ -92,6 +92,7 @@ fn validate_accepts_shipped_inputs_and_rejects_garbage() {
         "adapters/fake.toml",
         "adapters/reseq2.toml",
         "adapters/pbsim3_clr.toml",
+        "adapters/pbsim3_hifi.toml",
         "adapters/nanosim.toml",
         "adapters/pbsim3_ont.toml",
     ]);
