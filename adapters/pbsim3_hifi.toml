@@ -1,6 +1,7 @@
 # PBSIM3 single pass with a HiFi-like ERRHMM model (config-schema §3, research 03 §3.3).
 # Depth is per record, so one haplotype per call. Not run in CI (needs pbsim).
-# ponytail: PBSIM3 writes .fq.gz/.maf.gz, which tralala v0.1 refuses (no gzip); upgrade: flate2.
+# PBSIM3 writes .fq.gz/.maf.gz; tralala gunzips them (flate2, ADR 0008). Amplicon read counts are
+# converted to --depth with length_mean (read_len_param, config-schema §3).
 id          = "pbsim3_hifi"
 platform    = "pacbio"
 kind        = "command"
@@ -10,6 +11,7 @@ args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--genome", "{input}", "--depth", "{coverage}", "--length-mean", "{param.length_mean}",
         "--length-sd", "{param.length_sd}", "--seed", "{seed}", "--prefix", "{prefix}"]
 quantity    = ["coverage"]
+read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean read length
 params      = { model = "/models/ERRHMM-SEQUEL.model", length_mean = "15000", length_sd = "3000" }
 timeout_s   = 0
 
