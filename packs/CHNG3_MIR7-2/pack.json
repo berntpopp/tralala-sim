@@ -428,6 +428,10 @@
    {
     "note": "STRchive evidence level Strong",
     "source": "tralala build_pack"
+   },
+   {
+    "note": "reported as pathogenic; below the normal band, so contraction_pathogenic",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -557,7 +561,7 @@
  "ranges": {
   "bands": [
    {
-    "label": "pathogenic",
+    "label": "contraction_pathogenic",
     "max": 3,
     "min": 3
    },
