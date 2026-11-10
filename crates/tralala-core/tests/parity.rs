@@ -74,6 +74,7 @@ fn g8_fixed_chains() {
     let sample = Sample {
         build: "hg38".into(),
         sex: "XX".into(),
+        name: None,
     };
     for f in fixtures.as_array().expect("array") {
         let chain: Vec<String> = f["chain"]

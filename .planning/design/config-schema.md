@@ -18,10 +18,14 @@ threads  = 4                   # parallelism only; never changes output bytes
 [reference.hg38]               # one table per build used; any build name a pack defines
 fasta = "/data/ref/hg38.fa"    # .fai required (samtools faidx)
 chrom_alias = { }              # optional, e.g. { chr1 = "1" } for Ensembl-style FASTA
+align = "region"               # region (default) | genome: what library `align` aligns against
+align_pad_bp = 11000           # region mode: bases kept each side of a locus; default flank_bp + 10000, >= flank_bp
+mmi = "/data/ref/hg38.fa.map-hifi.mmi"   # genome mode, minimap2 only: prebuilt index (header-checked)
 
 [sample]
 build = "hg38"
 sex   = "XX"                   # XX | XY | X0 | XXY ...; sets copy number for chrom_class X/Y
+name  = "NA00001"              # @RG SM tag; required when a library aligns; [A-Za-z0-9._-]+
 
 [[locus]]
 pack     = "packs/ADTKD_MUC1/pack.json"
@@ -41,6 +45,7 @@ flank_bp = 10000               # overrides pack.flank_bp
 kind     = "wgs"               # wgs | amplicon
 coverage = 30.0                # total over all copies; split by copy and fraction
 adapters = ["reseq2", "pbsim3_clr"]
+align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: adapter -> aligner (adapters/aligners/<id>.toml)
 
 [[library]]
 kind     = "amplicon"
@@ -124,6 +129,34 @@ kind = "maf"                               # name_regex | maf | sam | haplotype_
 **Model files.** Any `param` value that names an existing file is hashed into the fingerprint (fixes MucOneUp finding A5).
 
 **Worked entries.** File 03 §3.3 has worked entries for ReSeq2 (`sorted_exact`), NanoSim (`determinism = "none"`, recorded as such) and PBSIM3 (`exact`, one record per call). They ship as `adapters/*.toml` in Phase 4 (ReSeq2 and PBSIM3 corrected after real runs, file 03 §3.4), together with `native_basic.toml` (`kind = "native"`), which needs no executable.
+
+## 3a. Aligner files (`adapters/aligners/<id>.toml`)
+
+A library's `align = { <adapter> = "<aligner>" }` aligns that adapter's reads after they are written, into `reads/L{lib}.{adapter}.bam` + `.bai`. Each key must be one of the library's adapters; `sample.name` is then required.
+
+```toml
+id           = "bwa_mem"
+executable   = "bwa"                    # resolves like an adapter executable (against adapters/aligners/)
+index_format = "bwa"                    # bwa | minimap2: which prebuilt index genome mode needs
+preset       = "map-hifi"               # minimap2 only: sr | map-ont | map-hifi | map-pb; rendered as {preset}
+determinism  = "exact"                  # exact | sorted_exact | none
+versions = [{ cmd = ["bwa"], line = "Version:" }, { cmd = ["samtools", "--version"] }]
+index    = [["bwa", "index", "{reference}"]]   # region mode only: index the small region FASTA
+args = ["mem", "-t", "{threads}", "-K", "100000000", "-R", "{read_group}", "-o", "{sam}", "{reference}", "{r1}", "{r2}"]
+post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
+        ["samtools", "index", "{output}"]]
+timeout_s = 0
+```
+
+**Placeholders.** `{reference}` (region FASTA, genome FASTA = bwa prefix, or the `.mmi`), `{r1}`, `{r2}` (a whole token, dropped for single-end reads), `{threads}`, `{read_group}` (`@RG\tID:L{lib}.{adapter}\tSM:{sample.name}\tPL:{ILLUMINA|ONT|PACBIO}` with literal `\t`, as bwa and minimap2 take it), `{sam}` (the aligner's SAM output), `{output}` (the BAM), `{out_dir}` (the job directory `work/align/L{lib}.{adapter}`), `{preset}`. `index` steps may use only `{reference} {out_dir} {threads} {preset}`. Validation (all errors): unknown placeholders or keys, `args` without `{r1}`, `{reference}` or `{sam}`, no `post` step with `{output}`, `{r2}` inside a longer token, a minimap2 aligner without a known preset, a bwa aligner with one, empty commands.
+
+**Versions.** Each probe's first output line is recorded (`line` set: the first line containing it, exit status ignored, for bwa whose only version output is its usage). A failing probe stops the run.
+
+**Run.** In the job directory: region mode writes `region.fa` (each locus ± `align_pad_bp`, clamped to the contig, overlapping intervals merged, records `tll_region{i}`) and runs `index`; genome mode runs no `index` step. A bwa aligner then needs `<reference>.{amb,ann,bwt,pac,sa}`; in genome mode their absence is an error that says `bwa index <fasta>`. A minimap2 aligner in genome mode uses the declared `mmi`, else `<fasta>.<preset>.mmi`, else `<fasta>.mmi`, when its header (k, w, homopolymer flag) matches the preset, its sequence count matches the `.fai` and it is not older than the FASTA; otherwise an error with the `minimap2 -x <preset> -d` command. tralala never indexes a whole genome. After `args`, tralala rewrites `{sam}` in place: `@SQ` = every `.fai` contig in order (the BAM is valid against the full genome FASTA), `@PG` dropped, RNAME/POS, RNEXT/PNEXT and the `SA:Z`/`XA:Z` tags lifted by the region offset. Then `post` runs; `{output}` and `{output}.bai` must exist.
+
+**Determinism.** The BAM bytes depend on the reads and the reference only: the `@PG` lines (argv with absolute paths and `-t`) are dropped, samtools runs with `--no-PG`, bwa runs with a fixed `-K`. Checked by rerunning with another thread count into another directory (`make test-external`). Provenance records `reads[].alignment` = `{file, aligner, reference, target, regions, read_group, records, versions, argv, determinism}`, where `determinism` is the weaker of the aligner's and the reads'.
+
+ponytail: region mode cannot mismap reads to paralogs or off-target copies outside the region (NOTCH2NLC, GOLGA8A); use `align = "genome"` for those.
 
 ## 4. Outputs
 

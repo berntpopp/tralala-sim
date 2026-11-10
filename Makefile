@@ -22,7 +22,7 @@ check-full: ## Full gate: fast + doctest docs shear typos deny schemas
 test: ## Run tests (nextest)
 	scripts/check.sh test
 
-test-external: ## Run real PBSIM3 + ReSeq2 tests (needs conda/external-tools.yml env, see docs/adapters.md)
+test-external: ## Run real PBSIM3, ReSeq2, bwa, minimap2 tests (needs conda/external-tools.yml env, see docs/adapters.md)
 	scripts/check.sh external
 
 lint: ## Clippy, warnings are errors

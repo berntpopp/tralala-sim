@@ -21,6 +21,7 @@ use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
+use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, read_fai, write_fasta, write_fastq};
 
@@ -40,6 +41,8 @@ struct Locus {
     copies: u32,
     haps: Vec<Haplotype>,
     asm: Vec<Assembled>,
+    /// The locus ± `align_pad_bp` on the reference, aligned against in region mode.
+    piece: Piece,
 }
 
 /// Options from the command line.
@@ -88,7 +91,8 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
             }
         }
     }
-    let fp = fingerprint(&json!({
+    let stage = align::stage(&cfg, &abs(&opts.adapters)?)?;
+    let mut fp_input = json!({
         "config": content_config(&cfg)?,
         "packs": loci.iter().map(|l| serde_json::to_value(&l.pack).map(|v| (l.pack.id.clone(), v)))
             .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("pack"))?,
@@ -96,15 +100,21 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
             .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("adapter"))?,
         "inputs": inputs,
         "tralala": env!("CARGO_PKG_VERSION"),
-    }));
+    });
+    if let Some(s) = &stage {
+        fp_input["aligners"] = serde_json::to_value(&s.defs).map_err(ctx("aligner"))?;
+    }
+    let fp = fingerprint(&fp_input);
 
-    let mut runs = vec![(out.clone(), loci)];
+    let align_work = abs(&out)?.join("work").join("align");
+    let mut runs = vec![(out.clone(), loci, align_work.clone())];
     if cfg.emit.wildtype_twin {
         let twin = runs[0].1.iter().map(twin_locus).collect::<Res<Vec<_>>>()?;
-        runs.push((out.join("wildtype"), twin));
+        runs.push((out.join("wildtype"), twin, align_work.join("wildtype")));
     }
-    for (dir, loci) in &runs {
-        let reads = write_run(dir, &cfg, loci, &sims, &fp)?;
+    for (dir, loci, work) in &runs {
+        let align = stage.as_ref().map(|s| (s, work.as_path()));
+        let reads = write_run(dir, &cfg, loci, &sims, &fp, align)?;
         write_provenance(dir, &cfg, &fp, &inputs, &reads)?;
     }
     Ok((out, warnings))
@@ -173,6 +183,8 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         fetch(fasta, &fai, chrom, a, b).map_err(ctx(format!("{}:{chrom}:{a}-{b}", fasta.display())))
     };
     let (flank5, flank3) = (get(f5_start, build.start0)?, get(build.end, f3_end)?);
+    let pad = align::pad(reference, flank).map_err(ctx(format!("config: {}", pack.id)))?;
+    let piece = Piece::around(chrom, build.start0, build.end, pad, chrom_len);
     let region = [flank5.as_slice(), &get(build.start0, build.end)?, &flank3].concat();
 
     // Each locus gets its own master seed so two loci never share a stream.
@@ -192,6 +204,7 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         copies,
         haps,
         asm,
+        piece,
     };
     Ok((locus, sha256_hex(&region), report.warnings))
 }
@@ -211,6 +224,7 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         flank5: l.flank5.clone(),
         flank3: l.flank3.clone(),
         copies: l.copies,
+        piece: l.piece.clone(),
     })
 }
 
@@ -261,6 +275,9 @@ struct ReadsInfo {
     reads: usize,
     /// Jobs whose quantity was converted to the one the tool accepts.
     conversions: Vec<Value>,
+    /// FASTQ file names written to `reads/`: R1, then R2 when paired.
+    fastq: Vec<String>,
+    alignment: Option<align::Info>,
 }
 
 /// Provenance record of a command job whose quantity the tool does not accept natively.
@@ -281,12 +298,17 @@ fn conversion(def: &AdapterDef, job: &Job<'_>) -> Result<Option<Value>, String> 
     }))
 }
 
+#[expect(
+    clippy::too_many_arguments,
+    reason = "one past the limit; a struct would only rename the arguments"
+)]
 fn write_run(
     dir: &Path,
     cfg: &RunConfig,
     loci: &[Locus],
     sims: &Sims,
     fp: &str,
+    align: Option<(&align::Stage, &Path)>,
 ) -> Res<Vec<ReadsInfo>> {
     fs::create_dir_all(dir.join("reads")).map_err(ctx(dir.display()))?;
     let mut fa = Vec::new();
@@ -318,7 +340,24 @@ fn write_run(
                 lib: li,
                 adapter: id,
             };
-            let info = simulate_adapter(dir, &ctx_info, def, sim.as_ref(), &jobs)?;
+            let mut info = simulate_adapter(dir, &ctx_info, def, sim.as_ref(), &jobs)?;
+            if let Some((stage, work)) = align
+                && let Some(aligner) = lib.adapters().1.get(id)
+            {
+                let set = align::ReadSet {
+                    dir,
+                    base: &info.file,
+                    fastq: &info.fastq,
+                    platform: &def.platform,
+                    work,
+                };
+                let pieces = loci.iter().map(|l| l.piece.clone()).collect();
+                let mut a = stage.run(aligner, pieces, &set)?;
+                // A BAM is no more reproducible than the reads it aligns.
+                a.determinism = a.determinism.min(info.determinism);
+                a.json["determinism"] = json!(a.determinism);
+                info.alignment = Some(a);
+            }
             infos.push(info);
         }
     }
@@ -444,32 +483,40 @@ fn simulate_adapter(
         collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
     }
     let base = format!("L{}.{}", c.lib, c.adapter);
-    write_reads(dir, &format!("{base}.R1.fastq"), &r1)?;
+    let mut fastq = vec![format!("{base}.R1.fastq")];
     if paired == Some(true) {
-        write_reads(dir, &format!("{base}.R2.fastq"), &r2)?;
+        fastq.push(format!("{base}.R2.fastq"));
+    }
+    for (name, recs) in fastq.iter().zip([&r1, &r2]) {
+        write_reads(dir, name, recs)?;
     }
     fs::write(
         dir.join("reads").join(format!("{base}.manifest.tsv")),
         manifest_tsv(&rows),
     )
     .map_err(ctx(&base))?;
-    let determinism = match def.kind {
-        AdapterKind::Native => Determinism::Exact,
-        AdapterKind::Command => def
-            .seed
-            .as_ref()
-            .map_or(Determinism::None, |s| s.determinism),
-    };
     Ok(ReadsInfo {
         file: base,
         adapter: c.adapter.to_owned(),
-        determinism,
+        determinism: adapter_determinism(def),
         tool_version: version,
         argv,
         post_argv,
         reads: rows.len(),
         conversions,
+        fastq,
+        alignment: None,
     })
+}
+
+fn adapter_determinism(def: &AdapterDef) -> Determinism {
+    match def.kind {
+        AdapterKind::Native => Determinism::Exact,
+        AdapterKind::Command => def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism),
+    }
 }
 
 type Sinks<'s> = (
@@ -550,7 +597,13 @@ fn write_provenance(
 ) -> Res<()> {
     let weakest = reads
         .iter()
-        .map(|r| r.determinism)
+        .flat_map(|r| {
+            [
+                Some(r.determinism),
+                r.alignment.as_ref().map(|a| a.determinism),
+            ]
+        })
+        .flatten()
         .min()
         .unwrap_or(Determinism::Exact);
     let prov = json!({
@@ -566,6 +619,9 @@ fn write_provenance(
             });
             if r.post_argv.iter().any(|p| !p.is_empty()) {
                 v["post_argv"] = json!(r.post_argv);
+            }
+            if let Some(a) = &r.alignment {
+                v["alignment"] = a.json.clone();
             }
             v
         }).collect::<Vec<_>>(),

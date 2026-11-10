@@ -1,0 +1,367 @@
+{
+  "bwa_mem": {
+    "paired": {
+      "args": [
+        "bwa",
+        "mem",
+        "-t",
+        "4",
+        "-K",
+        "100000000",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [
+        [
+          "bwa",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "bwa",
+        "mem",
+        "-t",
+        "4",
+        "-K",
+        "100000000",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [
+        [
+          "bwa",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
+  "fake_align": {
+    "paired": {
+      "args": [
+        "../../fixtures/fake-align.sh",
+        "align",
+        "/w/L0.x/region.fa",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "/w/L0.x/aligned.sam",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [
+        [
+          "../../fixtures/fake-align.sh",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "../../fixtures/fake-align.sh",
+          "sort",
+          "/w/L0.x/aligned.sam",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "../../fixtures/fake-align.sh",
+        "align",
+        "/w/L0.x/region.fa",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "/w/L0.x/aligned.sam",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [
+        [
+          "../../fixtures/fake-align.sh",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "../../fixtures/fake-align.sh",
+          "sort",
+          "/w/L0.x/aligned.sam",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
+  "minimap2_hifi": {
+    "paired": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "map-hifi",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "map-hifi",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
+  "minimap2_ont": {
+    "paired": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "map-ont",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "map-ont",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
+  "minimap2_sr": {
+    "paired": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "sr",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-x",
+        "sr",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  }
+}

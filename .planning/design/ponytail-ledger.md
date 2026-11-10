@@ -17,6 +17,8 @@
 | Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |
 | GC-dependent coverage | uniform | GC-rich CGG loci (v0.3); per-base weight in the fragment sampler |
 | Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
+| Region-mode alignment | BAM files aligned to the loci ± `align_pad_bp` and lifted to the genome; no read can land outside the region | paralog benchmarks (NOTCH2NLC, GOLGA8A): `[reference.<build>] align = "genome"` already exists; make it the default there |
+| SAM lift tag list | only `SA:Z` and `XA:Z` carry coordinates (bwa 0.7.18, minimap2 2.30); other tags copied | an aligner that writes another coordinate tag: a per-aligner tag list |
 | gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); tralala's own outputs are plain FASTQ/TSV | first run whose outputs exceed about 1 GB: write `.gz` and stream instead of buffering |
 | BAM/SAM parsing for origins | MAF and name-regex origins; plain-text SAM | first adapter that emits only BAM |
 | ccs (PacBio multi-pass → HiFi) | `pbsim3_clr`: single pass, ERRHMM at 0.85 (CLR-like, Phred-0 qualities); no HiFi adapter | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |

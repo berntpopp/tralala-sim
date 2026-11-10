@@ -45,6 +45,39 @@ pub struct Reference {
     pub fasta: String,
     #[serde(default)]
     pub chrom_alias: BTreeMap<String, String>,
+    /// What libraries with `align` are aligned against. Left out of the fingerprint when default.
+    #[serde(default, skip_serializing_if = "AlignTo::is_region")]
+    pub align: AlignTo,
+    /// Region mode: bases kept on each side of a locus; default `flank_bp + 10000`, must be
+    /// at least the locus `flank_bp`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub align_pad_bp: Option<u64>,
+    /// Genome mode, minimap2: a prebuilt `.mmi`; otherwise `<fasta>.<preset>.mmi` or
+    /// `<fasta>.mmi` is used when its header matches the preset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mmi: Option<String>,
+}
+
+/// Alignment target.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AlignTo {
+    /// The loci ± `align_pad_bp`, extracted and indexed per job; BAM files are lifted to the genome.
+    #[default]
+    Region,
+    /// The whole FASTA through its prebuilt index (bwa files or a matching `.mmi`).
+    Genome,
+}
+
+impl AlignTo {
+    #[must_use]
+    #[expect(
+        clippy::trivially_copy_pass_by_ref,
+        reason = "serde skip_serializing_if passes &T"
+    )]
+    pub fn is_region(&self) -> bool {
+        *self == Self::Region
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -53,6 +86,9 @@ pub struct Sample {
     pub build: String,
     /// Sex-chromosome complement, e.g. `XX`, `XY`, `X0`, `XXY`.
     pub sex: String,
+    /// Sample name, the `@RG` `SM` tag; required when a library aligns.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -105,6 +141,9 @@ pub enum Library {
     Wgs {
         coverage: f64,
         adapters: Vec<String>,
+        /// Adapter id → aligner id (`adapters/aligners/<id>.toml`).
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        align: BTreeMap<String, String>,
     },
     Amplicon {
         assay: String,
@@ -112,6 +151,8 @@ pub enum Library {
         #[serde(default)]
         pcr: Option<PcrParams>,
         adapters: Vec<String>,
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        align: BTreeMap<String, String>,
     },
 }
 
@@ -121,6 +162,21 @@ pub struct Emit {
     /// Also emit the same run without variants (paired negative control).
     #[serde(default)]
     pub wildtype_twin: bool,
+}
+
+impl Library {
+    /// The library's adapter ids and its adapter → aligner map.
+    #[must_use]
+    pub fn adapters(&self) -> (&[String], &BTreeMap<String, String>) {
+        match self {
+            Self::Wgs {
+                adapters, align, ..
+            }
+            | Self::Amplicon {
+                adapters, align, ..
+            } => (adapters, align),
+        }
+    }
 }
 
 impl RunConfig {

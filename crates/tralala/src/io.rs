@@ -64,6 +64,17 @@ pub(crate) fn read_fai(fai: &Path) -> io::Result<BTreeMap<String, FaiEntry>> {
     Ok(out)
 }
 
+/// `(name, length)` of every `.fai` contig in file order (a BAM header lists them so).
+pub(crate) fn fai_contigs(fai: &Path) -> io::Result<Vec<(String, u64)>> {
+    let index = read_fai(fai)?;
+    let text = std::fs::read_to_string(fai)?;
+    Ok(text
+        .lines()
+        .filter_map(|l| l.split('\t').next())
+        .filter_map(|n| index.get(n).map(|e| (n.to_string(), e.len)))
+        .collect())
+}
+
 /// Bases `[start0, end)` of `chrom`, uppercase, read by seeking via the `.fai` index.
 pub(crate) fn fetch(
     fasta: &Path,
