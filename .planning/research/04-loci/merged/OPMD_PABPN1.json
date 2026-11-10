@@ -795,6 +795,34 @@
   }
  },
  "disease": {
+  "additional": {
+   "provenance": [
+    {
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1126:0033",
+     "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "second entry, AR (biallelic)",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "value": [
+    {
+     "association": "mendelian",
+     "inheritance": "AR",
+     "mondo": "MONDO:0958176",
+     "omim": "164300"
+    }
+   ]
+  },
   "age_onset": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -980,17 +1008,35 @@
    ]
   },
   "inheritance": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "inheritance",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPMD_PABPN1"
+   "provenance": [
+    {
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "OPMD: one disease listed twice, AD and AR",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "reason": "One inheritance per disease entry: the AD entry here, the AR entry in disease.additional (same MONDO).",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPMD_PABPN1"
+    },
+    "value": [
+     "AD",
+     "AR"
+    ]
    },
    "value": [
-    "AD",
-    "AR"
+    "AD"
    ]
   },
   "malacard": {
@@ -1044,17 +1090,21 @@
   "mondo": {
    "provenance": [
     {
-     "id": "MONDO:0008116",
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease"
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "note": "STRchive MONDO:0958176 and MONDO:0008116",
+     "source": "STRchive"
     },
     {
-     "release": "2026-11-08",
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations"
+     "id": "MONDO:0958176",
+     "note": "OMIM 164300 exactMatch; the umbrella MONDO:0008116 has no OMIM xref (request 3a0c30fb3103)",
+     "request_id": "98d616d5026b",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_get_disease"
     }
    ],
-   "reason": "add parent OPMD term used by GenCC Definitive curations",
+   "reason": "One disease (OPMD, OMIM 164300) on its OMIM exactMatch MONDO term; the umbrella term MONDO:0008116 is dropped.",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1069,8 +1119,7 @@
     ]
    },
    "value": [
-    "0958176",
-    "0008116"
+    "0958176"
    ]
   },
   "omim": {
@@ -1336,6 +1385,36 @@
    },
    "value": 10
   },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1126:0033",
+     "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "bands per GeneReviews NBK1126:0001: normal 10, pathogenic 11+ (open)",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "value": {
+    "normal": [
+     10,
+     10
+    ],
+    "pathogenic": [
+     11,
+     18
+    ]
+   }
+  },
   "intermediate_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1382,23 +1461,30 @@
    "value": 18
   },
   "pathogenic_min": {
-   "confirmed_by": [
+   "provenance": [
     {
-     "id": "NBK1126",
-     "passage": "NBK1126:0001",
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_chapter_section"
+     "id": "NBK1126:0001",
+     "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "tralala maintainer decision"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPMD_PABPN1"
+   "reason": "GeneReviews NBK1126:0001: expanded alleles are GCN[11_18]; a single 11 is often mild (penetrance by size and zygosity)",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPMD_PABPN1"
+    },
+    "value": 12
    },
-   "value": 12
+   "value": 11
   }
  },
  "links": {

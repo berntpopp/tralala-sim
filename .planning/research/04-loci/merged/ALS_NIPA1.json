@@ -689,17 +689,37 @@
    ]
   },
   "omim": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "omim",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/ALS_NIPA1"
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "omim",
+     "file": "data/STRchive-loci.json",
+     "note": "STRchive gives OMIM 105400",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0007103",
+     "note": "OMIM 105400 is 'amyotrophic lateral sclerosis type 1' (exactMatch MONDO:0007103), the SOD1 form; the draft MONDO:0004976 (amyotrophic lateral sclerosis) has no OMIM exactMatch (request de1263e6b997)",
+     "request_id": "3fcd7185267c",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "reason": "OMIM 105400 is ALS1 (SOD1), not a NIPA1 phenotype; the pack keeps the umbrella term MONDO:0004976 for the disputed NIPA1 GCG modifier association and carries no OMIM id.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "omim",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    "value": [
+     "105400"
+    ]
    },
-   "value": [
-    "105400"
-   ]
+   "value": []
   },
   "orphanet": {
    "provenance": {

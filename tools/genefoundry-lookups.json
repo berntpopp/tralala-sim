@@ -2576,6 +2576,134 @@
     ]
    },
    "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "query": "PABPN1"
+   },
+   "date": "2026-11-10",
+   "request_id": "7e953ac2f815",
+   "result": {
+    "approved_symbol": "PABPN1",
+    "hgnc_id": "HGNC:8565"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:8565"
+   },
+   "date": "2026-11-10",
+   "request_id": "2043221a414f",
+   "result": {
+    "hgnc_id": "HGNC:8565",
+    "omim_id": [
+     "602279"
+    ],
+    "symbol": "PABPN1"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "FOXL2"
+   },
+   "date": "2026-11-10",
+   "request_id": "8a93994af5a4",
+   "result": {
+    "approved_symbol": "FOXL2",
+    "hgnc_id": "HGNC:1092"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:1092"
+   },
+   "date": "2026-11-10",
+   "request_id": "17c0edd7c990",
+   "result": {
+    "hgnc_id": "HGNC:1092",
+    "omim_id": [
+     "605597"
+    ],
+    "symbol": "FOXL2"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "NIPA1"
+   },
+   "date": "2026-11-10",
+   "request_id": "370f04ca6a30",
+   "result": {
+    "approved_symbol": "NIPA1",
+    "hgnc_id": "HGNC:17043"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:17043"
+   },
+   "date": "2026-11-10",
+   "request_id": "2fbff42f267d",
+   "result": {
+    "hgnc_id": "HGNC:17043",
+    "omim_id": [
+     "608145"
+    ],
+    "symbol": "NIPA1"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0958176"
+   },
+   "date": "2026-11-10",
+   "request_id": "98d616d5026b",
+   "result": {
+    "mondo_id": "MONDO:0958176",
+    "mondo_version": "releases/2026-10-06",
+    "name": "oculopharyngeal muscular dystrophy 1",
+    "omim_exact_match": [
+     "164300"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0007201"
+   },
+   "date": "2026-11-10",
+   "request_id": "35839ef489e4",
+   "result": {
+    "mondo_id": "MONDO:0007201",
+    "mondo_version": "releases/2026-10-06",
+    "name": "blepharophimosis, ptosis, and epicanthus inversus syndrome",
+    "omim_exact_match": [
+     "110100"
+    ]
+   },
+   "tool": "mondo_get_disease"
   }
  ],
  "mondo_version": "releases/2026-10-06",

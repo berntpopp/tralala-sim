@@ -7,7 +7,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | ADTKD_MUC1 | MUC1 | GGCTNNGGGNGCGGTGGAGCCCGGGGCNGGNCTGNTNTCCGGGGCCGAGGTGACANCNTG | vntr | AD | None | chr1:155188486-155192239 | None/None/45 | [MUC1.md](MUC1.md) |
 | aFTLD-U_GOLGA8A | GOLGA8A | TTTC | motif_replacement |  | 190 | chr15:34419425-34419451 | 6/6/6 | [aFTLD-U_GOLGA8A.md](aFTLD-U_GOLGA8A.md) |
 | ALS_NIPA1 | NIPA1 | CGG | interrupted_str | AD | 11 | chr15:22786677-22786701 | 8/8/8 | [ALS_NIPA1.md](ALS_NIPA1.md) |
-| BPES_FOXL2 | FOXL2 | GCN | interrupted_str | AD,AR | 15 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
+| BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 15 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
 | CANVAS_RFC1 | RFC1 | AAAAG | motif_replacement | AR | 250 | chr4:39348424-39348479 | 11/11/11 | [RFC1.md](RFC1.md) |
 | CCD_RUNX2 | RUNX2 | GCN | complex | AD | 20 | chr6:45422750-45422801 | 17/17/17 | [CCD_RUNX2.md](CCD_RUNX2.md) |
 | CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 24 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
@@ -60,7 +60,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | OPDM5_ABCD3 | ABCD3 | CCG | pure_str | AD | 118 | chr1:94418421-94418444 | 7.67/7.67/7.67 | [OPDM5_ABCD3.md](OPDM5_ABCD3.md) |
 | OPDM_FAM193B | FAM193B | CCG | pure_str | AD | 194 | chr5:177554489-177554531 | 14.0/14.0/14 | [OPDM_FAM193B.md](OPDM_FAM193B.md) |
 | OPDM_TBC1D7 | TBC1D7 | CCG | complex | AD | 83 | chr6:13328476-13328603 | 4.33/4.33/4.33 | [OPDM_TBC1D7.md](OPDM_TBC1D7.md) |
-| OPMD_PABPN1 | PABPN1 | GCN | interrupted_str | AD,AR | 12 | chr14:23321472-23321502 | 10/10/10 | [OPMD_PABPN1.md](OPMD_PABPN1.md) |
+| OPMD_PABPN1 | PABPN1 | GCN | interrupted_str | AD | 11 | chr14:23321472-23321502 | 10/10/10 | [OPMD_PABPN1.md](OPMD_PABPN1.md) |
 | OPML1_NUTM2B-AS1 | NUTM2B-AS1 | CGG | pure_str | AD | 161 | chr10:79826383-79826404 | 7/7/10 | [OPML1_NUTM2B-AS1.md](OPML1_NUTM2B-AS1.md) |
 | PRTS_ARX | ARX | NGC | interrupted_str | XR | 20 | chrX:25013529-25013565 | 12/12/12 | [PRTS_ARX.md](PRTS_ARX.md) |
 | RCPS_EIF4A3 | EIF4A3 | CCTCGCTGTGCCGCTGCCGA | vntr | AR | 14 | chr17:80147003-80147139 | 7/7/7 | [EIF4A3.md](EIF4A3.md) |

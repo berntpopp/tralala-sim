@@ -593,17 +593,41 @@
    ]
   },
   "inheritance": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "inheritance",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/BPES_FOXL2"
+   "provenance": [
+    {
+     "id": "NBK1441:0026",
+     "note": "BPES is inherited in an autosomal dominant manner. Biallelic BPES reported once: consanguineous family, heterozygotes for a short polyalanine expansion unaffected, homozygotes typical BPES [Nallathambi et al 2007] (kept as this note only)",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1441:0010",
+     "note": "the one exception: a 19-alanine expansion asymptomatic on one allele, BPES on both",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "AD only, as SCA2 (#51)",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "reason": "One inheritance per disease entry; AD only, the single biallelic family is a provenance note.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    "value": [
+     "AD",
+     "AR"
+    ]
    },
    "value": [
-    "AD",
-    "AR"
+    "AD"
    ]
   },
   "malacard": {
@@ -1198,16 +1222,36 @@
    "value": 14.0
   },
   "reference_motif_reference_orientation": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "reference_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/BPES_FOXL2"
+   "provenance": [
+    {
+     "note": "the + strand reads NGC codons; the gene is on the minus strand, so GCN is the gene orientation",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "note": "STRchive gives NGC in reference orientation",
+     "source": "STRchive"
+    }
+   ],
+   "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "reference_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    "value": [
+     "GCN"
+    ]
    },
    "value": [
-    "GCN"
+    "NGC"
    ]
   },
   "transitions": {
