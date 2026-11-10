@@ -8,6 +8,9 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
 - **Segments:** a region is an ordered list of `fixed`, `choice` and `repeat` segments. A repeat is a
   Markov chain over a unit alphabet; a pure STR is a one-state self-loop. Allele classes replace
   segments for motif-replacement and insertion alleles.
+- **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
+  `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
+  `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`.
 - **Builds:** each build (hg19, hg38, T2T-CHM13, or any other) has its own coordinate block
   (0-based, half-open), reference-allele description and optional patches. Flanks always come from
   the reference FASTA named in the run config.

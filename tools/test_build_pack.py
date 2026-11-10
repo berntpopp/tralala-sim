@@ -43,7 +43,11 @@ LOOKUPS = {"lookups": [
      "result": {"hgnc_id": "HGNC:1", "omim_id": ["100000"]}},
     {"tool": "mondo_get_disease", "arguments": {"term": "MONDO:0000001"}, "request_id": "r3", "date": "d",
      "result": {"mondo_id": "MONDO:0000001", "name": "toy disease", "mondo_version": "v",
-                "omim_exact_match": ["100001"]}}]}
+                "omim_exact_match": ["100001"]}},
+    {"tool": "mondo_get_disease", "arguments": {"term": "MONDO:0000002"}, "request_id": "r4", "date": "d",
+     "result": {"mondo_id": "MONDO:0000002", "name": "toy susceptibility", "mondo_version": "v",
+                "omim_exact_match": []}}]}
+TRACT = "GCG" * 3 + "GCA" + "GCG" * 2  # 6 Ala codons (+ strand); flanks end GTA / start ACA (not Ala)
 
 
 class ParseBody(unittest.TestCase):
@@ -125,19 +129,41 @@ class Interrupted(unittest.TestCase):
             bp.count_mode(d, "CAG", parsed)
 
 
-class Builder(unittest.TestCase):
+class Codons(unittest.TestCase):
+    def test_parse(self):
+        self.assertEqual(bp.parse_codons(TRACT, "GTA", "ACA", "+"), ["GCG"] * 3 + ["GCA"] + ["GCG"] * 2)
+        self.assertEqual(bp.parse_codons(bp.revcomp(TRACT), "TGT", "TAC", "-")[0], "CGC")
+
+    def test_errors(self):
+        for seq, before, after, strand, msg in (
+                (TRACT + "G", "GTA", "ACA", "+", "not whole codons"),
+                (TRACT + "GGC", "GTA", "ACA", "+", "do not encode Ala"),
+                (TRACT, "GTA", "ACA", "-", "do not encode Ala"),  # GCN read as NGC on a minus strand
+                (TRACT, "GCT", "ACA", "+", "continues past the interval")):
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                bp.parse_codons(seq, before, after, strand)
+
+    def test_structure(self):
+        self.assertEqual(bp.codon_structure(["CGC", "CGC", "GGC", "CGC"]), "(CGC)2 GGC CGC")
+
+
+class Genome(unittest.TestCase):
+    genome = GENOME
+
     def setUp(self):
         tmp = Path(tempfile.mkdtemp())
         fa = tmp / "toy.fa"
-        lines = [GENOME[i:i + 30] for i in range(0, len(GENOME), 30)]  # multi-line FASTA
+        lines = [self.genome[i:i + 30] for i in range(0, len(self.genome), 30)]  # multi-line FASTA
         fa.write_text(">chr1\n" + "\n".join(lines) + "\n")
-        (tmp / "toy.fa.fai").write_text(f"chr1\t{len(GENOME)}\t6\t30\t31\n")
+        (tmp / "toy.fa.fai").write_text(f"chr1\t{len(self.genome)}\t6\t30\t31\n")
         (tmp / "lk.json").write_text(json.dumps(LOOKUPS))
         self.genomes, self.lk = {"hg38": bp.Fasta(fa)}, bp.Lookups(tmp / "lk.json")
 
     def build(self, draft):
         return bp.build_pack("TOY_GENE1", draft, self.genomes, ["hg38"], self.lk)
 
+
+class Builder(Genome):
     def test_fai_fetch(self):
         self.assertEqual(self.genomes["hg38"].fetch("chr1", 25, 45), GENOME[25:45])
 
@@ -204,6 +230,76 @@ class Builder(unittest.TestCase):
         d = copy.deepcopy(DRAFT)
         d["identity"]["gene"] = {"value": "GENE1"}
         with self.assertRaisesRegex(bp.BuildError, "no provenance"):
+            self.build(d)
+
+    def test_premutation_band(self):
+        d = copy.deepcopy(DRAFT)
+        d["length_model"]["premutation_min"], d["length_model"]["premutation_max"] = f(31), f(39)
+        pack, _, _ = self.build(d)
+        self.assertEqual([(b["label"], b["min"], b["max"]) for b in pack["ranges"]["bands"]],
+                         [("normal", 5, 30), ("premutation", 31, 39), ("pathogenic", 40, None)])
+
+    def test_half_band_is_an_error(self):
+        d = copy.deepcopy(DRAFT)
+        d["length_model"]["contraction_pathogenic_max"] = f(2)
+        with self.assertRaisesRegex(bp.BuildError, "only one of contraction_pathogenic_min"):
+            self.build(d)
+
+    def test_additional_disease(self):
+        d = copy.deepcopy(DRAFT)
+        d["disease"]["additional"] = f([{"mondo": "MONDO:0000002", "inheritance": "unknown", "association": "risk"}])
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["diseases"][1], {"name": "toy susceptibility", "mondo": "MONDO:0000002",
+                                               "inheritance": "unknown", "association": "risk"})
+        d["disease"]["additional"]["value"][0]["association"] = "pathogenic"
+        with self.assertRaisesRegex(bp.BuildError, "disease.additional entry"):
+            self.build(d)
+
+    def test_excluded_locus(self):
+        d = copy.deepcopy(DRAFT)
+        d["strchive_id"] = "CPEO_POLG"
+        with self.assertRaisesRegex(bp.BuildError, "excluded from the catalogue"):
+            bp.build_pack("CPEO_POLG", d, self.genomes, ["hg38"], self.lk)
+
+
+def codon_draft():
+    d = copy.deepcopy(DRAFT)
+    d["model"] = {"class": "interrupted_str", "engine_features": ["codon_alphabet"]}
+    d["identity"]["gene_strand"] = f("+")
+    d["motifs"] = {"reference_motif_reference_orientation": f(["GCN"]), "motif_len": f(3),
+                   "pathogenic_motif_reference_orientation": f(["GCN"]),
+                   "pathogenic_motif_gene_orientation": f(["GCN"]),
+                   "unit_alphabet": f({"type": "codon", "amino_acid": "Ala", "units": ["GCA", "GCC", "GCG", "GCT"]})}
+    d["length_model"] = {"benign_min": f(4), "benign_max": f(8), "pathogenic_min": f(12), "pathogenic_max": f(20)}
+    d["coordinates"]["hg38"].update(start0=40, end=58)
+    d["reference_alleles"] = {"hg38": {"copies": 6, "normal": True, "codons": TRACT}}
+    return d
+
+
+class CodonBuilder(Genome):
+    genome = FLANK5 + TRACT + FLANK3
+
+    def test_pack(self):
+        pack, (kept, _), info = self.build(codon_draft())
+        self.assertEqual(pack["units"], {"GCA": "GCA", "GCG": "GCG"})
+        self.assertEqual(pack["builds"]["hg38"]["reference_allele"],
+                         {"copies": 6, "normal": True, "structure": "(GCG)3 GCA (GCG)2"})
+        self.assertEqual(pack["segments"][0]["chain"], {"start": {"GCG": 1.0}, "end_states": ["GCG"],
+                         "transitions": {"GCA": {"GCG": 1.0}, "GCG": {"GCA": 0.25, "GCG": 0.75}}})
+        self.assertTrue(pack["count_convention"].startswith("Ala codons"))
+        self.assertEqual(kept, ["codon_alphabet -> units"])
+        self.assertEqual(len([i for i in info if "documented codon" in i]), 2)  # GCC, GCT absent
+
+    def test_minus_strand_needs_ngc_motif(self):
+        d = codon_draft()
+        d["identity"]["gene_strand"] = f("-")
+        with self.assertRaisesRegex(bp.BuildError, "do not encode Ala"):  # GCN codons read as NGC
+            self.build(d)
+
+    def test_copy_mismatch_is_an_error(self):
+        d = codon_draft()
+        d["reference_alleles"]["hg38"]["copies"] = 7
+        with self.assertRaisesRegex(bp.BuildError, "draft 7 != genome 6 Ala codons"):
             self.build(d)
 
 

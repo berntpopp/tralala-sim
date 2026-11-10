@@ -764,10 +764,6 @@
     "id": "NBK1384",
     "note": "0003/0004",
     "source": "GeneReviews"
-   },
-   {
-    "note": "premutation -> risk",
-    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/3": [
@@ -997,10 +993,9 @@
     "min": 45
    },
    {
-    "label": "risk",
+    "label": "premutation",
     "max": 200,
-    "min": 55,
-    "phenotype": "premutation"
+    "min": 55
    },
    {
     "label": "pathogenic",
