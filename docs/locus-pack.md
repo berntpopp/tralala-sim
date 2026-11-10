@@ -1,0 +1,26 @@
+# Locus packs
+
+A locus pack is one JSON file, `packs/<STRchive_ID>/pack.json`, that describes a tandem-repeat
+region as **data**. tralala has no locus-specific code: adding a locus means adding a pack.
+
+- **Format:** `tralala-locus-pack/1`, JSON Schema 2020-12 in
+  [`schemas/locus-pack.schema.json`](../schemas/locus-pack.schema.json).
+- **Segments:** a region is an ordered list of `fixed`, `choice` and `repeat` segments. A repeat is a
+  Markov chain over a unit alphabet; a pure STR is a one-state self-loop. Allele classes replace
+  segments for motif-replacement and insertion alleles.
+- **Builds:** each build (hg19, hg38, T2T-CHM13, or any other) has its own coordinate block
+  (0-based, half-open), reference-allele description and optional patches. Flanks always come from
+  the reference FASTA named in the run config.
+- **Provenance and licence:** every data section carries provenance; `licence` and `attribution`
+  are copied into each run's provenance. STRchive-derived packs are CC BY 4.0 (see
+  [`LICENSE-DATA`](../LICENSE-DATA)).
+
+Check a pack:
+
+```bash
+tralala validate packs/HD_HTT/pack.json   # the Rust validator
+make schemas                              # JSON Schema + semantic rules via Python
+```
+
+Full specification: [`.planning/design/locus-pack-schema.md`](../.planning/design/locus-pack-schema.md).
+Architecture: [`.planning/design/architecture.md`](../.planning/design/architecture.md).

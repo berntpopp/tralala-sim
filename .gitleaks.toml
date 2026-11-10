@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Design records and lockfiles hold hashes and checksums, not secrets"
+paths = [
+    '''\.planning/''',
+    '''Cargo\.lock''',
+    '''\.gitleaks\.toml''',
+]
