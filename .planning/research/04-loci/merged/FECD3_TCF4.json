@@ -1,0 +1,1981 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1007/bf00168600",
+   "id": "pmid:1676829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1676829",
+   "title": "Pharmacological profile of non-hydroxylated and ether derivatives of the potent D2-selective agonist N-0437.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.10-6497",
+   "id": "pmid:21245398",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21245398",
+   "title": "Replication of the TCF4 intronic variant in late-onset Fuchs corneal dystrophy and evidence of independence from the FCD2 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000003841",
+   "id": "pmid:39998965",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39998965",
+   "title": "Transcriptional Profiling of Patients With Fuchs Endothelial Corneal Dystrophy With and Without Trinucleotide Repeat Expansion in TCF4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m114.621607",
+   "id": "pmid:25593321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25593321",
+   "title": "RNA toxicity and missplicing in the common eye disease fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1167/iovs.14-14958",
+   "id": "pmid:25168903",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25168903",
+   "title": "Comprehensive assessment of genetic variants within TCF4 in Fuchs' endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:613267",
+   "link": "https://omim.org/entry/613267"
+  },
+  {
+   "doi": "10.1056/nejmoa1007064",
+   "id": "pmid:20825314",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20825314",
+   "title": "E2-2 protein and Fuchs's corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archopht.124.6.777",
+   "id": "pmid:16769829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16769829",
+   "title": "Clinical study of Fuchs corneal endothelial dystrophy leading to penetrating keratoplasty: a 30-year experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xops.2024.100611",
+   "id": "pmid:39669694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39669694",
+   "title": "Prevalence of Transcription Factor 4 Gene Triplet Repeat Expansion Associated with Fuchs' Endothelial Corneal Dystrophy in the United States and Global Populations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0049083",
+   "id": "pmid:23185296",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23185296",
+   "title": "A common trinucleotide repeat expansion within the transcription factor 4 (TCF4, E2-2) gene predicts Fuchs corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/bmjophth-2024-001884",
+   "id": "pmid:40374208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40374208",
+   "title": "Associations between measures of oestrogen exposure and severity of Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.preteyeres.2020.100883",
+   "id": "pmid:32735996",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32735996",
+   "title": "TCF4-mediated Fuchs endothelial corneal dystrophy: Insights into a common trinucleotide repeat-associated disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:42180433",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42180433",
+   "title": "Targeted sequencing with single-molecule molecular inversion probes highlights a gap in understanding the cause of Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/aos.70144",
+   "id": "pmid:42010886",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42010886",
+   "title": "Genetic risk factors in Finnish patients with Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/path.70057",
+   "id": "pmid:41944554",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41944554",
+   "title": "Tissue-level heterogeneity in FECD: Descemet's\u00a0membrane phenotypes and association with TCF4 CTG18.1 expansion",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/path.70062",
+   "id": "pmid:41944537",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41944537",
+   "title": "The heterogeneity of Fuchs endothelial corneal dystrophy",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-026-43789-x",
+   "id": "pmid:41865104",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41865104",
+   "title": "TCF4 trinucleotide repeat expansion drives distinct proteomic signatures in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/path.70044",
+   "id": "pmid:41736702",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41736702",
+   "title": "Pathological classification of Fuchs endothelial corneal dystrophy into several types and their relationships with CTG18.1 expansion repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jare.2026.02.031",
+   "id": "pmid:41713739",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41713739",
+   "title": "TCF4 intronic CAG repeat length modulates the effect of ATXN3 on age at onset in spinocerebellar ataxia type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/medsci14010031",
+   "id": "pmid:41562921",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41562921",
+   "title": "Longitudinal Study of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.66.15.64",
+   "id": "pmid:41533935",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41533935",
+   "title": "Protective Effects of Estradiol on Disease Progression in a Murine Model of Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-025-09886-z",
+   "id": "pmid:41501457",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41501457",
+   "title": "Insights into DNA repeat expansions among 900,000 biobank participants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms262311356",
+   "id": "pmid:41373515",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41373515",
+   "title": "Molecular Studies of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2025.103881",
+   "id": "pmid:41344296",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41344296",
+   "title": "Biallelic excision of the CTG18.1 expansion in two Fuchs endothelial corneal dystrophy-derived iPSC lines and one control (SCTCi046-A-1, SCTCi047-A-1 and SCTCi041-A-1) using an episomal vector-based CRISPR/Cas9 approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-025-26025-w",
+   "id": "pmid:41298634",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41298634",
+   "title": "Transcriptome analyses of human corneal endothelial cell lines derived from patients with Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0332512",
+   "id": "pmid:40961119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40961119",
+   "title": "Transcriptomic analysis implicates the involvement of RBM20 in Fuchs' endothelial corneal dystrophy with TCF4 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2025.101562",
+   "id": "pmid:40852795",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40852795",
+   "title": "Rare variants in MIR184 are a novel genetic cause of Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.66.11.14",
+   "id": "pmid:40767442",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40767442",
+   "title": "Repeat Expansion and Somatic Instability in TCF4 in Patients With Fuchs Endothelial Corneal Dystrophy Identified by Small Pool PCR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40291-025-00803-8",
+   "id": "pmid:40720054",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40720054",
+   "title": "Long-Range PCR and Nanopore Sequencing Enables High-Throughput Detection of TCF4 Trinucleotide Repeat Expansions in Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200272",
+   "id": "pmid:40585427",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40585427",
+   "title": "Reanalysis of Next-Generation Sequencing Data to Detect Tandem Repeat Expansions in 1,106 Czech Probands With Neurologic Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exer.2025.110398",
+   "id": "pmid:40268158",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40268158",
+   "title": "TCF4 expansion-associated loss of FN1 intron retention drives extracellular matrix accumulation in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exer.2025.110334",
+   "id": "pmid:40081749",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40081749",
+   "title": "Involvement of TGF-\u03b2 signaling pathway-associated genes in the corneal endothelium of patients with Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.66.3.16",
+   "id": "pmid:40048186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40048186",
+   "title": "The TCF4 Gene Regulates Apoptosis of Corneal Endothelial Cells in Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.11.25.625248",
+   "id": "pmid:39651202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39651202",
+   "title": "Insights into the causes and consequences of DNA repeat expansions from 700,000 biobank participants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.redox.2024.103348",
+   "id": "pmid:39332053",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39332053",
+   "title": "TCF4 trinucleotide repeat expansions and UV irradiation increase susceptibility to ferroptosis in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000003590",
+   "id": "pmid:39288343",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39288343",
+   "title": "Change in Visual Acuity of Patients With Fuchs Endothelial Corneal Dystrophy Over 1 Year.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2024.105328",
+   "id": "pmid:39278108",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39278108",
+   "title": "Tissue-specific TCF4 triplet repeat instability revealed by optical genome mapping.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000003695",
+   "id": "pmid:39231626",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39231626",
+   "title": "Increased Risk of Glaucoma in Fuchs Endothelial Corneal Dystrophy Is Independent of TCF4 Trinucleotide Repeat Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1011230",
+   "id": "pmid:38713708",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38713708",
+   "title": "Deciphering novel TCF4-driven mechanisms underlying a common triplet repeat expansion-mediated disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-024-61170-8",
+   "id": "pmid:38704483",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38704483",
+   "title": "Transcription factor 4 promotes increased corneal endothelial cellular migration by altering microtubules in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000003488",
+   "id": "pmid:38300219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38300219",
+   "title": "Comparison of Scheimpflug and Anterior Segment Optical Coherence Tomography Imaging Parameters for Japanese Patients With Fuchs Endothelial Corneal Dystrophy With and Without TCF4 Repeat Expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00417-023-06243-6",
+   "id": "pmid:37747538",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37747538",
+   "title": "Nanopore sequencing method for CTG18.1 expansion in TCF4 in late-onset Fuchs endothelial corneal dystrophy and a comparison of the structural features of cornea with first-degree relatives.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.64.5.16",
+   "id": "pmid:37204786",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37204786",
+   "title": "The TCF4 Trinucleotide Repeat Expansion of Fuchs' Endothelial Corneal Dystrophy: Implications for the Anterior Segment of the Eye.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exer.2023.109499",
+   "id": "pmid:37169279",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37169279",
+   "title": "Dysregulation of DNA repair genes in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/aos.15654",
+   "id": "pmid:36883248",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36883248",
+   "title": "Phenotype and genotype of concurrent keratoconus and Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00018-023-04714-x",
+   "id": "pmid:36773096",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36773096",
+   "title": "DNA methylation changes and increased mRNA expression of coagulation proteins, factor V and thrombomodulin in Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0279430",
+   "id": "pmid:36701310",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36701310",
+   "title": "The Genomic landscape of short tandem repeats across multiple ancestries.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xops.2022.100214",
+   "id": "pmid:36275201",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36275201",
+   "title": "Loss of Corneal Nerves and Corneal Haze in Patients with Fuchs' Endothelial Corneal Dystrophy with the Transcription Factor 4 Gene Trinucleotide Repeat Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci156254",
+   "id": "pmid:36250467",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36250467",
+   "title": "Impaired TIGIT expression on B cells drives circulating follicular helper T cell expansion in multiple sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes12122006",
+   "id": "pmid:34946954",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34946954",
+   "title": "Lower Fractions of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes12121918",
+   "id": "pmid:34946867",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34946867",
+   "title": "Should Patients with Kearns-Sayre Syndrome and Corneal Endothelial Failure Be Genotyped for a",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0260837",
+   "id": "pmid:34855896",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34855896",
+   "title": "Comparison of TCF4 repeat expansion length in corneal endothelium and leukocytes of patients with Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/vision5040047",
+   "id": "pmid:34698281",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34698281",
+   "title": "Impact of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/aos.15032",
+   "id": "pmid:34644448",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34644448",
+   "title": "TCF4 trinucleotide repeat expansion in Swedish cases with Fuchs' endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000002689",
+   "id": "pmid:33782268",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33782268",
+   "title": "Relationship of Body Mass Index With Fuchs Endothelial Corneal Dystrophy Severity and TCF4 CTG18.1 Trinucleotide Repeat Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xops.2021.100006",
+   "id": "pmid:36246012",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36246012",
+   "title": "Increased Corneal Endothelial Cell Migration in Fuchs Endothelial Corneal Dystrophy: A Live Cell Imaging Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-020-75437-3",
+   "id": "pmid:33116252",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33116252",
+   "title": "The Fuchs corneal dystrophy-associated CTG repeat expansion in the TCF4 gene affects transcription from its alternative promoters.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/tvst.9.9.47",
+   "id": "pmid:32934897",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32934897",
+   "title": "Trinucleotide Repeat-Targeting dCas9 as a Therapeutic Strategy for Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000002416",
+   "id": "pmid:32639312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32639312",
+   "title": "Lower Corneal Haze and Aberrations in Descemet Membrane Endothelial Keratoplasty Versus Descemet Stripping Automated Endothelial Keratoplasty in Fellow Eyes for Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41433-019-0595-8",
+   "id": "pmid:31554942",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31554942",
+   "title": "Trinucleotide repeat expansion in the transcription factor 4 (TCF4) gene in Thai patients with Fuchs endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.19-27689",
+   "id": "pmid:31469403",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31469403",
+   "title": "Gene Expression and Missplicing in the Corneal Endothelium of Patients With a TCF4 Trinucleotide Repeat Expansion Without Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0219446",
+   "id": "pmid:31276570",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31276570",
+   "title": "Amplification-free long-read sequencing of TCF4 expanded trinucleotide repeats in Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000001952",
+   "id": "pmid:30973406",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30973406",
+   "title": "Association of rs613872 and Trinucleotide Repeat Expansion in the TCF4 Gene of German Patients With Fuchs Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.18-25760",
+   "id": "pmid:30811544",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30811544",
+   "title": "Effect of Trinucleotide Repeat Expansion on the Expression of TCF4 mRNA in Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41436-019-0453-x",
+   "id": "pmid:30733599",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30733599",
+   "title": "CRISPR/Cas9-targeted enrichment and long-read sequencing of the Fuchs endothelial corneal dystrophy-associated TCF4 triplet repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.18-24590",
+   "id": "pmid:30267097",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30267097",
+   "title": "CTG18.1 Expansion is the Best Classifier of Late-Onset Fuchs' Corneal Dystrophy Among 10 Biomarkers in a Cohort From the European Part of Russia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/opth.s166384",
+   "id": "pmid:30122888",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30122888",
+   "title": "Clinical and genetic investigation of amantadine-associated corneal edema.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.18-24119",
+   "id": "pmid:30098193",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30098193",
+   "title": "Instability of TCF4 Triplet Repeat Expansion With Parent-Child Transmission in Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0200005",
+   "id": "pmid:29966009",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29966009",
+   "title": "Gene expression in the corneal endothelium of Fuchs endothelial corneal dystrophy patients with and without expansion of a trinucleotide repeat in TCF4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13816810.2018.1474367",
+   "id": "pmid:29799290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29799290",
+   "title": "Analysis of candidate genes ZEB1 and LOXHD1 in late-onset Fuchs' endothelial corneal dystrophy in an Indian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2018.02.010",
+   "id": "pmid:29526280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29526280",
+   "title": "Antisense Therapy for a Common Corneal Dystrophy Ameliorates TCF4 Repeat Expansion-Mediated Toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddy018",
+   "id": "pmid:29325021",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29325021",
+   "title": "Oligonucleotides targeting TCF4 triplet repeat expansion inhibit RNA foci and mis-splicing in Fuchs' dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.17-21661",
+   "id": "pmid:29196769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29196769",
+   "title": "CTG18.1 Expansion in TCF4 Among African Americans With Fuchs' Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/ijo.ijo_191_17",
+   "id": "pmid:29044056",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29044056",
+   "title": "Association of polymorphisms in the intron of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.17-22350",
+   "id": "pmid:28886202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28886202",
+   "title": "Fuchs' Endothelial Corneal Dystrophy and RNA Foci in Patients With Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0183719",
+   "id": "pmid:28832669",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28832669",
+   "title": "TGC repeat expansion in the TCF4 gene increases the risk of Fuchs' endothelial corneal dystrophy in Australian cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00417-017-3697-7",
+   "id": "pmid:28608272",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28608272",
+   "title": "CTG18.1 repeat expansion may reduce TCF4 gene expression in corneal endothelial cells of German patients with Fuchs' dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.16-20900",
+   "id": "pmid:28118661",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28118661",
+   "title": "Trinucleotide Repeat Expansion in the Transcription Factor 4 (TCF4) Gene Leads to Widespread mRNA Splicing Changes in Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ico.0000000000001049",
+   "id": "pmid:27755191",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27755191",
+   "title": "CTG18.1 Expansion in TCF4 Increases Likelihood of Transplantation in Fuchs Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaophthalmol.2015.3430",
+   "id": "pmid:26401622",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26401622",
+   "title": "Correlation of Severity of Fuchs Endothelial Corneal Dystrophy With Triplet Repeat Expansion in TCF4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.15-17082",
+   "id": "pmid:26218914",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26218914",
+   "title": "Trinucleotide Repeat Expansion in the TCF4 Gene in Fuchs' Endothelial Corneal Dystrophy in Japanese.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.14-16122",
+   "id": "pmid:26200491",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26200491",
+   "title": "Expansion of CTG18.1 Trinucleotide Repeat in TCF4 Is a Potent Driver of Fuchs' Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.14-16222",
+   "id": "pmid:25722209",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25722209",
+   "title": "TCF4 Triplet Repeat Expansion and Nuclear RNA Foci in Fuchs' Endothelial Corneal Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.14-15390",
+   "id": "pmid:25298419",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25298419",
+   "title": "Transethnic replication of association of CTG18.1 repeat expansion of TCF4 gene with Fuchs' corneal dystrophy in Chinese implies common causal variant.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.13-12611",
+   "id": "pmid:24255041",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24255041",
+   "title": "Association and familial segregation of CTG18.1 trinucleotide repeat expansion of TCF4 gene in Fuchs' endothelial corneal dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12250-010-3041-4",
+   "id": "pmid:20960280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20960280",
+   "title": "B cell epitopes within VP1 of type O foot-and-mouth disease virus for detection of viral antibodies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mp.4000898",
+   "id": "pmid:11526470",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11526470",
+   "title": "Association and linkage studies between bipolar affective disorder and the polymorphic CAG/CTG repeat loci ERDA1, SEF2-1B, MAB21L and KCNN3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302803",
+   "id": "pmid:10712198",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10712198",
+   "title": "An unstable trinucleotide-repeat region on chromosome 13 implicated in spinocerebellar ataxia: a common expansion locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mp.4000498",
+   "id": "pmid:10395212",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10395212",
+   "title": "Analysis of genome-wide CAG/CTG repeats, and at SEF2-1B and ERDA1 in schizophrenia and bipolar affective disorder.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 51,
+   "path": "length_model.pathogenic_min",
+   "reason": "seed; STRipy's intermediate 40-49 vs STRchive 40-50 is a boundary convention difference",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 51
+    },
+    {
+     "source": "STRipy",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "chosen": 10,
+   "path": "length_model.benign_min",
+   "reason": "STRchive gives an observed minimum",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 10
+    },
+    {
+     "source": "STRipy",
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "A + (GCA)25",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr18;start=53253344;end=53253500"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/TCF4"
+    }
+   ],
+   "reason": "As hg38.",
+   "replaces": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 53253460,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     }
+    ],
+    "start0": 53253384
+   },
+   "value": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 53253460,
+    "length_bp": 75,
+    "start0": 53253385
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "A + (GCA)25",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr18;start=55586113;end=55586269"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/TCF4"
+    }
+   ],
+   "reason": "STRchive start includes 1 extra A; pure periodic tract is 75 bp = 25 units. STRipy (55586155-55586227, 24 units) trims both partial ends.",
+   "replaces": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 55586229,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     }
+    ],
+    "start0": 55586153
+   },
+   "value": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 55586229,
+    "length_bp": 75,
+    "start0": 55586154
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "AG (CAG)7 CAC (CAG)9 CA",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr18;start=55789193;end=55789328"
+    }
+   ],
+   "reason": "As hg38; 54 bp = 18 units incl. one CAC interruption.",
+   "replaces": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 55789288,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/FECD3_TCF4"
+     }
+    ],
+    "start0": 55789233
+   },
+   "value": {
+    "chrom": "chr18",
+    "convention": "0-based half-open",
+    "end": 55789288,
+    "length_bp": 54,
+    "start0": 55789234
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Elbay Aliyev",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "Fuchs endothelial corneal dystrophy 3 (FECD3) is associated with an intronic TCF4 CTG/TGC trinucleotide repeat expansion (CTG18.1) with autosomal dominant inheritance and incomplete penetrance. Multiple independent cohorts show strong enrichment of expanded alleles in FECD cases versus controls, and family studies support segregation in a subset of kindreds. Functional studies in FECD corneal endothelial cells show repeat-associated CUG RNA foci, sequestration of MBNL splicing factors, altered mRNA splicing, and rescue of foci/splicing phenotypes after repeat-targeted ASO treatment.",
+   "Disease_ID": "FECD3",
+   "Gene": "TCF4",
+   "Inheritance": "AD",
+   "Locus_ID": "FECD3_TCF4",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.5,
+    "Function": 1.5,
+    "Functional Alteration": 1.0,
+    "Models": 2.0,
+    "Rescue": 1.0,
+    "Singular Evidence": 6,
+    "Statistics": 12
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:25593321",
+     "Evidence detail": "Expanded TCF4 CUG-repeat RNA foci in FECD corneal endothelial cells co-localized with and sequestered MBNL1, consistent with RNA-mediated toxicity.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:29526280; pmid:25593321",
+     "Evidence detail": "pmid:25593321 showed CTG18.1 expansion-positive FECD corneal endothelia have RNA foci and differential alternative splicing; pmid:29526280 showed expansion-positive CEC lines have altered MBNL1/MBNL2/NUMA1 splicing and ASO-responsive rescue.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2018-04-05",
+      "2015-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:25593321",
+     "Evidence detail": "FECD patient corneal endothelial tissue/cells with CTG18.1 expansion showed poly(CUG) RNA foci, MBNL1 co-localization/sequestration, and missplicing; expansion-negative FECD cells lacked these findings.",
+     "Evidence type": "Patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:25593321",
+     "Evidence detail": "Control corneal endothelial cells and expansion-negative FECD cells were used as comparators; RNA foci and missplicing were not observed in non-expanded/control cells.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:37169279",
+     "Evidence detail": "UVA-induced FECD mouse model showed corneal endothelial damage and downregulation of mtDNA repair genes Lig3, Neil2, and Top3a; model is not TCF4 CTG repeat-expansion specific.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:29526280",
+     "Evidence detail": "In six expansion-positive FECD CEC lines, (CAG)7 ASO reduced CUG RNA foci; in four lines it reduced MBNL1-positive puncta, and in ten lines it shifted MBNL1/MBNL2/NUMA1 splicing toward control patterns.",
+     "Evidence type": "Rescue in cell culture",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2018-04-05"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:25168903",
+     "Evidence detail": "Targeted sequencing of TCF4 in leukocyte DNA from 68 FECD subjects and 16 unaffected controls found TGC expansion >50 repeats in 46/68 affected subjects and 1/16 controls; no single variant perfectly segregated with disease.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-08-28"
+     ]
+    },
+    {
+     "Citation": "pmid:24255041",
+     "Evidence detail": "In 120 unrelated Caucasian FECD probands and 100 controls, expanded CTG18.1 (\u226540 repeats) was significantly associated with FECD (OR 32.3, 95% CI 13.4\u201377.6).",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-01-02"
+     ]
+    },
+    {
+     "Citation": "pmid:25168903",
+     "Evidence detail": "Reduced penetrance was noted: TGC expansion >50 repeats occurred in one unaffected control in this cohort, and the authors discuss unaffected older expansion carriers.",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-08-28"
+     ]
+    },
+    {
+     "Citation": "pmid:24255041",
+     "Evidence detail": "Expanded CTG18.1 cosegregated with FECD in 15/29 families with complete penetrance and 3/29 with incomplete penetrance; one representative family had maximum LOD 0.90.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-01-02"
+     ]
+    },
+    {
+     "Citation": "pmid:30267097",
+     "Evidence detail": "Russian case-control cohort of 100 FECD cases and 100 cataract controls found CTG18.1 expansion >40 repeats in 72% of cases versus 5% of controls; CTG18.1 was the best classifier among tested markers (AUC 0.84).",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2018-09-04"
+     ]
+    },
+    {
+     "Citation": "pmid:25168903",
+     "Evidence detail": "In 68 FECD cases and 16 controls, TGC expansion >50 repeats was observed in 46/68 cases versus 1/16 controls; repeat expansion was a better predictor than other TCF4-region variants but was not perfectly concordant with disease.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-08-28"
+     ]
+    },
+    {
+     "Citation": "pmid:28832669",
+     "Evidence detail": "Australian cohort of 189 advanced late-onset FECD cases and 183 controls showed association of expanded TGC repeat \u226540 repeats with FECD (P=2.58\u00d710\u221222; OR=15.66, 95% CI 7.79\u201331.49), with expanded genotype in 51% of cases versus 5% of controls.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:27755191",
+     "Evidence detail": "In 574 FECD participants, expanded allele carriers had higher transplantation frequency (78/357, 21.8%) than non-carriers (28/217, 12.9%; P=0.007) and higher age-adjusted transplantation likelihood (HR 1.64, 95% CI 1.05\u20132.55).",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-01-01"
+     ]
+    }
+   ],
+   "publication_count": 8,
+   "publication_interval_years": 9.41,
+   "references": [
+    "pmid:25168903",
+    "pmid:24255041",
+    "pmid:30267097",
+    "pmid:28832669",
+    "pmid:27755191",
+    "pmid:25593321",
+    "pmid:29526280",
+    "pmid:37169279"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 5.5,
+    "Genetic Evidence": 12
+   },
+   "total_score": 17.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Typical: 40-59 [@pmid:1676829]; Range: 32 [@pmid:21245398] - 79 [@pmid:39998965]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 79.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 32.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "HGNC:11634",
+     "note": "snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Definitive",
+     "moi": "AD",
+     "mondo": "MONDO:0012589",
+     "note": "no ClinGen curation for FECD3",
+     "title": "Pitt-Hopkins syndrome"
+    }
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Fuchs endothelial corneal dystrophy 3"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Late-onset Fuchs endothelial corneal dystrophy (FECD) is a degenerative disorder, distinguished from other corneal disorders by the progressive formation of guttae [@omim:613267]. Studies suggest that disease severity increases in women with greater lifetime exposure to estrogen [@pmid:40374208]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "FECD3"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "10018"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:11634",
+     "note": "release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": [
+    {
+     "mondo": "MONDO:0013203",
+     "n_submitters": 1,
+     "strongest": "Strong"
+    },
+    {
+     "mondo": "MONDO:0005321",
+     "strongest": "Supportive"
+    }
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "HP:0000505 Visual impairment",
+    "HP:0000572 Visual loss",
+    "HP:0000662 Nyctalopia",
+    "HP:0000969 Edema",
+    "HP:0007663 Reduced visual acuity",
+    "HP:0007957 Corneal opacity",
+    "HP:0011488 Abnormal corneal endothelium morphology",
+    "HP:0011490 Abnormal Descemet membrane morphology",
+    "HP:0011491 Reduced number of corneal endothelial cells",
+    "HP:0012038 Corneal guttata",
+    "HP:0012040 Corneal stromal edema",
+    "HP:0030857 Eye movement-induced pain"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "FCH001",
+    "CRN120"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Sequestration of MBNL1 in RNA foci, similar to the mechanism underlying myotonic dystrophy-1 [@pmid:25593321]. Variation in RAN translation [@pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "442479"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0013203",
+     "note": "OMIM:613267 xref",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "0013203"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "613267"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:98974",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "98974"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "4.5/100"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "~4/100 (over 40) [@omim:613267]; 5/100 [@pmid:20825314]. Predominantly in women (~75%) [@pmid:16769829]. In one study of two cohorts (Dallas Heart Study and 1000 Genomes Project), expanded allele carrier rates were 3.1% (African American), 8.1% (European American), and 3.3% (Latinos) in DHS, and 2.7% (AFR), 9.5% (EUR), 5.2% (East Asians), 7.2% (South Asians), and 5.2% (admixed Americans) in 1KGP [@pmid:39669694]. The highest carrier prevalence (12.1%\u201312.5%) occurred in EUR and admixed American subpopulations, while rates were 0%\u20131.9% in West Africans vs 6.2% in a Kenyan subpopulation."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 59.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 40.0
+  }
+ },
+ "gaps": [
+  "GeneReviews chapter cited by STRchive (NBK535148) is not in the GeneFoundry corpus; no FECD GeneReviews passage retrieved",
+  "Population allele distribution",
+  "ClinVar timed out"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "TCF4"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:11634",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:11634"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "FECD3_TCF4"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Intron 1"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:11634",
+     "note": "mane_select field",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000354452.8",
+    "refseq": "NM_001083962.2"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "602272"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "2012 [@pmid:23185296]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 39
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 10
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 50
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 40
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 2600
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 51
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "pmid:42180433",
+    "pmid:42010886",
+    "pmid:41944554",
+    "pmid:41944537",
+    "pmid:41865104",
+    "pmid:41736702",
+    "pmid:41713739",
+    "pmid:41562921",
+    "pmid:41533935",
+    "pmid:41501457",
+    "pmid:41373515",
+    "pmid:41344296",
+    "pmid:41298634",
+    "pmid:41074692",
+    "pmid:40961119",
+    "pmid:40852795",
+    "pmid:40767442",
+    "pmid:40720054",
+    "pmid:40585427",
+    "pmid:40268158",
+    "pmid:40081749",
+    "pmid:40048186",
+    "pmid:39651202",
+    "pmid:39332053",
+    "pmid:39288343",
+    "pmid:39278108",
+    "pmid:39231626",
+    "pmid:38713708",
+    "pmid:38704483",
+    "pmid:38300219",
+    "pmid:37747538",
+    "pmid:37204786",
+    "pmid:37169279",
+    "pmid:36883248",
+    "pmid:36773096",
+    "pmid:36701310",
+    "pmid:36275201",
+    "pmid:36250467",
+    "pmid:34946954",
+    "pmid:34946867",
+    "pmid:34855896",
+    "pmid:34698281",
+    "pmid:34644448",
+    "pmid:33782268",
+    "pmid:36246012",
+    "pmid:33116252",
+    "pmid:32934897",
+    "pmid:32639312",
+    "pmid:31554942",
+    "pmid:31469403",
+    "pmid:31276570",
+    "pmid:30973406",
+    "pmid:30811544",
+    "pmid:30733599",
+    "pmid:30267097",
+    "pmid:30122888",
+    "pmid:30098193",
+    "pmid:29966009",
+    "pmid:29799290",
+    "pmid:29526280",
+    "pmid:29325021",
+    "pmid:29196769",
+    "pmid:29044056",
+    "pmid:28886202",
+    "pmid:28832669",
+    "pmid:28608272",
+    "pmid:28118661",
+    "pmid:27755191",
+    "pmid:26401622",
+    "pmid:26218914",
+    "pmid:26200491",
+    "pmid:25722209",
+    "pmid:25298419",
+    "pmid:24255041",
+    "pmid:20960280",
+    "pmid:11526470",
+    "pmid:10712198",
+    "pmid:10395212"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "TCF4"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "pmid:1676829",
+    "pmid:21245398",
+    "pmid:39998965",
+    "pmid:25593321",
+    "pmid:38467784",
+    "genereviews:NBK535148",
+    "pmid:25168903",
+    "omim:613267",
+    "pmid:20825314",
+    "pmid:16769829",
+    "pmid:39669694",
+    "pmid:23185296",
+    "pmid:40374208",
+    "pmid:32735996"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "TCF4"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "TR151784"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "6247607",
+    "463325"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "reduced_penetrance_label",
+   "somatic_mosaicism(tissue: corneal endothelium vs blood, unverified magnitude)",
+   "optional_interruption_state(CAC)"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": 25.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "note": "CAC in CHM13 normal allele",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr18;start=55789193;end=55789328"
+    }
+   ],
+   "value": {
+    "gene_orientation": [
+     "CTG",
+     "GTG"
+    ],
+    "reference_orientation": [
+     "CAG",
+     "CAC"
+    ]
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:40720054",
+     "source": "PubTator"
+    },
+    {
+     "id": "PMID:40767442",
+     "source": "PubTator"
+    }
+   ],
+   "value": [
+    "STR PCR + fragment analysis",
+    "RP-PCR / small-pool PCR (somatic instability)",
+    "Long-range PCR + nanopore"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "long_read": "TRGT / Straglr / LongTR / vamos on HiFi or ONT reads (long-read sizing and sequence)",
+    "note": "Caller catalogue membership and default locus definitions for this locus were not checked; STRchive notes assembly-based genotypes can mis-call single expansions as biallelic (PMID 42686677)",
+    "short_read": "ExpansionHunter / GangSTR / ExpansionHunter Denovo on short reads (in-read-repeat based size estimate; cannot size alleles much longer than the fragment)"
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Most controls have <40 repeats while the majority of patients have >50 repeats; penetrance is <100%, as unaffected individuals have been documented with >80 repeats and alleles of affected individuals range from 12-2600 [@genereviews:NBK535148; @pmid:25168903]. Expansions are causative in approximately 70% of disease cases [@genereviews:NBK535148]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": "Short-read sequencing methods are reportedly unable to detect these expansions due to repeat size and GC richness [@pmid:32735996]. While RP-PCR and Small pool PCR can detect expansions, sequence level resolution generally requires long-read sequencing [@pmid:32735996]. At low coverage, assembly-derived genotypes occasionally misrepresented single expansions as biallelic, which was resolved by using read-alignment-based genotyping instead [@pmid:42686677]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FECD3_TCF4"
+   },
+   "value": [
+    "length_affects_penetrance"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 25,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 25,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 18,
+   "interruptions": [
+    "CAC"
+   ],
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "FECD3_TCF4",
+ "unmapped": {},
+ "unverified": [
+  "Tissue-specific (corneal) expansion magnitude"
+ ]
+}

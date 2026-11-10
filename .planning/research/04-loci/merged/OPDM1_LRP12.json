@@ -1,0 +1,1578 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1001/jamaneurol.2021.1509",
+   "id": "pmid:34047774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34047774",
+   "title": "Clinicopathologic Features of Oculopharyngodistal Myopathy With LRP12 CGG Repeat Expansions Compared With Other Oculopharyngodistal Myopathy Subtypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:2124290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/2124290",
+   "title": "Prognosis of benign epilepsy of children with centro-temporal EEG foci.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:164310",
+   "link": "https://omim.org/entry/164310"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/gpbjnl/qzaf094",
+   "id": "pmid:41131788",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41131788",
+   "title": "Comparative Analysis of CRISPR/Cas9-targeted Nanopore Sequencing Approaches in Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1136/jnnp-2024-333403",
+   "id": "pmid:39013564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39013564",
+   "title": "Linking LRP12 CGG repeat expansion to inherited peripheral neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-019-0458-z",
+   "id": "pmid:31332380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31332380",
+   "title": "Noncoding CGG repeat expansions in neuronal intranuclear inclusion disease, oculopharyngodistal myopathy and an overlapping disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/pn-2023-003938",
+   "id": "pmid:39349043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39349043",
+   "title": "Repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-025-01391-5",
+   "id": "pmid:40858832",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40858832",
+   "title": "Disease-specific genetic diagnostic strategies for muscle diseases unresolved by short-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-026-01617-x",
+   "id": "pmid:41888971",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41888971",
+   "title": "Pathogenic CGG expansions in oculopharyngodistal myopathy exhibit distinct characteristics of each causative gene on the flanking sequences as well as methylation status.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-026-02272-4",
+   "id": "pmid:41792844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41792844",
+   "title": "Translation of expanded CGG repeats in LRP12 associated oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2169/internalmedicine.6194-25",
+   "id": "pmid:41125376",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41125376",
+   "title": "A Family with Patients Manifesting Different Phenotypes of Neuromuscular Disease Depending on the CGG Repeat Number in LRP12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2025-336590",
+   "id": "pmid:40645757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40645757",
+   "title": "CGG repeat expansions in Charcot-Marie-Tooth disease: insights from the 100 000 Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21315/mjms-09-2024-677",
+   "id": "pmid:40417202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40417202",
+   "title": "Comparative Genotyping of Malaysian Clinical Isolates of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2025.1472907",
+   "id": "pmid:40084170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40084170",
+   "title": "A case report of oculopharyngodistal myopathy with 126 CGG repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/21678421.2024.2348636",
+   "id": "pmid:38726482",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38726482",
+   "title": "Short tandem repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2023-109345",
+   "id": "pmid:37923380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37923380",
+   "title": "Non-coding CGG repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-023-01586-9",
+   "id": "pmid:37864208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37864208",
+   "title": "A large pedigree study confirmed the CGG repeat expansion of RILPL1 Is associated with oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2023.05.014",
+   "id": "pmid:37339631",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37339631",
+   "title": "CGG repeat expansion in LRP12 in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.27717",
+   "id": "pmid:36052448",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36052448",
+   "title": "Expanded clinical spectrum of oculopharyngodistal myopathy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26436",
+   "id": "pmid:35700120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35700120",
+   "title": "GGC Repeat Expansion of RILPL1 is Associated with Oculopharyngodistal Myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06005-y",
+   "id": "pmid:35314910",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35314910",
+   "title": "Oculopharyngodistal myopathy with CGG repeat expansions in GIPC1: the first report from southwestern China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26325",
+   "id": "pmid:35152460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35152460",
+   "title": "GIPC1 CGG Repeat Expansion Is Associated with Movement Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2022.01.012",
+   "id": "pmid:35148830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35148830",
+   "title": "The CGG repeat expansion in RILPL1 is associated with oculopharyngodistal myopathy type 4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/nan.12787",
+   "id": "pmid:34927285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34927285",
+   "title": "Intranuclear inclusions in skin biopsies are not limited to neuronal intranuclear inclusion disease but can also be seen in oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab077",
+   "id": "pmid:33693509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33693509",
+   "title": "The GGC repeat expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa426",
+   "id": "pmid:33374016",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33374016",
+   "title": "5' UTR CGG repeat expansion in GIPC1 is associated with oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-020-01084-4",
+   "id": "pmid:33239111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33239111",
+   "title": "CGG expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy with neurological manifestations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-020-00945-2",
+   "id": "pmid:32493488",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32493488",
+   "title": "Oculopharyngodistal myopathy with coexisting histology of systemic neuronal intranuclear inclusion disease: Clinicopathologic features of an autopsied patient harboring CGG repeat expansions in LRP12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40249-016-0123-z",
+   "id": "pmid:27072820",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27072820",
+   "title": "MLVA and MLST typing of Brucella from Qinghai, China.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 2,
+   "path": "length_model.benign_min",
+   "reason": "reference alleles must fall inside the benign model",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 13
+    },
+    {
+     "source": "STRipy",
+     "value": 2
+    },
+    {
+     "source": "UCSC reference count",
+     "value": 9.67
+    }
+   ]
+  },
+  {
+   "chosen": "record all",
+   "path": "disease.evidence",
+   "reason": "different frameworks",
+   "values": [
+    {
+     "source": "STRchive criTRia",
+     "value": "Strong"
+    },
+    {
+     "source": "ClinGen",
+     "value": "Moderate"
+    },
+    {
+     "source": "GenCC max",
+     "value": "Strong"
+    }
+   ]
+  },
+  {
+   "chosen": 9.67,
+   "path": "motifs.ref_copies",
+   "reason": "11.7 = 35 bp incl. ACG-interrupted prefix outside the interval",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 11.7
+    },
+    {
+     "source": "UCSC hg38 interval",
+     "value": 9.67
+    }
+   ]
+  },
+  {
+   "chosen": 104588970,
+   "path": "coordinates.hg38.start0",
+   "reason": "STRchive includes 2 bp partial unit; all sources share the end",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 104588970
+    },
+    {
+     "source": "STRipy (1-based)",
+     "value": 104588972
+    },
+    {
+     "source": "PanelApp/Ishiura (1-based)",
+     "value": 104588973
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr8",
+   "confirmed_by": [
+    {
+     "note": "29 bp CGCCG..CCG = 9.67 CCG units, pure; ACG-interrupted CCG prefix (CGCCGA) immediately 5' (ref strand) excluded",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr8;start=105601198;end=105601227"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 105601227,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    }
+   ],
+   "start0": 105601198
+  },
+  "hg38": {
+   "chrom": "chr8",
+   "confirmed_by": [
+    {
+     "note": "29 bp, 9.67 CCG units, pure; same 6-bp interrupted prefix outside interval (with it 35 bp = seed ref_copies 11.7)",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr8;start=104588970;end=104588999"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 104588999,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    }
+   ],
+   "start0": 104588970
+  },
+  "t2t": {
+   "chrom": "chr8",
+   "confirmed_by": [
+    {
+     "note": "32 bp, 10.67 CCG units, pure; CHM13 lacks the ACG interruption, so interval spans the whole tract",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr8;start=105716409;end=105716441"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 105716441,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    }
+   ],
+   "start0": 105716409
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Macayla Weiner",
+   "Curator": "Laurel Hiatt",
+   "Date": "8/18/2025",
+   "Description": "Autosomal dominant oculopharyngodistal myopathy type 1 (OPDM1) is associated with a heterozygous noncoding CGG repeat expansion in the 5\u2032 UTR of LRP12. The original discovery study identified LRP12 CGG expansions in OPDM probands and validated the locus by RP-PCR, Southern blotting, and control repeat-size analysis. A larger OPDM_LRP12 case series identified 65 Japanese patients from 59 families with 85\u2013289 CGG repeats, supporting an inverse relationship between repeat size and age at onset and defining the phenotype as oculopharyngeal weakness with predominantly distal myopathy and rimmed vacuoles.",
+   "Disease_ID": "OPDM1",
+   "Gene": "LRP12",
+   "Inheritance": "AD",
+   "Locus_ID": "OPDM1_LRP12",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Strong",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:31332380",
+     "Evidence detail": "Study screened 17 familial and 17 sporadic OPDM probands with rimmed vacuoles after excluding PABPN1 and LOC642361/NUTM2B-AS1 expansions; LRP12 5\u2032 UTR CGG expansions were confirmed by RP-PCR in 13/34 probands (5 familial, 8 sporadic). An additional 9/54 clinically similar probands without available biopsy also carried LRP12 expansions.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:34047774",
+     "Evidence detail": "In 60 OPDM_LRP12 patients, LRP12 CGG expansions ranged from 85 to 289 repeats; among 52 non-mosaic patients, repeat size showed a negative correlation with age at onset (r\u00b2 = 0.188, P = .001).",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:31332380",
+     "Evidence detail": "TRhist analysis of whole-genome sequencing identified a CGG expansion at chr8:104,588,973\u2013104,588,999 in the LRP12 5\u2032 UTR. Fragment analysis showed 13\u201345 repeat units in 998/1,000 controls, while 2/1,000 controls had expansions confirmed by RP-PCR and Southern blot.",
+     "Evidence type": "Computational",
+     "Score": 0.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:34047774",
+     "Evidence detail": "Among 198 unrelated Japanese families/208 patients with suspected OPDM or OPMD after PABPN1 exclusion, LRP12 expansions were identified in 42 families with rimmed vacuoles and 17 families without biopsy; no LRP12 expansion was detected in 47 families without rimmed vacuoles.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-07-01"
+     ]
+    }
+   ],
+   "publication_count": 2,
+   "publication_interval_years": 1.92,
+   "references": [
+    "pmid:31332380",
+    "pmid:34047774"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0,
+    "Genetic Evidence": 12
+   },
+   "total_score": 12
+  }
+ },
+ "disease": {
+  "additional_diseases": {
+   "provenance": [
+    {
+     "id": "OMIM:620452",
+     "source": "GeneFoundry/hpo",
+     "tool": "hpo_get_phenotypes_for_gene"
+    },
+    {
+     "id": "MONDO:0957538",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    },
+    {
+     "id": "PMID:37339631",
+     "source": "Zeng et al. 2023"
+    }
+   ],
+   "value": [
+    {
+     "mondo": "MONDO:0957538",
+     "name": "amyotrophic lateral sclerosis 28",
+     "omim": "620452"
+    }
+   ]
+  },
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Typical: 31-51 [@pmid:34047774]; Range: 7-66 [@pmid:2124290]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 66.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 7.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "CGGV:assertion_9f3f51a6-28e1-4585-8481-c5473dd8b00c-2024-05-14T160000.000Z",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": {
+    "classification": "Moderate",
+    "date": "2024-05-14",
+    "id": "CGGV:assertion_9f3f51a6-28e1-4585-8481-c5473dd8b00c-2024-05-14T160000.000Z",
+    "moi": "AD",
+    "mondo": "MONDO:0020793"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Oculopharyngodistal myopathy type 1"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Adult-onset ptosis, dysphagia [@pmid:39349043]; External ophthalmoplegia, facial weakness, pharyngeal, and distal limb weakness [@pmid:38876750]; May be slight male predominance [@pmid:34047774]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "OPDM1"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "oculopharyngodistal_myopathy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "Strong"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "15097"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "gencc release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "MONDO:0020793": {
+     "moi": "AD",
+     "strongest": "Strong",
+     "submitters": [
+      "Ambry Genetics",
+      "ClinGen"
+     ]
+    }
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "HP:0000183 Tongue muscle weakness",
+    "HP:0000218 High palate",
+    "HP:0000301 Abnormality of facial musculature",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000408 Progressive sensorineural hearing impairment",
+    "HP:0000508 Ptosis",
+    "HP:0000544 External ophthalmoplegia",
+    "HP:0000590 Progressive external ophthalmoplegia",
+    "HP:0000597 Ophthalmoparesis",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001284 Areflexia",
+    "HP:0001288 Gait disturbance",
+    "HP:0001324 Muscle weakness",
+    "HP:0001337 Tremor",
+    "HP:0001488 Bilateral ptosis",
+    "HP:0001604 Vocal cord paresis",
+    "HP:0001611 Hypernasal speech",
+    "HP:0001618 Dysphonia",
+    "HP:0001639 Hypertrophic cardiomyopathy",
+    "HP:0001644 Dilated cardiomyopathy",
+    "HP:0001824 Weight loss",
+    "HP:0002015 Dysphagia",
+    "HP:0002058 Myopathic facies",
+    "HP:0002091 Restrictive ventilatory defect",
+    "HP:0002098 Respiratory distress",
+    "HP:0002100 Recurrent aspiration pneumonia",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002500 Abnormal cerebral white matter morphology",
+    "HP:0002505 Loss of ambulation",
+    "HP:0002705 High, narrow palate",
+    "HP:0002747 Respiratory insufficiency due to muscle weakness",
+    "HP:0002835 Aspiration",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003394 Muscle spasm",
+    "HP:0003458 EMG: myopathic abnormalities",
+    "HP:0003557 Increased variability in muscle fiber diameter",
+    "HP:0003693 Distal amyotrophy",
+    "HP:0003701 Proximal muscle weakness",
+    "HP:0003736 Autophagic vacuoles",
+    "HP:0003805 Rimmed vacuoles",
+    "HP:0004757 Paroxysmal atrial fibrillation",
+    "HP:0007149 Distal upper limb amyotrophy",
+    "HP:0007838 Progressive ptosis",
+    "HP:0008376 Nasal dysarthria",
+    "HP:0008756 Bowing of the vocal cords",
+    "HP:0008944 Distal lower limb amyotrophy",
+    "HP:0008959 Distal upper limb muscle weakness",
+    "HP:0008963 Tibialis muscle weakness",
+    "HP:0009027 Foot dorsiflexor weakness",
+    "HP:0009053 Distal lower limb muscle weakness",
+    "HP:0009063 Progressive distal muscle weakness",
+    "HP:0009073 Progressive proximal muscle weakness",
+    "HP:0010628 Facial palsy",
+    "HP:0012416 Hypercapnia",
+    "HP:0012444 Brain atrophy",
+    "HP:0030192 Fatigable weakness of bulbar muscles",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0031162 Impaired oropharyngeal swallow response",
+    "HP:0032341 Reduced forced vital capacity",
+    "HP:0100284 EMG: myotonic discharges",
+    "HP:0200136 Oral-pharyngeal dysphagia",
+    "HP:0430015 Abnormal morphology of musculature of pharynx",
+    "HP:3000005 Abnormality of masseter muscle"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "OCL076"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "GoF?"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "RNA mediated toxicity hypothesized [@omim:164310]; may involve RAN translation [@pmid:38467784]. Somatic mosaicism and hypermethylation have also been reported [@pmid:41131788]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "1684682"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "0020793"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "164310"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "98897"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Population dependent; unknown percentage of LRP12 pathogenic variants. Typically East Asian ancestry [@pmid:38876750]; potentially most frequent cause of OPDM in Japan [@pmid:34047774]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 51.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 31.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "VCV000692233",
+     "note": "NM_013437.5:c.-102CGG[(90_?)] (GeneFoundry clinvar_search_variants timed out/internal error)",
+     "source": "NCBI ClinVar eutils esummary"
+    }
+   ],
+   "value": [
+    {
+     "class": "Pathogenic",
+     "clinvar": "VCV000692233",
+     "hgvs": "NM_013437.5:c.-102CGG[(90_?)]",
+     "review": "no assertion criteria"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "No GeneReviews chapter (NBK535148 not in GeneFoundry corpus)",
+  "Allele structure of expanded alleles (interruption positions) not catalogued",
+  "Somatic mosaicism model parameters not quantified"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "LRP12"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:31708",
+     "note": "LRP12",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:31708"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "OPDM1_LRP12"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "5' UTR"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:31708",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000276654.10",
+    "refseq": "NM_013437.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "618299"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "2019 [@pmid:31332380]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "id": "PMID:31332380",
+     "note": "13-45 in 998/1000 controls",
+     "source": "Ishiura et al. 2019"
+    },
+    {
+     "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panel_genes"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 45
+  },
+  "benign_min": {
+   "provenance": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/LRP12"
+    },
+    {
+     "note": "hg19/hg38 9.67, CHM13 10.67 units",
+     "source": "UCSC reference"
+    }
+   ],
+   "reason": "STRchive benign_min 13 excludes the reference alleles themselves (9.7-10.7 units); STRipy normal range starts at 2",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    "value": 13
+   },
+   "value": 2
+  },
+  "intermediate_max": {
+   "provenance": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/LRP12"
+    }
+   ],
+   "value": 84
+  },
+  "intermediate_min": {
+   "provenance": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/LRP12"
+    }
+   ],
+   "value": 50
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "id": "PMID:34047774",
+     "source": "Kume et al. 2021"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 289
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/LRP12"
+    },
+    {
+     "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panel_genes"
+    },
+    {
+     "id": "PMID:34047774",
+     "source": "Kume et al. 2021"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 85
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "pmid:41888971",
+    "pmid:41792844",
+    "pmid:41125376",
+    "pmid:40645757",
+    "pmid:40417202",
+    "pmid:40084170",
+    "pmid:38726482",
+    "pmid:37923380",
+    "pmid:37864208",
+    "pmid:37339631",
+    "pmid:36052448",
+    "pmid:35700120",
+    "pmid:35314910",
+    "pmid:35152460",
+    "pmid:35148830",
+    "pmid:34927285",
+    "pmid:33693509",
+    "pmid:33374016",
+    "pmid:33239111",
+    "pmid:32493488",
+    "pmid:27072820"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "LRP12"
+   ]
+  },
+  "panelapp_au": {
+   "provenance": [
+    {
+     "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panel_genes"
+    }
+   ],
+   "value": {
+    "entity": "LRP12_OPDM1_CGG",
+    "grch38_1based": [
+     104588973,
+     104588999
+    ],
+    "normal": 45,
+    "pathogenic": 85,
+    "rating": "green"
+   }
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "pmid:34047774",
+    "pmid:2124290",
+    "omim:164310",
+    "pmid:38467784",
+    "pmid:41131788",
+    "genereviews:NBK535148",
+    "pmid:39013564",
+    "pmid:35245110",
+    "pmid:38876750",
+    "pmid:31332380",
+    "pmid:39349043",
+    "pmid:40858832"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "LRP12"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "TR88348"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "STR_1441036"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "1082178",
+    "4874587"
+   ]
+  }
+ },
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "segment_grammar",
+   "somatic_mosaicism",
+   "methylation",
+   "gc_bias_coverage"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "note": "research-agent decomposition (inferred)",
+     "source": "UCSC hg19/hg38/hs1 sequence"
+    }
+   ],
+   "value": {
+    "orientation": "reference(+)",
+    "segments": [
+     {
+      "builds": [
+       "hg19",
+       "hg38"
+      ],
+      "fixed": "CGCCGA",
+      "name": "prefix",
+      "note": "outside STRchive interval; absent in CHM13"
+     },
+     {
+      "name": "body",
+      "unit": "CCG",
+      "variable": true
+     },
+     {
+      "fixed": "",
+      "name": "suffix",
+      "note": "body ends at CCG|AGCCACC"
+     }
+    ]
+   }
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": 11.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "source": "inferred from reference + PMID:35245110"
+    }
+   ],
+   "value": {
+    "CCG->CCG": "high",
+    "CCG->interruption": "rare; ACG/CCA reported (PMID:35245110)"
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "id": "PMID:35245110",
+     "source": "seed notes.details"
+    },
+    {
+     "note": "ACG in ref-strand prefix",
+     "source": "UCSC hg38 sequence"
+    }
+   ],
+   "value": {
+    "gene_orientation": [
+     "CGG"
+    ],
+    "interruptions_gene_orientation": [
+     "CGT",
+     "TGG"
+    ],
+    "interruptions_reference_orientation": [
+     "ACG",
+     "CCA"
+    ]
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:31332380",
+     "source": "Ishiura et al. 2019"
+    },
+    {
+     "id": "PMID:39013564",
+     "source": "seed notes.detection"
+    },
+    {
+     "id": "PMID:41131788"
+    }
+   ],
+   "value": [
+    "RP-PCR",
+    "Southern blot",
+    "fragment analysis (normal range)",
+    "targeted long-read (Cas9/adaptive)",
+    "methylation from long reads"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:40858832",
+     "source": "seed notes.detection"
+    },
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/LRP12"
+    }
+   ],
+   "value": {
+    "long_read": [
+     "TRGT",
+     "Straglr (inferred)"
+    ],
+    "short_read": [
+     "ExpansionHunter (STRipy catalog) - unreliable for large expansions"
+    ]
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Benign range (13-45) inferred from cohort data, but pathogenic range isn't yet fully understood [@genereviews:NBK535148]. In a cohort of 65 patients from 59 families, alleles ranged from 85-289 repeats, with an inverse relationship between size and age of onset [@pmid:34047774]. Inherited peripheral neuropathy (IPN) may be associated with shorter expansions [@pmid:39013564]. Interruptions seen: ACG, CCA [@pmid:35245110]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": "Short-read sequencing has been reported to be unreliable at detecting large expansions [@pmid:40858832]. RP-PCR followed by long-read sequencing is commonly used for characterization [@pmid:39013564]."
+  },
+  "gc_context": {
+   "provenance": [
+    {
+     "note": "GC% of +/-500 bp around interval computed by research agent",
+     "source": "UCSC hg38 sequence"
+    },
+    {
+     "id": "PMID:21338519",
+     "note": "PCR-induced GC bias in Illumina libraries",
+     "source": "Aird et al. 2011"
+    },
+    {
+     "id": "PMID:22323520",
+     "note": "GC-content bias model for coverage",
+     "source": "Benjamini & Speed 2012"
+    }
+   ],
+   "value": {
+    "flank_gc_pct_500bp": [
+     68,
+     75
+    ],
+    "repeat_gc_pct": 100,
+    "sim_note": "GC-rich: Illumina PCR libraries under-cover the tract; model GC-dependent coverage"
+   }
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   },
+   "value": [
+    "somatic_instability",
+    "anticipation",
+    "length_affects_onset"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 9.67,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 9.67,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 10.67,
+   "normal": true,
+   "note": "CHM13 lacks ACG interruption in prefix"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "OPDM1_LRP12",
+ "unmapped": {},
+ "unverified": [
+  "Interruptions ACG/CCA in expanded alleles (PMID:35245110, via seed)",
+  "ALS/IPN-associated shorter expansion range (PMID:37339631, PMID:39013564) not read",
+  "STRchive age-onset citation pmid:2124290 is an unrelated epilepsy paper (seed citation looks wrong)"
+ ]
+}

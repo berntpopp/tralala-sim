@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Single entry point for every tralala quality gate, locally and in CI.
+#
+#   scripts/check.sh            # = fast: fmt lint loc test (pre-push, seconds when warm)
+#   scripts/check.sh full       # fast + doctest docs shear typos deny (before PR / merge)
+#   scripts/check.sh lint test  # any subset of steps, in order
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+MAX_FILE_LINES=700 # Hard 700-LOC rule per file (opt out only with `// loc-allow: <reason>` in first 5 lines).
+
+need() {
+  if [[ $1 == cargo-* ]]; then cargo "${1#cargo-}" --version >/dev/null 2>&1 && return; fi
+  command -v "$1" >/dev/null 2>&1 && return
+  echo "missing tool '$1': cargo install --locked $2" >&2
+  exit 127
+}
+
+step_fmt() { cargo fmt --all --check; }
+step_lint() { cargo lint; }
+step_docs() { RUSTDOCFLAGS="-D warnings" cargo docs; }
+step_doctest() { cargo test --workspace --all-features --locked --doc; }
+step_test() { need cargo-nextest cargo-nextest; cargo t; }
+step_shear() { need cargo-shear cargo-shear; cargo shear; }
+step_typos() { need typos typos-cli; typos; }
+step_deny() { need cargo-deny cargo-deny; cargo deny check; }
+step_cov() {
+  need cargo-llvm-cov cargo-llvm-cov
+  cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
+  rm -rf target/llvm-cov-target
+}
+
+step_loc() {
+  local bad=0 f n
+  while IFS= read -r f; do
+    [[ -f $f ]] || continue
+    n=$(wc -l <"$f")
+    if ((n > MAX_FILE_LINES)) && ! head -n 5 "$f" | grep -q 'loc-allow:'; then
+      echo "$f: $n lines (max $MAX_FILE_LINES) — split module or add '// loc-allow: <reason>'" >&2
+      bad=1
+    fi
+  done < <(git ls-files --cached --others --exclude-standard -- '*.rs')
+  return "$bad"
+}
+
+steps=("$@")
+case "${1:-fast}" in
+  fast) (($# <= 1)) || { echo "use 'fast' alone" >&2; exit 2; }; steps=(fmt lint loc test) ;;
+  full) (($# <= 1)) || { echo "use 'full' alone" >&2; exit 2; }; steps=(fmt lint loc test doctest docs shear typos deny) ;;
+esac
+
+for s in "${steps[@]}"; do
+  declare -F "step_$s" >/dev/null || { echo "unknown step '$s'" >&2; exit 2; }
+  echo "==> $s"
+  start=$SECONDS
+  "step_$s"
+  echo "    ok ($((SECONDS - start))s)"
+done

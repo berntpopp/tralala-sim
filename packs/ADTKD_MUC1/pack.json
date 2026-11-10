@@ -1,0 +1,817 @@
+{
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "GGAGAAAAGGAGACTTCGGCTACCCAG",
+    "name": "wenzel2018_lr_pcr",
+    "reverse_primer": "GCCGTTGTGCACCAGAGTAGAAGCTGA"
+   }
+  ]
+ },
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus ADTKD_MUC1 at commit 84a798a3",
+  "MucOneUp (https://github.com/berntpopp/MucOneUp) config.json at e85ccdf, MIT"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr1",
+   "end": 155162030,
+   "reference_allele": {
+    "normal": true,
+    "note": "hg19 reference carries a short (~18-unit) array",
+    "tiles_cleanly": false
+   },
+   "start0": 155160962
+  },
+  "hg38": {
+   "chrom": "chr1",
+   "end": 155192239,
+   "reference_allele": {
+    "normal": true,
+    "tiles_cleanly": false
+   },
+   "start0": 155188486
+  },
+  "t2t": {
+   "chrom": "chr1",
+   "end": 154330802,
+   "reference_allele": {
+    "copies": 45,
+    "normal": true,
+    "tiles_cleanly": true
+   },
+   "start0": 154328102
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "60-bp MUC1 VNTR units, units 1..9 inclusive",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0020726",
+   "name": "ADTKD-MUC1",
+   "omim": "174000"
+  }
+ ],
+ "flank_bp": 10000,
+ "id": "ADTKD_MUC1",
+ "identity": {
+  "gene": "MUC1",
+  "hgnc_id": "HGNC:7508",
+  "mane_select": null,
+  "refseq_select": "NM_001371720.2",
+  "region_type": "coding_exon",
+  "strand": "-"
+ },
+ "licence": "CC-BY-4.0",
+ "modules": {
+  "protein": {
+   "module": "orf-motif-score/0",
+   "params": {
+    "consensus_motif": "RCHLGPGHQAGPGLHR",
+    "expected_repeat_count": 10,
+    "identity_threshold": 0.8,
+    "key_residues": [
+     "R",
+     "C",
+     "H"
+    ],
+    "toxic_cutoff": 0.5,
+    "weights": {
+     "composition": 0.4,
+     "repeat": 0.6
+    }
+   }
+  },
+  "snapshot": {
+   "module": "muc1-snapshot/0",
+   "params": {
+    "dupC": {
+     "description": "8C mutation validation via MwoI digest selection",
+     "digest": {
+      "enzyme": "MwoI",
+      "expected_survivors": "mutant_only",
+      "recognition_site": "GCNNNNNNNGC"
+     },
+     "pcr": {
+      "forward_primer": "GGCCGGCCCCGGGCTCCACC",
+      "max_products": 100,
+      "reverse_needs_rc": false,
+      "reverse_primer": "TGTCACCTCGGCCCCGGA",
+      "size_range": {
+       "max": 65,
+       "min": 50
+      }
+     },
+     "snapshot": {
+      "fluorophore_map": {
+       "A": {
+        "color": "Green",
+        "dye": "dR6G"
+       },
+       "C": {
+        "color": "Black",
+        "dye": "dTAMRA"
+       },
+       "G": {
+        "color": "Blue",
+        "dye": "dR110"
+       },
+       "T": {
+        "color": "Red",
+        "dye": "dROX"
+       }
+      },
+      "primers": {
+       "primer_7c": "CGGGCTCCACCGCCCCCCC",
+       "primer_repeat_r": "TGTCACCTCGGCCCCGGA"
+      }
+     },
+     "validation": {
+      "expected_mutant_fluorescence": "Black",
+      "mutant_pattern": "GCCCCCCCCAGC",
+      "normal_pattern": "GCCCCCCCAGC"
+     }
+    }
+   }
+  }
+ },
+ "provenance": {
+  "/assays/amplicon": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "540-551",
+    "note": "PMID 29520014",
+    "source": "MucOneUp"
+   }
+  ],
+  "/builds/hg19": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "49",
+    "note": "flank anchors verified on UCSC hg19; short reference array",
+    "source": "MucOneUp"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "44",
+    "note": "0-based start = config start - 1; flank anchors verified on UCSC hg38",
+    "source": "MucOneUp"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "file": "04-loci/MUC1.md",
+    "note": "derived by flank anchoring; 45 clean units",
+    "source": "UCSC hs1"
+   }
+  ],
+  "/diseases/0": [
+   {
+    "id": "MONDO:0020726",
+    "source": "GeneFoundry",
+    "tool": "mondo_resolve_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "40-50",
+    "source": "MucOneUp"
+   }
+  ],
+  "/identity": [
+   {
+    "id": "HGNC:7508",
+    "source": "GeneFoundry",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "note": "RefSeq Select via NCBI Datasets",
+    "source": "04-loci/MUC1.md"
+   }
+  ],
+  "/modules/protein": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "631-645",
+    "source": "MucOneUp"
+   }
+  ],
+  "/modules/snapshot": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "582-630",
+    "source": "MucOneUp"
+   }
+  ],
+  "/ranges": [
+   {
+    "id": "NBK153723",
+    "note": "ADTKD-MUC1 is frameshift-driven; VNTR length is not diagnostic",
+    "source": "GeneReviews"
+   }
+  ],
+  "/segments/0/chain": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "66-189",
+    "note": "MLE from Wenzel 2018 structures (PMID 29520014); END rows folded into end_states",
+    "source": "MucOneUp"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "190-196",
+    "note": "MucOneUp behaviour: gauss(mean, (max-min)/4) truncated; data are bimodal (gap)",
+    "source": "MucOneUp"
+   }
+  ],
+  "/units": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "2-39",
+    "note": "units L/R/S differ from VNtyper by 1 bp each (open gap)",
+    "source": "MucOneUp"
+   }
+  ],
+  "/variant_rules": [
+   {
+    "note": "net +1 (mod 3) indel in any unit",
+    "source": "04-loci/MUC1.md"
+   }
+  ],
+  "/variants": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "197-502",
+    "note": "converted to {start, del_len, ins}; equivalence checked per unit",
+    "source": "MucOneUp"
+   }
+  ]
+ },
+ "ranges": {
+  "note": "MUC1 disease is caused by frameshifts, not length; no length ranges"
+ },
+ "repeat_class": "vntr",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "9"
+    ],
+    "start": {
+     "1": 1.0
+    },
+    "transitions": {
+     "1": {
+      "2": 1.0
+     },
+     "2": {
+      "3": 1.0
+     },
+     "3": {
+      "4": 0.9722222222222222,
+      "4p": 0.027777777777777776
+     },
+     "4": {
+      "5": 1.0
+     },
+     "4p": {
+      "5": 1.0
+     },
+     "5": {
+      "C": 1.0
+     },
+     "6": {
+      "7": 1.0
+     },
+     "6p": {
+      "7": 0.95,
+      "8": 0.05
+     },
+     "7": {
+      "8": 1.0
+     },
+     "8": {
+      "9": 1.0
+     },
+     "A": {
+      "A": 0.43333333333333335,
+      "B": 0.44333333333333336,
+      "G": 0.0033333333333333335,
+      "J": 0.0033333333333333335,
+      "N": 0.0033333333333333335,
+      "Q": 0.0033333333333333335,
+      "V": 0.006666666666666667,
+      "X": 0.10333333333333333
+     },
+     "B": {
+      "A": 0.09090909090909091,
+      "B": 0.08080808080808081,
+      "D": 0.06565656565656566,
+      "E": 0.005050505050505051,
+      "P": 0.005050505050505051,
+      "X": 0.7525252525252525
+     },
+     "C": {
+      "A": 0.020202020202020204,
+      "C": 0.04040404040404041,
+      "F": 0.1414141414141414,
+      "X": 0.797979797979798
+     },
+     "D": {
+      "C": 0.02040816326530612,
+      "E": 0.9795918367346939
+     },
+     "E": {
+      "C": 0.9827586206896551,
+      "X": 0.017241379310344827
+     },
+     "F": {
+      "C": 0.07142857142857142,
+      "X": 0.9285714285714286
+     },
+     "G": {
+      "A": 0.6808510638297872,
+      "B": 0.1276595744680851,
+      "G": 0.10638297872340426,
+      "J": 0.0851063829787234
+     },
+     "H": {
+      "X": 1.0
+     },
+     "I": {
+      "X": 1.0
+     },
+     "J": {
+      "B": 1.0
+     },
+     "L": {
+      "X": 1.0
+     },
+     "N": {
+      "R": 1.0
+     },
+     "P": {
+      "X": 1.0
+     },
+     "Q": {
+      "X": 1.0
+     },
+     "R": {
+      "X": 1.0
+     },
+     "V": {
+      "6": 0.3333333333333333,
+      "6p": 0.3958333333333333,
+      "D": 0.020833333333333332,
+      "G": 0.08333333333333333,
+      "V": 0.14583333333333334,
+      "X": 0.020833333333333332
+     },
+     "X": {
+      "6p": 0.0008873114463176575,
+      "A": 0.10470275066548358,
+      "B": 0.03371783496007098,
+      "D": 0.031055900621118012,
+      "E": 0.007985803016858917,
+      "G": 0.032830523513753325,
+      "H": 0.001774622892635315,
+      "I": 0.0026619343389529724,
+      "L": 0.0008873114463176575,
+      "V": 0.03460514640638864,
+      "X": 0.748890860692103
+     }
+    }
+   },
+   "id": "vntr",
+   "kind": "repeat",
+   "length": {
+    "kind": "truncated_normal",
+    "max": 130,
+    "mean": 60,
+    "min": 20,
+    "sd": 27.5
+   }
+  }
+ ],
+ "unit_orientation": "gene",
+ "units": {
+  "1": "AAGGAGACTTCGGCTACCCAGAGAAGTTCAGTGCCCAGCTCTACTGAGAAGAATGCTGTG",
+  "2": "AGTATGACCAGCAGCGTACTCTCCAGCCACAGCCCCGGTTCAGGCTCCTCCACCACTCAG",
+  "3": "GGACAGGATGTCACTCTGGCCCCGGCCACGGAACCAGCTTCAGGTTCAGCTGCCACCTGG",
+  "4": "GGACAGGATGTCACCTCGGTCCCAGTCACCAGGCCAGCCCTGGGCTCCACCACCCCGCCA",
+  "4p": "GGACAGGATGTCACCTCGGTCCCAGTCACCAGGCCAGCCCTGGGCTCCACCACCCCACCA",
+  "5": "GCCCACGATGTCACCTCAGCCCCGGACAACAAGCCAGCCCCGGGCTCCACCGCCCCCCCA",
+  "5C": "GCCCACGATGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCAA",
+  "6": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCGGGCCCCGGGCTCCACCCCGGCCCCG",
+  "6p": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCCCGGCCCCG",
+  "7": "GGCTCCACCGCCCCCCCAGCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCG",
+  "8": "GGCTCCACCGCCCCCCCAGCCCATGGTGTCACCTCGGCCCCGGACAACAGGCCCGCCTTG",
+  "9": "GGCTCCACCGCCCCTCCAGTCCACAATGTCACCTCGGCCTCAGGCTCTGCATCAGGCTCA",
+  "A": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCGCCCGCA",
+  "B": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
+  "C": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCAA",
+  "D": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCCGCCCCGGGCTCCACCGCCCCCCCA",
+  "E": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCCGCCCCGGGCTCCACCGCGCCCGCA",
+  "F": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCACA",
+  "G": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCGCCCGCA",
+  "H": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCGCCCCA",
+  "I": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCGCCCCCA",
+  "J": "GCCCACGGTGTCACCTCGGCACCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCGCCCGCA",
+  "K": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCTGGGCTCCACCGCCCCCCCA",
+  "L": "GCCCACGGTGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCGCCGCCGCCCCA",
+  "M": "GCCCACGGTGTCACCTCGGCACCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
+  "N": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCACGGGCTCCACCGCCCCCCCA",
+  "O": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCAGGCTCCACCGCCCCCCCA",
+  "P": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCAGCCCCGGGCTCCACCGCCCCCCCA",
+  "Q": "GCCCACAGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
+  "R": "GCCCACGGTGTCACCTCGGCCACGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
+  "S": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCCCCCGCA",
+  "V": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCACCCCCA",
+  "W": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCG",
+  "X": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
+  "aH": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCCTCCCCA",
+  "bJ": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCCGCCCCGGGCTCCACCGCCCCCGCA"
+ },
+ "variant_rules": [
+  {
+   "class": "pathogenic",
+   "id": "muc1_frameshift",
+   "net_len_mod3": 1,
+   "segment": "vntr"
+  }
+ ],
+ "variants": {
+  "bigDel": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 26,
+     "ins": "",
+     "start": 1
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": -26,
+   "segment": "vntr",
+   "strict": true
+  },
+  "del18_31": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 14,
+     "ins": "",
+     "start": 18
+    }
+   ],
+   "kind": "real",
+   "net_len": -14,
+   "segment": "vntr",
+   "strict": true
+  },
+  "del3bp_pos30_benign": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 3,
+     "ins": "",
+     "start": 30
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": -3,
+   "segment": "vntr",
+   "strict": true
+  },
+  "delCCC_benign": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 3,
+     "ins": "",
+     "start": 57
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": -3,
+   "segment": "vntr",
+   "strict": true
+  },
+  "delGCCCA": {
+   "allowed_units": [
+    "5",
+    "5C",
+    "6",
+    "6p",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "V",
+    "W",
+    "X"
+   ],
+   "citation": "Saei et al. 2023, PMID:37456840, 10.1016/j.isci.2023.107171",
+   "edits": [
+    {
+     "del_len": 5,
+     "ins": "",
+     "start": 1
+    }
+   ],
+   "kind": "real",
+   "net_len": -5,
+   "segment": "vntr",
+   "strict": true
+  },
+  "delinsAT": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038",
+   "edits": [
+    {
+     "del_len": 1,
+     "ins": "AT",
+     "start": 55
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "dupA": {
+   "allowed_units": [
+    "X",
+    "C"
+   ],
+   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038; Vrback\u00e1 et al. 2025 (C:60dupA), 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "A",
+     "start": 60
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "dupC": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": "Kirby et al. 2013, PMID:23396133, 10.1038/ng.2543",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "C",
+     "start": 60
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "ins16bp": {
+   "allowed_units": [
+    "C"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "GGGCTCCACCGCCCCC",
+     "start": 58
+    }
+   ],
+   "kind": "real",
+   "net_len": 16,
+   "segment": "vntr",
+   "strict": true
+  },
+  "ins25bp": {
+   "allowed_units": [
+    "A",
+    "B",
+    "J",
+    "K",
+    "N",
+    "S",
+    "X"
+   ],
+   "citation": "Saei et al. 2023, PMID:37456840, 10.1016/j.isci.2023.107171",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "CAGGCCGGCCCCGGGCTCCGGACAC",
+     "start": 31
+    }
+   ],
+   "kind": "real",
+   "net_len": 25,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insA_pos54": {
+   "allowed_units": [
+    "aH"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "A",
+     "start": 55
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insCCCC": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "CCCC",
+     "start": 60
+    }
+   ],
+   "kind": "real",
+   "net_len": 4,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insCCCCCC_benign": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "CCCCCC",
+     "start": 60
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": 6,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insCCC_benign": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "CCC",
+     "start": 60
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": 3,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insC_pos23": {
+   "allowed_units": [
+    "A",
+    "E"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "C",
+     "start": 23
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insG": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "G",
+     "start": 59
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insG_pos54": {
+   "allowed_units": [
+    "bJ"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "G",
+     "start": 55
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "insG_pos58": {
+   "allowed_units": [
+    "B",
+    "X"
+   ],
+   "citation": "Vrback\u00e1 et al. 2025, 10.1101/2025.09.06.673538",
+   "edits": [
+    {
+     "del_len": 0,
+     "ins": "G",
+     "start": 59
+    }
+   ],
+   "kind": "real",
+   "net_len": 1,
+   "segment": "vntr",
+   "strict": true
+  },
+  "snpA_testing": {
+   "allowed_units": [
+    "X"
+   ],
+   "citation": null,
+   "edits": [
+    {
+     "del_len": 1,
+     "ins": "A",
+     "start": 2
+    }
+   ],
+   "kind": "synthetic",
+   "net_len": 0,
+   "segment": "vntr",
+   "strict": true
+  }
+ },
+ "version": "0.1.0"
+}

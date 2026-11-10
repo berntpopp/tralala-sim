@@ -1,0 +1,3983 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1165",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1165",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1186/s13023-024-03114-z",
+   "id": "pmid:38454488",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38454488",
+   "title": "Clinical features and genetic spectrum of a multicenter Chinese cohort with myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11604-022-01343-5",
+   "id": "pmid:36169768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36169768",
+   "title": "Clinical and neuroimaging review of triplet repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.05.08.723748",
+   "id": "pmid:42182465",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42182465",
+   "title": "A chemoinformatics-guided platform for efficient discovery of RNA-binding small molecules: Proof-of-concept for myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci186416",
+   "id": "pmid:39932794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39932794",
+   "title": "MBNL overexpression rescues cardiac phenotypes in a myotonic dystrophy type 1 heart mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41593-025-01943-0",
+   "id": "pmid:40259070",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40259070",
+   "title": "Autism-related traits in myotonic dystrophy type 1 model mice are due to MBNL sequestration and RNA mis-splicing of autism-risk genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.03.24.714019",
+   "id": "pmid:41929128",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41929128",
+   "title": "Muscleblind-like proteins dimerize by forming disulfide bonds to regulate alternative splicing and pathogenic RNA foci formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkag538",
+   "id": "pmid:42227335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42227335",
+   "title": "Muscleblind-like proteins dimerize by forming disulfide bonds to regulate alternative splicing and pathogenic RNA foci formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/path.70084",
+   "id": "pmid:42261605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42261605",
+   "title": "Optical mapping reveals a higher level of large-scale structural variants in a family with paternally transmitted myotonic dystrophy and independent Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.12954",
+   "id": "pmid:27991661",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27991661",
+   "title": "Myotonic dystrophy type 1: role of CCG, CTC and CGG interruptions within DMPK alleles in the pathogenesis and molecular diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000504",
+   "id": "pmid:32851192",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32851192",
+   "title": "Variant repeats within the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mcp.2024.102005",
+   "id": "pmid:39710066",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39710066",
+   "title": "Advancing molecular diagnostics of myotonic dystrophy type 1 using short-read whole genome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biology15131081",
+   "id": "pmid:42450630",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42450630",
+   "title": "Atypical Phenotype of Myotonic Dystrophy Type 1 with Variant Repeats at the Age of Diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ejp.1502",
+   "id": "pmid:31680381",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31680381",
+   "title": "The change of pain classes over time: a latent transition analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fct.2017.07.006",
+   "id": "pmid:28689059",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28689059",
+   "title": "Epigenetic modulations in nanoparticle-mediated toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddae186",
+   "id": "pmid:39679849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39679849",
+   "title": "Identification of ZNF850 as a novel CTG repeat expansion-related gene in myotonic dystrophy type 1 patient-derived iPSCs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2017.09.013",
+   "id": "pmid:29100084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29100084",
+   "title": "Profiling of Short-Tandem-Repeat Disease Alleles in 12,632 Human Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13023-019-1088-3",
+   "id": "pmid:31159885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31159885",
+   "title": "The DM-scope registry: a rare disease innovative framework bridging the gap between research and medical care.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000524734",
+   "id": "pmid:35483324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35483324",
+   "title": "Global Prevalence of Myotonic Dystrophy: An Updated Systematic Review and Meta-Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0092-8674(92)90154-5",
+   "id": "pmid:1310900",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1310900",
+   "title": "Molecular basis of myotonic dystrophy: expansion of a trinucleotide (CTG) repeat at the 3' end of a transcript encoding a protein kinase family member.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0008056",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008056",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.nmd.2017.12.006",
+   "id": "pmid:29361396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29361396",
+   "title": "Childhood-onset form of myotonic dystrophy type 1 and autism spectrum disorder: Is there comorbidity?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1469-8749.1996.tb15119.x",
+   "id": "pmid:8810716",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8810716",
+   "title": "Asperger syndrome associated with Steinert's myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/ndt.s113917",
+   "id": "pmid:27695335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27695335",
+   "title": "Expanded",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/archdischild-2018-314837",
+   "id": "pmid:29871899",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29871899",
+   "title": "Myotonic dystrophy type 1: clinical manifestations in children and adolescents.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejpn.2023.05.004",
+   "id": "pmid:37209486",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37209486",
+   "title": "Cognitive function, behaviour and quality of life in children with myotonic dystrophy type 1 in South - Eastern Norway.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2014.00094",
+   "id": "pmid:24795756",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24795756",
+   "title": "Detection of large expansions in myotonic dystrophy type 1 using triplet primed PCR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2012.108",
+   "id": "pmid:22643181",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22643181",
+   "title": "Best practice guidelines and recommendations on the molecular diagnosis of myotonic dystrophy types 1 and 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s12276-026-01683-6",
+   "id": "pmid:41974889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41974889",
+   "title": "Targeted long-read sequencing for high-resolution repeat profiling in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xcrm.2026.102929",
+   "id": "pmid:42486096",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42486096",
+   "title": "Fatty-acid-based antimiR-23b delivery in the DMSXL model: A potential therapeutic strategy for brain dysfunction in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.06.25.734569",
+   "id": "pmid:42427665",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42427665",
+   "title": "Aberrant neuronal differentiation and splicing defects in Congenital Myotonic Dystrophy (DM1) iPSC models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.dnarep.2026.103950",
+   "id": "pmid:42419013",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42419013",
+   "title": "Tissue-specific CTG\u2022CAG expansion rate and disease severity are modified by DNA repair genes expression levels in myotonic dystrophy type 1 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2026.1820238",
+   "id": "pmid:42273033",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42273033",
+   "title": "Neurofilament light chain reflects motor impairment in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2026.104013",
+   "id": "pmid:42133999",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42133999",
+   "title": "Generation of iPSC lines from myotonic dystrophy type 1 patients with varying CTG repeat lengths.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-026-10345-6",
+   "id": "pmid:41951733",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41951733",
+   "title": "Population-scale repeat expansions elucidate disease risk and brain atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2026.103977",
+   "id": "pmid:41946260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41946260",
+   "title": "Generation and characterization of two human induced pluripotent stem cell lines from myotonic dystrophy type 1 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci.insight.204278",
+   "id": "pmid:41855125",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41855125",
+   "title": "Progressive cardiac phenotypes and reduced reversibility from long-term CUGexp RNA expression in a DM1 mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/nan.70069",
+   "id": "pmid:41848171",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41848171",
+   "title": "Commitment to Myogenic Differentiation Significantly Aggravates the RNA Phenotype in Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/09727531251409516",
+   "id": "pmid:41766784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41766784",
+   "title": "Fading Muscle and a Flaccid Bladder: Atonic Bladder in a Case of Myotonic Dystrophy-A Case Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2026.01.016",
+   "id": "pmid:41722569",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41722569",
+   "title": "Enhanced muscle uptake of chemically optimized miR-23b antisense oligonucleotides as lead compounds for myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/narmme/ugag007",
+   "id": "pmid:41710065",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41710065",
+   "title": "Identification of enzymatically modified isoquercitrin as a therapeutic lead for myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1056/nejmoa2407326",
+   "id": "pmid:41707138",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41707138",
+   "title": "An Antibody-Oligonucleotide Conjugate for Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3343/alm.2025.0414",
+   "id": "pmid:41672630",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41672630",
+   "title": "Performance Evaluation of PacBio PureTarget for Multiple Short Tandem Repeat Expansion Detection.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0341655",
+   "id": "pmid:41610137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41610137",
+   "title": "Aberrant skeletal muscle morphogenesis and myofiber differentiation characterize equine myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/22143602251410998",
+   "id": "pmid:41533635",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41533635",
+   "title": "Translational behavioral phenotypes in DMSXL mice for CNS manifestations of DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.2522788122",
+   "id": "pmid:41379996",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41379996",
+   "title": "MBNL loss of function in smooth muscle as a model for myotonic dystrophy associated gastrointestinal dysmotility.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pd.70026",
+   "id": "pmid:41260620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41260620",
+   "title": "Potential of Nanopore Long Read Sequencing for Determining CTG Repeat Lengths in the DMPK1 Gene During Prenatal or Preimplantation Genetic Testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jcsm.70112",
+   "id": "pmid:41250834",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41250834",
+   "title": "Alternative Splicing of SORBS1 Affects Neuromuscular Junction Integrity in Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms262110793",
+   "id": "pmid:41226829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41226829",
+   "title": "HSA",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1161/circgen.125.005492",
+   "id": "pmid:41212113",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41212113",
+   "title": "Aberrant Splicing of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2025-110919",
+   "id": "pmid:41161721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41161721",
+   "title": "Analysis of muscle and blood RNA samples from patients with myotonic dystrophy type 1 reveals the presence of new mis-splicing biomarkers of disease severity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2025.08.050",
+   "id": "pmid:40903903",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40903903",
+   "title": "Development of an AAV-delivered microRNA gene therapy for myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2025.102646",
+   "id": "pmid:40896579",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40896579",
+   "title": "circARHGAP10 as a candidate biomarker and therapeutic target in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.78024",
+   "id": "pmid:40879030",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40879030",
+   "title": "Co-Opting MBNL-Dependent Alternative Splicing Cassette Exons to Control Gene Therapy in Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2025.07.001",
+   "id": "pmid:40712995",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40712995",
+   "title": "Additional Diagnostic Yield through the Analysis of Short Tandem Repeats Based on Exome Sequencing Data.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtm.2025.101502",
+   "id": "pmid:40606545",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40606545",
+   "title": "Repeat length as a key determinant for disease severity and antisense oligonucleotide activity in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2025.102584",
+   "id": "pmid:40599975",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40599975",
+   "title": "miR-107 represses",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2025.101462",
+   "id": "pmid:40417743",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40417743",
+   "title": "A genome-wide approach for the discovery of novel repeat expansion disorders in the Undiagnosed Diseases Network cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13072-025-00588-4",
+   "id": "pmid:40296143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40296143",
+   "title": "MSH2 is not required for either maintenance of DNA methylation or repeat contraction at the FMR1 locus in fragile X syndrome or the FXN locus in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.279491.124",
+   "id": "pmid:40113266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40113266",
+   "title": "Optical genome mapping enables accurate testing of large repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.csbj.2025.02.016",
+   "id": "pmid:40092662",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40092662",
+   "title": "Influence of CTG repeats from the human DM1 locus on murine gut microbiota.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes16020169",
+   "id": "pmid:40004498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40004498",
+   "title": "Analysis of Short Tandem Repeat Expansions in a Cohort of 12,496 Exomes from Patients with Neurological Diseases Reveals Variable Genotyping Rate Dependent on Exome Capture Kits.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/clinchem/hvae164",
+   "id": "pmid:39492694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39492694",
+   "title": "dmTGS: Precise Targeted Enrichment Long-Read Sequencing Panel for Tandem Repeat Detection.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-024-53378-z",
+   "id": "pmid:39433769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39433769",
+   "title": "Altered drug metabolism and increased susceptibility to fatty liver disease in a mouse model of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/10985549.2024.2408025",
+   "id": "pmid:39415708",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39415708",
+   "title": "Small Molecule Screening Identifies HSP90 as a Modifier of RNA Foci in Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ehjopen/oeae078",
+   "id": "pmid:39391712",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39391712",
+   "title": "CTG repeat length underlying cardiac events and sudden death in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.adn6525",
+   "id": "pmid:39383229",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39383229",
+   "title": "AntimiR treatment corrects myotonic dystrophy primary cell defects across several CTG repeat expansions with a dual mechanism of action.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13287-024-03913-y",
+   "id": "pmid:39278936",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39278936",
+   "title": "Ameliorated cellular hallmarks of myotonic dystrophy in hybrid myotubes from patient and unaffected donor cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.28247",
+   "id": "pmid:39267217",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39267217",
+   "title": "Hypogammaglobulinemia and infection risk in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms25179734",
+   "id": "pmid:39273681",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39273681",
+   "title": "The Study of the Inheritance Mechanisms of Myotonic Dystrophy Type 1 (DM1) in Families from the Republic of North Ossetia-Alania.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-024-03838-2",
+   "id": "pmid:39232665",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39232665",
+   "title": "Clinical and genetic evaluation of hereditary myopathies in an adult Saudi cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddae125",
+   "id": "pmid:39180495",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39180495",
+   "title": "Expression levels of core spliceosomal proteins modulate the MBNL-mediated spliceopathy in DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddae117",
+   "id": "pmid:39126705",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39126705",
+   "title": "Rescue of Scn5a mis-splicing does not improve the structural and functional heart defects of a DM1 heart mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.63650",
+   "id": "pmid:38709060",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38709060",
+   "title": "Primary amenorrhea in myotonic dystrophy type 1: Initial presentation versus incidental finding on whole genome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103430",
+   "id": "pmid:38704930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38704930",
+   "title": "Generation of a lymphoblastoid-derived induced pluripotent stem cell line (CBRCULi015-A) from a patient with congenital myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103375",
+   "id": "pmid:38490135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38490135",
+   "title": "Generation of three myotonic dystrophy type 1 patient iPSC lines (CBRCULi018-A, CBRCULi019-A, CBRCULi020-A) derived from lymphoblastoid cell lines for disease modelling and therapeutic research.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.eclinm.2023.102390",
+   "id": "pmid:38314057",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38314057",
+   "title": "Erythromycin for myotonic dystrophy type 1: a multicentre, randomised, double-blind, placebo-controlled, phase 2 trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2023.1188472",
+   "id": "pmid:37829280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37829280",
+   "title": "Clinical interpretation of cell-based non-invasive prenatal testing for monogenic disorders including repeat expansion disorders: potentials and pitfalls.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2023.09.001",
+   "id": "pmid:37744174",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37744174",
+   "title": "Peptide-conjugated antimiRs improve myotonic dystrophy type 1 phenotypes by promoting endogenous MBNL1 expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21203/rs.3.rs-3221704/v1",
+   "id": "pmid:37645891",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37645891",
+   "title": "Autistic traits in myotonic dystrophy type 1 due to MBNL inhibition and RNA mis-splicing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-230099",
+   "id": "pmid:37638448",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37638448",
+   "title": "Resistance Exercise Training Rescues Mitochondrial Dysfunction in Skeletal Muscle of Patients with Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acscentsci.2c01223",
+   "id": "pmid:37521782",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37521782",
+   "title": "Transcriptome-Wide Studies of RNA-Targeted Small Molecules Provide a Simple and Selective r(CUG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fcell.2023.1181040",
+   "id": "pmid:37397246",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37397246",
+   "title": "Promising AAV.U7snRNAs vectors targeting",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms241210129",
+   "id": "pmid:37373276",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37373276",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2023.103148",
+   "id": "pmid:37352653",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37352653",
+   "title": "Lymphoblastoid cell lines derived from iPSCs of a myotonic dystrophy type 1 patient carrying 700 CTG repeats (CBRCULi007-A) and a control (CBRCULi006-A).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2023.04.010",
+   "id": "pmid:37200862",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37200862",
+   "title": "Block or degrade? Balancing on- and off-target effects of antisense strategies against transcripts with expanded triplet repeats in DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.ade2044",
+   "id": "pmid:37146135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37146135",
+   "title": "Short tandem repeat expansions in sporadic amyotrophic lateral sclerosis and frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad148",
+   "id": "pmid:37143315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37143315",
+   "title": "Choroid plexus mis-splicing and altered cerebrospinal fluid composition in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-023-11633-1",
+   "id": "pmid:36892629",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36892629",
+   "title": "Periostin as a blood biomarker of muscle cell fibrosis, cardiomyopathy and disease severity in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.02.02.526846",
+   "id": "pmid:36778282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36778282",
+   "title": "Quercetin selectively reduces expanded repeat RNA levels in models of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0279430",
+   "id": "pmid:36701310",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36701310",
+   "title": "The Genomic landscape of short tandem repeats across multiple ancestries.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-023-27661-w",
+   "id": "pmid:36627397",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36627397",
+   "title": "Quantitative magnetic resonance imaging assessment of muscle composition in myotonic dystrophy mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12916-022-02591-y",
+   "id": "pmid:36352383",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36352383",
+   "title": "Clinical improvement of DM1 patients reflected by reversal of disease-induced gene expression in blood.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/cells11193018",
+   "id": "pmid:36230978",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36230978",
+   "title": "Delay of EGF-Stimulated EGFR Degradation in Myotonic Dystrophy Type 1 (DM1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac254",
+   "id": "pmid:36222125",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36222125",
+   "title": "Dynamics and variability of transcriptomic dysregulation in congenital myotonic dystrophy during pediatric development.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac231",
+   "id": "pmid:36099027",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36099027",
+   "title": "Individual-specific levels of CTG\u2022CAG somatic instability are shared across multiple tissues in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2022.08.003",
+   "id": "pmid:36084803",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36084803",
+   "title": "Identification of a CCG-Enriched Expanded Allele in Patients with Myotonic Dystrophy Type 1 Using Amplification-Free Long-Read Sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes13081465",
+   "id": "pmid:36011377",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36011377",
+   "title": "Intergenerational Influence of Gender and the DM1 Phenotype of the Transmitting Parent in Korean Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcac154",
+   "id": "pmid:35770133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35770133",
+   "title": "Cell type-specific abnormalities of central nervous system in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.abn2375",
+   "id": "pmid:35767654",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35767654",
+   "title": "MECP2-related pathways are dysregulated in a cortical organoid model of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes13060970",
+   "id": "pmid:35741732",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35741732",
+   "title": "High Resolution Analysis of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac108",
+   "id": "pmid:35567413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35567413",
+   "title": "Mice lacking MBNL1 and MBNL2 exhibit sudden cardiac death and molecular signatures recapitulating myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms23063081",
+   "id": "pmid:35328504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35328504",
+   "title": "Blood Transcriptome Profiling Links Immunity to Disease Severity in Myotonic Dystrophy Type 1 (DM1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jdin.2021.09.008",
+   "id": "pmid:35243403",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35243403",
+   "title": "Cutaneous findings in myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2021.11.024",
+   "id": "pmid:34976437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34976437",
+   "title": "Time-controlled and muscle-specific CRISPR/Cas9-mediated deletion of CTG-repeat expansion in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2021.102623",
+   "id": "pmid:34915310",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34915310",
+   "title": "Generation of induced pluripotent stem cell line (ZZUi015-A) from a DM1 patient with cataract.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2021.07.017",
+   "id": "pmid:34513303",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34513303",
+   "title": "Preclinical characterization of antagomiR-218 as a potential treatment for myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/lungindia.lungindia_25_21",
+   "id": "pmid:34472530",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34472530",
+   "title": "Mediastinal and pleural lipomatosis as a manifestation of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddab243",
+   "id": "pmid:34432028",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34432028",
+   "title": "Myotonic dystrophy type 1 (DM1) clinical subtypes and CTCF site methylation status flanking the CTG expansion are mutant allele length-dependent.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-021-05538-y",
+   "id": "pmid:34386887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34386887",
+   "title": "Co-occurrence of DMPK expansion and CLCN1 mutation in a patient with myotonia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-021-00932-9",
+   "id": "pmid:34372915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34372915",
+   "title": "Genome-wide sequencing as a first-tier screening test for short tandem repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2021.08.004",
+   "id": "pmid:34371182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34371182",
+   "title": "Comprehensive transcriptome-wide analysis of spliceopathy correction of myotonic dystrophy using CRISPR-Cas9 in iPSCs-derived cardiomyocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2021.686735",
+   "id": "pmid:34262431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34262431",
+   "title": "CTG-Repeat Detection in Primary Human Myoblasts of Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cmdc.202100243",
+   "id": "pmid:34114350",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34114350",
+   "title": "A Novel Minor Groove Binder as a Potential Therapeutic Agent for Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2021.662035",
+   "id": "pmid:34025359",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34025359",
+   "title": "Integrative Cell Type-Specific Multi-Omics Approaches Reveal Impaired Programs of Glial Cell Differentiation in Mouse Culture Models of DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-200558",
+   "id": "pmid:33682722",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33682722",
+   "title": "Dysregulation of GSK3\u03b2-Target Proteins in Skin Fibroblasts of Myotonic Dystrophy Type 1 (DM1) Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mgg3.1619",
+   "id": "pmid:33624941",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33624941",
+   "title": "High throughput screening for expanded CTG repeats in myotonic dystrophy type 1 using melt curve analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000537",
+   "id": "pmid:33575482",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33575482",
+   "title": "DMPK mRNA Expression in Human Brain Tissue Throughout the Lifespan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41398-021-01211-2",
+   "id": "pmid:33526774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33526774",
+   "title": "Genome sequencing broadens the range of contributing variants with clinical implications in schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci.insight.143465",
+   "id": "pmid:33497365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33497365",
+   "title": "Reversible cardiac disease features in an inducible CUG repeat RNA-expressing mouse model of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.csbj.2020.11.053",
+   "id": "pmid:33363709",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33363709",
+   "title": "Design of novel small molecule base-pair recognizers of toxic CUG RNA transcripts characteristics of DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2020.594576",
+   "id": "pmid:33362853",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33362853",
+   "title": "A CRISPR-Cas13a Based Strategy That Tracks and Degrades Toxic RNA in Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-020-00759-9",
+   "id": "pmid:33235377",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33235377",
+   "title": "Noninvasive prenatal test of single-gene disorders by linked-read direct haplotyping: application in various diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41551-020-00607-7",
+   "id": "pmid:32929188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32929188",
+   "title": "The sustained expression of Cas9 targeting toxic RNAs reverses disease phenotypes in mouse models of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes11080936",
+   "id": "pmid:32823742",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32823742",
+   "title": "Stable Longitudinal Methylation Levels at the CpG Sites Flanking the CTG Repeat of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-020-2579-z",
+   "id": "pmid:32717741",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32717741",
+   "title": "Genome-wide detection of tandem DNA repeats that are expanded in autism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.aaz4012",
+   "id": "pmid:32656337",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32656337",
+   "title": "Three-dimensional chromatin interactions remain stable upon CAG/CTG repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.36185/2532-1900-002",
+   "id": "pmid:32607474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32607474",
+   "title": "Identification, molecular characterization and segregation analysis of a variant",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.aaz2415",
+   "id": "pmid:32350131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32350131",
+   "title": "CDK12 inhibition reduces abnormalities in cells from patients with myotonic dystrophy and in a mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-020-0601-4",
+   "id": "pmid:32203199",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32203199",
+   "title": "Parental repeat length instability in myotonic dystrophy type 1 pre- and protomutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.devcel.2020.01.037",
+   "id": "pmid:32109384",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32109384",
+   "title": "Aberrant Expression of a Non-muscle RBFOX2 Isoform Triggers Cardiac Conduction Defects in Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2020.02.007",
+   "id": "pmid:32063450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32063450",
+   "title": "Idiopathic ventricular fibrillation and the V1764fsX1786 frameshift mutation of the SCN5A gene in a myotonic dystrophy type 1 patient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/clinem/dgaa041",
+   "id": "pmid:31996899",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31996899",
+   "title": "CTG Expansion in the DMPK Gene: Semen Quality Assessment and Outcome of Preimplantation Genetic Diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/nat.2019.0811",
+   "id": "pmid:31873063",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31873063",
+   "title": "Systemic Evaluation of Chimeric LNA/2'-O-Methyl Steric Blockers for Myotonic Dystrophy Type 1 Therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.tjog.2019.04.002",
+   "id": "pmid:31759551",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31759551",
+   "title": "Targeting myotonic dystrophy by preimplantation genetic diagnosis-karyomapping.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtm.2019.09.002",
+   "id": "pmid:31649961",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31649961",
+   "title": "Intrinsic Myogenic Potential of Skeletal Muscle-Derived Pericytes from Patients with Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gad.328963.119",
+   "id": "pmid:31624084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31624084",
+   "title": "Cell-type-specific dysregulation of RNA alternative splicing in short tandem repeat mouse knockin models of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.1901893116",
+   "id": "pmid:31570586",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31570586",
+   "title": "A CTG repeat-selective chemical screen identifies microtubule inhibitors as selective modulators of toxic CUG RNA levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000008056",
+   "id": "pmid:31395669",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31395669",
+   "title": "Genetic determinants of disease severity in the myotonic dystrophy type 1 OPTIMISTIC cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000338",
+   "id": "pmid:31334355",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31334355",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2019.00589",
+   "id": "pmid:31316546",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31316546",
+   "title": "Robust Preimplantation Genetic Testing Strategy for Myotonic Dystrophy Type 1 by Bidirectional Triplet-Primed Polymerase Chain Reaction Combined With Multi-microsatellite Haplotyping Following Whole-Genome Amplification.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2019.05.021",
+   "id": "pmid:31253581",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31253581",
+   "title": "Genome Editing of Expanded CTG Repeats within the Human DMPK Gene Reduces Nuclear RNA Foci in the Muscle of DM1 Mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-180345",
+   "id": "pmid:31227653",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31227653",
+   "title": "A Phenotypic Description of Congenital Myotonic Dystrophy using PhenoStacks.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddz055",
+   "id": "pmid:31220271",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31220271",
+   "title": "Allele length of the DMPK CTG repeat is a predictor of progressive myotonic dystrophy type 1 phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-019-44588-3",
+   "id": "pmid:31164682",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31164682",
+   "title": "Robust and accurate detection and sizing of repeats within the DMPK gene using a novel TP-PCR test.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/md.0000000000015427",
+   "id": "pmid:31027145",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31027145",
+   "title": "Massive abscess with prolonged respiratory failure due to newly diagnosed myotonic dystrophy: A case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-019-03783-w",
+   "id": "pmid:30891637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30891637",
+   "title": "Abnormal nuclear aggregation and myotube degeneration in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1261/rna.068940.118",
+   "id": "pmid:30700578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30700578",
+   "title": "Expanded CUG repeats in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2018.00601",
+   "id": "pmid:30546383",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30546383",
+   "title": "Repeat Interruptions Modify Age at Onset in Myotonic Dystrophy Type 1 by Stabilizing",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fphys.2018.01532",
+   "id": "pmid:30425655",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30425655",
+   "title": "Nuclear Envelope Transmembrane Proteins in Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3345/kjp.2018.06919",
+   "id": "pmid:30304901",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30304901",
+   "title": "Genotype-phenotype correlations in pediatric patients with myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2018.08.013",
+   "id": "pmid:30216892",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30216892",
+   "title": "Generation of induced pluripotent stem cell line(ZZUi006-A)from a patient with myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2018.00601",
+   "id": "pmid:30140252",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30140252",
+   "title": "Myotonic Dystrophy-A Progeroid Disease?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-018-0156-9",
+   "id": "pmid:29967337",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29967337",
+   "title": "De novo repeat interruptions are associated with reduced somatic instability and mild or absent clinical features in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gky548",
+   "id": "pmid:29947794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29947794",
+   "title": "Efficient CRISPR/Cas9-mediated editing of trinucleotide repeat expansion in myotonic dystrophy patient-derived iPS and myogenic cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.032557",
+   "id": "pmid:29592894",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29592894",
+   "title": "Daunorubicin reduces MBNL1 sequestration caused by CUG-repeat expansion and rescues cardiac dysfunctions in a",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.yjmcc.2018.03.012",
+   "id": "pmid:29551391",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29551391",
+   "title": "Modelling the pathogenesis of Myotonic Dystrophy type 1 cardiac phenotype through human iPSC-derived cardiomyocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/wnr.0000000000000968",
+   "id": "pmid:29381654",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29381654",
+   "title": "Macroscopic and microscopic diversity of missplicing in the central nervous system of patients with myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.biochem.7b01239",
+   "id": "pmid:29334465",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29334465",
+   "title": "Design of a \"Mini\" Nucleic Acid Probe for Cooperative Binding of an RNA-Repeated Transcript Associated with Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2017.12.010",
+   "id": "pmid:29274549",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29274549",
+   "title": "Lymphoblastoids cell lines - Derived iPSC line from a 26-year-old myotonic dystrophy type 1 patient carrying (CTG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2017.10.006",
+   "id": "pmid:29246312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29246312",
+   "title": "CRISPR/Cas9-Mediated Deletion of CTG Expansions Recovers Normal Phenotype in Myogenic Cells Derived from Myotonic Dystrophy 1 Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.31143",
+   "id": "pmid:29114849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29114849",
+   "title": "Risk of skin cancer among patients with myotonic dystrophy type 1 based on primary care physician data from the U.K. Clinical Practice Research Datalink.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-017-0523-7",
+   "id": "pmid:28942489",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28942489",
+   "title": "Molecular genetic and clinical characterization of myotonic dystrophy type 1 patients carrying variant repeats within DMPK expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.17-22350",
+   "id": "pmid:28886202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28886202",
+   "title": "Fuchs' Endothelial Corneal Dystrophy and RNA Foci in Patients With Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/etm.2017.4579",
+   "id": "pmid:28810563",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28810563",
+   "title": "Dystrophia myotonica type 1 presenting with dysarthria: A case report and literature review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:28782311",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28782311",
+   "title": "Myotonic Dystrophy Type 1 Clinical, Electrophysiological and Molecular Characterization: Experience at Tertiary Care Centre.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.026179",
+   "id": "pmid:28623239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28623239",
+   "title": "(CCUG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbagrm.2017.04.002",
+   "id": "pmid:28435090",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28435090",
+   "title": "Trinucleotide-repeat expanded and normal DMPK transcripts contain unusually long poly(A) tails despite differential nuclear residence.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/bmjopen-2015-010711",
+   "id": "pmid:28363916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28363916",
+   "title": "Analysis of CTG repeat length variation in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/srep42522",
+   "id": "pmid:28211918",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28211918",
+   "title": "Myotonic dystrophy type 1 patient-derived iPSCs for the investigation of CTG repeat instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2016.10.014",
+   "id": "pmid:28129118",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28129118",
+   "title": "CRISPR/Cas9-Induced (CTG\u22c5CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15476286.2017.1279787",
+   "id": "pmid:28102759",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28102759",
+   "title": "Antisense transcription of the myotonic dystrophy locus yields low-abundant RNAs with and without (CAG)n repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-160165",
+   "id": "pmid:27854230",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27854230",
+   "title": "Developmental Milestones and Quality of Life Assessment in a Congenital Myotonic Dystrophy Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cphg.22",
+   "id": "pmid:27727437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27727437",
+   "title": "Molecular Diagnosis of Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5607/en.2016.25.3.143",
+   "id": "pmid:27358583",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27358583",
+   "title": "Bilateral Adduction Palsy in a Patient with Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cmdc.201600081",
+   "id": "pmid:27245480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27245480",
+   "title": "A Potent Inhibitor of Protein Sequestration by Expanded Triplet (CUG) Repeats that Shows Phenotypic Improvements in a Drosophila Model of Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2016.41",
+   "id": "pmid:27222292",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27222292",
+   "title": "Identification of variants in MBNL1 in patients with a myotonic dystrophy-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4081/ejh.2015.2562",
+   "id": "pmid:26708183",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26708183",
+   "title": "Tibialis anterior muscle needle biopsy and sensitive biomolecular methods: a useful tool in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/etm.2015.2738",
+   "id": "pmid:26640575",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26640575",
+   "title": "Clinical, pathological and genetic characteristics of a pedigree with myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:26586700",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26586700",
+   "title": "Optimization PCR for Detection CTG/CCTG-Repeat Expansions in the Diagnosis of Myotonic Dystrophies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijcard.2015.10.112",
+   "id": "pmid:26498872",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26498872",
+   "title": "CTG-repeat expansions in the DMPK gene do not cause takotsubo syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.stemcr.2015.06.003",
+   "id": "pmid:26190529",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26190529",
+   "title": "Uncovering the Role of Hypermethylation by CTG Expansion in Myotonic Dystrophy Type 1 Using Mutant Human Embryonic Stem Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.repc.2014.11.018",
+   "id": "pmid:25958258",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25958258",
+   "title": "Syncope and hyperCKemia as minimal manifestations of short CTG repeat expansions in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.36950",
+   "id": "pmid:25712547",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25712547",
+   "title": "Anticipation in myotonic dystrophy type 1 parents with small CTG expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5301/ejo.5000565",
+   "id": "pmid:25655594",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25655594",
+   "title": "Primary cataract as a key to recognition of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mgene.2013.12.001",
+   "id": "pmid:25606394",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25606394",
+   "title": "Application of a reliable and rapid polymerase chain reaction based method in the diagnosis of myotonic dystrophy type 1 (DM1) in India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-014-3791-4",
+   "id": "pmid:25307018",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25307018",
+   "title": "Altered nuclear structure in myotonic dystrophy type 1-derived fibroblasts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gku941",
+   "id": "pmid:25303993",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25303993",
+   "title": "Modifications to toxic CUG RNAs induce structural stability, rescue mis-splicing in a myotonic dystrophy cell model and reduce toxicity in a myotonic dystrophy zebrafish model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddu443",
+   "id": "pmid:25168381",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25168381",
+   "title": "NKX2-5, a modifier of skeletal muscle pathology due to RNA toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4161/rna.28799",
+   "id": "pmid:24824895",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24824895",
+   "title": "Small molecule kinase inhibitors alleviate different molecular features of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0095957",
+   "id": "pmid:24781112",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24781112",
+   "title": "Development of an AP-FRET based analysis for characterizing RNA-protein interactions in myotonic dystrophy (DM1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2014/289643",
+   "id": "pmid:24715907",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24715907",
+   "title": "Assessment of Premutation in Myotonic Dystrophy Type 1 Affected Family Members by TP-PCR and Genetic Counseling.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-014-0402-4",
+   "id": "pmid:24705798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24705798",
+   "title": "Coexistence of DMPK gene expansion and CLCN1 missense mutation in the same patient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2013/567435",
+   "id": "pmid:24455202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24455202",
+   "title": "Transcriptionally Repressive Chromatin Remodelling and CpG Methylation in the Presence of Expanded CTG-Repeats at the DM1 Locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.09.024",
+   "id": "pmid:24269018",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24269018",
+   "title": "Evaluating noncoding nucleotide repeat expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/mt.2013.251",
+   "id": "pmid:24196578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24196578",
+   "title": "Treatment of type 1 myotonic dystrophy by engineering site-specific RNA endonucleases that target (CUG)(n) repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.012427",
+   "id": "pmid:24092878",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24092878",
+   "title": "Transcriptional changes and developmental abnormalities in a zebrafish model of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.resp.2013.06.014",
+   "id": "pmid:23811192",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23811192",
+   "title": "Respiratory failure in a mouse model of myotonic dystrophy does not correlate with the CTG repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2013.03.059",
+   "id": "pmid:23570879",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23570879",
+   "title": "Myotonic dystrophy type 1 (DM1): a triplet repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/nat.2012.0404",
+   "id": "pmid:23308382",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23308382",
+   "title": "Systemic delivery of a Peptide-linked morpholino oligonucleotide neutralizes mutant RNA toxicity in a mouse model of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2013/857564",
+   "id": "pmid:26317000",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26317000",
+   "title": "Simple Repeat-Primed PCR Analysis of the Myotonic Dystrophy Type 1 Gene in a Clinical Diagnostics Environment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6779-9",
+   "id": "pmid:23263591",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23263591",
+   "title": "Molecular, clinical, and muscle studies in myotonic dystrophy type 1 (DM1) associated with novel variant CCG expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1003043",
+   "id": "pmid:23209425",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23209425",
+   "title": "Molecular, physiological, and motor performance defects in DMSXL mice carrying >1,000 CTG repeats from the human DM1 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/mt.2012.222",
+   "id": "pmid:23183533",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23183533",
+   "title": "RNA interference targeting CUG repeats in a mouse model of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6740-y",
+   "id": "pmid:23161457",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23161457",
+   "title": "MBNL1 gene variants as modifiers of disease severity in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2012.07.004",
+   "id": "pmid:23159592",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23159592",
+   "title": "Novel heat pulse extension-PCR-based method for detection of large CTG-repeat expansions in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/dds478",
+   "id": "pmid:23139243",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23139243",
+   "title": "Expanded CTG repeats trigger miRNA alterations in Drosophila that are conserved in myotonic dystrophy type 1 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/dds185",
+   "id": "pmid:22595968",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22595968",
+   "title": "Somatic instability of the expanded CTG triplet repeat in myotonic dystrophy type 1 is a heritable quantitative trait and modifier of disease severity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1096/fj.11-200337",
+   "id": "pmid:22459146",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22459146",
+   "title": "A role for PLC\u03b21 in myotonic dystrophies type 1 and 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0033218",
+   "id": "pmid:22427994",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22427994",
+   "title": "Muscleblind-like 1 knockout mice reveal novel splicing defects in the myotonic dystrophy brain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1756-0500-4-490",
+   "id": "pmid:22078098",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22078098",
+   "title": "Myoblasts generated by lentiviral mediated MyoD transduction of myotonic dystrophy type 1 (DM1) fibroblasts can be used for assays of therapeutic molecules.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddr515",
+   "id": "pmid:22062891",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22062891",
+   "title": "Activation of the innate immune response and interferon signalling in myotonic dystrophy type 1 and type 2 cataracts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/mt.2011.191",
+   "id": "pmid:21971425",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21971425",
+   "title": "Stabilization of expanded (CTG)\u2022(CAG) repeats by antisense oligonucleotides.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m111.241455",
+   "id": "pmid:21949239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21949239",
+   "title": "Myotonic dystrophy protein kinase is critical for nuclear envelope integrity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/jcs.073270",
+   "id": "pmid:21511730",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21511730",
+   "title": "Stochastic and reversible aggregation of mRNA with expanded CUG-triplet repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.004150",
+   "id": "pmid:21303839",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21303839",
+   "title": "Zebrafish deficient for Muscleblind-like 2 exhibit features of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1267/ahc.10019",
+   "id": "pmid:21245981",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21245981",
+   "title": "Neuropathology does not Correlate with Regional Differences in the Extent of Expansion of CTG Repeats in the Brain with Myotonic Dystrophy Type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2010.01616.x",
+   "id": "pmid:21204798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21204798",
+   "title": "Myotonia congenita and myotonic dystrophy in the same family: coexistence of a CLCN1 mutation and expansion in the CNBP (ZNF9) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000292093",
+   "id": "pmid:21103235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21103235",
+   "title": "Non-Alcoholic Steatohepatitis in Myotonic Dystrophy: DMPK Gene Mutation, Insulin Resistance and Development of Steatohepatitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2010.03.047",
+   "id": "pmid:20801043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20801043",
+   "title": "CTG repeat lengths of the DMPK gene in myotonic dystrophy patients compared to healthy controls in Thailand.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-010-0235-7",
+   "id": "pmid:20635151",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20635151",
+   "title": "Distribution of CTG repeats at the DMPK gene in myotonic dystrophy patients and healthy individuals from the Mexican population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddq277",
+   "id": "pmid:20603324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20603324",
+   "title": "CUGBP1 overexpression in mouse skeletal muscle reproduces features of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2010.03.006",
+   "id": "pmid:20346670",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20346670",
+   "title": "Progressive skeletal muscle weakness in transgenic mice expressing CTG expansions is associated with the activation of the ubiquitin-proteasome pathway.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/0028-3886.60411",
+   "id": "pmid:20228473",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20228473",
+   "title": "A rapid polymerase chain reaction-based test for screening Steinert's disease (DM1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-010-0660-7",
+   "id": "pmid:20179953",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20179953",
+   "title": "Congenital myotonic dystrophy can show congenital fiber type disproportion pathology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2009.10.050",
+   "id": "pmid:20171614",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20171614",
+   "title": "Modification of the triplet repeat primed polymerase chain reaction method for detection of the CTG repeat expansion in myotonic dystrophy type 1: application in preimplantation genetic diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2009.06.010",
+   "id": "pmid:20074967",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20074967",
+   "title": "Possible de novo CTG repeat expansion in the DMPK gene of a patient with cardiomyopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0008024",
+   "id": "pmid:19946639",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19946639",
+   "title": "A tail-anchored myotonic dystrophy protein kinase isoform induces perinuclear clustering of mitochondria, autophagy, and apoptosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gtmb.2009.0050",
+   "id": "pmid:19715468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19715468",
+   "title": "New analysis method of myotonic dystrophy 1 based on quantitative fluorescent polymerase chain reaction.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2009.07.009",
+   "id": "pmid:19632331",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19632331",
+   "title": "Absence of a differentiation defect in muscle satellite cells from DM2 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2174/138920208786847944",
+   "id": "pmid:19516957",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19516957",
+   "title": "Molecular Effects of the CTG Repeats in Mutant Dystrophia Myotonica Protein Kinase Gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0900342106",
+   "id": "pmid:19470458",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19470458",
+   "title": "The protein factors MBNL1 and U2AF65 bind alternative RNA structures to regulate splicing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1600-0404.2008.01096.x",
+   "id": "pmid:18798829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18798829",
+   "title": "CTG repeats at the myotonic protein kinase gene in a healthy Chilean population sample.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/dvdy.21653",
+   "id": "pmid:18729234",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18729234",
+   "title": "Myotonic dystrophy protein kinase is expressed in embryonic myocytes and is required for myotube formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.2008.058909",
+   "id": "pmid:18611984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18611984",
+   "title": "The CTG repeat expansion size correlates with the splicing defects observed in muscles from myotonic dystrophy type 1 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.21046",
+   "id": "pmid:18563724",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18563724",
+   "title": "Myotonic dystrophy type 1 coexisting with myasthenia gravis and thymoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pbc.21654",
+   "id": "pmid:18561181",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18561181",
+   "title": "Differences in CTG triplet repeat expansion in leukemic cells and normal lymphocytes from a 14-year-old female with congenital myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m802803200",
+   "id": "pmid:18559347",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18559347",
+   "title": "The RNA-binding protein CUGBP1 regulates stability of tumor necrosis factor mRNA in muscle cells: implications for myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000302174.08951.cf",
+   "id": "pmid:18299519",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18299519",
+   "title": "Aberrantly spliced alpha-dystrobrevin alters alpha-syntrophin binding in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30698",
+   "id": "pmid:18228241",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18228241",
+   "title": "Autism spectrum conditions in myotonic dystrophy type 1: a study on 57 individuals with congenital and childhood forms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0001466",
+   "id": "pmid:18213375",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18213375",
+   "title": "Repeat length and RNA expression level are not primary determinants in CUG expansion toxicity in Drosophila models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0001134",
+   "id": "pmid:17987120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17987120",
+   "title": "Role of myotonic dystrophy protein kinase (DMPK) in glucose homeostasis and muscle insulin action.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbadis.2007.08.004",
+   "id": "pmid:17950578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17950578",
+   "title": "DM1 CTG expansions affect insulin receptor isoforms expression in various tissues of transgenic mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2007.00883.x",
+   "id": "pmid:17877752",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17877752",
+   "title": "DMPK-associated myotonic dystrophy and CTG repeats in Alabama African Americans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddm239",
+   "id": "pmid:17728322",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17728322",
+   "title": "Molecular mechanisms responsible for aberrant splicing of SERCA1 in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.20809",
+   "id": "pmid:17487865",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17487865",
+   "title": "Altered mRNA splicing of dystrophin in type 1 myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1085/jgp.200609635",
+   "id": "pmid:17158949",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17158949",
+   "title": "Muscle chloride channel dysfunction in two mouse models of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2006.11.102",
+   "id": "pmid:17150182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17150182",
+   "title": "Length-dependent toxicity of untranslated CUG repeats on Caenorhabditis elegans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/00207450600553182",
+   "id": "pmid:17145685",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17145685",
+   "title": "Clinical case report atypical myopathy in a young girl with 91 CTG repeats in DM1 locus and a positive DM1 family history.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4161/rna.2.4.2446",
+   "id": "pmid:17114933",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17114933",
+   "title": "Polymorphic CUG repeats in human mRNAs and their effects on gene expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.febslet.2006.08.059",
+   "id": "pmid:16978612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16978612",
+   "title": "Fen1 does not control somatic hypermutability of the (CTG)(n)*(CAG)(n) repeat in a knock-in mouse model for DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-006-0228-8",
+   "id": "pmid:16927100",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16927100",
+   "title": "Flies deficient in Muscleblind protein model features of myotonic dystrophy with altered splice forms of Z-band associated transcripts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2005.12.025",
+   "id": "pmid:16716318",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16716318",
+   "title": "Instability in the transmission of the myotonic dystrophy CTG repeat in human oocytes and preimplantation embryos.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddl103",
+   "id": "pmid:16624843",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16624843",
+   "title": "DM2 intronic expansions: evidence for CCUG accumulation without flanking sequence or effects on ZNF9 mRNA processing or protein expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.63.1.112",
+   "id": "pmid:16401743",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16401743",
+   "title": "Double trouble in hereditary neuropathy: concomitant mutations in the PMP-22 gene and another gene produce novel phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbadis.2005.11.004",
+   "id": "pmid:16376058",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16376058",
+   "title": "Effect of the [CCTG]n repeat expansion on ZNF9 expression in myotonic dystrophy type II (DM2).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-005-0466-x",
+   "id": "pmid:16193250",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16193250",
+   "title": "Decreased expression of DMPK: correlation with CTG repeat expansion and fibre type composition in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gki698",
+   "id": "pmid:16027111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16027111",
+   "title": "HnRNP H inhibits nuclear export of mRNA containing expanded CUG repeats and a distal branch point sequence.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddi223",
+   "id": "pmid:15972723",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15972723",
+   "title": "Altered mRNA splicing of the skeletal muscle ryanodine receptor and sarcoplasmic/endoplasmic reticulum Ca2+-ATPase in myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/jcs.02404",
+   "id": "pmid:15961406",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15961406",
+   "title": "Colocalization of muscleblind with RNA foci is separable from mis-regulation of alternative splicing in myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2169/internalmedicine.44.129",
+   "id": "pmid:15750273",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15750273",
+   "title": "Re-entry circuit in ventricular tachycardia due to focal fatty-fibrosis in a patient with myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1128/mcb.25.4.1402-1414.2005",
+   "id": "pmid:15684391",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15684391",
+   "title": "Divergent mitochondrial and endoplasmic reticulum association of DMPK splice isoforms depends on unique sequence arrangements in tail anchors.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkh976",
+   "id": "pmid:15576360",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15576360",
+   "title": "Chemotherapeutic deletion of CTG repeats in lymphoblast cells from DM1 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m410427200",
+   "id": "pmid:15489504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15489504",
+   "title": "The myotonic dystrophy type 1 triplet repeat sequence induces gross deletions and inversions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:15462191",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15462191",
+   "title": "(CTG)n expansion at DMPK locus seen only in muscle tissue: a novel case.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddh317",
+   "id": "pmid:15459182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15459182",
+   "title": "Genome-wide demethylation destabilizes CTG.CAG trinucleotide repeats in mammalian cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2004.03.012",
+   "id": "pmid:15336691",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15336691",
+   "title": "In situ hybridization analysis of Dmpk mRNA in adult mouse tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh216",
+   "id": "pmid:15215218",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15215218",
+   "title": "A non-DM1, non-DM2 multisystem myotonic disorder with frontotemporal dementia: phenotype and suggestive mapping of the DM3 locus to chromosome 15q21-24.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/421528",
+   "id": "pmid:15114529",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15114529",
+   "title": "Insulin receptor splicing alteration in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2004.01.002",
+   "id": "pmid:15019706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15019706",
+   "title": "New methods for molecular diagnosis and demonstration of the (CCTG)n mutation in myotonic dystrophy type 2 (DM2).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddh064",
+   "id": "pmid:14734627",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14734627",
+   "title": "Inhibition of myogenesis in transgenic mice expressing the human DMPK 3'-UTR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0165-5728(03)00271-6",
+   "id": "pmid:14597103",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14597103",
+   "title": "Lack of correlation between the reduction of serum immunoglobulin concentration and the CTG repeat expansion in patients with type 1 dystrophia [correction of Dystrofia] myotonica.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/378566",
+   "id": "pmid:12970845",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12970845",
+   "title": "Confirmation of the type 2 myotonic dystrophy (CCTG)n expansion mutation in patients with proximal myotonic myopathy/proximal myotonic dystrophy of different European origins: a single shared haplotype indicates an ancestral founder effect.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:12630069",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12630069",
+   "title": "The pleiotropic expression of the myotonic dystrophy protein kinase gene illustrates the complex relationships between genetic, biological and clinical covariates of male aging.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(02)00354-4",
+   "id": "pmid:12614928",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12614928",
+   "title": "Middle latency auditory-evoked potentials in myotonic dystrophy: relation to the size of the CTG trinucleotide repeat and intelligent quotient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1083/jcb.200206020",
+   "id": "pmid:12427866",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12427866",
+   "title": "Mutant DMPK 3'-UTR transcripts disrupt C2C12 myogenic differentiation by compromising MyoD.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/11.9.1045",
+   "id": "pmid:11978764",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11978764",
+   "title": "Identification of transcriptional targets for Six5: implication for the pathogenesis of myotonic dystrophy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/11.2.191",
+   "id": "pmid:11809728",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11809728",
+   "title": "Somatic expansion behaviour of the (CTG)n repeat in myotonic dystrophy knock-in mice is differentially affected by Msh3 and Msh6 mismatch-repair proteins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.10027",
+   "id": "pmid:11793472",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11793472",
+   "title": "250 CTG repeats in DMPK is a threshold for correlation of expansion size and age at onset of juvenile-adult DM1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/10.23.2717",
+   "id": "pmid:11726559",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11726559",
+   "title": "Mice transgenic for the human myotonic dystrophy region with expanded CTG repeats display muscular and brain abnormalities.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/oxfordjournals.jbchem.a003022",
+   "id": "pmid:11686919",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11686919",
+   "title": "Coexpression of the CUG-binding protein reduces DM protein kinase expression in COS cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/mgme.2001.3229",
+   "id": "pmid:11592825",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11592825",
+   "title": "Effect of triplet repeat expansion on chromatin structure and expression of DMPK and neighboring genes, SIX5 and DMWD, in myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/10.19.2165",
+   "id": "pmid:11590133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11590133",
+   "title": "Muscleblind localizes to nuclear foci of aberrant RNA in myotonic dystrophy types 1 and 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/10.18.1879",
+   "id": "pmid:11555624",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11555624",
+   "title": "The myotonic dystrophy expanded CUG repeat tract is necessary but not sufficient to disrupt C2C12 myoblast differentiation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1152/physiolgenomics.2001.6.3.153",
+   "id": "pmid:11526199",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11526199",
+   "title": "Skeletal muscle Na currents in mice heterozygous for Six5 deficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-0223(200103)21:3<223::aid-pd52>3.0.co;2-3",
+   "id": "pmid:11260612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11260612",
+   "title": "A successful strategy for preimplantation genetic diagnosis of myotonic dystrophy using multiplex fluorescent PCR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m005960200",
+   "id": "pmid:11124939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11124939",
+   "title": "RNA CUG repeats sequester CUGBP1 and alter protein levels and activity of CUGBP1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1098-1004(200010)16:4<372::aid-humu13>3.0.co;2-g",
+   "id": "pmid:11013451",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11013451",
+   "title": "Molecular anatomy of CTG expansion in myotonin protein kinase gene among myotonic dystrophy patients from eastern India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/science.289.5485.1701",
+   "id": "pmid:11001736",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11001736",
+   "title": "Deconstructing myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/emboj/19.17.4439",
+   "id": "pmid:10970838",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10970838",
+   "title": "Recruitment of human muscleblind proteins to (CUG)(n) expansions associated with myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.14.2167",
+   "id": "pmid:10958655",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10958655",
+   "title": "Characterization of a monoclonal antibody panel shows that the myotonic dystrophy protein kinase, DMPK, is expressed almost exclusively in muscle and heart.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-4598(200009)23:9<1421::aid-mus14>3.0.co;2-y",
+   "id": "pmid:10951446",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10951446",
+   "title": "Reduced expression of DMAHP/SIX5 gene in myotonic dystrophy muscle.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5200490",
+   "id": "pmid:10909850",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10909850",
+   "title": "Myotonic dystrophy (DM) protein kinase levels in congenital and adult DM patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/75500",
+   "id": "pmid:10802668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10802668",
+   "title": "Heterozygous loss of Six5 in mice is sufficient to cause ocular cataracts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/75490",
+   "id": "pmid:10802667",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10802667",
+   "title": "Mice deficient in Six5 develop cataracts: implications for myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.8.1185",
+   "id": "pmid:10767343",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10767343",
+   "title": "Transgenic mice carrying large human genomic sequences with expanded CTG repeat mimic closely the DM CTG repeat intergenerational and somatic instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.4.605",
+   "id": "pmid:10699184",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10699184",
+   "title": "Constitutive and regulated modes of splicing produce six major myotonic dystrophy protein kinase (DMPK) isoforms with distinct properties.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1017/s1355838200991544",
+   "id": "pmid:10668800",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10668800",
+   "title": "Expanded CUG repeat RNAs form hairpins that activate the double-stranded RNA-dependent protein kinase PKR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004399900091",
+   "id": "pmid:10480373",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10480373",
+   "title": "CTG repeats distribution and Alu insertion polymorphism at myotonic dystrophy (DM) gene in Amhara and Oromo populations of Ethiopia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-4598(199909)22:9<1271::aid-mus16>3.0.co;2-d",
+   "id": "pmid:10454725",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10454725",
+   "title": "Elongation of (CTG)n repeats in myotonic dystrophy protein kinase gene in tumors associated with myotonic dystrophy patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0006-3223(99)00016-5",
+   "id": "pmid:10435210",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10435210",
+   "title": "Cognitive impairment and (CTG)n expansion in myotonic dystrophy patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.6.1053",
+   "id": "pmid:10332037",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10332037",
+   "title": "Simultaneous analysis of expression of the three myotonic dystrophy locus genes in adult skeletal muscle samples: the CTG expansion correlates inversely with DMPK and 59 expression levels, but not DMAHP levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.6.1017",
+   "id": "pmid:10332033",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10332033",
+   "title": "Myotonic dystrophy: tissue-specific effect of somatic CTG expansions on allele-specific DMAHP/SIX5 expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9950368",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9950368",
+   "title": "Myotonic dystrophy: the correlation of (CTG) repeat length in leucocytes with age at onset is significant only for patients with small expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.1.53",
+   "id": "pmid:9887331",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9887331",
+   "title": "Cardiac elav-type RNA-binding protein (ETR-3) binds to RNA CUG repeats expanded in myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000015111",
+   "id": "pmid:9858828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9858828",
+   "title": "Fluorescence in situ hybridization analysis of the replication properties of the myotonic dystrophy protein kinase (DMPK) gene region.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/7.8.1285",
+   "id": "pmid:9668171",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9668171",
+   "title": "Somatic instability of the CTG repeat in mice transgenic for the myotonic dystrophy region is age dependent but not correlated to the relative intertissue transcription levels and proliferative capacities.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0498-378",
+   "id": "pmid:9537423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9537423",
+   "title": "Ribozyme-mediated trans-splicing of a trinucleotide repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004150050155",
+   "id": "pmid:9402536",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9402536",
+   "title": "Abnormal calcium metabolism in myotonic dystrophy as shown by the Ellsworth-Howard test and its relation to CTG triplet repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0025-5564(97)00082-5",
+   "id": "pmid:9401353",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9401353",
+   "title": "Dynamic balance of segregation distortion and selection maintains normal allele sizes at the myotonic dystrophy locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.94.24.13221",
+   "id": "pmid:9371827",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9371827",
+   "title": "Altered phosphorylation and intracellular distribution of a (CUG)n triplet repeat RNA-binding protein in patients with myotonic dystrophy and in myotonin protein kinase knockout mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci119664",
+   "id": "pmid:9294109",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9294109",
+   "title": "Myotonic dystrophy protein kinase is involved in the modulation of the Ca2+ homeostasis in skeletal muscle cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0897-407",
+   "id": "pmid:9241283",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9241283",
+   "title": "Expansion of the myotonic dystrophy CTG repeat reduces expression of the flanking DMAHP gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0897-402",
+   "id": "pmid:9241282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9241282",
+   "title": "Trinucleotide repeat expansion at the myotonic dystrophy locus reduces expression of DMAHP.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.94.14.7388",
+   "id": "pmid:9207101",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9207101",
+   "title": "Expansion of a CUG trinucleotide repeat in the 3' untranslated region of myotonic dystrophy protein kinase transcripts results in nuclear retention of transcripts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/24.22.4407",
+   "id": "pmid:8948631",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8948631",
+   "title": "Identification of a (CUG)n triplet repeat RNA-binding protein and its expression in myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf00873977",
+   "id": "pmid:8923304",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8923304",
+   "title": "Myotonic dystrophy phenotype without expansion of (CTG)n repeat: an entity distinct from proximal myotonic myopathy (PROMM)?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0796-316",
+   "id": "pmid:8673131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8673131",
+   "title": "Abnormal myotonic dystrophy protein kinase levels produce only mild myopathy in mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:8659513",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8659513",
+   "title": "Segregation distortion of the CTG repeats at the myotonic dystrophy locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0960-8966(96)00010-7",
+   "id": "pmid:8784809",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8784809",
+   "title": "Reduction of serum IgG level and peripheral T-cell counts are correlated with CTG repeat lengths in myotonic dystrophy patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/4.10.1919",
+   "id": "pmid:8595416",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8595416",
+   "title": "A novel homeodomain-encoding gene is associated with a large CpG island interrupted by the myotonic dystrophy unstable (CTG)n repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/bbrc.1995.1975",
+   "id": "pmid:7626046",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7626046",
+   "title": "Direct detection of expanded (CAG/CTG) repeats in the myotonin-protein kinase genes of myotonic dystrophy patients using a high-stringency hybridization method.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/geno.1995.1099",
+   "id": "pmid:7590731",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7590731",
+   "title": "Effect of myotonic dystrophy trinucleotide repeat expansion on DMPK transcription and processing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:7726160",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7726160",
+   "title": "De novo myotonic dystrophy mutation in a Nigerian kindred.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1083/jcb.128.6.995",
+   "id": "pmid:7896884",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7896884",
+   "title": "Foci of trinucleotide repeat transcripts in nuclei of myotonic dystrophy cells and tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/geno.1993.1474",
+   "id": "pmid:8288237",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8288237",
+   "title": "Absence of myotonic dystrophy protein kinase (DMPK) mRNA as a result of a triplet repeat expansion in myotonic dystrophy.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "end_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CAG)20 CA",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr19;start=46273422;end=46273564"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/DMPK"
+    }
+   ],
+   "reason": "As hg38; matches STRipy.",
+   "replaces": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 46273524,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     }
+    ],
+    "start0": 46273462
+   },
+   "value": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 46273522,
+    "length_bp": 60,
+    "start0": 46273462
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "end_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CAG)20 CA",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr19;start=45770164;end=45770306"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/DMPK"
+    }
+   ],
+   "reason": "Trailing 2-bp partial unit (CA) excluded so body = whole (CAG)20; matches STRipy.",
+   "replaces": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 45770266,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     }
+    ],
+    "start0": 45770204
+   },
+   "value": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 45770264,
+    "length_bp": 60,
+    "start0": 45770204
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "end_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CAG)5 CA",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr19;start=48597699;end=48597796"
+    }
+   ],
+   "reason": "As hg38.",
+   "replaces": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 48597756,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DM1_DMPK"
+     }
+    ],
+    "start0": 48597739
+   },
+   "value": {
+    "chrom": "chr19",
+    "convention": "0-based half-open",
+    "end": 48597754,
+    "length_bp": 15,
+    "start0": 48597739
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Laurel Hiatt",
+   "Date": "07/21/2025",
+   "Description": "Myotonic dystrophy type 1 (DM1) is an autosomal dominant, multisystem repeat-expansion disorder caused by a pathogenic CTG expansion in the 3' UTR of DMPK. The locus-disease relationship is supported by molecularly confirmed DMPK CTG expansions in affected probands, population/control allele data, repeat-length and repeat interruptions that modify age at onset and severity, and experimental evidence showing toxic expanded CUG RNA with nuclear foci, RNA-binding protein sequestration, disease-relevant cellular and mouse phenotypes, and partial rescue after modulation of pathogenic RNA-binding pathways.",
+   "Disease_ID": "DM1",
+   "Gene": "DMPK",
+   "Inheritance": "AD",
+   "Locus_ID": "DM1_DMPK",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2,
+    "Function": 0,
+    "Functional Alteration": 1,
+    "Models": 2,
+    "Rescue": 3,
+    "Singular Evidence": 6,
+    "Statistics": 4
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:39932794",
+     "Evidence detail": "In CUG960 heart-specific DM1 mice expressing 960 interrupted CUG repeats in the human DMPK 3' UTR, AAV9-mediated MBNL1 and/or MBNL2 overexpression partially rescued conduction delays, contractile dysfunction, hypertrophy, and misregulated splicing/gene expression.",
+     "Evidence type": "Rescue in non-human model organism",
+     "Score": 2,
+     "category_max_score": 4,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_date": "2025-02-11 00:00:00",
+     "publication_dates": [
+      "2025-02-11"
+     ]
+    },
+    {
+     "Citation": "pmid:16027111",
+     "Evidence detail": "In 293T cells and myoblasts expressing an EGFP-(CUG)85 reporter, siRNA knockdown of hnRNP H restored EGFP expression and relieved nuclear retention of expanded CUG-repeat RNA; hnRNP H binding required expanded CUG repeats and a distal branch point.",
+     "Evidence type": "Rescue in cell culture",
+     "Score": 1,
+     "category_max_score": 2,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_date": "2005-01-01 00:00:00",
+     "publication_dates": [
+      "2005-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:31649961",
+     "Evidence detail": "DMSXL transgenic mice carrying a human DM1 allele with ~CTG1300 repeats yielded ALP-positive skeletal muscle pericytes that expressed transgenic DMPK and showed nuclear CUG RNA foci, averaging 1-2 foci/nucleus in heterozygotes and 5-10 in homozygotes.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_date": "2019-12-13 00:00:00",
+     "publication_dates": [
+      "2019-12-13"
+     ]
+    },
+    {
+     "Citation": "pmid:31649961",
+     "Evidence detail": "ALP-positive skeletal muscle pericytes were isolated from six DM1 patients and two unaffected controls; patient pericytes showed nuclear CUG RNA foci with MBNL1 colocalization in several lines while maintaining proliferation and myogenic differentiation potential comparable to controls.",
+     "Evidence type": "Patient cells",
+     "Score": 1,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_date": "2019-12-13 00:00:00",
+     "publication_dates": [
+      "2019-12-13"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:32851192; pmid:39643839",
+     "Evidence detail": "PMID:32851192 showed that DM1 individuals with repeat interruptions had milder motor/neurocognitive/behavioral outcomes than matched pure-repeat DM1 cases. PMID:39643839 summarizes that DMPK CTG expansion length influences disease severity/age at onset, while variant interruptions and somatic instability modify phenotype.",
+     "Evidence type": "Allele",
+     "Score": 2,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_date": null,
+     "publication_dates": [
+      "2020-10-01",
+      "2025-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:20635151",
+     "Evidence detail": "In a Mexican cohort of 50 clinically/electrophysiologically diagnosed DM1 patients, 45/50 (90%) had pathogenic DMPK CTG expansions detected by fluorescent PCR plus TP-PCR/capillary electrophoresis; 400 unrelated controls showed non-expanded alleles ranging from 5 to 34 repeats.",
+     "Evidence type": "Probands",
+     "Score": 6,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_date": "2011-02-01 00:00:00",
+     "publication_dates": [
+      "2011-02-01"
+     ]
+    },
+    {
+     "Citation": "pmid:7847063",
+     "Evidence detail": "Case-control study was carried out on 25 patients with myotonic dystrophy (MyD) and 25 healthy subjects (p < 0.0001).",
+     "Evidence type": "Case-control data",
+     "Score": 4,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_date": "1994-09-01 00:00:00",
+     "publication_dates": [
+      "1994-09-01"
+     ]
+    }
+   ],
+   "publication_count": 7,
+   "publication_interval_years": 30.58,
+   "references": [
+    "pmid:32851192",
+    "pmid:39643839",
+    "pmid:20635151",
+    "pmid:7847063",
+    "pmid:39932794",
+    "pmid:16027111",
+    "pmid:31649961"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 12
+   },
+   "total_score": 18
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "Typical: 10-30 [@genereviews:NBK1165]; Range: 0-74 [@pmid:38454488]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 74.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "HGNC:2933",
+     "note": "snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": []
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "Myotonic dystrophy type 1"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "Steinert disease, also known as myotonic dystrophy type 1, is a muscle disease characterized by myotonia and by multiorgan damage that combines various degrees of muscle weakness, arrhythmia and/or cardiac conduction disorders, cataract, endocrine damage, sleep disorders and baldness [@mondo:0008056]. It has also been linked to Autism and related traits, especially in individuals with earlier onset [@pmid:40259070; @pmid:29361396; @pmid:8810716; @pmid:27695335; @pmid:29871899; @pmid:37209486]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "DM1"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "myotonic_dystrophy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "8310"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:2933",
+     "note": "release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": [
+    {
+     "mondo": "MONDO:0008056",
+     "n_submitters": 2,
+     "strongest": "Definitive"
+    }
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "HP:0000026 Male hypogonadism",
+    "HP:0000029 Testicular atrophy",
+    "HP:0000135 Hypogonadism",
+    "HP:0000144 Decreased fertility",
+    "HP:0000467 Neck muscle weakness",
+    "HP:0000483 Astigmatism",
+    "HP:0000518 Cataract",
+    "HP:0000540 Hypermetropia",
+    "HP:0000602 Ophthalmoplegia",
+    "HP:0000708 Atypical behavior",
+    "HP:0000712 Emotional lability",
+    "HP:0000716 Depression",
+    "HP:0000729 Autistic behavior",
+    "HP:0000736 Short attention span",
+    "HP:0000739 Anxiety",
+    "HP:0000802 Impotence",
+    "HP:0000815 Hypergonadotropic hypogonadism",
+    "HP:0000819 Diabetes mellitus",
+    "HP:0000842 Hyperinsulinemia",
+    "HP:0000855 Insulin resistance",
+    "HP:0000867 Secondary hyperparathyroidism",
+    "HP:0001081 Cholelithiasis",
+    "HP:0001249 Intellectual disability",
+    "HP:0001252 Hypotonia",
+    "HP:0001256 Mild intellectual disability",
+    "HP:0001260 Dysarthria",
+    "HP:0001262 Excessive daytime somnolence",
+    "HP:0001263 Global developmental delay",
+    "HP:0001268 Mental deterioration",
+    "HP:0001288 Gait disturbance",
+    "HP:0001290 Generalized hypotonia",
+    "HP:0001319 Neonatal hypotonia",
+    "HP:0001324 Muscle weakness",
+    "HP:0001328 Specific learning disability",
+    "HP:0001349 Facial diplegia",
+    "HP:0001488 Bilateral ptosis",
+    "HP:0001558 Decreased fetal movement",
+    "HP:0001561 Polyhydramnios",
+    "HP:0001596 Alopecia",
+    "HP:0001762 Talipes equinovarus",
+    "HP:0002014 Diarrhea",
+    "HP:0002015 Dysphagia",
+    "HP:0002019 Constipation",
+    "HP:0002059 Cerebral atrophy",
+    "HP:0002093 Respiratory insufficiency",
+    "HP:0002098 Respiratory distress",
+    "HP:0002120 Cerebral cortical atrophy",
+    "HP:0002234 Early balding",
+    "HP:0002292 Frontal balding",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002486 Myotonia",
+    "HP:0002494 Abnormal rapid eye movement sleep",
+    "HP:0002500 Abnormal cerebral white matter morphology",
+    "HP:0002527 Falls",
+    "HP:0002747 Respiratory insufficiency due to muscle weakness",
+    "HP:0002870 Obstructive sleep apnea",
+    "HP:0002878 Respiratory failure",
+    "HP:0002910 Elevated circulating hepatic transaminase concentration",
+    "HP:0002926 Abnormality of thyroid physiology",
+    "HP:0003124 Hypercholesterolemia",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003326 Myalgia",
+    "HP:0003693 Distal amyotrophy",
+    "HP:0003701 Proximal muscle weakness",
+    "HP:0003722 Neck flexor weakness",
+    "HP:0003740 Myotonia with warm-up phenomenon",
+    "HP:0004389 Intestinal pseudo-obstruction",
+    "HP:0004749 Atrial flutter",
+    "HP:0004755 Supraventricular tachycardia",
+    "HP:0004887 Respiratory failure requiring assisted ventilation",
+    "HP:0005110 Atrial fibrillation",
+    "HP:0006677 Prolonged QRS complex",
+    "HP:0006889 Borderline intellectual disability",
+    "HP:0007010 Poor fine motor coordination",
+    "HP:0007663 Reduced visual acuity",
+    "HP:0007787 Posterior subcapsular cataract",
+    "HP:0007941 Limited extraocular movements",
+    "HP:0008770 Obsessive-compulsive trait",
+    "HP:0008872 Feeding difficulties in infancy",
+    "HP:0009027 Foot dorsiflexor weakness",
+    "HP:0009113 Diaphragmatic weakness",
+    "HP:0009830 Peripheral neuropathy",
+    "HP:0010794 Impaired visuospatial constructive cognition",
+    "HP:0010804 Tented upper lip vermilion",
+    "HP:0010864 Severe intellectual disability",
+    "HP:0010952 Mild fetal ventriculomegaly",
+    "HP:0011470 Nasogastric tube feeding in infancy",
+    "HP:0011705 First degree atrioventricular block",
+    "HP:0011999 Paranoia",
+    "HP:0012248 Prolonged PR interval",
+    "HP:0012378 Fatigue",
+    "HP:0012899 Handgrip myotonia",
+    "HP:0012901 Myotonia of the jaw",
+    "HP:0012903 Myotonia of the upper limb",
+    "HP:0025169 Left ventricular systolic dysfunction",
+    "HP:0030192 Fatigable weakness of bulbar muscles",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0031466 Impairment in personality functioning",
+    "HP:0031546 Cardiac conduction abnormality",
+    "HP:0040171 Decreased serum testosterone concentration",
+    "HP:0040173 Abnormality of the tongue muscle",
+    "HP:0100284 EMG: myotonic discharges",
+    "HP:0100543 Cognitive impairment",
+    "HP:0200136 Oral-pharyngeal dysphagia",
+    "HP:0410011 Abnormality of masticatory muscle"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "MYT021"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "RNA gain-of-function: RNA gelation leading to misregulation of alternative splicing [@pmid:36169768]. Expanded DMPK r(CUG)n RNA forms a hairpin containing periodic 1*1 U/U internal loops that engage/sequester MBNL family RNA-binding proteins, especially MBNL1 [@pmid:42182465], disrupting pre mRNA processing and contributing to cardiac phenotypes [@pmid:39932794]. Loss of MBNL proteins has been linked to mis-splicing of Autism spectrum-risk genes such as SCN2A, ANK2, and SHANK2, possibly leading to Autism-related traits [@pmid:40259070]. Evidence suggests that disulfide bond-dependent MBNL1/MBNL2 dimerization maintains toxic RNA focal integrity [@pmid:41929128; @pmid:42227335]. The vast majority of cases are maternally transmitted, though a rare case of paternal transmission has also been documented [@pmid:42261605]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "886881"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0008056",
+     "note": "OMIM:160900 xref",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "0008056"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "160900"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:273",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "273"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "9.27/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "5-20/100,000 [@genereviews:NBK1165]. 0.5-18.1/100,000 [@pmid:29100084]; 6.5/100,000 [@pmid:31159885]. 9.27 cases (95% CI: 4.73-15.21) per 100,000, ranging from 0.37 to 36.29 cases per 100,000 [@pmid:35483324]. Found across ethnicities/ancestries, with population-dependent prevalence [@genereviews:NBK1165]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 30.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 10.0
+  }
+ },
+ "gaps": [
+  "Interruption position distribution and run lengths per allele not quantified",
+  "Somatic length distribution model (shape vs ePAL and age) not parameterised",
+  "ClinGen has no DMPK curation in snapshot",
+  "ClinVar timed out"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "DMPK"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:2933",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:2933"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "DM1_DMPK"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "3' UTR"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:2933",
+     "note": "mane_select field",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000291270.9",
+    "refseq": "NM_004409.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "605377"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "1992 [@pmid:1310900]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/DMPK"
+    },
+    {
+     "id": "NBK1165:0001",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 34
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 5
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 49
+  },
+  "intermediate_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/DMPK"
+    },
+    {
+     "id": "NBK1165:0001",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 35
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 4000
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/DMPK"
+    },
+    {
+     "id": "NBK1165:0001",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 50
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "pmid:42486096",
+    "pmid:42427665",
+    "pmid:42419013",
+    "pmid:42273033",
+    "pmid:42196324",
+    "pmid:42133999",
+    "pmid:41951733",
+    "pmid:41946260",
+    "pmid:41855125",
+    "pmid:41848171",
+    "pmid:41766784",
+    "pmid:41762523",
+    "pmid:41722569",
+    "pmid:41710065",
+    "pmid:41707138",
+    "pmid:41672630",
+    "pmid:41610137",
+    "pmid:41533635",
+    "pmid:41379996",
+    "pmid:41260620",
+    "pmid:41250834",
+    "pmid:41226829",
+    "pmid:41212113",
+    "pmid:41161721",
+    "pmid:41074692",
+    "pmid:40903903",
+    "pmid:40896579",
+    "pmid:40879030",
+    "pmid:40712995",
+    "pmid:40606545",
+    "pmid:40599975",
+    "pmid:40417743",
+    "pmid:40296143",
+    "pmid:40113266",
+    "pmid:40092662",
+    "pmid:40004498",
+    "pmid:39492694",
+    "pmid:39433769",
+    "pmid:39415708",
+    "pmid:39391712",
+    "pmid:39383229",
+    "pmid:39278936",
+    "pmid:39267217",
+    "pmid:39273681",
+    "pmid:39232665",
+    "pmid:39180495",
+    "pmid:39126705",
+    "pmid:38709060",
+    "pmid:38704930",
+    "pmid:38490135",
+    "pmid:38314057",
+    "pmid:37829280",
+    "pmid:37744174",
+    "pmid:37645891",
+    "pmid:37638448",
+    "pmid:37521782",
+    "pmid:37397246",
+    "pmid:37373276",
+    "pmid:37352653",
+    "pmid:37200862",
+    "pmid:37146135",
+    "pmid:37143315",
+    "pmid:36892629",
+    "pmid:36778282",
+    "pmid:36701310",
+    "pmid:36627397",
+    "pmid:36352383",
+    "pmid:36230978",
+    "pmid:36222125",
+    "pmid:36099027",
+    "pmid:36084803",
+    "pmid:36011377",
+    "pmid:35770133",
+    "pmid:35767654",
+    "pmid:35741732",
+    "pmid:35567413",
+    "pmid:35328504",
+    "pmid:35243403",
+    "pmid:35182509",
+    "pmid:34976437",
+    "pmid:34915310",
+    "pmid:34513303",
+    "pmid:34472530",
+    "pmid:34432028",
+    "pmid:34386887",
+    "pmid:34372915",
+    "pmid:34371182",
+    "pmid:34262431",
+    "pmid:34114350",
+    "pmid:34025359",
+    "pmid:33682722",
+    "pmid:33624941",
+    "pmid:33575482",
+    "pmid:33526774",
+    "pmid:33497365",
+    "pmid:33363709",
+    "pmid:33362853",
+    "pmid:33235377",
+    "pmid:32929188",
+    "pmid:32823742",
+    "pmid:32717741",
+    "pmid:32656337",
+    "pmid:32607474",
+    "pmid:32350131",
+    "pmid:32203199",
+    "pmid:32109384",
+    "pmid:32063450",
+    "pmid:31996899",
+    "pmid:31873063",
+    "pmid:31759551",
+    "pmid:31649961",
+    "pmid:31624084",
+    "pmid:31570586",
+    "pmid:31395669",
+    "pmid:31334355",
+    "pmid:31316546",
+    "pmid:31253581",
+    "pmid:31227653",
+    "pmid:31220271",
+    "pmid:31164682",
+    "pmid:31027145",
+    "pmid:30891637",
+    "pmid:30700578",
+    "pmid:30615214",
+    "pmid:30546383",
+    "pmid:30425655",
+    "pmid:30304901",
+    "pmid:30216892",
+    "pmid:30140252",
+    "pmid:29967337",
+    "pmid:29947794",
+    "pmid:29592894",
+    "pmid:29551391",
+    "pmid:29381654",
+    "pmid:29334465",
+    "pmid:29274549",
+    "pmid:29246312",
+    "pmid:29114849",
+    "pmid:28942489",
+    "pmid:28886202",
+    "pmid:28810563",
+    "pmid:28782311",
+    "pmid:28623239",
+    "pmid:28435090",
+    "pmid:28363916",
+    "pmid:28211918",
+    "pmid:28129118",
+    "pmid:28102759",
+    "pmid:27854230",
+    "pmid:27727437",
+    "pmid:27358583",
+    "pmid:27245480",
+    "pmid:27222292",
+    "pmid:26708183",
+    "pmid:26640575",
+    "pmid:26586700",
+    "pmid:26498872",
+    "pmid:26190529",
+    "pmid:25958258",
+    "pmid:25712547",
+    "pmid:25655594",
+    "pmid:25606394",
+    "pmid:25307018",
+    "pmid:25303993",
+    "pmid:25168381",
+    "pmid:24824895",
+    "pmid:24781112",
+    "pmid:24715907",
+    "pmid:24705798",
+    "pmid:24455202",
+    "pmid:24269018",
+    "pmid:24196578",
+    "pmid:24092878",
+    "pmid:23811192",
+    "pmid:23570879",
+    "pmid:23308382",
+    "pmid:26317000",
+    "pmid:23263591",
+    "pmid:23209425",
+    "pmid:23183533",
+    "pmid:23161457",
+    "pmid:23159592",
+    "pmid:23139243",
+    "pmid:22595968",
+    "pmid:22459146",
+    "pmid:22427994",
+    "pmid:22078098",
+    "pmid:22062891",
+    "pmid:21971425",
+    "pmid:21949239",
+    "pmid:21511730",
+    "pmid:21303839",
+    "pmid:21245981",
+    "pmid:21204798",
+    "pmid:21103235",
+    "pmid:20801043",
+    "pmid:20635151",
+    "pmid:20603324",
+    "pmid:20346670",
+    "pmid:20228473",
+    "pmid:20179953",
+    "pmid:20171614",
+    "pmid:20074967",
+    "pmid:19946639",
+    "pmid:19715468",
+    "pmid:19632331",
+    "pmid:19516957",
+    "pmid:19470458",
+    "pmid:18798829",
+    "pmid:18729234",
+    "pmid:18611984",
+    "pmid:18563724",
+    "pmid:18561181",
+    "pmid:18559347",
+    "pmid:18299519",
+    "pmid:18228241",
+    "pmid:18213375",
+    "pmid:17987120",
+    "pmid:17950578",
+    "pmid:17877752",
+    "pmid:17728322",
+    "pmid:17487865",
+    "pmid:17158949",
+    "pmid:17150182",
+    "pmid:17145685",
+    "pmid:17114933",
+    "pmid:16978612",
+    "pmid:16927100",
+    "pmid:16716318",
+    "pmid:16624843",
+    "pmid:16401743",
+    "pmid:16376058",
+    "pmid:16193250",
+    "pmid:16027111",
+    "pmid:15972723",
+    "pmid:15961406",
+    "pmid:15750273",
+    "pmid:15684391",
+    "pmid:15576360",
+    "pmid:15489504",
+    "pmid:15462191",
+    "pmid:15459182",
+    "pmid:15336691",
+    "pmid:15215218",
+    "pmid:15114529",
+    "pmid:15019706",
+    "pmid:14734627",
+    "pmid:14597103",
+    "pmid:12970845",
+    "pmid:12630069",
+    "pmid:12614928",
+    "pmid:12427866",
+    "pmid:11978764",
+    "pmid:11809728",
+    "pmid:11793472",
+    "pmid:11726559",
+    "pmid:11686919",
+    "pmid:11592825",
+    "pmid:11590133",
+    "pmid:11555624",
+    "pmid:11526199",
+    "pmid:11260612",
+    "pmid:11124939",
+    "pmid:11013451",
+    "pmid:11001736",
+    "pmid:10970838",
+    "pmid:10958655",
+    "pmid:10951446",
+    "pmid:10909850",
+    "pmid:10802668",
+    "pmid:10802667",
+    "pmid:10767343",
+    "pmid:10699184",
+    "pmid:10668800",
+    "pmid:10480373",
+    "pmid:10454725",
+    "pmid:10435210",
+    "pmid:10332037",
+    "pmid:10332033",
+    "pmid:9950368",
+    "pmid:9887331",
+    "pmid:9858828",
+    "pmid:9668171",
+    "pmid:9537423",
+    "pmid:9402536",
+    "pmid:9401353",
+    "pmid:9371827",
+    "pmid:9294109",
+    "pmid:9241283",
+    "pmid:9241282",
+    "pmid:9207101",
+    "pmid:8948631",
+    "pmid:8923304",
+    "pmid:8673131",
+    "pmid:8659513",
+    "pmid:8784809",
+    "pmid:8595416",
+    "pmid:7626046",
+    "pmid:7590731",
+    "pmid:7726160",
+    "pmid:7896884",
+    "pmid:8288237"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "NBK1165"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "DMPK"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "genereviews:NBK1165",
+    "pmid:38454488",
+    "pmid:36169768",
+    "pmid:42182465",
+    "pmid:39932794",
+    "pmid:40259070",
+    "pmid:41929128",
+    "pmid:42227335",
+    "pmid:42261605",
+    "pmid:27991661",
+    "pmid:32851192",
+    "pmid:39710066",
+    "pmid:42450630",
+    "pmid:31680381",
+    "pmid:28689059",
+    "pmid:39679849",
+    "pmid:29100084",
+    "pmid:31159885",
+    "pmid:35483324",
+    "pmid:1310900",
+    "mondo:0008056",
+    "pmid:29361396",
+    "pmid:8810716",
+    "pmid:27695335",
+    "pmid:29871899",
+    "pmid:37209486",
+    "pmid:24795756",
+    "pmid:22643181",
+    "pmid:41974889"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "DMPK"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "TR156684"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "Expansion_DM1/DMPK"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "5650727"
+   ]
+  }
+ },
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "somatic_mosaicism(strong, expansion-biased, age-dependent; ePAL)",
+   "germline_instability(maternal congenital expansions)",
+   "allele_level_interruption_flag",
+   "very_long_alleles(up to ~4000 units = ~12 kb)"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": 20.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1165:0013",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    }
+   ],
+   "value": {
+    "expanded_variant_alleles": {
+     "allele_fraction": "3-11% of expansions (STRchive) / 3-8% (GeneReviews)",
+     "position_rule": "interruptions cluster in the 3' part of the CTG tract (gene orientation), often as runs of CCG or CTG-CCG blocks (unverified)"
+    },
+    "normal_alleles": "pure CTG"
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1165:0013",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    }
+   ],
+   "value": {
+    "gene_orientation": [
+     "CTG",
+     "CCG",
+     "CTC",
+     "CGG",
+     "GGC",
+     "CAG"
+    ],
+    "reference_orientation": [
+     "CAG",
+     "CGG",
+     "GAG",
+     "CCG",
+     "GCC",
+     "CTG"
+    ]
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "NBK1165:0003",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1165/"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "Flanking PCR (to ~100-150 CTG)",
+    "RP-PCR (detects, does not size)",
+    "Southern blot (large alleles)",
+    "Small-pool PCR (somatic distribution, ePAL)",
+    "Long-read sequencing (size + interruptions)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "long_read": "TRGT / Straglr / LongTR / vamos on HiFi or ONT reads (long-read sizing and sequence)",
+    "note": "Caller catalogue membership and default locus definitions for this locus were not checked",
+    "short_read": "ExpansionHunter / GangSTR / ExpansionHunter Denovo on short reads (in-read-repeat based size estimate; cannot size alleles much longer than the fragment)"
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "Intermediate alleles of 35-49 repeats are associated with premutation [@genereviews:NBK1165]. An estimated 3%-11% of DM1 expansions contain interruptions of CCG, CTC, CGG, GGC or CAG motifs [@pmid:27991661; @pmid:32851192]; GCGGCA has also been reported [@pmid:39710066]. In addition, an altered pattern of muscle involvement with proximal lower-limb weakness resembling DM2 has been reported in carriers of variant repeats, while multisystem involvement is comparable to that of pure expansions [@pmid:42450630; @pmid:31680381; @pmid:28689059]. Expansions within ZNF850 may function as DM1 modifiers [@pmid:39679849]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": "Flanking PCR has detected alleles up to ~150 repeats, while RP-PCR may detect missed expanded alleles [@genereviews:NBK1165; @pmid:24795756]. Southern blotting has approximated the size of large expansions [@pmid:22643181], while long-read sequencing has resolved repeat size and structure [@pmid:41974889]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM1_DMPK"
+   },
+   "value": [
+    "somatic_instability",
+    "anticipation",
+    "maternal_expansion",
+    "length_affects_onset",
+    "length_affects_phenotype",
+    "length_affects_severity",
+    "motif_affects_instability",
+    "motif_affects_onset",
+    "motif_affects_phenotype",
+    "motif_affects_severity",
+    "proposed_modifier"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 20,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 20,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 5,
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "DM1_DMPK",
+ "unmapped": {},
+ "unverified": [
+  "3'-end clustering of interruptions (from memory of literature, not read)"
+ ]
+}

@@ -1,0 +1,844 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1111/ene.13848",
+   "id": "pmid:30351492",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30351492",
+   "title": "TTTCA repeat expansion causes familial cortical myoclonic tremor with epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-018-0067-2",
+   "id": "pmid:29507423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29507423",
+   "title": "Expansions\u00a0of\u00a0intronic TTTCA and TTTTA repeats in benign adult familial myoclonic epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-025-02247-9",
+   "id": "pmid:41219789",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41219789",
+   "title": "Targeted nanopore long-read sequencing panel for the molecular diagnosis of intronic expansion in familial adult myoclonic epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xhgg.2022.100137",
+   "id": "pmid:36092952",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36092952",
+   "title": "ATTCT and ATTCC repeat expansions in the ATXN10 gene affect disease penetrance of spinocerebellar ataxia type 10.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-020-00855-0",
+   "id": "pmid:33040085",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33040085",
+   "title": "DNA analysis of benign adult familial myoclonic epilepsy reveals associations between the pathogenic TTTCA repeat insertion in SAMD12 and the nonpathogenic TTTTA repeat expansion in TNRC6A.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.27832",
+   "id": "pmid:31483537",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31483537",
+   "title": "Intronic (TTTGA)",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 160263770,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    }
+   ],
+   "start0": 160263678
+  },
+  "hg38": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 159342618,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    }
+   ],
+   "start0": 159342526
+  },
+  "t2t": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 162693405,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+    }
+   ],
+   "start0": 162693303
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "Intronic TTTCA repeat expansions in RAPGEF2 have been reported in autosomal dominant familial adult myoclonic epilepsy/familial cortical myoclonic tremor with epilepsy (FAME7/BAFME7/FCMTE). Evidence includes one Japanese BAFME family (F8241) with a RAPGEF2 intron 14 TTTCA expansion confirmed by WGS, RP-PCR and Southern blot, and one Chinese FCMTE family with RAPGEF2 TTTCA expansion detected by RP-PCR. Expanded TTTCA repeats in RAPGEF2 were absent from tested controls, but no RAPGEF2-specific experimental evidence has been reported; current classification remains Limited.",
+   "Disease_ID": "FAME7",
+   "Gene": "RAPGEF2",
+   "Inheritance": "AD",
+   "Locus_ID": "FAME7_RAPGEF2",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1,
+    "Function": 0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 2,
+    "Statistics": 0
+   },
+   "classification": "Limited",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:30351492; pmid:29507423",
+     "Evidence detail": "Two unrelated autosomal dominant FAME/BAFME/FCMTE families with RAPGEF2 intronic TTTCA repeat expansions: Japanese family F8241 with one affected proband confirmed by WGS, RP-PCR and Southern blot, and Chinese family 3 with three affected individuals carrying ~60 TTTCA repeats by RP-PCR. No RAPGEF2-specific functional evidence was reported.",
+     "Evidence type": "Probands",
+     "Score": 2,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-03-01",
+      "2018-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:30351492",
+     "Evidence detail": "RAPGEF2 disease alleles in Chinese family 3 carried an expanded TTTCA motif (~60 repeats) without detectable TTTTA expansion; expanded TTTCA/TTTTA repeats in SAMD12 or RAPGEF2 were absent from 116 control alleles.",
+     "Evidence type": "Allele",
+     "Score": 1,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-03-01"
+     ]
+    }
+   ],
+   "publication_count": 2,
+   "publication_interval_years": 0.91,
+   "references": [
+    "pmid:30351492",
+    "pmid:29507423"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0,
+    "Genetic Evidence": 3
+   },
+   "total_score": 3
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "Typical: 20-33 [@pmid:30351492]; Range: 18 [@pmid:29507423] - 37 [@pmid:30351492]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 37.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 18.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "Familial adult myoclonic epilepsy type 7"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "Cortical tremor, seizures with generalised motor (tonic-clonic) onset [@pmid:38876750]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "FAME7"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "familial_adult_myoclonic_epilepsy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "Limited"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "16758"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0001336 Myoclonus",
+    "HP:0002197 Generalized-onset seizure",
+    "HP:0002315 Headache",
+    "HP:0002353 EEG abnormality",
+    "HP:0002378 Hand tremor",
+    "HP:0007359 Focal-onset seizure",
+    "HP:0033054 Myoclonic tremor",
+    "HP:0100576 Amaurosis fugax"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "EPL228"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "GoF?"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "RNA toxicity hypothesized [@pmid:29507423]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "1648435"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "0054847"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "618075"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "86814"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "FAME overall is 1/35,000 in Japan. Repeat expansion found in individuals of East Asian ancestry [@pmid:38876750]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "RAPGEF2"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "FAME7_RAPGEF2"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "Intron 14"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "novel"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "609530"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "2018 [@pmid:29507423]"
+  }
+ },
+ "length_model": {
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 2200
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 60
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "pmid:41219789",
+    "pmid:36092952",
+    "pmid:33040085",
+    "pmid:31483537"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "RAPGEF2"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "pmid:30351492",
+    "pmid:29507423",
+    "pmid:35245110",
+    "pmid:38876750"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "RAPGEF2"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TR49300"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "STR_1096016"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "154264",
+    "4792219"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    {
+     "count": 17,
+     "motif": "TTTTA",
+     "type": "internal_repeat"
+    },
+    {
+     "count": null,
+     "motif": "TTTCA",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 5
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TTTCA"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TTTCA"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": 17.4
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TTTTA"
+   ]
+  },
+  "unknown_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TTTTT",
+    "ATGTT"
+   ]
+  },
+  "unknown_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "TTTTT",
+    "ATGTT"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": "The locus structure is (TTTTA)exp(TTTCA)exp(TTTTA)n, where only the TTTCA is specific to affected individuals as a pathogenic insertion [@pmid:29507423; @pmid:30351492]. Pathogenic expansions range from 60 to thousands of repeats [@pmid:29507423; @pmid:30351492]. Interruptions seen: TATTA, TTTTTA [@pmid:35245110]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME7_RAPGEF2"
+   },
+   "value": [
+    "motif_affects_penetrance"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "FAME7_RAPGEF2",
+ "unmapped": {}
+}

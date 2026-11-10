@@ -1,0 +1,2719 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1101/2025.09.06.673538",
+   "id": "pmid:41000883",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41000883",
+   "title": "Long-Read Sequencing of the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK153723",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK153723/",
+   "title": "Autosomal Dominant Tubulointerstitial Kidney Disease \u2013 MUC1",
+   "type": "chapter"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1016/j.kint.2026.06.040",
+   "id": "pmid:42498060",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42498060",
+   "title": "Targeted VNTR long read sequencing resolves a diagnostic bottleneck in ADTKD and detects de novo ADTKD-MUC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng.2543",
+   "id": "pmid:23396133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23396133",
+   "title": "Mutations causing medullary cystic kidney disease type 1 lie in a large VNTR in MUC1 missed by massively parallel sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0020726",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0020726",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1093/ckj/sfae355",
+   "id": "pmid:39781475",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39781475",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-025-65410-x",
+   "id": "pmid:41285770",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41285770",
+   "title": "Targeted sequencing and iterative assembly of near-complete genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-018-22428-0",
+   "id": "pmid:29520014",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29520014",
+   "title": "Single molecule real time sequencing in ADTKD-MUC1 allows complete assembly of the VNTR and exact positioning of causative mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.07.01.26356476",
+   "id": "pmid:42428052",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42428052",
+   "title": "Complex structural variation, phylogeny, and disease associations of the mucin pangenome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cbin.70167",
+   "id": "pmid:42175825",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42175825",
+   "title": "Establishment and Molecular Characterization of a Short-Term Primary Culture Derived From Invasive Micropapillary Carcinoma of the Breast.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1681/asn.0000001103",
+   "id": "pmid:41961547",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41961547",
+   "title": "Single-Molecule Real-Time Sequencing for MUC1 Variable Number of Tandem Repeat Variation to Improve Autosomal Dominant Tubulointerstitial Kidney Disease Diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bpj.2026.03.026",
+   "id": "pmid:41832605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41832605",
+   "title": "Inhibition of endocytosis by glycans arises from steric rather than electrostatic repulsion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-025-30441-3",
+   "id": "pmid:41345522",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41345522",
+   "title": "Analysis of clinically relevant large tandem repeats using nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10157-025-02675-y",
+   "id": "pmid:40244446",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40244446",
+   "title": "Clinical use of the VNtyper-Kestrel pipeline for MUC1 variant detection in autosomal-dominant tubulointerstitial kidney disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1053/j.ajkd.2024.11.010",
+   "id": "pmid:39848530",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39848530",
+   "title": "Phenotypic Heterogeneity of ADTKD-MUC1 Diagnosed Using VNtyper, a Novel Genetic Technique.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.analchem.4c02011",
+   "id": "pmid:39576755",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39576755",
+   "title": "Unraveling",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1681/asn.0000000503",
+   "id": "pmid:39325540",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39325540",
+   "title": "Systematic Screening of Autosomal Dominant Tubulointerstitial Kidney Disease- MUC1 27dupC Pathogenic Variant through Exome Sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.isci.2024.110866",
+   "id": "pmid:39314239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39314239",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10528-024-10780-y",
+   "id": "pmid:38605207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38605207",
+   "title": "Analysis of Molecular Genetic Variants of Lgals4 in Esophageal Cancer: A Preliminary Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1039/d3cb00036b",
+   "id": "pmid:37547453",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37547453",
+   "title": "Structural and molecular insight into antibody recognition of dynamic neoepitopes in membrane tethered MUC1 of pancreatic cancer cells and secreted exosomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.isci.2023.107171",
+   "id": "pmid:37456840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37456840",
+   "title": "VNtyper enables accurate alignment-free genotyping of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.26508/lsa.202302078",
+   "id": "pmid:37316299",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37316299",
+   "title": "Hypoxia controls expression of kidney-pathogenic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.isci.2022.104785",
+   "id": "pmid:35982790",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35982790",
+   "title": "Detecting tandem repeat variants in coding regions using code-adVNTR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ekir.2021.12.037",
+   "id": "pmid:35497811",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35497811",
+   "title": "Detecting",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/molecules26195962",
+   "id": "pmid:34641504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34641504",
+   "title": "A Possible Inhibitory Role of Sialic Acid on MUC1 in Peritoneal Dissemination of Clear Cell-Type Ovarian Cancer Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/pharmaceutics13081239",
+   "id": "pmid:34452200",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34452200",
+   "title": "Development, Characterization, and In Vivo Evaluation of a Novel Aptamer (Anti-MUC1/Y) for Breast Cancer Therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms22042208",
+   "id": "pmid:33672244",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33672244",
+   "title": "Exploring Molecular Contacts of MUC1 at CIN85 Binding Interface to Address Future Drug Design Efforts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10719-020-09951-x",
+   "id": "pmid:33001366",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33001366",
+   "title": "TF-containing MUC1 glycopeptides fail to entice Galectin-1 recognition of tumor-associated Thomsen-Freidenreich (TF) antigen (CD176) in solution.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-020-65491-2",
+   "id": "pmid:32451462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32451462",
+   "title": "SMRT sequencing revealed to be an effective method for ADTKD-MUC1 diagnosis through follow-up analysis of a Chinese family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40659-020-00282-7",
+   "id": "pmid:32293552",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32293552",
+   "title": "Functional and genomic characterization of three novel cell lines derived from a metastatic gallbladder cancer tumor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.humimm.2019.06.001",
+   "id": "pmid:31213370",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31213370",
+   "title": "Effect of MUC1 length polymorphisms on the NLRP3 inflammasome response of human macrophages.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exphem.2018.12.002",
+   "id": "pmid:30593830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30593830",
+   "title": "Targeting cell-bound MUC1 on myelomonocytic, monocytic leukemias and phenotypically defined leukemic stem cells with anti-SEA module antibodies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/emm.2017.231",
+   "id": "pmid:29328069",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29328069",
+   "title": "Inhibition of MUC1 biosynthesis via threonyl-tRNA synthetase suppresses pancreatic cancer cell migration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1053/j.ajkd.2017.08.024",
+   "id": "pmid:29217307",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29217307",
+   "title": "Autosomal Dominant Tubulointerstitial Kidney Disease Due to MUC1 Mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ndt/gfx083",
+   "id": "pmid:29156055",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29156055",
+   "title": "Analysis of an ADTKD family with a novel frameshift mutation in MUC1 reveals characteristic features of mutant MUC1 protein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/0366-6999.216408",
+   "id": "pmid:29052568",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29052568",
+   "title": "Genetic Testing of the mucin 1 gene-Variable Number Tandem Repeat Single Cytosine Insertion Mutation in a Chinese Family with Medullary Cystic Kidney Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/labinvest.2017.53",
+   "id": "pmid:28581490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28581490",
+   "title": "Assessment of tumor characteristics based on glycoform analysis of membrane-tethered MUC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jcb.26056",
+   "id": "pmid:28407289",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28407289",
+   "title": "Dual Role of the Extracellular Domain of Human Mucin MUC1 in Metastasis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/chem.201603921",
+   "id": "pmid:27957769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27957769",
+   "title": "Microarray Analysis of Antibodies Induced with Synthetic Antitumor Vaccines: Specificity against Diverse Mucin Core Structures.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1681/asn.2015101100",
+   "id": "pmid:27036738",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27036738",
+   "title": "Mucin-1 Increases Renal TRPV5 Activity In Vitro, and Urinary Level Associates with Calcium Nephrolithiasis in Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biom6030031",
+   "id": "pmid:27367740",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27367740",
+   "title": "Aberrant Glycosylation of Anchor-Optimized MUC1 Peptides Can Enhance Antigen Binding Affinity and Reverse Tolerance to Cytotoxic T Lymphocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/jacs.6b04973",
+   "id": "pmid:27340743",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27340743",
+   "title": "Convergent Solid-Phase Synthesis of Macromolecular MUC1 Models Truly Mimicking Serum Glycoprotein Biomarkers of Interstitial Lung Diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2016.03.003",
+   "id": "pmid:27157321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27157321",
+   "title": "Development and Validation of a Mass Spectrometry-Based Assay for the Molecular Diagnosis of Mucin-1 Kidney Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40620-016-0282-9",
+   "id": "pmid:26943180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26943180",
+   "title": "Testing for the cytosine insertion in the VNTR of the MUC1 gene in a cohort of Italian patients with autosomal dominant tubulointerstitial kidney disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7314/apjcp.2016.17.1.335",
+   "id": "pmid:26838233",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26838233",
+   "title": "Usefulness of Salivary and Serum Auto-antibodies Against Tumor Biomarkers HER2 and MUC1 in Breast Cancer Screening.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2015/179689",
+   "id": "pmid:26693201",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26693201",
+   "title": "Anti-MUC1 Antibody in Nipple Aspirate Fluids Correlates with Tumor Aggressiveness in Breast Cancer: A Feasibility Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/ijo.2015.3302",
+   "id": "pmid:26692014",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26692014",
+   "title": "Molecular basis of antibody binding to mucin glycopeptides in lung cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/or.2015.4328",
+   "id": "pmid:26498650",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26498650",
+   "title": "Expansion of quiescent lung adenocarcinoma CD8+ T cells by MUC1-8-mer peptide-T2 cell-\u03b22 microglobulin complexes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/gutjnl-2014-308914",
+   "id": "pmid:25753030",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25753030",
+   "title": "In healthy volunteers, immunohistochemistry supports squamous to columnar metaplasia as mechanism of expansion of cardia, aggravated by central obesity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00268-014-2523-1",
+   "id": "pmid:24718884",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24718884",
+   "title": "Specific MUC1 splice variants are correlated with tumor progression in esophageal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2215/cjn.06380613",
+   "id": "pmid:24509297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24509297",
+   "title": "Variable clinical presentation of an MUC1 mutation causing medullary cystic kidney disease type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0085400",
+   "id": "pmid:24416403",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24416403",
+   "title": "Cell surface-associated anti-MUC1-derived signal peptide antibodies: implications for cancer diagnostics and therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbagen.2013.11.009",
+   "id": "pmid:24246952",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24246952",
+   "title": "A straightforward protocol for the preparation of high performance microarray displaying synthetic MUC1 glycopeptides.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00262-013-1494-7",
+   "id": "pmid:24233342",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24233342",
+   "title": "Identification and characterization of agonist epitopes of the MUC1-C oncoprotein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cca.2013.06.002",
+   "id": "pmid:23778023",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23778023",
+   "title": "Serum KL-6 concentrations are associated with molecular sizes and efflux behavior of KL-6/MUC1 in healthy subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jim.2013.06.002",
+   "id": "pmid:23770070",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23770070",
+   "title": "Identification of mucins by using a method involving a combination of on-membrane chemical deglycosylation and immunostaining.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/bjc.2013.214",
+   "id": "pmid:23652307",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23652307",
+   "title": "Autoantibodies to MUC1 glycopeptides cannot be used as a screening assay for early detection of breast, ovarian, lung or pancreatic cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7314/apjcp.2012.13.11.5557",
+   "id": "pmid:23317217",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23317217",
+   "title": "Correlation between auto-antibodies to survivin and MUC1 variable number tandem repeats in colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/bi3013142",
+   "id": "pmid:23259747",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23259747",
+   "title": "Site-specific conformational alteration induced by sialylation of MUC1 tandem repeating glycopeptides at an epitope region for the anti-KL-6 monoclonal antibody.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/etm.2012.538",
+   "id": "pmid:22970023",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22970023",
+   "title": "Autoantibodies against the signal peptide domain of MUC1 in patients with multiple myeloma: Implications for disease diagnosis and prognosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0025452",
+   "id": "pmid:21998660",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21998660",
+   "title": "Mucin variable number tandem repeat polymorphisms and severity of cystic fibrosis lung disease: significant association with MUC5AC.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/bcr2841",
+   "id": "pmid:21385452",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21385452",
+   "title": "Autoantibodies to aberrantly glycosylated MUC1 in early stage breast cancer are associated with a better prognosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1128/cvi.00142-10",
+   "id": "pmid:20876819",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20876819",
+   "title": "Detection of circulating anti-mucin 1 (MUC1) antibodies in breast tumor patients by indirect enzyme-linked immunosorbent assay using a recombinant MUC1 protein containing six tandem repeats and expressed in Escherichia coli.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m110.127951",
+   "id": "pmid:20562098",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20562098",
+   "title": "Selective expansion of chimeric antigen receptor-targeted T-cells with potent effector function using interleukin-4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/08923971003671082",
+   "id": "pmid:20470225",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20470225",
+   "title": "Retention of immunogenicity produced by mucin 1 peptides with glycosylation site substitutions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s1415-47572009005000098",
+   "id": "pmid:21637607",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21637607",
+   "title": "Association between MUC1 gene polymorphism and expected progeny differences in Nelore cattle (Bos primigenius indicus).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/bcr2409",
+   "id": "pmid:19811637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19811637",
+   "title": "Phase I dose escalation pharmacokinetic assessment of intravenous humanized anti-MUC1 antibody AS1402 in patients with advanced breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/pai.0b013e3181ac1c20",
+   "id": "pmid:19625949",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19625949",
+   "title": "Comparative immunohistochemical study of MUC1 and carbohydrate antigens in breast benign disease and normal mammary gland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2407-9-191",
+   "id": "pmid:19534821",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19534821",
+   "title": "Induction of protective and therapeutic anti-pancreatic cancer immunity using a reconstructed MUC1 DNA vaccine.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exer.2008.05.019",
+   "id": "pmid:18619437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18619437",
+   "title": "MUC1 and estrogen receptor alpha gene polymorphisms in dry eye patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-07-1488",
+   "id": "pmid:18094420",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18094420",
+   "title": "PAM4-reactive MUC1 is a biomarker for early pancreatic adenocarcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-3083.2007.02032.x",
+   "id": "pmid:18021186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18021186",
+   "title": "Generation of MUC1-stimulated mononuclear cells using optimized conditions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/0008-5472.can-06-2483",
+   "id": "pmid:17974963",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17974963",
+   "title": "MUC1 is a counter-receptor for myelin-associated glycoprotein (Siglec-4a) and their interaction contributes to adhesion in pancreatic cancer perineural invasion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00216-007-1470-1",
+   "id": "pmid:17694298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17694298",
+   "title": "DNA aptamers against the MUC1 tumour marker: design of aptamer-antibody sandwich ELISA for the early diagnosis of epithelial tumours.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s0100-879x2007000600007",
+   "id": "pmid:17581677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17581677",
+   "title": "No evidence of association of MUC-1 genetic polymorphism with embryo implantation failure.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/or.17.2.453",
+   "id": "pmid:17203187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17203187",
+   "title": "Context of MUC1 epitope: immunogenicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/cwl061",
+   "id": "pmid:17050588",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17050588",
+   "title": "Identification of a novel cancer-specific immunodominant glycopeptide epitope in the MUC1 tandem repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15321810600573077",
+   "id": "pmid:16711252",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16711252",
+   "title": "A new competitive enzyme linked immunosorbent assay (MRP83-CA15-3) for MUC1 measurement in breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.exer.2006.01.031",
+   "id": "pmid:16631167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16631167",
+   "title": "MUC1 splice variants in human ocular surface tissues: possible differences between dry eye patients and normal controls.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/08820130500265356",
+   "id": "pmid:16302687",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16302687",
+   "title": "The production and characterization of novel heavy-chain antibodies against the tandem repeat region of MUC1 mucin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:16101182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16101182",
+   "title": "MUC1 peptide vaccination in patients with advanced pancreas or biliary tract cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1517/13543784.7.11.1865",
+   "id": "pmid:15991935",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15991935",
+   "title": "Mucin based breast cancer vaccines.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:15944787",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15944787",
+   "title": "Polymorphism of the MUC1 mucin gene is associated with susceptibility to lung adenocarcinoma and poor prognosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/cwi058",
+   "id": "pmid:15814824",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15814824",
+   "title": "Sequence-variant repeats of MUC1 show higher conformational flexibility, are less densely O-glycosylated and induce differential B lymphocyte responses.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.20949",
+   "id": "pmid:15729696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15729696",
+   "title": "Responses of human T cells to peptides flanking the tandem repeat and overlapping the signal sequence of MUC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/cwi027",
+   "id": "pmid:15604091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15604091",
+   "title": "Thomsen-Friedenreich antigen expression in gastric carcinomas is associated with MUC1 mucin VNTR polymorphism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5858/2004-128-1131-mggafm",
+   "id": "pmid:15387710",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15387710",
+   "title": "MUC1 gene-derived glycoprotein assays for monitoring breast cancer (CA 15-3, CA 27.29, BR): are they measuring the same antigen?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/cwh090",
+   "id": "pmid:15115750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15115750",
+   "title": "Binding patterns of DTR-specific antibodies reveal a glycosylation-conditioned tumor-specific epitope of the epithelial mucin (MUC1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-1011-03",
+   "id": "pmid:15041735",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15041735",
+   "title": "A human cytotoxic T-lymphocyte epitope and its agonist epitope from the nonvariable number of tandem repeat sequence of MUC-1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/0008-5472.can-3254-2",
+   "id": "pmid:14871854",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14871854",
+   "title": "Ex vivo expansion of CD8+CD56+ and CD8+CD56- natural killer T cells specific for MUC1 mucin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/b:glyc.0000004009.24191.d3",
+   "id": "pmid:14707484",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14707484",
+   "title": "In vivo glycosylation of MUC1 in airway epithelial cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:12747745",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12747745",
+   "title": "MUC1-like tandem repeat proteins are broadly immunogenic in cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1203/01.pdr.0000064582.30004.62",
+   "id": "pmid:12646731",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12646731",
+   "title": "Developmental patterns of mucin gene expression in human fetal small intestinal xenografts maintained in severe-combined immunodeficient mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/cwg028",
+   "id": "pmid:12626424",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12626424",
+   "title": "The contribution of tandem repeat number to the O-glycosylation of mucins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/a:1015590515957",
+   "id": "pmid:12090474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12090474",
+   "title": "Non-glycosylated tandem repeats of MUC1 facilitate attachment of breast tumor cells to normal human lung tissue and immobilized extracellular matrix proteins (ECM) in vitro: potential role in metastasis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11923240",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11923240",
+   "title": "Decreased levels of the goblet cell mucin MUC5AC in tears of patients with Sj\u00f6gren syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/glycob/11.6.459",
+   "id": "pmid:11445551",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11445551",
+   "title": "In vivo glycosylation of mucin tandem repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.1286",
+   "id": "pmid:11391628",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11391628",
+   "title": "Antibody-dependent cell-mediated cytotoxicity can be induced by MUC1 peptide vaccination of breast cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11358826",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11358826",
+   "title": "Phagocytosis of breast cancer cells mediated by anti-MUC-1 monoclonal antibody, DF3, and its bispecific antibody.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/ijo.18.5.1085",
+   "id": "pmid:11295060",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11295060",
+   "title": "CA19-9 epitope a possible marker for MUC-1/Y protein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-0215(200002)9999:9999<::aid-ijc1051>3.0.co;2-z",
+   "id": "pmid:11169964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11169964",
+   "title": "Identification of three non-VNTR MUC1-derived HLA-A*0201-restricted T-cell epitopes that induce protective anti-tumor immunity in HLA-A2/K(b)-transgenic mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-0215(20000601)86:5<702::aid-ijc16>3.0.co;2-1",
+   "id": "pmid:10797294",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10797294",
+   "title": "Reactivity of natural and induced human antibodies to MUC1 mucin with MUC1 peptides and n-acetylgalactosamine (GalNAc) peptides.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10741704",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10741704",
+   "title": "Flow cytometric measurement of intracellular cytokines detects immune responses in MUC1 immunotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1200/jco.2000.18.3.574",
+   "id": "pmid:10653872",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10653872",
+   "title": "Survival in early breast cancer patients is favorably influenced by a natural humoral immune response to polymorphic epithelial mucin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10652432",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10652432",
+   "title": "Novel breast-tumor-associated MUC1-derived peptides: characterization in Db-/- x beta2 microglobulin (beta2m) null mice transgenic for a chimeric HLA-A2.1/Db-beta2 microglobulin single chain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10541345",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10541345",
+   "title": "Epithelial mucin-1 (MUC1) expression and MA5 anti-MUC1 monoclonal antibody targeting in multiple myeloma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10430099",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10430099",
+   "title": "Immunization of chimpanzees with tumor antigen MUC1 mucin tandem repeat peptide elicits both helper and cytotoxic T-cell responses.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-0215(19990719)82:2<256::aid-ijc17>3.0.co;2-c",
+   "id": "pmid:10389761",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10389761",
+   "title": "MUC1 isoform specific monoclonal antibody 6E6/2 detects preferential expression of the novel MUC1/Y protein in breast and ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/cimm.1999.1512",
+   "id": "pmid:10383817",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10383817",
+   "title": "Presentation of MUC1 tumor antigen by class I MHC and CTL function correlate with the glycosylation state of the protein taken Up by dendritic cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s002620050547",
+   "id": "pmid:10235488",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10235488",
+   "title": "Cellular and humoral immune responses to MUC1 mucin and tandem-repeat peptides in ovarian cancer patients and controls.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.bjc.6690288",
+   "id": "pmid:10206297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10206297",
+   "title": "Specificity analysis of sera from breast cancer patients vaccinated with MUC1-KLH plus QS-21.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-3468(99)90202-6",
+   "id": "pmid:10052816",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10052816",
+   "title": "Histochemical and genetic analysis of colonic mucin glycoproteins in Hirschsprung's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/ijo.14.3.425",
+   "id": "pmid:10024673",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10024673",
+   "title": "Prognostic values of MUC-1 molecule expressing cytokine receptor-like epitope and DF3 in patients with gastric carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s002620050531",
+   "id": "pmid:10022471",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10022471",
+   "title": "Isolation of MUC1-primed B lymphocytes from tumour-draining lymph nodes by immunomagnetic beads.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-0215(19990209)80:4<595::aid-ijc18>3.0.co;2-b",
+   "id": "pmid:9935162",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9935162",
+   "title": "Passively transferred anti-MUC1 antibodies cause neither autoimmune disorders nor immunity against transplanted tumors in MUC1 transgenic mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9823312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9823312",
+   "title": "Naturally processed class II epitope from the tumor antigen MUC1 primes human CD4+ T cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s002620050500",
+   "id": "pmid:9755875",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9755875",
+   "title": "Induction of HLA-unrestricted and HLA-class-II-restricted cytotoxic T lymphocytes against MUC-1 from patients with colorectal carcinomas using recombinant MUC-1 vaccinia virus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00002030-199812000-00002",
+   "id": "pmid:9727561",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9727561",
+   "title": "Structure-based design of peptides that recognize the CD4 binding domain of HIV-1 gp120.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s002620050484",
+   "id": "pmid:9690452",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9690452",
+   "title": "Antibodies reactive with the protein core of MUC1 mucin are present in ovarian cancer patients and healthy women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000030006",
+   "id": "pmid:9591045",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9591045",
+   "title": "An enzyme-linked immunosorbent assay for the measurement of circulating antibodies to polymorphic epithelial mucin (MUC1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/a:1006901213526",
+   "id": "pmid:9579805",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9579805",
+   "title": "Heterogeneity in the protein cores of mucins isolated from human middle ear effusions: evidence for expression of different mucin gene products.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1346-8138.1998.tb02370.x",
+   "id": "pmid:9575675",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9575675",
+   "title": "A large number of tandem repeats in the polymorphic epithelial mucin gene is associated with severe acne.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00002371-199803000-00003",
+   "id": "pmid:9551361",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9551361",
+   "title": "Cyclophosphamide enhances the CTL precursor frequency in mice immunized with MUC1-mannan fusion protein (M-FP).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/nm0198-043",
+   "id": "pmid:9427605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9427605",
+   "title": "Cancer-associated MUC1 mucin inhibits human T-cell proliferation, which is reversible by IL-2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9419405",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9419405",
+   "title": "MUC6 gene polymorphism in healthy individuals and in gastric cancer patients from northern Portugal.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1152/ajplung.1996.270.5.l846",
+   "id": "pmid:8967520",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8967520",
+   "title": "Regulation of MUC5 and MUC1 gene expression: correlation with airway mucous differentiation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.93.4.1699",
+   "id": "pmid:8643693",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8643693",
+   "title": "Induction of cellular immunity in chimpanzees to human tumor-associated antigen mucin by vaccination with MUC-1 cDNA-transfected Epstein-Barr virus-immortalized autologous B cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:7594478",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7594478",
+   "title": "Identification of an HLA-A11-restricted epitope from the tandem repeat domain of the epithelial tumor antigen mucin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/07391102.1995.10508837",
+   "id": "pmid:8579785",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8579785",
+   "title": "Structure of a tumor associated antigen containing a tandemly repeated immunodominant epitope.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/oxfordjournals.humrep.a135762",
+   "id": "pmid:8567787",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8567787",
+   "title": "MUC1 in secretory phase endometrium: expression in precisely dated biopsies and flushings from normal and recurrent miscarriage patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00002030-199510000-00002",
+   "id": "pmid:8519447",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8519447",
+   "title": "Presentation of HIV V3 loop epitopes for enhanced antigenicity, immunogenicity and diagnostic potential.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.2910620303",
+   "id": "pmid:7628867",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7628867",
+   "title": "DNA methylation status of the MUC1 gene coding for a breast-cancer-associated protein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.92.1.315",
+   "id": "pmid:7816840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7816840",
+   "title": "Human immunodeficiency virus (HIV) antigens: structure and serology of multivalent human mucin MUC1-HIV V3 chimeric proteins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1165/ajrcmb.11.6.7946402",
+   "id": "pmid:7946402",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7946402",
+   "title": "Quantitation of mucin mRNA in respiratory and intestinal epithelial cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:7514493",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7514493",
+   "title": "Humoral immunity against a tandem repeat epitope of human mucin MUC-1 in sera from breast, pancreatic, and colon cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1749-6632.1993.tb44012.x",
+   "id": "pmid:7690213",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7690213",
+   "title": "Specific and effective T-cell recognition of cells transfected with a truncated human mucin cDNA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0165-2478(93)90086-h",
+   "id": "pmid:7685318",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7685318",
+   "title": "Detection of a circulating antibody against a peptide epitope on a mucin core protein, MUC1, in ulcerative colitis.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 155188486,
+   "path": "coordinates.hg38.start0",
+   "reason": "unit alphabet is defined against the MucOneUp boundary",
+   "values": [
+    {
+     "source": "MucOneUp config.json:44 (1-based 155188487)",
+     "value": 155188486
+    },
+    {
+     "source": "STRchive",
+     "value": 155188505
+    },
+    {
+     "source": "VNtyper heuristic vntyper/config.json:88-91 (convention unverified)",
+     "value": 155188530
+    }
+   ]
+  },
+  {
+   "chosen": 155160962,
+   "path": "coordinates.hg19.start0",
+   "reason": "same as hg38",
+   "values": [
+    {
+     "source": "MucOneUp config.json:49 (1-based 155160963)",
+     "value": 155160962
+    },
+    {
+     "source": "STRchive",
+     "value": 155160981
+    },
+    {
+     "source": "VNtyper heuristic vntyper/config.json:82-85",
+     "value": 155161000
+    }
+   ]
+  },
+  {
+   "chosen": "empirical over Wenzel 2018, clipped to 20-125",
+   "path": "length_model.distribution",
+   "reason": "a single normal misrepresents the bimodality",
+   "values": [
+    {
+     "source": "MucOneUp config.json:190-196",
+     "value": "normal mean 60, min 20, max 130"
+    },
+    {
+     "source": "MucOneUp docs/reference/configuration.md:230-233",
+     "value": "mean 63.3, min 42, max 85"
+    },
+    {
+     "source": "Wenzel 2018 vntr_database.tsv",
+     "value": "42-85 bimodal"
+    },
+    {
+     "source": "GeneReviews NBK153723 / STRchive details",
+     "value": "20-125"
+    },
+    {
+     "source": "Gamaarachchi 2025 PMID:41285770",
+     "value": "40-83 (20 haplotypes)"
+    }
+   ]
+  },
+  {
+   "chosen": "MucOneUp (flagged)",
+   "path": "motifs.unit_alphabet.L/R/S",
+   "reason": "unresolved; must be reconciled before the pack is frozen",
+   "values": [
+    {
+     "source": "MucOneUp config.json:2-38"
+    },
+    {
+     "source": "VNtyper MUC1_motifs_Rev_com.fa"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "flanks": {
+   "provenance": [
+    {
+     "file": "04-loci/MUC1.md",
+     "section": "2. Coordinates",
+     "source": "tralala deep research"
+    },
+    {
+     "file": "config.json",
+     "lines": "40-51",
+     "source": "MucOneUp"
+    }
+   ],
+   "value": {
+    "anchor_left": "AGAGGTGCCGTTGTGCACCAGAGTAGAAGC",
+    "anchor_right": "TTCTCCACCTGGGGTAGAGCTTGCATGACC",
+    "identical_across_builds": true,
+    "long_flanks": "MucOneUp config.json:40-51, 10 kb each, gene orientation; hg19 and hg38 strings differ",
+    "orientation": "reference"
+   }
+  },
+  "hg19": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "49",
+     "note": "vntr_region, 1-based closed",
+     "source": "MucOneUp"
+    },
+    {
+     "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr1;start=155160962;end=155162030"
+    }
+   ],
+   "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:155160963-155162030; converted to 0-based start 155160962. STRchive start0 155160981 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+   "replaces": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 155162030,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     }
+    ],
+    "start0": 155160981
+   },
+   "value": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 155162030,
+    "length_bp": 1068,
+    "start0": 155160962
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "44",
+     "note": "vntr_region, 1-based closed",
+     "source": "MucOneUp"
+    },
+    {
+     "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=155188486;end=155192239"
+    }
+   ],
+   "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:155188487-155192239; converted to 0-based start 155188486. STRchive start0 155188505 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+   "replaces": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 155192239,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     }
+    ],
+    "start0": 155188505
+   },
+   "value": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 155192239,
+    "length_bp": 3753,
+    "start0": 155188486
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "file": "04-loci/MUC1.md",
+     "section": "2. Coordinates",
+     "source": "tralala deep research"
+    },
+    {
+     "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=154328102;end=154330802"
+    }
+   ],
+   "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:154328103-154330802; converted to 0-based start 154328102. STRchive start0 154328121 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+   "replaces": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 154330802,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/ADTKD_MUC1"
+     }
+    ],
+    "start0": 154328121
+   },
+   "value": {
+    "chrom": "chr1",
+    "convention": "0-based half-open",
+    "end": 154330802,
+    "length_bp": 2700,
+    "start0": 154328102
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Kidney Cystic and Ciliopathy Disorders GCEP",
+   "Date": "01/13/2021",
+   "Description": "Gene curation by ClinGen: https://search.clinicalgenome.org/CCID:005506",
+   "Disease_ID": "ADTKD",
+   "Gene": "MUC1",
+   "Inheritance": "AD",
+   "Locus_ID": "ADTKD_MUC1",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP8",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": null,
+   "publication_interval_years": null,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 4,
+    "Genetic Evidence": 12
+   },
+   "total_score": 16
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Age of onset for end-stage renal disease (the only systemic manifestation) ranges from 16 [@pmid:41000883]-70 [@genereviews:NBK153723]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": 70.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": 16.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen_validity": {
+   "provenance": [
+    {
+     "id": "MUC1",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    },
+    {
+     "id": "CCID:005506",
+     "source": "STRchive criTRia"
+    }
+   ],
+   "value": {
+    "classification": "Definitive",
+    "date": "2021-01-13",
+    "moi": "AD"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Autosomal dominant tubulointerstitial kidney disease"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "An inherited disorder that causes a gradual loss of kidney function, caused by a mutation in the MUC1 gene that leads to production of an abnormal mucin 1 protein, which deposits in the kidney and leads to slow loss of kidney function [@mondo:0020726]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "ADTKD"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "7002"
+   ]
+  },
+  "gencc_validity": {
+   "provenance": [
+    {
+     "id": "HGNC:7508",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "conflict": false,
+    "n_submitters": 5,
+    "range": [
+     "Limited",
+     "Definitive"
+    ],
+    "strongest": "Definitive"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "HP:0000089 Renal hypoplasia",
+    "HP:0000092 Renal tubular atrophy",
+    "HP:0000096 Glomerular sclerosis",
+    "HP:0000108 Renal corticomedullary cysts",
+    "HP:0000127 Renal salt wasting",
+    "HP:0000822 Hypertension",
+    "HP:0001903 Anemia",
+    "HP:0001970 Tubulointerstitial nephritis",
+    "HP:0001997 Gout",
+    "HP:0002048 Renal cortical atrophy",
+    "HP:0002120 Cerebral cortical atrophy",
+    "HP:0002149 Hyperuricemia",
+    "HP:0002615 Hypotension",
+    "HP:0003259 Elevated circulating creatinine concentration",
+    "HP:0003774 Stage 5 chronic kidney disease",
+    "HP:0004732 Impaired renal uric acid clearance",
+    "HP:0005576 Tubulointerstitial fibrosis",
+    "HP:0005583 Tubular basement membrane disintegration",
+    "HP:0012213 Decreased glomerular filtration rate"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:42498060",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "TBL032"
+   ]
+  },
+  "mechanism": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mechanism",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK153723",
+     "note": "passage 0041",
+     "source": "GeneReviews"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Toxic protein product accumulates in kidneys [@genereviews:NBK153723]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "358137"
+   ]
+  },
+  "modifier": {
+   "provenance": [
+    {
+     "id": "PMID:41000883",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41961547",
+     "source": "PubMed"
+    }
+   ],
+   "value": "fast progressors have fewer units on the wild-type allele and more on the mutant allele (~6% of variance)"
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "id": "MONDO:0020726",
+     "note": "query OMIM:174000",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "0020726"
+   ]
+  },
+  "omim": {
+   "confirmed_by": [
+    {
+     "id": "OMIM:174000",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "174000"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "88949"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "2.5/1000000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Disease affects 1-4/1,000,000 (likely an underestimate due to unremarkable findings); repeat expansion responsible for 95% of disease [@genereviews:NBK153723]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "631-645",
+     "source": "MucOneUp"
+    },
+    {
+     "note": "reproduced by translating X+dupC (deep file)",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "frame0_wt_repeat": "AHGVTSAPDTRPAPGSTAPP",
+    "mutant_motif": "RCHLGPGHQAGPGLHR"
+   }
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "197-502",
+     "source": "MucOneUp"
+    },
+    {
+     "id": "NBK153723",
+     "note": "Table 6",
+     "source": "GeneReviews"
+    },
+    {
+     "id": "PMID:23396133",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:32450155",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:37456840",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:39325540",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "entries": [
+     {
+      "change": "ins C before pos 60 (C7->C8)",
+      "class": "pathogenic",
+      "id": "dupC",
+      "net": 1,
+      "note": "~90-95% of families; Vrbacka '59dupC'; Bensouna '27dupC'",
+      "pmids": [
+       23396133
+      ],
+      "units": [
+       "X"
+      ]
+     },
+     {
+      "change": "ins A before pos 60",
+      "class": "pathogenic",
+      "id": "dupA",
+      "net": 1,
+      "pmids": [
+       32450155
+      ],
+      "units": [
+       "X",
+       "C"
+      ]
+     },
+     {
+      "change": "ins G before pos 59",
+      "class": "pathogenic",
+      "id": "insG",
+      "net": 1,
+      "pmids": [
+       32450155
+      ],
+      "units": [
+       "X"
+      ]
+     },
+     {
+      "change": "delins AT at 54-56",
+      "class": "pathogenic",
+      "id": "delinsAT",
+      "net": 1,
+      "net_inferred": true,
+      "pmids": [
+       32450155
+      ],
+      "units": [
+       "X"
+      ]
+     },
+     {
+      "change": "ins CCCC before 60",
+      "class": "pathogenic",
+      "doi": "10.1101/2025.09.06.673538",
+      "id": "insCCCC",
+      "net": 4,
+      "units": [
+       "X"
+      ]
+     },
+     {
+      "change": "del 1-5",
+      "class": "pathogenic",
+      "id": "delGCCCA",
+      "net": -5,
+      "pmids": [
+       37456840
+      ],
+      "units": "22 body units"
+     },
+     {
+      "change": "ins 25 bp before 31",
+      "class": "pathogenic",
+      "id": "ins25bp",
+      "net": 25,
+      "pmids": [
+       37456840
+      ],
+      "units": [
+       "A",
+       "B",
+       "J",
+       "K",
+       "N",
+       "S",
+       "X"
+      ]
+     },
+     {
+      "class": "pathogenic",
+      "doi": "10.1101/2025.09.06.673538",
+      "id": "vrbacka2025_set",
+      "lines": "config.json:357-447",
+      "members": [
+       "insC_pos23",
+       "insG_pos58",
+       "insG_pos54",
+       "insA_pos54",
+       "del18_31",
+       "ins16bp"
+      ],
+      "net_mod3": 1
+     },
+     {
+      "change": "dupGCCGGCCCCGGGTCC",
+      "class": "listed as frameshift by GeneReviews; arithmetic does not fit (unverified)",
+      "id": "dup15bp_GeneReviews",
+      "net": 15
+     },
+     {
+      "change": "hg19 g.155161911_155161912del",
+      "class": "pathogenic (<1%), outside VNTR",
+      "id": "delAG_preVNTR",
+      "net": -2
+     },
+     {
+      "class": "synthetic benign",
+      "id": "synthetic_controls",
+      "lines": "config.json:330-356, 448-501",
+      "members": [
+       "insCCC",
+       "insCCCCCC",
+       "delCCC",
+       "del3bp_pos30",
+       "bigDel",
+       "snpA"
+      ]
+     }
+    ],
+    "source": "MucOneUp config.json:197-502"
+   }
+  },
+  "variant_rule": {
+   "provenance": [
+    {
+     "note": "from GeneReviews 'always the same MUC1fs'",
+     "source": "inferred"
+    },
+    {
+     "id": "NBK153723",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "class": "frameshift_into_MUC1fs",
+    "coordinates": "in-unit 1-based position plus unit index; insert-before semantics (muc_one_up/mutate.py:320-327)",
+    "in_frame_mod3_0": "benign_or_synthetic",
+    "mod3_minus1": "unknown",
+    "net_indel_mod3": 1,
+    "scope": "any_body_unit",
+    "unit_index_rule": "affected unit differs between families, constant within a family"
+   }
+  }
+ },
+ "gaps": [
+  "L, R, S unit sequences disagree between MucOneUp and VNtyper",
+  "44 units described by Vrbacka 2026 are missing from the alphabet",
+  "MucOneUp config cites wrong PMID for Olinger 2020 (32647000 -> 32450155) at config.json:239,255,270",
+  "MucOneUp docs vs config length model disagree; normal does not fit bimodal data",
+  "GRCh38 array cannot be decoded into exact units (needs fuzzy decoder)",
+  "HPRC/pangenome haplotypes not examined; no ancestry-stratified length/structure data",
+  "whether net -1 (mod 3) indels inside the VNTR are pathogenic is unknown",
+  "higher-order / position-dependent transitions (recurring C-X-D-E-C prefix region) not captured by order-1 chain"
+ ],
+ "identity": {
+  "ensembl_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:7508",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "ENSG00000185499"
+  },
+  "entrez_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:7508",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "4582"
+  },
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "MUC1"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "Ensembl"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:7508",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "HGNC:7508"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "ADTKD_MUC1"
+  },
+  "legacy_transcript": {
+   "provenance": [
+    {
+     "id": "NBK153723",
+     "note": "Table 6",
+     "source": "GeneReviews"
+    }
+   ],
+   "value": {
+    "protein": "NP_002447.4",
+    "transcript": "NM_002456.5"
+   }
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "T2T NM_001371720.2 exon 2 = 154327779-154330873 holds the whole array",
+     "source": "NCBI Datasets"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Coding Exon 2"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:7508",
+     "note": "mane_select: [] (no MANE Select)",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": null
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "confirmed_by": [
+    {
+     "id": "HGNC:7508",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "omim_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "158340"
+   ]
+  },
+  "refseq_select": {
+   "provenance": [
+    {
+     "id": "gene:4582",
+     "source": "NCBI Datasets v2 product_report"
+    }
+   ],
+   "value": {
+    "protein": "NP_001358649.2",
+    "transcript": "NM_001371720.2"
+   }
+  },
+  "uniprot": {
+   "provenance": [
+    {
+     "id": "P15941",
+     "note": "canonical 1,255 aa",
+     "source": "GeneFoundry/uniprot",
+     "tool": "uniprot_get_protein"
+    }
+   ],
+   "value": "P15941"
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "2013 [@pmid:23396133]"
+  }
+ },
+ "length_model": {
+  "data": {
+   "provenance": [
+    {
+     "file": "data/examples/vntr_database.tsv",
+     "source": "MucOneUp"
+    },
+    {
+     "id": "PMID:29520014",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "bimodal": {
+     "42-52": 22,
+     "69-85": 22
+    },
+    "n_alleles": 44,
+    "range": [
+     42,
+     85
+    ],
+    "source": "MucOneUp data/examples/vntr_database.tsv (Wenzel 2018)"
+   }
+  },
+  "kind": {
+   "provenance": [
+    {
+     "file": "04-loci/MUC1.md",
+     "section": "5. Length data",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": "empirical"
+  },
+  "pathogenic_min": {
+   "provenance": [
+    {
+     "id": "NBK153723",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": null
+  },
+  "support": {
+   "provenance": [
+    {
+     "id": "NBK153723",
+     "source": "GeneReviews"
+    }
+   ],
+   "value": [
+    20,
+    125
+   ]
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "pmid:42428052",
+    "pmid:42175825",
+    "pmid:41961547",
+    "pmid:41832605",
+    "pmid:41345522",
+    "pmid:40244446",
+    "pmid:39848530",
+    "pmid:39576755",
+    "pmid:39325540",
+    "pmid:39314239",
+    "pmid:38605207",
+    "pmid:37547453",
+    "pmid:37456840",
+    "pmid:37316299",
+    "pmid:35982790",
+    "pmid:35497811",
+    "pmid:34641504",
+    "pmid:34452200",
+    "pmid:33672244",
+    "pmid:33001366",
+    "pmid:32451462",
+    "pmid:32293552",
+    "pmid:31213370",
+    "pmid:30593830",
+    "pmid:29328069",
+    "pmid:29217307",
+    "pmid:29156055",
+    "pmid:29052568",
+    "pmid:28581490",
+    "pmid:28407289",
+    "pmid:27957769",
+    "pmid:27036738",
+    "pmid:27367740",
+    "pmid:27340743",
+    "pmid:27157321",
+    "pmid:26943180",
+    "pmid:26838233",
+    "pmid:26693201",
+    "pmid:26692014",
+    "pmid:26498650",
+    "pmid:25753030",
+    "pmid:24718884",
+    "pmid:24509297",
+    "pmid:24416403",
+    "pmid:24246952",
+    "pmid:24233342",
+    "pmid:23778023",
+    "pmid:23770070",
+    "pmid:23652307",
+    "pmid:23317217",
+    "pmid:23259747",
+    "pmid:22970023",
+    "pmid:21998660",
+    "pmid:21385452",
+    "pmid:20876819",
+    "pmid:20562098",
+    "pmid:20470225",
+    "pmid:21637607",
+    "pmid:19811637",
+    "pmid:19625949",
+    "pmid:19534821",
+    "pmid:18619437",
+    "pmid:18094420",
+    "pmid:18021186",
+    "pmid:17974963",
+    "pmid:17694298",
+    "pmid:17581677",
+    "pmid:17203187",
+    "pmid:17050588",
+    "pmid:16711252",
+    "pmid:16631167",
+    "pmid:16302687",
+    "pmid:16101182",
+    "pmid:15991935",
+    "pmid:15944787",
+    "pmid:15814824",
+    "pmid:15729696",
+    "pmid:15604091",
+    "pmid:15387710",
+    "pmid:15115750",
+    "pmid:15041735",
+    "pmid:14871854",
+    "pmid:14707484",
+    "pmid:12747745",
+    "pmid:12646731",
+    "pmid:12626424",
+    "pmid:12090474",
+    "pmid:11923240",
+    "pmid:11445551",
+    "pmid:11391628",
+    "pmid:11358826",
+    "pmid:11295060",
+    "pmid:11169964",
+    "pmid:10797294",
+    "pmid:10741704",
+    "pmid:10653872",
+    "pmid:10652432",
+    "pmid:10541345",
+    "pmid:10430099",
+    "pmid:10389761",
+    "pmid:10383817",
+    "pmid:10235488",
+    "pmid:10206297",
+    "pmid:10052816",
+    "pmid:10024673",
+    "pmid:10022471",
+    "pmid:9935162",
+    "pmid:9823312",
+    "pmid:9755875",
+    "pmid:9727561",
+    "pmid:9690452",
+    "pmid:9591045",
+    "pmid:9579805",
+    "pmid:9575675",
+    "pmid:9551361",
+    "pmid:9427605",
+    "pmid:9419405",
+    "pmid:8967520",
+    "pmid:8643693",
+    "pmid:7594478",
+    "pmid:8579785",
+    "pmid:8567787",
+    "pmid:8519447",
+    "pmid:7628867",
+    "pmid:7816840",
+    "pmid:7946402",
+    "pmid:7514493",
+    "pmid:7690213",
+    "pmid:7685318"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "NBK153723"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "pmid:41000883",
+    "genereviews:NBK153723",
+    "genereviews:NBK535148",
+    "pmid:42498060",
+    "pmid:23396133",
+    "mondo:0020726",
+    "pmid:39781475",
+    "pmid:41285770",
+    "pmid:29520014"
+   ]
+  }
+ },
+ "model": {
+  "class": "vntr",
+  "engine_features": [
+   "unit_alphabet",
+   "segment_grammar",
+   "markov_body",
+   "frameshift_variant_rule",
+   "protein_consequence",
+   "empirical_length_model"
+  ]
+ },
+ "motifs": {
+  "benign_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "ACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCAGCCCACGGTGTCACCTCGGCCCCGG"
+   ]
+  },
+  "benign_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "CCGGGGCCGAGGTGACACCGTGGGCTGGGGGGGCGGTGGAGCCCGGGGCCGGCCTGGTGT"
+   ]
+  },
+  "motif_len": {
+   "provenance": [
+    {
+     "file": "04-loci/MUC1.md",
+     "section": "3. Repeat structure",
+     "source": "tralala deep research"
+    },
+    {
+     "id": "NBK153723",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "reason": "Unit length is 60 bp; STRchive motif_len 61 is the length of its dupC (C8) pathogenic unit. STRchive benign/reference motifs are 60 bp.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "motif_len",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ADTKD_MUC1"
+    },
+    "value": 61
+   },
+   "value": 60
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "ACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCCAGCCCACGGTGTCACCTCGGCCCCGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "CCGGGGCCGAGGTGACACCGTGGGCTGGGGGGGGCGGTGGAGCCCGGGGCCGGCCTGGTGT"
+   ]
+  },
+  "reference_haplotype_t2t": {
+   "provenance": [
+    {
+     "file": "04-loci/MUC1.md",
+     "section": "3. Repeat structure",
+     "source": "tralala deep research"
+    },
+    {
+     "note": "45/45 exact unit matches",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=154328102;end=154330802"
+    }
+   ],
+   "value": "1-2-3-4-5-C-X-D-E-C-X-X-X-A-A-B-X-X-X-X-B-A-A-B-X-X-X-X-X-X-G-A-B-X-X-X-X-X-X-X-V-6-7-8-9"
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": [
+    "GGCTNNGGGNGCGGTGGAGCCCGGGGCNGGNCTGNTNTCCGGGGCCGAGGTGACANCNTG"
+   ]
+  },
+  "structure": {
+   "provenance": [
+    {
+     "file": "docs/getting-started/concepts.md",
+     "lines": "114-123",
+     "source": "MucOneUp"
+    }
+   ],
+   "value": {
+    "body": "markov",
+    "prefix": [
+     "1",
+     "2",
+     "3",
+     [
+      "4",
+      "4p"
+     ],
+     "5"
+    ],
+    "suffix": [
+     [
+      "6",
+      "6p"
+     ],
+     "7",
+     "8",
+     "9"
+    ],
+    "suffix_counts_toward_length": true,
+    "suffix_entry": "V",
+    "suffix_skip": {
+     "from": "6p",
+     "p": 0.05,
+     "to": "8"
+    }
+   }
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "66-189",
+     "source": "MucOneUp"
+    },
+    {
+     "id": "PMID:29520014",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "end_state": "END after 9",
+    "fit": "first-order MLE from ~36 Wenzel 2018 structures (data/examples/vntr_database.tsv); recomputed within one structure",
+    "matrix": "MucOneUp config.json:66-189",
+    "order": 1
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "2-38",
+     "source": "MucOneUp"
+    },
+    {
+     "file": "reference/MUC1_motifs_Rev_com.fa",
+     "note": "34 units, reverse-complemented; lacks aH, bJ",
+     "source": "VNtyper"
+    },
+    {
+     "id": "PMID:41961547",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "classes": {
+     "body": [
+      "X",
+      "C",
+      "D",
+      "F",
+      "H",
+      "I",
+      "M",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "V",
+      "W",
+      "B",
+      "G",
+      "bJ",
+      "E",
+      "K",
+      "L",
+      "N",
+      "S",
+      "aH",
+      "5C",
+      "A",
+      "J"
+     ],
+     "prefix": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4p",
+      "5"
+     ],
+     "suffix": [
+      "V",
+      "6",
+      "6p",
+      "7",
+      "8",
+      "9"
+     ]
+    },
+    "file": "units/muc1_units.fa",
+    "flagged_conflicts": {
+     "L": "pos49 G (MucOneUp) / A (VNtyper)",
+     "R": "pos20 C/G",
+     "S": "pos18 G/A"
+    },
+    "frame0_X_peptide": "AHGVTSAPDTRPAPGSTAPP",
+    "known_incomplete": "Vrbacka 2026 reports 80 distinct units (46 novel); MucOneUp has 36",
+    "n_units": 36,
+    "source_units": "MucOneUp config.json:2-38",
+    "unit_length": 60
+   }
+  },
+  "unit_orientation": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "2-38",
+     "source": "MucOneUp"
+    }
+   ],
+   "value": "gene"
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "file": "config.json",
+     "lines": "540-551, 582-630",
+     "source": "MucOneUp"
+    },
+    {
+     "id": "PMID:29520014",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41961547",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:42498060",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:23396133",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:27157321",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:29967284",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "fwd": "GGAGAAAAGGAGACTTCGGCTACCCAG",
+     "id": "long_range_pcr_smrt",
+     "rev": "GCCGTTGTGCACCAGAGTAGAAGCTGA",
+     "size_bp": [
+      500,
+      15000
+     ],
+     "src": "MucOneUp config.json:540-551; PMID:29520014"
+    },
+    {
+     "id": "pacmuc1_smrt",
+     "src": "PMID:41961547"
+    },
+    {
+     "id": "targeted_long_read_vntr",
+     "src": "PMID:42498060"
+    },
+    {
+     "detects": [
+      "dupC",
+      "dupA"
+     ],
+     "id": "mwoI_probe_extension_ms",
+     "sensitivity": "~85-90% of families",
+     "src": "PMID:23396133; PMID:27157321"
+    },
+    {
+     "enzyme": "MwoI GCNNNNNNNGC",
+     "extension_primer": "CGGGCTCCACCGCCCCCCC",
+     "id": "snapshot",
+     "mutant_signal": "C (black, dTAMRA)",
+     "pcr_fwd": "GGCCGGCCCCGGGCTCCACC",
+     "pcr_rev": "TGTCACCTCGGCCCCGGA",
+     "src": "MucOneUp config.json:582-630 (original paper unverified)"
+    },
+    {
+     "id": "ihc_MUC1fs",
+     "src": "PMID:29967284"
+    }
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:37456840",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:30352806",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:35982790",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38168995",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:37501141",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "note": "Kestrel k=20 short reads; filters exclude 6/6p/7/8/9",
+     "src": "PMID:37456840; vntyper/scripts/kestrel_config.json:49-56; doi 10.64898/2026.05.27.26352937",
+     "tool": "VNtyper / VNtyper 2"
+    },
+    {
+     "src": "PMID:30352806; PMID:35982790",
+     "tool": "adVNTR / code-adVNTR"
+    },
+    {
+     "src": "PMID:38168995",
+     "tool": "TRGT"
+    },
+    {
+     "src": "PMID:37501141",
+     "tool": "vamos"
+    }
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "Disease is caused by the single base expansion of a heptanucleotide (7) cytosine homopolymer tract (i.e. from (C)7 to (C)8) within one copy of a coding VNTR, resulting in a frameshift mutation. This VNTR has a 60 bp motif, varying in length and sequence composition. This motif ranges in copy number from 20-125 (~1.5-5 kb) and is GC-rich (>80%). The specific copy of the VNTR motif involved varies by family but is consistent within a family [@genereviews:NBK535148]. NOTE: Disease is caused by a 7 to 8 C homopolymer expansion within the main motif which we represent here as a change in motif. A de novo occurrence has been confirmed with parental testing [@pmid:42498060]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ADTKD_MUC1"
+   },
+   "value": "This locus is particularly difficult to genotype [@pmid:23396133; @pmid:39781475]. Gamaarachchi et al. observed 20 unique VNTR haplotypes which ranged in size from 40-83 copies, with no unrelated individuals sharing the same haplotype. Unique haplotypes implied frequent independent origins of the dupC variant [@pmid:41285770]. Exome sequencing, short-read sequencing, and Sanger sequencing do not reliably detect these variants [@genereviews:NBK153723]. Targeted long-read amplicon sequencing with dedicated VNTR reconstruction software can phase both haplotypes and detect atypical variants, including in sporadic cases [@pmid:42498060; @genereviews:NBK153723; @pmid:29520014]."
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": null,
+   "normal": null,
+   "note": "collapsed/misassembled 1,068 bp; only 1-2-3-4-5-C decode"
+  },
+  "hg38": {
+   "copies": null,
+   "normal": null,
+   "note": "3,753 bp (62.55 x 60), not tileable by exact 60-mers"
+  },
+  "t2t": {
+   "copies": 45,
+   "normal": true,
+   "note": "clean haplotype, all 45 units match MucOneUp alphabet"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "ADTKD_MUC1",
+ "unmapped": {},
+ "unverified": [
+  "L/R/S correct base",
+  "whether Vrbacka 2026 supplement holds per-allele unit strings",
+  "penetrance figure",
+  "original publication of the SnaPshot assay",
+  "GeneReviews 15-bp 'frameshift' arithmetic",
+  "VNtyper heuristic interval convention",
+  "Plender 2026 mucin pangenome (PMID:42428052) use of HPRC"
+ ]
+}

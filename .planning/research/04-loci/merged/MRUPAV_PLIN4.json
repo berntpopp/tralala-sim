@@ -1,0 +1,1442 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1002/acn3.51666",
+   "id": "pmid:36151849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36151849",
+   "title": "Subsarcolemmal and cytoplasmic p62 positivity and rimmed vacuoles are distinctive for PLIN4-myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-023-11729-8",
+   "id": "pmid:37145156",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37145156",
+   "title": "PLIN4-related myopathy: clinical, histological and imaging data in a large cohort of patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-022-02422-7",
+   "id": "pmid:35499779",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35499779",
+   "title": "Expanding the phenotype and genotype spectra of PLIN4-associated myopathy with rimmed ubiquitin-positive autophagic vacuolation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70146",
+   "id": "pmid:40693562",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40693562",
+   "title": "Repeat Expansions in PLIN4 Cause Autosomal Dominant Vacuolar Myopathy With Sarcolemmal Features.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-020-02164-4",
+   "id": "pmid:32451610",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32451610",
+   "title": "Multiomic elucidation of a coding 99-mer repeat-expansion skeletal muscle disease.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:601846",
+   "link": "https://omim.org/entry/601846"
+  },
+  {
+   "doi": "10.1002/ana.20158",
+   "id": "pmid:15236412",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15236412",
+   "title": "Abnormal lysosomal and ubiquitin-proteasome pathways in 19p13.3 distal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2021.03.011",
+   "id": "pmid:33811808",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33811808",
+   "title": "30 years of repeat expansion disorders: What have we learned and what are the remaining challenges?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/clinchem/hvae164",
+   "id": "pmid:39492694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39492694",
+   "title": "dmTGS: Precise Targeted Enrichment Long-Read Sequencing Panel for Tandem Repeat Detection.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 29,
+   "path": "motifs.ref_copies",
+   "reason": "per-build count from sequence; STRchive appears to use the literature 31-unit allele (inferred)",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 31
+    },
+    {
+     "source": "GRCh38 sequence",
+     "value": 29
+    },
+    {
+     "source": "CHM13 sequence",
+     "value": 31
+    }
+   ]
+  },
+  {
+   "chosen": 37,
+   "path": "length_model.pathogenic_min",
+   "reason": "STRchive, consistent with smallest observed (37) in Llanso 2025",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 37
+    },
+    {
+     "source": "Ruggieri 2020 PMID:32451610",
+     "value": 40
+    },
+    {
+     "source": "Llanso 2025 PMID:40693562",
+     "value": 37
+    }
+   ]
+  },
+  {
+   "chosen": "keep seed text, add identity.mane_exon=5",
+   "path": "identity.location_in_gene",
+   "reason": "transcript-numbering difference",
+   "values": [
+    {
+     "source": "STRchive/Ruggieri",
+     "value": "Coding Exon 3"
+    },
+    {
+     "source": "Ensembl MANE",
+     "value": "exon 5"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "flanks": {
+   "provenance": [
+    {
+     "file": "04-loci/PLIN4.md",
+     "section": "2. Coordinates",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "anchor_left": "GGGCCTCTTGGGGGCTCAGGGCAGTCTGCT",
+    "anchor_right": "GGACATCTTGGAACACACCAGGTCTTTGGC",
+    "identical_across_builds": true,
+    "orientation": "reference"
+   }
+  },
+  "hg19": {
+   "chrom": "chr19",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "2,932 bp, identical to hg38",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr19;start=4510739;end=4513671"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 4513671,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    }
+   ],
+   "start0": 4510739
+  },
+  "hg38": {
+   "chrom": "chr19",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "2,932 bp: 51-bp partial + 29x99 + 10-bp tail (gene orientation)",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr19;start=4510727;end=4513659"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 4513659,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    }
+   ],
+   "start0": 4510727
+  },
+  "t2t": {
+   "chrom": "chr19",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "3,130 bp, 31 units",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr19;start=4494212;end=4497342"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 4497342,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    }
+   ],
+   "start0": 4494212
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/11/2025",
+   "Description": "Autosomal dominant MRUPAV/PLIN4-related vacuolar myopathy is caused by heterozygous coding 99-bp repeat expansions in PLIN4 within the exon encoding the amphipathic perilipin-4 domain. Reported affected families and sporadic cases show adult-onset distal and/or proximal myopathy, rimmed/autophagic vacuoles, and subsarcolemmal or cytoplasmic PLIN4/perilipin-4 aggregates that co-localize with p62/SQSTM1, FK2, NBR1, and other aggrephagy markers. Expanded alleles have been detected by PCR and long-read sequencing, with supporting linkage/segregation, absence from unaffected relatives or controls, and patient muscle studies showing expanded PLIN4 protein and aggrephagy activation.",
+   "Disease_ID": "MRUPAV",
+   "Gene": "PLIN4",
+   "Inheritance": "AD",
+   "Locus_ID": "MRUPAV_PLIN4",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 2,
+    "Functional Alteration": 1.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:40693562",
+     "Evidence detail": "PMID:40693562 showed increased PLIN4 at the sarcolemma/vacuoles in patient muscle and discussed that PLIN4 repeat expansion may alter lipid-droplet membrane-binding specificity, promoting abnormal sarcolemmal targeting and aggregation of perilipin-4.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2025-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:35499779; pmid:40693562",
+     "Evidence detail": "PMID:35499779 showed patient muscle perilipin-4 co-localized with FK2, p62/SQSTM1, NBR1, and LC3B in vacuoles/subsarcolemma, consistent with aggrephagy-related aggregation. PMID:40693562 similarly showed PLIN4 co-localization with p62 and NBR1 at sarcolemma/vacuoles and detected a higher-molecular-weight PLIN4 band from the expanded allele by western blot.",
+     "Evidence type": "Protein interaction",
+     "Score": 1.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-06-01",
+      "2025-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:40693562",
+     "Evidence detail": "PMID:40693562 reported patient muscle RNA-seq with normal PLIN4 mRNA expression and no observed PLIN4 splicing effect. Western blot revealed increased PLIN4 protein expression in patients compared with controls.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2025-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:37145156",
+     "Evidence detail": "PMID:37145156 reported patient muscle biopsy findings in affected PLIN4 expansion carriers, including rimmed vacuoles and PLIN4, FK2, p62/SQSTM1, and NBR1 positivity/accumulation in muscle fibers; biopsies were abnormal even in some minimally symptomatic carriers.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-09-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:36151849; pmid:32451610",
+     "Evidence detail": "PMID:36151849 reported one autosomal-dominant family and one sporadic adult-onset PLIN4-myopathy case with a heterozygous coding 99-bp PLIN4 repeat expansion and characteristic p62/perilipin-4-positive vacuolar pathology. PMID:32451610 reported a multigenerational 19p13.3-linked kindred with a PLIN4 40\u00d799-bp expansion, absent from unaffected relatives/controls, and rimmed ubiquitin-positive autophagic vacuoles.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2022-11-01",
+      "2020-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:40693562; pmid:39102614",
+     "Evidence detail": "PMID:40693562 used WES coverage and RNA-seq review as part of the workup: increased PLIN4 exon coverage suggested an expanded allele, while RNA-seq showed normal PLIN4 expression and no splicing effect; ONT sequencing confirmed the expansion. PMID:39102614 is a clinical cohort/prognostic study and does not provide TR-specific computational pathogenicity evidence.",
+     "Evidence type": "Computational",
+     "Score": 0.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-10-01",
+      "2024-08-27"
+     ]
+    },
+    {
+     "Citation": "pmid:36151849",
+     "Evidence detail": "PMID:36151849 reported linkage in the PLIN4-related family to a 3.39 Mb 19p13.3 candidate interval (chr19:2635061\u20136033965) with maximum LOD 3.0408; PCR showed the expanded PLIN4 band in affected individuals and only the wild-type band in unaffected relatives.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2022-11-01"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 5.17,
+   "references": [
+    "pmid:36151849",
+    "pmid:32451610",
+    "pmid:40693562",
+    "pmid:39102614",
+    "pmid:35499779",
+    "pmid:37145156"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 3.5,
+    "Genetic Evidence": 7.5
+   },
+   "total_score": 11.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "22-66 [@pmid:36151849; @pmid:37145156; @pmid:35499779; @pmid:40693562]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 66.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 22.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen_validity": {
+   "provenance": [
+    {
+     "id": "PLIN4",
+     "note": "not_found",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": null
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "Myopathy with Rimmed Ubiquitin-Positive Autophagic Vacuolation, PLIN4-Related Myopathy"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "Autosomal dominant myopathy with rimmed ubiquitin-positive autophagic vacuolation (MRUPAV) is characterized by adult onset of slowly progressive skeletal muscle weakness variably affecting the distal or proximal lower limbs. Some patients may also have upper limb involvement or neck muscle weakness, but respiratory and bulbar involvement only rarely occurs. EMG studies show a myopathic process, and myotonia may also be observed [@omim:601846]. An early characterization of the disease was reported in Blasi, et al. [@pmid:15236412]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "MRUPAV"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gencc_validity": {
+   "provenance": [
+    {
+     "id": "HGNC:29393",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "moi": "AD",
+    "n_submitters": 1,
+    "strongest": "Moderate",
+    "submitter": "Ambry"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "HP:0001618 Dysphonia",
+    "HP:0001761 Pes cavus",
+    "HP:0002015 Dysphagia",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003547 Shoulder girdle muscle weakness",
+    "HP:0003555 Muscle fiber splitting",
+    "HP:0003560 Muscular dystrophy",
+    "HP:0003687 Centrally nucleated skeletal muscle fibers",
+    "HP:0003691 Scapular winging",
+    "HP:0003722 Neck flexor weakness",
+    "HP:0003805 Rimmed vacuoles",
+    "HP:0009027 Foot dorsiflexor weakness"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "length_severity": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "locus_tags",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:40693562",
+     "source": "PubMed"
+    }
+   ],
+   "value": "no clear size-severity correlation (Llanso 2025) despite STRchive tags anticipation/length_affects_onset"
+  },
+  "mechanism": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mechanism",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "The present disease is characterized by dominantly inherited progressively increasing mobilization of aggrephagy at sites of progressive accumulation of a mutated protein, suggesting that the mutation is leading to aggregation, likely through misfolding, exceeding aggrephagic capacity [@pmid:32451610]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "355637"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "id": "MONDO:0011155",
+     "note": "query OMIM:601846 ('vacuolar neuromyopathy')",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "0011155"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "601846"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "696063"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "Studied in patients of Chinese ancestry and two families of Spanish ancestry [@pmid:36151849; @pmid:40693562]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "example": "+9 units = +297 aa (40 total)",
+    "expansion_effect": "in-frame insertion of 33-aa amphipathic repeats; aggregation",
+    "per_unit_aa": 33
+   }
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:40693562",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "block": "internal contiguous (inferred)",
+     "class": "pathogenic",
+     "frame": "preserved",
+     "id": "EXPANSION",
+     "op": "duplicate_unit_block",
+     "pmids": [
+      32451610,
+      40693562
+     ],
+     "target_total": [
+      37,
+      50
+     ]
+    },
+    {
+     "class": "benign",
+     "copies": [
+      29,
+      31
+     ],
+     "id": "normal_length_polymorphism",
+     "note": "unit order varies (CHM13)",
+     "pmids": [
+      32451610
+     ]
+    },
+    {
+     "class": "unknown",
+     "copies": [
+      32,
+      36
+     ],
+     "id": "intermediate"
+    },
+    {
+     "class": "none reported",
+     "id": "frameshift_in_vntr",
+     "note": "PubTator/PubMed PLIN4+repeat+myopathy: 6 hits, all expansions"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "PCR primer sequences (Ruggieri supplement) not retrieved",
+  "which units duplicate in expanded alleles unknown",
+  "population 29 vs 31 frequencies and intermediate range unknown",
+  "MANE exon 5 vs 'exon 3' must be explicit in HGVS output",
+  "pathogenic max 50 not traced to a primary source",
+  "HPRC haplotypes not examined",
+  "engine needs reference_array body and duplicate_unit_block operator"
+ ],
+ "identity": {
+  "ensembl_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:29393",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "ENSG00000167676"
+  },
+  "entrez_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:29393",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "729359"
+  },
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "PLIN4"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:29393",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "HGNC:29393"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "MRUPAV_PLIN4"
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "Coding Exon 3"
+  },
+  "mane_exon": {
+   "provenance": [
+    {
+     "note": "MANE exon 5 = GRCh38 4510446-4513701 (1-based) = coding exon 4 (inferred)",
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": 5
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:29393",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    },
+    {
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000301286.5",
+    "refseq": "NM_001367868.2"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "613247"
+   ]
+  },
+  "uniprot": {
+   "provenance": [
+    {
+     "id": "Q96Q06",
+     "note": "1,371 aa",
+     "source": "GeneFoundry/uniprot",
+     "tool": "uniprot_get_protein"
+    }
+   ],
+   "value": "Q96Q06"
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "2020 [@pmid:32451610]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 31
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 29
+  },
+  "intermediate": {
+   "provenance": [
+    {
+     "file": "04-loci/PLIN4.md",
+     "section": "5. Length data",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "label": "unknown",
+    "range": [
+     32,
+     36
+    ]
+   }
+  },
+  "normal_weights": {
+   "provenance": [
+    {
+     "note": "population frequencies unpublished",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "29": null,
+    "31": null
+   }
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 50
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:40693562",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 37
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "pmid:39492694"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "pmid:36151849",
+    "pmid:37145156",
+    "pmid:35499779",
+    "pmid:40693562",
+    "pmid:32451610",
+    "omim:601846",
+    "pmid:15236412",
+    "pmid:33811808"
+   ]
+  }
+ },
+ "model": {
+  "class": "vntr",
+  "engine_features": [
+   "reference_array_body",
+   "duplicate_unit_block_operator",
+   "protein_consequence"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "motif_len",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": 99
+  },
+  "pathogenic_motif_gene_orientation": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "AAAGGAACCATCCAGACCGGCGTGGACACCAGTAAGACTGTCCTAACAGGTACCAAGGACACCGTCTGTAGTGGGGTGACTGGTGCCATGAATGTGGCC"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "GGCCACATTCATGGCACCAGTCACCCCACTACAGACGGTGTCCTTGGTACCTGTTAGGACAGTCTTACTGGTGTCCACGCCGGTCTGGATGGTTCCTTT"
+   ]
+  },
+  "ref_copies": {
+   "provenance": [
+    {
+     "note": "29 full 99-bp units",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr19;start=4510727;end=4513659"
+    }
+   ],
+   "reason": "STRchive ref_copies 31 likely follows the 31-unit literature allele (inferred); GRCh38/GRCh37 sequence has 29 full units (29.6 copies by length); CHM13 has 31",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "ref_copies",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+    },
+    "value": 31.0
+   },
+   "value": 29
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "TGGTGTCCACGCCGGTCTGGATGGTTCCTTTGGCCACATTCATGGCACCAGTCACCCCACTACAGACGGTGTCCTTGGTACCTGTTAGGACAGTCTTAC"
+   ]
+  },
+  "structure": {
+   "provenance": [
+    {
+     "note": "from GRCh38 and CHM13 sequence alignment",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "body": "reference_array (U5..U27)",
+    "prefix": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "prefix_partial_bp": 51,
+    "suffix": [
+     "U28",
+     "U29"
+    ],
+    "suffix_partial_bp": 10,
+    "t2t_vs_hg38": "198-bp insertion at gene-orientation offset 1934 (U19/U20 boundary; best match U21-22, 3 mm); reciprocal 99-bp indel pair at 2180/2197; ~15 SNVs; 2-bp indel pair 1742-1745"
+   }
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "file": "04-loci/PLIN4.md",
+     "section": "9. Draft locus pack",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "kind": "none",
+    "ponytail": "no Markov; upgrade when unit-resolved haplotypes exist",
+    "replacement": "duplicate_unit_block operator"
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "file": "04-loci/PLIN4.md",
+     "section": "3. Repeat structure",
+     "source": "tralala deep research"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "distinct_sequences": 28,
+    "extract": "U1..U29 from GRCh38 at load time, gene orientation, phase 51",
+    "hamming_to_representative": [
+     33,
+     28,
+     25,
+     27,
+     4,
+     0,
+     0,
+     11,
+     32,
+     21,
+     15,
+     29,
+     13,
+     29,
+     31,
+     16,
+     32,
+     29,
+     13,
+     31,
+     18,
+     24,
+     32,
+     30,
+     11,
+     29,
+     19,
+     33,
+     44
+    ],
+    "kind": "reference_derived",
+    "orientation": "gene",
+    "pairwise_hamming_max": 58,
+    "pairwise_hamming_median": 27,
+    "prefix_partial": "AGGGCCAAGGATGCCGTGTCCTCCGGGGTGGCCAGCGTGGTGGACGTGGCT",
+    "representative": "AAAGGAACCATCCAGACCGGCGTGGACACCAGTAAGACTGTCCTAACAGGTACCAAGGACACCGTCTGTAGTGGGGTGACTGGTGCCATGAATGTGGCC",
+    "unit_length": 99
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:40693562",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:39492694",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38406378",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "expected_shift_bp_per_unit": 99,
+     "id": "exon_pcr_gel",
+     "note": "expanded band ~1 kb larger; primers in supplement, not retrieved",
+     "src": "PMID:32451610"
+    },
+    {
+     "id": "ont_cdna_genomic",
+     "src": "PMID:32451610"
+    },
+    {
+     "id": "targeted_long_read",
+     "src": "PMID:40693562; PMID:39492694 (dmTGS)"
+    },
+    {
+     "id": "long_read_nmd_diagnostics",
+     "src": "PMID:38406378"
+    }
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:38168995",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:37501141",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:30352806",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:32451610",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "src": "PMID:38168995",
+     "tool": "TRGT"
+    },
+    {
+     "src": "PMID:37501141",
+     "tool": "vamos"
+    },
+    {
+     "src": "PMID:30352806",
+     "tool": "adVNTR"
+    },
+    {
+     "note": "no PLIN4-specific caller; exome high exon coverage is an indirect clue"
+    }
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "This is an expanded variable number tandem repeat (VNTR) in the PLIN4 gene, located in exon 3. This repeat consists of a 99 bp motif which encodes 33 amino-acids within the perilipin-4 protein [@pmid:32451610]. Expansions of this 99 bp motif lead to insertion of multiple imperfect 33\u2013amino acid repeats. These repetitive sequences are thought to contribute to abnormal protein aggregation and dysregulated autophagy seen in affected muscle tissue [@omim:601846]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": "Short-read sequencing and exome sequencing are reported to not reliably detect this repeat. Long-range PCR is used for detection, while long-read sequencing is used to fully resolve size and structure [@pmid:32451610; @pmid:33811808]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MRUPAV_PLIN4"
+   },
+   "value": [
+    "anticipation",
+    "length_affects_onset"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 29,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 29,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 31,
+   "normal": true,
+   "note": "unit order differs from hg38"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "MRUPAV_PLIN4",
+ "unmapped": {},
+ "unverified": [
+  "Yang 2022, Wang 2022, Maggi 2023 read by title only",
+  "STRchive ref_copies 31 rationale (inferred)",
+  "CHM13 vs GRCh38 alignment events (inferred)"
+ ]
+}

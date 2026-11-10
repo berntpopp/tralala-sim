@@ -1,0 +1,3250 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK564656",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK564656/",
+   "title": "RFC1 CANVAS\u00a0/ Spectrum Disorder",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-019-0372-4",
+   "id": "pmid:30926972",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30926972",
+   "title": "Biallelic expansion of an intronic repeat in RFC1 is a common cause of late-onset ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.adn2321",
+   "id": "pmid:39231235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39231235",
+   "title": "AAGGG repeat expansions trigger",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa203",
+   "id": "pmid:32851396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32851396",
+   "title": "A M\u0101ori specific RFC1 pathogenic repeat configuration in CANVAS, likely due to a founder allele.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurol.2024.03.006",
+   "id": "pmid:38627134",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38627134",
+   "title": "RFC1: Motifs and phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad240",
+   "id": "pmid:37450567",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37450567",
+   "title": "Normal and pathogenic variation of RFC1 repeat expansions: implications for clinical diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2024-abn.259",
+   "id": "doi:10.1136/jnnp-2024-ABN.259",
+   "link": "https://doi.org/g8rxvt",
+   "title": "RFC1 CANVAS: genotype phenotype correlations",
+   "type": "paper-conference"
+  },
+  {
+   "doi": "10.1038/s41531-025-00868-6",
+   "id": "pmid:39833204",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39833204",
+   "title": "Long-read sequencing revealed complex biallelic pentanucleotide repeat expansions in RFC1-related Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1183/23120541.00584-2024",
+   "id": "pmid:39811557",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39811557",
+   "title": "Repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.78226",
+   "id": "pmid:41964406",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41964406",
+   "title": "Homozygous RFC1 AAGGG Repeat Expansions Are Common in Idiopathic Peripheral Neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70428",
+   "id": "pmid:42473260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42473260",
+   "title": "DNA Repair Pathway Variants Are Enriched in Individuals with Biallelic AAGGG CANVAS and RFC1-Related Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01735-5",
+   "id": "pmid:39230846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39230846",
+   "title": "Pseudodominance in RFC1-Spectrum Disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2019.05.016",
+   "id": "pmid:31230722",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31230722",
+   "title": "Bioinformatics-Based Identification of Expanded Repeats: A Non-reference Intronic Pentamer Expansion in RFC1 Causes CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/pn-2023-003938",
+   "id": "pmid:39349043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39349043",
+   "title": "Repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70462",
+   "id": "pmid:42402724",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42402724",
+   "title": "Bi- and Mono-Allelic RFC1 Expansion in a North American Cohort With Idiopathic Axonal Neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.70095",
+   "id": "pmid:41177915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41177915",
+   "title": "Biallelic RFC1 Expansions Are a Rare Cause of Early-Onset and Familial Parkinson's Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biom13101546",
+   "id": "pmid:37892228",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37892228",
+   "title": "Optical Genome Mapping Enables Detection and Accurate Sizing of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-026-01509-3",
+   "id": "pmid:42716992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42716992",
+   "title": "Non-coding repeat expansions within NOTCH2NLC and RFC1 genes contribute to unsolved inherited peripheral neuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200424",
+   "id": "pmid:42699715",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42699715",
+   "title": "Characteristics of a Cohort of Individuals With SCA27B Associated With Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/advs.77475",
+   "id": "pmid:42667167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42667167",
+   "title": "Optimized Cas9-Enriched Nanopore Sequencing and Analysis Workflow for Clinical Diagnosis of Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.70155",
+   "id": "pmid:42584421",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42584421",
+   "title": "RFC1 Repeat Expansions in Chronic Idiopathic Axonal Polyneuropathy: Prevalence, Phenotype, and Diagnostic Implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02041-y",
+   "id": "pmid:42371259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42371259",
+   "title": "Phenotype and Genetics of Spinocerebellar Ataxia Type 27B: Novel Movement-disorder Features, Cognitive Impairment, and Repeat Expansion Findings.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13867-1",
+   "id": "pmid:42178418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42178418",
+   "title": "Frequency and phenotype of GAA-FGF14 disease in bilateral vestibulopathy syndromes: insights from repeat expansion carriers, including a case of co-occurrence with RFC1-related CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02003-4",
+   "id": "pmid:42096001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42096001",
+   "title": "Identification of FGF14 GAA Expansions in Polish Patients with Undiagnosed Cerebellar Ataxia - A Preliminary Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.04.30.26352103",
+   "id": "pmid:42094143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42094143",
+   "title": "Genome-wide detection and clinical prioritization of tandem repeat outliers using long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcag092",
+   "id": "pmid:42038259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42038259",
+   "title": "Detection of short tandem repeat expansions on a targeted neurological gene panel using STRipy improves the diagnostic rate for ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13751-y",
+   "id": "pmid:41840142",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41840142",
+   "title": "Targeted neurological screening for RFC1-related disease in unexplained chronic cough.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.anl.2026.02.002",
+   "id": "pmid:41780084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41780084",
+   "title": "Vestibular assessment in definite cerebellar Ataxia, Neuropathy, Vestibular Areflexia Syndrome (CANVAS): A case of siblings study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13678-4",
+   "id": "pmid:41689662",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41689662",
+   "title": "Oculomotor abnormalities in patients with cerebellar ataxia, neuropathy, vestibular areflexia syndrome (CANVAS) reflect midline cerebellar impairment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkag051",
+   "id": "pmid:41614301",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41614301",
+   "title": "Pentanucleotide guanine-rich WGGGW repeats, including CANVAS AGGGA repeats, form a variety of noncanonical structures.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4168/aair.2026.18.1.55",
+   "id": "pmid:41592538",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41592538",
+   "title": "RFC1 Repeat Expansion in Chronic Cough: Findings From the Korean Chronic Cough Registry.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1183/23120541.00840-2025",
+   "id": "pmid:41532091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41532091",
+   "title": "Efficacy of morphine on cough in patients with repeat expansions of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf482",
+   "id": "pmid:41426430",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41426430",
+   "title": "The role of disease-associated short tandem repeats in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf456",
+   "id": "pmid:41327893",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41327893",
+   "title": "Long-read sequencing identifies FGF14 repeat expansions in Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf434",
+   "id": "pmid:41322202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41322202",
+   "title": "Nerve ultrasound, neuronopathy and cough predict sensory neuropathy patients with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.10.07.678589",
+   "id": "pmid:41278766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41278766",
+   "title": "Long-read sequencing reveals extensive",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/s-0045-1811723",
+   "id": "pmid:41145152",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41145152",
+   "title": "Comprehensive phenotyping of RFC1-related disorder: integrating electrophysiological, brain imaging, and otoneurological data in deep phenotyping.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01921-z",
+   "id": "pmid:41118032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41118032",
+   "title": "First Report of Co-Occurring FGF14 (SCA27B) and RFC1 (CANVAS) Repeat Expansions in Two of Three Siblings with Late-Onset Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.70070",
+   "id": "pmid:41084404",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41084404",
+   "title": "Pseudodominant Inheritance of Biallelic RFC1 Expansions-Revisiting the 3p22-p24 HSN1B Locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13433-1",
+   "id": "pmid:41055766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41055766",
+   "title": "Video head impulse test differentiates RFC1-CANVAS, FGF14-SCA27B, and idiopathic late-onset cerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf318",
+   "id": "pmid:40898875",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40898875",
+   "title": "Repeat-associated ataxias in a German patient cohort analysed by targeted parallel long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.08.14.25333596",
+   "id": "pmid:40894141",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40894141",
+   "title": "Long-read sequencing identifies",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13353-025-01000-3",
+   "id": "pmid:40802152",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40802152",
+   "title": "Prevalence of intronic repeat expansions in the RFC1 gene in Polish patients with cerebellar syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1606305",
+   "id": "pmid:40765612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40765612",
+   "title": "Non-coding repeat analyses in patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13234-6",
+   "id": "pmid:40637932",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40637932",
+   "title": "Late-onset cerebellar ataxia in three European patients with repeat expansions in RFC1 and FGF14: a case series.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-025-60775-5",
+   "id": "pmid:40595562",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40595562",
+   "title": "RFC1 regulates the expansion of neural progenitors in the developing zebrafish cerebellum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-025-06096-5",
+   "id": "pmid:40594369",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40594369",
+   "title": "Feasibility of long-read sequencing to identify molecular alterations in an Indonesian cohort of locally advanced to advanced nasopharyngeal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01867-2",
+   "id": "pmid:40481300",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40481300",
+   "title": "Comprehensive Characterisation of the RFC1 Repeat in an Australian Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13150-9",
+   "id": "pmid:40461673",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40461673",
+   "title": "Impact of the intronic RFC1 expansion size in CANVAS phenotype: an oculomotor study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2025.101462",
+   "id": "pmid:40417743",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40417743",
+   "title": "A genome-wide approach for the discovery of novel repeat expansion disorders in the Undiagnosed Diseases Network cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.04.18.25325809",
+   "id": "pmid:40313272",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40313272",
+   "title": "Heterozygous and Homozygous",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2025.105715",
+   "id": "pmid:40273470",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40273470",
+   "title": "The genetic landscape of sporadic adult-onset degenerative ataxia: a multi-modal genetic study of 377 consecutive patients from the longitudinal multi-centre SPORTAX cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clinph.2025.03.036",
+   "id": "pmid:40221271",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40221271",
+   "title": "Response to the letter to the editor submitted by Dr. Berciano regarding the article entitled: \"Spectrum disorder of RFC1 expansions/CANVAS: Clinical and electrophysiological characterization of a group of 31 patients.\" https://doi.org/10.1016/j.clinph.2024.12.007.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.70020",
+   "id": "pmid:40211677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40211677",
+   "title": "Genetic and Clinical Features of 10 Families With Hereditary Sensory Neuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clinph.2025.03.037",
+   "id": "pmid:40204545",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40204545",
+   "title": "Comment on \"Spectrum disorder of RFC1 expansions/CANVAS: Clinical and electrophysiological characterization of a group of 31 patients\".",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26062725",
+   "id": "pmid:40141365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40141365",
+   "title": "ONT in Clinical Diagnostics of Repeat Expansion Disorders: Detection and Reporting Challenges.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.279491.124",
+   "id": "pmid:40113266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40113266",
+   "title": "Optical genome mapping enables accurate testing of large repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70008",
+   "id": "pmid:40007153",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40007153",
+   "title": "Targeted Long-Read Sequencing as a Single Assay Improves the Diagnosis of Spastic-Ataxia Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12772-9",
+   "id": "pmid:39812846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39812846",
+   "title": "Diagnosis of hereditary ataxias: a real-world single center experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clinph.2024.12.007",
+   "id": "pmid:39721397",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39721397",
+   "title": "Spectrum disorder of RFC1 expansions/CANVAS: Clinical and electrophysiological characterization of a group of 31 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.123309",
+   "id": "pmid:39571249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39571249",
+   "title": "Screening for SCA27B, CANVAS and other repeat expansion disorders in Greek patients with late-onset cerebellar ataxia suggests a need to update current diagnostic algorithms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-024-78947-6",
+   "id": "pmid:39543176",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39543176",
+   "title": "Elucidating the pathobiology of Cerebellar Ataxia with Neuropathy and Vestibular Areflexia Syndrome (CANVAS) with its expanded RNA structure formation and proteinopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200166",
+   "id": "pmid:39507594",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39507594",
+   "title": "Early Peripheral Nerve Involvement at the Time of Coughing in Patients With",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2024.1409366",
+   "id": "pmid:39416949",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39416949",
+   "title": "Case report: Neuroacanthocytosis associated with novel variants in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.279351.124",
+   "id": "pmid:39406499",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39406499",
+   "title": "Characterizing tandem repeat complexities across long-read sequencing platforms with TREAT and",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-024-03782-1",
+   "id": "pmid:39342186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39342186",
+   "title": "Cerebellar ataxia, neuropathy and vestibular areflexia syndrome (CANVAS): a family with five affected sibs from Turkey.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.28257",
+   "id": "pmid:39286915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39286915",
+   "title": "Electrophysiological features of the peripheral neuropathy in patients with pathologic biallelic RFC1 repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.12655",
+   "id": "pmid:39219417",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39219417",
+   "title": "Nerve ultrasound in CANVAS-spectrum disease: Reduced nerve size distinguishes genetically confirmed CANVAS from other axonal polyneuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16441",
+   "id": "pmid:39152783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39152783",
+   "title": "Genetic profiles of multiple system atrophy revealed by exome sequencing, long-read sequencing and spinocerebellar ataxia repeat expansion analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1183/23120541.00024-2024",
+   "id": "pmid:39076534",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39076534",
+   "title": "Cerebellar ataxia, neuropathy and vestibular areflexia syndrome: a neurogenic cough prototype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae163",
+   "id": "pmid:38978724",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38978724",
+   "title": "Pathologic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12519-6",
+   "id": "pmid:38916676",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38916676",
+   "title": "Analysis and occurrence of biallelic pathogenic repeat expansions in RFC1 in a German cohort of patients with a main clinical phenotype of motor neuron disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41531-024-00723-0",
+   "id": "pmid:38789445",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38789445",
+   "title": "Profiling complex repeat expansions in RFC1 in Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.122990",
+   "id": "pmid:38579416",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38579416",
+   "title": "Bilateral vestibulopathy as the initial presentation of CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.14020",
+   "id": "pmid:38487929",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38487929",
+   "title": "RFC1 and FGF14 Repeat Expansions in Serbian Patients with Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jbc.2024.107138",
+   "id": "pmid:38447794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38447794",
+   "title": "Structural polymorphism of the nucleic acids in pentanucleotide repeats associated with the neurological disorder CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkae124",
+   "id": "pmid:38381906",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38381906",
+   "title": "Pathogenic CANVAS (AAGGG)n repeats stall DNA replication due to the formation of alternative DNA structures.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12229-z",
+   "id": "pmid:38381176",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38381176",
+   "title": "RFC1 repeat expansions in downbeat nystagmus syndromes: frequency and phenotypic profile.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01666-1",
+   "id": "pmid:38324175",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38324175",
+   "title": "Comprehensive Analysis of a Japanese Pedigree with Biallelic ACAGG Expansions in RFC1 Manifesting Motor Neuronopathy with Painful Muscle Cramps.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10067-024-06892-w",
+   "id": "pmid:38311638",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38311638",
+   "title": "The impact of folate pathway variants on the outcome of methotrexate therapy in rheumatoid arthritis patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/rlu.0000000000005047",
+   "id": "pmid:38306376",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38306376",
+   "title": "Cerebellar Ataxia With Neuropathy and Vestibular Areflexia Syndrome Due to Replication Factor C Subunit 1 Gene Repeat Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkae032",
+   "id": "pmid:38266156",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38266156",
+   "title": "Structural investigation of pathogenic RFC1 AAGGG pentanucleotide repeats reveals a role of G-quadruplex in dysregulated gene expression in CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad436",
+   "id": "pmid:38193360",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38193360",
+   "title": "Role of the repeat expansion size in predicting age of onset and severity in RFC1 disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.12.13.571345",
+   "id": "pmid:38168171",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38168171",
+   "title": "AAGGG repeat expansions trigger RFC1-independent synaptic dysregulation in human CANVAS Neurons.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2023.105961",
+   "id": "pmid:38145611",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38145611",
+   "title": "Unraveling the genetic landscape of undiagnosed cerebellar ataxia in Brazilian patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26848",
+   "id": "pmid:38062616",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38062616",
+   "title": "RNA Foci in Two bi-Allelic RFC1 Expansion Carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29680",
+   "id": "pmid:38054570",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38054570",
+   "title": "Serum Neurofilament Light Chain in Replication Factor Complex Subunit 1 CANVAS and Disease Spectrum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-023-00736-6",
+   "id": "pmid:37917284",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37917284",
+   "title": "Investigation of RFC1 tandem nucleotide repeat locus in diverse neurodegenerative outcomes in an Indian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-023-45011-8",
+   "id": "pmid:37853169",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37853169",
+   "title": "CANVAS-related RFC1 mutations in patients with immune-mediated neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.63419",
+   "id": "pmid:37747091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37747091",
+   "title": "Pseudo-eye-of-the-tiger sign in cerebellar ataxia with neuropathy and vestibular areflexia syndrome (CANVAS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jbc.2023.105202",
+   "id": "pmid:37660923",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37660923",
+   "title": "Pathogenic CANVAS-causing but not nonpathogenic RFC1 DNA/RNA repeat motifs form quadruplex or triplex structures.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16039",
+   "id": "pmid:37578187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37578187",
+   "title": "Frequency and phenotypic spectrum of spinocerebellar ataxia 27B and other genetic ataxias in a Spanish cohort of late-onset cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.07.25.550509",
+   "id": "pmid:37546920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37546920",
+   "title": "Pathogenic CANVAS (AAGGG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.13730",
+   "id": "pmid:37476326",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37476326",
+   "title": "Lower Facial Dystonia: An Unexpected Presentation Associated with Pathogenic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000207553",
+   "id": "pmid:37460231",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37460231",
+   "title": "Frequency and Phenotype of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2023-331381",
+   "id": "pmid:37414537",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37414537",
+   "title": "Can CANVAS due to",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2023-331490",
+   "id": "pmid:37399286",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37399286",
+   "title": "Intronic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2023.103047",
+   "id": "pmid:36805468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36805468",
+   "title": "Generation and heterozygous repair of human iPSC lines from three individuals with cerebellar ataxia, neuropathy and vestibular areflexia syndrome (CANVAS) carrying biallelic AAGGG expansions in RFC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2023.120565",
+   "id": "pmid:36753892",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36753892",
+   "title": "RFC1 repeat expansions and cerebellar ataxia, neuropathy and vestibular areflexia syndrome: Experience and perspectives from a neuromuscular disorders unit.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15717",
+   "id": "pmid:36705320",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36705320",
+   "title": "Association of biallelic RFC1 expansion with early-onset Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000682",
+   "id": "pmid:36381255",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36381255",
+   "title": "Cognitive Impairment in a Complex Family With AAGGG and ACAGG Repeat Expansions in RFC1 Detected by ExpansionHunter Denovo.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000201486",
+   "id": "pmid:36289003",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36289003",
+   "title": "Truncating Variants in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.14249",
+   "id": "pmid:36250766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36250766",
+   "title": "New Cerebellar Ataxia, Neuropathy, Vestibular Areflexia Syndrome cases are caused by the presence of a nonsense variant in compound heterozygosity with the pathogenic repeat expansion in the RFC1 gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awac377",
+   "id": "pmid:36227727",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36227727",
+   "title": "Parallel in-depth analysis of repeat expansions in ataxia patients by long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13760-022-02116-7",
+   "id": "pmid:36214978",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36214978",
+   "title": "The first two-year follow-up in a patient with isolated sensory neuronopathy due to biallelic expansion in RFC1 gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.12515",
+   "id": "pmid:36177974",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36177974",
+   "title": "Severe distinct dysautonomia in RFC1-related disease associated with Parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2022.08.034",
+   "id": "pmid:36088850",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36088850",
+   "title": "Cognitive impairment is not uncommon in patients with biallelic RFC1 AAGGG repeat expansion, but the expansion is rare in patients with cognitive disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2022.986504",
+   "id": "pmid:36061987",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36061987",
+   "title": "Multi-type",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200016",
+   "id": "pmid:36046423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36046423",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2022.952493",
+   "id": "pmid:36034314",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36034314",
+   "title": "Genetic and clinical features of cerebellar ataxia with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biomedicines10071546",
+   "id": "pmid:35884855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35884855",
+   "title": "Comprehensive Genetic Analyses of Inherited Peripheral Neuropathies in Japan: Making Early Diagnosis Possible.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awac280",
+   "id": "pmid:35883251",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35883251",
+   "title": "RFC1 nonsense and frameshift variants cause CANVAS: clues for an unsolved pathophysiology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-022-11275-9",
+   "id": "pmid:35864213",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35864213",
+   "title": "Prevalence of intronic repeat expansions in RFC1 in Dutch patients with CANVAS and adult-onset ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-022-11192-x",
+   "id": "pmid:35633373",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35633373",
+   "title": "Screening for RFC-1 pathological expansion in late-onset ataxias: a contribution to the differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06137-1",
+   "id": "pmid:35585435",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35585435",
+   "title": "Beyond canvas: behavioral onset of rfc1-expansion disease in an Italian family-causal or casual?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/brb3.2546",
+   "id": "pmid:35502508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35502508",
+   "title": "Head impulse testing in bilateral vestibulopathy in patients with genetically defined CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab363",
+   "id": "pmid:35355059",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35355059",
+   "title": "Repeat conformation heterogeneity in cerebellar ataxia, neuropathy, vestibular areflexia syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.21117",
+   "id": "pmid:35306791",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35306791",
+   "title": "Expanding the Clinical Spectrum of RFC1 Gene Mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15310",
+   "id": "pmid:35253317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35253317",
+   "title": "RFC1 repeat expansions: A recurrent cause of sensory and autonomic neuropathy with cough and ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/medgen-2021-2098",
+   "id": "pmid:38835435",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38835435",
+   "title": "Cerebellar ataxia, neuropathy and vestibular areflexia syndrome (CANVAS): from clinical diagnosis towards genetic testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41531-021-00275-7",
+   "id": "pmid:35013364",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35013364",
+   "title": "Biallelic expansion in RFC1 as a rare cause of Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clinph.2021.11.005",
+   "id": "pmid:34968871",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34968871",
+   "title": "Cramp-fasciculation syndrome phenotype of cerebellar ataxia with neuropathy and vestibular areflexia syndrome (CANVAS) due to RFC1 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab449",
+   "id": "pmid:34927205",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34927205",
+   "title": "Motor neuron pathology in CANVAS due to RFC1 expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2021.118061",
+   "id": "pmid:34537679",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34537679",
+   "title": "Investigating RFC1 expansions in sporadic amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13760-021-01721-2",
+   "id": "pmid:34101140",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34101140",
+   "title": "Cerebellar ataxia, neuropathy and vestibular areflexia syndrome (canvas): an important cause of late-onset ataxia with unique clinical features.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab072",
+   "id": "pmid:33969391",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33969391",
+   "title": "RFC1 expansions are a common cause of idiopathic sensory neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/01945998211008398",
+   "id": "pmid:33940977",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33940977",
+   "title": "CANVAS: A New Genetic Entity in the Otorhinolaryngologist's Differential Diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-021-10552-3",
+   "id": "pmid:33884451",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33884451",
+   "title": "RFC1 AAGGG repeat expansion masquerading as Chronic Idiopathic Axonal Polyneuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/life11030205",
+   "id": "pmid:33807868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33807868",
+   "title": "Whole-Genome Sequencing in Diagnostics of Selected Slovenian Undiagnosed Patients with Rare Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.13960",
+   "id": "pmid:33745133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33745133",
+   "title": "Biallelic RFC1 pentanucleotide repeat expansions in Greek patients with late-onset ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-021-10499-5",
+   "id": "pmid:33666721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33666721",
+   "title": "Biallelic RFC1-expansion in a French multicentric sporadic ataxia cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000011528",
+   "id": "pmid:33495376",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33495376",
+   "title": "Natural History, Phenotypic Spectrum, and Discriminative Features of Multisystemic RFC1 Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-020-04895-4",
+   "id": "pmid:33188504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33188504",
+   "title": "Spasmodic cough preceding CANVAS phenotype in a family with biallelic repeat expansions in RFC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa263",
+   "id": "pmid:33103729",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33103729",
+   "title": "A novel RFC1 repeat motif (ACAGG) in two Asia-Pacific CANVAS families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28279",
+   "id": "pmid:33068477",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33068477",
+   "title": "Dopa-Responsive Parkinsonism in a Patient With Homozygous RFC1 Expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28286",
+   "id": "pmid:33068476",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33068476",
+   "title": "Dopa-Responsive Parkinsonism in a Patient With Homozygous RFC1 Expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa244",
+   "id": "pmid:32949124",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32949124",
+   "title": "RFC1 expansions can mimic hereditary sensory neuropathy with cough and Sj\u00f6gren syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25902",
+   "id": "pmid:32939785",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32939785",
+   "title": "Biallelic Intronic AAGGG Expansion of RFC1 is Related to Multiple System Atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-020-10183-0",
+   "id": "pmid:32910249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32910249",
+   "title": "CANVAS: a late onset ataxia due to biallelic intronic AAGGG expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000010744",
+   "id": "pmid:32873692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32873692",
+   "title": "Clinical spectrum of the pentanucleotide repeat expansion in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2020-323998",
+   "id": "pmid:32732387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32732387",
+   "title": "Diagnostic yield of testing for",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-020-0807-x",
+   "id": "pmid:32694621",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32694621",
+   "title": "RFC1 repeat expansion in Japanese patients with late-onset cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2020.117018",
+   "id": "pmid:32682126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32682126",
+   "title": "False-positive anti-neuronal nuclear antibody type 1 in a patient with RFC1 repeat expansion: Preventing \"phenotype creep\" in autoimmune neurology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000440",
+   "id": "pmid:32582864",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32582864",
+   "title": "Prevalence of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2020.02.017",
+   "id": "pmid:32151945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32151945",
+   "title": "No biallelic intronic AAGGG repeat expansion in RFC1 was found in patients with late-onset ataxia and MSA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-020-0733-y",
+   "id": "pmid:32066831",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32066831",
+   "title": "Long-read sequencing identifies the pathogenic nucleotide repeat expansion in RFC1 in a Japanese case of CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awz418",
+   "id": "pmid:32040566",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32040566",
+   "title": "Cerebellar ataxia, neuropathy, vestibular areflexia syndrome due to RFC1 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2019.01219",
+   "id": "pmid:31824583",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31824583",
+   "title": "Investigation of the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/metabo9120298",
+   "id": "pmid:31817852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31817852",
+   "title": "Plasma Homocysteine and Polymorphisms of Genes Involved in Folate Metabolism Correlate with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms20153754",
+   "id": "pmid:31370354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31370354",
+   "title": "Association of Polymorphisms in Genes Involved in One-Carbon Metabolism with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-015-3856-z",
+   "id": "pmid:25648260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25648260",
+   "title": "Multifactor dimensionality reduction analysis to elucidate the cross-talk between one-carbon and xenobiotic metabolic pathways in multi-disease models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/fpc.0000000000000069",
+   "id": "pmid:25007187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25007187",
+   "title": "Genetic polymorphisms in candidate genes predict increased toxicity with methotrexate therapy in Lebanese children with acute lymphoblastic leukemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2014.03.044",
+   "id": "pmid:24686188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24686188",
+   "title": "Association of seven functional polymorphisms of one-carbon metabolic pathway with total plasma homocysteine levels and susceptibility to Parkinson's disease among South Indians.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mc.21830",
+   "id": "pmid:22086855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22086855",
+   "title": "Association of aberrations in one-carbon metabolism with molecular phenotype and grade of breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/art.20460",
+   "id": "pmid:15457444",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15457444",
+   "title": "Polyglutamation of methotrexate with common polymorphisms in reduced folate carrier, aminoimidazole carboxamide ribonucleotide transformylase, and thymidylate synthase are associated with methotrexate effects in rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1128/mcb.23.4.1349-1357.2003",
+   "id": "pmid:12556494",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12556494",
+   "title": "Replication and expansion of trinucleotide repeats in yeast.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 39348479,
+   "path": "coordinates.*.end",
+   "reason": "exactly the 11 whole reference units",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "39348483 (hg38), +AAAA"
+    },
+    {
+     "source": "ExpansionHunter/TRGT",
+     "value": 39348479
+    },
+    {
+     "source": "STRipy",
+     "value": "39348485 (+AAAAAG)"
+    }
+   ]
+  },
+  {
+   "chosen": 250,
+   "path": "length_model.pathogenic_min",
+   "reason": "GeneReviews newest and expert-curated; 400 kept as alt_threshold",
+   "values": [
+    {
+     "source": "GeneReviews NBK564656 (2026-09)",
+     "value": 250
+    },
+    {
+     "source": "STRchive",
+     "value": 400
+    },
+    {
+     "source": "STRipy",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "chosen": "class-based (AAAGG_exp size-dependent)",
+   "path": "length_model.intermediate",
+   "reason": "significance is motif-driven",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": [
+      11,
+      200
+     ]
+    },
+    {
+     "source": "GeneReviews",
+     "value": "AAAGG 30-110 benign; >600 can be pathogenic"
+    },
+    {
+     "source": "STRipy",
+     "value": null
+    }
+   ]
+  },
+  {
+   "chosen": "lognormal p05 30 / p95 1000",
+   "path": "motifs.allele_classes.AAAGG_exp.length",
+   "reason": "unresolved; spans sources",
+   "values": [
+    {
+     "source": "STRipy citing Cortese 2019",
+     "value": "400-1000 in controls"
+    },
+    {
+     "source": "GeneReviews",
+     "value": "usually 30-110"
+    },
+    {
+     "source": "STRchive details",
+     "value": "controls ~100-380, patients >=600"
+    }
+   ]
+  },
+  {
+   "chosen": "report both",
+   "path": "length_model.carrier_frequency_AAGGG",
+   "reason": "8% may be inflated by short-read false positives (inferred)",
+   "values": [
+    {
+     "source": "Ibanez 2024 PMID:39354197 (short reads)",
+     "value": "8% N-EUR, 5.3% AMR, 4.7% EAS, 2.9% SAS, 0.7% AFR"
+    },
+    {
+     "source": "STRchive",
+     "value": "0.7-4% EUR, 2.24% Han"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "flanks": {
+   "provenance": [
+    {
+     "note": "80 bp each side; identical in hg19/hs1",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=39348344;end=39348559"
+    }
+   ],
+   "value": {
+    "caveat": "A-rich sequence continues past both ends; callers disagree by 4-6 bp; unique anchors >=~10 bp out; Alu multi-mapping (inferred)",
+    "identical_across_builds": true,
+    "left_80": "CCTGGGAGGCAGAGGTTGCAGTGAGCCGAGATTGCGCCACTGCACTCCAGTCTGGGCAACAGAGCAAGACTCTGTTTCAA",
+    "orientation": "reference",
+    "right_80": "AAAAAGCATGTTCTAAAGAGAATAGCAACGGTGTAGCTGGAGTATCACTTGATAAAGAGATTATGGGATTATACAGGCAA"
+   }
+  },
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(AAAAG)11 exactly",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=39350044;end=39350099"
+    },
+    {
+     "note": "chr4:39350044-39350099",
+     "source": "ExpansionHunter variant_catalog"
+    }
+   ],
+   "reason": "STRchive end 39350103 includes trailing AAAA (59 bp); EH/TRGT interval holds exactly the 11 whole reference units. Start unchanged.",
+   "replaces": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39350103,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     }
+    ],
+    "start0": 39350044
+   },
+   "value": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39350099,
+    "length_bp": 55,
+    "start0": 39350044
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(AAAAG)11 exactly",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=39348424;end=39348479"
+    },
+    {
+     "note": "chr4:39348424-39348479",
+     "source": "ExpansionHunter variant_catalog"
+    }
+   ],
+   "reason": "STRchive end 39348483 includes trailing AAAA (59 bp); EH/TRGT interval holds exactly the 11 whole reference units. Start unchanged.",
+   "replaces": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39348483,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     }
+    ],
+    "start0": 39348424
+   },
+   "value": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39348479,
+    "length_bp": 55,
+    "start0": 39348424
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(AAAAG)11 exactly",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=39318077;end=39318132"
+    },
+    {
+     "note": "CHM13 end = STRchive start + 55, verified by sequence",
+     "source": "inferred"
+    }
+   ],
+   "reason": "STRchive end 39318136 includes trailing AAAA (59 bp); EH/TRGT interval holds exactly the 11 whole reference units. Start unchanged.",
+   "replaces": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39318136,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/CANVAS_RFC1"
+     }
+    ],
+    "start0": 39318077
+   },
+   "value": {
+    "chrom": "chr4",
+    "convention": "0-based half-open",
+    "end": 39318132,
+    "length_bp": 55,
+    "start0": 39318077
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Cerebellar Ataxia GCEP",
+   "Date": "10/09/2024",
+   "Description": "https://search.clinicalgenome.org/CCID:008456",
+   "Disease_ID": "CANVAS",
+   "Gene": "RFC1",
+   "Inheritance": "AR",
+   "Locus_ID": "CANVAS_RFC1",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP10",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": null,
+   "publication_interval_years": null,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 2,
+    "Genetic Evidence": 12
+   },
+   "total_score": 14
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Typical: 36-52; Range: 19-76 [@genereviews:NBK564656]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 76.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 19.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen_validity": {
+   "provenance": [
+    {
+     "id": "CGGV:assertion_ca97da22-8a5e-47d8-837c-46433ee398a9-2024-10-09T160000.000Z",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": {
+    "assertion": "CGGV:assertion_ca97da22-8a5e-47d8-837c-46433ee398a9-2024-10-09T160000.000Z",
+    "classification": "Definitive",
+    "date": "2024-10-09",
+    "gcep": "Cerebellar Ataxia GCEP",
+    "moi": "AR"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Cerebellar ataxia, neuropathy, and vestibular areflexia syndrome"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Sensory disturbances, imbalance, oscillopsia, chronic dry cough, dysarthria and dysphagia [@pmid:38876750]; Late-onset ataxia, sensory neuropathy, vestibular areflexia syndrome [@pmid:39349043; @pmid:42402724]. This expansion has been implicated in the genetic etiology of Parkinson's disease [@pmid:41177915]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "CANVAS"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "ataxia",
+    "phenotypic_spectrum"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "17937"
+   ]
+  },
+  "gencc_validity": {
+   "provenance": [
+    {
+     "id": "HGNC:9969",
+     "note": "added by overlay agent 2026-11-10; GenCC release 2026-11-08, CC0-1.0",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "conflict": false,
+    "diseases": [
+     {
+      "min": "Supportive",
+      "moi": "AR",
+      "mondo": "MONDO:0044720",
+      "n_submitters": 4,
+      "strongest": "Definitive",
+      "submitters": [
+       "ClinGen",
+       "Labcorp",
+       "Orphanet",
+       "PanelApp Australia"
+      ]
+     },
+     {
+      "moi": "AR",
+      "mondo": "MONDO:0013809",
+      "n_submitters": 1,
+      "strongest": "Moderate",
+      "submitters": [
+       "Ambry Genetics"
+      ]
+     }
+    ],
+    "n_submitters": 5,
+    "release": "2026-11-08",
+    "strongest": "Definitive"
+   }
+  },
+  "genotype_rule": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    }
+   ],
+   "value": {
+    "carrier": "one pathogenic + one benign",
+    "disease_label": "both alleles in [AAGGG_exp, ACAGG_exp, AGGGC_exp, maori_complex, AAAGG_exp>=600]"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "HP:0000364 Hearing abnormality",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000639 Nystagmus",
+    "HP:0000640 Gaze-evoked nystagmus",
+    "HP:0000648 Optic atrophy",
+    "HP:0000750 Delayed speech and language development",
+    "HP:0001151 Impaired horizontal smooth pursuit",
+    "HP:0001152 Saccadic smooth pursuit interruptions",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001284 Areflexia",
+    "HP:0001310 Dysmetria",
+    "HP:0002066 Gait ataxia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002075 Dysdiadochokinesis",
+    "HP:0002080 Intention tremor",
+    "HP:0002172 Postural instability",
+    "HP:0002403 Positive Romberg sign",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002494 Abnormal rapid eye movement sleep",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0002828 Multiple joint contractures",
+    "HP:0003438 Absent Achilles reflex",
+    "HP:0003447 Axonal loss",
+    "HP:0003487 Babinski sign",
+    "HP:0006855 Cerebellar vermis atrophy",
+    "HP:0007108 Demyelinating peripheral neuropathy",
+    "HP:0007141 Sensorimotor neuropathy",
+    "HP:0007230 Decreased distal sensory nerve action potential",
+    "HP:0007328 Impaired pain sensation",
+    "HP:0008568 Vestibular areflexia",
+    "HP:0009830 Peripheral neuropathy",
+    "HP:0010545 Downbeat nystagmus",
+    "HP:0012332 Abnormal autonomic nervous system physiology",
+    "HP:0012735 Cough"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK564656",
+     "note": "0004/0005/0032",
+     "source": "GeneReviews"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "CRB196"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "LoF; exact mechanism unknown [@pmid:38467784]. Simple LoF is contested as RFC1 mRNA, protein, and splicing are normal in biallelic-expansion patient tissue and iPSC-derived neurons [@pmid:30926972; @pmid:39231235]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "482853"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "id": "MONDO:0044720",
+     "note": "query OMIM:614575",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "0044720"
+   ]
+  },
+  "omim": {
+   "confirmed_by": [
+    {
+     "id": "OMIM:614575",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "614575",
+    "608088"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "504476",
+    "139564"
+   ]
+  },
+  "penetrance": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": "0015",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:42473260",
+     "source": "PubMed"
+    }
+   ],
+   "value": "biallelic AAGGG highly but not completely penetrant; <250 reduced; MMR polygenic score (MSH3 rs245100) modifies risk"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Carrier frequency in Europeans is 0.7-4% and in Chinese Han population is 2.24%; estimated prevalence of 1/20,000 to 1/625 [@genereviews:NBK564656]. Many cases are likely not diagnosed due to heterogeneous presentation [@pmid:39230846]. Observed in multiple ethnicities [@pmid:38876750]; patients diagnosed with European, Chinese Han, and Maori ancestry, as well as found in Japan, Canada, Brazil, the UK, Italy, Germany, Sweden, Spain, Argentina, and Australia [@genereviews:NBK564656; @pmid:42561134; @pmid:42584421]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "note": "intronic",
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": null
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 52.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 36.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "AAGGG_exp",
+      "AAGGG_exp"
+     ],
+     "id": "canvas_biallelic_AAGGG"
+    },
+    {
+     "alleles": [
+      "ACAGG_exp",
+      "ACAGG_exp"
+     ],
+     "id": "canvas_ACAGG"
+    },
+    {
+     "alleles": [
+      "AAGGG_exp",
+      "ref_AAAAG"
+     ],
+     "id": "carrier_AAGGG"
+    },
+    {
+     "alleles": [
+      "AAAGG_exp",
+      "ref_AAAAG"
+     ],
+     "id": "benign_AAAGG_het"
+    },
+    {
+     "id": "rfc1_lof_snv_in_trans",
+     "note": "<1% of cases; outside repeat model, ordinary SNV/indel"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "flanking PCR / RP-PCR primer sequences and amplicon coordinates not retrieved",
+  "interruption frequencies/positions inside expanded tracts unknown; unit_chain transitions are placeholders",
+  "no per-ancestry class priors outside Europe; ACAGG gnomAD enrichment unquantified",
+  "AAAGG_exp size range conflicts between sources (unresolved)",
+  "AAAGGG and AAGAG expansion sizes unknown",
+  "haplotype linkage of pathogenic classes with flanking SNPs not modelled",
+  "STRipy per-motif population data not in page text",
+  "Dominik 2023 Genomics England class counts not retrieved"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "RFC1"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "-"
+  },
+  "genomic_context": {
+   "provenance": [
+    {
+     "id": "PMID:30926972",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:31230722",
+     "source": "PubMed"
+    }
+   ],
+   "value": "3' end of AluSx3 poly(A) tail"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:9969",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:9969"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "CANVAS_RFC1"
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "hg38 intron 2 = chr4:39345477-39351347 (1-based)",
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Intron 2"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "note": "lookup mane=1, 2026-11-10",
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000349703",
+    "refseq": "NM_002913.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "novel"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "102579"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "2019 [@pmid:31230722]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK564656",
+     "note": "(AAAAG)9-11",
+     "source": "GeneReviews"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 11
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 0
+  },
+  "class_priors": {
+   "provenance": [
+    {
+     "note": "quoting Cortese 2019, 608 European controls",
+     "source": "STRipy"
+    },
+    {
+     "id": "PMID:30926972",
+     "source": "PubMed"
+    },
+    {
+     "note": "'other' = remainder",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "AFR": null,
+    "AMR": null,
+    "EAS": null,
+    "EUR": {
+     "AAAAG_exp": 0.13,
+     "AAAGG_exp": 0.08,
+     "AAGGG_exp": 0.007,
+     "other": 0.033,
+     "ref_AAAAG": 0.75
+    },
+    "OCE_maori": null,
+    "SAS": null
+   }
+  },
+  "intermediate_max": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    }
+   ],
+   "reason": "as intermediate_min",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": 200
+   },
+   "value": null
+  },
+  "intermediate_min": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    }
+   ],
+   "reason": "STRchive 11-200 'intermediate' is replaced by class-based labelling (AAAGG_exp size-dependent)",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": 11
+   },
+   "value": null
+  },
+  "kind": {
+   "provenance": [
+    {
+     "file": "04-loci/RFC1.md",
+     "section": "10. Draft locus pack",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": "per_class (see motifs.allele_classes)"
+  },
+  "pathogenic_max": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": ">2,000, max ~4,000",
+     "source": "GeneReviews"
+    }
+   ],
+   "reason": "GeneReviews reports up to about 4,000; STRchive 2,750",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": 2750
+   },
+   "value": 4000
+  },
+  "pathogenic_min": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": "2026-09-22: 250 to >2,000, reduced penetrance <250",
+     "source": "GeneReviews"
+    }
+   ],
+   "reason": "GeneReviews newest and expert-curated; STRchive/STRipy 400 kept as alt_threshold",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": 400
+   },
+   "value": 250
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "pmid:42716992",
+    "pmid:42699715",
+    "pmid:42667167",
+    "pmid:42584421",
+    "pmid:42371259",
+    "pmid:42178418",
+    "pmid:42096001",
+    "pmid:42094143",
+    "pmid:42038259",
+    "pmid:41840142",
+    "pmid:41780084",
+    "pmid:41689662",
+    "pmid:41614301",
+    "pmid:41592538",
+    "pmid:41532091",
+    "pmid:41426430",
+    "pmid:41327893",
+    "pmid:41322202",
+    "pmid:41278766",
+    "pmid:41145152",
+    "pmid:41118032",
+    "pmid:41084404",
+    "pmid:41074692",
+    "pmid:41055766",
+    "pmid:40898875",
+    "pmid:40894141",
+    "pmid:40802152",
+    "pmid:40765612",
+    "pmid:40637932",
+    "pmid:40595562",
+    "pmid:40594369",
+    "pmid:40488180",
+    "pmid:40481300",
+    "pmid:40461673",
+    "pmid:40417743",
+    "pmid:40313272",
+    "pmid:40273470",
+    "pmid:40221271",
+    "pmid:40211677",
+    "pmid:40204545",
+    "pmid:40141365",
+    "pmid:40113266",
+    "pmid:40007153",
+    "pmid:39812846",
+    "pmid:39721397",
+    "pmid:39571249",
+    "pmid:39543176",
+    "pmid:39507594",
+    "pmid:39416949",
+    "pmid:39406499",
+    "pmid:39342186",
+    "pmid:39286915",
+    "pmid:39219417",
+    "pmid:39152783",
+    "pmid:39076534",
+    "pmid:38978724",
+    "pmid:38916676",
+    "pmid:38789445",
+    "pmid:38579416",
+    "pmid:38487929",
+    "pmid:38447794",
+    "pmid:38381906",
+    "pmid:38381176",
+    "pmid:38324175",
+    "pmid:38311638",
+    "pmid:38306376",
+    "pmid:38266156",
+    "pmid:38193360",
+    "pmid:38168171",
+    "pmid:38145611",
+    "pmid:38062616",
+    "pmid:38054570",
+    "pmid:37917284",
+    "pmid:37853169",
+    "pmid:37747091",
+    "pmid:37660923",
+    "pmid:37578187",
+    "pmid:37546920",
+    "pmid:37476326",
+    "pmid:37460231",
+    "pmid:37414537",
+    "pmid:37399286",
+    "pmid:36805468",
+    "pmid:36753892",
+    "pmid:36705320",
+    "pmid:36381255",
+    "pmid:36289003",
+    "pmid:36250766",
+    "pmid:36227727",
+    "pmid:36214978",
+    "pmid:36177974",
+    "pmid:36088850",
+    "pmid:36061987",
+    "pmid:36046423",
+    "pmid:36034314",
+    "pmid:35884855",
+    "pmid:35883251",
+    "pmid:35864213",
+    "pmid:35633373",
+    "pmid:35585435",
+    "pmid:35502508",
+    "pmid:35355059",
+    "pmid:35306791",
+    "pmid:35253317",
+    "pmid:38835435",
+    "pmid:35013364",
+    "pmid:34968871",
+    "pmid:34927205",
+    "pmid:34600502",
+    "pmid:34537679",
+    "pmid:34101140",
+    "pmid:33969391",
+    "pmid:33940977",
+    "pmid:33884451",
+    "pmid:33807868",
+    "pmid:33745133",
+    "pmid:33666721",
+    "pmid:33495376",
+    "pmid:33188504",
+    "pmid:33103729",
+    "pmid:33068477",
+    "pmid:33068476",
+    "pmid:32949124",
+    "pmid:32939785",
+    "pmid:32910249",
+    "pmid:32873692",
+    "pmid:32732387",
+    "pmid:32694621",
+    "pmid:32682126",
+    "pmid:32582864",
+    "pmid:32151945",
+    "pmid:32066831",
+    "pmid:32040566",
+    "pmid:31824583",
+    "pmid:31817852",
+    "pmid:31370354",
+    "pmid:25648260",
+    "pmid:25007187",
+    "pmid:24686188",
+    "pmid:22086855",
+    "pmid:15457444",
+    "pmid:12556494"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "NBK564656"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "RFC1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "genereviews:NBK564656",
+    "pmid:38467784",
+    "pmid:30926972",
+    "pmid:39231235",
+    "pmid:32851396",
+    "pmid:38627134",
+    "pmid:37450567",
+    "doi:10.1136/jnnp-2024-ABN.259",
+    "pmid:39833204",
+    "pmid:39811557",
+    "pmid:41964406",
+    "pmid:42473260",
+    "pmid:39230846",
+    "pmid:38876750",
+    "pmid:31230722",
+    "pmid:39349043",
+    "pmid:42402724",
+    "pmid:41177915",
+    "pmid:37892228"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "RFC1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "TR42349"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "STR_1036603"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "4722884",
+    "99101"
+   ]
+  }
+ },
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "allele_class_level",
+   "per_class_unit_length",
+   "ordered_segments",
+   "per_class_length_model",
+   "ancestry_keyed_class_priors",
+   "recessive_genotype_rule"
+  ]
+ },
+ "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": "0004/0005",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:37450567",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:33103729",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:32694621",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:32851396",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:30926972",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "AAAAG_exp": {
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 200,
+        "min": 15
+       },
+       "unit": "AAAAG"
+      }
+     ],
+     "significance": "benign",
+     "src": "GeneReviews; STRipy citing Cortese 2019"
+    },
+    "AAAGGG_exp": {
+     "segments": [
+      {
+       "length": {
+        "dist": "lognormal",
+        "p05": 50,
+        "p95": 500,
+        "placeholder": true
+       },
+       "unit": "AAAGGG"
+      }
+     ],
+     "significance": "benign",
+     "src": "GeneReviews; PMID:37450567"
+    },
+    "AAAGG_exp": {
+     "segments": [
+      {
+       "length": {
+        "dist": "lognormal",
+        "p05": 30,
+        "p95": 1000
+       },
+       "unit": "AAAGG"
+      }
+     ],
+     "significance": {
+      "by_length": [
+       {
+        "label": "benign",
+        "max": 500
+       },
+       {
+        "label": "uncertain",
+        "max": 599,
+        "min": 501
+       },
+       {
+        "label": "pathogenic_reduced_penetrance",
+        "min": 600
+       }
+      ]
+     },
+     "src": "GeneReviews NBK564656:0004; STRchive details citing PMID:37450567"
+    },
+    "AAGAG_exp": {
+     "segments": [
+      {
+       "length": {
+        "dist": "lognormal",
+        "p05": 50,
+        "p95": 500,
+        "placeholder": true
+       },
+       "unit": "AAGAG"
+      }
+     ],
+     "significance": "benign",
+     "src": "GeneReviews; PMID:37450567"
+    },
+    "AAGGC_compound": {
+     "examples": [
+      "(AAGGC)exp(AAGGG)exp >1000",
+      "(AGGGC)750(AAGGC)150"
+     ],
+     "significance": "VUS",
+     "src": "GeneReviews"
+    },
+    "AAGGG_exp": {
+     "alt_threshold": {
+      "pathogenic_min": 400,
+      "source": "STRchive/STRipy"
+     },
+     "segments": [
+      {
+       "length": {
+        "dist": "lognormal",
+        "max": 4000,
+        "p05": 250,
+        "p95": 2000
+       },
+       "unit_chain": {
+        "placeholder": true,
+        "start": "AAGGG",
+        "states": [
+         "AAGGG",
+         "AAAGG"
+        ],
+        "transitions": {
+         "AAAGG": {
+          "AAAGG": 0.1,
+          "AAGGG": 0.9
+         },
+         "AAGGG": {
+          "AAAGG": 0.005,
+          "AAGGG": 0.995
+         }
+        }
+       }
+      }
+     ],
+     "significance": {
+      "by_length": [
+       {
+        "label": "pathogenic_reduced_penetrance",
+        "max": 249
+       },
+       {
+        "label": "pathogenic",
+        "min": 250
+       }
+      ]
+     },
+     "src": "GeneReviews; Cortese 2019 PMID:30926972"
+    },
+    "ACAGG_exp": {
+     "population": "East Asia / Pacific",
+     "segments": [
+      {
+       "length": {
+        "dist": "normal",
+        "mean": 1000,
+        "sd": 150
+       },
+       "unit": "ACAGG"
+      }
+     ],
+     "significance": "pathogenic",
+     "src": "PMID:33103729; PMID:32694621"
+    },
+    "AGAGG_compound": {
+     "example": "(AAAGG)470(AGAGG)470",
+     "significance": "VUS (1 individual)",
+     "src": "GeneReviews; PMID:37450567"
+    },
+    "AGGGC_exp": {
+     "population": "European",
+     "segments": [
+      {
+       "length": {
+        "dist": "lognormal",
+        "p05": 1000,
+        "p95": 2000
+       },
+       "unit_chain": {
+        "states": [
+         "AGGGC",
+         "AAGGG",
+         "AAAGG"
+        ],
+        "transitions": "placeholder"
+       }
+      }
+     ],
+     "significance": "pathogenic",
+     "src": "PMID:37450567"
+    },
+    "CAGGG": {
+     "significance": "unclear (STRchive only)",
+     "src": "STRchive pathogenic_motif_reference_orientation"
+    },
+    "maori_complex": {
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 25,
+        "min": 10
+       },
+       "unit": "AAAGG"
+      },
+      {
+       "length": {
+        "dist": "lognormal",
+        "p05": 250,
+        "p95": 2000
+       },
+       "unit": "AAGGG"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 6,
+        "min": 4
+       },
+       "unit": "AAAGG"
+      }
+     ],
+     "significance": "pathogenic",
+     "src": "PMID:32851396 via GeneReviews"
+    },
+    "ref_AAAAG": {
+     "segments": [
+      {
+       "length": {
+        "dist": "empirical",
+        "mode": 11,
+        "support": [
+         9,
+         11
+        ]
+       },
+       "unit": "AAAAG"
+      }
+     ],
+     "significance": "benign",
+     "src": "GeneReviews NBK564656:0004"
+    }
+   }
+  },
+  "benign_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "CTTTT",
+    "CCCTTT"
+   ]
+  },
+  "benign_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "AAAAG",
+    "AAAGGG"
+   ]
+  },
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    {
+     "count": 11,
+     "motif": "AAAAG",
+     "type": "internal_repeat"
+    },
+    {
+     "count": null,
+     "motif": "AAGGG",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": 5
+  },
+  "orientation_rule": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    }
+   ],
+   "value": "store reference (+) orientation (AAGGG) with gene_strand '-'; gene orientation is CCCTT"
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "CCCTT",
+    "CCTGT",
+    "CCTTT",
+    "CCCTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "AAGGG",
+    "ACAGG",
+    "AAAGG",
+    "CAGGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": [
+    {
+     "note": "(AAAAG)11",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=39348424;end=39348479"
+    }
+   ],
+   "reason": "STRchive 11.8 counts the trailing AAAA in its interval; chosen interval holds 11 whole units",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "ref_copies",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CANVAS_RFC1"
+    },
+    "value": 11.8
+   },
+   "value": 11
+  },
+  "reference_motif_reference_orientation": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "reference_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "AAAAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "note": "0004/0005",
+     "source": "GeneReviews"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:37450567",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    "AAAAG",
+    "AAAGG",
+    "AAGGG",
+    "ACAGG",
+    "AGGGC",
+    "AAGAG",
+    "AGAGG",
+    "AAGGC",
+    "AAAGGG"
+   ]
+  },
+  "unit_length_per_class": {
+   "provenance": [
+    {
+     "file": "04-loci/RFC1.md",
+     "section": "9. How RFC1 exercises the tralala formalism",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "AAAGGG_exp": 6,
+    "default": 5
+   }
+  },
+  "unknown_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "TTTTT",
+    "GTTTT",
+    "CCGTT",
+    "CTTGT",
+    "ACCTT",
+    "CCCCT",
+    "CTCTT",
+    "CCTTTT",
+    "CGTTT",
+    "CTGTT",
+    "ACCTC",
+    "CCCGT",
+    "CTTTTT",
+    "CCTTG"
+   ]
+  },
+  "unknown_motif_reference_orientation": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "unknown_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "AAAAA",
+    "AAAAC",
+    "AACGG",
+    "ACAAG",
+    "AAGGT",
+    "AGGGG",
+    "AAGAG",
+    "AAAAGG",
+    "AAACG",
+    "AACAG",
+    "GAGGT",
+    "ACGGG",
+    "AAAAAG",
+    "CAAGG"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "NBK564656",
+     "source": "GeneReviews"
+    },
+    {
+     "id": "PMID:30926972",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:37450567",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:32066831",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:36227727",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:35245110",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:42473260",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "id": "flanking_pcr",
+     "output": "amplifies short alleles only; failure suggests expansion",
+     "primers": "not retrieved",
+     "src": "GeneReviews NBK564656:0007"
+    },
+    {
+     "id": "rp_pcr",
+     "motifs": [
+      "AAGGG",
+      "AAAAG",
+      "AAAGG",
+      "ACAGG",
+      "AGGGC",
+      "AGAGG",
+      "AAGGC"
+     ],
+     "output": "presence only",
+     "src": "GeneReviews; PMID:30926972; PMID:37450567"
+    },
+    {
+     "id": "southern_blot",
+     "output": "size estimate",
+     "src": "GeneReviews NBK564656:0006"
+    },
+    {
+     "id": "long_read",
+     "output": "motif and size per allele",
+     "src": "PMID:32066831; PMID:36227727; PMID:35245110"
+    },
+    {
+     "id": "optical_genome_mapping",
+     "output": "size",
+     "src": "GeneReviews (Facchini 2023)"
+    },
+    {
+     "id": "short_read_wgs",
+     "output": "motif, cannot size; ~50% false-positive biallelic AAGGG",
+     "src": "STRchive PMID:42473260"
+    }
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:31134279",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38168995",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38965568",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:36517892",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:31194863",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "misses": [
+      "ACAGG",
+      "AGGGC"
+     ],
+     "model": "(AARRG)*",
+     "region_hg38": "chr4:39348424-39348479",
+     "src": "Illumina variant_catalog/hg38; PMID:31134279",
+     "tool": "ExpansionHunter v5"
+    },
+    {
+     "motifs": [
+      "AAAAG",
+      "AAAGG",
+      "AAGGG",
+      "AAGAG",
+      "AGAGG",
+      "AACGG",
+      "GGGAC",
+      "AAAGGG",
+      "CAGGA",
+      "CAAGA"
+     ],
+     "note": "no AGGGC rotation (inferred)",
+     "src": "trgt repeats/pathogenic_repeats.hg38.bed; PMID:38168995",
+     "struc": "<RFC1>",
+     "tool": "TRGT"
+    },
+    {
+     "src": "PMID:38965568",
+     "tool": "LongTR"
+    },
+    {
+     "src": "PMID:36517892",
+     "tool": "STRling"
+    },
+    {
+     "src": "PMID:31194863",
+     "tool": "GangSTR"
+    },
+    {
+     "note": "locus handling not checked",
+     "tool": "ExpansionHunter Denovo, Straglr, vamos"
+    }
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Disease is caused by an insertion of a pathogenic motif, although motif presence is variable and can expand up to 200 repeats without apparently causing a phenotype [@genereviews:NBK564656]. Pathogenic expansions (ranging from 400-2750 pathogenic motifs) may be flanked by other motifs [@genereviews:NBK564656]. For example, (AAAGG)10-25(AAGGG)exp(AAAGG)4-6 [@pmid:32851396]. Motif heterogeneity is common in unaffected individuals [@genereviews:NBK564656], and motif associations are described by Delforge et al. [@pmid:38627134]. The pathogenic size threshold appears to differ for the AAAGG motif: AAAGG expansions \u2265 600 repeats have been observed in CANVAS patients (vs 400 with established pathogenic motif AAGGG), while ~100-380 AAAGG repeats were found in unaffected controls [@pmid:37450567]. Length appears to impact age of onset and disease severity, with particular impact from the smaller allele [@doi:10.1136/jnnp-2024-ABN.259]. Phenotypic spectrum may include Parkinsonism [@pmid:39833204], chronic cough [@pmid:39811557], idiopathic sensory neuropathy, small fiber neuropathy, and sensorimotor neuropathy [@pmid:41964406]. DNA mismatch repair variants may modify penetrance: a polygenic score built from Huntington's disease somatic expansion modifiers was elevated in biallelic AAGGG individuals with ataxia and/or neuropathy versus controls, but not in asymptomatic biallelic carriers [@pmid:42473260]. The MSH3-tagging variant rs245100 was the main contributor and the only significant variant on its own [@pmid:42473260]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": "Short-read genotyping substantially over-calls biallelic AAGGG status, with a false positive rate near 50% even when requiring \u226555 repeats on both alleles [@pmid:42473260]. Expansions are suggested by flanking PCR failure and a pathogenic RP-PCR sawtooth pattern, but biallelic confirmation and sizing rely on Southern blotting [@genereviews:NBK564656]. Long-read sequencing or optical genome mapping are useful for resolving this variable, complex motif structure [@pmid:37892228; @pmid:37450567]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CANVAS_RFC1"
+   },
+   "value": [
+    "motif_affects_penetrance",
+    "length_affects_onset",
+    "length_affects_severity"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 11,
+   "motif": "AAAAG",
+   "normal": true
+  },
+  "hg38": {
+   "copies": 11,
+   "motif": "AAAAG",
+   "normal": true
+  },
+  "t2t": {
+   "copies": 11,
+   "motif": "AAAAG",
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "CANVAS_RFC1",
+ "unmapped": {},
+ "unverified": [
+  "STRchive 'CAGGG pathogenic'",
+  "OMIM 608088 association",
+  "ExpansionHunter Denovo, Straglr, vamos handling of RFC1",
+  "AluSx3 consensus match (by eye)"
+ ]
+}

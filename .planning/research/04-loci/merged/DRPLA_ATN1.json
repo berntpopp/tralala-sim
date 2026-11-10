@@ -1,0 +1,2560 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1212/wnl.32.8.798",
+   "id": "pmid:6808417",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/6808417",
+   "title": "Familial myoclonus epilepsy and choreoathetosis: hereditary dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1491",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1491",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1212/wnl.56.2.277",
+   "id": "pmid:11160976",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11160976",
+   "title": "Severe infantile dentatorubral pallidoluysian atrophy with extreme expansion of CAG repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/epi.18700",
+   "id": "pmid:41147955",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41147955",
+   "title": "Epilepsy in dentatorubral-pallidoluysian atrophy: A systematic review and meta-analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/03000605261463715",
+   "id": "pmid:42359808",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42359808",
+   "title": "Clinical features of dentatorubral-pallidoluysian atrophy: A survey of Chinese patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng1094-177",
+   "id": "pmid:7842016",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7842016",
+   "title": "Structure and expression of the gene responsible for the triplet repeat disorder, dentatorubral and pallidoluysian atrophy (DRPLA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007435",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007435",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2025.102815",
+   "id": "pmid:41624332",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41624332",
+   "title": "Atrophin-1 antisense oligonucleotide provides robust protection from pathology in a fully humanized DRPLA model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jnr.70089",
+   "id": "pmid:41355374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41355374",
+   "title": "Disrupted Transcriptional Networks in Mammalian Cells Stably Over-Expressing Pathogenic Atrophin-1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xhgg.2025.100547",
+   "id": "pmid:41254939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41254939",
+   "title": "Unbiased human genomic characterization of polyglutamine disorder genes to guide biological understanding and therapeutic strategies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2025.108075",
+   "id": "pmid:41082794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41082794",
+   "title": "The genetic landscape of spinocerebellar ataxias in Taiwan: Insights from 876 genetically confirmed cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.08.08.669318",
+   "id": "pmid:40832356",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40832356",
+   "title": "Disrupted Transcriptional Networks by Mutant Atrophin-1 in a Cell Culture Model of Dentatorubral-Pallidoluysian Atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-025-05089-9",
+   "id": "pmid:40450087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40450087",
+   "title": "Accurate Quantification of Mutant and Wild-Type polyQ Proteins Using Simple Western Capillary Immunoassays.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/08830738251337972",
+   "id": "pmid:40340521",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40340521",
+   "title": "Approach to Progressive Myoclonic Epilepsies: Clinical Clues for Genetic Testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00234-025-03624-y",
+   "id": "pmid:40298952",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40298952",
+   "title": "MRI-based brain structural changes in adult-onset dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddaf048",
+   "id": "pmid:40263757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40263757",
+   "title": "The nuclear export signal mediates mutant atrophin-1-induced neuropathology in a mouse model of DRPLA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.70088",
+   "id": "pmid:40237283",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40237283",
+   "title": "Natural History and Progression of Dentatorubral-Pallidoluysian Atrophy (DRPLA): A Retrospective Study of 22 Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01784-w",
+   "id": "pmid:39820777",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39820777",
+   "title": "ATXN10 Gene Expansions in Mexican Patients with Ataxia Without Epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12772-9",
+   "id": "pmid:39812846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39812846",
+   "title": "Diagnosis of hereditary ataxias: a real-world single center experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13554794.2024.2447116",
+   "id": "pmid:39742457",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39742457",
+   "title": "Dentatorubral pallidoluysian atrophy with cognitive impairment, epilepsy, movement disorders, and psychosis - a case.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29938",
+   "id": "pmid:39224955",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39224955",
+   "title": "IRF2BPL-Related Disorder, Causing Neurodevelopmental Disorder with Regression, Abnormal Movements, Loss of Speech and Seizures (NEDAMSS) Is Characterized by Pathology Consistent with DRPLA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-023-09023-x",
+   "id": "pmid:38227102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38227102",
+   "title": "Early-onset familial essential tremor is associated with nucleotide expansions of spinocerebellar ataxia in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/biol-2022-0762",
+   "id": "pmid:38152578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38152578",
+   "title": "Incidence of different pressure patterns of spinal cerebellar ataxia and analysis of imaging and genetic diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13760-023-02288-w",
+   "id": "pmid:37243799",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37243799",
+   "title": "The relationship between the number of CAG repeats and clinical manifestations: a survey of Chinese DRPLA family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108924",
+   "id": "pmid:36599645",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36599645",
+   "title": "Fast and reliable detection of repeat expansions in spinocerebellar ataxia using exomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200038",
+   "id": "pmid:36530930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36530930",
+   "title": "Diagnostic Efficacy of Genetic Studies in a Series of Hereditary Cerebellar Ataxias in Eastern Spain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2021.105604",
+   "id": "pmid:34968706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34968706",
+   "title": "CAG repeat-binding small molecule improves motor coordination impairment in a mouse model of Dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2021.04.024",
+   "id": "pmid:34022586",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34022586",
+   "title": "The rare and the common: An Austrian DRPLA family harboring the European haplotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-020-10218-6",
+   "id": "pmid:33106889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33106889",
+   "title": "DRPLA: understanding the natural history and developing biomarkers to accelerate therapeutic trials in a globally rare repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2020.117040",
+   "id": "pmid:32711193",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32711193",
+   "title": "The cerebellar white matter lesions in dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jhd-200398",
+   "id": "pmid:32675418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32675418",
+   "title": "Investigations of Huntington's Disease and Huntington's Disease-Like Syndromes in Indian Choreatic Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/0028-3886.279666",
+   "id": "pmid:32129252",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32129252",
+   "title": "Spinocerebellar Ataxias in India: Three\u2011year Molecular Data from a Central Reference Laboratory.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2019.101551",
+   "id": "pmid:31493762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31493762",
+   "title": "Generation of induced pluripotent stem cell line CSSi008-A (4698) from a patient affected by advanced stage of Dentato-Rubral-Pallidoluysian atrophy (DRPLA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.13954",
+   "id": "pmid:30891880",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30891880",
+   "title": "(CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2019.01.013",
+   "id": "pmid:30827498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30827498",
+   "title": "De Novo Variants Disrupting the HX Repeat Motif of ATN1 Cause a Recognizable Non-Progressive Neurocognitive Syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.007",
+   "id": "pmid:30314815",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30314815",
+   "title": "Repeat length variations in ATXN1 and AR modify disease expression in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41366-018-0161-7",
+   "id": "pmid:30120431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30120431",
+   "title": "Repeat length variations in polyglutamine disease-associated genes affect body mass index.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2018.04.031",
+   "id": "pmid:29801887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29801887",
+   "title": "A study of Huntington disease-like syndromes in black South African patients reveals a single SCA2 mutation and a unique distribution of normal alleles across five repeat loci.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2018.04.044",
+   "id": "pmid:29715545",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29715545",
+   "title": "Multiple system atrophy and CAG repeat length: A genetic screening of polyglutamine disease genes in Italian patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2017.00399",
+   "id": "pmid:29249939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29249939",
+   "title": "Co-expression Patterns between",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.17011",
+   "id": "pmid:28782341",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28782341",
+   "title": "Genetic Screening for Spinocerebellar Ataxia Genes in a Japanese Single-Hospital Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tp.2017.116",
+   "id": "pmid:28585930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28585930",
+   "title": "Large normal-range TBP and ATXN7 CAG repeat lengths are associated with increased lifetime risk of depression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000123",
+   "id": "pmid:27896316",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27896316",
+   "title": "Compound heterozygous intermediate MJD alleles cause cerebellar ataxia with sensory neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2016.2215",
+   "id": "pmid:27400454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27400454",
+   "title": "Expanding the Spectrum of Genes Involved in Huntington Disease Using a Combined Clinical and Genetic Approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-015-0425-y",
+   "id": "pmid:26374734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26374734",
+   "title": "Analysis of SCA8, SCA10, SCA12, SCA17 and SCA19 in patients with unknown spinocerebellar ataxia: a Thai multicentre study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25842919",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25842919",
+   "title": "The first identified Central-Eastern European patient with genetically confirmed dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2014.10.036",
+   "id": "pmid:25466696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25466696",
+   "title": "Mutational screening of 320 Brazilian patients with autosomal dominant spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awu174",
+   "id": "pmid:24972706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24972706",
+   "title": "Modulation of the age at onset in spinocerebellar ataxia by CAG tracts in various genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2014.01.022",
+   "id": "pmid:24534762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24534762",
+   "title": "Evaluation of polyglutamine repeats in autosomal dominant Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2013.07.043",
+   "id": "pmid:23933208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23933208",
+   "title": "Increased aggregation of polyleucine compared with that of polyglutamine in dentatorubral-pallidoluysian atrophy protein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m112.408211",
+   "id": "pmid:23364790",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23364790",
+   "title": "Enhanced aggregation of androgen receptor in induced pluripotent stem cell-derived neurons from spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6787-9",
+   "id": "pmid:23263592",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23263592",
+   "title": "Hypoalbuminemia in early onset dentatorubral-pallidoluysian atrophy due to leakage of albumin in multiple organs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.09.006",
+   "id": "pmid:23026538",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23026538",
+   "title": "Investigation of SCA10 in the Cypriot population: further exclusion of SCA dynamic repeat mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6493-7",
+   "id": "pmid:22527233",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22527233",
+   "title": "Importance of CAG repeat length in childhood-onset dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.03.019",
+   "id": "pmid:22520093",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22520093",
+   "title": "Analysis of spinocerebellar ataxias due to expanded triplet repeats in Greek patients with cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2012.01.014",
+   "id": "pmid:22342974",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22342974",
+   "title": "DRPLA transgenic mouse substrains carrying single copy of full-length mutant human DRPLA gene with variable sizes of expanded CAG repeats exhibit CAG repeat length- and age-dependent changes in behavioral abnormalities and gene expression profiles.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6430-9",
+   "id": "pmid:22297462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22297462",
+   "title": "Genetic screening of Greek patients with Huntington\u2019s disease phenocopies identifies an SCA8 expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2010.01589.x",
+   "id": "pmid:21108634",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21108634",
+   "title": "Spinocerebellar ataxia type 17 in Indian patients: two rare cases of homozygous expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.23167",
+   "id": "pmid:20589872",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20589872",
+   "title": "Long-term disability and prognosis in dentatorubral-pallidoluysian atrophy: a correlation with CAG repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2009.03.015",
+   "id": "pmid:19429075",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19429075",
+   "title": "Molecular epidemiology of spinocerebellar ataxias in Cuba: insights into SCA2 founder effect in Holguin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.21006",
+   "id": "pmid:19370769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19370769",
+   "title": "SCA-LSVD: a repeat-oriented locus-specific variation database for genotype to phenotype correlations in spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-009-0015-2",
+   "id": "pmid:19259763",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19259763",
+   "title": "The genetic aetiology of late-onset chronic progressive cerebellar ataxia. A population-based study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddn403",
+   "id": "pmid:19039037",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19039037",
+   "title": "Severe neurological phenotypes of Q129 DRPLA transgenic mice serendipitously created by en masse expansion of CAG repeats in Q76 DRPLA mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:18182848",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18182848",
+   "title": "Molecular analysis of CAG repeats at five different spinocerebellar ataxia loci: correlation and alternative explanations for disease pathogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.2007.128074",
+   "id": "pmid:17965145",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17965145",
+   "title": "Dentatorubral pallidoluysian atrophy in South Wales.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.64.4.545",
+   "id": "pmid:17420317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17420317",
+   "title": "Multiplex families with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30413",
+   "id": "pmid:16967484",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16967484",
+   "title": "Effects of SCA1, MJD, and DPRLA triplet repeat polymorphisms on cognitive phenotypes in a normal population of adolescent twins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-006-0001-9",
+   "id": "pmid:16858508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16858508",
+   "title": "Exclusion of mutations in the PRNP, JPH3, TBP, ATN1, CREBBP, POU3F2 and FTL genes as a cause of disease in Portuguese patients with a Huntington-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh651",
+   "id": "pmid:16251216",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16251216",
+   "title": "SCA28, a novel form of autosomal dominant cerebellar ataxia on chromosome 18p11.22-q11.2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2005.09.019",
+   "id": "pmid:16199124",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16199124",
+   "title": "Cytoprotective effect of novel histone deacetylase inhibitors against polyglutamine toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00239-004-2628-5",
+   "id": "pmid:15553088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15553088",
+   "title": "Comparative genetics of functional trinucleotide tandem repeats in humans and apes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmb.2004.05.021",
+   "id": "pmid:15223312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15223312",
+   "title": "Molecular architecture of CAG repeats in human disease related transcripts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.5.727",
+   "id": "pmid:15148151",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15148151",
+   "title": "Molecular genetics of hereditary spinocerebellar ataxia: mutation analysis of spinocerebellar ataxia genes and CAG/CTG repeat expansion detection in 225 Italian families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.10674",
+   "id": "pmid:15133824",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15133824",
+   "title": "Sporadic case of dentatorubral pallidoluysian atrophy with no CAG repeat expansion and no intranuclear inclusions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.0009-9163.2004.00213.x",
+   "id": "pmid:14756671",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14756671",
+   "title": "Genetic testing in spinocerebellar ataxia in Taiwan: expansions of trinucleotide repeats in SCA8 and SCA17 are associated with typical Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.60.8.1097",
+   "id": "pmid:12925365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12925365",
+   "title": "Prevalence of dentatorubral-pallidoluysian atrophy in a large series of white patients with cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg155",
+   "id": "pmid:12805114",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12805114",
+   "title": "Huntington's disease-like phenotype due to trinucleotide repeat expansions in the TBP and JPH3 genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg130",
+   "id": "pmid:12764052",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12764052",
+   "title": "A novel autosomal dominant spinocerebellar ataxia (SCA22) linked to chromosome 1p21-q23.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1600-0404.2003.00046.x",
+   "id": "pmid:12614315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12614315",
+   "title": "Searching for modulating effects of SCA2, SCA6 and DRPLA CAG tracts on the Machado-Joseph disease (SCA3) phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.73.4.450",
+   "id": "pmid:12235319",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12235319",
+   "title": "Paradoxical absence of nuclear inclusion in cerebellar Purkinje cells of hereditary ataxias linked to CAG expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/17.6.1578",
+   "id": "pmid:12042281",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12042281",
+   "title": "Increased (CTG/CAG)(n) lengths in myotonic dystrophy type 1 and Machado-Joseph disease genes in idiopathic azoospermia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.4.623",
+   "id": "pmid:11939898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11939898",
+   "title": "Trinucleotide repeats in 202 families with ataxia: a small expanded (CAG)n allele at the SCA17 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00041444-200112000-00004",
+   "id": "pmid:11807410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11807410",
+   "title": "Is the 31 CAG repeat allele of the spinocerebellar ataxia 1 (SCA1) gene locus non-specifically associated with trinucleotide expansion diseases?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00001756-200110290-00042",
+   "id": "pmid:11711886",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11711886",
+   "title": "Amino acid sequences flanking polyglutamine stretches influence their potential for aggregate formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.11.1905",
+   "id": "pmid:11709002",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11709002",
+   "title": "Dentatorubropallidoluysian atrophy in Chinese.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0006-8993(01)02986-9",
+   "id": "pmid:11689158",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11689158",
+   "title": "Neuronal nuclear alterations in dentatorubral-pallidoluysian atrophy: ultrastructural and morphometric studies of the cerebellar granule cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(01)00596-2",
+   "id": "pmid:11574112",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11574112",
+   "title": "Single cell analysis of CAG repeat in brains of dentatorubral-pallidoluysian atrophy (DRPLA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1531-8249(200101)49:1<14::aid-ana5>3.0.co;2-x",
+   "id": "pmid:11198291",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11198291",
+   "title": "Widespread occurrence of intranuclear atrophin-1 accumulation in the central nervous system neurons of patients with dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390000320",
+   "id": "pmid:10942107",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10942107",
+   "title": "Analysis of CAG repeats in SCA1, SCA2, SCA3, SCA6, SCA7 and DRPLA loci in spinocerebellar ataxia patients and distribution of CAG repeats at the SCA1, SCA2 and SCA6 loci in nine ethnic populations of eastern India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000008189",
+   "id": "pmid:10894992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10894992",
+   "title": "Relative frequencies of CAG expansions in spinocerebellar ataxia and dentatorubropallidoluysian atrophy in 116 Italian families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.9.1433",
+   "id": "pmid:10814707",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10814707",
+   "title": "Protein binding of a DRPLA family through arginine-glutamic acid dipeptide repeats is enhanced by extended polyglutamine.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.57.4.540",
+   "id": "pmid:10768629",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10768629",
+   "title": "Frequency of SCA1, SCA2, SCA3/MJD, SCA6, SCA7, and DRPLA CAG trinucleotide repeat expansion in patients with hereditary spinocerebellar ataxia from Chinese kindreds.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.68.5.672",
+   "id": "pmid:10766906",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10766906",
+   "title": "Absence of unidentified CAG repeat expansion in patients with Huntington's disease-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0896-6273(00)80839-9",
+   "id": "pmid:10677044",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10677044",
+   "title": "Nuclear accumulation of truncated atrophin-1 fragments in a transgenic mouse model of DRPLA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19991126)87:3<245::aid-ajmg9>3.3.co;2-5",
+   "id": "pmid:10564878",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10564878",
+   "title": "Trinucleotide repeat polymorphism at five disease loci in mixed Hungarian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0920-1211(99)00028-5",
+   "id": "pmid:10515170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10515170",
+   "title": "Differences in evoked potential characteristics between DRPLA patients and patients with progressive myoclonic epilepsy: preliminary findings indicating usefulness for differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302578",
+   "id": "pmid:10486315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10486315",
+   "title": "Tissue-specific somatic mosaicism in spinal and bulbar muscular atrophy is dependent on CAG-repeat length and androgen receptor--gene expression level.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050997",
+   "id": "pmid:10453742",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10453742",
+   "title": "Spinocerebellar ataxias in Spanish patients: genetic analysis of familial and sporadic cases. The Ataxia Study Group.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.6.947",
+   "id": "pmid:10332026",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10332026",
+   "title": "Dentatorubral-pallidoluysian atrophy protein interacts through a proline-rich region near polyglutamine with the SH3 domain of an insulin receptor tyrosine kinase substrate.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.274.13.8730",
+   "id": "pmid:10085113",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10085113",
+   "title": "Cleavage of atrophin-1 at caspase site aspartic acid 109 modulates cytotoxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1050-3862(98)00034-5",
+   "id": "pmid:10084125",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10084125",
+   "title": "Detection of trinucleotide expansion in neurodegenerative disease by matrix-assisted laser desorption/ionization time-of-flight mass spectrometry.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.3.453",
+   "id": "pmid:9949204",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9949204",
+   "title": "Single sperm analysis of the CAG repeats in the gene for dentatorubral-pallidoluysian atrophy (DRPLA): the instability of the CAG repeats in the DRPLA gene is prominent among the CAG repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.1.99",
+   "id": "pmid:9887337",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9887337",
+   "title": "Transgenic mice harboring a full-length human mutant DRPLA gene exhibit age-dependent intergenerational and somatic instabilities of CAG repeats comparable with those in DRPLA patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302067",
+   "id": "pmid:9758625",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9758625",
+   "title": "Close associations between prevalences of dominantly inherited spinocerebellar ataxias with CAG-repeat expansions and frequencies of large normal CAG alleles in Japanese and Caucasian populations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/bbrc.1998.9096",
+   "id": "pmid:9705838",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9705838",
+   "title": "Intracellular aggregate formation of dentatorubral-pallidoluysian atrophy (DRPLA) protein with the extended polyglutamine.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1600-0404.1998.tb07378.x",
+   "id": "pmid:9696528",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9696528",
+   "title": "CAG repeat expansions in patients with sporadic cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/mcne.1998.0677",
+   "id": "pmid:9647693",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9647693",
+   "title": "Atrophin-1, the DRPLA gene product, interacts with two families of WW domain-containing proteins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19980328)81:2<134::aid-ajmg3>3.0.co;2-w",
+   "id": "pmid:9613852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9613852",
+   "title": "Analysis of SCA1, DRPLA, MJD, SCA2, and SCA6 CAG repeats in 48 Portuguese ataxia families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.35.2.99",
+   "id": "pmid:9507387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9507387",
+   "title": "Uncloned expanded CAG/CTG repeat sequences in autosomal dominant cerebellar ataxia (ADCA) detected by the repeat expansion detection (RED) method.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0298-111",
+   "id": "pmid:9462738",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9462738",
+   "title": "Suppression of aggregate formation and apoptosis by transglutaminase inhibitors in cells expressing truncated DRPLA protein with an expanded polyglutamine stretch.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050578",
+   "id": "pmid:9385362",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9385362",
+   "title": "Polymorphisms at 13 expressed human sequences containing CAG/CTG repeats and analysis in autosomal dominant cerebellar ataxia (ADCA) patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.272.46.29238",
+   "id": "pmid:9361003",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9361003",
+   "title": "Dentatorubral pallidoluysian atrophy (DRPLA) protein is cleaved by caspase-3 during apoptosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0387-7604(97)00022-3",
+   "id": "pmid:9187480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9187480",
+   "title": "Two different pathological conditions of photoparoxysmal responses in hereditary dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410410414",
+   "id": "pmid:9124808",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9124808",
+   "title": "Brain regional differences in the expansion of a CAG repeat in the spinocerebellar ataxias: dentatorubral-pallidoluysian atrophy, Machado-Joseph disease, and spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.48.4.1087",
+   "id": "pmid:9109905",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9109905",
+   "title": "Homozygosity for an allele carrying intermediate CAG repeats in the dentatorubral-pallidoluysian atrophy (DRPLA) gene results in spastic paraplegia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9106530",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9106530",
+   "title": "The prevalence and wide clinical spectrum of the spinocerebellar ataxia type 2 trinucleotide repeat in patients with autosomal dominant cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050371",
+   "id": "pmid:9050922",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9050922",
+   "title": "Southern analysis for detection of CAG repeat expansions associated with dentatorubral pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0297-197",
+   "id": "pmid:9020849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9020849",
+   "title": "Instability of highly expanded CAG repeats in mice transgenic for the Huntington's disease mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.93.25.14580",
+   "id": "pmid:8962095",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8962095",
+   "title": "Peptides containing glutamine repeats as substrates for transglutaminase-catalyzed cross-linking: relevance to diseases of the nervous system.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.1996.tb02625.x",
+   "id": "pmid:9001798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9001798",
+   "title": "Reduction of CAG expansions in cerebellar cortex and spinal cord of DRPLA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:8651298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8651298",
+   "title": "Somatic mosaicism of expanded CAG repeats in brains of patients with dentatorubral-pallidoluysian atrophy: cellular population-dependent dynamics of mitotic instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf02281866",
+   "id": "pmid:8655136",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8655136",
+   "title": "Reevaluation of the exact CAG repeat length in hereditary cerebellar ataxias using highly denaturing conditions and long PCR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.46.4.1154",
+   "id": "pmid:8780110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8780110",
+   "title": "A family with Machado-Joseph disease, previously diagnosed as dentatorubral-pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:8644735",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8644735",
+   "title": "Non-Mendelian transmission in dentatorubral-pallidoluysian atrophy and Machado-Joseph disease: the mutant allele is preferentially transmitted in male meiosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/5.3.373",
+   "id": "pmid:8852663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8852663",
+   "title": "A unique origin and multistep process for the generation of expanded DRPLA triplet repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0022-510x(95)00249-2",
+   "id": "pmid:8926495",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8926495",
+   "title": "Differential pattern in tissue-specific somatic mosaicism of expanded CAG trinucleotide repeats in dentatorubral-pallidoluysian atrophy, Machado-Joseph disease, and X-linked recessive spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.46.1.214",
+   "id": "pmid:8559378",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8559378",
+   "title": "Frequency of spinocerebellar ataxia type 1, dentatorubropallidoluysian atrophy, and Machado-Joseph disease mutations in a large group of spinocerebellar ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf00218837",
+   "id": "pmid:8557266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8557266",
+   "title": "Molecular re-investigation of patients with Huntington's disease in Wessex reveals a family with dentatorubral and pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/4.4.663",
+   "id": "pmid:7633415",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7633415",
+   "title": "Somatic mosaicism of CAG repeat in dentatorubral-pallidoluysian atrophy (DRPLA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf00225200",
+   "id": "pmid:7868125",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7868125",
+   "title": "Elongated CAG repeats of the B37 gene in a Danish family with dentato-rubro-pallido-luysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.45.1.143",
+   "id": "pmid:7824105",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7824105",
+   "title": "DNA analysis in hereditary dentatorubral-pallidoluysian atrophy: correlation between CAG repeat length and phenotypic variation and the molecular basis of anticipation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/s-2008-1073027",
+   "id": "pmid:7885531",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7885531",
+   "title": "High-intensity proton and T2-weighted MRI signals in the globus pallidus in juvenile-type of dentatorubral and pallidoluysian atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0194-9",
+   "id": "pmid:8136840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8136840",
+   "title": "Unstable expansion of CAG repeat in hereditary dentatorubral-pallidoluysian atrophy (DRPLA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0194-14",
+   "id": "pmid:8136826",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8136826",
+   "title": "Dentatorubral and pallidoluysian atrophy expansion of an unstable CAG trinucleotide on chromosome 12p.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf01277018",
+   "id": "pmid:7734112",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7734112",
+   "title": "Triplet repeats in clinical subtypes of schizophrenia: variation at the DRPLA (B 37 CAG repeat) locus is not associated with periodic catatonia.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 48,
+   "path": "length_model.pathogenic_min",
+   "reason": "two sources agree",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 48
+    },
+    {
+     "source": "GeneReviews",
+     "value": 48
+    },
+    {
+     "source": "STRipy",
+     "value": 49
+    }
+   ]
+  },
+  {
+   "chosen": 35,
+   "path": "length_model.benign_max",
+   "reason": "STRipy 23 leaves 24-48 unclassified",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 35
+    },
+    {
+     "source": "GeneReviews",
+     "value": 35
+    },
+    {
+     "source": "STRipy",
+     "value": 23
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: CAG CAA CAG CAA (CAG)15",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr12;start=7045879;end=7045936"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: end -2 on every build (STRchive includes CA of the next CAT codon)",
+   "replaces": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 7045938,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     }
+    ],
+    "start0": 7045879
+   },
+   "value": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 7045936,
+    "length_bp": 57,
+    "start0": 7045879
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: CAG CAA CAG CAA (CAG)15",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr12;start=6936716;end=6936773"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: end -2 on every build (STRchive includes CA of the next CAT codon)",
+   "replaces": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 6936775,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     }
+    ],
+    "start0": 6936716
+   },
+   "value": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 6936773,
+    "length_bp": 57,
+    "start0": 6936716
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: CAG CAA CAG CAA (CAG)8",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr12;start=6947903;end=6947939"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: end -2 on every build (STRchive includes CA of the next CAT codon)",
+   "replaces": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 6947941,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/DRPLA_ATN1"
+     }
+    ],
+    "start0": 6947903
+   },
+   "value": {
+    "chrom": "chr12",
+    "convention": "0-based half-open",
+    "end": 6947939,
+    "length_bp": 36,
+    "start0": 6947903
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Macayla Weiner",
+   "Curator": "Harriet Dashnow",
+   "Date": "05/22/2026",
+   "Description": "Dentatorubral-pallidoluysian atrophy (DRPLA) is an autosomal dominant neurodegenerative disorder associated with expansion of the ATN1 CAG repeat, which encodes an expanded polyglutamine tract. The uploaded evidence includes a clinical-neuropathologic series of five families with myoclonus, epilepsy, dementia, ataxia and choreoathetosis with dentatorubral-pallidoluysian degeneration, and a molecular study showing ATN1 gene structure, ubiquitous 4.5 kb transcript expression, and predicted protein motifs. A TR-specific humanized ATN1 expansion mouse model recapitulates relevant phenotypes, and ASO treatment rescues several disease phenotypes in this model.",
+   "Disease_ID": "DRPLA",
+   "Gene": "ATN1",
+   "Inheritance": "AD",
+   "Locus_ID": "DRPLA_ATN1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.0,
+    "Function": 0.5,
+    "Functional Alteration": 0,
+    "Models": 2.0,
+    "Rescue": 2.0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:7842016",
+     "Evidence detail": "Northern blot analysis detected a single 4.5 kb ATN1 transcript in all examined human tissues; after beta-actin normalization, expression varied within ~5-fold and was relatively high in brain, ovary, testis, and prostate.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1994-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:41624332",
+     "Evidence detail": "Humanized ATN1 expansion mouse model in which one allele of mouse Atn1 is completely replaced by human ATN1 with a pure 112 CAG repeat expansion. The model recapitulates relevant phenotype including behavioral alterations, reduced brain size, and aggregate accumulation.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2026-03-12"
+     ]
+    },
+    {
+     "Citation": "pmid:41624332",
+     "Evidence detail": "Treatment of a humanized ATN1 expansion mouse model with human ATN1-targeting ASOs rescue several disease phenotypes including behavioral phenotypes and transcriptional dysregulation in the cerebellum.",
+     "Evidence type": "Rescue in non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2026-03-12"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:6808417",
+     "Evidence detail": "Five families with hereditary dentatorubral-pallidoluysian atrophy were described; 16 patients were clinically summarized, with autosomal dominant inheritance inferred from multigenerational parent-to-child transmission.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1982-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:8136826; pmid:7778850",
+     "Evidence detail": "An inverse correlation has been observed between the age at onset and the size of the expanded ATN1 CAG repeat in individuals with DRPLA.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1994-01-01",
+      "1995-06-01"
+     ]
+    }
+   ],
+   "publication_count": 5,
+   "publication_interval_years": 43.61,
+   "references": [
+    "pmid:6808417",
+    "pmid:8136826",
+    "pmid:7778850",
+    "pmid:7842016",
+    "pmid:41624332"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 4.5,
+    "Genetic Evidence": 8.0
+   },
+   "total_score": 12.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Typical: 20-40 [@pmid:6808417; @genereviews:NBK1491]. Range: 0 [@pmid:11160976] - 72 [@genereviews:NBK1491]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 72.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "CGGV:assertion_e89969b5-53ef-4512-a770-59aeb22a0ce4-2026-05-13T160000.000Z",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "url": "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_e89969b5-53ef-4512-a770-59aeb22a0ce4-2026-05-13T160000.000Z"
+    }
+   ],
+   "value": {
+    "classification": "Definitive",
+    "id": "CGGV:assertion_e89969b5-53ef-4512-a770-59aeb22a0ce4-2026-05-13T160000.000Z",
+    "moi": "AD",
+    "mondo": "MONDO:0007435",
+    "panel": "Cerebellar Ataxia GCEP, 2026-05-13"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Dentatorubral-Pallidoluysian Atrophy"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Dentatorubral pallidoluysian atrophy (DRPLA) is a rare subtype of type I autosomal dominant cerebellar ataxia (ADCA type I). It is characterized by involuntary movements, ataxia, epilepsy, mental disorders, cognitive decline and prominent anticipation [@mondo:0007435]. Epilepsy is common in earlier onset cases [@pmid:41147955]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "DRPLA"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "ataxia",
+    "epilepsy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "5643"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:3033",
+     "release": "2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations"
+    }
+   ],
+   "value": {
+    "mondo": "MONDO:0007435",
+    "n_submitters": 3,
+    "strongest": "Definitive"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "HP:0000597 Ophthalmoparesis",
+    "HP:0000639 Nystagmus",
+    "HP:0000643 Blepharospasm",
+    "HP:0000726 Dementia",
+    "HP:0001138 Optic neuropathy",
+    "HP:0001152 Saccadic smooth pursuit interruptions",
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001266 Choreoathetosis",
+    "HP:0001300 Parkinsonism",
+    "HP:0001310 Dysmetria",
+    "HP:0001332 Dystonia",
+    "HP:0001336 Myoclonus",
+    "HP:0002066 Gait ataxia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002072 Chorea",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002075 Dysdiadochokinesis",
+    "HP:0002078 Truncal ataxia",
+    "HP:0002172 Postural instability",
+    "HP:0002345 Action tremor",
+    "HP:0002354 Memory impairment",
+    "HP:0004305 Involuntary movements",
+    "HP:0007047 Atrophy of the dentate nucleus",
+    "HP:0010831 Impaired proprioception",
+    "HP:0010867 Dyssynergia",
+    "HP:0012048 Oromandibular dystonia",
+    "HP:0030890 Hyperintensity of cerebral white matter on MRI",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "DNT005"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Polyglutamine expansions leading to gain of function [@genereviews:NBK1491]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "155630"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0007435",
+     "query": "OMIM:125370",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "0007435"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "125370"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:101",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "101"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "4.5/1000000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "2-7/1,000,000. More prevalent in Japanese populations; also reported in North America, South America, Europe, and Australia [@genereviews:NBK1491]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "source": "UCSC sequence, codon reading (inferred)"
+    },
+    {
+     "id": "NBK1491:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "polyQ Q19 (hg38), Q12 (CHM13); followed by His (CAT CAC)"
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 40.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 20.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "note": "lengths chosen from length_model.categories",
+     "source": "this work (synthetic benchmark alleles)"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "CAGCAACAGCAA (CAG)15",
+      "CAGCAACAGCAA (CAG)8"
+     ],
+     "id": "ref"
+    },
+    {
+     "alleles": [
+      "CAGCAACAGCAA (CAG)38",
+      "CAGCAACAGCAA (CAG)11"
+     ],
+     "id": "intermediate"
+    },
+    {
+     "alleles": [
+      "CAGCAACAGCAA (CAG)56",
+      "CAGCAACAGCAA (CAG)11"
+     ],
+     "id": "adult_pathogenic"
+    },
+    {
+     "alleles": [
+      "CAGCAACAGCAA (CAG)76",
+      "CAGCAACAGCAA (CAG)11"
+     ],
+     "id": "juvenile"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "Whether the CAG CAA CAG CAA prefix is invariant across alleles",
+  "ClinVar (tool failed)",
+  "Caller catalogs not checked",
+  "ExpansionHunter/TRGT/LongTR catalog definitions for this locus were not checked"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "ATN1"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "CAG/CTG phase consistent with strand",
+     "source": "UCSC sequence"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:3033",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:3033"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "DRPLA_ATN1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Coding Exon 5"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:3033",
+     "note": "mane_select field, via call_tool",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000396684.3",
+    "refseq": "NM_001940.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "607462"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "1994 [@pmid:7842016]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 35
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 6
+  },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "full_penetrance": [
+     48,
+     93
+    ],
+    "intermediate_reduced_penetrance": [
+     36,
+     47
+    ],
+    "normal": [
+     6,
+     35
+    ]
+   }
+  },
+  "count_convention": {
+   "provenance": [
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "UCSC sequence"
+    }
+   ],
+   "value": "Total triplets including the 5' CAG CAA CAG CAA (inferred: polyQ length; fragment assays measure the whole amplicon). STRipy counts the pure tail only (4 fewer)"
+  },
+  "intermediate_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 47
+  },
+  "intermediate_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 36
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 93
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATN1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 48
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "pmid:42196324",
+    "pmid:41624332",
+    "pmid:41355374",
+    "pmid:41254939",
+    "pmid:41082794",
+    "pmid:40832356",
+    "pmid:40488180",
+    "pmid:40450087",
+    "pmid:40340521",
+    "pmid:40298952",
+    "pmid:40263757",
+    "pmid:40237283",
+    "pmid:39820777",
+    "pmid:39812846",
+    "pmid:39742457",
+    "pmid:39224955",
+    "pmid:38961870",
+    "pmid:38227102",
+    "pmid:38152578",
+    "pmid:37243799",
+    "pmid:36599645",
+    "pmid:36530930",
+    "pmid:35182509",
+    "pmid:34968706",
+    "pmid:34022586",
+    "pmid:33106889",
+    "pmid:32711193",
+    "pmid:32675418",
+    "pmid:32129252",
+    "pmid:31493762",
+    "pmid:30891880",
+    "pmid:30827498",
+    "pmid:30615214",
+    "pmid:30314815",
+    "pmid:30120431",
+    "pmid:29801887",
+    "pmid:29715545",
+    "pmid:29249939",
+    "pmid:28782341",
+    "pmid:28585930",
+    "pmid:27896316",
+    "pmid:27400454",
+    "pmid:26374734",
+    "pmid:26077168",
+    "pmid:25842919",
+    "pmid:25466696",
+    "pmid:24972706",
+    "pmid:24534762",
+    "pmid:23933208",
+    "pmid:23364790",
+    "pmid:23263592",
+    "pmid:23026538",
+    "pmid:22527233",
+    "pmid:22520093",
+    "pmid:22342974",
+    "pmid:22297462",
+    "pmid:21108634",
+    "pmid:20589872",
+    "pmid:19429075",
+    "pmid:19370769",
+    "pmid:19259763",
+    "pmid:19039037",
+    "pmid:18182848",
+    "pmid:17965145",
+    "pmid:17961920",
+    "pmid:17420317",
+    "pmid:16967484",
+    "pmid:16858508",
+    "pmid:16251216",
+    "pmid:16199124",
+    "pmid:15553088",
+    "pmid:15223312",
+    "pmid:15148151",
+    "pmid:15133824",
+    "pmid:14756671",
+    "pmid:12925365",
+    "pmid:12805114",
+    "pmid:12764052",
+    "pmid:12614315",
+    "pmid:12235319",
+    "pmid:12042281",
+    "pmid:11939898",
+    "pmid:11807410",
+    "pmid:11711886",
+    "pmid:11709002",
+    "pmid:11689158",
+    "pmid:11574112",
+    "pmid:11198291",
+    "pmid:10942107",
+    "pmid:10894992",
+    "pmid:10814707",
+    "pmid:10768629",
+    "pmid:10766906",
+    "pmid:10677044",
+    "pmid:10564878",
+    "pmid:10515170",
+    "pmid:10486315",
+    "pmid:10453742",
+    "pmid:10332026",
+    "pmid:10085113",
+    "pmid:10084125",
+    "pmid:9949204",
+    "pmid:9887337",
+    "pmid:9758625",
+    "pmid:9705838",
+    "pmid:9696528",
+    "pmid:9647693",
+    "pmid:9613852",
+    "pmid:9507387",
+    "pmid:9462738",
+    "pmid:9385362",
+    "pmid:9361003",
+    "pmid:9187480",
+    "pmid:9124808",
+    "pmid:9109905",
+    "pmid:9106530",
+    "pmid:9050922",
+    "pmid:9020849",
+    "pmid:8962095",
+    "pmid:9001798",
+    "pmid:8651298",
+    "pmid:8655136",
+    "pmid:8780110",
+    "pmid:8644735",
+    "pmid:8852663",
+    "pmid:8926495",
+    "pmid:8559378",
+    "pmid:8557266",
+    "pmid:7633415",
+    "pmid:7868125",
+    "pmid:7824105",
+    "pmid:7885531",
+    "pmid:8136840",
+    "pmid:8136826",
+    "pmid:7734112"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "NBK1491"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "ATN1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "pmid:6808417",
+    "genereviews:NBK1491",
+    "pmid:11160976",
+    "pmid:35245110",
+    "pmid:41147955",
+    "pmid:42359808",
+    "pmid:7842016",
+    "mondo:0007435"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "ATN1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "TR114246"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "Expansion_ATN1/DRPLA"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "5050156"
+   ]
+  }
+ },
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "segment_grammar",
+   "protein_consequence",
+   "somatic_mosaicism",
+   "paternal_expansion_bias"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "id": "NBK1491:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "literal": "CAGCAACAGCAA",
+     "note": "present in all three references (inferred as typical)",
+     "segment": "prefix"
+    },
+    {
+     "segment": "body",
+     "states": {
+      "CAA": "rare interruption (PMID 35245110)",
+      "CAG": "self-loop"
+     }
+    }
+   ]
+  },
+  "interruption_gene_orientation": {
+   "provenance": [
+    {
+     "note": "CAA is in the reference on all builds; seed has no interruption field",
+     "source": "UCSC sequence (all builds)"
+    }
+   ],
+   "value": [
+    "CAA"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": [
+    {
+     "note": "plus-strand gene",
+     "source": "UCSC sequence (all builds)"
+    }
+   ],
+   "value": [
+    "CAA"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": 19.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "CAG",
+    "CAA"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1491:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "PCR fragment; Southern or RP-PCR for large expansions or apparent homozygotes (STRchive; GeneReviews NBK1491)"
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "Pathogenic expansions (48-93) are fully penetrant with the exception of one documented case of 51 repeats; intermediate alleles (36-47) are associated with a milder phenotype and can expand upon transmission [@genereviews:NBK1491]. CAA interruptions have been observed without known clinical association [@pmid:35245110]. Larger repeat size correlates with a severe epilepsy phenotype. Additionally, repeat size is inversely correlated with age of onset in patients presenting initially with epilepsy, but shows no significant correlation in patients presenting initially with gait instability [@pmid:41147955; @pmid:42359808]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": "PCR fragment analysis has detected most moderate alleles, but Southern blotting or RP-PCR have been used in cases of large expansions or when PCR shows an apparently homozygous small allele, to exclude allelic dropout of a larger expansion that failed to amplify [@genereviews:NBK1491]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DRPLA_ATN1"
+   },
+   "value": [
+    "anticipation",
+    "somatic_instability",
+    "paternal_expansion",
+    "length_affects_onset",
+    "length_affects_severity",
+    "length_affects_phenotype"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 19,
+   "normal": true,
+   "structure": "CAG CAA CAG CAA (CAG)15"
+  },
+  "hg38": {
+   "copies": 19,
+   "normal": true,
+   "structure": "CAG CAA CAG CAA (CAG)15"
+  },
+  "t2t": {
+   "copies": 12,
+   "normal": true,
+   "structure": "CAG CAA CAG CAA (CAG)8"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "DRPLA_ATN1",
+ "unmapped": {},
+ "unverified": [
+  "Count convention (with or without 5' CAA-containing prefix) in clinical labs (inferred)"
+ ]
+}

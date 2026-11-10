@@ -1,0 +1,1267 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1427",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1427",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1136/jmg.2003.015412",
+   "id": "pmid:15121777",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15121777",
+   "title": "PHOX2B mutations and polyalanine expansions correlate with the severity of the respiratory phenotype and associated symptoms in both congenital and late onset Central Hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1164/rccm.200605-607cr",
+   "id": "pmid:16873766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16873766",
+   "title": "PHOX2B mutation-confirmed congenital central hypoventilation syndrome: presentation in adulthood.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddi188",
+   "id": "pmid:15888479",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15888479",
+   "title": "Distinct pathogenetic mechanisms for PHOX2B associated polyalanine expansions and frameshift mutations in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng1130",
+   "id": "pmid:12640453",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12640453",
+   "title": "Polyalanine expansion and frameshift mutations of the paired-like homeobox gene PHOX2B in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0800026",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0800026",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.7759/cureus.99114",
+   "id": "pmid:41531556",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41531556",
+   "title": "Paired-Like Homeobox 2B (PHOX2B) Mutation and the Hidden Endocrine Puzzle: Hyperinsulinism in Congenital Central Hypoventilation Syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/a-2873-6868",
+   "id": "pmid:42344868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42344868",
+   "title": "Refractory Neonatal Apnea Revealing Congenital Central Hypoventilation Syndrome: Improved Outcome through Early Multidisciplinary Intervention.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2025.103888",
+   "id": "pmid:41420984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41420984",
+   "title": "Generation of iPSC lines (UMILi032-A, UMILi033-A, UMILi034-A, UMILi035-A, UMILi036-A) from five Congenital Central Hypoventilation Syndrome patients carrying different poly-alanine expansion mutations in the PHOX2B gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-025-01429-8",
+   "id": "pmid:41188450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41188450",
+   "title": "PHOX2B deletion in congenital central hypoventilation syndrome: is this sufficient for pathogenesis?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2024.148358",
+   "id": "pmid:38467313",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467313",
+   "title": "Recurrence of CCHS-associated PHOX2B Poly-Alanine expansion variant due to paternal mosaicism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ehjcr/ytae109",
+   "id": "pmid:38454954",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38454954",
+   "title": "Pulmonary hypertension in an adult patient with congenital central hypoventilation syndrome: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-024-46236-5",
+   "id": "pmid:38431667",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38431667",
+   "title": "Alternative low-populated conformations prompt phase transitions in polyalanine repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00431-023-05339-9",
+   "id": "pmid:38001308",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38001308",
+   "title": "Characteristics and outcomes in children with congenital central hypoventilation syndrome on long-term mechanical ventilation in the Netherlands.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7554/elife.73130",
+   "id": "pmid:36394266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36394266",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2022.102781",
+   "id": "pmid:35421844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35421844",
+   "title": "Generation of two hiPSC lines (UMILi027-A and UMILi028-A) from early and late-onset Congenital Central hypoventilation Syndrome (CCHS) patients carrying a polyalanine expansion mutation in the PHOX2B gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-021-06746-7",
+   "id": "pmid:34626313",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34626313",
+   "title": "Genetic study of a patient with congenital central hypoventilation syndrome in Iran: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21037/tp-20-303",
+   "id": "pmid:34012823",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34012823",
+   "title": "Congenital central hypoventilation syndrome in neonates: report of fourteen new cases and a review of the literature.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41436-021-01178-x",
+   "id": "pmid:33958749",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33958749",
+   "title": "Paired-like homeobox gene (PHOX2B) nonpolyalanine repeat expansion mutations (NPARMs): genotype-phenotype correlation in congenital central hypoventilation syndrome (CCHS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fped.2021.648927",
+   "id": "pmid:33855005",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33855005",
+   "title": "How the Management of Children With Congenital Central Hypoventilation Syndrome Has Changed Over Time: Two Decades of Experience From an Italian Center.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mgg3.1528",
+   "id": "pmid:33047879",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33047879",
+   "title": "A respiratory/Hirschsprung phenotype in a three-generation family associated with a novel pathogenic PHOX2B splice donor mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2020.101955",
+   "id": "pmid:32822965",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32822965",
+   "title": "Generation and characterization of iPSC lines (BGUi004-A, BGUi005-A) from two identical twins with polyalanine expansion in the paired-like homeobox 2B (PHOX2B) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00431-019-03568-5",
+   "id": "pmid:31950261",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31950261",
+   "title": "Life-threatening cardiac arrhythmias in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ped.13812",
+   "id": "pmid:30786110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30786110",
+   "title": "Novel PHOX2B mutations in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.61047",
+   "id": "pmid:30672101",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30672101",
+   "title": "Congenital central hypoventilation syndrome: Severe disease caused by co-occurrence of two PHOX2B variants inherited separately from asymptomatic family members.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejmg.2018.09.008",
+   "id": "pmid:30227298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30227298",
+   "title": "A novel PHOX2B gene mutation in an extremely low birth weight infant with congenital central hypoventilation syndrome and variant Hirschsprung's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/cell.2017.0012",
+   "id": "pmid:29058474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29058474",
+   "title": "Prolonged Expansion Induces Spontaneous Neural Progenitor Differentiation from Human Gingiva-Derived Mesenchymal Stem Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5664/jcsm.6818",
+   "id": "pmid:28992836",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28992836",
+   "title": "Carbamazepine Improves Apneic Episodes in Congenital Central Hypoventilation Syndrome (CCHS) With a Novel",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5507/bp.2016.038",
+   "id": "pmid:27485184",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27485184",
+   "title": "Significant phenotype variability of congenital central hypoventilation syndrome in a family with polyalanine expansion mutation of the PHOX2B gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m115.679027",
+   "id": "pmid:27129232",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27129232",
+   "title": "Alanine Expansions Associated with Congenital Central Hypoventilation Syndrome Impair PHOX2B Homeodomain-mediated Dimerization and Nuclear Import.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1378/chest.15-0402",
+   "id": "pmid:26378991",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26378991",
+   "title": "Congenital Central Hypoventilation Syndrome: Neurocognition Already Reduced in Preschool-Aged Children.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pbc.25723",
+   "id": "pmid:26375764",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26375764",
+   "title": "Oncologic Phenotype of Peripheral Neuroblastic Tumors Associated With PHOX2B Non-Polyalanine Repeat Expansion Mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/jhg.2015.65",
+   "id": "pmid:26063465",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26063465",
+   "title": "Genotype-phenotype relationship in Japanese patients with congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pbc.25572",
+   "id": "pmid:26011159",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26011159",
+   "title": "Treatment of neuroblastoma in congenital central hypoventilation syndrome with a PHOX2B polyalanine repeat expansion mutation: New twist on a neurocristopathy syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-015-1441-0",
+   "id": "pmid:25975378",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25975378",
+   "title": "Dysregulation of locus coeruleus development in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000000781",
+   "id": "pmid:25085640",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25085640",
+   "title": "Genetic analysis of PHOX2B in sudden unexpected death in epilepsy cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00414-013-0962-0",
+   "id": "pmid:24442913",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24442913",
+   "title": "PHOX2B polyalanine repeat length is associated with sudden infant death syndrome and unclassified sudden infant death in the Dutch population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00431-013-2171-8",
+   "id": "pmid:24135798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24135798",
+   "title": "An unusual cause of fetal hypomobility:congenital central hypoventilation syndrome associated with hirschsprung disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ppul.22790",
+   "id": "pmid:23460545",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23460545",
+   "title": "Recurrence of CCHS associated PHOX2B poly-alanine expansion mutation due to maternal mosaicism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ppul.22731",
+   "id": "pmid:23460419",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23460419",
+   "title": "Heterozygous 24-polyalanine repeats in the PHOX2B gene with different manifestations across three generations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2012.10.019",
+   "id": "pmid:23103552",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23103552",
+   "title": "Transcriptional dysregulation and impairment of PHOX2B auto-regulatory mechanism induced by polyalanine expansion mutations associated with congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1542/peds.2011-3844",
+   "id": "pmid:23045564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23045564",
+   "title": "A triple threat: Down syndrome, congenital central hypoventilation syndrome, and Hirschsprung disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci63401",
+   "id": "pmid:22922260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22922260",
+   "title": "Autonomic neurocristopathy-associated mutations in PHOX2B dysregulate Sox10 expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12098-012-0837-2",
+   "id": "pmid:22829249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22829249",
+   "title": "Congenital central hypoventilation syndrome with PHOX2B gene mutation: are we missing the diagnosis?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.35499",
+   "id": "pmid:22821709",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22821709",
+   "title": "Germline mosaicism of PHOX2B mutation accounts for familial recurrence of congenital central hypoventilation syndrome (CCHS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/jhg.2012.27",
+   "id": "pmid:22437207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22437207",
+   "title": "Inheritance of polyalanine expansion mutation of PHOX2B in congenital central hypoventilation syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/pr.2011.38",
+   "id": "pmid:22278185",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22278185",
+   "title": "Pupillometry in congenital central hypoventilation syndrome (CCHS): quantitative evidence of autonomic nervous system dysregulation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5001/omj.2011.87",
+   "id": "pmid:22125732",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22125732",
+   "title": "Late Onset Central Hypoventilation Syndrome due to a Heterozygous Polyalanine Repeat Expansion Mutation in the PHOX2B Gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00431-011-1434-5",
+   "id": "pmid:21373876",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21373876",
+   "title": "PHOX2B mutations in patients with Ondine-Hirschsprung disease and a review of the literature.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2010.01383.x",
+   "id": "pmid:20236122",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20236122",
+   "title": "Congenital central hypoventilation syndrome: genotype-phenotype correlation in parents of affected children carrying a PHOX2B expansion mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/jhg.2009.109",
+   "id": "pmid:19881470",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19881470",
+   "title": "Polyalanine expansion of PHOX2B in congenital central hypoventilation syndrome: rs17884724:A>C is associated with 7-alanine expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2353/ajpath.2009.090019",
+   "id": "pmid:19608868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19608868",
+   "title": "MYCN promotes the expansion of Phox2B-positive neuronal progenitors to drive neuroblastoma development.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1651-2227.2008.01039.x",
+   "id": "pmid:18798833",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18798833",
+   "title": "Later-onset congenital central hypoventilation syndrome due to a heterozygous 24-polyalanine repeat expansion mutation in the PHOX2B gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.9516",
+   "id": "pmid:18157832",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18157832",
+   "title": "Parental origin and somatic mosaicism of PHOX2B mutations in Congenital Central Hypoventilation Syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-007-0197-3",
+   "id": "pmid:17928950",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17928950",
+   "title": "De novo polyalanine expansion of PHOX2B in congenital central hypoventilation syndrome: unequal sister chromatid exchange during paternal gametogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/thx.2006.068908",
+   "id": "pmid:17909190",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17909190",
+   "title": "Central hypoventilation with PHOX2B expansion mutation presenting in adulthood.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.biocel.2006.08.014",
+   "id": "pmid:17045833",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17045833",
+   "title": "Geldanamycin promotes nuclear localisation and clearance of PHOX2B misfolded proteins containing polyalanine expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1164/rccm.200602-305oc",
+   "id": "pmid:16888290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16888290",
+   "title": "Congenital central hypoventilation syndrome: PHOX2B mutations and phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1525-1578(10)60598-3",
+   "id": "pmid:16258163",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16258163",
+   "title": "Sensitive detection of polyalanine expansions in PHOX2B by polymerase chain reaction using bisulfite-converted DNA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddi401",
+   "id": "pmid:16249188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16249188",
+   "title": "Molecular consequences of PHOX2B missense, frameshift and alanine expansion mutations leading to autonomic dysfunction.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 41748049,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    }
+   ],
+   "start0": 41747989
+  },
+  "hg38": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 41746032,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    }
+   ],
+   "start0": 41745972
+  },
+  "t2t": {
+   "chrom": "chr4",
+   "convention": "0-based half-open",
+   "end": 41719805,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CCHS_PHOX2B"
+    }
+   ],
+   "start0": 41719745
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Hereditary Cancer GCEP",
+   "Date": "12/30/2022",
+   "Description": "https://search.clinicalgenome.org/CCID:005790",
+   "Disease_ID": "CCHS",
+   "Gene": "PHOX2B",
+   "Inheritance": "AD",
+   "Locus_ID": "CCHS_PHOX2B",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP9",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": 6,
+   "publication_interval_years": 11,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 5,
+    "Genetic Evidence": 12
+   },
+   "total_score": 17
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Typical: 0-2 [@genereviews:NBK1427; @pmid:15121777]; Range: 0-36 [@pmid:16873766]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 36.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Congenital central hypoventilation syndrome"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "A rare disease due to a severely impaired central autonomic control of breathing and dysfunction of the autonomous nervous system. The incidence is estimated to be at 1 of 200 000 livebirths. A heterozygous mutation of the PHOX-2B gene is found in 90% of the patients. Association with Hirschsprung's disease is observed in 16% of the cases (adapted from Mondo) [@mondo:0800026]. Hyperinsulinism has been observed in patients [@pmid:41531556]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "CCHS"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "8535"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "HP:0000358 Posteriorly rotated ears",
+    "HP:0000369 Low-set ears",
+    "HP:0000494 Downslanted palpebral fissures",
+    "HP:0000975 Hyperhidrosis",
+    "HP:0001250 Seizure",
+    "HP:0001252 Hypotonia",
+    "HP:0002093 Respiratory insufficiency",
+    "HP:0002104 Apnea",
+    "HP:0002251 Aganglionic megacolon",
+    "HP:0002270 Abnormality of the autonomic nervous system",
+    "HP:0002791 Hypoventilation",
+    "HP:0002877 Nocturnal hypoventilation",
+    "HP:0003005 Ganglioneuroma",
+    "HP:0003006 Neuroblastoma",
+    "HP:0004370 Abnormality of temperature regulation",
+    "HP:0006747 Ganglioneuroblastoma",
+    "HP:0007110 Central hypoventilation",
+    "HP:0011968 Feeding difficulties",
+    "HP:0012332 Abnormal autonomic nervous system physiology",
+    "HP:0012416 Hypercapnia",
+    "HP:0012418 Hypoxemia",
+    "HP:0012450 Chronic constipation",
+    "HP:0031857 Ineffective esophageal peristalsis",
+    "HP:0031861 Decreased heart rate variability",
+    "HP:0100006 Neoplasm of the central nervous system",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "CNT119"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "LoF/GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Polyalanine expansion leading to loss or gain of function, dependent on altered protein product [@pmid:38467784; @genereviews:NBK1427]. Correlation between length and reduced transcriptional activity [@pmid:15888479]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "1794285"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "0800026"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "209880"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "661"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Incidence is 1:148000-200000 births (Estimated, may include mild/undiagnosed or be overestimated globally) [@genereviews:NBK1427]. Rare, but reported worldwide [@pmid:15121777]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 2.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 0.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "PHOX2B"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "CCHS_PHOX2B"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Coding Exon 3"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "603851"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "2003 [@pmid:12640453]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 20
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 9
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 25
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 21
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 33
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 26
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "pmid:42344868",
+    "pmid:41420984",
+    "pmid:41188450",
+    "pmid:38467313",
+    "pmid:38454954",
+    "pmid:38431667",
+    "pmid:38001308",
+    "pmid:36394266",
+    "pmid:35421844",
+    "pmid:34626313",
+    "pmid:34012823",
+    "pmid:33958749",
+    "pmid:33855005",
+    "pmid:33047879",
+    "pmid:32822965",
+    "pmid:31950261",
+    "pmid:30786110",
+    "pmid:30672101",
+    "pmid:30227298",
+    "pmid:29058474",
+    "pmid:28992836",
+    "pmid:27485184",
+    "pmid:27129232",
+    "pmid:26378991",
+    "pmid:26375764",
+    "pmid:26063465",
+    "pmid:26011159",
+    "pmid:25975378",
+    "pmid:25085640",
+    "pmid:24442913",
+    "pmid:24135798",
+    "pmid:23460545",
+    "pmid:23460419",
+    "pmid:23103552",
+    "pmid:23045564",
+    "pmid:22922260",
+    "pmid:22829249",
+    "pmid:22821709",
+    "pmid:22437207",
+    "pmid:22278185",
+    "pmid:22125732",
+    "pmid:21373876",
+    "pmid:20236122",
+    "pmid:19881470",
+    "pmid:19608868",
+    "pmid:18798833",
+    "pmid:18157832",
+    "pmid:17928950",
+    "pmid:17909190",
+    "pmid:17045833",
+    "pmid:16888290",
+    "pmid:16258163",
+    "pmid:16249188"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "NBK1427"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "PHOX2B"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "genereviews:NBK1427",
+    "pmid:15121777",
+    "pmid:16873766",
+    "pmid:38467784",
+    "pmid:15888479",
+    "pmid:12640453",
+    "mondo:0800026",
+    "pmid:41531556"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "PHOX2B"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "TR42548"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "Expansion_CCHS/PHOX2B"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "4725362"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "GCN"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "NGC"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": 15.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "GCN"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Alleles of 24 repeats (and sometimes 25 repeats) correspond to delayed disease onset and/or milder phenotype; alleles above benign range (9-20 repeats) and below the pathogenic range (26-33 repeats) have uncertain significance [@genereviews:NBK1427]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": "Short-read sequencing and exome sequencing are reportedly unable to accurately detect these expansions. Fragment analysis is the standard detection method, while Sanger sequencing determines the exact repeat size [@genereviews:NBK1427]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CCHS_PHOX2B"
+   },
+   "value": [
+    "length_affects_onset",
+    "length_affects_severity"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "CCHS_PHOX2B",
+ "unmapped": {}
+}

@@ -1,0 +1,12 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "licence": "CC-BY-4.0",
+ "sha256": {
+  "STRchive-citations.json": "b735e3cec9ded625fef5d3ff3c58ba2dfc7be0858f7ef81e165cbe55bc657557",
+  "STRchive-loci.json": "16301ecb00239f0e3c684913aefc2f48c6f5a7c2a481958aab4db55d282bca86",
+  "STRchive-loci.schema.json": "d469efab6f8103d98c62c76d852f017455e9d91b6780f51ae10325e103f56d07",
+  "criTRia-curations.json": "40fa1f4fc8ffa2c62ad952b8fe77d161ae7f2db1efa68b77bd0ad1dbd956107a"
+ },
+ "source": "dashnowlab/STRchive"
+}

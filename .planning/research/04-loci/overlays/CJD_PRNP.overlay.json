@@ -1,0 +1,894 @@
+{
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "CJD_PRNP",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/PRNP.md",
+  "coordinate_convention": {
+    "overlay": "0-based half-open",
+    "note": "Deep file uses 0-based half-open; starts are STRchive start0 - 27 (include R1), ends unchanged."
+  },
+  "fields": [
+    {
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:9449",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:9449"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "refseq": "NM_000311.5",
+        "ensembl": "ENST00000379440.9"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:9449"
+        }
+      ]
+    },
+    {
+      "path": "identity.uniprot",
+      "action": "add",
+      "value": "P04156",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:9449"
+        }
+      ]
+    },
+    {
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "identity.location_in_gene",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "location_in_gene",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229",
+          "note": "0039: only coding exon"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg19",
+      "action": "override",
+      "value": {
+        "chrom": "chr20",
+        "start0": 4680016,
+        "end": 4680139,
+        "convention": "0-based half-open",
+        "length_bp": 123
+      },
+      "reason": "STRchive JSON start0 4680043 covers octarepeats only; start moved 27 bp to include the R1 nonapeptide prefix (as STRchive's own TRGT/EH catalog); end unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr20;start=4680016;end=4680139",
+          "note": "R1-R2-R2-R3-R4, 123 bp"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "override",
+      "value": {
+        "chrom": "chr20",
+        "start0": 4699370,
+        "end": 4699493,
+        "convention": "0-based half-open",
+        "length_bp": 123
+      },
+      "reason": "STRchive JSON start0 4699397 covers octarepeats only; start moved 27 bp to include the R1 nonapeptide prefix (as STRchive's own TRGT/EH catalog); end unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr20;start=4699370;end=4699493",
+          "note": "R1-R2-R2-R3-R4, 123 bp"
+        },
+        {
+          "source": "STRchive TRGT/EH catalog",
+          "note": "chr20:4699370-4699493"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr20",
+        "start0": 4738606,
+        "end": 4738705,
+        "convention": "0-based half-open",
+        "length_bp": 99
+      },
+      "reason": "STRchive JSON start0 4738633 covers octarepeats only; start moved 27 bp to include the R1 nonapeptide prefix (as STRchive's own TRGT/EH catalog); end unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr20;start=4738606;end=4738705",
+          "note": "R1-R2-R3-R4, 99 bp (1-OPRD)"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.flanks",
+      "action": "add",
+      "value": {
+        "orientation": "reference (= gene)",
+        "left_50": "GGGGCAGCCGATACCCGGGGCAGGGCAGCCCTGGAGGCAACCGCTACCCA",
+        "right_50": "GGAGGTGGCACCCACAGTCAGTGGAACAAGCCGAGTAAGCCAAAAACCAA",
+        "identical_across_builds": true,
+        "left_ends_in_frame": true
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr20;start=4699320;end=4699543",
+          "note": "50 bp each side"
+        }
+      ]
+    },
+    {
+      "path": "motifs.locus_structure",
+      "action": "confirm",
+      "note": "R1 flank_repeat = prefix; R2 pathogenic_repeat = body",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "locus_structure",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "R1": "CCTCAGGGCGGTGGTGGCTGGGGGCAG",
+        "R2": "CCTCATGGTGGTGGCTGGGGGCAG",
+        "R3": "CCCCATGGTGGTGGCTGGGGACAG",
+        "R4": "CCTCATGGTGGTGGCTGGGGTCAA",
+        "R2a": "CCTCATGGTGGTGGCTGGGGACAG",
+        "R2c": "CCTCATGGCGGTGGCTGGGGGCAG",
+        "R3g": "CCCCATGGTGGTGGCTGGGGGCAG",
+        "lengths": {
+          "R1": 27,
+          "other": 24
+        },
+        "orientation": "gene (= plus)"
+      },
+      "provenance": [
+        {
+          "source": "STRipy",
+          "url": "https://stripy.org/database/PRNP",
+          "note": "citing Goldfarb 1991"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:1683708"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:37152446"
+        }
+      ]
+    },
+    {
+      "path": "motifs.structure",
+      "action": "add",
+      "value": {
+        "prefix": [
+          "R1"
+        ],
+        "body": {
+          "states": [
+            "R2",
+            "R3",
+            "R2a",
+            "R2c",
+            "R3g"
+          ]
+        },
+        "suffix": [
+          "R4"
+        ],
+        "reference_body": {
+          "hg19": [
+            "R2",
+            "R2",
+            "R3"
+          ],
+          "hg38": [
+            "R2",
+            "R2",
+            "R3"
+          ],
+          "t2t": [
+            "R2",
+            "R3"
+          ]
+        }
+      },
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "locus_structure",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229",
+          "note": "0040"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr20;start=4699370;end=4699493",
+          "note": "unit parse"
+        }
+      ]
+    },
+    {
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "normal": "deterministic reference body",
+        "insertion": {
+          "START": {
+            "R2": 1.0
+          },
+          "R2": {
+            "R2": 0.45,
+            "R3": 0.35,
+            "R3g": 0.07,
+            "R2a": 0.05,
+            "R2c": 0.03,
+            "END": 0.05
+          },
+          "R3": {
+            "R2": 0.7,
+            "R3g": 0.05,
+            "END": 0.25
+          },
+          "R3g": {
+            "R2": 0.6,
+            "R3": 0.4
+          },
+          "R2a": {
+            "R2": 0.5,
+            "END": 0.5
+          },
+          "R2c": {
+            "R3": 1.0
+          }
+        },
+        "ponytail": "hand-estimated from 5 published structures; refit when a compiled OPRI set exists"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "from 5 published haplotypes via STRipy"
+        }
+      ]
+    },
+    {
+      "path": "motifs.published_insertion_structures",
+      "action": "add",
+      "value": [
+        "R1-R2-R2-R3-R2-R3g-R2-R2-R3-R4",
+        "R1-R2-R2-R2-R3-R2-R3g-R2-R2-R3-R4",
+        "R1-R2-R2c-R3-R2-R3-R2-R3-R2-R3g-R3-R4",
+        "R1-R2-R2-R3-R2-R2-R2-R2-R2-R2-R2-R2a-R4",
+        "R1-R2-R2-R3-R2-R3-R3g-R2-R2a-R2-R3-R2-R3-R4"
+      ],
+      "note": "mechanism: unequal crossover; R2c likely independent point mutation",
+      "provenance": [
+        {
+          "source": "STRipy",
+          "note": "Goldfarb 1991, Krasemann 1995"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:1683708"
+        }
+      ]
+    },
+    {
+      "path": "motifs.ref_copies",
+      "action": "add",
+      "value": 4,
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr20;start=4699370;end=4699493",
+          "note": "4 octarepeats (R2..R4); CHM13 3"
+        }
+      ]
+    },
+    {
+      "path": "length_model.count_convention",
+      "action": "add",
+      "value": "octarepeats R2..R4, excluding R1; hg38 reference = 4",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/PRNP.md",
+          "section": "Ranges"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 3,
+      "reason": "1-OPRD (3 octarepeats) is common and benign",
+      "provenance": [
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr20;start=4738606;end=4738705",
+          "note": "1-OPRD in reference"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229"
+        }
+      ]
+    },
+    {
+      "path": "length_model.uncertain",
+      "action": "add",
+      "value": [
+        5,
+        7
+      ],
+      "note": "1-2 OPRI at most low risk; whether 3-OPRI is pathogenic is unclear",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:34578375"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 8,
+      "reason": "Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:34578375"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229",
+          "note": "1-12 extra"
+        }
+      ]
+    },
+    {
+      "path": "length_model.alt_thresholds",
+      "action": "add",
+      "value": {
+        "strchive": {
+          "benign": [
+            4,
+            4
+          ],
+          "pathogenic": [
+            5,
+            16
+          ]
+        },
+        "stripy_elements": {
+          "normal": 5,
+          "pathogenic_min": 10,
+          "convention": "elements incl. R1"
+        }
+      },
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRipy"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "normal": {
+          "4": 0.99,
+          "3": 0.01
+        },
+        "insertion": {
+          "5": 0.3,
+          "6": 0.15,
+          "7": 0.05,
+          "8": 0.05,
+          "9": 0.15,
+          "10": 0.1,
+          "11": 0.08,
+          "12": 0.06,
+          "13": 0.03,
+          "14": 0.02,
+          "15": 0.005,
+          "16": 0.005
+        }
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "placeholder; 1-OPRD frequency unverified"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0007403 / MONDO:0007656"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen_validity",
+      "action": "add",
+      "value": null,
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "PRNP",
+          "note": "not in snapshot"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc_validity",
+      "action": "add",
+      "value": {
+        "GSS": "Definitive",
+        "inherited CJD": "Strong",
+        "HDL1": "Strong"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:9449"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "confirm",
+      "note": "reduced, age-dependent penetrance",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "inheritance",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229"
+        }
+      ]
+    },
+    {
+      "path": "disease.mechanism",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "mechanism",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:19381258"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:16452616"
+        }
+      ]
+    },
+    {
+      "path": "disease.phenotype_by_length",
+      "action": "add",
+      "value": "CJD-like if <=6 extra, GSS-like if >=6 extra (boundary overlaps); onset falls and duration rises with repeat number; large insertions mean onset ~38 y",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:35976293"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:36277922"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:1683708"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:36977684"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "opri",
+          "kind": "length_insertion",
+          "unit_bp": 24,
+          "in_frame": true,
+          "k": [
+            1,
+            12
+          ],
+          "unit_types": [
+            "R2",
+            "R3",
+            "R2a",
+            "R2c",
+            "R3g"
+          ],
+          "class_by_threshold": "default (k>=4 pathogenic; 1-3 uncertain)"
+        },
+        {
+          "id": "oprd1",
+          "kind": "length_deletion",
+          "units": 1,
+          "class": "benign"
+        },
+        {
+          "id": "oprd2",
+          "kind": "length_deletion",
+          "units": 2,
+          "class": "uncertain"
+        },
+        {
+          "id": "synonymous_unit_variants",
+          "units": [
+            "R2a",
+            "R2c",
+            "R3g"
+          ],
+          "class": "benign alone; insertion-haplotype markers"
+        },
+        {
+          "id": "m129v",
+          "kind": "snv",
+          "hgvs_c": "NM_000311.5:c.385A>G",
+          "rsid": "rs1799990",
+          "class": "modifier",
+          "phase_with_repeat": true,
+          "src": "GeneReviews NBK1229:0039"
+        },
+        {
+          "id": "opri1_clinvar",
+          "clinvar": "VCV002683528",
+          "class": "conflicting",
+          "hgvs": "c.180TCATGGTGGTGGCTGGGGGCAGCC[3] (phase-shifted unit)"
+        },
+        {
+          "id": "opri4_clinvar",
+          "clinvar": "VCV000689659",
+          "class": "pathogenic (1 star)"
+        },
+        {
+          "id": "point_mutations",
+          "examples": [
+            "E200K",
+            "P102L",
+            "D178N"
+          ],
+          "scope": "outside VNTR"
+        }
+      ],
+      "note": "pack stores units as R2; HGVS exporter shifts phase (inferred requirement)",
+      "provenance": [
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_get_variant",
+          "id": "VCV000689659",
+          "note": "release 2026-10-19"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_get_variant",
+          "id": "VCV002683528"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229",
+          "note": "0039"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:34578375"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "coding": true,
+        "frame": 0,
+        "per_unit_aa": 8,
+        "unit_peptides": {
+          "R1": "PQGGGGWGQ",
+          "R2": "PHGGGWGQ",
+          "R3": "PHGGGWGQ",
+          "R4": "PHGGGWGQ",
+          "R2a": "PHGGGWGQ",
+          "R2c": "PHGGGWGQ",
+          "R3g": "PHGGGWGQ"
+        },
+        "first_codon": 51,
+        "first_codon_verified": false
+      },
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229",
+          "note": "0039-0040"
+        },
+        {
+          "source": "inferred",
+          "note": "codon translation of reference"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        {
+          "id": "pcr_fragment_sizing",
+          "resolves_length": true,
+          "resolves_units": false,
+          "region": "codons 51-91"
+        },
+        {
+          "id": "sanger",
+          "resolves_units": true
+        },
+        {
+          "id": "exome_r3g_marker",
+          "src": "PMID:37152446"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:37152446"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1229"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        {
+          "tool": "ExpansionHunter (STRchive catalog)",
+          "model": "(CCTCAGGGCGGTGGTGGCTGGGGGCAG)*(CCTCATGGTGGTGGCTGGGGGCAG)*",
+          "regions_hg38": [
+            "chr20:4699370-4699397",
+            "chr20:4699397-4699493"
+          ]
+        },
+        {
+          "tool": "TRGT (STRchive catalog)",
+          "motifs": "R1 + R2 + 2 phase variants",
+          "region_hg38": "chr20:4699370-4699493"
+        }
+      ],
+      "note": "truth must record per-unit identity",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/catalogs/",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "coordinates.hg38",
+      "values": [
+        {
+          "source": "STRchive JSON",
+          "value": "4699397-4699493 (octarepeats only)"
+        },
+        {
+          "source": "STRchive TRGT/EH catalog",
+          "value": "4699370-4699493"
+        },
+        {
+          "source": "STRipy 1-based",
+          "value": "4699370-4699445 (ends after R1-R2-R2 +1 bp; truncated, inferred)"
+        }
+      ],
+      "chosen": "4699370-4699493",
+      "reason": "R1..R4 so the prefix unit is simulated"
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 5
+        },
+        {
+          "source": "GeneReviews NBK1229",
+          "value": 5
+        },
+        {
+          "source": "STRipy (elements)",
+          "value": "10 elements = 9 OR"
+        },
+        {
+          "source": "Brennecke 2021 PMID:34578375",
+          "value": 8
+        }
+      ],
+      "chosen": 8,
+      "reason": "most recent population-calibrated evidence"
+    },
+    {
+      "path": "length_model.benign_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 4
+        },
+        {
+          "source": "1-OPRD (CHM13 reference)",
+          "value": 3
+        }
+      ],
+      "chosen": 3,
+      "reason": "1-OPRD is benign"
+    }
+  ],
+  "model": {
+    "class": "vntr",
+    "engine_features": [
+      "unit_alphabet",
+      "segment_grammar",
+      "per_unit_identity_in_truth",
+      "linked_snv (M129V)",
+      "protein_consequence"
+    ]
+  },
+  "reference_alleles": {
+    "hg19": {
+      "copies": 4,
+      "normal": true
+    },
+    "hg38": {
+      "copies": 4,
+      "normal": true
+    },
+    "t2t": {
+      "copies": 3,
+      "normal": true,
+      "note": "1-OPRD (benign); not the normal 4-repeat allele"
+    }
+  },
+  "gaps": [
+    "no compiled database of published OPRI unit strings; transitions hand-estimated from 5 structures",
+    "1-OPRD/2-OPRD population frequencies not verified; deleted unit in CHM13 1-OPRD indistinguishable",
+    "insertion length distribution placeholder",
+    "R1 codon index and HGVS c. positions not checked against NM_000311.5",
+    "STRipy population counts (1/2/3) unit and source unresolved",
+    "whether 3-OPRI is pathogenic is unclear"
+  ],
+  "unverified": [
+    "Brennecke 2021 read as abstract; '>=4 extra' via STRipy",
+    "2-OPRD in CJD cases",
+    "first_codon 51",
+    "STRchive gnomAD summary interpretation"
+  ],
+  "unmapped": []
+}

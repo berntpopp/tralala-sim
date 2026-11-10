@@ -1,0 +1,2033 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK599589",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK599589",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1002/ana.27060",
+   "id": "pmid:39263992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39263992",
+   "title": "Clinical, Radiological and Pathological Features of a Large American Cohort of Spinocerebellar Ataxia (SCA27B).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1056/nejmoa2207406",
+   "id": "pmid:36516086",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36516086",
+   "title": "Deep Intronic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2023-331490",
+   "id": "pmid:37399286",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37399286",
+   "title": "Intronic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-024-52148-1",
+   "id": "pmid:39227614",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39227614",
+   "title": "Identification and characterisation of pathogenic and non-pathogenic FGF14 repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70008",
+   "id": "pmid:40007153",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40007153",
+   "title": "Targeted Long-Read Sequencing as a Single Assay Improves the Diagnosis of Spastic-Ataxia Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf183",
+   "id": "pmid:40379261",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40379261",
+   "title": "FGF14 repeat length and mosaic interruptions: modifiers of spinocerebellar ataxia 27B?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-024-01808-5",
+   "id": "pmid:38937606",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38937606",
+   "title": "A common flanking variant is associated with enhanced stability of the FGF14-SCA27B repeat locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-024-01743-3",
+   "id": "pmid:39604554",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39604554",
+   "title": "Frequency of FGF14 intronic GAA repeat expansion in patients with multiple system atrophy and undiagnosed ataxia in the Japanese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf456",
+   "id": "pmid:41327893",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41327893",
+   "title": "Long-read sequencing identifies FGF14 repeat expansions in Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70128",
+   "id": "pmid:41277530",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41277530",
+   "title": "A Complex FGF14 (TTC)/(TGC) Repeat Expansion in Parkinson's Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.70184",
+   "id": "pmid:42204984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42204984",
+   "title": "GAA-FGF14 Ataxia Is a Frequently Overlooked Cause of Sporadic Adult-Onset Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12506-x",
+   "id": "pmid:38886208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38886208",
+   "title": "Spinocerebellar ataxia 27B: a frequent and slowly progressive autosomal-dominant cerebellar ataxia-experience from an Italian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2023.05.005",
+   "id": "pmid:37267898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37267898",
+   "title": "An intronic GAA repeat expansion in FGF14 causes the autosomal-dominant adult-onset ataxia SCA27B/ATX-FGF14.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02003-4",
+   "id": "pmid:42096001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42096001",
+   "title": "Identification of FGF14 GAA Expansions in Polish Patients with Undiagnosed Cerebellar Ataxia - A Preliminary Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2026.125969",
+   "id": "pmid:42090775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42090775",
+   "title": "Challenges in the diagnosis of spinocerebellar ATAXIA 27B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2022.11.015",
+   "id": "pmid:36493768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36493768",
+   "title": "An intronic GAA repeat expansion in FGF14 causes the autosomal-dominant adult-onset ataxia SCA50/ATX-FGF14.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/pn-2023-003938",
+   "id": "pmid:39349043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39349043",
+   "title": "Repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nrleng.2026.501924",
+   "id": "pmid:42044943",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42044943",
+   "title": "Long-term response to aminopyridines in a cohort of patients with ataxia associated with downbeat nystagmus due to the FGF14 GAA expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200253",
+   "id": "pmid:39996128",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39996128",
+   "title": "Involvement of the Superior Cerebellar Peduncles in GAA-",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02041-y",
+   "id": "pmid:42371259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42371259",
+   "title": "Phenotype and Genetics of Spinocerebellar Ataxia Type 27B: Novel Movement-disorder Features, Cognitive Impairment, and Repeat Expansion Findings.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-14015-5",
+   "id": "pmid:42481725",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42481725",
+   "title": "Cerebellar cognitive affective syndrome (CCAS) and [18F]-FDG PET findings in spinocerebellar ataxia type SCA27B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/humu/3130383",
+   "id": "pmid:42293335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42293335",
+   "title": "Structural Variant and Repeat Expansion Findings Identified by Optical Genome Mapping in Complex Autism Spectrum Disorder With Concomitant Neurodevelopmental Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.14633",
+   "id": "pmid:39435674",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39435674",
+   "title": "Utility of Optical Genome Mapping in Repeat Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2026.108965",
+   "id": "pmid:42710251",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42710251",
+   "title": "FGF14 (GAA) repeat expansion-associated Ataxia (SCA27B): Expanding the clinical and diagnostic spectrum from the first genetically confirmed case in Argentina.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200424",
+   "id": "pmid:42699715",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42699715",
+   "title": "Characteristics of a Cohort of Individuals With SCA27B Associated With Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/advs.77475",
+   "id": "pmid:42667167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42667167",
+   "title": "Optimized Cas9-Enriched Nanopore Sequencing and Analysis Workflow for Clinical Diagnosis of Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106437",
+   "id": "pmid:42603514",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42603514",
+   "title": "Longitudinal progression, metrics, age-dependence, and modifiers of ataxia severity in SCA27B: a multicentre study of 219 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2026.104055",
+   "id": "pmid:42391783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42391783",
+   "title": "Establishment and characterization of three human pluripotent stem cell lines from patients with spinocerebellar ataxia 27B (SCA27B).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13867-1",
+   "id": "pmid:42178418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42178418",
+   "title": "Frequency and phenotype of GAA-FGF14 disease in bilateral vestibulopathy syndromes: insights from repeat expansion carriers, including a case of co-occurrence with RFC1-related CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13880-4",
+   "id": "pmid:42168446",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42168446",
+   "title": "SCA27B in Brazil: frequency, phenotype and genotype-phenotype correlations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2026.108329",
+   "id": "pmid:42055934",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42055934",
+   "title": "Expert commentary for \"Episodic cerebellar ataxia mimicking stroke - diagnostic and therapeutic lessons from SCA27B\".",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000214754",
+   "id": "pmid:41698164",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41698164",
+   "title": "Pearls & Oy-sters: SCA27B as an Elusive Genetic Cause of Episodic Neurologic Symptoms in Later Adulthood.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70190",
+   "id": "pmid:41504274",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41504274",
+   "title": "Clinical, Genetic, and Imaging Characteristics of SCA27B: Insights from a Large Dutch Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01921-z",
+   "id": "pmid:41118032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41118032",
+   "title": "First Report of Co-Occurring FGF14 (SCA27B) and RFC1 (CANVAS) Repeat Expansions in Two of Three Siblings with Late-Onset Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13422-4",
+   "id": "pmid:41065930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41065930",
+   "title": "Clinical characteristics, cerebellar MR spectroscopy and response to 3,4-diaminopyridine in spinocerebellar ataxia 27B: the Sheffield Ataxia Centre experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13433-1",
+   "id": "pmid:41055766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41055766",
+   "title": "Video head impulse test differentiates RFC1-CANVAS, FGF14-SCA27B, and idiopathic late-onset cerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13387-4",
+   "id": "pmid:40974444",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40974444",
+   "title": "Delineating the pathogenic threshold and phenotypic spectrum of SCA27B: findings from a large French-Canadian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01906-y",
+   "id": "pmid:40906330",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40906330",
+   "title": "Ocular Motor and Vestibular Profile in Spinocerebellar Ataxia Type 27B: Toward a Practical Bedside Diagnostic Framework.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf318",
+   "id": "pmid:40898875",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40898875",
+   "title": "Repeat-associated ataxias in a German patient cohort analysed by targeted parallel long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.08.14.25333596",
+   "id": "pmid:40894141",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40894141",
+   "title": "Long-read sequencing identifies",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30328",
+   "id": "pmid:40879304",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40879304",
+   "title": "GAA-FGF14 Expansions and CACNA1A Variants: Phenotypic Overlap and Diagnostic Implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-025-01390-6",
+   "id": "pmid:40835733",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40835733",
+   "title": "Unstable FGF14 GAA repeat expansions in Indian ataxia patients: a broader phenotype and involvement of modifier loci?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01882-3",
+   "id": "pmid:40679574",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40679574",
+   "title": "Spinocerebellar Ataxia Type 27B can be Suspected Based on Clinical Phenotype: The Massachusetts General Hospital Ataxia Center Experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13234-6",
+   "id": "pmid:40637932",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40637932",
+   "title": "Late-onset cerebellar ataxia in three European patients with repeat expansions in RFC1 and FGF14: a case series.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2025.107943",
+   "id": "pmid:40623333",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40623333",
+   "title": "FGF14 (GAA\u2219TTC) repeat expansion-related ataxia SCA27B is common in Northern Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.70247",
+   "id": "pmid:40579842",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40579842",
+   "title": "Neuropathy in GAA-FGF14 Late-Onset Cerebellar Ataxia (SCA27B): Prevalence and Characteristics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.70228",
+   "id": "pmid:40556471",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40556471",
+   "title": "Video-Oculography as a Key Diagnostic Tool for SCA27B: A Real-Life Experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2025.105715",
+   "id": "pmid:40273470",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40273470",
+   "title": "The genetic landscape of sporadic adult-onset degenerative ataxia: a multi-modal genetic study of 377 consecutive patients from the longitudinal multi-centre SPORTAX cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf134",
+   "id": "pmid:40239008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40239008",
+   "title": "Intronic FGF14 GAA repeat expansions impact progression and survival in multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70016",
+   "id": "pmid:40191983",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40191983",
+   "title": "FGF14 GAA Intronic Expansion in Unsolved Adult-Onset Ataxia in the Care4Rare Canada Consortium.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26062725",
+   "id": "pmid:40141365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40141365",
+   "title": "ONT in Clinical Diagnostics of Repeat Expansion Disorders: Detection and Reporting Challenges.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-12964-x",
+   "id": "pmid:40024931",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40024931",
+   "title": "Late-onset vestibulocerebellar ataxia: clinical and genetic studies in a long follow-up series of 50 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200244",
+   "id": "pmid:40017559",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40017559",
+   "title": "High Prevalence of the Intronic GAA-",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01786-2",
+   "id": "pmid:39821862",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39821862",
+   "title": "Delayed Progression of Ataxia with a Static Cerebellar Lesion- Consider SCA27B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae479",
+   "id": "pmid:39801711",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39801711",
+   "title": "The",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/narmme/ugae024",
+   "id": "pmid:39723156",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39723156",
+   "title": "Triplex H-DNA structure: the long and winding road from the discovery to its role in human disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12765-8",
+   "id": "pmid:39666057",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39666057",
+   "title": "No evidence for association between GAA-FGF14 expansion and early onset cerebellar ataxia: a study on 85 undiagnosed patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12738-x",
+   "id": "pmid:39666053",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39666053",
+   "title": "How to distinguish spinocerebellar ataxia 27B from late onset cerebellar ataxia: insights from a case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200210",
+   "id": "pmid:39574782",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39574782",
+   "title": "Assessment of the Clinical Interactions of GAA Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.123309",
+   "id": "pmid:39571249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39571249",
+   "title": "Screening for SCA27B, CANVAS and other repeat expansion disorders in Greek patients with late-onset cerebellar ataxia suggests a need to update current diagnostic algorithms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.20344/amp.22232",
+   "id": "pmid:39392764",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39392764",
+   "title": "Spinocerebellar Ataxia Type 27B (SCA27B): A Hereditary Ataxia in Portugal.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awae312",
+   "id": "pmid:39378335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39378335",
+   "title": "Somatic instability of the FGF14-SCA27B GAA\u2022TTC repeat reveals a marked expansion bias in the cerebellum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16441",
+   "id": "pmid:39152783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39152783",
+   "title": "Genetic profiles of multiple system atrophy revealed by exome sequencing, long-read sequencing and spinocerebellar ataxia repeat expansion analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.07.01.24309777",
+   "id": "pmid:39006414",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39006414",
+   "title": "Somatic instability of the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-024-00770-y",
+   "id": "pmid:38976084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38976084",
+   "title": "Spinocerebellar ataxia type 27B (SCA27B) in India: insights from a large cohort study suggest ancient origin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29915",
+   "id": "pmid:38949032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38949032",
+   "title": "Reduced Age-Dependent Penetrance of a Large FGF14 GAA Repeat Expansion in a 74-Year-Old Woman from a German Family with SCA27B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-024-01262-5",
+   "id": "pmid:38866925",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38866925",
+   "title": "Characteristics of tandem repeat inheritance and sympathetic nerve involvement in GAA-FGF14 ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2024-333541",
+   "id": "pmid:38816190",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38816190",
+   "title": "Complete nanopore repeat sequencing of SCA27B (GAA-",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2024.105077",
+   "id": "pmid:38513302",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38513302",
+   "title": "The genetic landscape and phenotypic spectrum of GAA-FGF14 ataxia in China: a large cohort study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.14020",
+   "id": "pmid:38487929",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38487929",
+   "title": "RFC1 and FGF14 Repeat Expansions in Serbian Patients with Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12308-1",
+   "id": "pmid:38472396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38472396",
+   "title": "FGF14 GAA repeat expansion and ZFHX3 GGC repeat expansion in clinically diagnosed multiple system atrophy patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.02.16.24302945",
+   "id": "pmid:38405699",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38405699",
+   "title": "Neuroradiological findings in GAA-",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12229-z",
+   "id": "pmid:38381176",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38381176",
+   "title": "RFC1 repeat expansions in downbeat nystagmus syndromes: frequency and phenotypic profile.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.14482",
+   "id": "pmid:38221848",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38221848",
+   "title": "The FGF14 GAA repeat expansion in Greek patients with late-onset cerebellar ataxia and an overview of the SCA27B phenotype across populations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200118",
+   "id": "pmid:38170134",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38170134",
+   "title": "Paroxysmal Ataxia: A Characteristic Feature of FGF14 Repeat Expansion (SCA27B).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2023.104931",
+   "id": "pmid:38150853",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38150853",
+   "title": "Clinical and genetic keys to cerebellar ataxia due to FGF14 GAA expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200050",
+   "id": "pmid:38058854",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38058854",
+   "title": "Copy Number Variant Analysis of Spinocerebellar Ataxia Genes in a Cohort of Dutch Patients With Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51936",
+   "id": "pmid:37916889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37916889",
+   "title": "Clinical variability associated with intronic FGF14 GAA repeat expansion in Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200094",
+   "id": "pmid:37646005",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37646005",
+   "title": "Frequency of GAA-",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16039",
+   "id": "pmid:37578187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37578187",
+   "title": "Frequency and phenotypic spectrum of spinocerebellar ataxia 27B and other genetic ataxias in a Spanish cohort of late-onset cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.07.30.23293380",
+   "id": "pmid:37577458",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37577458",
+   "title": "Intronic",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-023-36654-8",
+   "id": "pmid:37322040",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37322040",
+   "title": "Optimized testing strategy for the diagnosis of GAA-FGF14 ataxia/spinocerebellar ataxia 27B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad157",
+   "id": "pmid:37165652",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37165652",
+   "title": "GAA-FGF14 ataxia (SCA27B): phenotypic profile, natural history progression and 4-aminopyridine treatment response.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-020-2579-z",
+   "id": "pmid:32717741",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32717741",
+   "title": "Genome-wide detection of tandem DNA repeats that are expanded in autism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejmg.2018.07.005",
+   "id": "pmid:30017992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30017992",
+   "title": "Spinocerebellar ataxia 27 with a novel nonsense variant (Lys177X) in FGF14.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awx081",
+   "id": "pmid:28444220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28444220",
+   "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40673-015-0038-7",
+   "id": "pmid:26677414",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26677414",
+   "title": "Spinocerebellar ataxia 28: a novel AFG3L2 mutation in a German family with young onset, slow progression and saccadic slowing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2015.07.007",
+   "id": "pmid:26149656",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26149656",
+   "title": "Role of long purine stretches in controlling the expression of genes associated with neurological disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201286",
+   "id": "pmid:15470364",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15470364",
+   "title": "Mutation analysis in the fibroblast growth factor 14 gene: frameshift mutation and polymorphisms in patients with inherited ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.5.727",
+   "id": "pmid:15148151",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15148151",
+   "title": "Molecular genetics of hereditary spinocerebellar ataxia: mutation analysis of spinocerebellar ataxia genes and CAG/CTG repeat expansion detection in 225 Italian families.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 301,
+   "path": "length_model.pathogenic_min",
+   "reason": "GeneReviews is the clinical reference; 250-300 kept as reduced penetrance; 180-249 recorded as risk zone",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 320
+    },
+    {
+     "source": "GeneReviews NBK599589",
+     "value": 301
+    },
+    {
+     "source": "STRipy",
+     "value": 250
+    },
+    {
+     "source": "Mohren 2024 PMID:39227614",
+     "value": "180-200 (pure, enrichment)"
+    }
+   ]
+  },
+  {
+   "chosen": 249,
+   "path": "length_model.benign_max",
+   "reason": "GeneReviews; simulator truth labels can still emit the 180-249 risk_zone tag",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 179
+    },
+    {
+     "source": "STRipy",
+     "value": 179
+    },
+    {
+     "source": "GeneReviews",
+     "value": 249
+    }
+   ]
+  },
+  {
+   "chosen": [
+    "GAAGGA",
+    "GCA"
+   ],
+   "path": "motifs.benign_motif_reference_orientation",
+   "reason": "the benign motif is a hexamer; a 3-mer AGG cannot represent it",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": [
+      "AGG",
+      "CAG"
+     ]
+    },
+    {
+     "source": "Mohren 2024",
+     "value": [
+      "GAAGGA (AAGGAG)"
+     ]
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GAA)50; 5' flank GAAGAAAGA",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=102813926;end=102814076"
+    },
+    {
+     "note": "hg19 102813926-102814076",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/FGF14"
+    }
+   ],
+   "reason": "Seed start includes 2-bp partial unit (AA); unit-aligned (GAA)50. Matches STRipy hg19.",
+   "replaces": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 102814076,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     }
+    ],
+    "start0": 102813924
+   },
+   "value": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 102814076,
+    "length_bp": 150,
+    "start0": 102813926
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GAA)50; 3' flank TAG",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=102161576;end=102161726"
+    },
+    {
+     "note": "hg38 102161576-102161726",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/FGF14"
+    }
+   ],
+   "reason": "Seed start includes 2-bp partial unit (AA); unit-aligned (GAA)50. Matches STRipy hg38.",
+   "replaces": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 102161726,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA27B_FGF14"
+     }
+    ],
+    "start0": 102161574
+   },
+   "value": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 102161726,
+    "length_bp": 150,
+    "start0": 102161576
+   }
+  },
+  "t2t": {
+   "chrom": "chr13",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GAA)81 pure; CHM13 lacks the hg38 5' GAAGAAAGA prelude and 3' TAG",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=101377549;end=101377792"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 101377792,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    }
+   ],
+   "start0": 101377549
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Harriet Dashnow",
+   "Curator": "Laurel Hiatt",
+   "Date": "06/04/2025",
+   "Description": "SCA27B/ATX-FGF14 is associated with a pathogenic intronic GAA repeat expansion in FGF14, with cohort data supporting a fully pathogenic range for larger expansions and reduced penetrance for intermediate alleles. Affected individuals typically present with adult-onset, slowly progressive cerebellar ataxia, often with episodic features, gait/balance impairment, ocular motor findings, and cerebellar pathology. Supporting experimental evidence includes FGF14 gene-level mouse and protein-interaction studies.",
+   "Disease_ID": "SCA27B",
+   "Gene": "FGF14",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA27B_FGF14",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.5,
+    "Function": 0.5,
+    "Functional Alteration": 0,
+    "Models": 1.0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:12123606",
+     "Evidence detail": "Gene-level model only: Fgf14-deficient mice were viable but developed ataxia and paroxysmal hyperkinetic dyskinesia with reduced dopamine-agonist responses. This gene-level evidence supports the role of FGF14 in ataxia but is not specific to the intronic GAA SCA27B repeat locus.",
+     "Evidence type": "Non-human model organism",
+     "Score": 1.0,
+     "category_max_score": 4.0,
+     "evidence_category": "Models",
+     "evidence_max_score": 4.0,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2002-07-03"
+     ]
+    },
+    {
+     "Citation": "pmid:17978045",
+     "Evidence detail": "Gene-level variant evidence only: FGF14 F145S reduced Nav channel localization at the axon initial segment, attenuated sodium currents, and disrupted wild-type FGF14 interaction with Nav alpha subunits. This gene-level evidence supports the role of FGF14 in ataxia but is not specific to the intronic GAA SCA27B repeat locus.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2.0,
+     "evidence_category": "Function",
+     "evidence_max_score": 2.0,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-10-31"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:36493768",
+     "Evidence detail": "Thirteen Australian individuals with adult-onset cerebellar ataxia carried pure intronic FGF14 (GAA)>250 expansions by LR-PCR/RP-PCR; eight had genome-sequence support and five were further characterized by long-read sequencing.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6.0,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6.0,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2023-01-05"
+     ]
+    },
+    {
+     "Citation": "pmid:39263992",
+     "Evidence detail": "In 102 genetically confirmed SCA27B patients, the expanded allele had median size 337 repeats (maximum 521), and larger repeat size was associated with younger age at disease onset.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3.0,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2.0,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:12489043",
+     "Evidence detail": "Gene-level evidence only: linkage in an autosomal dominant ataxia family mapped to chromosome 13q34 with maximum LOD score 4.28 at D13S280 and identified FGF14 F145S; not specific to the intronic GAA SCA27B repeat locus. Score was downgraded to 0.5 as the evidence is not specific to the repeat expansion.",
+     "Evidence type": "Segregation",
+     "Score": 0.5,
+     "category_max_score": 3.0,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3.0,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:36516086",
+     "Evidence detail": "The FGF14 (GAA)\u2265250 repeat expansion was significantly associated with late-onset cerebellar ataxia in two independent case\u2013control cohorts: 66 patients and 209 controls in the French Canadian group, and 228 patients and 199 controls in the German group. Odds ratios were 105.60 (CI: 31.09\u2013334.20) and 8.76 (CI: 3.45\u201320.84), respectively, with P-values <0.001 in both cohorts.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12.0,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12.0,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2023-01-12"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 22.41,
+   "references": [
+    "pmid:36493768",
+    "pmid:39263992",
+    "pmid:12489043",
+    "pmid:36516086",
+    "pmid:12123606",
+    "pmid:17978045"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.5,
+    "Genetic Evidence": 12
+   },
+   "total_score": 13.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Typical: 42-70; Range: 21-87 [@genereviews:NBK599589; @pmid:39263992]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 87.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 21.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "Mendelian",
+    "Risk"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "FGF14",
+     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": {
+    "status": "no ClinGen gene-disease validity assertion"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Spinocerebellar ataxia 27B"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, dysarthria, visual disturbances, and neuropathy [@pmid:39349043; @pmid:42044943]. Involvement of the superior cerebellar peduncles is frequent and may aid in diagnostic efforts [@pmid:39996128]. Cognitive impairment, including features of cerebellar cognitive-affective syndrome, is correlated with ataxia severity in one cohort, though higher rates may occur in other cerebellar ataxias and cognitive performance worsens with increasing ataxia severity rather than repeat length [@pmid:42371259; @pmid:42481725]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "SCA27B"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "GenCC release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "note": "no GenCC assertion for MONDO:0859340 (SCA27B); FGF14 records are SCA27/SCA27A (Strong) and AR cerebellar ataxia (Limited)"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "HP:0000651 Diplopia",
+    "HP:0001260 Dysarthria",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0002066 Gait ataxia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002174 Postural tremor",
+    "HP:0002321 Vertigo",
+    "HP:0007979 Gaze-evoked horizontal nystagmus",
+    "HP:0010545 Downbeat nystagmus"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "SPN469"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Reduced transcript 2 [@pmid:36516086]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "1824051"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "0859340"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "620174"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "675216"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Intermediate expansions 1-2% of population, but non-GAA-pure without relation to ataxia [@genereviews:NBK599589]. Found in multiple ethnicities [@pmid:38876750]; diagnosed patients in America, Brazil, Japan, Germany, Spain, Canada, France, Austria, Australia, Italy, Argentina, and Poland [@genereviews:NBK599589; @pmid:38886208; @pmid:37267898; @pmid:42096001; @pmid:42710251]. Prevalence is population dependent, ranging from 1.83% to 61% of different ataxia cohorts, with specific enrichment in French-Canadian populations [@pmid:36516086; @pmid:42090775]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 70.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 42.0
+  }
+ },
+ "gaps": [
+  "No ClinVar record for the GAA expansion found (E-utilities search)",
+  "Intron number depends on transcript (FGF14-1b vs MANE NM_004115.4) - not resolved",
+  "Interruption position distribution not quantified"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "FGF14"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:3671",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:3671"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "SCA27B_FGF14"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Intron 1"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:3671",
+     "note": "mane_select",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references (call_tool)"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000376143.5",
+    "refseq": "NM_004115.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "601515"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "2023 [@pmid:36493768]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "GeneReviews NBK599589 normal 6-249; STRchive 179 follows Mohren 2024 risk zone",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    "value": 179
+   },
+   "value": 249
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 8
+  },
+  "counting_convention": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "PMID:40379261",
+     "source": "PubMed"
+    }
+   ],
+   "value": "longest pure GAA tract; non-GAA-pure expansions likely not pathogenic"
+  },
+  "intermediate_max": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "GeneReviews: likely pathogenic, reduced penetrance 250-300",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    "value": 319
+   },
+   "value": 300
+  },
+  "intermediate_min": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "GeneReviews: likely pathogenic, reduced penetrance 250-300",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    "value": 180
+   },
+   "value": 250
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 937
+  },
+  "pathogenic_min": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "PMID:39227614",
+     "source": "PubMed"
+    }
+   ],
+   "reason": "GeneReviews: pathogenic >300 GAA-pure; STRchive 320 is not supported by the Mohren abstract, which points lower (180-200)",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA27B_FGF14"
+    },
+    "value": 320
+   },
+   "value": 301
+  },
+  "risk_zone": {
+   "provenance": [
+    {
+     "id": "PMID:39227614",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:40898875",
+     "note": "pure (GAA)>180 RU",
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_search_literature"
+    }
+   ],
+   "value": {
+    "max": 249,
+    "min": 180,
+    "note": "pure GAA 180-249 enriched in patients (Mohren 2024); German LRS cohort used >180 (Erdmann 2025)"
+   }
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "pmid:42710251",
+    "pmid:42699715",
+    "pmid:42667167",
+    "pmid:42603514",
+    "pmid:42391783",
+    "pmid:42178418",
+    "pmid:42168446",
+    "pmid:42055934",
+    "pmid:41698164",
+    "pmid:41504274",
+    "pmid:41118032",
+    "pmid:41065930",
+    "pmid:41055766",
+    "pmid:40974444",
+    "pmid:40906330",
+    "pmid:40898875",
+    "pmid:40894141",
+    "pmid:40879304",
+    "pmid:40835733",
+    "pmid:40679574",
+    "pmid:40637932",
+    "pmid:40623333",
+    "pmid:40579842",
+    "pmid:40556471",
+    "pmid:40488180",
+    "pmid:40273470",
+    "pmid:40239008",
+    "pmid:40191983",
+    "pmid:40141365",
+    "pmid:40024931",
+    "pmid:40017559",
+    "pmid:39821862",
+    "pmid:39801711",
+    "pmid:39723156",
+    "pmid:39666057",
+    "pmid:39666053",
+    "pmid:39574782",
+    "pmid:39571249",
+    "pmid:39392764",
+    "pmid:39378335",
+    "pmid:39152783",
+    "pmid:39006414",
+    "pmid:38976084",
+    "pmid:38949032",
+    "pmid:38866925",
+    "pmid:38816190",
+    "pmid:38513302",
+    "pmid:38487929",
+    "pmid:38472396",
+    "pmid:38405699",
+    "pmid:38381176",
+    "pmid:38221848",
+    "pmid:38170134",
+    "pmid:38150853",
+    "pmid:38058854",
+    "pmid:37916889",
+    "pmid:37646005",
+    "pmid:37578187",
+    "pmid:37577458",
+    "pmid:37322040",
+    "pmid:37165652",
+    "pmid:32717741",
+    "pmid:30017992",
+    "pmid:28444220",
+    "pmid:26677414",
+    "pmid:26149656",
+    "pmid:15470364",
+    "pmid:15148151"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "NBK599589"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "FGF14"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "genereviews:NBK599589",
+    "pmid:39263992",
+    "pmid:36516086",
+    "pmid:37399286",
+    "pmid:39227614",
+    "pmid:40007153",
+    "pmid:40379261",
+    "pmid:38937606",
+    "pmid:39604554",
+    "pmid:41327893",
+    "pmid:41277530",
+    "pmid:42204984",
+    "pmid:38876750",
+    "pmid:38886208",
+    "pmid:37267898",
+    "pmid:42096001",
+    "pmid:42090775",
+    "pmid:36493768",
+    "pmid:39349043",
+    "pmid:42044943",
+    "pmid:39996128",
+    "pmid:42371259",
+    "pmid:42481725",
+    "pmid:42293335",
+    "pmid:39435674"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "FGF14"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "1272528"
+   ]
+  }
+ },
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "allele_motif_class",
+   "purity_based_labelling (longest pure tract)",
+   "somatic_mosaic_interruptions",
+   "flank_haplotype_variation"
+  ]
+ },
+ "motifs": {
+  "allele_classes": {
+   "provenance": [
+    {
+     "id": "PMID:39227614",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:40379261",
+     "source": "PubMed"
+    },
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "class": "normal",
+     "structure": "(GAA)6-249 (reference GRCh38 50, CHM13 81)"
+    },
+    {
+     "class": "pathogenic_pure",
+     "structure": "(GAA)>=250 pure"
+    },
+    {
+     "class": "benign_hexamer",
+     "note": "equal frequency in patients and controls (Mohren 2024)",
+     "structure": "(GAAGGA)n expansion"
+    },
+    {
+     "class": "interrupted",
+     "structure": "(GAA)n with GCA/GAG/complex interruptions incl. somatic mosaic interruptions (mDRILS)"
+    }
+   ]
+  },
+  "benign_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "CCT",
+    "CTG"
+   ]
+  },
+  "benign_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "AGG",
+    "CAG"
+   ]
+  },
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "CCT",
+    "CCTTCT",
+    "CTTCTTCTTT",
+    "CCTTCTTCCTTCTTCTTTTCTT",
+    "CCTTCTTCTTTTCTT",
+    "CTGCTTCTTCTTCTT"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "AGG",
+    "AGAAGG",
+    "AAAGAAGAAG",
+    "AAGAAAAGAAGAAGGAAGAAGG",
+    "AAGAAAAGAAGAAGG",
+    "AAGAAGAAGAAGCAG"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "CTT"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "AAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": 50.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "GAA"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "id": "PMID:39227614",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:40379261",
+     "source": "PubMed"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "GAA",
+    "GAAGGA",
+    "GCA",
+    "GAG",
+    "GAAGAAAGAA",
+    "GAAAAGAAGAAGGAAGAAGGAA",
+    "GAAAAGAAGAAGGAA",
+    "GCAGAAGAAGAAGAA"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "NBK599589:0001",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "long-range PCR",
+    "bidirectional RP-PCR",
+    "long-read sequencing",
+    "optical genome mapping (>200 only)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "note": "generic; short reads cannot size beyond ~50 triplets (GeneReviews)",
+     "source": "inferred"
+    }
+   ],
+   "value": [
+    "ExpansionHunter",
+    "TRGT",
+    "LongTR",
+    "STRique/nanopore pipelines"
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Higher repeat size is associated with earlier age of onset [@pmid:39263992]. The 250-300 repeats range is linked to incomplete penetrance and >300 repeats with complete penetrance in some studies and resources [@genereviews:NBK599589; @pmid:37399286; @pmid:39227614]. However, our thresholds are taken from suggestions made by Mohren et al upon evaluation of 169 cases and 802 controls; the authors propose lower thresholds based on pathogenic cases of shorter pure repeats [@pmid:39227614]. Additionally, this study suggests that benign motifs may disrupt the formation of secondary structures in DNA/RNA, leading to reduced pathogenicity. The effects of interruptions on penetrance and onset have been demonstrated in patients, with uninterrupted expansions apparently necessary for disease [@pmid:40007153]. Interruptions of GAG, GAAGGA, GAAGAAAGAA, GAAAAGAAGAAGGAAGAAGGAA, GAAAAGAAGAAGGAA, and GCAGAAGAAGAAGAA have been reported [@pmid:40379261]. Variation in flanking regions appears to correlate with repeat size [@pmid:39227614; @pmid:38937606]. Intermediate alleles may increase ataxia susceptibility in combination with other factors or be associated with a phenotypic spectrum (multiple system atrophy) [@pmid:39227614; @pmid:39604554]. A complex (TTC/TGC) \u2265300 repeat expansion has been identified as a risk factor for Parkinson's disease [@pmid:41327893; @pmid:41277530]. Expansions can sometimes present as apparently sporadic adult-onset ataxia despite autosomal dominant inheritance [@pmid:42204984]. Palatal tremor has been reported in two unrelated patients [@pmid:42699715]. In one study, 180 GAA repeats on the shorter allele were associated with faster progression, including in generally unaffected domains such as speech, without affecting age of onset [@pmid:42603514]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": "Short-read genome and exome sequencing are reported to be inaccurate in detecting these expansions [@genereviews:NBK599589]. Long-range PCR and bidirectional RP-PCR have been used for detection, while long-read sequencing has determined repeat structure and purity [@genereviews:NBK599589; @pmid:36516086]. Optical genome mapping detects full expansions (>200 repeats) but not premutation range alleles [@pmid:42293335; @pmid:39435674]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA27B_FGF14"
+   },
+   "value": [
+    "maternal_expansion",
+    "length_affects_onset",
+    "length_affects_penetrance",
+    "motif_affects_penetrance",
+    "length_affects_phenotype"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 50,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 50,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 81,
+   "normal": true,
+   "note": "CHM13 allele 31 units longer than GRCh38, still normal"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "SCA27B_FGF14",
+ "unmapped": {},
+ "unverified": [
+  "Mohren 2024 thresholds read from abstract only",
+  "parent-of-origin instability direction (seed tag maternal_expansion) not checked"
+ ]
+}

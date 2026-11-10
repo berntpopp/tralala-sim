@@ -1,0 +1,2496 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1140",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1140/",
+   "title": "Spinocerebellar Ataxia Type 6",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1186/1750-1172-8-14",
+   "id": "pmid:23331413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23331413",
+   "title": "Autosomal dominant cerebellar ataxia type III: a review of the phenotypic and genotypic characteristics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200245",
+   "id": "pmid:39996131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39996131",
+   "title": "Redefining the Pathogenic CAG Repeat Units Threshold in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-026-10345-6",
+   "id": "pmid:41951733",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41951733",
+   "title": "Population-scale repeat expansions elucidate disease risk and brain atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2017.09.013",
+   "id": "pmid:29100084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29100084",
+   "title": "Profiling of Short-Tandem-Repeat Disease Alleles in 12,632 Human Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0197-62",
+   "id": "pmid:8988170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8988170",
+   "title": "Autosomal dominant cerebellar ataxia (SCA6) associated with small polyglutamine expansions in the alpha 1A-voltage-dependent calcium channel.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0008457",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008457",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1101/2025.11.26.25341069",
+   "id": "pmid:41358280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41358280",
+   "title": "Sex- and Depression-specific Effects of Non-pathogenic CAG Repeats in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtm.2022.04.004",
+   "id": "pmid:35573049",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35573049",
+   "title": "Combined overexpression of ATXN1L and mutant ATXN1 knockdown by AAV rescue motor phenotypes and gene signatures in SCA1 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.70768",
+   "id": "pmid:42571931",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42571931",
+   "title": "Nonmotor and Extracerebellar Features in Spinocerebellar Ataxia Type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.06.12.26354932",
+   "id": "pmid:42396269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42396269",
+   "title": "Repeat expansions in Parkinson's disease and parkinsonism across ancestries: insights from a global genetic cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-026-05101-2",
+   "id": "pmid:42337487",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42337487",
+   "title": "Replication analysis of the PRKN V380L (rs1801582) variant in a Japanese cohort of spinocerebellar ataxia type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcag092",
+   "id": "pmid:42038259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42038259",
+   "title": "Detection of short tandem repeat expansions on a targeted neurological gene panel using STRipy improves the diagnostic rate for ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.26508/lsa.202503555",
+   "id": "pmid:41771688",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41771688",
+   "title": "Metformin improves RAN protein pathology, alternative splicing, and behavioral phenotypes in SCA8 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2025.108075",
+   "id": "pmid:41082794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41082794",
+   "title": "The genetic landscape of spinocerebellar ataxias in Taiwan: Insights from 876 genetically confirmed cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26189213",
+   "id": "pmid:41009775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41009775",
+   "title": "Repeat Variants, Biomarkers, and Molecular Signatures in Parkinson's Disease:",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01906-y",
+   "id": "pmid:40906330",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40906330",
+   "title": "Ocular Motor and Vestibular Profile in Spinocerebellar Ataxia Type 27B: Toward a Practical Bedside Diagnostic Framework.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01904-0",
+   "id": "pmid:40900235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40900235",
+   "title": "The Case of Spinocerebellar Ataxias in Amazonas (Northern Brazil): An Analysis of Disease Frequency from a Geographic, Historical, and Genetic-Evolutionary Perspective.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30328",
+   "id": "pmid:40879304",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40879304",
+   "title": "GAA-FGF14 Expansions and CACNA1A Variants: Phenotypic Overlap and Diagnostic Implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/ebm.2025.10593",
+   "id": "pmid:40746751",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40746751",
+   "title": "Comprehensive identification of pathogenic tandem repeat expansions in sporadic amyotrophic lateral sclerosis: advantages of long-read vs. short-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01833-y",
+   "id": "pmid:40189664",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40189664",
+   "title": "Homozygous CAG Repeat Expansion in Spinocerebellar Ataxia Type 6: Longitudinal Analysis of Vestibulo-Ocular Reflex Findings.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12772-9",
+   "id": "pmid:39812846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39812846",
+   "title": "Diagnosis of hereditary ataxias: a real-world single center experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.123309",
+   "id": "pmid:39571249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39571249",
+   "title": "Screening for SCA27B, CANVAS and other repeat expansion disorders in Greek patients with late-onset cerebellar ataxia suggests a need to update current diagnostic algorithms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16441",
+   "id": "pmid:39152783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39152783",
+   "title": "Genetic profiles of multiple system atrophy revealed by exome sequencing, long-read sequencing and spinocerebellar ataxia repeat expansion analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01723-9",
+   "id": "pmid:39048885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39048885",
+   "title": "Spinocerebellar Ataxias: Phenotypic Spectrum of PolyQ versus Non-Repeat Expansion Forms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-023-09023-x",
+   "id": "pmid:38227102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38227102",
+   "title": "Early-onset familial essential tremor is associated with nucleotide expansions of spinocerebellar ataxia in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-023-01651-0",
+   "id": "pmid:38165578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38165578",
+   "title": "The Cerebellar Cognitive Affective/Schmahmann Syndrome Scale in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/biol-2022-0762",
+   "id": "pmid:38152578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38152578",
+   "title": "Incidence of different pressure patterns of spinal cerebellar ataxia and analysis of imaging and genetic diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-023-01200-x",
+   "id": "pmid:37848721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37848721",
+   "title": "Prevalence of repeat expansions causing autosomal dominant spinocerebellar ataxias in Hokkaido, the northernmost island of Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.277335.122",
+   "id": "pmid:37307504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37307504",
+   "title": "Genome-wide identification of tandem repeats associated with splicing variation across 49 tissues in humans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2023.05.009",
+   "id": "pmid:37301203",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37301203",
+   "title": "Extreme phenotypic heterogeneity in non-expansion spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ggn2.202100078",
+   "id": "pmid:36618024",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36618024",
+   "title": "Genetics of Ataxias in Indian Population: A Collative Insight from a Common Genetic Screening Tool.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108924",
+   "id": "pmid:36599645",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36599645",
+   "title": "Fast and reliable detection of repeat expansions in spinocerebellar ataxia using exomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200038",
+   "id": "pmid:36530930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36530930",
+   "title": "Diagnostic Efficacy of Genetic Studies in a Series of Hereditary Cerebellar Ataxias in Eastern Spain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-022-01424-1",
+   "id": "pmid:35962273",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35962273",
+   "title": "The S-Factor, a New Measure of Disease Severity in Spinocerebellar Ataxia: Findings and Implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51515",
+   "id": "pmid:35188716",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35188716",
+   "title": "Evolution of disability in spinocerebellar ataxias type 1, 2, 3, and 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes13010157",
+   "id": "pmid:35052497",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35052497",
+   "title": "Genetic Distribution of Five Spinocerebellar Ataxia Microsatellite Loci in Mexican Native American Populations and Its Impact on Contemporary Mestizo Populations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28835",
+   "id": "pmid:34647648",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34647648",
+   "title": "Novel CACNA1A Variant p.Cys256Phe Disrupts Disulfide Bonds and Causes Spinocerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.11817/j.issn.1672-7347.2021.210230",
+   "id": "pmid:34565721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34565721",
+   "title": "Effect of CAG repeats on the age at onset of patients with spinocerebellar ataxia type 2 in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2021.08.004",
+   "id": "pmid:34371182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34371182",
+   "title": "Comprehensive transcriptome-wide analysis of spliceopathy correction of myotonic dystrophy using CRISPR-Cas9 in iPSCs-derived cardiomyocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/01677063.2021.1940172",
+   "id": "pmid:34159894",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34159894",
+   "title": "Molecular spectrum, family screening and genetic counselling of Spinocerebellar Ataxia (SCA) cases in an Indian scenario.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10286-020-00759-1",
+   "id": "pmid:33502644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33502644",
+   "title": "Frequency of spinocerebellar ataxia mutations in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.20082",
+   "id": "pmid:33121221",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33121221",
+   "title": "New Nonsense Variant c.2983G>T; p.Glu995* in the CACNA1A Gene Causes Progressive Autosomal Dominant Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-020-01185-9",
+   "id": "pmid:32888184",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32888184",
+   "title": "Progressive Ataxia with Hemiplegic Migraines: a Phenotype of CACNA1A Missense Mutations, Not CAG Repeat Expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(20)30235-0",
+   "id": "pmid:32822634",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32822634",
+   "title": "Conversion of individuals at risk for spinocerebellar ataxia types 1, 2, 3, and 6 to manifest ataxia (RISCA): a longitudinal cohort study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2019.08.002",
+   "id": "pmid:31522753",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31522753",
+   "title": "Repeat variations in polyglutamine disease-associated genes and cognitive function in old age.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.13954",
+   "id": "pmid:30891880",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30891880",
+   "title": "(CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2018.12.023",
+   "id": "pmid:30591349",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30591349",
+   "title": "Comparable progression of spinocerebellar ataxias between Caucasians and Chinese.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.019",
+   "id": "pmid:30342765",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30342765",
+   "title": "Analysis of CACNA1A CAG repeat lengths in patients with familial\u00a0ALS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.007",
+   "id": "pmid:30314815",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30314815",
+   "title": "Repeat length variations in ATXN1 and AR modify disease expression in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41366-018-0161-7",
+   "id": "pmid:30120431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30120431",
+   "title": "Repeat length variations in polyglutamine disease-associated genes affect body mass index.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-018-0969-7",
+   "id": "pmid:30078120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30078120",
+   "title": "High Degree of Genetic Heterogeneity for Hereditary Cerebellar Ataxias in Australia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-018-8954-0",
+   "id": "pmid:29959555",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29959555",
+   "title": "Long-term evolution of patient-reported outcome measures in spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(18)30042-5",
+   "id": "pmid:29553382",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29553382",
+   "title": "Survival in patients with spinocerebellar ataxia types 1, 2, 3, and 6 (EUROSCA): a longitudinal cohort study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2017-317253",
+   "id": "pmid:29367260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29367260",
+   "title": "Sequencing analysis of the SCA6 CAG expansion excludes an influence of repeat interruptions on disease onset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-017-1009-9",
+   "id": "pmid:29316893",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29316893",
+   "title": "Frequency of SCA8, SCA10, SCA12, SCA36, FXTAS and C9orf72 repeat expansions in SCA patients negative for the most common SCA subtypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2017.00399",
+   "id": "pmid:29249939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29249939",
+   "title": "Co-expression Patterns between",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2017.08.3256",
+   "id": "pmid:29111027",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29111027",
+   "title": "Sequence configuration of spinocerebellar ataxia type 8 repeat expansions in a Japanese cohort of 797 ataxia subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7916/d8gm8krh",
+   "id": "pmid:29057148",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29057148",
+   "title": "Postural Tremor and Ataxia Progression in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/scd.2017.0085",
+   "id": "pmid:28946818",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28946818",
+   "title": "Bicistronic CACNA1A Gene Expression in Neurons Derived from Spinocerebellar Ataxia Type 6 Patient-Induced Pluripotent Stem Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.17011",
+   "id": "pmid:28782341",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28782341",
+   "title": "Genetic Screening for Spinocerebellar Ataxia Genes in a Japanese Single-Hospital Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tp.2017.116",
+   "id": "pmid:28585930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28585930",
+   "title": "Large normal-range TBP and ATXN7 CAG repeat lengths are associated with increased lifetime risk of depression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awx081",
+   "id": "pmid:28444220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28444220",
+   "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2016.12.051",
+   "id": "pmid:28131213",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28131213",
+   "title": "Gene dosage effect in spinocerebellar ataxia type 6 homozygotes: A clinical and neuropathological study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/bio.021667",
+   "id": "pmid:27979829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27979829",
+   "title": "Polyglutamine length-dependent toxicity from \u03b11ACT in Drosophila models of spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000123",
+   "id": "pmid:27896316",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27896316",
+   "title": "Compound heterozygous intermediate MJD alleles cause cerebellar ataxia with sensory neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-016-0836-3",
+   "id": "pmid:27848087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27848087",
+   "title": "The Initial Symptom and Motor Progression in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.celrep.2016.10.026",
+   "id": "pmid:27806289",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27806289",
+   "title": "Vulnerability of Purkinje Cells Generated from Spinocerebellar Ataxia Type 6 Patient-Derived iPSCs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.aaf5660",
+   "id": "pmid:27412786",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27412786",
+   "title": "An miRNA-mediated therapy for SCA6 blocks IRES-driven translation of the CACNA1A second cistron.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2016.2215",
+   "id": "pmid:27400454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27400454",
+   "title": "Expanding the Spectrum of Genes Involved in Huntington Disease Using a Combined Clinical and Genetic Approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13023-016-0447-6",
+   "id": "pmid:27333979",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27333979",
+   "title": "A longitudinal investigation into cognition and disease progression in spinocerebellar ataxia types 1, 2, 3, 6, and 7.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/eneuro.0094-15.2015",
+   "id": "pmid:26730403",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26730403",
+   "title": "Rapid Onset of Motor Deficits in a Mouse Model of Spinocerebellar Ataxia Type 6 Precedes Late Cerebellar Degeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(15)00202-1",
+   "id": "pmid:26377379",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26377379",
+   "title": "Long-term disease progression in spinocerebellar ataxia types 1, 2, 3, and 6: a longitudinal cohort study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-015-0425-y",
+   "id": "pmid:26374734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26374734",
+   "title": "Analysis of SCA8, SCA10, SCA12, SCA17 and SCA19 in patients with unknown spinocerebellar ataxia: a Thai multicentre study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000002016",
+   "id": "pmid:26354989",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26354989",
+   "title": "Large-scale assessment of polyglutamine repeat expansions in Parkinson disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-015-0684-6",
+   "id": "pmid:26054379",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26054379",
+   "title": "Peripheral Neuropathy in Spinocerebellar Ataxia Type 1, 2, 3, and 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.01.006",
+   "id": "pmid:25634432",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25634432",
+   "title": "Identification of 46 CAG repeats within PPP2R2B as probably the\u00a0shortest pathogenic allele for SCA12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-015-0650-3",
+   "id": "pmid:25624155",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25624155",
+   "title": "Vestibular Performance During High-Acceleration Stimuli Correlates with Clinical Decline in SCA6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2014.10.036",
+   "id": "pmid:25466696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25466696",
+   "title": "Mutational screening of 320 Brazilian patients with autosomal dominant spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmedgenet-2013-102200",
+   "id": "pmid:24780882",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24780882",
+   "title": "Prediction of the age at onset in spinocerebellar ataxia type 1, 2, 3 and 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2014.01.022",
+   "id": "pmid:24534762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24534762",
+   "title": "Evaluation of polyglutamine repeats in autosomal dominant Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejmg.2014.01.005",
+   "id": "pmid:24486772",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24486772",
+   "title": "A novel missense mutation in CACNA1A evaluated by in silico protein modeling is associated with non-episodic spinocerebellar ataxia with slow progression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2013.10.012",
+   "id": "pmid:24209901",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24209901",
+   "title": "Friedreich's ataxia and other hereditary ataxias in Greece: an 18-year perspective.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/aws369",
+   "id": "pmid:23423669",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23423669",
+   "title": "Genotype-specific patterns of atrophy progression are more sensitive than clinical decline in SCA1, SCA3 and SCA6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2013.591",
+   "id": "pmid:23407676",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23407676",
+   "title": "Cerebellar ataxia, hemiplegic migraine, and related phenotypes due to a CACNA1A missense mutation: 12-year follow-up of a large Portuguese family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.12114",
+   "id": "pmid:23368522",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23368522",
+   "title": "Analysis of CAG repeats in five SCA loci in Mexican population: epidemiological evidence of a SCA7 founder effect.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.09.006",
+   "id": "pmid:23026538",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23026538",
+   "title": "Investigation of SCA10 in the Cypriot population: further exclusion of SCA dynamic repeat mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.03.019",
+   "id": "pmid:22520093",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22520093",
+   "title": "Analysis of spinocerebellar ataxias due to expanded triplet repeats in Greek patients with cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/diagnostics2040052",
+   "id": "pmid:26859398",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26859398",
+   "title": "Visual Suppression is Impaired in Spinocerebellar Ataxia Type 6 but Preserved in Benign Paroxysmal Positional Vertigo.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1757-5672.2011.00111.x",
+   "id": "pmid:26676458",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26676458",
+   "title": "Lower Urinary Tract Function in Spinocerebellar Ataxia 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0b013e31822e7ca0",
+   "id": "pmid:21832228",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21832228",
+   "title": "The natural history of spinocerebellar ataxia type 1, 2, 3, and 6: a 2-year follow-up study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2011.04.016",
+   "id": "pmid:21550405",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21550405",
+   "title": "Splice isoform-specific suppression of the Cav2.1 variant underlying spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s0004-282x2009000600034",
+   "id": "pmid:20069235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20069235",
+   "title": "Spinocerebellar ataxias: microsatellite and allele frequency in unaffected and affected individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuroimage.2009.07.027",
+   "id": "pmid:19631275",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19631275",
+   "title": "Visualization, quantification and correlation of brain atrophy with clinical symptoms in spinocerebellar ataxia types 1, 3 and 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2009.03.015",
+   "id": "pmid:19429075",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19429075",
+   "title": "Molecular epidemiology of spinocerebellar ataxias in Cuba: insights into SCA2 founder effect in Holguin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-009-0015-2",
+   "id": "pmid:19259763",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19259763",
+   "title": "The genetic aetiology of late-onset chronic progressive cerebellar ataxia. A population-based study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-009-0068-2",
+   "id": "pmid:19224313",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19224313",
+   "title": "Vertigo and vestibular abnormalities in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s0004-282x2008000500015",
+   "id": "pmid:18949263",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18949263",
+   "title": "Spinocerebellar ataxia type 6 in Brazil.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.22288",
+   "id": "pmid:18759344",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18759344",
+   "title": "Early symptoms in spinocerebellar ataxia type 1, 2, 3, and 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0804350105",
+   "id": "pmid:18687887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18687887",
+   "title": "Spinocerebellar ataxia type 6 knockin mice develop a progressive neuronal dysfunction with age-dependent accumulation of mutant CaV2.1 channels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000325057.33666.72",
+   "id": "pmid:18685131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18685131",
+   "title": "Spinocerebellar ataxia types 1, 2, 3, and 6: disease severity and nonataxia symptoms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2008.06.003",
+   "id": "pmid:18684474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18684474",
+   "title": "Severe symptoms of 16q-ADCA coexisting with SCA8 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-008-0907-6",
+   "id": "pmid:18506570",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18506570",
+   "title": "Spinal cord atrophy in spinocerebellar ataxia type 3 and 6 : impact on clinical disability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-008-0024-1",
+   "id": "pmid:18418678",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18418678",
+   "title": "Electrophysiology in spinocerebellar ataxias: spread of disease and characteristic findings.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2008.20",
+   "id": "pmid:18285829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18285829",
+   "title": "Pathogenic expansions of the SCA6 locus are associated with a common CACNA1A haplotype across the globe: founder effect or predisposing chromosome?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.21847",
+   "id": "pmid:18074367",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18074367",
+   "title": "Prolonged cortical silent period but normal sensorimotor plasticity in spinocerebellar ataxia 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.2007.119883",
+   "id": "pmid:17682009",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17682009",
+   "title": "Cognitive impairment in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-007-0088-y",
+   "id": "pmid:17516099",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17516099",
+   "title": "Identification of the porcine homologous of human disease causing trinucleotide repeat sequences.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.64.4.545",
+   "id": "pmid:17420317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17420317",
+   "title": "Multiplex families with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/oli.2005.15.298",
+   "id": "pmid:16396623",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16396623",
+   "title": "New RNAi strategy for selective suppression of a mutant allele in polyglutamine disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30265",
+   "id": "pmid:16389595",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16389595",
+   "title": "CAG repeats in Restless Legs syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2005.10.004",
+   "id": "pmid:16310805",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16310805",
+   "title": "Meiotic CAG repeat instability in spinocerebellar ataxia type 6: maternally transmitted elongation in a presumed sporadic case.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh586",
+   "id": "pmid:16000334",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16000334",
+   "title": "Spinocerebellar ataxia type 2: polyQ repeat variation in the CACNA1A calcium channel modifies age of onset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1440-1789.2005.00596.x",
+   "id": "pmid:15875905",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15875905",
+   "title": "Degeneration of the inferior olive in spinocerebellar ataxia 6 may depend on disease duration: report of two autopsy cases and statistical analysis of autopsy cases reported to date.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.20424",
+   "id": "pmid:15747371",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15747371",
+   "title": "Age at onset variance analysis in spinocerebellar ataxias: a study in a Dutch-French cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00239-004-2628-5",
+   "id": "pmid:15553088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15553088",
+   "title": "Comparative genetics of functional trinucleotide tandem repeats in humans and apes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.5.727",
+   "id": "pmid:15148151",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15148151",
+   "title": "Molecular genetics of hereditary spinocerebellar ataxia: mutation analysis of spinocerebellar ataxia genes and CAG/CTG repeat expansion detection in 225 Italian families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1600-0404.2003.00229.x",
+   "id": "pmid:15080863",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15080863",
+   "title": "Analysis of trinucleotide repeats in different SCA loci in spinocerebellar ataxia patients and in normal population of Taiwan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201167",
+   "id": "pmid:15026782",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15026782",
+   "title": "Haplotype study in Dutch SCA3 and SCA6 families: evidence for common founder mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.2.209",
+   "id": "pmid:14967767",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14967767",
+   "title": "Possible reduced penetrance of expansion of 44 to 47 CAG/CAA repeats in the TATA-binding protein gene in spinocerebellar ataxia type 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.2002.004895",
+   "id": "pmid:14966163",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14966163",
+   "title": "Autosomal dominant cerebellar ataxia: SCA2 is the most frequent mutation in eastern India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.0009-9163.2004.00213.x",
+   "id": "pmid:14756671",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14756671",
+   "title": "Genetic testing in spinocerebellar ataxia in Taiwan: expansions of trinucleotide repeats in SCA8 and SCA17 are associated with typical Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.10511",
+   "id": "pmid:14534930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14534930",
+   "title": "Periodic alternating nystagmus and rebound nystagmus in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.60.6.858",
+   "id": "pmid:12810491",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12810491",
+   "title": "Frequency analysis and clinical characterization of spinocerebellar ataxia types 1, 2, 3, 6, and 7 in Korean patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg130",
+   "id": "pmid:12764052",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12764052",
+   "title": "A novel autosomal dominant spinocerebellar ataxia (SCA22) linked to chromosome 1p21-q23.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0304-3940(03)00156-3",
+   "id": "pmid:12676347",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12676347",
+   "title": "Proteolytic cleavage and cellular toxicity of the human alpha1A calcium channel in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1600-0404.2003.00046.x",
+   "id": "pmid:12614315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12614315",
+   "title": "Searching for modulating effects of SCA2, SCA6 and DRPLA CAG tracts on the Machado-Joseph disease (SCA3) phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/367775",
+   "id": "pmid:12545428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12545428",
+   "title": "SCA8 repeat expansion: large CTA/CTG repeat alleles are more common in ataxic patients, including those with SCA6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.4.623",
+   "id": "pmid:11939898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11939898",
+   "title": "Trinucleotide repeats in 202 families with ataxia: a small expanded (CAG)n allele at the SCA17 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.58.5.702",
+   "id": "pmid:11889231",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11889231",
+   "title": "Spinocerebellar ataxias in the Netherlands: prevalence and age at onset variance analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.58.3.411",
+   "id": "pmid:11839840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11839840",
+   "title": "Spastic paraplegia, ataxia, mental retardation (SPAR): a novel genetic disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11804332",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11804332",
+   "title": "Molecular analysis of Spinocerebellar ataxias in Koreans: frequencies and reference ranges of SCA1, SCA2, SCA3, SCA6, and SCA7.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.21-23-09185.2001",
+   "id": "pmid:11717352",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11717352",
+   "title": "Increased expression of alpha 1A Ca2+ channel currents arising from expanded trinucleotide repeats in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.11.1839",
+   "id": "pmid:11708993",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11708993",
+   "title": "Clinical and molecular correlations in spinocerebellar ataxia type 6: a study of 24 Dutch families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.7.1105",
+   "id": "pmid:11448300",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11448300",
+   "title": "Frequency analysis of autosomal dominant cerebellar ataxias in Taiwanese patients and clinical and molecular characterization of spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004150170228",
+   "id": "pmid:11355155",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11355155",
+   "title": "Sporadic late onset paroxysmal cerebellar ataxia in four unrelated patients: a new disease?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s007020170075",
+   "id": "pmid:11341481",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11341481",
+   "title": "No evidence of association between CAG expansions and essential tremor in a large cohort of Italian patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(01)00466-x",
+   "id": "pmid:11311290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11311290",
+   "title": "Meiotic instability of the CAG repeats in the SCA6/CACNA1A gene in two Japanese SCA6 families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.2.300",
+   "id": "pmid:11176970",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11176970",
+   "title": "Metabolic characterization of spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.56.2.234",
+   "id": "pmid:11160961",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11160961",
+   "title": "Clinical features and genetic analysis of a new form of spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s100480050058",
+   "id": "pmid:10369884",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10369884",
+   "title": "Evidence that allelic variants of the spinocerebellar ataxia type 2 gene influence susceptibility to multiple sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004150070117",
+   "id": "pmid:11081813",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11081813",
+   "title": "Nineteen CAG repeats of the SCA6 gene in a Japanese patient presenting with ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390000346",
+   "id": "pmid:11030410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11030410",
+   "title": "Genetic background of apparently idiopathic sporadic cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004010000201",
+   "id": "pmid:10985694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10985694",
+   "title": "Morphological Purkinje cell changes in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.20-17-06394.2000",
+   "id": "pmid:10964945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10964945",
+   "title": "The polyglutamine expansion in spinocerebellar ataxia type 6 causes a beta subunit-specific enhanced activation of P/Q-type calcium channels in Xenopus oocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1399-0004.2000.580112.x",
+   "id": "pmid:10945665",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10945665",
+   "title": "Sisters homozygous for the spinocerebellar ataxia type 6 (SCA6)/CACNA1A gene associated with different clinical phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390000320",
+   "id": "pmid:10942107",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10942107",
+   "title": "Analysis of CAG repeats in SCA1, SCA2, SCA3, SCA6, SCA7 and DRPLA loci in spinocerebellar ataxia patients and distribution of CAG repeats at the SCA1, SCA2 and SCA6 loci in nine ethnic populations of eastern India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000008189",
+   "id": "pmid:10894992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10894992",
+   "title": "Relative frequencies of CAG expansions in spinocerebellar ataxia and dentatorubropallidoluysian atrophy in 116 Italian families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(00)00313-0",
+   "id": "pmid:10785256",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10785256",
+   "title": "Prevalence of triplet repeat expansion in ataxia patients from Hokkaido, the northernmost island of Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.57.4.540",
+   "id": "pmid:10768629",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10768629",
+   "title": "Frequency of SCA1, SCA2, SCA3/MJD, SCA6, SCA7, and DRPLA CAG trinucleotide repeat expansion in patients with hereditary spinocerebellar ataxia from Chinese kindreds.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.68.5.672",
+   "id": "pmid:10766906",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10766906",
+   "title": "Absence of unidentified CAG repeat expansion in patients with Huntington's disease-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.54.4.950",
+   "id": "pmid:10690991",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10690991",
+   "title": "Molecular and clinical analyses of spinocerebellar ataxia type 8 in Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1399-0039.1999.540609.x",
+   "id": "pmid:10674974",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10674974",
+   "title": "Immunogenicity of P/Q-type calcium channel in small cell lung cancer: investigation of alpha1 subunit polyglutamine expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000008123",
+   "id": "pmid:10601803",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10601803",
+   "title": "Pontine atrophy in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050997",
+   "id": "pmid:10453742",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10453742",
+   "title": "Spinocerebellar ataxias in Spanish patients: genetic analysis of familial and sporadic cases. The Ataxia Study Group.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10442462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10442462",
+   "title": "An autopsy case of spinocerebellar ataxia type 6 with mental symptoms of schizophrenia and dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.7.1185",
+   "id": "pmid:10369863",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10369863",
+   "title": "Abundant expression and cytoplasmic aggregations of [alpha]1A voltage-dependent calcium channel protein associated with neurodegeneration in spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.67.1.86",
+   "id": "pmid:10369828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10369828",
+   "title": "Clinical, neuropathological, and molecular study in two families with spinocerebellar ataxia type 6 (SCA6).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.19-12-j0004.1999",
+   "id": "pmid:10366652",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10366652",
+   "title": "Direct alteration of the P/Q-type Ca2+ channel property by polyglutamine expansion in spinocerebellar ataxia 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1600-0404.1999.tb07348.x",
+   "id": "pmid:10225349",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10225349",
+   "title": "Spinocerebellar ataxia type 6 in relation to CAG repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302247",
+   "id": "pmid:9973298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9973298",
+   "title": "Mapping of a new autosomal dominant spinocerebellar ataxia to chromosome 22.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302192",
+   "id": "pmid:9915947",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9915947",
+   "title": "Recurrence of the T666M calcium channel CACNA1A gene mutation in familial hemiplegic migraine with progressive cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(98)00270-6",
+   "id": "pmid:9879686",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9879686",
+   "title": "Molecular analysis of a de novo mutation for spinocerebellar ataxia type 6 and (CAG)n repeat units in normal elder controls.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.51.6.1666",
+   "id": "pmid:9855520",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9855520",
+   "title": "Incidence of dominant spinocerebellar and Friedreich triplet repeats among 361 ataxia families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.55.10.1348",
+   "id": "pmid:9779664",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9779664",
+   "title": "Characteristic magnetic resonance imaging findings in spinocerebellar ataxia 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302067",
+   "id": "pmid:9758625",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9758625",
+   "title": "Close associations between prevalences of dominantly inherited spinocerebellar ataxias with CAG-repeat expansions and frequencies of large normal CAG alleles in Japanese and Caucasian populations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19980901)79:2<148::aid-ajmg11>3.0.co;2-j",
+   "id": "pmid:9741473",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9741473",
+   "title": "Familial migraine with vertigo: no mutations found in CACNA1A.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1600-0404.1998.tb07378.x",
+   "id": "pmid:9696528",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9696528",
+   "title": "CAG repeat expansions in patients with sporadic cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.51.1.215",
+   "id": "pmid:9674805",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9674805",
+   "title": "Patients with features similar to Huntington's disease, without CAG expansion in huntingtin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19980328)81:2<134::aid-ajmg3>3.0.co;2-w",
+   "id": "pmid:9613852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9613852",
+   "title": "Analysis of SCA1, DRPLA, MJD, SCA2, and SCA6 CAG repeats in 48 Portuguese ataxia families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(98)00044-6",
+   "id": "pmid:9600677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9600677",
+   "title": "Clinical and molecular genetic study in seven Japanese families with spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(98)00009-4",
+   "id": "pmid:9559993",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9559993",
+   "title": "SCA6 mutation analysis in a large cohort of the Japanese patients with late-onset pure cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.35.2.99",
+   "id": "pmid:9507387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9507387",
+   "title": "Uncloned expanded CAG/CTG repeat sequences in autosomal dominant cerebellar ataxia (ADCA) detected by the repeat expansion detection (RED) method.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.64.1.67",
+   "id": "pmid:9436730",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9436730",
+   "title": "Spinocerebellar ataxia type 6: genotype and phenotype in German kindreds.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050578",
+   "id": "pmid:9385362",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9385362",
+   "title": "Polymorphisms at 13 expressed human sequences containing CAG/CTG repeats and analysis in autosomal dominant cerebellar ataxia (ADCA) patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.5.1243",
+   "id": "pmid:9371901",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9371901",
+   "title": "Clinical and molecular features of spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.5.1238",
+   "id": "pmid:9371900",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9371900",
+   "title": "Spinocerebellar ataxia type 6. Molecular and clinical features of 35 Japanese patients including one homozygous for the CAG repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410420615",
+   "id": "pmid:9403486",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9403486",
+   "title": "Autosomal dominant cerebellar ataxia: phenotypic differences in genetically defined subtypes?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410420609",
+   "id": "pmid:9403480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9403480",
+   "title": "Spinocerebellar ataxia type 6: CAG repeat expansion in alpha1A voltage-dependent calcium channel gene and clinical variations in Japanese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/301613",
+   "id": "pmid:9345107",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9345107",
+   "title": "Progressive ataxia due to a missense mutation in a calcium-channel gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.4.1009",
+   "id": "pmid:9339681",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9339681",
+   "title": "The expansion of the CAG repeat in ataxin-2 is a frequent cause of autosomal dominant spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/6.11.1973",
+   "id": "pmid:9302278",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9302278",
+   "title": "Episodic ataxia type 2 (EA2) and spinocerebellar ataxia type 6 (SCA6) due to CAG repeat expansion in the CACNA1A gene on chromosome 19p.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/514867",
+   "id": "pmid:9311738",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9311738",
+   "title": "Japanese families with autosomal dominant pure cerebellar ataxia map to chromosome 19p13.1-p13.2 and are strongly associated with mild CAG expansions in the spinocerebellar ataxia type 6 gene in chromosome 19p13.1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/6.8.1289",
+   "id": "pmid:9259275",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9259275",
+   "title": "SCA6 is caused by moderate CAG expansion in the alpha1A-voltage-dependent calcium channel gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/6.8.1283",
+   "id": "pmid:9259274",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9259274",
+   "title": "Molecular features of the CAG repeats of spinocerebellar ataxia 6 (SCA6).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gte.1997.1.275",
+   "id": "pmid:10464657",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10464657",
+   "title": "Estimated contribution of known ataxia genes in ataxia patients undergoing DNA testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9043864",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9043864",
+   "title": "A 3-Mb region for the familial hemiplegic migraine locus on 19p13.1-p13.2: exclusion of PRKCSH as a candidate gene. Dutch Migraine Genetic Research Group.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 13318712,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    }
+   ],
+   "start0": 13318672
+  },
+  "hg38": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 13207898,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    }
+   ],
+   "start0": 13207858
+  },
+  "t2t": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 13333176,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    }
+   ],
+   "start0": 13333136
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/12/2025",
+   "Description": "Spinocerebellar ataxia type 6 (SCA6) is an autosomal dominant, late-onset, slowly progressive cerebellar ataxia caused by expansion of a CAG repeat in CACNA1A, encoding an expanded polyglutamine tract in the alpha1A/P/Q-type calcium-channel gene product/alpha1ACT. Expanded alleles were initially observed in unrelated ataxia cases and absent from controls, segregate or share disease haplotypes in families, and repeat-unit number influences age at onset and threshold interpretation. Functional evidence supports Purkinje-cell vulnerability and a toxic gain-of-function mechanism involving CACNA1A C-terminal/alpha1ACT biology, with rescue of model phenotypes by reducing IRES-driven alpha1ACTSCA6 translation.",
+   "Disease_ID": "SCA6",
+   "Gene": "CACNA1A",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA6_CACNA1A",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 2,
+    "Functional Alteration": 0,
+    "Models": 2.0,
+    "Rescue": 2.0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:8988170",
+     "Evidence detail": "CACNA1A encodes the alpha1A/P-Q-type voltage-dependent calcium-channel subunit; the SCA6 CAG repeat lies in the open reading frame of several isoforms and is predicted to encode an expanded polyglutamine tract.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1997-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:23331413",
+     "Evidence detail": "Secondary review: CACNA1A is the P/Q-type alpha1A calcium-channel gene for SCA6, and the SCA6 expansion encodes an expanded polyglutamine tract. The review also discusses RNAi-based post-transcriptional silencing as a therapeutic concept, not primary locus-specific data.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2013-01-18"
+     ]
+    },
+    {
+     "Citation": "pmid:8988170",
+     "Evidence detail": "Alternative CACNA1A isoforms were identified; GGCAG insertion/splicing can place the CAG repeat within an extended open reading frame, making the repeat polyglutamine-coding in specific isoforms.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1997-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:27412786",
+     "Evidence detail": "AAV9-mediated expression of CACNA1A IRES-driven alpha1ACT-Q33 in neonatal wild-type mice caused early-onset motor deficits, gait instability, Purkinje-cell degeneration, and approximately 50% Purkinje-cell loss.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2016-07-13"
+     ]
+    },
+    {
+     "Citation": "pmid:27412786",
+     "Evidence detail": "AAV9-miR-3191-5p reduced IRES-driven alpha1ACT-Q33 protein expression and rescued SCA6 mouse phenotypes, including Purkinje-cell degeneration, rotarod/open-field performance, and gait instability.",
+     "Evidence type": "Rescue in non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2016-07-13"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:39996131",
+     "Evidence detail": "Observational cohort of 2,768 individuals tested for CACNA1A CAG repeat units; results support SCA6 diagnosis at >=21 repeat units, with 19-20 repeat units interpreted as an intermediate range requiring opposite-allele and clinical context.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:15026782",
+     "Evidence detail": "In 12 Dutch SCA6 families, 8 shared a CACNA1A-region core haplotype between D19S1165 and D19S840 (3-3-6-22-3) that was absent from 80 control chromosomes; additional LD and genealogical data supported a founder haplotype.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2004-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:8988170",
+     "Evidence detail": "Expanded CACNA1A CAG alleles (21-27 repeats) were found in 8/133 unrelated ataxia index cases and in 0/475 ethnically matched non-ataxia controls, whose alleles ranged from 4-16 repeats (Fisher exact P < 1e-5).",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1997-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39996131",
+     "Evidence detail": "Repeat-unit number refines pathogenic interpretation: family history positivity increased above 19 repeat units and plateaued at >=23; >=23 repeat units appeared sufficient for disease regardless of opposite allele, while 19-20 repeat units were intermediate and 21-22 repeat units were modified by opposite-allele length.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-04-01"
+     ]
+    }
+   ],
+   "publication_count": 5,
+   "publication_interval_years": 28.25,
+   "references": [
+    "pmid:39996131",
+    "pmid:15026782",
+    "pmid:8988170",
+    "pmid:23331413",
+    "pmid:27412786"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 12
+   },
+   "total_score": 18
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Typical: 43-52 [@genereviews:NBK1140]; Range: 16 [@pmid:23331413] - 73 [@genereviews:NBK1140]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 73.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 16.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Spinocerebellar ataxia type 6"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Spinocerebellar ataxia type 6 (SCA6) is the most common subtype of autosomal dominant cerebellar ataxia type III (ADCA type III) characterized by late-onset and slowly progressive gait ataxia and other cerebellar signs such as impaired muscle coordination and nystagmus [@mondo:0008457]. Ao et al. have proposed that this expansion may have effects on chronotype, differing by sex and menopausal status, as well as depression severity [@pmid:41358280]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "SCA6"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "10351"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "HP:0000504 Abnormality of vision",
+    "HP:0000639 Nystagmus",
+    "HP:0000643 Blepharospasm",
+    "HP:0000651 Diplopia",
+    "HP:0000763 Sensory neuropathy",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001310 Dysmetria",
+    "HP:0001332 Dystonia",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001350 Slurred speech",
+    "HP:0002015 Dysphagia",
+    "HP:0002017 Nausea and vomiting",
+    "HP:0002066 Gait ataxia",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002078 Truncal ataxia",
+    "HP:0002080 Intention tremor",
+    "HP:0002083 Migraine without aura",
+    "HP:0002120 Cerebral cortical atrophy",
+    "HP:0002172 Postural instability",
+    "HP:0002311 Incoordination",
+    "HP:0002317 Unsteady gait",
+    "HP:0002321 Vertigo",
+    "HP:0002359 Frequent falls",
+    "HP:0002505 Loss of ambulation",
+    "HP:0003487 Babinski sign",
+    "HP:0007670 Abnormal vestibulo-ocular reflex",
+    "HP:0007772 Impaired smooth pursuit",
+    "HP:0007979 Gaze-evoked horizontal nystagmus",
+    "HP:0010544 Vertical nystagmus",
+    "HP:0030511 Bradyopsia",
+    "HP:0030842 Choking episodes"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "SPN309"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "GoF/LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Polyglutamine expansions associated with increased expression of altered product leading to impaired gene binding and transcription factor function as well as cellular toxicity [@genereviews:NBK1140]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "148458"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "0008457"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "183086"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "98758"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "2.65/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "13-15% of global SCA prevalence, estimated to be 0.02-31/100,000 [@genereviews:NBK1140; @pmid:29100084]: resultant estimate is 0.3-5/100,000. Found across ethnicities/ancestries, with population-dependent prevalence [@genereviews:NBK1140]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 52.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 43.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "CACNA1A"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "SCA6_CACNA1A"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Coding, Last Exon: 47 or 48"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "601011"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "1997 [@pmid:8988170]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 18
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 4
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 20
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 19
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 33
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 21
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "pmid:42571931",
+    "pmid:42396269",
+    "pmid:42337487",
+    "pmid:42196324",
+    "pmid:42038259",
+    "pmid:41771688",
+    "pmid:41762523",
+    "pmid:41082794",
+    "pmid:41009775",
+    "pmid:40906330",
+    "pmid:40900235",
+    "pmid:40879304",
+    "pmid:40746751",
+    "pmid:40488180",
+    "pmid:40189664",
+    "pmid:39812846",
+    "pmid:39571249",
+    "pmid:39152783",
+    "pmid:39048885",
+    "pmid:38961870",
+    "pmid:38227102",
+    "pmid:38165578",
+    "pmid:38152578",
+    "pmid:37848721",
+    "pmid:37307504",
+    "pmid:37301203",
+    "pmid:36618024",
+    "pmid:36599645",
+    "pmid:36530930",
+    "pmid:35962273",
+    "pmid:35188716",
+    "pmid:35182509",
+    "pmid:35052497",
+    "pmid:34647648",
+    "pmid:34600502",
+    "pmid:34565721",
+    "pmid:34371182",
+    "pmid:34159894",
+    "pmid:33502644",
+    "pmid:33121221",
+    "pmid:32888184",
+    "pmid:32822634",
+    "pmid:31522753",
+    "pmid:30891880",
+    "pmid:30591349",
+    "pmid:30342765",
+    "pmid:30314815",
+    "pmid:30120431",
+    "pmid:30078120",
+    "pmid:29959555",
+    "pmid:29553382",
+    "pmid:29367260",
+    "pmid:29316893",
+    "pmid:29249939",
+    "pmid:29111027",
+    "pmid:29057148",
+    "pmid:28946818",
+    "pmid:28782341",
+    "pmid:28585930",
+    "pmid:28444220",
+    "pmid:28131213",
+    "pmid:27979829",
+    "pmid:27896316",
+    "pmid:27848087",
+    "pmid:27806289",
+    "pmid:27412786",
+    "pmid:27400454",
+    "pmid:27333979",
+    "pmid:26730403",
+    "pmid:26377379",
+    "pmid:26374734",
+    "pmid:26354989",
+    "pmid:26077168",
+    "pmid:26054379",
+    "pmid:25634432",
+    "pmid:25624155",
+    "pmid:25466696",
+    "pmid:24780882",
+    "pmid:24534762",
+    "pmid:24486772",
+    "pmid:24209901",
+    "pmid:23423669",
+    "pmid:23407676",
+    "pmid:23368522",
+    "pmid:23026538",
+    "pmid:22520093",
+    "pmid:26859398",
+    "pmid:26676458",
+    "pmid:21832228",
+    "pmid:21550405",
+    "pmid:20069235",
+    "pmid:19631275",
+    "pmid:19429075",
+    "pmid:19259763",
+    "pmid:19224313",
+    "pmid:18949263",
+    "pmid:18759344",
+    "pmid:18687887",
+    "pmid:18685131",
+    "pmid:18684474",
+    "pmid:18506570",
+    "pmid:18418678",
+    "pmid:18285829",
+    "pmid:18074367",
+    "pmid:17961920",
+    "pmid:17682009",
+    "pmid:17516099",
+    "pmid:17420317",
+    "pmid:16396623",
+    "pmid:16389595",
+    "pmid:16310805",
+    "pmid:16000334",
+    "pmid:15875905",
+    "pmid:15747371",
+    "pmid:15553088",
+    "pmid:15148151",
+    "pmid:15080863",
+    "pmid:15026782",
+    "pmid:14967767",
+    "pmid:14966163",
+    "pmid:14756671",
+    "pmid:14534930",
+    "pmid:12810491",
+    "pmid:12764052",
+    "pmid:12676347",
+    "pmid:12614315",
+    "pmid:12545428",
+    "pmid:11939898",
+    "pmid:11889231",
+    "pmid:11839840",
+    "pmid:11804332",
+    "pmid:11717352",
+    "pmid:11708993",
+    "pmid:11448300",
+    "pmid:11355155",
+    "pmid:11341481",
+    "pmid:11311290",
+    "pmid:11176970",
+    "pmid:11160961",
+    "pmid:10369884",
+    "pmid:11081813",
+    "pmid:11030410",
+    "pmid:10985694",
+    "pmid:10964945",
+    "pmid:10945665",
+    "pmid:10942107",
+    "pmid:10894992",
+    "pmid:10785256",
+    "pmid:10768629",
+    "pmid:10766906",
+    "pmid:10690991",
+    "pmid:10674974",
+    "pmid:10601803",
+    "pmid:10453742",
+    "pmid:10442462",
+    "pmid:10369863",
+    "pmid:10369828",
+    "pmid:10366652",
+    "pmid:10225349",
+    "pmid:9973298",
+    "pmid:9915947",
+    "pmid:9879686",
+    "pmid:9855520",
+    "pmid:9779664",
+    "pmid:9758625",
+    "pmid:9741473",
+    "pmid:9696528",
+    "pmid:9674805",
+    "pmid:9613852",
+    "pmid:9600677",
+    "pmid:9559993",
+    "pmid:9507387",
+    "pmid:9436730",
+    "pmid:9385362",
+    "pmid:9371901",
+    "pmid:9371900",
+    "pmid:9403486",
+    "pmid:9403480",
+    "pmid:9345107",
+    "pmid:9339681",
+    "pmid:9302278",
+    "pmid:9311738",
+    "pmid:9259275",
+    "pmid:9259274",
+    "pmid:10464657",
+    "pmid:9043864"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "NBK1140"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "CACNA1A"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "genereviews:NBK1140",
+    "pmid:23331413",
+    "pmid:39996131",
+    "pmid:41951733",
+    "pmid:29100084",
+    "pmid:8988170",
+    "mondo:0008457",
+    "pmid:41358280",
+    "pmid:35573049"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "CACNA1A"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "TR154515"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "Expansion_SCA6/CACNA1A"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "5624835"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": 13.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "CTG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "The intermediate range (19-20 motifs) [@pmid:39996131; @genereviews:NBK1140] can be associated with a premutation, reduced penetrance, atypical phenotype, or a disease state when homozygous [@genereviews:NBK1140]. When the longer allele is > 22 motifs, the short allele does not play a role in pathogenicity/age of onset, but expansions of 21-22 motifs have age of onset influenced by the smaller allele [@pmid:39996131]. For individuals with a longest allele of 19-20, the presence of a second allele of 19-20 likely increases the risk of developing SCA6 [@pmid:39996131]. Undiagnosed carriers of pathogenic range repeats in CACNA1A exhibit significant cerebellar volume loss and elevated NEFL levels before clinical diagnosis, also seen in other loci [@pmid:41951733]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": "Expansions have been detected by PCR fragment analysis [@pmid:35573049]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+   },
+   "value": [
+    "length_affects_phenotype",
+    "length_affects_penetrance",
+    "length_affects_onset"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "SCA6_CACNA1A",
+ "unmapped": {}
+}

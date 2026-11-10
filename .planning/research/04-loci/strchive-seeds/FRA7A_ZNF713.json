@@ -1,0 +1,694 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1002/humu.22683",
+   "id": "pmid:25196122",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25196122",
+   "title": "A CGG-repeat expansion mutation in ZNF713 causes FRA7A: association with autistic spectrum disorder in two families.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:616181",
+   "link": "https://omim.org/entry/616181"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0005258",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0005258",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 55955332,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    }
+   ],
+   "start0": 55955293
+  },
+  "hg38": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 55887639,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    }
+   ],
+   "start0": 55887600
+  },
+  "t2t": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 56047939,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA7A_ZNF713"
+    }
+   ],
+   "start0": 56047900
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "A CGG repeat expansion within the first intron/5' region of ZNF713 underlies the folate-sensitive fragile site FRA7A. A de novo full expansion (>450 repeats) was identified in a male with autism spectrum disorder (ASD), associated with CpG island hypermethylation and reduced ZNF713 expression in patient-derived lymphoblastoid cell lines (LCLs). In a second family, three ASD-affected siblings carried paternal premutation alleles (~42\u201385 repeats) showing mitotic instability, partial/mosaic methylation, and variable ZNF713 expression including overexpression. Control screening identified only normal alleles (5\u201322 repeats) in 176 individuals and no additional FRA7A cases in >9,000 cytogenetic analyses. While the repeat expansion demonstrates molecular features consistent with other CGG-repeat disorders, the causal relationship with ASD remains suggestive [@pmid:25196122].",
+   "Disease_ID": "FRA7A",
+   "Gene": "ZNF713",
+   "Inheritance": "AD",
+   "Locus_ID": "FRA7A_ZNF713",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0.5,
+    "Function": 0.5,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 1.5,
+    "Statistics": 0
+   },
+   "classification": "Limited",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:25196122",
+     "Evidence detail": "Full expansion allele shows hypermethylation and ~60% reduction of ZNF713 expression in proband LCLs, consistent with repeat-mediated silencing.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-04-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:25196122",
+     "Evidence detail": "Two unrelated families described. Family 7,792 included one proband with a maternally derived full CGG expansion (>450 repeats), FRA7A fragile site, CpG methylation, and reduced ZNF713 expression. Family TCAG0070 included three ASD-affected siblings carrying paternal premutation alleles with evidence of instability, mosaicism, and variable gene expression.",
+     "Evidence type": "Probands",
+     "Score": 1.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-09-04"
+     ]
+    },
+    {
+     "Citation": "pmid:25196122",
+     "Evidence detail": "Premutation alleles segregate with ASD in three siblings in one family, but are also present in an unaffected father, indicating reduced penetrance or tissue-specific effects. No full or premutation alleles were observed in controls, however they note that the assay is subject to allelic dropout. No additional FRA7A cases were detected in >9,000 neurodevelopmental cytogenetic analyses. Score is reduced from default because of the small number of individuals, presence of premutation alleles in an unaffected parent, and potential assay limitations.",
+     "Evidence type": "Segregation",
+     "Score": 0.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-07-27"
+     ]
+    }
+   ],
+   "publication_count": 1,
+   "publication_interval_years": 10.32,
+   "references": [
+    "pmid:25196122"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0.5,
+    "Genetic Evidence": 2.0
+   },
+   "total_score": 2.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "2-3 (four individuals) [@pmid:25196122]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 3.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 2.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "Autism spectrum disorder associated with fragile site FRA7A"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "A spectrum of developmental disorders that includes autism and Asperger syndrome. Signs and symptoms include poor communication skills, defective social interactions, and repetitive behaviors [@mondo:0005258]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "FRA7A"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "Limited"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "HP:0000717 Autism",
+    "HP:0000721 Lack of spontaneous play",
+    "HP:0000723 Restrictive behavior",
+    "HP:0000728 Reduced ability to form peer relationships",
+    "HP:0000732 Inflexible adherence to routines",
+    "HP:0000733 Motor stereotypy",
+    "HP:0000750 Delayed speech and language development",
+    "HP:0000758 Abnormal nonverbal communicative behavior",
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0002353 EEG abnormality",
+    "HP:0003144 Increased serum serotonin"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "ATS007"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "Methylation, evidence of transcriptional misregulation [@omim:616181; @pmid:25196122]."
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "0005258",
+    "0005260"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "1 proband reported alongside 3 individuals with premutations, found in 2 families without discussion of ancestry/ethnicity [@pmid:25196122]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "ZNF713"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "FRA7A_ZNF713"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "Intron 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "616181"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "2014 [@pmid:25196122]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 22
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 5
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 85
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 42
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 450
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 450
+  }
+ },
+ "links": {
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "ZNF713"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "pmid:25196122",
+    "omim:616181",
+    "mondo:0005258"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "TR300995"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "STR_1325788"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "1380240",
+    "5696269"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": 13.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": [
+    "CGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA7A_ZNF713"
+   },
+   "value": "176 controls were used to establish the benign range (5-22 repeats), whereas a singular proband was identified with ~450 repeats [@pmid:25196122]. The observed intermediate alleles were presumed to function as premutations, with variable amounts of methylation [@pmid:25196122]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "FRA7A_ZNF713",
+ "unmapped": {}
+}

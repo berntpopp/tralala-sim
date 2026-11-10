@@ -1,0 +1,1102 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.ajhg.2020.04.011",
+   "id": "pmid:32413282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32413282",
+   "title": "Expansion of GGC Repeat in GIPC1 Is Associated with Oculopharyngodistal Myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70305",
+   "id": "pmid:41975469",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41975469",
+   "title": "CGG Repeat Expansion in GIPC1 is Associated with Childhood-Onset Hereditary Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa426",
+   "id": "pmid:33374016",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33374016",
+   "title": "5' UTR CGG repeat expansion in GIPC1 is associated with oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf390",
+   "id": "pmid:41121761",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41121761",
+   "title": "Translation of GGC repeats into a toxic polyglycine protein in oculopharyngodistal myopathy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "gnomad:GIPC1",
+   "link": "https://gnomad.broadinstitute.org/short-tandem-repeat/GIPC1?dataset=gnomad_r4",
+   "title": "gnomAD",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/pn-2023-003938",
+   "id": "pmid:39349043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39349043",
+   "title": "Repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5414/np301744",
+   "id": "pmid:42057638",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42057638",
+   "title": "Neuronal and glial intranuclear inclusions in a patient with oculopharyngodistal myopathy associated with noncoding GGC repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-026-01617-x",
+   "id": "pmid:41888971",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41888971",
+   "title": "Pathogenic CGG expansions in oculopharyngodistal myopathy exhibit distinct characteristics of each causative gene on the flanking sequences as well as methylation status.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-026-02272-4",
+   "id": "pmid:41792844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41792844",
+   "title": "Translation of expanded CGG repeats in LRP12 associated oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12889-026-26216-8",
+   "id": "pmid:41555317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41555317",
+   "title": "Economic evidence for expansion of HPV vaccination for the prevention of cervical cancer in LMICs: BIA framework construction and empirical analysis in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2025-336590",
+   "id": "pmid:40645757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40645757",
+   "title": "CGG repeat expansions in Charcot-Marie-Tooth disease: insights from the 100 000 Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2025.1472907",
+   "id": "pmid:40084170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40084170",
+   "title": "A case report of oculopharyngodistal myopathy with 126 CGG repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15548627.2025.2466144",
+   "id": "pmid:39936620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39936620",
+   "title": "Heat-shock chaperone HSPB1 mitigates poly-glycine-induced neurodegeneration via restoration of autophagic flux.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/clinchem/hvae164",
+   "id": "pmid:39492694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39492694",
+   "title": "dmTGS: Precise Targeted Enrichment Long-Read Sequencing Panel for Tandem Repeat Detection.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2024.104465",
+   "id": "pmid:39418922",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39418922",
+   "title": "Sequential development of parkinsonism in two patients with oculopharyngodistal type myopathy in GIPC1-related repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2024-333403",
+   "id": "pmid:39013564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39013564",
+   "title": "Linking LRP12 CGG repeat expansion to inherited peripheral neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41439-024-00281-0",
+   "id": "pmid:38871700",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38871700",
+   "title": "Identifying unstable CNG repeat loci in the human genome: a heuristic approach and implications for neurological disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2023-109345",
+   "id": "pmid:37923380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37923380",
+   "title": "Non-coding CGG repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2023.07.002",
+   "id": "pmid:37550168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37550168",
+   "title": "Intrafamilial phenotypic heterogeneity in GIPC1-related oculopharyngodistal myopathy type 2: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2022.08.015",
+   "id": "pmid:36108428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36108428",
+   "title": "Analysis of GIPC1 CGG repeat expansions in essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2022.102897",
+   "id": "pmid:36055118",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36055118",
+   "title": "Human-induced pluripotent stem cell line (FDHSi001-A) derived from a patient with a CGG repeat expansion in the 5'UTR of GIPC1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26436",
+   "id": "pmid:35700120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35700120",
+   "title": "GGC Repeat Expansion of RILPL1 is Associated with Oculopharyngodistal Myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29041",
+   "id": "pmid:35521937",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35521937",
+   "title": "Assessment of GGC Repeat Expansion in GIPC1 in Patients with Parkinson's Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06005-y",
+   "id": "pmid:35314910",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35314910",
+   "title": "Oculopharyngodistal myopathy with CGG repeat expansions in GIPC1: the first report from southwestern China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26325",
+   "id": "pmid:35152460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35152460",
+   "title": "GIPC1 CGG Repeat Expansion Is Associated with Movement Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2022.01.012",
+   "id": "pmid:35148830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35148830",
+   "title": "The CGG repeat expansion in RILPL1 is associated with oculopharyngodistal myopathy type 4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/nan.12787",
+   "id": "pmid:34927285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34927285",
+   "title": "Intranuclear inclusions in skin biopsies are not limited to neuronal intranuclear inclusion disease but can also be seen in oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab077",
+   "id": "pmid:33693509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33693509",
+   "title": "The GGC repeat expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-020-01084-4",
+   "id": "pmid:33239111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33239111",
+   "title": "CGG expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy with neurological manifestations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.vaccine.2012.04.021",
+   "id": "pmid:22521844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22521844",
+   "title": "Changes in the composition of the pneumococcal population and in IPD incidence in The Netherlands after the implementation of the 7-valent pneumococcal conjugate vaccine.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 14606887,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    }
+   ],
+   "start0": 14606853
+  },
+  "hg38": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 14496075,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    }
+   ],
+   "start0": 14496041
+  },
+  "t2t": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 14622692,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM2_GIPC1"
+    }
+   ],
+   "start0": 14622655
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Harriet Dashnow",
+   "Curator": "Laurel Hiatt",
+   "Date": "06/04/2025",
+   "Description": "Autosomal dominant OPDM2 is associated with heterozygous CGG/GGC repeat expansion in the 5' UTR of GIPC1. Across independent cohorts, expanded alleles were identified in familial and sporadic OPDM cases, were absent or very rare in controls, and showed repeat-size association with age at onset/pathogenic thresholds. Functional studies support a repeat-mediated mechanism involving altered GIPC1 expression, p62-positive intranuclear/rimmed-vacuole pathology, RAN translation of GIPC1 CGG repeats into poly-glycine proteins, autophagy-receptor sequestration, and rescue of poly-G-associated autophagy deficits by HSPB1 in cell models.",
+   "Disease_ID": "OPDM2",
+   "Gene": "GIPC1",
+   "Inheritance": "AD",
+   "Locus_ID": "OPDM2_GIPC1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.0,
+    "Function": 2.0,
+    "Functional Alteration": 2.0,
+    "Models": 0,
+    "Rescue": 2.0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:39936620",
+     "Evidence detail": "In poly-G-expressing cell models of GIPC1 CGG repeat translation, HSPB1 overexpression disrupted SQSTM1-poly-G binding, reduced SQSTM1 sequestration in insoluble fractions, restored SQSTM1 puncta formation, and rescued starvation-induced autophagy activation impaired by poly-G aggregates.",
+     "Evidence type": "Rescue in cell culture",
+     "Score": 2.0,
+     "category_max_score": 2,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2025-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39418922",
+     "Evidence detail": "Two unrelated GIPC1 CGG expansion carriers with OPDM-like myopathy and later parkinsonism (93 and 96 repeats) showed p62-positive intranuclear inclusions in skin biopsy; case 1 also showed p62-positive muscle-cell inclusions and filamentous intranuclear aggregates by EM.",
+     "Evidence type": "Patient cells",
+     "Score": 2.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2024-11-01"
+     ]
+    },
+    {
+     "Citation": "pmid:35152460",
+     "Evidence detail": "Locus-specific but non-OPDM phenotype evidence: patient-derived skin fibroblasts from two GIPC1 CGG expansion-positive movement-disorder cases showed p62/ubiquitin-positive nuclear inclusions and downregulated GIPC1 mRNA and protein by qRT-PCR and western blot.",
+     "Evidence type": "Regulatory impact",
+     "Score": 2.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-05-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:32413282",
+     "Evidence detail": "GIPC1 5' UTR GGC repeat expansions were detected in 3/8 Chinese OPDM families and 9/16 sporadic Chinese OPDM cases, plus 7/194 unrelated Japanese OPDM cases; expansions were absent from 1,000 unaffected Chinese controls and were validated by LRS, RP-PCR, and AL-PCR.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2020-06-04"
+     ]
+    },
+    {
+     "Citation": "pmid:33374016",
+     "Evidence detail": "In an independent Chinese OPDM cohort, GIPC1 5' UTR CGG expansion was identified in 4/7 families and 10/20 sporadic cases, co-segregated in Family 1 with linkage support (LOD 3.3), was absent from 376 control alleles, and showed a slight inverse correlation between repeat number and age at onset across 40 Chinese GIPC1-expanded OPDM patients (r = -0.398, P = 0.0163); controls had 6-29 repeats and pathogenic expansion was estimated >60 repeats.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-03-03"
+     ]
+    },
+    {
+     "Citation": "pmid:39492694",
+     "Evidence detail": "Targeted long-read dmTGS screening of 57 patients with suspected genetic muscular disease confirmed a GIPC1 GGC repeat expansion in one patient; this is locus-specific clinical utility/proband evidence rather than a detailed OPDM2 case series.",
+     "Evidence type": "Probands",
+     "Score": 1.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-02-03"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 4.99,
+   "references": [
+    "pmid:32413282",
+    "pmid:33374016",
+    "pmid:39492694",
+    "pmid:39936620",
+    "pmid:39418922",
+    "pmid:35152460"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6.0,
+    "Genetic Evidence": 9.5
+   },
+   "total_score": 15.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Typical: 20-34 [@pmid:32413282]; Range: 2 [@pmid:41975469] - 70 [@pmid:33374016]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 70.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 2.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Oculopharyngodistal myopathy type 2"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Ptosis, external ophthalmoplegia, facial weakness, and pharyngeal and distal limb weakness [@pmid:38876750]; Slowly progressive distal weakness, ophthalmoplegia, facial and bulbar weakness [@pmid:39349043]. Two probands presented with ataxia and mild cognitive impairment [@pmid:41975469]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "OPDM2"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "oculopharyngodistal_myopathy",
+    "ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "16397"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "HP:0000508 Ptosis",
+    "HP:0000544 External ophthalmoplegia",
+    "HP:0001283 Bulbar palsy",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003458 EMG: myopathic abnormalities",
+    "HP:0003557 Increased variability in muscle fiber diameter",
+    "HP:0003805 Rimmed vacuoles",
+    "HP:0012548 Fatty replacement of skeletal muscle",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0100297 Increased endomysial connective tissue"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "OCL080"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "LoF/GoF?"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Findings suggest that the mechanism is likely not LoF, but the mechanism is otherwise unknown [@pmid:41121761]. This expansion appears to be predominantly RAN translated into a toxic protein [@pmid:41121761]. This protein has been reported to impair cell proliferation, induce cytotoxicity and apoptosis in multiple cell lines, and caused phenotypic defects in a zebrafish model [@pmid:41121761]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "1718769"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "0030134"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "618940"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Population dependent; presumed rare. Predominantly found in individuals of East Asian ancestry [@pmid:38876750]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 34.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 20.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "GIPC1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "OPDM2_GIPC1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "5' UTR"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "605072"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "2020 [@pmid:32413282]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 32
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 0
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 164
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 73
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "pmid:42057638",
+    "pmid:41888971",
+    "pmid:41792844",
+    "pmid:41555317",
+    "pmid:40645757",
+    "pmid:40084170",
+    "pmid:39936620",
+    "pmid:39492694",
+    "pmid:39418922",
+    "pmid:39013564",
+    "pmid:38871700",
+    "pmid:37923380",
+    "pmid:37550168",
+    "pmid:36108428",
+    "pmid:36055118",
+    "pmid:35700120",
+    "pmid:35521937",
+    "pmid:35314910",
+    "pmid:35152460",
+    "pmid:35148830",
+    "pmid:34927285",
+    "pmid:33693509",
+    "pmid:33239111",
+    "pmid:22521844"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "GIPC1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "pmid:32413282",
+    "pmid:41975469",
+    "pmid:33374016",
+    "pmid:41121761",
+    "gnomad:GIPC1",
+    "genereviews:NBK535148",
+    "pmid:38876750",
+    "pmid:35245110",
+    "pmid:38467784",
+    "pmid:39349043"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "GIPC1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "TR154638"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "STR_668861"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "5626440"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": 14.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "CCG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Benign repeats range from absent [@gnomad:GIPC1] to 32 [@genereviews:NBK535148], while pathogenic alleles range from 73-164 repeats [@pmid:38876750; @genereviews:NBK535148]. Findings suggest that alternative initiation sites and an upstream CTG codon serve as the initiation site for RAN translation [@pmid:41121761]. Intermediate alleles have undetermined significance but may represent a phenotypic spectrum [@pmid:32413282]. Interruptions documented: CGA [@pmid:35245110]. Interruptions proposed but not confirmed in primary literature: TCG/CCT/TTG [@pmid:38467784]. One proband with ataxia and repeat size 11/112 had an asymptomatic father with 650 repeats and higher methylation [@pmid:41975469]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": "Short-read WGS or exome sequencing have been reported to be inaccurate in detecting these expansions [@pmid:32413282]. RP-PCR has detected most repeats, while long-read sequencing accurately resolved size and structure [@pmid:32413282]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM2_GIPC1"
+   },
+   "value": [
+    "length_affects_onset",
+    "length_affects_severity"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "OPDM2_GIPC1",
+ "unmapped": {}
+}

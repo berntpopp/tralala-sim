@@ -1,0 +1,3324 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1281",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1281",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1038/nrg1691",
+   "id": "pmid:16205714",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16205714",
+   "title": "Diseases of unstable repeat expansion: mechanisms and common principles.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11604-022-01343-5",
+   "id": "pmid:36169768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36169768",
+   "title": "Clinical and neuroimaging review of triplet repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00455-017-9804-4",
+   "id": "pmid:28474131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28474131",
+   "title": "Dysphagia in Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.1210",
+   "id": "pmid:11748752",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11748752",
+   "title": "Sequence variation in GAA repeat expansions may cause differential phenotype display in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1056/nejm199610173351601",
+   "id": "pmid:8815938",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8815938",
+   "title": "Clinical and genetic abnormalities in patients with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddaf190",
+   "id": "pmid:41432640",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41432640",
+   "title": "Unrecognized high prevalence of expanded composite repeats in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:229300",
+   "link": "https://omim.org/entry/229300"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2017.09.013",
+   "id": "pmid:29100084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29100084",
+   "title": "Profiling of Short-Tandem-Repeat Disease Alleles in 12,632 Human Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/science.271.5254.1423",
+   "id": "pmid:8596916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8596916",
+   "title": "Friedreich's ataxia: autosomal recessive disease caused by an intronic GAA triplet repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2022.04.008",
+   "id": "pmid:35595154",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35595154",
+   "title": "A Comprehensive Triple-Repeat Primed PCR and a Long-Range PCR Agarose-Based Assay for Improved Genotyping of Guanine-Adenine-Adenine Repeats in Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2026.107550",
+   "id": "pmid:42526774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42526774",
+   "title": "Limiting intestinal iron absorption rescues glial defects and extends lifespan in a Drosophila model of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.isci.2026.116479",
+   "id": "pmid:42383006",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42383006",
+   "title": "Dysregulation of sphingolipid-metabolizing enzymes in Friedreich's ataxia:",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41419-026-09030-3",
+   "id": "pmid:42331777",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42331777",
+   "title": "Frataxin deficiency drives cardiac dysfunction and transcriptional dysregulation in Friedreich ataxia iPSC model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/22143602261452334",
+   "id": "pmid:42253100",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42253100",
+   "title": "Assessing airway clearance dysfunction in Friedreich's ataxia: A focus on peak cough flow.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70408",
+   "id": "pmid:42227166",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42227166",
+   "title": "Compound Heterozygote Friedreich Ataxia Patients With Covert Proximal FXN Gene Deletions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xcrm.2026.102803",
+   "id": "pmid:42134333",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42134333",
+   "title": "Therapeutic activity of a hematopoietic stem cell-delivered cell-penetrating frataxin in Friedreich's ataxia models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.04.30.26352103",
+   "id": "pmid:42094143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42094143",
+   "title": "Genome-wide detection and clinical prioritization of tandem repeat outliers using long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-026-05856-2",
+   "id": "pmid:42018061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42018061",
+   "title": "The TRKB Agonist 7,8-dihydroxyflavone Alleviates DNA Damage and Apoptosis in a Neuronal Cell Model of Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-13812-2",
+   "id": "pmid:41954755",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41954755",
+   "title": "Longitudinal analysis shows GAA1 length and baseline clinical status as robust predictors of progression in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/bmjno-2026-001561",
+   "id": "pmid:41919005",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41919005",
+   "title": "Peripheral frataxin levels govern long-term clinical progression in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.03.18.712785",
+   "id": "pmid:41890103",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41890103",
+   "title": "Friedreich ataxia transcriptomic dysregulation and identification of cell type-specific biomarkers: A systematic review and meta-analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awag050",
+   "id": "pmid:41640354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41640354",
+   "title": "Diagnostic yield of genome sequencing in children with progressive movement disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf482",
+   "id": "pmid:41426430",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41426430",
+   "title": "The role of disease-associated short tandem repeats in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-025-66710-y",
+   "id": "pmid:41318543",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41318543",
+   "title": "Microgliopathy as a primary mediator of neuronal death in models of Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biomedicines13112646",
+   "id": "pmid:41301739",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41301739",
+   "title": "Multi-Center National Study of Genotype-Phenotype Correlation and Clinical Characteristics in Children and Young Adults with Friedreich's Ataxia from Serbia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.10.07.678589",
+   "id": "pmid:41278766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41278766",
+   "title": "Long-read sequencing reveals extensive",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13487-1",
+   "id": "pmid:41176519",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41176519",
+   "title": "Early experience on omaveloxolone in adult patients with Friedreich's ataxia: a real-world observational study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymthe.2025.10.048",
+   "id": "pmid:41137390",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41137390",
+   "title": "Development of an AAV-based gene therapy for the ocular phenotype of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2025.101588",
+   "id": "pmid:41014100",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41014100",
+   "title": "Type and position of repeat interruptions as determinants of disease severity and expansion size in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf331",
+   "id": "pmid:40994821",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40994821",
+   "title": "Impact of age on neurofilament light chain in Friedreich ataxia: a 1-year longitudinal study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70033",
+   "id": "pmid:40970480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40970480",
+   "title": "Friedreich's Ataxia in Colombia: A Population-Based Study of Incidence and Socioeconomic Determinants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaf318",
+   "id": "pmid:40898875",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40898875",
+   "title": "Repeat-associated ataxias in a German patient cohort analysed by targeted parallel long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200234",
+   "id": "pmid:40880907",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40880907",
+   "title": "Genetic and Phenotypic Variability in Siblings With Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26114969",
+   "id": "pmid:40507780",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40507780",
+   "title": "Long-Read Sequencing Identifies Mosaic Sequence Variations in Friedreich's Ataxia-GAA Repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-025-02172-8",
+   "id": "pmid:40419681",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40419681",
+   "title": "Base editing of trinucleotide repeats that cause Huntington's disease and Friedreich's ataxia reduces somatic repeat expansions in patient cells and in mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.2307-24.2025",
+   "id": "pmid:40404357",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40404357",
+   "title": "Inhibition of Rho-Associated Kinases ROCK1 and ROCK2 as a Therapeutic Strategy to Reactivate the Repressed",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13072-025-00588-4",
+   "id": "pmid:40296143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40296143",
+   "title": "MSH2 is not required for either maintenance of DNA methylation or repeat contraction at the FMR1 locus in fragile X syndrome or the FXN locus in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26062725",
+   "id": "pmid:40141365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40141365",
+   "title": "ONT in Clinical Diagnostics of Repeat Expansion Disorders: Detection and Reporting Challenges.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12772-9",
+   "id": "pmid:39812846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39812846",
+   "title": "Diagnosis of hereditary ataxias: a real-world single center experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200236",
+   "id": "pmid:39810753",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39810753",
+   "title": "Friedreich Ataxia: An (Almost) 30-Year History After Gene Discovery.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200210",
+   "id": "pmid:39574782",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39574782",
+   "title": "Assessment of the Clinical Interactions of GAA Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.123309",
+   "id": "pmid:39571249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39571249",
+   "title": "Screening for SCA27B, CANVAS and other repeat expansion disorders in Greek patients with late-onset cerebellar ataxia suggests a need to update current diagnostic algorithms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms252111615",
+   "id": "pmid:39519164",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39519164",
+   "title": "Differential Gene Expression in Late-Onset Friedreich Ataxia: A Comparative Transcriptomic Analysis Between Symptomatic and Asymptomatic Sisters.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-024-01728-2",
+   "id": "pmid:39496895",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39496895",
+   "title": "Uniparental IsoDisomy: a case study on a new mechanism of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.63890",
+   "id": "pmid:39324476",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39324476",
+   "title": "Case Report of Friedreich's Ataxia and ALG1 -Related Biochemical Abnormalities in a Patient With Progressive Spastic Paraplegia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29976",
+   "id": "pmid:39235665",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39235665",
+   "title": "Unusual Age-Dependent Behavior of Leukocytes Telomere Length in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jns.12655",
+   "id": "pmid:39219417",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39219417",
+   "title": "Nerve ultrasound in CANVAS-spectrum disease: Reduced nerve size distinguishes genetically confirmed CANVAS from other axonal polyneuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/biom14070809",
+   "id": "pmid:39062522",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39062522",
+   "title": "DNA Base Damage Repair Crosstalks with Chromatin Structures to Contract Expanded GAA Repeats in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103477",
+   "id": "pmid:38936158",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38936158",
+   "title": "Generation of genetically modified Friedreich's ataxia induced pluripotent stem cell lines and isogenic control lines carrying an inducible neurogenin-2 expression cassette.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fphar.2024.1352311",
+   "id": "pmid:38495102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38495102",
+   "title": "A peptide derived from TID1S rescues frataxin deficiency and mitochondrial defects in FRDA cellular models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103382",
+   "id": "pmid:38484450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38484450",
+   "title": "Generation and characterization of iPSC lines from Friedreich's ataxia patient (FRDA) with GAA.TTC repeat expansion in the Frataxin (FXN) gene's first intron (IGIBi016-A) and a non-FRDA healthy control individual (IGIBi017-A).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.52027",
+   "id": "pmid:38396238",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38396238",
+   "title": "Phenotypic variation of FXN compound heterozygotes in a Friedreich ataxia cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103340",
+   "id": "pmid:38367363",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38367363",
+   "title": "Generation of two human induced pluripotent stem cell lines, IGIBi012-A and IGIBi013-A from Friedreich's ataxia (FRDA) patients with homozygous GAA repeat expansion in FXN gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtm.2024.101193",
+   "id": "pmid:38352270",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38352270",
+   "title": "AAV8 gene therapy reverses cardiac pathology and prevents early mortality in a mouse model of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2023.103289",
+   "id": "pmid:38141359",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38141359",
+   "title": "Generation and characterization of two human iPSC lines, IGIBi014-A and IGIBi015-A, from Friedreich's ataxia (FRDA) patients with pathogenic (GAA/TTC)n repeat expansion in first intron of the Frataxin (FXN) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-023-12118-x",
+   "id": "pmid:38063871",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38063871",
+   "title": "Frataxin analysis using triple quadrupole mass spectrometry: application to a large heterogeneous clinical cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.11.09.566141",
+   "id": "pmid:38014032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38014032",
+   "title": "The Cardiac Calcium Handling Machinery is Remodeled in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s42003-023-05472-z",
+   "id": "pmid:37891254",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37891254",
+   "title": "Quantification of human mature frataxin protein expression in nonhuman primate hearts after gene therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.jproteome.3c00402",
+   "id": "pmid:37585105",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37585105",
+   "title": "Proteomic Investigation of Differential Interactomes of Glypican 1 and a Putative Disease-Modifying Variant of Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcad020",
+   "id": "pmid:37006329",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37006329",
+   "title": "Sequencing through hyperexpanded Friedreich's ataxia-GAA repeats by nanopore technology: implications in genotype-phenotype correlation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29370",
+   "id": "pmid:36928898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36928898",
+   "title": "A Novel Metric for Predicting Severity of Disease Features in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.analchem.3c00091",
+   "id": "pmid:36800320",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36800320",
+   "title": "Liquid Chromatography-Mass Spectrometry Analysis of Frataxin Proteoforms in Whole Blood as Biomarkers of the Genetic Disease Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bmc.2023.117208",
+   "id": "pmid:36780807",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36780807",
+   "title": "Substitution to hydrophobic linker and formation of host-guest complex enhanced the effect of synthetic transcription factor made of pyrrole-imidazole polyamide.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2023.930422",
+   "id": "pmid:36777637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36777637",
+   "title": "A new FRDA mouse model [",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2023.105996",
+   "id": "pmid:36638893",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36638893",
+   "title": "Neurobehavioral deficits of mice expressing a low level of G127V mutant frataxin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108742",
+   "id": "pmid:36635061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36635061",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ggn2.202100078",
+   "id": "pmid:36618024",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36618024",
+   "title": "Genetics of Ataxias in Indian Population: A Collative Insight from a Common Genetic Screening Tool.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkac1108",
+   "id": "pmid:36511872",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36511872",
+   "title": "G-rich motifs within phosphorothioate-based antisense oligonucleotides (ASOs) drive activation of FXN expression through indirect effects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mgg3.2093",
+   "id": "pmid:36369844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36369844",
+   "title": "Frataxin deficiency alters gene expression in Friedreich ataxia derived IPSC-neurons and cardiomyocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fmolb.2022.933788",
+   "id": "pmid:36133907",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36133907",
+   "title": "A non-synonymous single nucleotide polymorphism in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fcell.2022.958398",
+   "id": "pmid:36036008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36036008",
+   "title": "Perspectives on current models of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jlr.2022.100255",
+   "id": "pmid:35850241",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35850241",
+   "title": "Skin fibroblast metabolomic profiling reveals that lipid dysfunction predicts the severity of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac134",
+   "id": "pmid:35708503",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35708503",
+   "title": "Premature transcription termination at the expanded GAA repeats and aberrant alternative polyadenylation contributes to the Frataxin transcriptional deficit in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.diabres.2022.109828",
+   "id": "pmid:35301072",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35301072",
+   "title": "Friedreich's Ataxia related Diabetes: Epidemiology and management practices.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.acvd.2021.10.010",
+   "id": "pmid:34920960",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34920960",
+   "title": "Characterizing cardiac phenotype in Friedreich's ataxia: The CARFA study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/genetics/iyab125",
+   "id": "pmid:34849883",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34849883",
+   "title": "Rad9-mediated checkpoint activation is responsible for elevated expansions of GAA repeats in CST-deficient yeast.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000638",
+   "id": "pmid:34786480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34786480",
+   "title": "Body Mass Index and Height in the Friedreich Ataxia Clinical Outcome Measures Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/0028-3886.329555",
+   "id": "pmid:34747814",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34747814",
+   "title": "Clinical and Molecular Features of First Mexican Friedreich's Ataxia Patients with Compound Heterozygous FXN Mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00429-021-02413-6",
+   "id": "pmid:34687355",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34687355",
+   "title": "Longitudinal investigation of brain activation during motor tasks in Friedreich ataxia: 24-month data from IMAGE-FRDA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28825",
+   "id": "pmid:34643298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34643298",
+   "title": "Neuroinflammation in the Cerebellum and Brainstem in Friedreich Ataxia: An [18F]-FEMPA PET Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.abe1633",
+   "id": "pmid:34408077",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34408077",
+   "title": "Treatment with ROS detoxifying gold quantum clusters alleviates the functional decline in a mouse model of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-021-00932-9",
+   "id": "pmid:34372915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34372915",
+   "title": "Genome-wide sequencing as a first-tier screening test for short tandem repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms22147507",
+   "id": "pmid:34299126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34299126",
+   "title": "Interruptions of the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2021.102438",
+   "id": "pmid:34214898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34214898",
+   "title": "Generation of transgene-free iPSC lines from three patients with Friedreich's ataxia (FRDA) carrying GAA triplet expansions in the first intron of FXN gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.23736/s2724-5276.21.05969-3",
+   "id": "pmid:33820410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33820410",
+   "title": "Remember Friedreich ataxia even in a toddler with apparently isolated dilated (not hypertrophic!) cardiomyopathy. Revisited.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1096/fj.202000524rr",
+   "id": "pmid:33629768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33629768",
+   "title": "The displacement of frataxin from the mitochondrial cristae correlates with abnormal respiratory supercomplexes formation and bioenergetic defects in cells of Friedreich ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28518",
+   "id": "pmid:33624863",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33624863",
+   "title": "The Complex Genetic Landscape of Hereditary Ataxias in Turkey and Implications in Clinical Practice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-021-01236-9",
+   "id": "pmid:33599954",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33599954",
+   "title": "Auditory Phenotypic Variability in Friedreich's Ataxia Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijcard.2021.02.032",
+   "id": "pmid:33592237",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33592237",
+   "title": "Prognostic value of longitudinal strain and ejection fraction in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1182/blood.2020006987",
+   "id": "pmid:33529321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33529321",
+   "title": "Defective palmitoylation of transferrin receptor triggers iron overload in Friedreich ataxia fibroblasts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.29399/npa.25047",
+   "id": "pmid:33354116",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33354116",
+   "title": "Efficacy and Tolerability of Interferon Gamma in Treatment of Friedreich's Ataxia: Retrospective Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/anec.12813",
+   "id": "pmid:33151022",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33151022",
+   "title": "Electrocardiogram in Friedreich's ataxia: A short-term surrogate endpoint for treatment efficacy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.ra120.015533",
+   "id": "pmid:33028632",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33028632",
+   "title": "Inhibition of the SUV4-20 H1 histone methyltransferase increases frataxin expression in Friedreich's ataxia patient cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13023-020-01475-9",
+   "id": "pmid:32746884",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32746884",
+   "title": "Onset features and time to diagnosis in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddaa170",
+   "id": "pmid:32744307",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32744307",
+   "title": "A Drosophila model of Friedreich ataxia with CRISPR/Cas9 insertion of GAA repeats in the frataxin gene reveals in vivo protection by N-acetyl cysteine.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-020-2579-z",
+   "id": "pmid:32717741",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32717741",
+   "title": "Genome-wide detection of tandem DNA repeats that are expanded in autism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1039/d0an00205d",
+   "id": "pmid:32608417",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32608417",
+   "title": "A novel solution-gated graphene transistor biosensor for ultrasensitive detection of trinucleotide repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.045229",
+   "id": "pmid:32586831",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32586831",
+   "title": "Mitochondrial damage and senescence phenotype of cells derived from a novel frataxin G127V point mutation mouse model of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2020.00584",
+   "id": "pmid:32582297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32582297",
+   "title": "HMTase Inhibitors as a Potential Epigenetic-Based Therapeutic Approach for Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jcm9061630",
+   "id": "pmid:32481586",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32481586",
+   "title": "Significance of NT-proBNP and High-sensitivity Troponin in Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-020-09868-3",
+   "id": "pmid:32385683",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32385683",
+   "title": "Neurofilament light chain as a potential biomarker of disease status in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-020-01899-1",
+   "id": "pmid:32291635",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32291635",
+   "title": "A Comprehensive Transcriptome Analysis Identifies FXN and BDNF as Novel Targets of miRNAs in Friedreich's Ataxia Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.1913416117",
+   "id": "pmid:31911468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31911468",
+   "title": "Large-scale contractions of Friedreich's ataxia GAA repeats in yeast occur during DNA replication due to their triplex-forming ability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/hbm.24921",
+   "id": "pmid:31904895",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31904895",
+   "title": "Multiple mechanisms underpin cerebral and cerebellar white matter deficits in Friedreich ataxia: The IMAGE-FRDA study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci.insight.134221",
+   "id": "pmid:31877117",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31877117",
+   "title": "Exenatide induces frataxin expression and improves mitochondrial function in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-019-00594-1",
+   "id": "pmid:31673878",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31673878",
+   "title": "The first biallelic missense mutation in the FXN gene in a consanguineous Turkish family with Charcot-Marie-Tooth-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40256-019-00375-z",
+   "id": "pmid:31650522",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31650522",
+   "title": "Predictors of Left Ventricular Dysfunction in Friedreich's Ataxia in a 16-Year Observational Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2019.101529",
+   "id": "pmid:31446150",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31446150",
+   "title": "Excision of the expanded GAA repeats corrects cardiomyopathy phenotypes of iPSC-derived Friedreich's ataxia cardiomyocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jim.2019.07.001",
+   "id": "pmid:31279523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31279523",
+   "title": "Evaluation of antibodies for western blot analysis of frataxin protein isoforms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10534-019-00186-4",
+   "id": "pmid:30874991",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30874991",
+   "title": "Assessment of cell-free levels of iron and copper in patients with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/21678707.2019.1562334",
+   "id": "pmid:30828501",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30828501",
+   "title": "Progress in understanding Friedreich's ataxia using human induced pluripotent stem cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13311-018-00706-z",
+   "id": "pmid:30761510",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30761510",
+   "title": "Phosphodiesterase Inhibitors Revert Axonal Dystrophy in Friedreich's Ataxia Mouse Model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1124/jpet.118.252759",
+   "id": "pmid:30635474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30635474",
+   "title": "Ferroptosis as a Novel Therapeutic Target for Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0209410",
+   "id": "pmid:30596685",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30596685",
+   "title": "Differences in the determinants of right ventricular and regional left ventricular long-axis dysfunction in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddy448",
+   "id": "pmid:30590615",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30590615",
+   "title": "GRP75 overexpression rescues frataxin deficiency and mitochondrial phenotypes in Friedreich ataxia cellular models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.ra118.006515",
+   "id": "pmid:30552117",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30552117",
+   "title": "Transcriptional profiling of isogenic Friedreich ataxia neurons and effect of an HDAC inhibitor on disease signatures.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2018.00443",
+   "id": "pmid:30519163",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30519163",
+   "title": "Large Interruptions of GAA Repeat Expansion Mutations in Friedreich Ataxia Are Very Rare.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-018-35639-2",
+   "id": "pmid:30464193",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30464193",
+   "title": "FAST-1 antisense RNA epigenetically alters FXN expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2018.00366",
+   "id": "pmid:30425621",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30425621",
+   "title": "Plasma Markers of Neurodegeneration Are Raised in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/jnen/nly100",
+   "id": "pmid:30358880",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30358880",
+   "title": "Intraepidermal Nerve Fiber Density in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2018.00747",
+   "id": "pmid:30237783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30237783",
+   "title": "Functional and Structural Brain Damage in Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2018/8587203",
+   "id": "pmid:30159187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30159187",
+   "title": "Friedreich's Ataxia: Clinical Presentation of a Compound Heterozygote Child with a Rare Nonsense Mutation and Comparison with Previously Published Cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000006121",
+   "id": "pmid:30097477",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30097477",
+   "title": "Nonataxia symptoms in Friedreich Ataxia: Report from the Registry of the European Friedreich's Ataxia Consortium for Translational Studies (EFACTS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bmcl.2018.07.033",
+   "id": "pmid:30076049",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30076049",
+   "title": "Activating frataxin expression by single-stranded siRNAs targeting the GAA repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2018.00188",
+   "id": "pmid:30065630",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30065630",
+   "title": "Novel Nrf2-Inducer Prevents Mitochondrial Defects and Oxidative Stress in Friedreich's Ataxia Models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:29666341",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29666341",
+   "title": "Genetic testing for clinically suspected spinocerebellar ataxias: report from a tertiary referral centre in India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gky143",
+   "id": "pmid:29529236",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29529236",
+   "title": "GAA\u2022TTC repeat expansion in human cells is mediated by mismatch repair complex MutL\u03b3 and depends upon the endonuclease domain in MLH3 isoform one.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0189990",
+   "id": "pmid:29261783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29261783",
+   "title": "Somatic instability of the expanded GAA repeats in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.030536",
+   "id": "pmid:29125828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29125828",
+   "title": "Comprehensive analysis of gene expression patterns in Friedreich's ataxia fibroblasts by RNA sequencing reveals altered levels of protein synthesis factors and solute carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.aaj2347",
+   "id": "pmid:29070698",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29070698",
+   "title": "Transplantation of wild-type mouse hematopoietic stem and progenitor cells ameliorates deficits in a mouse model of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.439",
+   "id": "pmid:28904984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28904984",
+   "title": "Impact of diabetes in the Friedreich ataxia clinical outcome measures study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.433",
+   "id": "pmid:28812047",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28812047",
+   "title": "Selected missense mutations impair frataxin processing in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2017.05.042",
+   "id": "pmid:28716278",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28716278",
+   "title": "Single-step blood direct PCR: A robust and rapid method to diagnose triplet repeat disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:28451558",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28451558",
+   "title": "Comparison of Two Different PCR-based Methods for Detection of GAA Expansions in Frataxin Gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:28282710",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28282710",
+   "title": "Early-Onset Friedreich's Ataxia With Oculomotor Apraxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2017.01.027",
+   "id": "pmid:28109580",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28109580",
+   "title": "Cardiac transplantation in Friedreich Ataxia: Extended follow-up.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/gt.2016.61",
+   "id": "pmid:27518705",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27518705",
+   "title": "Lentivirus-meditated frataxin gene delivery reverses genome instability in Friedreich ataxia patient and mouse model fibroblasts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2016/4515938",
+   "id": "pmid:27668106",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27668106",
+   "title": "Atypical Features in a Large Turkish Family Affected with Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.332",
+   "id": "pmid:27648458",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27648458",
+   "title": "Progression of Friedreich ataxia: quantitative characterization over 5 years.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-016-0696-y",
+   "id": "pmid:27644330",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27644330",
+   "title": "Identification of novel senataxin mutations in Chinese patients with autosomal recessive cerebellar ataxias by targeted next-generation sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-016-8252-7",
+   "id": "pmid:27522354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27522354",
+   "title": "Cerebral and cerebellar grey\u00a0matter atrophy in Friedreich ataxia: the IMAGE-FRDA study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.celrep.2016.06.075",
+   "id": "pmid:27425605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27425605",
+   "title": "Stalled DNA Replication Forks at the Endogenous GAA Repeats Drive Repeat Expansion in Friedreich's Ataxia Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.322",
+   "id": "pmid:27386501",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27386501",
+   "title": "Deep sequencing of mitochondrial genomes reveals increased mutation load in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/cddis.2016.111",
+   "id": "pmid:27228352",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27228352",
+   "title": "'Mitochondrial energy imbalance and lipid peroxidation cause cell death in Friedreich's ataxia'.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2016.04.016",
+   "id": "pmid:27206881",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27206881",
+   "title": "Plasma circulating cell-free mitochondrial DNA in the assessment of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-016-0288-5",
+   "id": "pmid:27142428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27142428",
+   "title": "Dorsal root ganglia in Friedreich ataxia: satellite cell proliferation and inflammation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13353-015-0331-4",
+   "id": "pmid:26906906",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26906906",
+   "title": "Friedreich ataxia is not only a GAA repeats expansion disorder: implications for molecular testing and counselling.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkw107",
+   "id": "pmid:26896803",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26896803",
+   "title": "Reversal of epigenetic promoter silencing in Friedreich ataxia by a class I histone deacetylase inhibitor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/21678707.2016.1215910",
+   "id": "pmid:28392990",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28392990",
+   "title": "Translating HDAC inhibitors in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.24595",
+   "id": "pmid:26704351",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26704351",
+   "title": "Compound heterozygous FXN mutations and clinical outcome in friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2015.1855",
+   "id": "pmid:26414159",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26414159",
+   "title": "A 22-Year Follow-up Study of Long-term Cardiac Outcome and Predictors of Survival in Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddv397",
+   "id": "pmid:26401053",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26401053",
+   "title": "Expanded GAA repeats impede transcription elongation through the FXN gene and induce transcriptional silencing that is restricted to the FXN locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0138437",
+   "id": "pmid:26393353",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26393353",
+   "title": "FXN Promoter Silencing in the Humanized Mouse Model of Friedreich Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mrfmmm.2015.08.007",
+   "id": "pmid:26379101",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26379101",
+   "title": "Evidence for chromosome fragility at the frataxin locus in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.225",
+   "id": "pmid:26339677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26339677",
+   "title": "Frataxin levels in peripheral tissue in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13023-015-0328-4",
+   "id": "pmid:26338206",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26338206",
+   "title": "Friedreich ataxia in Norway - an epidemiological, molecular and clinical study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/cnd.0000000000000086",
+   "id": "pmid:26301374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26301374",
+   "title": "Atypical Presentation for Friedreich Ataxia in a Child.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2015.07.007",
+   "id": "pmid:26149656",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26149656",
+   "title": "Role of long purine stretches in controlling the expression of genes associated with neurological disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.expneurol.2015.06.017",
+   "id": "pmid:26099177",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26099177",
+   "title": "Bromodomain inhibitors regulate the C9ORF72 locus in ALS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-015-7719-2",
+   "id": "pmid:25845763",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25845763",
+   "title": "An open-label trial in Friedreich ataxia suggests clinical benefit with high-dose resveratrol, without effect on frataxin levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/21541264.2015.1026538",
+   "id": "pmid:25831023",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25831023",
+   "title": "Friedreich's ataxia--a case of aberrant transcription termination?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddv096",
+   "id": "pmid:25814655",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25814655",
+   "title": "Expanded GAA repeats impair FXN gene expression and reposition the FXN locus to the nuclear lamina in single cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/mt.2015.41",
+   "id": "pmid:25758173",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25758173",
+   "title": "Excision of Expanded GAA Repeats Alleviates the Molecular Phenotype of Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000370062",
+   "id": "pmid:25685137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25685137",
+   "title": "Very late-onset friedreich ataxia with laryngeal dystonia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.018952",
+   "id": "pmid:25681319",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25681319",
+   "title": "A novel GAA-repeat-expansion-based mouse model of Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/1087057114568071",
+   "id": "pmid:25616511",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25616511",
+   "title": "Genome-Engineering Tools to Establish Accurate Reporter Cell Lines That Enable Identification of Therapeutic Strategies to Treat Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/02699206.2014.954734",
+   "id": "pmid:25207996",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25207996",
+   "title": "Nasality in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0107416",
+   "id": "pmid:25198290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25198290",
+   "title": "Cellular, molecular and functional characterisation of YAC transgenic mouse models of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.24249",
+   "id": "pmid:25112975",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25112975",
+   "title": "Epigenetic promoter silencing in Friedreich ataxia is dependent on repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-014-0583-2",
+   "id": "pmid:25022367",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25022367",
+   "title": "Sensitivity of spatiotemporal gait parameters in measuring disease severity in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0100523",
+   "id": "pmid:24971578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24971578",
+   "title": "MutL\u03b1 heterodimers modify the molecular phenotype of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mehy.2014.05.022",
+   "id": "pmid:24962209",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24962209",
+   "title": "Autologous stem cell transplant with gene therapy for Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-014-0568-1",
+   "id": "pmid:24858524",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24858524",
+   "title": "Low bone mineral density in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2014.04.015",
+   "id": "pmid:24819921",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24819921",
+   "title": "Cross-sectional analysis of glucose metabolism in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2014.04.018",
+   "id": "pmid:24816001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24816001",
+   "title": "Atypical Friedreich ataxia in patients with FXN p.R165P point mutation or comorbid hemochromatosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1004318",
+   "id": "pmid:24787137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24787137",
+   "title": "R-loops associated with triplet repeat expansions promote gene silencing in Friedreich ataxia and fragile X syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms15045789",
+   "id": "pmid:24714088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24714088",
+   "title": "Frataxin silencing inactivates mitochondrial Complex I in NSC34 motoneuronal cells and alters glutathione homeostasis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0093464",
+   "id": "pmid:24691413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24691413",
+   "title": "Base excision repair of chemotherapeutically-induced alkylated DNA damage predominantly causes contractions of expanded GAA repeats associated with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0093307",
+   "id": "pmid:24667739",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24667739",
+   "title": "Rescue of the Friedreich ataxia knockout mutation in transgenic mice containing an FXN-EGFP genomic reporter.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:24665325",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24665325",
+   "title": "Novel Point Mutations in Frataxin Gene in Iranian Patients with Friedreich's Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2013.10.029",
+   "id": "pmid:24613765",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24613765",
+   "title": "FXN GAA repeat expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0089488",
+   "id": "pmid:24586819",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24586819",
+   "title": "Generation and characterisation of Friedreich ataxia YG8R mouse fibroblast and neural stem cell models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1155/2013/689798",
+   "id": "pmid:24455203",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24455203",
+   "title": "Comparative (computational) analysis of the DNA methylation status of trinucleotide repeat expansion diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-013-7208-4",
+   "id": "pmid:24371004",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24371004",
+   "title": "Dysphagia and swallowing-related quality of life in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00424-013-1414-x",
+   "id": "pmid:24327207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24327207",
+   "title": "Modeling of Friedreich ataxia-related iron overloading cardiomyopathy using patient-specific-induced pluripotent stem cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2013.10.012",
+   "id": "pmid:24209901",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24209901",
+   "title": "Friedreich's ataxia and other hereditary ataxias in Greece: an 18-year perspective.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0074956",
+   "id": "pmid:24023969",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24023969",
+   "title": "Friedreich ataxia patient tissues exhibit increased 5-hydroxymethylcytosine modification and decreased CTCF binding at the FXN locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jnr.23262",
+   "id": "pmid:23996585",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23996585",
+   "title": "Quantitative profiling and identification of differentially expressed plasma proteins in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddt370",
+   "id": "pmid:23943791",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23943791",
+   "title": "A GAA repeat expansion reporter model of Friedreich's ataxia recapitulates the genomic context and allows rapid screening of therapeutic compounds.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-013-0513-8",
+   "id": "pmid:23925595",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23925595",
+   "title": "Friedreich ataxia: executive control is related to disease onset and GAA repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0069229",
+   "id": "pmid:23922695",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23922695",
+   "title": "Bioenergetics of the calf muscle in Friedreich ataxia patients measured by 31P-MRS before and after treatment with recombinant human erythropoietin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/scd.2013.0126",
+   "id": "pmid:23879205",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23879205",
+   "title": "Induced pluripotent stem cells from friedreich ataxia patients fail to upregulate frataxin during in vitro differentiation to peripheral sensory neurons.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1373/clinchem.2013.207472",
+   "id": "pmid:23838345",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23838345",
+   "title": "High-throughput immunoassay for the biochemical diagnosis of Friedreich ataxia in dried blood spots and whole blood.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-013-6978-z",
+   "id": "pmid:23775342",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23775342",
+   "title": "Analysis of the visual system in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0063958",
+   "id": "pmid:23691127",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23691127",
+   "title": "Development of frataxin gene expression measures for the evaluation of experimental treatments in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-013-1402-0",
+   "id": "pmid:23640016",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23640016",
+   "title": "Radial diffusivity in the cerebellar peduncles correlates with clinical severity in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-013-0482-y",
+   "id": "pmid:23625326",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23625326",
+   "title": "Triple therapy with darbepoetin alfa, idebenone, and riboflavin in Friedreich's ataxia: an open-label trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddt115",
+   "id": "pmid:23474817",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23474817",
+   "title": "Heterochromatinization induced by GAA-repeat hyperexpansion in Friedreich's ataxia can be reduced upon HDAC inhibition by vitamin B3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0055940",
+   "id": "pmid:23418481",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23418481",
+   "title": "Pharmacological screening using an FXN-EGFP cellular genomic reporter assay for the therapy of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0054791",
+   "id": "pmid:23382970",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23382970",
+   "title": "Genetic variations creating microRNA target sites in the FXN 3'-UTR affect frataxin expression in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.23698",
+   "id": "pmid:23280845",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23280845",
+   "title": "Central role and mechanisms of \u03b2-cell dysfunction and death in friedreich ataxia-associated diabetes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.redox.2013.06.004",
+   "id": "pmid:25499576",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25499576",
+   "title": "Insights into the role of oxidative stress in the pathology of Friedreich ataxia using peroxidation resistant polyunsaturated fatty acids.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m112.435263",
+   "id": "pmid:23269675",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23269675",
+   "title": "Missense mutations linked to friedreich ataxia have different but synergistic effects on mitochondrial frataxin isoforms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/bcr-2012-007496",
+   "id": "pmid:23242090",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23242090",
+   "title": "Freidreich's ataxia with retained reflexes: a phenotype and genotype correlation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0047085",
+   "id": "pmid:23071719",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23071719",
+   "title": "Pms2 suppresses large expansions of the (GAA\u00b7TTC)n sequence in neuronal tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m112.391961",
+   "id": "pmid:22798143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22798143",
+   "title": "Role of mismatch repair enzymes in GAA\u00b7TTC triplet-repeat expansion in Friedreich ataxia induced pluripotent stem cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m112.356758",
+   "id": "pmid:22787155",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22787155",
+   "title": "DNA mismatch repair complex MutS\u03b2 promotes GAA\u00b7TTC repeat expansion in human cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.0059-12.2012",
+   "id": "pmid:22764244",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22764244",
+   "title": "miR-886-3p levels are elevated in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/0883073812448460",
+   "id": "pmid:22752483",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22752483",
+   "title": "Clinical monitoring in a patient with Friedreich ataxia and osteogenic sarcoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gtmb.2012.0012",
+   "id": "pmid:22691228",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22691228",
+   "title": "Complete FXN deletion in a patient with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/dds110",
+   "id": "pmid:22447512",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22447512",
+   "title": "Interferon gamma upregulates frataxin and corrects the functional deficits in a Friedreich ataxia model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1868-7083-4-2",
+   "id": "pmid:22414340",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22414340",
+   "title": "Is Friedreich ataxia an epigenetic disorder?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneurol.2011.834",
+   "id": "pmid:22409940",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22409940",
+   "title": "Exonic deletions of FXN and early-onset Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2012.01.002",
+   "id": "pmid:22289650",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22289650",
+   "title": "The mismatch repair system protects against intergenerational GAA repeat instability in a Friedreich ataxia mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gks021",
+   "id": "pmid:22262734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22262734",
+   "title": "Effects of Friedreich's ataxia GAA repeats on DNA replication in mammalian cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-011-0296-3",
+   "id": "pmid:21830088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21830088",
+   "title": "A novel deletion-insertion mutation identified in exon 3 of FXN in two siblings with a severe Friedreich ataxia phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/bi200895k",
+   "id": "pmid:21776984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21776984",
+   "title": "Structure-function analysis of Friedreich's ataxia mutants reveals determinants of frataxin binding and activation of the Fe-S assembly complex.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkr542",
+   "id": "pmid:21745819",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21745819",
+   "title": "Hyperexpansion of GAA repeats affects post-initiation steps of FXN transcription in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2011.05.023",
+   "id": "pmid:21652007",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21652007",
+   "title": "Mortality in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2144/000113615",
+   "id": "pmid:21486239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21486239",
+   "title": "Detection of interruptions in the GAA trinucleotide repeat expansion in the FXN gene of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2011.02.016",
+   "id": "pmid:21397024",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21397024",
+   "title": "Prolonged treatment with pimelic o-aminobenzamide HDAC inhibitors ameliorates the disease phenotype of a Friedreich ataxia mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12015-010-9210-x",
+   "id": "pmid:21181307",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21181307",
+   "title": "Generation of induced pluripotent stem cell lines from Friedreich ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m110.194035",
+   "id": "pmid:21127046",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21127046",
+   "title": "Repeat expansion affects both transcription initiation and elongation in friedreich ataxia cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkq935",
+   "id": "pmid:21051337",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21051337",
+   "title": "Determinants of R-loop formation at convergent bidirectionally transcribed trinucleotide repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.stem.2010.09.014",
+   "id": "pmid:21040903",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21040903",
+   "title": "Friedreich's ataxia induced pluripotent stem cells model intergenerational GAA\u22c5TTC triplet repeat instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymgme.2010.07.001",
+   "id": "pmid:20675166",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20675166",
+   "title": "A rapid, noninvasive immunoassay for frataxin: utility in assessment of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0011121",
+   "id": "pmid:20559546",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20559546",
+   "title": "Transposon Tn7 preferentially inserts into GAA*TTC triplet repeats under conditions conducive to Y*R*Y triplex formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-010-0326-1",
+   "id": "pmid:20506029",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20506029",
+   "title": "Variations of frataxin protein levels in normal individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/emmm.201000064",
+   "id": "pmid:20373285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20373285",
+   "title": "Long intronic GAA repeats causing Friedreich ataxia impede transcription elongation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0008825",
+   "id": "pmid:20098685",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20098685",
+   "title": "Two new pimelic diphenylamide HDAC inhibitors induce sustained frataxin upregulation in cells from Friedreich's ataxia patients and in a mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1000812",
+   "id": "pmid:20090835",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20090835",
+   "title": "Altered gene expression and DNA damage in peripheral blood cells from Friedreich's ataxia patients: cellular model of pathology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0007914",
+   "id": "pmid:19956589",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19956589",
+   "title": "Epigenetic silencing in Friedreich ataxia is associated with depletion of CTCF (CCCTC-binding factor) and antisense transcription.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1000704",
+   "id": "pmid:19876374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19876374",
+   "title": "Progressive GAA.TTC repeat expansion in human cell lines.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.dnarep.2009.08.001",
+   "id": "pmid:19733517",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19733517",
+   "title": "The roles of SbcCD and RNaseE in the transcription of GAA x TTC repeats in Escherichia coli.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.17305/bjbms.2009.2828",
+   "id": "pmid:19485941",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19485941",
+   "title": "Friedreich ataxia (FA) associated with diabetes mellitus type 1 and hyperthrophic cardiomyopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.21006",
+   "id": "pmid:19370769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19370769",
+   "title": "SCA-LSVD: a repeat-oriented locus-specific variation database for genotype to phenotype correlations in spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-009-0015-2",
+   "id": "pmid:19259763",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19259763",
+   "title": "The genetic aetiology of late-onset chronic progressive cerebellar ataxia. A population-based study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-008-1026-y",
+   "id": "pmid:19043662",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19043662",
+   "title": "Association between trinucleotide CAG repeats of the DNA polymerase gene (POLG) with age of onset of Iranian Friedreich's ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkn604",
+   "id": "pmid:18820300",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18820300",
+   "title": "Long intronic GAA*TTC repeats induce epigenetic changes and reporter gene silencing in a molecular model of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.2008.058594",
+   "id": "pmid:18697824",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18697824",
+   "title": "DNA methylation in intron 1 of the frataxin gene is related to GAA repeat length and age of onset in Friedreich ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2008.06.018",
+   "id": "pmid:18597733",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18597733",
+   "title": "Influence of Friedreich ataxia GAA noncoding repeat expansions on pre-mRNA processing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddm346",
+   "id": "pmid:18045775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18045775",
+   "title": "The Friedreich ataxia GAA repeat expansion mutation induces comparable epigenetic changes in human and transgenic mouse brain and heart tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-007-0101-5",
+   "id": "pmid:17703324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17703324",
+   "title": "Frataxin gene point mutations in Italian Friedreich ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygeno.2007.04.001",
+   "id": "pmid:17498922",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17498922",
+   "title": "Somatic instability of the expanded GAA triplet-repeat sequence in Friedreich ataxia progresses throughout life.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mt.6300021",
+   "id": "pmid:28182935",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28182935",
+   "title": "Infectious Delivery and Expression of a 135\u2009kb Human FRDA Genomic DNA Locus Complements Friedreich's Ataxia Deficiency in Human Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.21052",
+   "id": "pmid:17262846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17262846",
+   "title": "Progressive GAA expansions in dorsal root ganglia of Friedreich's ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mt.6300021",
+   "id": "pmid:17235301",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17235301",
+   "title": "Infectious delivery and expression of a 135 kb human FRDA genomic DNA locus complements Friedreich's ataxia deficiency in human cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-006-0249-3",
+   "id": "pmid:17024371",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17024371",
+   "title": "The GAA triplet-repeat is unstable in the context of the human FXN locus and displays age-dependent expansions in cerebellum and DRG in a transgenic mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.febslet.2006.09.006",
+   "id": "pmid:16989817",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16989817",
+   "title": "Rational selection of small molecules that increase transcription through the GAA repeats found in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygeno.2006.06.015",
+   "id": "pmid:16919418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16919418",
+   "title": "GAA repeat expansion mutation mouse models of Friedreich ataxia exhibit oxidative stress leading to progressive neuronal and cardiac pathology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0604939103",
+   "id": "pmid:16857735",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16857735",
+   "title": "DNA sequence-specific polyamides alleviate transcription inhibition associated with long GAA.TTC repeats in Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmb.2006.05.025",
+   "id": "pmid:16764889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16764889",
+   "title": "Sticky DNA: in vivo formation in E. coli and in vitro association of long GAA*TTC tracts to generate two independent supercoiled domains.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/00207450600592099",
+   "id": "pmid:16644517",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16644517",
+   "title": "GAA repeat polymorphism in Turkish Friedreich's ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1567-7249(02)00039-9",
+   "id": "pmid:16120311",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16120311",
+   "title": "Frataxin deficiency and mitochondrial dysfunction.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1017/s0317167100003498",
+   "id": "pmid:15376485",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15376485",
+   "title": "Malaysian siblings with friedreich ataxia and chorea: a novel deletion in the frataxin gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201257",
+   "id": "pmid:15340363",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15340363",
+   "title": "Extension of the mutation spectrum in Friedreich's ataxia: detection of an exon deletion and novel missense mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygeno.2004.04.003",
+   "id": "pmid:15233994",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15233994",
+   "title": "GAA repeat instability in Friedreich ataxia YAC transgenic mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1385/1-59259-804-8:293",
+   "id": "pmid:15201464",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15201464",
+   "title": "Assessment of in vitro and in vivo mitochondrial function in Friedreich's ataxia and Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1529-8817.2003.00087.x",
+   "id": "pmid:15180699",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15180699",
+   "title": "Molecular analysis of GAA repeats and four linked bi-allelic markers in and around the frataxin gene in patients and normal populations from India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkh274",
+   "id": "pmid:14978261",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14978261",
+   "title": "Length-dependent structure formation in Friedreich ataxia (GAA)n*(TTC)n repeats at neutral pH.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygeno.2003.09.001",
+   "id": "pmid:14962663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14962663",
+   "title": "Expansion of GAA triplet repeats in the human genome: unique origin of the FRDA mutation at the center of an Alu.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jgm.320",
+   "id": "pmid:12516053",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12516053",
+   "title": "Upregulation of expression from the FRDA genomic locus for the therapy of Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.10175",
+   "id": "pmid:12112211",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12112211",
+   "title": "Friedreich's ataxia with chorea and myoclonus caused by a compound heterozygosity for a novel deletion and the trinucleotide GAA expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.4.623",
+   "id": "pmid:11939898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11939898",
+   "title": "Trinucleotide repeats in 202 families with ataxia: a small expanded (CAG)n allele at the SCA17 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.2.296",
+   "id": "pmid:11843702",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11843702",
+   "title": "Intrafamilial phenotypic variability in Friedreich ataxia associated with a G130V mutation in the FRDA gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(01)00681-5",
+   "id": "pmid:11809170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11809170",
+   "title": "Friedreich ataxia with minimal GAA expansion presenting as adult-onset spastic ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s002390010151",
+   "id": "pmid:11428460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11428460",
+   "title": "Phylogenetic analysis of the Friedreich ataxia GAA trinucleotide repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m101879200",
+   "id": "pmid:11340071",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11340071",
+   "title": "Sticky DNA, a self-associated complex formed at long GAA*TTC repeats in intron 1 of the frataxin gene, inhibits transcription.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m101852200",
+   "id": "pmid:11325966",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11325966",
+   "title": "GGA*TCC-interrupted triplets in long GAA*TTC repeats inhibit the formation of triplex and sticky DNA structures, alleviate transcription inhibition, and reduce genetic instabilities.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1600-0404.2001.103003188.x",
+   "id": "pmid:11240567",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11240567",
+   "title": "Limited somatic mosaicism for Friedreich's ataxia GAA triplet repeat expansions identified by small pool PCR in blood leukocytes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1600-0404.2000.102004227.x",
+   "id": "pmid:11071107",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11071107",
+   "title": "Molecular analysis of Friedreich's ataxia locus in the Indian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1468-1331.2000.t01-1-00113.x",
+   "id": "pmid:11054139",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11054139",
+   "title": "Different phenotypes of Friedreich's ataxia within one 'pseudo-dominant' genealogy: relationships between trinucleotide (GAA) repeat lengths and clinical features.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1161/01.cir.102.11.1276",
+   "id": "pmid:10982543",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10982543",
+   "title": "Echocardiographic characterization of cardiomyopathy in Friedreich's ataxia with tissue Doppler echocardiographically derived myocardial velocity gradients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004399900201",
+   "id": "pmid:10982187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10982187",
+   "title": "Genotype and phenotype analysis of Friedreich's ataxia compound heterozygous patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2337/diabetes.49.9.1604",
+   "id": "pmid:10969848",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10969848",
+   "title": "Heterozygous expansion of the GAA tract of the X25/frataxin gene is associated with insulin resistance in humans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004150050601",
+   "id": "pmid:10896266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10896266",
+   "title": "Typical Friedreich's ataxia without GAA expansions and GAA expansion without typical Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s100480050037",
+   "id": "pmid:10732799",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10732799",
+   "title": "The correlation of clinical phenotype in Friedreich ataxia with the site of point mutations in the FRDA gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.57.2.246",
+   "id": "pmid:10681084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10681084",
+   "title": "Very late-onset Friedreich ataxia despite large GAA triplet repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.13.2425",
+   "id": "pmid:10556290",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10556290",
+   "title": "Somatic sequence variation at the Friedreich ataxia locus includes complete contraction of the expanded GAA triplet repeat, significant length variation in serially passaged lymphoblasts and enhanced mutagenesis in the flanking sequence.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1097-2765(00)80474-8",
+   "id": "pmid:10230399",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10230399",
+   "title": "Sticky DNA: self-association properties of long GAA.TTC repeats in R.R.Y triplex structures from Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2337/diabetes.48.4.914",
+   "id": "pmid:10102712",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10102712",
+   "title": "Intermediate expansions of a GAA repeat in the frataxin gene are not associated with type 2 diabetes or altered glucose-induced beta-cell function in Danish Caucasians.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000022851",
+   "id": "pmid:10077729",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10077729",
+   "title": "Linkage disequilibrium and haplotype analysis in German Friedreich ataxia families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/7.12.1901",
+   "id": "pmid:9811933",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9811933",
+   "title": "Parental gender, age at birth and expansion length influence GAA repeat intergenerational instability in the X25 gene: pedigree studies and analysis of sperm from patients with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9779809",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9779809",
+   "title": "Identification of a missense mutation in a Friedreich's ataxia patient: implications for diagnosis and carrier studies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050791",
+   "id": "pmid:9737785",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9737785",
+   "title": "Mutation of the start codon in the FRDA1 gene: linkage analysis of three pedigrees with the ATG to ATT transversion points to a unique common ancestor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410440121",
+   "id": "pmid:9667602",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9667602",
+   "title": "Normal serum iron and ferritin concentrations in patients with Friedreich's ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/121.4.589",
+   "id": "pmid:9577387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9577387",
+   "title": "The natural history of degenerative ataxia: a retrospective study in 466 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/301680",
+   "id": "pmid:9443873",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9443873",
+   "title": "The GAA triplet-repeat expansion in Friedreich ataxia interferes with transcription and may be associated with an unusual DNA structure.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-4598(199803)21:3<390::aid-mus13>3.0.co;2-3",
+   "id": "pmid:9486868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9486868",
+   "title": "A mild case of Friedreich ataxia: lymphocyte and sural nerve analysis for GAA repeat length reveals somatic mosaicism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/120.12.2131",
+   "id": "pmid:9448568",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9448568",
+   "title": "Friedreich's ataxia. Revision of the phenotype according to molecular genetics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.63.6.780",
+   "id": "pmid:9416816",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9416816",
+   "title": "Trinucleotide (GAA)n repeat expansion in two families with Friedreich's ataxia with retained reflexes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.6.1617",
+   "id": "pmid:9409356",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9409356",
+   "title": "Broadened Friedreich's ataxia phenotype after gene cloning. Minimal GAA expansion causes late-onset spastic ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng1097-215",
+   "id": "pmid:9326946",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9326946",
+   "title": "Aconitase and mitochondrial iron-sulphur protein deficiency in Friedreich ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.4.1153",
+   "id": "pmid:9339708",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9339708",
+   "title": "Very late onset Friedreich's ataxia without cardiomyopathy is associated with limited GAA expansion in the X25 gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.4.1004",
+   "id": "pmid:9339680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9339680",
+   "title": "Friedreich's ataxia GAA repeat expansion in patients with recessive or sporadic ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-4598(199709)20:9<1121::aid-mus5>3.0.co;2-a",
+   "id": "pmid:9270667",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9270667",
+   "title": "GAA trinucleotide repeat expansion in variant Friedreich's ataxia families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.2.606",
+   "id": "pmid:9270608",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9270608",
+   "title": "Somatic mosaicism for Friedreich's ataxia GAA triplet repeat expansions in the central nervous system.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0897-352",
+   "id": "pmid:9241271",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9241271",
+   "title": "Respiratory deficiency due to loss of mitochondrial DNA in yeast lacking the frataxin homologue.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/geno.1997.4726",
+   "id": "pmid:9177790",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9177790",
+   "title": "Exon-intron structure of a 2.7-kb transcript of the STM7 gene with phosphatidylinositol-4-phosphate 5-kinase activity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410410518",
+   "id": "pmid:9153531",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9153531",
+   "title": "Phenotypic variability in Friedreich ataxia: role of the associated GAA triplet repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/120.4.673",
+   "id": "pmid:9153129",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9153129",
+   "title": "Identification and sizing of the GAA trinucleotide repeat expansion of Friedreich's ataxia in 56 patients. Clinical and genetic correlates.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gte.1997.1.275",
+   "id": "pmid:10464657",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10464657",
+   "title": "Estimated contribution of known ataxia genes in ataxia patients undergoing DNA testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/nbdi.1997.0139",
+   "id": "pmid:9331900",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9331900",
+   "title": "Frataxin shows developmentally regulated tissue-specific expression in the mouse embryo.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:8751856",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8751856",
+   "title": "The relationship between trinucleotide (GAA) repeat length and clinical features in Friedreich ataxia.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 71652220,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    }
+   ],
+   "start0": 71652202
+  },
+  "hg38": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 69037304,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    }
+   ],
+   "start0": 69037286
+  },
+  "t2t": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 81210861,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    }
+   ],
+   "start0": 81210834
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Hypertrophic Cardiomyopathy GCEP",
+   "Date": "12/22/2017",
+   "Description": "https://search.clinicalgenome.org/CCID:004895",
+   "Disease_ID": "FRDA",
+   "Gene": "FXN",
+   "Inheritance": "AR",
+   "Locus_ID": "FRDA_FXN",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP5",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": 7,
+   "publication_interval_years": 15,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 12
+   },
+   "total_score": 18
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "Typical: 10-15; Range: 2-80 [@genereviews:NBK1281]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 80.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 2.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "Friedreich ataxia"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "Friedreich ataxia (FRDA) is an autosomal recessive neurodegenerative disorder characterized by progressive gait and limb ataxia with associated limb muscle weakness, absent lower limb reflexes, extensor plantar responses, dysarthria, and decreased vibratory sense and proprioception. Onset is usually in the first or second decade, before the end of puberty [@omim:229300]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "FRDA"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "6468"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "HP:0000012 Urinary urgency",
+    "HP:0000365 Hearing impairment",
+    "HP:0000505 Visual impairment",
+    "HP:0000570 Abnormal saccadic eye movements",
+    "HP:0000639 Nystagmus",
+    "HP:0000648 Optic atrophy",
+    "HP:0000649 Abnormality of visual evoked potentials",
+    "HP:0000716 Depression",
+    "HP:0000739 Anxiety",
+    "HP:0000763 Sensory neuropathy",
+    "HP:0000819 Diabetes mellitus",
+    "HP:0001063 Acrocyanosis",
+    "HP:0001123 Visual field defect",
+    "HP:0001251 Ataxia",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001310 Dysmetria",
+    "HP:0001324 Muscle weakness",
+    "HP:0001332 Dystonia",
+    "HP:0001618 Dysphonia",
+    "HP:0001626 Abnormality of the cardiovascular system",
+    "HP:0001635 Congestive heart failure",
+    "HP:0001638 Cardiomyopathy",
+    "HP:0001639 Hypertrophic cardiomyopathy",
+    "HP:0001760 Abnormal foot morphology",
+    "HP:0001761 Pes cavus",
+    "HP:0001762 Talipes equinovarus",
+    "HP:0002015 Dysphagia",
+    "HP:0002037 Inflammation of the large intestine",
+    "HP:0002066 Gait ataxia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002075 Dysdiadochokinesis",
+    "HP:0002080 Intention tremor",
+    "HP:0002141 Gait imbalance",
+    "HP:0002270 Abnormality of the autonomic nervous system",
+    "HP:0002312 Clumsiness",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0002522 Areflexia of lower limbs",
+    "HP:0002527 Falls",
+    "HP:0002540 Inability to walk",
+    "HP:0002546 Incomprehensible speech",
+    "HP:0002650 Scoliosis",
+    "HP:0002839 Urinary bladder sphincter dysfunction",
+    "HP:0003115 Abnormal EKG",
+    "HP:0003209 Decreased pyruvate carboxylase activity",
+    "HP:0003232 Mitochondrial malic enzyme reduced",
+    "HP:0003390 Sensory axonal neuropathy",
+    "HP:0003394 Muscle spasm",
+    "HP:0003431 Decreased motor nerve conduction velocity",
+    "HP:0003448 Decreased sensory nerve conduction velocity",
+    "HP:0003487 Babinski sign",
+    "HP:0004349 Reduced bone mineral density",
+    "HP:0007010 Poor fine motor coordination",
+    "HP:0007078 Decreased amplitude of sensory action potentials",
+    "HP:0007663 Reduced visual acuity",
+    "HP:0009130 Hand muscle atrophy",
+    "HP:0010535 Sleep apnea",
+    "HP:0010831 Impaired proprioception",
+    "HP:0010873 Cervical spinal cord atrophy",
+    "HP:0012079 Abnormality of central motor conduction",
+    "HP:0012452 Restless legs",
+    "HP:0025402 Square-wave jerks",
+    "HP:0030183 Impaired visually enhanced vestibulo-ocular reflex"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "FRD001"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "Loss of function via transcriptional silencing [@pmid:16205714; @pmid:36169768]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "383962"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "0100340"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "229300"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "95"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "1/50000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "1/50,000 [@omim:229300; @pmid:29100084]: Known carrier frequency 1000/100,000; observed 421/100,000. Most common inherited ataxia in Europe, the Middle East, India, and North Africa; not documented in Southeast Asia, in sub-Saharan Africa, or among Native Americans [@genereviews:NBK1281]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 15.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 10.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "FXN"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "FRDA_FXN"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "Intron 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "606829"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "1996 [@pmid:8596916]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 33
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 5
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 55
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 34
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 1700
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 56
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "pmid:42526774",
+    "pmid:42383006",
+    "pmid:42331777",
+    "pmid:42253100",
+    "pmid:42227166",
+    "pmid:42134333",
+    "pmid:42094143",
+    "pmid:42018061",
+    "pmid:41954755",
+    "pmid:41919005",
+    "pmid:41890103",
+    "pmid:41640354",
+    "pmid:41426430",
+    "pmid:41318543",
+    "pmid:41301739",
+    "pmid:41278766",
+    "pmid:41176519",
+    "pmid:41137390",
+    "pmid:41074692",
+    "pmid:41014100",
+    "pmid:40994821",
+    "pmid:40970480",
+    "pmid:40898875",
+    "pmid:40880907",
+    "pmid:40507780",
+    "pmid:40488180",
+    "pmid:40419681",
+    "pmid:40404357",
+    "pmid:40296143",
+    "pmid:40141365",
+    "pmid:39812846",
+    "pmid:39810753",
+    "pmid:39574782",
+    "pmid:39571249",
+    "pmid:39519164",
+    "pmid:39496895",
+    "pmid:39324476",
+    "pmid:39235665",
+    "pmid:39219417",
+    "pmid:39062522",
+    "pmid:38936158",
+    "pmid:38495102",
+    "pmid:38484450",
+    "pmid:38396238",
+    "pmid:38367363",
+    "pmid:38352270",
+    "pmid:38141359",
+    "pmid:38063871",
+    "pmid:38014032",
+    "pmid:37891254",
+    "pmid:37585105",
+    "pmid:37006329",
+    "pmid:36928898",
+    "pmid:36800320",
+    "pmid:36780807",
+    "pmid:36777637",
+    "pmid:36638893",
+    "pmid:36635061",
+    "pmid:36618024",
+    "pmid:36511872",
+    "pmid:36369844",
+    "pmid:36133907",
+    "pmid:36036008",
+    "pmid:35850241",
+    "pmid:35708503",
+    "pmid:35301072",
+    "pmid:35182509",
+    "pmid:34920960",
+    "pmid:34849883",
+    "pmid:34786480",
+    "pmid:34747814",
+    "pmid:34687355",
+    "pmid:34643298",
+    "pmid:34600502",
+    "pmid:34408077",
+    "pmid:34372915",
+    "pmid:34299126",
+    "pmid:34214898",
+    "pmid:33820410",
+    "pmid:33629768",
+    "pmid:33624863",
+    "pmid:33599954",
+    "pmid:33592237",
+    "pmid:33529321",
+    "pmid:33354116",
+    "pmid:33151022",
+    "pmid:33028632",
+    "pmid:32746884",
+    "pmid:32744307",
+    "pmid:32717741",
+    "pmid:32608417",
+    "pmid:32586831",
+    "pmid:32582297",
+    "pmid:32481586",
+    "pmid:32385683",
+    "pmid:32291635",
+    "pmid:31911468",
+    "pmid:31904895",
+    "pmid:31877117",
+    "pmid:31673878",
+    "pmid:31650522",
+    "pmid:31446150",
+    "pmid:31279523",
+    "pmid:30874991",
+    "pmid:30828501",
+    "pmid:30761510",
+    "pmid:30635474",
+    "pmid:30596685",
+    "pmid:30590615",
+    "pmid:30552117",
+    "pmid:30519163",
+    "pmid:30464193",
+    "pmid:30425621",
+    "pmid:30358880",
+    "pmid:30237783",
+    "pmid:30159187",
+    "pmid:30097477",
+    "pmid:30076049",
+    "pmid:30065630",
+    "pmid:29666341",
+    "pmid:29529236",
+    "pmid:29261783",
+    "pmid:29125828",
+    "pmid:29070698",
+    "pmid:28904984",
+    "pmid:28812047",
+    "pmid:28716278",
+    "pmid:28451558",
+    "pmid:28282710",
+    "pmid:28109580",
+    "pmid:27518705",
+    "pmid:27668106",
+    "pmid:27648458",
+    "pmid:27644330",
+    "pmid:27522354",
+    "pmid:27425605",
+    "pmid:27386501",
+    "pmid:27228352",
+    "pmid:27206881",
+    "pmid:27142428",
+    "pmid:26906906",
+    "pmid:26896803",
+    "pmid:28392990",
+    "pmid:26704351",
+    "pmid:26414159",
+    "pmid:26401053",
+    "pmid:26393353",
+    "pmid:26379101",
+    "pmid:26339677",
+    "pmid:26338206",
+    "pmid:26301374",
+    "pmid:26149656",
+    "pmid:26099177",
+    "pmid:25845763",
+    "pmid:25831023",
+    "pmid:25814655",
+    "pmid:25758173",
+    "pmid:25685137",
+    "pmid:25681319",
+    "pmid:25616511",
+    "pmid:25207996",
+    "pmid:25198290",
+    "pmid:25112975",
+    "pmid:25022367",
+    "pmid:24971578",
+    "pmid:24962209",
+    "pmid:24858524",
+    "pmid:24819921",
+    "pmid:24816001",
+    "pmid:24787137",
+    "pmid:24714088",
+    "pmid:24691413",
+    "pmid:24667739",
+    "pmid:24665325",
+    "pmid:24613765",
+    "pmid:24586819",
+    "pmid:24455203",
+    "pmid:24371004",
+    "pmid:24327207",
+    "pmid:24209901",
+    "pmid:24023969",
+    "pmid:23996585",
+    "pmid:23943791",
+    "pmid:23925595",
+    "pmid:23922695",
+    "pmid:23879205",
+    "pmid:23838345",
+    "pmid:23775342",
+    "pmid:23691127",
+    "pmid:23640016",
+    "pmid:23625326",
+    "pmid:23474817",
+    "pmid:23418481",
+    "pmid:23382970",
+    "pmid:23280845",
+    "pmid:25499576",
+    "pmid:23269675",
+    "pmid:23242090",
+    "pmid:23071719",
+    "pmid:22798143",
+    "pmid:22787155",
+    "pmid:22764244",
+    "pmid:22752483",
+    "pmid:22691228",
+    "pmid:22447512",
+    "pmid:22414340",
+    "pmid:22409940",
+    "pmid:22289650",
+    "pmid:22262734",
+    "pmid:21830088",
+    "pmid:21776984",
+    "pmid:21745819",
+    "pmid:21652007",
+    "pmid:21486239",
+    "pmid:21397024",
+    "pmid:21181307",
+    "pmid:21127046",
+    "pmid:21051337",
+    "pmid:21040903",
+    "pmid:20675166",
+    "pmid:20559546",
+    "pmid:20506029",
+    "pmid:20373285",
+    "pmid:20098685",
+    "pmid:20090835",
+    "pmid:19956589",
+    "pmid:19876374",
+    "pmid:19733517",
+    "pmid:19485941",
+    "pmid:19370769",
+    "pmid:19259763",
+    "pmid:19043662",
+    "pmid:18820300",
+    "pmid:18697824",
+    "pmid:18597733",
+    "pmid:18045775",
+    "pmid:17703324",
+    "pmid:17498922",
+    "pmid:28182935",
+    "pmid:17262846",
+    "pmid:17235301",
+    "pmid:17024371",
+    "pmid:16989817",
+    "pmid:16919418",
+    "pmid:16857735",
+    "pmid:16764889",
+    "pmid:16644517",
+    "pmid:16120311",
+    "pmid:15376485",
+    "pmid:15340363",
+    "pmid:15233994",
+    "pmid:15201464",
+    "pmid:15180699",
+    "pmid:14978261",
+    "pmid:14962663",
+    "pmid:12516053",
+    "pmid:12112211",
+    "pmid:11939898",
+    "pmid:11843702",
+    "pmid:11809170",
+    "pmid:11428460",
+    "pmid:11340071",
+    "pmid:11325966",
+    "pmid:11240567",
+    "pmid:11071107",
+    "pmid:11054139",
+    "pmid:10982543",
+    "pmid:10982187",
+    "pmid:10969848",
+    "pmid:10896266",
+    "pmid:10732799",
+    "pmid:10681084",
+    "pmid:10556290",
+    "pmid:10230399",
+    "pmid:10102712",
+    "pmid:10077729",
+    "pmid:9811933",
+    "pmid:9779809",
+    "pmid:9737785",
+    "pmid:9667602",
+    "pmid:9577387",
+    "pmid:9443873",
+    "pmid:9486868",
+    "pmid:9448568",
+    "pmid:9416816",
+    "pmid:9409356",
+    "pmid:9326946",
+    "pmid:9339708",
+    "pmid:9339680",
+    "pmid:9270667",
+    "pmid:9270608",
+    "pmid:9241271",
+    "pmid:9177790",
+    "pmid:9153531",
+    "pmid:9153129",
+    "pmid:10464657",
+    "pmid:9331900",
+    "pmid:8751856"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "NBK1281"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "FXN"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "genereviews:NBK1281",
+    "pmid:16205714",
+    "pmid:36169768",
+    "pmid:28474131",
+    "pmid:11748752",
+    "pmid:8815938",
+    "pmid:41432640",
+    "omim:229300",
+    "pmid:29100084",
+    "pmid:8596916",
+    "pmid:35595154"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "FXN"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "TR93516"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "1509872"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    {
+     "count": 16,
+     "motif": "A",
+     "type": "flank_repeat"
+    },
+    {
+     "count": null,
+     "motif": "GAA",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "AAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "AAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": 6.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "GAA"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "96% of FA patients have biallelic GAA expansions in intron 1 (compared to compound heterozygous with another mutation type), in which the reference allele is conventionally 5-33 repeats [@genereviews:NBK1281]. Intermediate alleles (34-55) are associated with premutations, but may lead to disease as exact pathogenicity/penetrance thresholds have not been demarcated. Dysphagia is highly prevalent and progressive [@pmid:28474131; @genereviews:NBK1281]. The expanded repeats can be interrupted with GAAGAG, GAAGGA, or GAAGAAAA sequences, leading to differential phenotypes [@pmid:11748752]. Allele size is correlated with disease severity and inversely correlated to age of onset [@pmid:8815938]. ~20% of patients carry an expanded composite (GAA-GGA) allele with large tracts of tandem GGA triplets near the 5' end of the repeat (median ~44, range 22-342), with further minor interruptions occurring in ~10% of cases [@pmid:41432640]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": "RP-PCR and long-range PCR have been used to detect expansions [@pmid:35595154]. Standard long-range PCR and RP-PCR poorly amplify GC rich expanded composite (GAA-GGA) alleles and fail to detect proximal FXN deletions, so affected individuals may be misclassified as homozygous for expansions, though composite alleles are recovered through the addition of\u00a07-deaza-dGTP [@pmid:41432640]. Long-read sequencing has sized large alleles and resolved sequence organization, including proximal deletions [@pmid:35595154; @pmid:41432640]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRDA_FXN"
+   },
+   "value": [
+    "somatic_instability",
+    "maternal_expansion",
+    "length_affects_onset",
+    "length_affects_phenotype",
+    "motif_affects_instability",
+    "motif_affects_onset",
+    "motif_affects_penetrance"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "FRDA_FXN",
+ "unmapped": {}
+}

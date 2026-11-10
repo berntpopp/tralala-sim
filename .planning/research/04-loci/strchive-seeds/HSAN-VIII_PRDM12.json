@@ -1,0 +1,870 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "id": "omim:616488",
+   "link": "https://omim.org/entry/616488"
+  },
+  {
+   "doi": "10.1038/ng.3308",
+   "id": "pmid:26005867",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26005867",
+   "title": "Transcriptional regulator PRDM12 is essential for human pain perception.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0014662",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0014662",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200346",
+   "id": "pmid:41630927",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41630927",
+   "title": "Expanding the Genetic Landscape of Congenital Insensitivity to Pain.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 133557028,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    }
+   ],
+   "start0": 133556992
+  },
+  "hg38": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 130681641,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    }
+   ],
+   "start0": 130681605
+  },
+  "t2t": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 142886595,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    }
+   ],
+   "start0": 142886568
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Elbay Aliyev",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "Homozygous PRDM12 polyalanine repeat expansions were reported in two unrelated families with autosomal recessive congenital insensitivity to pain / HSAN-VIII. The TR-specific genetic evidence includes a 19-alanine expansion in family A and an 18-alanine expansion in family J, both exceeding the maximum 14-alanine tract observed in the tested general population. Experimental evidence supports PRDM12 function in nociceptor development and epigenetic regulation, including DRG/nociceptor expression, patient sensory fiber loss, polyalanine-mutant aggregation in transfected cells, and Xenopus sensory placode defects after Prdm12 knockdown. The relationship is currently Moderate, based on one publication without independent replication over time.",
+   "Disease_ID": "HSAN-VIII",
+   "Gene": "PRDM12",
+   "Inheritance": "AR",
+   "Locus_ID": "HSAN-VIII_PRDM12",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.5,
+    "Function": 2.0,
+    "Functional Alteration": 1.5,
+    "Models": 3.0,
+    "Rescue": 0,
+    "Singular Evidence": 2.5,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "PRDM12 is a PRDM-family transcriptional/epigenetic regulator with a PR/SET-related domain, zinc fingers, and a C-terminal polyalanine tract. Wild-type Prdm12 induced H3K9 dimethylation, supporting a biochemical role in histone modification during sensory neurogenesis.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Gene-level evidence: PRDM12 recruits the histone methyltransferase G9a/EHMT2 to mediate H3K9 dimethylation, and the p.His289Leu mutant significantly reduced Prdm12-G9a interaction. This protein-interaction evidence is PRDM12 gene-level and not specific to the polyalanine repeat expansion.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Human cell/tissue evidence showed PRDM12 induction during iPSC- and hESC-derived nociceptor-like neuron differentiation and detection in adult human dorsal root ganglia. CIP-associated PRDM12 mutants impaired H3K9 dimethylation, supporting altered epigenetic regulatory function relevant to nociceptor development.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Patient tissue studies showed sensory neuron pathology: sural nerve biopsies from affected individuals showed severe loss of small-caliber myelinated A\u03b4 fibers, and skin biopsies showed absent intraepidermal nerve fiber crossing with markedly reduced CGRP-positive nociceptive fibers.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "In transfected COS-7 and HEK-293T cells, PRDM12 polyalanine expansion mutants showed reduced protein levels and nuclear/cytoplasmic aggregation; expression was recovered after proteasome inhibition with MG132.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Xenopus Prdm12 knockdown caused abnormal expression of cranial sensory placode markers Ath3, Ebf3, and Islet1, supporting a conserved role for Prdm12 in sensory neurogenesis. Mouse embryo studies showed Prdm12 expression in neural folds and dorsal root ganglia during sensory neuron development.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Human iPSC- and hESC-derived nociceptor-like neuron differentiation models showed strong PRDM12 induction during neural crest/sensory neuron specification; mature cells showed nociceptor-associated marker expression and tetrodotoxin-resistant sodium currents.",
+     "Evidence type": "Cell culture",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Models",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Two unrelated families carried homozygous PRDM12 polyalanine expansions. Family A had five affected individuals (P1\u2013P5) with expansion from 12 to 19 alanines, identified after autozygosity mapping and PRDM12 sequencing. Family J had two affected individuals (P17\u2013P18) with a homozygous 18-alanine repeat expansion and a milder CIP/HSAN phenotype. Total TR-specific evidence: 7 affected individuals from 2 unrelated families.",
+     "Evidence type": "Probands",
+     "Score": 2.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "PRDM12 polyalanine tract length was polymorphic in 176 general-population individuals but did not exceed 14 alanines, whereas affected families carried 18- and 19-alanine alleles. The authors considered these expansions exceptional and likely deleterious based on rarity and comparison with other pathogenic polyalanine expansion disorders.",
+     "Evidence type": "Computational",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:26005867",
+     "Evidence detail": "Segregation evidence overlaps with proband evidence for the same two TR-specific families. The paper reports recessive segregation of PRDM12 mutations across all 11 families and asymptomatic heterozygous carriers, but the TR-specific segregation evidence is based on the same families already counted under Probands.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2015-07-01"
+     ]
+    }
+   ],
+   "publication_count": 1,
+   "publication_interval_years": null,
+   "references": [
+    "pmid:26005867"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 5.0
+   },
+   "total_score": 11.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "0 (birth)"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "Hereditary sensory and autonomic neuropathy type VIII"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "A hereditary sensory neuropathy characterized by congenital insensitivity to pain and decreased sweating and tear production that has material basis in homozygous mutation in the PRDM12 gene on chromosome 9q34 [@mondo:0014662]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "HSAN-VIII"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "17866"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000559 Corneal scarring",
+    "HP:0000633 Decreased lacrimation",
+    "HP:0000966 Hypohidrosis",
+    "HP:0001249 Intellectual disability",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001581 Recurrent skin infections",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0002579 Gastrointestinal dysmotility",
+    "HP:0004409 Hyposmia",
+    "HP:0007021 Pain insensitivity",
+    "HP:0010829 Impaired temperature sensation",
+    "HP:0010831 Impaired proprioception",
+    "HP:0012804 Corneal ulceration",
+    "HP:0033748 Hypoesthesia"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "NRP044"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "Mutations abrogate the histone-modifying potential of PRDM12, consistent with a loss of function mechanism [@omim:616488]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "894363"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "0014662"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "616488"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "478664"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "Expansions found in 2 families from Pakistan and Saudi Arabia [@pmid:26005867]. All PRDM12 disease mutations < 1/1,000,000."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "PRDM12"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "HSAN-VIII_PRDM12"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "Coding Exon 5"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "616458"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "2015 [@pmid:26005867]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 14
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 7
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 19
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 18
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "pmid:41630927"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "PRDM12"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "omim:616488",
+    "pmid:26005867",
+    "genereviews:NBK535148",
+    "mondo:0014662"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "PRDM12"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "TR97506"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "STR_1521945"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "1543400"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": 12.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": [
+    "CCG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   "value": "Pathogenic expansion found in 2 families, from whom the pathogenic range (18-19) is inferred [@pmid:26005867]. Benign range (7-14) inferred from Human Gene Mutation Database [@genereviews:NBK535148]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "HSAN-VIII_PRDM12",
+ "unmapped": {}
+}

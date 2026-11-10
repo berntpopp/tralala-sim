@@ -1,0 +1,897 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.matbio.2018.02.023",
+   "id": "pmid:29530484",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29530484",
+   "title": "Cartilage oligomeric matrix protein: COMPopathies and beyond.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1123",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1123",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1487",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1487/",
+   "title": "COMP-Related Pseudoachondroplasia",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1093/hmg/8.1.123",
+   "id": "pmid:9887340",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9887340",
+   "title": "Trinucleotide expansion mutations in the cartilage oligomeric matrix protein (COMP) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0008322",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008322",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007561",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007561",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.intimp.2020.106299",
+   "id": "pmid:32097846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32097846",
+   "title": "Medicarpin prevents arthritis in post-menopausal conditions by arresting the expansion of TH17 cells and pro-inflammatory cytokines.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m117.796235",
+   "id": "pmid:28924040",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28924040",
+   "title": "A B-Z junction induced by an A \u2026 A mismatch in GAC repeats in the gene for cartilage oligomeric matrix protein promotes binding with the hZ\u03b1",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/vol10-2gmr1111",
+   "id": "pmid:21644213",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21644213",
+   "title": "Identification of novel and recurrent mutations in the calcium binding type III repeats of cartilage oligomeric matrix protein in patients with pseudoachondroplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ydbio.2008.02.026",
+   "id": "pmid:18353302",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18353302",
+   "title": "Primary cilia are required for cerebellar development and Shh-dependent expansion of progenitor pool.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.emboj.7600166",
+   "id": "pmid:15014436",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15014436",
+   "title": "Structure of a thrombospondin C-terminal fragment reveals a novel calcium core in the type 3 repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00256-002-0553-5",
+   "id": "pmid:12483437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12483437",
+   "title": "Autosomal dominant precocious osteoarthropathy due to a mutation of the cartilage oligomeric matrix protein (COMP) gene: further expansion of the phenotypic variations of COMP defects.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 18896860,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    }
+   ],
+   "start0": 18896844
+  },
+  "hg38": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 18786050,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    }
+   ],
+   "start0": 18786034
+  },
+  "t2t": {
+   "chrom": "chr19",
+   "convention": "0-based half-open",
+   "end": 18921645,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+    }
+   ],
+   "start0": 18921630
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Skeletal Disorders GCEP",
+   "Date": "02/28/2025",
+   "Description": "Disease: COMP-related skeletal dysplasia https://search.clinicalgenome.org/CCID:008836",
+   "Disease_ID": "EDM1, PSACH",
+   "Gene": "COMP",
+   "Inheritance": "AD",
+   "Locus_ID": "EDM1-PSACH_COMP",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP11",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": 17,
+   "publication_interval_years": 26,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 10.7
+   },
+   "total_score": 16.7
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Typical: 0-2 (COMP-PSACH)/ 1-12 (EDM1); Range: 0 (PSACH) - 13 (EDM1). 3-13 specific to trinucleotide expansions (duplications) [@pmid:29530484], several contractions but unknown exact AoO [@genereviews:NBK1123; @genereviews:NBK1487]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 13.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 3.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Multiple epiphyseal dysplasia, Pseudoachondroplasia"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Pseudoachondroplasia is characterized by severe growth deficiency and deformations such as bow legs and hyperlordosis. Multiple epiphyseal dysplasia type 1 (MED 1) is a form of multiple epiphyseal dysplasia that is characterized by normal or mild short stature, pain in the hips and/or knees, progressive deformity of extremities and early-onset osteoarthrosis. Specific features of MED 1 include a more pronounced involvement of hip joints and gait abnormality and a shorter adult height. MED1 is allelic to pseudoachondroplasia with which it shares clinical and radiological features. The disease follows an autosomal dominant mode of transmission [@mondo:0008322; @mondo:0007561]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "EDM1, PSACH"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "phenotypic_spectrum"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "4540",
+    "2180"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "HP:0000763 Sensory neuropathy",
+    "HP:0000926 Platyspondyly",
+    "HP:0001156 Brachydactyly",
+    "HP:0001249 Intellectual disability",
+    "HP:0001288 Gait disturbance",
+    "HP:0001376 Limitation of joint mobility",
+    "HP:0001377 Limited elbow extension",
+    "HP:0001382 Joint hypermobility",
+    "HP:0001385 Hip dysplasia",
+    "HP:0001387 Joint stiffness",
+    "HP:0001498 Carpal bone hypoplasia",
+    "HP:0001763 Pes planus",
+    "HP:0002341 Cervical cord compression",
+    "HP:0002515 Waddling gait",
+    "HP:0002650 Scoliosis",
+    "HP:0002656 Epiphyseal dysplasia",
+    "HP:0002663 Delayed epiphyseal ossification",
+    "HP:0002758 Osteoarthritis",
+    "HP:0002761 Generalized joint hypermobility",
+    "HP:0002808 Kyphosis",
+    "HP:0002816 Genu recurvatum",
+    "HP:0002829 Arthralgia",
+    "HP:0002834 Flared femoral metaphysis",
+    "HP:0002857 Genu valgum",
+    "HP:0002938 Lumbar hyperlordosis",
+    "HP:0002970 Genu varum",
+    "HP:0003015 Flared metaphysis",
+    "HP:0003016 Metaphyseal widening",
+    "HP:0003025 Metaphyseal irregularity",
+    "HP:0003026 Short long bone",
+    "HP:0003049 Ulnar deviation of the wrist",
+    "HP:0003090 Hypoplasia of the capital femoral epiphysis",
+    "HP:0003093 Limited hip extension",
+    "HP:0003170 Abnormal acetabulum morphology",
+    "HP:0003180 Flat acetabular roof",
+    "HP:0003300 Ovoid vertebral bodies",
+    "HP:0003301 Irregular vertebral endplates",
+    "HP:0003311 Hypoplasia of the odontoid process",
+    "HP:0003312 Abnormal vertebral body morphology",
+    "HP:0003365 Arthralgia of the hip",
+    "HP:0003414 Atlantoaxial dislocation",
+    "HP:0003498 Disproportionate short stature",
+    "HP:0003502 Mild short stature",
+    "HP:0003510 Severe short stature",
+    "HP:0003756 Skeletal myopathy",
+    "HP:0004019 Radial metaphyseal irregularity",
+    "HP:0004042 Ulnar metaphyseal irregularity",
+    "HP:0004236 Irregular carpal bones",
+    "HP:0004568 Beaking of vertebral bodies",
+    "HP:0005063 Fragmented, irregular epiphyses",
+    "HP:0005720 Shortening of all metacarpals",
+    "HP:0005743 Avascular necrosis of the capital femoral epiphysis",
+    "HP:0006094 Finger joint hypermobility",
+    "HP:0006149 Increased laxity of fingers",
+    "HP:0006429 Broad femoral neck",
+    "HP:0006460 Ankle hypermobility",
+    "HP:0006467 Limited shoulder movement",
+    "HP:0006499 Abnormal femoral epiphysis morphology",
+    "HP:0008800 Limited hip movement",
+    "HP:0008807 Acetabular dysplasia",
+    "HP:0008833 Irregular acetabular roof",
+    "HP:0008839 Hypoplastic pelvis",
+    "HP:0008843 Hip osteoarthritis",
+    "HP:0008873 Disproportionate short-limb short stature",
+    "HP:0009107 Abnormal ossification involving the femoral head and neck",
+    "HP:0009487 Ulnar deviation of the hand",
+    "HP:0009803 Short phalanx of finger",
+    "HP:0009826 Limb undergrowth",
+    "HP:0009882 Short distal phalanx of finger",
+    "HP:0010049 Short metacarpal",
+    "HP:0010236 Small epiphyses of the phalanges of the hand",
+    "HP:0010579 Cone-shaped epiphysis",
+    "HP:0010582 Irregular epiphyses",
+    "HP:0010585 Small epiphyses",
+    "HP:0011405 Childhood onset short-limb short stature",
+    "HP:0012307 Spatulate ribs",
+    "HP:0020152 Distal joint hypermobility",
+    "HP:0030839 Knee pain",
+    "HP:0030840 Ankle pain",
+    "HP:0030973 Postexertional symptom exacerbation",
+    "HP:0045086 Knee joint hypermobility",
+    "HP:0100168 Fragmented epiphyses",
+    "HP:0100531 Wind-swept deformity of the knees",
+    "HP:0100864 Short femoral neck"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "EPP017",
+    "PSD012"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "LoF/GoF?"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Poly-aspartic acid expansions, domain dependent [@pmid:29530484]; may involve misfolding but still unestablished [@genereviews:NBK1123]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "98378",
+    "325376"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "0008322",
+    "0007561"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "132400",
+    "177170"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "750",
+    "93308"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Specific contribution of COMP repeats to EDM1 is unknown (~300 COMP mutation variants for both phenotypes); likely 1:90,000 prevalence for COMP-PSACH that is repeat-specific. Found across ancestries/ethnicities [@genereviews:NBK1123; @genereviews:NBK1487]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "COMP"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "EDM1-PSACH_COMP"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Coding Exon 13"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "600310"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "1999 [@pmid:9887340]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 5
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 5
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 7
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 6
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "pmid:32097846",
+    "pmid:28924040",
+    "pmid:21644213",
+    "pmid:18353302",
+    "pmid:15014436",
+    "pmid:12483437"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "NBK1123",
+    "NBK1487"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "COMP"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "pmid:29530484",
+    "genereviews:NBK1123",
+    "genereviews:NBK1487",
+    "pmid:9887340",
+    "mondo:0008322",
+    "mondo:0007561"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "COMP"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "TR155017"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "STR_673389"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "1317658"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "ACG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "CGT"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": 5.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "GTC"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": "Both expansions to (GTC)6-7 and contractions to (GTC)4 are associated with disease [@genereviews:NBK1487]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EDM1-PSACH_COMP"
+   },
+   "value": [
+    "contraction"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "EDM1-PSACH_COMP",
+ "unmapped": {}
+}

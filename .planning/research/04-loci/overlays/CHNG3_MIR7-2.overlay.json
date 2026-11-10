@@ -1,0 +1,194 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "CHNG3_MIR7-2",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:31639",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:31639"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": null,
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references",
+     "id": "HGNC:31639 (no mane_select; non-coding RNA gene)"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": null,
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "MIR7-2"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": null,
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr15;start=89112644;end=89112703",
+     "note": "(TTTG)4+TTT"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr15;start=88569413;end=88569472",
+     "note": "(TTTG)4+TTT; inside AluSx1"
+    },
+    {
+     "source": "STRchive locus page",
+     "url": "https://strchive.org/loci/chng3_mir7-2/",
+     "note": "matches seed (page shows 1-based start)"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr15;start=86324018;end=86324077",
+     "note": "(TTTG)4+TTT"
+    }
+   ]
+  },
+  {
+   "path": "motifs.ref_copies",
+   "action": "add",
+   "value": 4,
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr15;start=88569413;end=88569472",
+     "note": "4 full units + TTT"
+    }
+   ]
+  },
+  {
+   "path": "notes.repeat_element",
+   "action": "add",
+   "value": "AluSx1 (minus) hg38 88569428-88569631",
+   "provenance": [
+    {
+     "source": "UCSC rmsk hg38"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:38714869"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "type": "contraction",
+     "units": 3,
+     "clinvar": "VCV004685478",
+     "rsid": "rs965243764"
+    },
+    {
+     "type": "in_unit_snv",
+     "change": "T>G",
+     "unit": 3,
+     "clinvar": "VCV004685480"
+    },
+    {
+     "type": "in_unit_snv",
+     "change": "T>C",
+     "unit": null,
+     "clinvar": "VCV004685479"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/clinvar",
+     "tool": "clinvar_search_variants",
+     "id": "VCV004685478"
+    },
+    {
+     "source": "NCBI ClinVar esummary",
+     "id": "4685478,4685479,4685480"
+    },
+    {
+     "source": "STRchive seed",
+     "field": "notes.details"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:38714868"
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "variant_catalog_in_unit_snv"
+  ]
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 4,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 4,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 4,
+   "normal": true
+  }
+ },
+ "gaps": [
+  "HGVS positions of SNVs not in seed",
+  "No population frequency for >=5-unit alleles",
+  "Not in ClinGen/GenCC/HPO/PanelApp"
+ ],
+ "unverified": [
+  "T>C unit position",
+  "~35 kb distance to MIR7-2 not checked against annotation"
+ ]
+}

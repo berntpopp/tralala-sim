@@ -1,0 +1,411 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "SCA31_BEAN1",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/SCA31_BEAN1.md",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:24160",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:24160"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000536005.7",
+    "refseq": "NM_001178020.3"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references (call_tool)",
+     "id": "HGNC:24160",
+     "note": "mane_select"
+    }
+   ]
+  },
+  {
+   "path": "identity.overlapping_gene",
+   "action": "add",
+   "value": "TK2 (opposite strand; insertion is intronic in both BEAN1 and TK2)",
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg19",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=66524299;end=66524369",
+     "note": "(TAAAA)n family tract, ~14 units, one frameshifted unit; no TGGAA"
+    },
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/BEAN1",
+     "note": "starts 2 bp later (66524301); nested repeat"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg38",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=66490396;end=66490466",
+     "note": "~14 units AATAA/TAAAA; no TGGAA"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_t2t",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=72284666;end=72284761",
+     "note": "~19 units AATAA/TAAAA; no TGGAA"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/BEAN1",
+     "note": "pathogenic >=110 TGGAA"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    }
+   ]
+  },
+  {
+   "path": "length_model.counting_convention",
+   "action": "add",
+   "value": "count of TGGAA units within the inserted segment; normal = 0 TGGAA",
+   "provenance": [
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/BEAN1",
+     "note": "normal 0-0"
+    }
+   ]
+  },
+  {
+   "path": "length_model.insertion_length_bp",
+   "action": "add",
+   "value": {
+    "pathogenic": [
+     2500,
+     3800
+    ],
+    "benign_control_insertion": [
+     1500,
+     2000
+    ]
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    },
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+     "id": "VCV000000733",
+     "note": "g.68486_68487insN[2500_3800]"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": [
+    "TAAAA",
+    "TGGAA",
+    "TAGAA",
+    "TAAAATAGAA"
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_motif_reference_orientation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "motifs.grammar",
+   "action": "add",
+   "value": [
+    {
+     "segment": "prefix",
+     "states": {
+      "TAAAA": "self-loop"
+     },
+     "note": "reference tract (shown as AATAA in + strand rotation)"
+    },
+    {
+     "segment": "insertion",
+     "optional": true,
+     "states": {
+      "TGGAA": "self-loop",
+      "TAGAA": "self-loop",
+      "TAAAA": "self-loop",
+      "TAAAATAGAA": "self-loop"
+     },
+     "note": "complex pentanucleotide insertion; pathogenic iff a long (TGGAA)n stretch present"
+    },
+    {
+     "segment": "suffix",
+     "states": {
+      "TAAAA": "self-loop"
+     }
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    }
+   ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": [
+    {
+     "class": "no_insertion",
+     "structure": "(TAAAA)n reference"
+    },
+    {
+     "class": "benign_insertion",
+     "structure": "1.5-2.0 kb insertion lacking (TGGAA)n"
+    },
+    {
+     "class": "pathogenic_insertion",
+     "structure": "2.5-3.8 kb insertion with (TGGAA)110-760"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:19878914"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "details",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": {
+    "MONDO:0007296": {
+     "classification": "Strong (Labcorp); Supportive (Orphanet); Limited (Ambry)",
+     "moi": "Autosomal dominant / Unknown"
+    }
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "GenCC release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": {
+    "status": "no ClinGen gene-disease validity assertion"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "BEAN1",
+     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "id": "VCV000000733",
+     "name": "NG_021403.2:g.68486_68487insN[2500_3800]",
+     "classification": "Pathogenic"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+     "id": "VCV000000733",
+     "note": "esummary"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": [
+    "pentanucleotide RP-PCR (TGGAA)",
+    "long-range PCR",
+    "Southern blot",
+    "nanopore long reads"
+   ],
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "detection",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:22992774"
+    }
+   ]
+  },
+  {
+   "path": "notes.callers",
+   "action": "add",
+   "value": [
+    "TRGT",
+    "LongTR",
+    "ExpansionHunter (motif-specific catalogue)"
+   ],
+   "provenance": [
+    {
+     "source": "inferred",
+     "note": "generic (inferred)"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "motifs.pathogenic_motif_reference_orientation",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": [
+      "AATGG",
+      "AATAG"
+     ]
+    },
+    {
+     "source": "Sato 2009 PMID:19878914 / STRipy",
+     "value": [
+      "TGGAA (=AATGG)"
+     ]
+    }
+   ],
+   "chosen": [
+    "AATGG"
+   ],
+   "reason": "control insertions lack TGGAA; TAGAA (AATAG) is an insertion component, not the pathogenic determinant"
+  },
+  {
+   "path": "links.genereviews",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "NBK535148"
+    },
+    {
+     "source": "NCBI Books esummary",
+     "value": "NBK535148 = generic table 'Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions'"
+    }
+   ],
+   "chosen": "NBK1138 (Hereditary Ataxia Overview) as nearest chapter",
+   "reason": "no SCA31 GeneReviews chapter exists"
+  }
+ ],
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "insertion_segment_grammar",
+   "allele_motif_class",
+   "kb_scale_length_model",
+   "anticipation"
+  ]
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 14,
+   "motif": "TAAAA",
+   "normal": true
+  },
+  "hg38": {
+   "copies": 14,
+   "motif": "TAAAA",
+   "normal": true
+  },
+  "t2t": {
+   "copies": 19,
+   "motif": "TAAAA",
+   "normal": true
+  }
+ },
+ "gaps": [
+  "Block order and per-block lengths inside the insertion not available from abstracts",
+  "Insertion breakpoint relative to the reference TAAAA tract not mapped to hg38 (ClinVar gives NG_021403.2 coordinates only)"
+ ],
+ "unverified": [
+  "(TAGAA)n/(TAAAA)n/(TAAAATAGAA)n insertion components from memory of Sato 2009 full text (abstract says 'complex penta-nucleotide repeats')",
+  "pathogenic_max 760 not checked against primary"
+ ]
+}

@@ -1,0 +1,1245 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1002/ajmg.a.33785",
+   "id": "pmid:21204215",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21204215",
+   "title": "ARX polyalanine expansions are highly implicated in familial cases of mental retardation with infantile epilepsy and/or hand dystonia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.410420313",
+   "id": "pmid:9307258",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9307258",
+   "title": "The X-linked infantile spasms syndrome (MIM 308350) maps to Xp11.4-Xpter in two pedigrees.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.0915-09.2009",
+   "id": "pmid:19587282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19587282",
+   "title": "A triplet repeat expansion genetic mouse model of infantile spasms syndrome, Arx(GCG)10+7, with interneuronopathy, spasms in infancy, persistent seizures, and adult cognitive and behavioral impairment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11604-022-01343-5",
+   "id": "pmid:36169768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36169768",
+   "title": "Clinical and neuroimaging review of triplet repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK51932",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK51932",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "id": "omim:309510",
+   "link": "https://omim.org/entry/309510"
+  },
+  {
+   "id": "omim:308350",
+   "link": "https://omim.org/entry/308350"
+  },
+  {
+   "id": "omim:300004",
+   "link": "https://omim.org/entry/300004"
+  },
+  {
+   "id": "omim:300215",
+   "link": "https://omim.org/entry/300215"
+  },
+  {
+   "doi": "10.1002/mgg3.133",
+   "id": "pmid:26029707",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26029707",
+   "title": "Unraveling the pathogenesis of ARX polyalanine tract variants using a clinical and molecular interfacing approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.21288",
+   "id": "pmid:20506206",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20506206",
+   "title": "ARX spectrum disorders: making inroads into the molecular pathology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000068012.69928.92",
+   "id": "pmid:12874418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12874418",
+   "title": "Polyalanine expansion of ARX associated with cryptogenic West syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng862",
+   "id": "pmid:11889467",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11889467",
+   "title": "Mutations in the human ortholog of Aristaless cause X-linked mental retardation and epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/518903",
+   "id": "pmid:17668384",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17668384",
+   "title": "A longer polyalanine expansion mutation in the ARX gene causes early infantile epileptic encephalopathy with suppression-burst pattern (Ohtahara syndrome).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/epi.18522",
+   "id": "pmid:40608247",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40608247",
+   "title": "Cannabidiol attenuates epileptic phenotype and increases survival in a mouse model of developmental and epileptic encephalopathy type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.seizure.2025.01.025",
+   "id": "pmid:39933386",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39933386",
+   "title": "Infantile Epileptic Spasms Syndrome: Unveiling clinical and genetic variability in a case series from Argentina.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-024-01283-0",
+   "id": "pmid:39123069",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39123069",
+   "title": "Exploring unsolved cases of lissencephaly spectrum: integrating exome and genome sequencing for higher diagnostic yield.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:36571524",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36571524",
+   "title": "Clinical and genetic study of developmental and epileptic encephalopathy in Argentinean pediatric patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.24207",
+   "id": "pmid:33847015",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33847015",
+   "title": "Different types of disease-causing noncoding variants revealed by genomic and gene expression analyses in families with X-linked intellectual disability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.042515",
+   "id": "pmid:32033960",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32033960",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuroscience.2017.06.010",
+   "id": "pmid:28627419",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28627419",
+   "title": "ARX polyalanine expansion mutations lead to migration impediment in the rostral cortex coupled with a developmental deficit of calbindin-positive cortical GABAergic interneurons.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2017.05.012",
+   "id": "pmid:28602636",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28602636",
+   "title": "Extensive phenotyping of two ARX polyalanine expansion mutation mouse models that span clinical spectrum of intellectual disability and epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddw360",
+   "id": "pmid:27798109",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27798109",
+   "title": "Embryonic forebrain transcriptome of mice with polyalanine expansion mutations in the ARX homeobox gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/nsmb.3127",
+   "id": "pmid:26571108",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26571108",
+   "title": "Polyalanine expansions drive a shift into \u03b1-helical clusters without amyloid-fibril formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/mpg.0000000000000542",
+   "id": "pmid:25171319",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25171319",
+   "title": "Dysgenesis of enteroendocrine cells in Aristaless-Related Homeobox polyalanine expansion mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0078741",
+   "id": "pmid:24236044",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24236044",
+   "title": "Arx polyalanine expansion in mice leads to reduced pancreatic \u03b1-cell specification and increased \u03b1-cell death.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/cercor/bht222",
+   "id": "pmid:23968833",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23968833",
+   "title": "ARX regulates cortical intermediate progenitor cell expansion and upper layer neuron formation through repression of Cdkn1c.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2012.11.008",
+   "id": "pmid:23246292",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23246292",
+   "title": "A regulatory path associated with X-linked intellectual disability and epilepsy links KDM5C to the polyalanine expansions in ARX.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/cercor/bhs138",
+   "id": "pmid:22628459",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22628459",
+   "title": "An epilepsy-related ARX polyalanine expansion modifies glutamatergic neurons excitability and morphology without affecting GABAergic neurons development.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddr538",
+   "id": "pmid:22108177",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22108177",
+   "title": "Differential effects of a polyalanine tract expansion in Arx on neural development and gene expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-010-0684-z",
+   "id": "pmid:20376468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20376468",
+   "title": "Human lissencephaly with cerebellar hypoplasia due to mutations in TUBA1A: expansion of the foetal neuropathological phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/ypg.0b013e3283060fa5",
+   "id": "pmid:19018235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19018235",
+   "title": "Polymorphisms of coding trinucleotide repeats of homeogenes in neurodevelopmental psychiatric disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.braindev.2008.08.006",
+   "id": "pmid:18823727",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18823727",
+   "title": "Expansion of the first polyalanine tract of the ARX gene in a boy presenting with generalized dystonia in the absence of infantile spasms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clineuro.2008.03.007",
+   "id": "pmid:18462864",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18462864",
+   "title": "Expansion of the ARX spectrum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000266594.16202.c1",
+   "id": "pmid:17664401",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17664401",
+   "title": "Expansion of the first PolyA tract of ARX causes infantile spasms and status dystonicus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2350-8-25",
+   "id": "pmid:17480217",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17480217",
+   "title": "MRX87 family with Aristaless X dup24bp mutation and implication for polyAlanine expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1083/jcb.200408091",
+   "id": "pmid:15533998",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15533998",
+   "title": "A polyalanine tract expansion in Arx forms intranuclear inclusions and results in increased cell death.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chrX",
+   "convention": "0-based half-open",
+   "end": 25031814,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    }
+   ],
+   "start0": 25031766
+  },
+  "hg38": {
+   "chrom": "chrX",
+   "convention": "0-based half-open",
+   "end": 25013697,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    }
+   ],
+   "start0": 25013649
+  },
+  "t2t": {
+   "chrom": "chrX",
+   "convention": "0-based half-open",
+   "end": 24597934,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    }
+   ],
+   "start0": 24597886
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Macayla Weiner, Harriet Dashnow",
+   "Curator": "Laurel Hiatt",
+   "Date": "08/18/2025",
+   "Description": "ARX-related early infantile epileptic encephalopathy/West syndrome is supported by X-linked familial linkage and multiple reports of ARX polyalanine repeat expansions, especially the first polyalanine tract expansion c.333_334ins(GCG)7 / pA1 expansion from 16 to 23 alanines and recurrent exon 2 polyalanine expansions associated with infantile spasms, hypsarrhythmia, developmental delay/intellectual disability, dystonia, and related epileptic encephalopathy phenotypes. Experimental support includes an Arx(GCG)10+7 knock-in mouse model recapitulating infantile spasm-like events, seizures, EEG abnormalities, behavioral impairment, and interneuron deficits, with additional gene-level ARX developmental studies supporting a role in interneuron migration and forebrain development.",
+   "Disease_ID": "EIEE1",
+   "Gene": "ARX",
+   "Inheritance": "XR",
+   "Locus_ID": "EIEE1_ARX",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.5,
+    "Function": 1.0,
+    "Functional Alteration": 0,
+    "Models": 4.0,
+    "Rescue": 0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:19587282; pmid:11889467",
+     "Evidence detail": "PMID:19587282 generated a viable Arx(GCG)10+7 knock-in mouse model matching the human first polyalanine tract expansion, with infantile spasm-like myoclonus, persistent seizures/EEG abnormalities, cognitive and behavioral impairment, and reduced calbindin/NPY/cholinergic interneuron populations. PMID:11889467 provides gene-level mouse/zebrafish ortholog expression context, not an independent disease model.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2009-07-08",
+      "2002-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:19439424",
+     "Evidence detail": "The phenotypes exhibited in the mutant mice match those of patients with infantile spasms. The mice also develop partial seizures early in life that evolve into different seizure types and persist into adulthood as in humans.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2009-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:11889467",
+     "Evidence detail": "Gene-level evidence: ARX encodes a paired-class homeodomain transcription factor with conserved homeodomain, OAR/aristaless domain, and octapeptide motif speculated to mediate transcriptional repression; the study does not directly test repeat-specific biochemical function.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2002-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:19439424",
+     "Evidence detail": "The repeat may modulate epigenetic silencing (X inactivation) in symptomatic individuals.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2009-06-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:21204215",
+     "Evidence detail": "Screened 98 unrelated patients with intellectual disability plus infantile epilepsy and/or hand dystonia; ARX polyalanine expansions were identified in four familial cases, including c.333_334ins(GCG)7 in a male with severe intellectual disability, West syndrome, spasticity, dystonia, dyskinesia, and affected relatives.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2011-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:9307258",
+     "Evidence detail": "Two unrelated X-linked infantile spasms/West syndrome families with multiple affected males showing infantile spasms or seizures, hypsarrhythmia, and severe/profound developmental impairment; the study mapped the disease interval to Xp11.4-Xpter before ARX was identified, so this is linkage-level rather than ARX repeat-specific proband evidence.",
+     "Evidence type": "Probands",
+     "Score": 3.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1997-09-01"
+     ]
+    },
+    {
+     "Citation": "pmid:12874418",
+     "Evidence detail": "One of eight patients with sporadic cryptogenic West syndrome carried a de novo hemizygous ARX exon 2 c.441_464dup 24-bp duplication expanding the second polyalanine tract from 12 to 20 alanines; the paper also notes prior reports of the same mutation in 57 patients from 12 families.",
+     "Evidence type": "Probands",
+     "Score": null,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-07-22"
+     ]
+    },
+    {
+     "Citation": "pmid:9307258",
+     "Evidence detail": "In two X-linked infantile spasms families, markers DXS336, DXS333, DXS389, and DMD43 were completely linked with disease; combined linkage gave maximal LOD 2.357 for DXS989 and DMD49 at recombination fraction 0.0 and multipoint LOD 2.36 across Xpter-Xp11.4. This predates ARX identification and is not repeat-specific.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1997-09-01"
+     ]
+    },
+    {
+     "Citation": "pmid:11889467",
+     "Evidence detail": "ARX polyalanine expansion size/location was associated with phenotype: the first tract expansion from 16 to 23 alanines ((GCG)10+7) was reported in ISSX/West syndrome families, while a second tract expansion from 12 to 20 alanines occurred across X-linked MR/epilepsy/Partington phenotypes; expansions were absent from >300 control chromosomes.",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2002-04-01"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 13.33,
+   "references": [
+    "pmid:21204215",
+    "pmid:9307258",
+    "pmid:12874418",
+    "pmid:11889467",
+    "pmid:19587282",
+    "pmid:19439424"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 5.0,
+    "Genetic Evidence": 11.5
+   },
+   "total_score": 16.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Typical: 0 [@pmid:21204215; @pmid:9307258]; Range: 0-4; 70% of cases involve infantile spasms, leading to seizures by 3 or 4 years [@pmid:19587282]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 4.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Early-infantile epileptic encephalopathy"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Developmental and epileptic encephalopathy-1 (DEE1) is a severe form of epilepsy characterized by frequent tonic seizures or spasms beginning in infancy with a specific EEG finding of suppression-burst patterns, characterized by high-voltage bursts alternating with almost flat suppression phases [@omim:308350]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "EIEE1"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "phenotypic_spectrum"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "15298"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "HP:0000020 Urinary incontinence",
+    "HP:0000054 Micropenis",
+    "HP:0000252 Microcephaly",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000568 Microphthalmia",
+    "HP:0000629 Periorbital fullness",
+    "HP:0000637 Long palpebral fissure",
+    "HP:0000729 Autistic behavior",
+    "HP:0000752 Hyperactivity",
+    "HP:0000817 Reduced eye contact",
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0001252 Hypotonia",
+    "HP:0001254 Lethargy",
+    "HP:0001257 Spasticity",
+    "HP:0001263 Global developmental delay",
+    "HP:0001266 Choreoathetosis",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001276 Hypertonia",
+    "HP:0001285 Spastic tetraparesis",
+    "HP:0001302 Pachygyria",
+    "HP:0001332 Dystonia",
+    "HP:0001336 Myoclonus",
+    "HP:0001337 Tremor",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001357 Plagiocephaly",
+    "HP:0001510 Growth delay",
+    "HP:0001763 Pes planus",
+    "HP:0002015 Dysphagia",
+    "HP:0002033 Poor suck",
+    "HP:0002069 Bilateral tonic-clonic seizure",
+    "HP:0002079 Hypoplasia of the corpus callosum",
+    "HP:0002094 Dyspnea",
+    "HP:0002119 Ventriculomegaly",
+    "HP:0002121 Generalized non-motor (absence) seizure",
+    "HP:0002123 Generalized myoclonic seizure",
+    "HP:0002131 Episodic ataxia",
+    "HP:0002188 Delayed CNS myelination",
+    "HP:0002205 Recurrent respiratory infections",
+    "HP:0002283 Global brain atrophy",
+    "HP:0002307 Drooling",
+    "HP:0002353 EEG abnormality",
+    "HP:0002360 Sleep disturbance",
+    "HP:0002373 Febrile seizure (within the age range of 3 months to 6 years)",
+    "HP:0002376 Developmental regression",
+    "HP:0002421 Poor head control",
+    "HP:0002506 Diffuse cerebral atrophy",
+    "HP:0002521 Hypsarrhythmia",
+    "HP:0003487 Babinski sign",
+    "HP:0007204 Diffuse white matter abnormalities",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0007359 Focal-onset seizure",
+    "HP:0008733 Dysplastic testis",
+    "HP:0008936 Axial hypotonia",
+    "HP:0008947 Floppy infant",
+    "HP:0010818 Generalized tonic seizure",
+    "HP:0010819 Atonic seizure",
+    "HP:0010850 EEG with spike-wave complexes",
+    "HP:0010851 EEG with burst suppression",
+    "HP:0010864 Severe intellectual disability",
+    "HP:0011153 Focal motor seizure",
+    "HP:0011167 Focal tonic seizure",
+    "HP:0011169 Generalized clonic seizure",
+    "HP:0011190 Uni- and bilateral multifocal epileptiform discharges",
+    "HP:0011344 Severe global developmental delay",
+    "HP:0011968 Feeding difficulties",
+    "HP:0012448 Delayed myelination",
+    "HP:0012469 Infantile spasms",
+    "HP:0025357 Erratic myoclonus",
+    "HP:0032792 Tonic seizure",
+    "HP:0100660 Dyskinesia",
+    "HP:0100716 Self-injurious behavior",
+    "HP:0200134 Epileptic encephalopathy"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "XR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "ERL057"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Polyalanine expansions lead to reduction in protein product through unclear mechanism [@pmid:36169768; @pmid:38467784]. Apparent aggregation and mislocalization of mutant protein, increased with expansion length [@genereviews:NBK51932]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "483052"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "0010632"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "308350",
+    "300419"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "182079",
+    "1934"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Found in individuals of multiple ethnicities, including European and Asian ancestry [@pmid:12874418]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 0.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 0.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "ARX"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "EIEE1_ARX"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Coding Exon 2, aa 110-115"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "300382"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "2002 [@pmid:11889467]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 16
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 10
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 27
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 17
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "pmid:40608247",
+    "pmid:39933386",
+    "pmid:39123069",
+    "pmid:36571524",
+    "pmid:33847015",
+    "pmid:32033960",
+    "pmid:28627419",
+    "pmid:28602636",
+    "pmid:27798109",
+    "pmid:26571108",
+    "pmid:25171319",
+    "pmid:24236044",
+    "pmid:23968833",
+    "pmid:23246292",
+    "pmid:22628459",
+    "pmid:22108177",
+    "pmid:20376468",
+    "pmid:19018235",
+    "pmid:18823727",
+    "pmid:18462864",
+    "pmid:17664401",
+    "pmid:17480217",
+    "pmid:15533998"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "ARX_1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "pmid:21204215",
+    "pmid:9307258",
+    "pmid:19587282",
+    "pmid:36169768",
+    "pmid:38467784",
+    "genereviews:NBK51932",
+    "genereviews:NBK535148",
+    "omim:309510",
+    "omim:308350",
+    "omim:300004",
+    "omim:300215",
+    "pmid:26029707",
+    "pmid:20506206",
+    "pmid:12874418",
+    "pmid:11889467",
+    "pmid:17668384"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "ARX_1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "TR167317"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "STR_1542607"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "843651"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "GCN"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "NGC"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": 14.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "GCN"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "ARX expansions [@genereviews:NBK535148] result in a phenotypic spectrum of conditions including Partington syndrome [@omim:309510], Early Infantile Epileptic Encephalopathy [@omim:308350], Agenesis of Corpus Callosum with Abnormal Genitalia [@omim:300004], and X-Linked Lissencephaly with Ambiguous Genitalia [@omim:300215], described in the literature [@pmid:26029707; @pmid:20506206]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": "Because these are small coding expansions, they have been sized using targeted exon 2 PCR with fragment analysis or targeted Sanger sequencing [@pmid:17668384]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/EIEE1_ARX"
+   },
+   "value": [
+    "length_affects_phenotype"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "EIEE1_ARX",
+ "unmapped": {}
+}

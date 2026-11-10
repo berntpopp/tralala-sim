@@ -1,0 +1,959 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.neurobiolaging.2015.12.012",
+   "id": "pmid:26777436",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26777436",
+   "title": "Large-scale screening in sporadic amyotrophic lateral sclerosis identifies genetic modifiers in C9orf72 repeat carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/dds064",
+   "id": "pmid:22378146",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22378146",
+   "title": "NIPA1 polyalanine repeat expansions are associated with amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "stripy:NIPA1",
+   "link": "https://stripy.org/database/NIPA1",
+   "title": "STRipy - STRs database (NIPA1 locus)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1007/s10072-019-04001-3",
+   "id": "pmid:31286297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31286297",
+   "title": "Analysis of the GCG repeat length in NIPA1 gene in C9orf72-mediated ALS in a large Italian ALS cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200272",
+   "id": "pmid:40585427",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40585427",
+   "title": "Reanalysis of Next-Generation Sequencing Data to Detect Tandem Repeat Expansions in 1,106 Czech Probands With Neurologic Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.012",
+   "id": "pmid:30342764",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30342764",
+   "title": "Association of NIPA1 repeat expansions with amyotrophic lateral sclerosis in a large international cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ibneur.2021.02.002",
+   "id": "pmid:34179866",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34179866",
+   "title": "Repeats expansions in",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:105400",
+   "link": "https://omim.org/entry/105400"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf482",
+   "id": "pmid:41426430",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41426430",
+   "title": "The role of disease-associated short tandem repeats in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/cells13080677",
+   "id": "pmid:38667292",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38667292",
+   "title": "Investigating Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad120",
+   "id": "pmid:37043475",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37043475",
+   "title": "Genetic variability in sporadic amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-022-16772-5",
+   "id": "pmid:35869263",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35869263",
+   "title": "Amyotrophic lateral sclerosis and cerebellum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-020-00767-9",
+   "id": "pmid:33414559",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33414559",
+   "title": "Genetic analysis of ALS cases in the isolated island population of Malta.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaa064",
+   "id": "pmid:32954321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32954321",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2014.04.016",
+   "id": "pmid:24866401",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24866401",
+   "title": "Ataxin-2 as potential disease modifier in C9ORF72 expansion carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clineuro.2011.02.011",
+   "id": "pmid:21419568",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21419568",
+   "title": "Expansion of the phenotypic spectrum of SPG6 caused by mutation in NIPA1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.58.3.411",
+   "id": "pmid:11839840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11839840",
+   "title": "Spastic paraplegia, ataxia, mental retardation (SPAR): a novel genetic disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390051092",
+   "id": "pmid:10987648",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10987648",
+   "title": "Isolation of CAG/CTG repeats from within the chromosome 2p21-p24 locus for autosomal dominant spastic paraplegia (SPG4) by YAC fragmentation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/7.11.1779",
+   "id": "pmid:9736780",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9736780",
+   "title": "CAG repeat expansion in autosomal dominant familial spastic paraparesis: novel expansion in a subset of patients.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 23086389,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    }
+   ],
+   "start0": 23086363
+  },
+  "hg38": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 22786703,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    }
+   ],
+   "start0": 22786677
+  },
+  "t2t": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 20458536,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    }
+   ],
+   "start0": 20458510
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Macayla Weiner, Laurel Hiatt",
+   "Curator": "Harriet Dashnow",
+   "Date": "06/06/2025",
+   "Description": "The NIPA1 exon 1 GCG/polyalanine repeat has been reported as an ALS risk or modifier locus, with some European cohorts showing enrichment or survival effects for long alleles (\u22659 or >8 GCG repeats), whereas African-ancestry and broader Project MinE STR studies did not confirm an ALS susceptibility or age-at-onset association. The evidence is conflicting and largely association-based, with limited direct locus-specific evidence, supporting the disputed classification. The evidence does not currently support a Mendelian association between the NIPA1 repeat and ALS.",
+   "Disease_ID": "ALS",
+   "Gene": "NIPA1",
+   "Inheritance": "AD",
+   "Locus_ID": "ALS_NIPA1",
+   "Manual_evidence_level": "Disputed",
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0.0,
+    "Function": 1.0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 0.0,
+    "Statistics": 2.0
+   },
+   "classification": "Disputed",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:30342764",
+     "Evidence detail": "Authors found altered protein to protein interactions and sequesteration of RNA-binding protein.",
+     "Evidence type": "Protein interaction",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2019-02-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:31286297",
+     "Evidence detail": "6 patients with the NIPA1 expansion, co-occuring with a C9orf72 expansion. The source reports cohort-level NIPA1 repeat genotyping but does not describe individual NIPA1-expanded ALS probands with phenotype, family, or functional details suitable for singular proband scoring. Therefore, a score of 0 is assigned for this evidence.",
+     "Evidence type": "Probands",
+     "Score": 0.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:34179866",
+     "Evidence detail": "ExpansionHunter WGS analysis of Southern African ALS cases and African controls found similar NIPA1 GCG-repeat distributions (p = 0.67); long alleles (\u22659 GCG repeats) were rare in Africans and not associated with ALS, while 9\u201310-repeat alleles were more common in European than African controls (6% vs 0.4%, p = 0.016). Score of 0 assigned as this evidence does not support an association between the NIPA1 repeat and ALS.",
+     "Evidence type": "Computational",
+     "Score": 0.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:31286297",
+     "Evidence detail": "Project MinE STR analysis found NIPA1 \u22659-repeat alleles in 232 ALS cases (4.6%) and 78 controls (4.6%), with no significant ALS susceptibility association; NIPA1 showed only a nominal survival association. They used two methods of variant detection.",
+     "Evidence type": "Case-control data",
+     "Score": 2.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-12-01"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 2.33,
+   "references": [
+    "pmid:31286297",
+    "pmid:34179866",
+    "pmid:30342764"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.0,
+    "Genetic Evidence": 2.0
+   },
+   "total_score": 3.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "Typical: 44-60 [@pmid:26777436]; Range: 25 [@pmid:22378146] - 77 [@pmid:26777436]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 77.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 25.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "Modifier"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "Amyotrophic lateral sclerosis"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "Amyotrophic lateral sclerosis is a neurodegenerative disorder characterized by the death of motor neurons in the brain, brainstem, and spinal cord, resulting in fatal paralysis. ALS usually begins with asymmetric involvement of the muscles in middle adult life [@omim:105400]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "ALS"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "Disputed"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "5786"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "HP:0000217 Xerostomia",
+    "HP:0000708 Atypical behavior",
+    "HP:0000712 Emotional lability",
+    "HP:0000716 Depression",
+    "HP:0000739 Anxiety",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001308 Tongue fasciculations",
+    "HP:0001324 Muscle weakness",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001618 Dysphonia",
+    "HP:0001824 Weight loss",
+    "HP:0002015 Dysphagia",
+    "HP:0002094 Dyspnea",
+    "HP:0002145 Frontotemporal dementia",
+    "HP:0002180 Neurodegeneration",
+    "HP:0002307 Drooling",
+    "HP:0002313 Spastic paraparesis",
+    "HP:0002314 Degeneration of the lateral corticospinal tracts",
+    "HP:0002360 Sleep disturbance",
+    "HP:0002380 Fasciculations",
+    "HP:0002398 Degeneration of anterior horn cells",
+    "HP:0002463 Language impairment",
+    "HP:0002878 Respiratory failure",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003324 Generalized muscle weakness",
+    "HP:0003376 Steppage gait",
+    "HP:0003394 Muscle spasm",
+    "HP:0003470 Paralysis",
+    "HP:0003484 Upper limb muscle weakness",
+    "HP:0003487 Babinski sign",
+    "HP:0003693 Distal amyotrophy",
+    "HP:0004326 Cachexia",
+    "HP:0007024 Pseudobulbar paralysis",
+    "HP:0007340 Lower limb muscle weakness",
+    "HP:0007354 Amyotrophic lateral sclerosis",
+    "HP:0007373 Motor neuron atrophy",
+    "HP:0008955 Progressive distal muscular atrophy",
+    "HP:0009027 Foot dorsiflexor weakness",
+    "HP:0010535 Sleep apnea",
+    "HP:0012378 Fatigue",
+    "HP:0012473 Tongue atrophy",
+    "HP:0012531 Pain",
+    "HP:0012764 Orthopnea",
+    "HP:0030192 Fatigable weakness of bulbar muscles",
+    "HP:0030195 Fatigable weakness of swallowing muscles",
+    "HP:0030196 Fatigable weakness of respiratory muscles",
+    "HP:0030878 Abnormality on pulmonary function testing",
+    "HP:0031993 Hoffmann sign",
+    "HP:0033683 Jaw hyperreflexia",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "FRN044"
+   ]
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "400169"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "0004976"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "105400"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "803"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "2.7-7.4/100,000 for all cases of ALS, NIPA1 + C9orf72 is 0.37% of ALS patients; frequency of NIPA1 expansion in controls is 3.74% [@pmid:31286297]. The NIPA1 expansion is associated with disease globally [@pmid:30342764], but likely unassociated in African probands [@pmid:34179866]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 60.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 44.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "NIPA1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "ALS_NIPA1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "Coding Exon 1/Intron 1 depending on transcript"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "608145"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "2019 [@pmid:30342764]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 10
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 6
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 56
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 11
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "pmid:41426430",
+    "pmid:38667292",
+    "pmid:37043475",
+    "pmid:35869263",
+    "pmid:33414559",
+    "pmid:32954321",
+    "pmid:24866401",
+    "pmid:21419568",
+    "pmid:11839840",
+    "pmid:10987648",
+    "pmid:9736780"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "NIPA1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "pmid:26777436",
+    "pmid:22378146",
+    "stripy:NIPA1",
+    "pmid:31286297",
+    "pmid:40585427",
+    "pmid:30342764",
+    "pmid:34179866",
+    "omim:105400"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "NIPA1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "TR133649"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "5135087"
+   ]
+  }
+ },
+ "motifs": {
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "CAG",
+    "CTG",
+    "CCG"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "CAG",
+    "CTG",
+    "CCG"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": 10.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "CGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": "Allelic ranges taken from STRipy based on primary literature [@stripy:NIPA1]. Currently proposed as a modifier for ALS [@pmid:31286297]. Note: the motif for this locus is CGG in hg38 and T2T reference genomes, while in hg19, the motif is the reverse complement CCG because it is on the negative strand. GCA, GCT, and GCC interruptions have been reported [@pmid:40585427]. However, this association is disputed: a Project MinE case-control analysis found expanded alleles at similar frequencies in ALS cases and controls (4.6% each), with no significant ALS susceptibility association and only a nominal survival effect [@pmid:31286297]. See the criTRia curation for full evidence details."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/ALS_NIPA1"
+   },
+   "value": [
+    "proposed_modifier"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "ALS_NIPA1",
+ "unmapped": {}
+}

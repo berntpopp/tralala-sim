@@ -1,0 +1,1389 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1093/brain/awaa420",
+   "id": "pmid:33559681",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33559681",
+   "title": "An ancestral 10-bp repeat expansion in VWA1 causes recessive hereditary motor neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:619216",
+   "link": "https://omim.org/entry/619216"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1128/mbio.00172-26",
+   "id": "pmid:42003611",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42003611",
+   "title": "",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": "frame rule",
+   "path": "length_model.pathogenic_min",
+   "reason": "STRipy >=3 would wrongly call the 1-copy allele benign",
+   "values": [
+    {
+     "source": "STRipy",
+     "value": 3
+    },
+    {
+     "note": "frame-dependent, no range",
+     "source": "STRchive",
+     "value": null
+    }
+   ]
+  },
+  {
+   "chosen": "pathogenic",
+   "path": "disease.variant_catalog.c.62_71del.class",
+   "reason": "ClinVar 2-star",
+   "values": [
+    {
+     "source": "ClinVar VCV000830324",
+     "value": "Pathogenic"
+    },
+    {
+     "source": "STRchive",
+     "value": "proposed likely pathogenic"
+    }
+   ]
+  },
+  {
+   "chosen": "record all",
+   "path": "disease.validity",
+   "reason": "no conflict to resolve for simulation",
+   "values": [
+    {
+     "source": "GenCC",
+     "value": "Strong"
+    },
+    {
+     "source": "STRchive evidence",
+     "value": "Definitive"
+    },
+    {
+     "source": "ClinGen",
+     "value": "not curated"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "flanks": {
+   "provenance": [
+    {
+     "file": "04-loci/VWA1.md",
+     "section": "2. Coordinates",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "anchor_left": "CGGCCTGGCCCTGAGCTTGCGGCTGGCGCT",
+    "anchor_right": "GCGGTGAGTGCGGCGGGCGGCCGGGCCGGG",
+    "identical_across_builds": true,
+    "orientation": "reference",
+    "partial_motif_context": "upstream ...GGCGCT and downstream GCGG partial copy; anchor outside (inferred)"
+   }
+  },
+  "hg19": {
+   "chrom": "chr1",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "GGCGCGGAGC x2",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr1;start=1371178;end=1371198"
+    },
+    {
+     "note": "ClinVar GRCh37 anchor 1371178",
+     "source": "ClinVar/STRipy"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 1371198,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    }
+   ],
+   "start0": 1371178
+  },
+  "hg38": {
+   "chrom": "chr1",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "GGCGCGGAGC x2",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=1435798;end=1435818"
+    },
+    {
+     "note": "ClinVar VCF anchor 1-1435798 (base before repeat)",
+     "source": "ClinVar/STRipy"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 1435818,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    }
+   ],
+   "start0": 1435798
+  },
+  "t2t": {
+   "chrom": "chr1",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "GGCGCGGAGC x2",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=870158;end=870178"
+    },
+    {
+     "note": "STRipy hs1 870158",
+     "source": "ClinVar/STRipy"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 870178,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HMNR7_VWA1"
+    }
+   ],
+   "start0": 870158
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "Biallelic VWA1 variants cause autosomal recessive hereditary motor neuropathy/neuromyopathy (HMNR7). The recurrent exon 1 10-bp repeat expansion c.62_71dup, p.(Gly25ArgfsTer74), is the predominant disease-associated allele and was reported in most families, often with loss-of-function consequences. Genetic support includes multiple unrelated affected families, trans/inheritance evidence for compound heterozygotes, and founder-haplotype/autozygosity evidence. Experimental support is mainly gene-level or patient-tissue evidence: WARP/VWA1 is an extracellular-matrix protein reported to interact with collagen VI and perlecan, and patient-derived blood or muscle tissue studies show neuromuscular biomarker/pathology changes.",
+   "Disease_ID": "HMNR7",
+   "Gene": "VWA1",
+   "Inheritance": "AR",
+   "Locus_ID": "HMNR7_VWA1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 0.5,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:38652110",
+     "Evidence detail": "Gene-level evidence only: WARP/VWA1 is described as an extracellular-matrix protein expressed in muscle and peripheral nerve that interacts with collagen VI and perlecan; this paper did not perform a tandem-repeat/locus-specific interaction assay.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2024-04-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:33559681",
+     "Evidence detail": "17 affected individuals from 15 unrelated families with biallelic VWA1 variants; the exon 1 10-bp repeat expansion c.62_71dup, p.(Gly25ArgfsTer74), was present in 14/15 families and homozygous in 10/15.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-03-03"
+     ]
+    },
+    {
+     "Citation": "pmid:33559681",
+     "Evidence detail": "Segregation support included trans confirmation for compound-heterozygous cases by allele-specific PCR, Nanopore sequencing, or parental inheritance, plus an extended consanguineous family in which a homozygous VWA1 frameshift variant lay in a shared autozygous region spanning VWA1. No formal LOD score was reported.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-03-03"
+     ]
+    },
+    {
+     "Citation": "pmid:39502942",
+     "Evidence detail": "Cohort study identifying biallelic VWA1 variants in affected individuals with consistent neuromuscular phenotype; includes clinical, neurophysiological, and biopsy data. 12 affected individuals had the c.62_71dup, an increase from 2 to 3 GGCGCGGAGC motifs. An additional  11 novel VWA1 variants were identified in the cohort. One familiy from this study overlaps with the previous pmid:33559681 cohort.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-01-01"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 3.08,
+   "references": [
+    "pmid:33559681",
+    "pmid:39502942",
+    "pmid:38652110"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0.5,
+    "Genetic Evidence": 12
+   },
+   "total_score": 12.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Typical: 1-3 [@pmid:33559681]; Range: 0-10 [@omim:619216]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 10.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "carrier_frequency": {
+   "provenance": [
+    {
+     "id": "PMID:39502942",
+     "source": "PubMed"
+    }
+   ],
+   "value": "~1/441 UK and Western Europe"
+  },
+  "clingen_validity": {
+   "provenance": [
+    {
+     "id": "VWA1",
+     "note": "not_found",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": null
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Neuronopathy, distal hereditary motor, autosomal recessive 7"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Autosomal recessive distal hereditary motor neuronopathy-7 (HMNR7) is characterized by onset of lower leg weakness in the first decade. Affected individuals have difficulty climbing stairs and problems standing on their heels. Most patients have foot deformities, and some may have leg muscle atrophy. The disorder is slowly progressive and often involves the upper limbs [@omim:619216]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "HMNR7"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "founder": {
+   "provenance": [
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    }
+   ],
+   "value": "shared 220 kb haplotype; dup arose >7,000 years ago"
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "18444"
+   ]
+  },
+  "gencc_validity": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "orphanet_extra": {
+     "classification": "Supportive",
+     "disease": "HMNR5",
+     "mondo": "MONDO:0013947"
+    },
+    "strongest": "Strong",
+    "submitters": [
+     "Labcorp",
+     "PanelApp Australia"
+    ]
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "HP:0001252 Hypotonia",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001308 Tongue fasciculations",
+    "HP:0001371 Flexion contracture",
+    "HP:0001761 Pes cavus",
+    "HP:0001762 Talipes equinovarus",
+    "HP:0002359 Frequent falls",
+    "HP:0003326 Myalgia",
+    "HP:0003401 Paresthesia",
+    "HP:0003458 EMG: myopathic abnormalities",
+    "HP:0003691 Scapular winging",
+    "HP:0007002 Motor axonal neuropathy",
+    "HP:0007210 Lower limb amyotrophy",
+    "HP:0008959 Distal upper limb muscle weakness",
+    "HP:0008994 Proximal lower limb muscle weakness",
+    "HP:0008997 Proximal upper limb muscle weakness",
+    "HP:0009027 Foot dorsiflexor weakness",
+    "HP:0009053 Distal lower limb muscle weakness",
+    "HP:0010830 Impaired tactile sensation"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "NRN074"
+   ]
+  },
+  "mechanism": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mechanism",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Loss of function [@pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "1786836"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "id": "MONDO:0030977",
+     "note": "query OMIM:619216",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "0030977"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "619216"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "314485"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Biallelic variants found in 0.01% of 100 KGP participants; enriched in those with motor disease. 80% of VWA1 pathogenic variants are expansions/contractions [@genereviews:NBK535148]. The repeat expansion was found in several ethnicities; founder mutation 7,000 years ago [@pmid:33559681]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "id": "VCV000830327",
+     "source": "GeneFoundry/clinvar",
+     "tool": "clinvar_get_variant"
+    },
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "c.62_71del": "p.(Gly21fs)",
+    "c.62_71dup": "p.(Gly25Argfs*74)",
+    "effect": "partial NMD, no detectable protein (LoF)"
+   }
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 3.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 1.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "VCV000830327",
+     "note": "release 2026-10-19",
+     "source": "GeneFoundry/clinvar",
+     "tool": "clinvar_get_variant"
+    },
+    {
+     "id": "VCV000830324",
+     "source": "GeneFoundry/clinvar",
+     "tool": "clinvar_get_variant"
+    },
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:39502942",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "class": "likely_pathogenic",
+     "clinvar": "VCV000830327",
+     "copies": 3,
+     "hgvs_p": "p.(Gly25Argfs*74)",
+     "id": "c.62_71dup",
+     "note": "founder; P in literature",
+     "rsid": "rs749383814",
+     "stars": 2,
+     "vcf_grch38": "1-1435798-T-TGGCGCGGAGC"
+    },
+    {
+     "class": "pathogenic",
+     "clinvar": "VCV000830324",
+     "copies": 1,
+     "hgvs_p": "p.(Gly21fs)",
+     "id": "c.62_71del",
+     "rsid": "rs749383814",
+     "stars": 2,
+     "vcf_grch38": "1-1435798-TGGCGCGGAGC-T"
+    },
+    {
+     "class": "expected LoF (inferred)",
+     "copies": 4,
+     "hgvs": "c.52_71dup (hypothetical)",
+     "id": "4_copies",
+     "observed": false
+    },
+    {
+     "class": "in-frame, unknown (inferred)",
+     "copies": 5,
+     "id": "5_copies",
+     "observed": false
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "no PCR primers or targeted assay retrieved",
+  "4- and 5-copy alleles not observed; consequence inferred",
+  "gnomAD indel calls may undercount in low-coverage GC samples (inferred); STRipy panel source not confirmed",
+  "HMNR5 (MONDO:0013947) Orphanet assignment not investigated"
+ ],
+ "identity": {
+  "cdna_span": {
+   "provenance": [
+    {
+     "note": "from CDS start 1435749; c.51 = g.1435799 GRCh38 1-based",
+     "source": "inferred"
+    }
+   ],
+   "value": "c.51_70"
+  },
+  "ensembl_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "ENSG00000179403"
+  },
+  "entrez_gene": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "64856"
+  },
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "VWA1"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "HGNC:30910"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "HMNR7_VWA1"
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "Coding Exon 1"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    },
+    {
+     "note": "3 exons; exon 1 = 1435690-1435821; CDS 1435749-1439787; 445 aa",
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000476993.2",
+    "refseq": "NM_022834.5"
+   }
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "611901"
+   ]
+  },
+  "uniprot": {
+   "provenance": [
+    {
+     "id": "HGNC:30910",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": "Q6PCB0"
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "2021 [@pmid:33559681]"
+  }
+ },
+ "length_model": {
+  "ancestry_overrides": {
+   "provenance": [
+    {
+     "note": "v4.1 exomes; ASJ del from genomes",
+     "source": "GeneFoundry/gnomad",
+     "tool": "gnomad_get_variant_frequencies"
+    }
+   ],
+   "value": {
+    "afr": {
+     "3": 0.00075
+    },
+    "asj": {
+     "1": 0.00117
+    },
+    "eas": {
+     "3": 7.2e-05
+    },
+    "nfe": {
+     "3": 0.00106
+    },
+    "sas": {
+     "3": 7.7e-05
+    }
+   }
+  },
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 2
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 2
+  },
+  "kind": {
+   "provenance": [
+    {
+     "note": "gnomAD 4.1.1 exomes",
+     "source": "GeneFoundry/gnomad",
+     "tool": "gnomad_get_variant_frequencies"
+    }
+   ],
+   "value": "categorical"
+  },
+  "pathogenic_rule": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "file": "04-loci/VWA1.md",
+     "section": "5. Length data",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "class": "frameshift_lof",
+    "observed_copies": [
+     1,
+     2,
+     3
+    ],
+    "when": "((copies-2)*10) % 3 != 0"
+   }
+  },
+  "weights": {
+   "provenance": [
+    {
+     "note": "gnomAD v4.1 exome AF of del (1 copy) and dup (3 copies)",
+     "source": "GeneFoundry/gnomad",
+     "tool": "gnomad_get_variant_frequencies"
+    }
+   ],
+   "value": {
+    "1": 4.2e-05,
+    "2": 0.998988,
+    "3": 0.00097
+   }
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "pmid:42003611"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "VWA1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "pmid:33559681",
+    "omim:619216",
+    "pmid:38467784",
+    "genereviews:NBK535148"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "TR32"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "1099767"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "frame_rule_classification",
+   "categorical_length_model",
+   "protein_consequence"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": 10
+  },
+  "pathogenic_motif_gene_orientation": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "AGCGGCGCGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "AGCGGCGCGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": [
+    {
+     "note": "2 copies; same in hg19 and hs1",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=1435798;end=1435818"
+    }
+   ],
+   "value": 2
+  },
+  "reference_motif_reference_orientation": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "reference_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "GGCGCGGAGC"
+   ]
+  },
+  "structure": {
+   "provenance": [
+    {
+     "file": "04-loci/VWA1.md",
+     "section": "3. Repeat structure",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": {
+    "body": "markov",
+    "prefix": [],
+    "suffix": []
+   }
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "note": "degenerate STR",
+     "source": "tralala brief principle 2"
+    }
+   ],
+   "value": {
+    "M": {
+     "M": 1.0
+    }
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "reference_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy"
+    }
+   ],
+   "value": {
+    "M": "GGCGCGGAGC"
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:33559681",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:39502942",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38168995",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "id": "short_read_wgs_exome",
+     "note": "10-bp indel; GC-driven low coverage; relaxed-QC reanalysis finds missed cases",
+     "src": "PMID:33559681; PMID:39502942"
+    },
+    {
+     "id": "stripy_expansionhunter",
+     "note": "EH-style genotyping (inferred)",
+     "src": "stripy.org/database/VWA1; doi 10.1002/humu.24382"
+    },
+    {
+     "id": "targeted_pcr_sanger_or_sizing",
+     "primers": "unverified",
+     "src": "inferred"
+    },
+    {
+     "id": "duplex_rt_pcr_immunoblot",
+     "src": "PMID:33559681"
+    },
+    {
+     "id": "long_reads_trgt",
+     "src": "PMID:38168995 (inferred trivial)"
+    }
+   ]
+  },
+  "benchmark_use": {
+   "provenance": [
+    {
+     "file": "04-loci/VWA1.md",
+     "section": "8. Calibration data",
+     "source": "tralala deep research"
+    }
+   ],
+   "value": "GC-driven coverage dropout case for the Illumina adapter"
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": "The reference allele contains 2 copies of the 10 bp motif. The 3 copy allele is the most common pathogenic allele when homozygous or in trans with another pathogenic VWA1 variant. The 1 copy allele also causes a frameshift and has been proposed as likely pathogenic.  Pathogenicity depends on reading frame rather than repeat size, so a simple pathogenic range does not apply for this locus [@pmid:33559681; @genereviews:NBK535148]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HMNR7_VWA1"
+   },
+   "value": [
+    "contraction"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 2,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 2,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 2,
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "HMNR7_VWA1",
+ "unmapped": {},
+ "unverified": [
+  "whether STRipy uses ExpansionHunter genotypes for this locus",
+  "STRipy population table (5,002 x2, 6 x3) panel source"
+ ]
+}

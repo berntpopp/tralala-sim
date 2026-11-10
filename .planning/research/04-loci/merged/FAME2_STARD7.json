@@ -1,0 +1,1350 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1038/s41467-019-12671-y",
+   "id": "pmid:31664034",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31664034",
+   "title": "Intronic ATTTC repeat expansions in STARD7 in familial adult myoclonic epilepsy linked to chromosome 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/pn-2023-003938",
+   "id": "pmid:39349043",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39349043",
+   "title": "Repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-025-02247-9",
+   "id": "pmid:41219789",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41219789",
+   "title": "Targeted nanopore long-read sequencing panel for the molecular diagnosis of intronic expansion in familial adult myoclonic epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-020-00855-0",
+   "id": "pmid:33040085",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33040085",
+   "title": "DNA analysis of benign adult familial myoclonic epilepsy reveals associations between the pathogenic TTTCA repeat insertion in SAMD12 and the nonpathogenic TTTTA repeat expansion in TNRC6A.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": "AAATG",
+   "path": "motifs.pathogenic_motif_reference_orientation",
+   "reason": "Same cyclic motif; AAATG is the rotation in phase with the reference AAAAT tract and with Corbett 2019's forward-strand notation.",
+   "values": [
+    {
+     "source": "STRchive pathogenic_motif_reference_orientation",
+     "value": "TGAAA"
+    },
+    {
+     "source": "STRchive locus_structure",
+     "value": "AAATG"
+    },
+    {
+     "source": "STRipy MotifPlusStrand",
+     "value": "AAATG"
+    }
+   ]
+  },
+  {
+   "chosen": "MONDO:0011930",
+   "path": "disease.mondo",
+   "reason": "ID is correct for FAME2; the MONDO definition is outdated (ADRA2B was the earlier candidate). Flag upstream.",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "MONDO:0011930"
+    },
+    {
+     "source": "MONDO definition text",
+     "value": "'caused by a mutation in the ADRA2B gene'"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "note": "11 reference units; structure in motifs.reference_structure",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr2;start=96862804;end=96862862"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 96862862,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    }
+   ],
+   "start0": 96862804
+  },
+  "hg38": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "note": "11 reference units; structure in motifs.reference_structure",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr2;start=96197066;end=96197124"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 96197124,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    }
+   ],
+   "start0": 96197066
+  },
+  "t2t": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "note": "11 reference units; structure in motifs.reference_structure",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr2;start=96703674;end=96703732"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 96703732,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    }
+   ],
+   "start0": 96703674
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "FAME2 is caused by an intronic ATTTC pentanucleotide repeat expansion in the first intron of STARD7. Corbett et al. identified ATTTT/ATTTC repeat expansions in the chromosome 2 FAME interval using WGS-based ExpansionHunter/exSTRa analysis and validated the STARD7 ATTTC expansion by repeat-primed PCR. The expansion segregated with FAME in 158 affected individuals from 22 pedigrees and was absent from tested controls; anticipation was observed in a large family, while STARD7 mRNA and protein abundance were not altered in available patient-derived fibroblasts, supporting a repeat-sequence mechanism rather than STARD7 loss of expression.",
+   "Disease_ID": "FAME2",
+   "Gene": "STARD7",
+   "Inheritance": "AD",
+   "Locus_ID": "FAME2_STARD7",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3.0,
+    "Function": 0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Strong",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:31664034",
+     "Evidence detail": "Twenty-two FAME2 pedigrees were investigated; 158 affected individuals tested positive for the intronic STARD7 ATTTC expansion by RP-PCR, including 137/137 affected individuals from 16 previously reported chromosome 2-linked families and 20/20 familial clinically similar cases.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-10-29"
+     ]
+    },
+    {
+     "Citation": "pmid:31664034",
+     "Evidence detail": "Long-read sequencing resolved expanded STARD7 repeat structures in affected individuals, including combined AAATG/AAAAT insertions of ~3.3\u20134.6 kb, and Family 1 showed anticipation with median onset decreasing from generation III (30 years) to IV (17 years) to V (12 years).",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-10-29"
+     ]
+    },
+    {
+     "Citation": "pmid:31664034",
+     "Evidence detail": "Short-read WGS analysis with ExpansionHunter and exSTRa identified ATTTT/ATTTC repeat expansions in the FAME2 interval in affected samples; all FAME2 carriers were significant exSTRa outliers at the FAME2-AAATG locus (p < 0.0001) compared with 69 unaffected WGS controls.",
+     "Evidence type": "Computational",
+     "Score": 0.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-10-29"
+     ]
+    },
+    {
+     "Citation": "pmid:31664034",
+     "Evidence detail": "RP-PCR showed the STARD7 ATTTC expansion segregated with FAME in 158/158 affected individuals across 22 families; 24 unaffected relatives were negative, and two expansion-positive individuals without a FAME diagnosis were from younger generations and considered likely presymptomatic.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-10-29"
+     ]
+    },
+    {
+     "Citation": "pmid:31664034",
+     "Evidence detail": "The ATTTC repeat was absent from WGS data for 69 controls and did not amplify in 28 unaffected unrelated control DNA samples; among family testing, 158 affected individuals were expansion-positive and no affected individuals were expansion-negative.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-10-29"
+     ]
+    }
+   ],
+   "publication_count": 1,
+   "publication_interval_years": null,
+   "references": [
+    "pmid:31664034"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0,
+    "Genetic Evidence": 12
+   },
+   "total_score": 12
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "Typical: 12-30; Range: 4-60 [@pmid:31664034]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 60.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 4.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "STARD7",
+     "note": "ClinGen snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": "No ClinGen validity record"
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "Familial adult myoclonic epilepsy 2"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "Finger, hand tremor with later-onset myoclonus and generalised tonic-clonic seizures [@pmid:39349043]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "FAME2"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "familial_adult_myoclonic_epilepsy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "Strong"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "18083"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "STARD7",
+     "note": "GenCC release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": "Limited (PanelApp Australia) for MONDO:0011930"
+  },
+  "hpo_summary": {
+   "provenance": [
+    {
+     "id": "STARD7",
+     "note": "HPO 2026-09-01",
+     "source": "GeneFoundry/hpo",
+     "tool": "hpo_get_phenotypes_for_gene"
+    }
+   ],
+   "value": "17 HPO annotations (OMIM:607876)"
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "HP:0000643 Blepharospasm",
+    "HP:0000726 Dementia",
+    "HP:0001249 Intellectual disability",
+    "HP:0001251 Ataxia",
+    "HP:0001312 Giant somatosensory evoked potentials",
+    "HP:0001326 EEG with irregular generalized spike and wave complexes",
+    "HP:0001336 Myoclonus",
+    "HP:0001337 Tremor",
+    "HP:0001340 Enhancement of the C-reflex",
+    "HP:0001351 Jerk-locked premyoclonus spikes",
+    "HP:0002069 Bilateral tonic-clonic seizure",
+    "HP:0002076 Migraine",
+    "HP:0002197 Generalized-onset seizure",
+    "HP:0002315 Headache",
+    "HP:0002353 EEG abnormality",
+    "HP:0002378 Hand tremor",
+    "HP:0007359 Focal-onset seizure",
+    "HP:0010852 EEG with photoparoxysmal response",
+    "HP:0100543 Cognitive impairment",
+    "HP:0100576 Amaurosis fugax"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "EPL203"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "GoF?"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "RNA toxicity theorized [@pmid:31664034; @pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "375031"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0011930",
+     "note": "MONDO release 2026-10-06",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "0011930"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "607876"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "86814"
+   ]
+  },
+  "panelapp": {
+   "provenance": [
+    {
+     "id": "STARD7",
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panels_for_genes"
+    }
+   ],
+   "value": "PanelApp UK Early onset or syndromic epilepsy amber; AU Mendeliome/Genetic Epilepsy red"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "This repeat expansion is typically found in individuals of European ancestry [@pmid:38876750]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 30.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 12.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "ATTTT_exp+N+ATTTC_exp",
+      "ref"
+     ],
+     "id": "fame2_canonical"
+    },
+    {
+     "alleles": [
+      "ATTTT_n",
+      "ref"
+     ],
+     "id": "benign_attt_var"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "Long-read structure of FAME2 alleles (only RP-PCR inference)",
+  "Linker [N] sequence",
+  "Benign ATTTT length distribution"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "STARD7"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:18063",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:18063"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "FAME2_STARD7"
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "Intron 1/7 of MANE (hg38 chr2:96195550-96208144)",
+     "source": "Ensembl REST"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "Intron 1"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+     "source": "Ensembl REST"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000337288",
+    "refseq": "NM_020151.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "novel"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "616712"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "2019 [@pmid:31664034]"
+  }
+ },
+ "length_model": {
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 558
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/STARD7"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 274
+  },
+  "pathogenic_rule": {
+   "provenance": [
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/STARD7"
+    }
+   ],
+   "value": {
+    "inheritance": "AD",
+    "min_units": 274,
+    "min_units_confidence": "n=2 probands; any ATTTC presence absent from controls",
+    "requires": "ATTTT segment expanded",
+    "segment": "ATTTC"
+   }
+  },
+  "unit_convention": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": "Motif-gated: pathogenic iff ATTTC present. 274-558 (n=2) is used only as a sampling envelope for the ATTTC segment; ATTTT segment 340-390. No validated lower bound exists."
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "pmid:41219789",
+    "pmid:33040085"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "STARD7"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "pmid:31664034",
+    "pmid:38467784",
+    "pmid:38876750",
+    "pmid:39349043"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "STARD7"
+   ]
+  },
+  "stripy_coordinates": {
+   "provenance": [
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/STARD7"
+    }
+   ],
+   "value": {
+    "hg19": "chr2:96862804-96862859",
+    "hg38": "chr2:96197066-96197121"
+   }
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "TR19329"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "STR_754470"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "286156"
+   ]
+  }
+ },
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "allele_class_level",
+   "ordered_segments",
+   "linker_segment (unknown [N])",
+   "strand_aware_segment_order",
+   "somatic_instability"
+  ],
+  "note": "Two ordered segments plus an unknown linker. Fits the segment grammar without a multi-state body, but sequence of [N] is unknown (gap)."
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    }
+   ],
+   "value": {
+    "classes": [
+     "ref: (ATTTT)~11 pure",
+     "benign: (ATTTT)n variable length, no ATTTC (PMID:31664034)",
+     "pathogenic: forward (+) strand (AAATG)n [N] (AAAAT)n inferred from unidirectional RP-PCR priming (PMID:31664034) => gene orientation (ATTTT)exp [N] (ATTTC)exp; ATTTC 274-558, ATTTT 340-390 in 2 probands (STRchive details)"
+    ],
+    "gene_strand": "-",
+    "orientation": "gene (5'->3' of transcript)",
+    "reference_orientation_note": "Minus-strand gene: in reference orientation the pathogenic AAATG block is 5' (lower coordinate), the endogenous AAAAT block 3'. [N] = unknown linker (PMID:31664034)."
+   }
+  },
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    {
+     "count": null,
+     "motif": "AAATG",
+     "type": "pathogenic_repeat"
+    },
+    {
+     "count": 11,
+     "motif": "AAAAT",
+     "type": "internal_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 5
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "TTTCA"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/STARD7"
+    },
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    }
+   ],
+   "reason": "Rotation of same class; AAATG is in phase with reference AAAAT.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FAME2_STARD7"
+    },
+    "value": [
+     "TGAAA"
+    ]
+   },
+   "value": [
+    "AAATG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": 11.6
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "AAAAT"
+   ]
+  },
+  "reference_structure": {
+   "provenance": [
+    {
+     "note": "58 bp, identical in all 3 builds",
+     "source": "UCSC sequence (all builds, +/-40 bp)"
+    }
+   ],
+   "value": {
+    "flanks": "Left flank (ref) is an Alu 3' end (`...GCACTCTAGCCTGGGCAACAAGAGCGAAACTCCGTCTC`), so the repeat is an Alu poly(A)-tail derivative (inferred). Count is phase dependent: 11 units in AAAAT phase, 10 full TTTTA in gene orientation.",
+    "gene_orientation": "TTTA (TTTTA)10 TTTT  [= (ATTTT)11 in the ATTTT phase used by Corbett 2019]",
+    "interruptions": "none (pure)",
+    "reference_orientation": "(AAAAT)11 AAA"
+   }
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "note": "(inferred)",
+     "source": "this work"
+    }
+   ],
+   "value": {
+    "note": "unfitted; derive from published per-segment counts (gap). Pathogenic class = ordered segments, each a self-transitioning state; split/embedded forms need inter-state edges.",
+    "probabilities": null,
+    "states": [
+     "AAAAT",
+     "AAATG"
+    ]
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "note": "reference orientation, AAAAT phase (gene ATTTT / ATTTC).",
+     "source": "this work"
+    },
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    "AAAAT",
+    "AAATG"
+   ]
+  },
+  "unknown_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "TTTTT",
+    "GTTTT",
+    "GGTTT",
+    "CGTTT",
+    "AGTTT",
+    "AGTTG",
+    "AGTTC",
+    "ATTGT",
+    "ATTCT",
+    "ATGTT"
+   ]
+  },
+  "unknown_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "AAAAA",
+    "AAAAC",
+    "AAACC",
+    "AAACG",
+    "AAACT",
+    "CAACT",
+    "GAACT",
+    "ACAAT",
+    "AGAAT",
+    "AACAT"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "id": "rp_pcr_5prime_ATTTC",
+     "src": "PMID:31664034"
+    },
+    {
+     "id": "rp_pcr_3prime_ATTTT",
+     "src": "PMID:31664034"
+    },
+    {
+     "id": "short_read_wgs",
+     "src": "PMID:31664034",
+     "tools": [
+      "ExpansionHunter",
+      "exSTRa"
+     ]
+    },
+    {
+     "id": "long_read_cas9_panel",
+     "src": "PMID:41219789"
+    }
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:31664034",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "src": "PMID:31664034",
+     "tool": "ExpansionHunter"
+    },
+    {
+     "src": "PMID:31664034",
+     "tool": "exSTRa"
+    }
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": "Disease caused by novel insertion of pathogenic motif (not found in any controls); size of pathogenic motif observed in two probands ranged from ~274-558 repeats, while the expanded reference motif ranged from 340-390 [@pmid:31664034]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME2_STARD7"
+   },
+   "value": [
+    "somatic_instability",
+    "motif_affects_instability",
+    "motif_affects_penetrance"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 11,
+   "motif": "AAAAT",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr2;start=96862804;end=96862862"
+  },
+  "hg38": {
+   "copies": 11,
+   "motif": "AAAAT",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr2;start=96197066;end=96197124"
+  },
+  "t2t": {
+   "copies": 11,
+   "motif": "AAAAT",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr2;start=96703674;end=96703732"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "FAME2_STARD7",
+ "unmapped": {},
+ "unverified": [
+  "STRchive 274-558 numbers are in the full text of PMID:31664034 (only abstract/partial full text read)",
+  "ClinVar repeat variants: GeneFoundry clinvar_search_variants timed out / internal error (3 attempts, 2026-11-10); not checked"
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "PRTS_ARX",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/PRTS_ARX.md",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:18060",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:18060"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000379044.5",
+    "refseq": "NM_139058.3"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references",
+     "id": "HGNC:18060",
+     "note": "via call_tool"
+    }
+   ]
+  },
+  {
+   "path": "identity.gene_strand",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "gene_strand",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "inferred",
+     "note": "Ala run found only in this strand's frame"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=25031646;end=25031682",
+     "note": "12 GCN codons, exact boundaries"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013529;end=25013565",
+     "note": "12 GCN codons, exact boundaries"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=24597766;end=24597802",
+     "note": "12 GCN codons, exact boundaries"
+    }
+   ]
+  },
+  {
+   "path": "motifs.ref_copies",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "note": "12 codons"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": {
+    "orientation": "gene (coding strand)",
+    "units": {
+     "GCA": "Ala",
+     "GCC": "Ala",
+     "GCG": "Ala",
+     "GCT": "Ala"
+    },
+    "reference_codons_hg38": "GCCGCCGCGGCAGCCGCGGCCGCGGCCGCCGCGGCC",
+    "composition_hg38": {
+     "GCC": 7,
+     "GCG": 4,
+     "GCA": 1
+    },
+    "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
+   },
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013529;end=25013565"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1427:0044",
+     "note": "GCN = GCA/GCT/GCC/GCG all observed"
+    }
+   ]
+  },
+  {
+   "path": "motifs.transitions",
+   "action": "add",
+   "value": {
+    "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
+    "counts": {
+     "GCA": {
+      "GCC": 1
+     },
+     "GCC": {
+      "GCC": 2,
+      "GCG": 4
+     },
+     "GCG": {
+      "GCA": 1,
+      "GCC": 3
+     }
+    }
+   },
+   "provenance": [
+    {
+     "source": "inferred",
+     "note": "computed from UCSC hg38 tract sequence"
+    }
+   ]
+  },
+  {
+   "path": "motifs.grammar",
+   "action": "add",
+   "value": {
+    "segments": [
+     {
+      "name": "left_flank",
+      "kind": "fixed"
+     },
+     {
+      "name": "polyA",
+      "kind": "variable_body",
+      "alphabet": "GCN codons",
+      "ref_units": 12
+     },
+     {
+      "name": "right_flank",
+      "kind": "fixed"
+     }
+    ],
+    "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
+   },
+   "provenance": [
+    {
+     "source": "inferred",
+     "note": "Same haplotype as EIEE1_ARX (pA1, 84 bp away). X-linked: hemizygous males. The recurrent mutation is a duplication of a fixed 24-bp reference window, so sample it as a catalog allele, not as Markov-grown codons."
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "name": "pA2 24-bp dup (12->20)",
+     "hgvs": "NM_139058.3:c.441_464dup (legacy c.428_451dup)",
+     "type": "in_frame_dup_of_ref_window",
+     "delta_units": 8,
+     "clinvar": "VCV000096455 (pathogenic, 2 stars)",
+     "provenance": [
+      {
+       "source": "GeneFoundry/clinvar",
+       "tool": "clinvar_search_variants",
+       "id": "VCV000096455"
+      },
+      {
+       "source": "STRchive",
+       "file": "data/STRchive-loci.json",
+       "field": "critria_curation",
+       "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      },
+      {
+       "source": "GeneFoundry/pubtator",
+       "tool": "pubtator_search_literature",
+       "id": "PMID:17331656"
+      }
+     ]
+    }
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/clinvar",
+     "tool": "clinvar_search_variants",
+     "id": "VCV000096455"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "critria_curation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_search_literature",
+     "id": "PMID:17331656"
+    }
+   ]
+  },
+  {
+   "path": "disease.protein_consequence",
+   "action": "add",
+   "value": {
+    "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
+    "frameshift": "not reported at this locus",
+    "transcript": "NM_139058.3"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references",
+     "id": "HGNC:18060"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": [
+    {
+     "mondo": "MONDO:0100062",
+     "moi": "XL",
+     "classification": "Definitive",
+     "panel": "Epilepsy GCEP",
+     "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+    },
+    {
+     "mondo": "MONDO:0100148",
+     "moi": "XL",
+     "classification": "Definitive",
+     "panel": "ID/Autism GCEP",
+     "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+    },
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": {
+    "MONDO:0010632 DEE1": "Strong (1 submitter)",
+    "MONDO:0010654 Partington syndrome": "Supportive (1)",
+    "MONDO:0100062 genetic DEE": "Definitive (2)",
+    "MONDO:0100148 XL complex NDD": "Definitive (2)",
+    "MONDO:0010317 XLID with/without seizures, ARX-related": "Moderate (1)"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "HGNC:18060",
+     "note": "release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "OMIM xref",
+     "note": "releases/2026-10-06"
+    }
+   ]
+  },
+  {
+   "path": "disease.orphanet",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease",
+     "id": "ORPHA:94083"
+    }
+   ]
+  },
+  {
+   "path": "disease.hpo_terms",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hpo",
+     "tool": "hpo_get_phenotypes_for_gene",
+     "id": "ARX",
+     "note": "hpo 2026-09-01; seed list not compared term by term"
+    }
+   ]
+  },
+  {
+   "path": "identity.panelapp",
+   "action": "add",
+   "value": {
+    "green_panels": 22
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panels_for_genes",
+     "id": "ARX",
+     "note": "min_confidence=green, uk+australia"
+    }
+   ]
+  },
+  {
+   "path": "length_model.benign_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ARX_2",
+     "note": "cross-check only"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ARX_2",
+     "note": "cross-check only"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": [
+    "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
+    "Sanger sequencing of the PCR product for exact codon count",
+    "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
+    "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
+   ],
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "notes.detection",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1423:0036"
+    },
+    {
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_search_literature",
+     "id": "PMID:39900460"
+    }
+   ]
+  },
+  {
+   "path": "notes.callers",
+   "action": "add",
+   "value": [
+    "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
+    "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
+   ],
+   "provenance": [
+    {
+     "source": "inferred",
+     "note": "per-locus catalog membership unverified"
+    }
+   ]
+  },
+  {
+   "path": "disease.inheritance",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "ARX",
+     "note": "XL"
+    },
+    {
+     "source": "STRipy",
+     "note": "X-linked recessive"
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "codon_alphabet",
+   "in_frame_dup_of_ref_window",
+   "sex_dependent_copy_number",
+   "multi_tract_locus",
+   "protein_consequence"
+  ],
+  "note": "Same haplotype as EIEE1_ARX (pA1, 84 bp away). X-linked: hemizygous males. The recurrent mutation is a duplication of a fixed 24-bp reference window, so sample it as a catalog allele, not as Markov-grown codons."
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 12,
+   "normal": true,
+   "codons": "GCCGCCGCGGCAGCCGCGGCCGCGGCCGCCGCGGCC"
+  },
+  "hg38": {
+   "copies": 12,
+   "normal": true,
+   "codons": "GCCGCCGCGGCAGCCGCGGCCGCGGCCGCCGCGGCC"
+  },
+  "t2t": {
+   "copies": 12,
+   "normal": true,
+   "codons": "GCCGCCGCGGCAGCCGCGGCCGCGGCCGCCGCGGCC"
+  }
+ },
+ "gaps": [
+  "Population length distribution not recorded"
+ ],
+ "unverified": [
+  "STRipy MRXARX cutoff >=23 on ARX_2 vs >=18 on ARX_1 looks swapped; not resolved"
+ ]
+}

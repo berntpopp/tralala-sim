@@ -1,0 +1,608 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "SCA3_ATXN3",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/SCA3_ATXN3.md",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:7106",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:7106"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000644486.2",
+    "refseq": "NM_004993.6"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene",
+     "id": "HGNC:7106",
+     "note": "mane_select field, via call_tool"
+    }
+   ]
+  },
+  {
+   "path": "identity.gene_strand",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "gene_strand",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC sequence",
+     "note": "CAG/CTG phase consistent with strand"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg19",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr14;start=92537354;end=92537396",
+     "note": "gene orientation: (CAG)2 CAA AAG CAG CAA (CAG)8"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg38",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr14;start=92071010;end=92071052",
+     "note": "gene orientation: (CAG)2 CAA AAG CAG CAA (CAG)8"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_t2t",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr14;start=86300519;end=86300603",
+     "note": "gene orientation: (CAG)2 CAA AAG CAG CAA (CAG)22"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": [
+    "CAG",
+    "CAA",
+    "AAG"
+   ],
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "interruption_gene_orientation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "motifs.grammar",
+   "action": "add",
+   "value": [
+    {
+     "segment": "prefix",
+     "literal": "CAGCAGCAAAAGCAGCAA"
+    },
+    {
+     "segment": "body",
+     "states": {
+      "CAG": "self-loop",
+      "CAA": "rare interruption (PMID 35245110)"
+     }
+    }
+   ],
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:molecular_genetics"
+    }
+   ]
+  },
+  {
+   "path": "motifs.interruption_gene_orientation",
+   "action": "override",
+   "value": [
+    "CAA",
+    "AAG"
+   ],
+   "reason": "AAG (Lys) is the interruption present in every reference build (STRchive notes say so too); CCT is absent from all three references",
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "interruption_gene_orientation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "motifs.interruption_reference_orientation",
+   "action": "override",
+   "value": [
+    "TTG",
+    "CTT"
+   ],
+   "reason": "reverse complement of AAG is CTT; AGG not found in any reference",
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "interruption_reference_orientation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "length_model.count_convention",
+   "action": "add",
+   "value": "Total triplets from the first CAG of the fixed (CAG)2 CAA AAG CAG CAA prefix to the last CAG (inferred; matches STRchive ref_copies 14). STRipy coordinates imply a 4-triplet shorter count",
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "UCSC sequence"
+    }
+   ]
+  },
+  {
+   "path": "length_model.benign_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "benign_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.benign_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "benign_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.intermediate_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "intermediate_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.intermediate_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "intermediate_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/ATXN3"
+    }
+   ]
+  },
+  {
+   "path": "length_model.categories",
+   "action": "add",
+   "value": {
+    "normal": [
+     11,
+     44
+    ],
+    "intermediate_incomplete_penetrance": [
+     45,
+     59
+    ],
+    "full_penetrance": [
+     60,
+     87
+    ]
+   },
+   "provenance": [
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "details",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "mondo",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "MONDO:0007182",
+     "query": "OMIM:109150"
+    }
+   ]
+  },
+  {
+   "path": "disease.orphanet",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "orphanet",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease",
+     "id": "ORPHA:98757"
+    }
+   ]
+  },
+  {
+   "path": "disease.inheritance",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "inheritance",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": null,
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "ATXN3",
+     "note": "no assertion in snapshot 2026-10-19 (not_found or 0 records)"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": {
+    "mondo": "MONDO:0007182",
+    "strongest": "Definitive",
+    "n_submitters": 3
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations",
+     "id": "HGNC:7106",
+     "release": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.protein_consequence",
+   "action": "add",
+   "value": "Q Q Q K Q Q Qn (AAG = Lys); hg38 13 Q + 1 K",
+   "provenance": [
+    {
+     "source": "UCSC sequence, codon reading (inferred)"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:molecular_genetics"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "id": "ref_hg38",
+     "alleles": [
+      "prefix (CAG)8",
+      "prefix (CAG)22"
+     ]
+    },
+    {
+     "id": "intermediate",
+     "alleles": [
+      "prefix (CAG)45",
+      "prefix (CAG)8"
+     ],
+     "note": "51 triplets"
+    },
+    {
+     "id": "full_penetrance",
+     "alleles": [
+      "prefix (CAG)66",
+      "prefix (CAG)17"
+     ],
+     "note": "72 triplets"
+    },
+    {
+     "id": "caa_in_expansion",
+     "alleles": [
+      "prefix (CAG)30 CAA (CAG)35",
+      "prefix (CAG)17"
+     ]
+    }
+   ],
+   "provenance": [
+    {
+     "source": "this work (synthetic benchmark alleles)",
+     "note": "lengths chosen from length_model.categories"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": "Conventional PCR; TP-PCR; Southern / long-range PCR; apparent homozygote needs TP-PCR (GeneReviews NBK1196:0035/0036). Long reads (PMID 40890629)",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "detection",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1196:diagnosis"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "length_model.pathogenic_max",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 87
+    },
+    {
+     "source": "GeneReviews table",
+     "value": 97
+    }
+   ],
+   "chosen": 87,
+   "reason": "GeneReviews table value not traced to a primary source; kept STRchive. Raise sampling ceiling to 97 if confirmed"
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 60
+    },
+    {
+     "source": "GeneReviews",
+     "value": "~60"
+    },
+    {
+     "source": "STRipy",
+     "value": 56
+    }
+   ],
+   "chosen": 60,
+   "reason": "two sources agree"
+  },
+  {
+   "path": "coordinates.hg38",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "92071010-92071052"
+    },
+    {
+     "source": "STRipy",
+     "value": "92071010-92071040"
+    }
+   ],
+   "chosen": "92071010-92071052",
+   "reason": "STRipy drops the 5' (CAG)2 CAA AAG prefix (gene orientation)"
+  }
+ ],
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "segment_grammar",
+   "protein_consequence",
+   "somatic_mosaicism"
+  ]
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 14,
+   "structure": "(CAG)2 CAA AAG CAG CAA (CAG)8",
+   "normal": true
+  },
+  "hg38": {
+   "copies": 14,
+   "structure": "(CAG)2 CAA AAG CAG CAA (CAG)8",
+   "normal": true
+  },
+  "t2t": {
+   "copies": 28,
+   "structure": "(CAG)2 CAA AAG CAG CAA (CAG)22",
+   "normal": true
+  }
+ },
+ "gaps": [
+  "ClinVar repeat records (tool failed)",
+  "Caller catalogs not checked",
+  "Frequency of CAA in expanded alleles",
+  "ExpansionHunter/TRGT/LongTR catalog definitions for this locus were not checked"
+ ],
+ "unverified": [
+  "GeneReviews table upper bound ~97 vs STRchive 87",
+  "ClinGen: ATXN3 not in GeneFoundry snapshot",
+  "Whether STRipy coordinates are 0- or 1-based (values match my 0-based tracts at 6 of 9 loci)"
+ ]
+}

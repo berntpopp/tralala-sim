@@ -1,0 +1,740 @@
+{
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "HMNR7_VWA1",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/VWA1.md",
+  "coordinate_convention": {
+    "overlay": "0-based half-open",
+    "note": "Deep file gives 1-based closed coordinates converted from STRchive (start0+1), checked against ClinVar VCF anchors; seed values confirmed unchanged."
+  },
+  "fields": [
+    {
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:30910",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:30910"
+        }
+      ]
+    },
+    {
+      "path": "identity.ensembl_gene",
+      "action": "add",
+      "value": "ENSG00000179403",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:30910"
+        }
+      ]
+    },
+    {
+      "path": "identity.entrez_gene",
+      "action": "add",
+      "value": "64856",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:30910"
+        }
+      ]
+    },
+    {
+      "path": "identity.uniprot",
+      "action": "add",
+      "value": "Q6PCB0",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:30910"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000476993.2",
+        "refseq": "NM_022834.5"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:30910"
+        },
+        {
+          "source": "Ensembl REST",
+          "note": "3 exons; exon 1 = 1435690-1435821; CDS 1435749-1439787; 445 aa"
+        }
+      ]
+    },
+    {
+      "path": "identity.cdna_span",
+      "action": "add",
+      "value": "c.51_70",
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "from CDS start 1435749; c.51 = g.1435799 GRCh38 1-based"
+        }
+      ]
+    },
+    {
+      "path": "identity.location_in_gene",
+      "action": "confirm",
+      "note": "repeat ends 3 bp before exon-1 donor (...GGAGC|GCG|GTGAGT)",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "location_in_gene",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "Ensembl REST"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "stop_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=1435798;end=1435818",
+          "note": "GGCGCGGAGC x2"
+        },
+        {
+          "source": "ClinVar/STRipy",
+          "note": "ClinVar VCF anchor 1-1435798 (base before repeat)"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg19",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "stop_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr1;start=1371178;end=1371198",
+          "note": "GGCGCGGAGC x2"
+        },
+        {
+          "source": "ClinVar/STRipy",
+          "note": "ClinVar GRCh37 anchor 1371178"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "stop_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=870158;end=870178",
+          "note": "GGCGCGGAGC x2"
+        },
+        {
+          "source": "ClinVar/STRipy",
+          "note": "STRipy hs1 870158"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.flanks",
+      "action": "add",
+      "value": {
+        "orientation": "reference",
+        "anchor_left": "CGGCCTGGCCCTGAGCTTGCGGCTGGCGCT",
+        "anchor_right": "GCGGTGAGTGCGGCGGGCGGCCGGGCCGGG",
+        "identical_across_builds": true,
+        "partial_motif_context": "upstream ...GGCGCT and downstream GCGG partial copy; anchor outside (inferred)"
+      },
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/VWA1.md",
+          "section": "2. Coordinates"
+        }
+      ]
+    },
+    {
+      "path": "motifs.reference_motif_reference_orientation",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "reference_motif_reference_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRipy"
+        }
+      ]
+    },
+    {
+      "path": "motifs.pathogenic_motif_gene_orientation",
+      "action": "confirm",
+      "note": "AGCGGCGCGG is a rotation of GGCGCGGAGC; same repeat, different phase",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_motif_gene_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.ref_copies",
+      "action": "add",
+      "value": 2,
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=1435798;end=1435818",
+          "note": "2 copies; same in hg19 and hs1"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "M": "GGCGCGGAGC"
+      },
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "reference_motif_reference_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "STRipy"
+        }
+      ]
+    },
+    {
+      "path": "motifs.structure",
+      "action": "add",
+      "value": {
+        "prefix": [],
+        "body": "markov",
+        "suffix": []
+      },
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/VWA1.md",
+          "section": "3. Repeat structure"
+        }
+      ]
+    },
+    {
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "M": {
+          "M": 1.0
+        }
+      },
+      "provenance": [
+        {
+          "source": "tralala brief principle 2",
+          "note": "degenerate STR"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "GeneFoundry/gnomad",
+          "tool": "gnomad_get_variant_frequencies",
+          "note": "gnomAD 4.1.1 exomes"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "1": 4.2e-05,
+        "2": 0.998988,
+        "3": 0.00097
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gnomad",
+          "tool": "gnomad_get_variant_frequencies",
+          "note": "gnomAD v4.1 exome AF of del (1 copy) and dup (3 copies)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.ancestry_overrides",
+      "action": "add",
+      "value": {
+        "nfe": {
+          "3": 0.00106
+        },
+        "afr": {
+          "3": 0.00075
+        },
+        "eas": {
+          "3": 7.2e-05
+        },
+        "sas": {
+          "3": 7.7e-05
+        },
+        "asj": {
+          "1": 0.00117
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gnomad",
+          "tool": "gnomad_get_variant_frequencies",
+          "note": "v4.1 exomes; ASJ del from genomes"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_rule",
+      "action": "add",
+      "value": {
+        "class": "frameshift_lof",
+        "when": "((copies-2)*10) % 3 != 0",
+        "observed_copies": [
+          1,
+          2,
+          3
+        ]
+      },
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/VWA1.md",
+          "section": "5. Length data"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0030977",
+          "note": "query OMIM:619216"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen_validity",
+      "action": "add",
+      "value": null,
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "VWA1",
+          "note": "not_found"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc_validity",
+      "action": "add",
+      "value": {
+        "strongest": "Strong",
+        "submitters": [
+          "Labcorp",
+          "PanelApp Australia"
+        ],
+        "orphanet_extra": {
+          "mondo": "MONDO:0013947",
+          "disease": "HMNR5",
+          "classification": "Supportive"
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:30910"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "confirm",
+      "note": "homozygous or compound heterozygous with another VWA1 variant",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "inheritance",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        }
+      ]
+    },
+    {
+      "path": "disease.mechanism",
+      "action": "confirm",
+      "note": "frameshift -> partial NMD, no detectable protein; zebrafish model",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "mechanism",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        }
+      ]
+    },
+    {
+      "path": "disease.founder",
+      "action": "add",
+      "value": "shared 220 kb haplotype; dup arose >7,000 years ago",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        }
+      ]
+    },
+    {
+      "path": "disease.carrier_frequency",
+      "action": "add",
+      "value": "~1/441 UK and Western Europe",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:39502942"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "c.62_71dup",
+          "copies": 3,
+          "hgvs_p": "p.(Gly25Argfs*74)",
+          "rsid": "rs749383814",
+          "vcf_grch38": "1-1435798-T-TGGCGCGGAGC",
+          "clinvar": "VCV000830327",
+          "class": "likely_pathogenic",
+          "stars": 2,
+          "note": "founder; P in literature"
+        },
+        {
+          "id": "c.62_71del",
+          "copies": 1,
+          "hgvs_p": "p.(Gly21fs)",
+          "rsid": "rs749383814",
+          "vcf_grch38": "1-1435798-TGGCGCGGAGC-T",
+          "clinvar": "VCV000830324",
+          "class": "pathogenic",
+          "stars": 2
+        },
+        {
+          "id": "4_copies",
+          "copies": 4,
+          "hgvs": "c.52_71dup (hypothetical)",
+          "class": "expected LoF (inferred)",
+          "observed": false
+        },
+        {
+          "id": "5_copies",
+          "copies": 5,
+          "class": "in-frame, unknown (inferred)",
+          "observed": false
+        }
+      ],
+      "note": "HGVS 3' shifting moves dup/del to c.62_71 because the base after the array continues the motif",
+      "provenance": [
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_get_variant",
+          "id": "VCV000830327",
+          "note": "release 2026-10-19"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_get_variant",
+          "id": "VCV000830324"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39502942"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "c.62_71dup": "p.(Gly25Argfs*74)",
+        "c.62_71del": "p.(Gly21fs)",
+        "effect": "partial NMD, no detectable protein (LoF)"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_get_variant",
+          "id": "VCV000830327"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        {
+          "id": "short_read_wgs_exome",
+          "note": "10-bp indel; GC-driven low coverage; relaxed-QC reanalysis finds missed cases",
+          "src": "PMID:33559681; PMID:39502942"
+        },
+        {
+          "id": "stripy_expansionhunter",
+          "note": "EH-style genotyping (inferred)",
+          "src": "stripy.org/database/VWA1; doi 10.1002/humu.24382"
+        },
+        {
+          "id": "targeted_pcr_sanger_or_sizing",
+          "primers": "unverified",
+          "src": "inferred"
+        },
+        {
+          "id": "duplex_rt_pcr_immunoblot",
+          "src": "PMID:33559681"
+        },
+        {
+          "id": "long_reads_trgt",
+          "src": "PMID:38168995 (inferred trivial)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:33559681"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39502942"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:38168995"
+        }
+      ]
+    },
+    {
+      "path": "notes.benchmark_use",
+      "action": "add",
+      "value": "GC-driven coverage dropout case for the Illumina adapter",
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/VWA1.md",
+          "section": "8. Calibration data"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRipy",
+          "value": 3
+        },
+        {
+          "source": "STRchive",
+          "value": null,
+          "note": "frame-dependent, no range"
+        }
+      ],
+      "chosen": "frame rule",
+      "reason": "STRipy >=3 would wrongly call the 1-copy allele benign"
+    },
+    {
+      "path": "disease.variant_catalog.c.62_71del.class",
+      "values": [
+        {
+          "source": "ClinVar VCV000830324",
+          "value": "Pathogenic"
+        },
+        {
+          "source": "STRchive",
+          "value": "proposed likely pathogenic"
+        }
+      ],
+      "chosen": "pathogenic",
+      "reason": "ClinVar 2-star"
+    },
+    {
+      "path": "disease.validity",
+      "values": [
+        {
+          "source": "GenCC",
+          "value": "Strong"
+        },
+        {
+          "source": "STRchive evidence",
+          "value": "Definitive"
+        },
+        {
+          "source": "ClinGen",
+          "value": "not curated"
+        }
+      ],
+      "chosen": "record all",
+      "reason": "no conflict to resolve for simulation"
+    }
+  ],
+  "model": {
+    "class": "pure_str",
+    "engine_features": [
+      "frame_rule_classification",
+      "categorical_length_model",
+      "protein_consequence"
+    ]
+  },
+  "reference_alleles": {
+    "hg19": {
+      "copies": 2,
+      "normal": true
+    },
+    "hg38": {
+      "copies": 2,
+      "normal": true
+    },
+    "t2t": {
+      "copies": 2,
+      "normal": true
+    }
+  },
+  "gaps": [
+    "no PCR primers or targeted assay retrieved",
+    "4- and 5-copy alleles not observed; consequence inferred",
+    "gnomAD indel calls may undercount in low-coverage GC samples (inferred); STRipy panel source not confirmed",
+    "HMNR5 (MONDO:0013947) Orphanet assignment not investigated"
+  ],
+  "unverified": [
+    "whether STRipy uses ExpansionHunter genotypes for this locus",
+    "STRipy population table (5,002 x2, 6 x3) panel source"
+  ],
+  "unmapped": []
+}

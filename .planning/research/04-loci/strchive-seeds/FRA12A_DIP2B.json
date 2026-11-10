@@ -1,0 +1,875 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1111/j.1399-0004.1986.tb00555.x",
+   "id": "pmid:3742859",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/3742859",
+   "title": "A family with craniofrontonasal dysplasia, and fragile site 12q13 segregating independently.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.1985.tb00374.x",
+   "id": "pmid:4042396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/4042396",
+   "title": "Heritable fragility at 11q13 and 12q13.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:136630",
+   "link": "https://omim.org/entry/136630"
+  },
+  {
+   "doi": "10.1038/s41467-023-38782-1",
+   "id": "pmid:37248219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37248219",
+   "title": "Direct haplotype-resolved 5-base HiFi sequencing for genome-wide profiling of hypermethylation outliers in a rare disease cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/510800",
+   "id": "pmid:17236128",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17236128",
+   "title": "CGG-repeat expansion in the DIP2B gene is associated with the fragile site FRA12A on chromosome 12q13.1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30101",
+   "id": "pmid:39854091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39854091",
+   "title": "Disco-Interacting Protein 2 Homolog B CGG Repeat Expansion in Siblings with Neurodevelopmental Disability and Progressive Movement Disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcab207",
+   "id": "pmid:34622207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34622207",
+   "title": "Genome sequencing identifies rare tandem repeat expansions and copy number variants in Lennox-Gastaut syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2024.105027",
+   "id": "pmid:38418263",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38418263",
+   "title": "Genome-wide enhancer-associated tandem repeats are expanded in cardiomyopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70373",
+   "id": "pmid:42205056",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42205056",
+   "title": "No Evidence for an Association Between DIP2B Repeat Expansion and Neurological Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "url:https://strchive.org/critria/FRA12A_DIP2B",
+   "link": "https://strchive.org",
+   "title": "STRchive",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200064",
+   "id": "pmid:37090938",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37090938",
+   "title": "Transcriptome and Genome Analysis Uncovers a",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 50898807,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    }
+   ],
+   "start0": 50898784
+  },
+  "hg38": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 50505024,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    }
+   ],
+   "start0": 50505001
+  },
+  "t2t": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 50468118,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    }
+   ],
+   "start0": 50468095
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Macayla Weiner, Harriet Dashnow",
+   "Curator": "Gabriel Zinser",
+   "Date": "05/20/2026",
+   "Description": "FRA12A is a rare, folate-sensitive chromosomal fragile site on chromosome 12 associated with intellectual developmental disorder, FRA12A type. The DIP2B CGG repeat expansion causes this folate-sensitive site and is associated with a broad phenotypic range, including intellectual disability, ataxia/movement disorder, and epilepsy; cardiovascular associations have also been reported but were not scored and are noted for completeness. For this curation, the neurodevelopmental and neurologic presentations (intellectual disability, ataxia/movement disorder, and epilepsy) were lumped as a single phenotypic spectrum, which supports the current score. If these phenotypes are treated as distinct entities, the evidence strength and resulting score may differ. Patients across multiple independent families and cohorts provide inheritance and functional support. Mechanistically, repeat expansions are associated with promoter hypermethylation, altered regulatory activity, and changes in DIP2B expression. Case-control studies report enrichment of DIP2B expansions in ataxia cohorts (OR = 2.8) and cardiovascular disease populations (OR = 2.7), and computational analyses support biological relevance through conservation and a predicted interaction with the DMAP1 methylation complex.",
+   "Disease_ID": "FRA12A",
+   "Gene": "DIP2B",
+   "Inheritance": "AD",
+   "Locus_ID": "FRA12A_DIP2B",
+   "Manual_evidence_level": "Disputed",
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0.5,
+    "Function": 0.5,
+    "Functional Alteration": 0.5,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 3.0
+   },
+   "classification": "Disputed",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:37248219; pmid:42205056",
+     "Evidence detail": "Repeat expansion associated with loss of regulatory activity, and predicted allelic silencing. Expanded CGG repeat associated with reduced DIP2B expression. Unmethylated expansion associated with overexpression. Hypermethylation has been detected in expanded alleles [@pmid:37248219], however another correlation analysis of long-read genomes shows no strong association between DIP2B CGG repeat length and promoter hypermethylation [@pmid:42205056].",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-05-29",
+      "2026-05-28"
+     ]
+    },
+    {
+     "Citation": "pmid:38418263; pmid:17236128",
+     "Evidence detail": "Patient cells show hypermethylation and reduced gene expression in cardiac tissue. A lower score is given for this evidence as the phenotype is not clearly related to the primary neurological phenotype.",
+     "Evidence type": "Patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2024-03-01",
+      "2007-02-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:39854091; pmid:17236128; pmid:34622207;",
+     "Evidence detail": "PMID 39854091: Two male siblings with a DIP2B CGG repeat expansion presented with neurodevelopmental disability, dysmorphic traits, and a severe progressive movement disorder (chorea, dystonia, and ataxia). Inheritance and functional evidence are provided for this family; 5 additional independent ataxia probands were identified in a replication cohort with no prior genetic diagnosis, with DIP2B alleles varying from 65 to 102 CGG repeats. PMID 17236128 associates the DIP2B CGG repeat expansion with fragile site FRA12A and intellectual disability; two families are described, both with inheritance and functional evidence. In PMID 34622207, one proband with Lennox-Gastaut syndrome (seizures and intellectual disability) had a DIP2B expansion and supporting functional evidence.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-03-01",
+      "2007-02-01",
+      "2021-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:42205056",
+     "Evidence detail": "In a cohort of 14 individuals with DIP2B CGG expansions ranging from 90 to 677 repeats, no common phenotypic pattern was identified. Individuals with long expansions included healthy individuals with 152 and 616 repeats, and an individual with breast carcinoma with 677 repeats. Other reported phenotypes included neurological and non-neurological presentations such as rod-cone dystrophy, heterogeneous neurological disorders, cerebellar ataxia, epilepsy/epileptic encephalopathy, ALS, FTD, Parkinson's disease, developmental delay, and metabolic disease. The presence of highly expanded alleles in unaffected and phenotypically diverse individuals is evidence against a consistent relationship between allele size and phenotype.",
+     "Evidence type": "Allele",
+     "Score": 0.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2026-05-28"
+     ]
+    },
+    {
+     "Citation": "pmid:17236128",
+     "Evidence detail": "Comparative conservation and predicted domain structure support biological relevance. Protein structure suggests involvement in methylation/transcriptional regulation pathways. DIP2B is predicted to interact with the DMAP1 methylation complex.",
+     "Evidence type": "Computational",
+     "Score": 0.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2007-02-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39854091; pmid:38418263",
+     "Evidence detail": "In 39854091: moderate statistical power limited by the small number of affected cases (5/788), bias may be introduced by the use of aggregate gnomAD population controls rather than closely matched controls, and borderline statistical significance demonstrating enrichment of large DIP2B CGG repeats in the ataxia cohort compared to controls (OR = 2.8, P = 0.04). In 38418263: Moderate-quality association evidence: cardiovascular disease enrichment among DIP2B expansion carriers (OR = 2.7, p = 1.6 \u00d7 10\u207b\u00b2), but controls are aggregate disease cohorts. This phenotype is not clearly related to the primary neurological phenotype so is not scored.",
+     "Evidence type": "Case-control data",
+     "Score": 3.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-03-01",
+      "2024-03-01"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 19.32,
+   "references": [
+    "pmid:39854091",
+    "pmid:17236128",
+    "pmid:34622207",
+    "pmid:42205056",
+    "pmid:38418263",
+    "pmid:37248219"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.0,
+    "Genetic Evidence": 9.5
+   },
+   "total_score": 10.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Typical: 0-1 (small sample size) [@pmid:3742859]. Range: 0-3 [@pmid:4042396]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 3.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Intellectual developmental disorder, FRA12A type"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "FRA12A is a rare, folate-sensitive chromosomal fragile site on chromosome 12 associated with intellectual developmental disorder, FRA12A type. Impaired intellectual development with or without other anomalies has been described in patients with over 40% of cells expressing FRA12A [@omim:136630]. The DIP2B CGG repeat expansion causes this folate-sensitive site and is associated with a broad phenotypic range, including intellectual disability, ataxia/movement disorder, and epilepsy [@pmid:39854091; @pmid:17236128; @pmid:34622207]; cardiovascular associations have also been reported [@pmid:38418263]. However, this locus-disease association is disputed: a cohort of 14 individuals with DIP2B CGG expansions of 90-677 repeats found no consistent phenotype, including unaffected individuals with expansions as large as 616 repeats, arguing against a reliable genotype-phenotype relationship [@pmid:42205056]. See the criTRia curation for full evidence details [@url:https://strchive.org/critria/FRA12A_DIP2B]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "FRA12A"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "Disputed"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "HP:0000708 Atypical behavior",
+    "HP:0000962 Hyperkeratosis",
+    "HP:0001019 Erythroderma",
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0001263 Global developmental delay",
+    "HP:0002783 Recurrent lower respiratory tract infections"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "INT482"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Hypermethylation leading to decreased expression, although unmethylated expansion leads to increased expression [@omim:136630; @pmid:37248219]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "369613"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "0007634"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "136630"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Appears to occur in those of European ancestry/ethnicity [@omim:136630]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "DIP2B"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "FRA12A_DIP2B"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "5' UTR"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "611379"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "2007 [@pmid:17236128]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 23
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 6
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 206
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 139
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 306
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 273
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "pmid:37090938"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "DIP2B"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "pmid:3742859",
+    "pmid:4042396",
+    "omim:136630",
+    "pmid:37248219",
+    "pmid:17236128",
+    "pmid:39854091",
+    "pmid:34622207",
+    "pmid:38418263",
+    "pmid:42205056",
+    "url:https://strchive.org/critria/FRA12A_DIP2B"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "DIP2B"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "TR116656"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "Expansion_FRA12A_MR/DIP2B"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "5075695"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": 7.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": [
+    "CGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Repeat ranges reflect affected and unaffected individuals from a cohort study of 70 controls (6-23 repeats), unaffected carriers representing the intermediate alleles (139-206), and affected individuals (273-306) [@pmid:17236128]. It has been hypothesized that unmethylated expansions may correspond to movement-related phenotypes (chorea, dystonia, and ataxia) [@pmid:39854091].  An unaffected European individual carried a mosaic 200-1200 CCG expansion without hypermethylation [@pmid:42686677]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+   },
+   "value": "Short-read sequencing can underestimate expansion size. RP-PCR and Southern blotting detect expansions [@pmid:17236128], while long-read sequencing has been reported to accurately size them [@pmid:39854091]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "FRA12A_DIP2B",
+ "unmapped": {}
+}

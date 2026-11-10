@@ -1,0 +1,5078 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1038/sj.ejhg.5200656",
+   "id": "pmid:11436124",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11436124",
+   "title": "Multiple founder effects in spinal and bulbar muscular atrophy (SBMA, Kennedy disease) around the world.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000158617.41819.f3",
+   "id": "pmid:15851746",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15851746",
+   "title": "A family with early-onset and rapidly progressive X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.17161/2tmg0f25",
+   "id": "doi:10.17161/2tmg0f25",
+   "link": "https://doi.org/g8wt7z",
+   "title": "A Case of Very Late Onset Spinobulbar Muscular Atrophy with Normal Creatine Kinase",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/nrg.2017.115",
+   "id": "pmid:29398703",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29398703",
+   "title": "Tandem repeats mediating genetic plasticity in health and disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11604-022-01343-5",
+   "id": "pmid:36169768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36169768",
+   "title": "Clinical and neuroimaging review of triplet repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.pneurobio.2012.05.007",
+   "id": "pmid:22609045",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22609045",
+   "title": "Pathogenesis and therapy of spinal and bulbar muscular atrophy (SBMA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1333",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1333",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.07.015",
+   "id": "pmid:24041967",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24041967",
+   "title": "Sequencing analysis of the spinal bulbar muscular atrophy CAG expansion reveals absence of repeat interruptions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad050",
+   "id": "pmid:36797998",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36797998",
+   "title": "Unexpected frequency of the pathogenic AR CAG repeat expansion in the general population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10398229",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10398229",
+   "title": "CAG repeat contraction in the androgen receptor gene in three brothers with mental retardation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2021.11.007",
+   "id": "pmid:34922802",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34922802",
+   "title": "Kennedy disease in two sisters with biallelic CAG expansions of the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/17482960802445086",
+   "id": "pmid:20184516",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20184516",
+   "title": "Phenotypic differences in a large family with Kennedy's disease from the Middle Black Sea region of Turkey.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/genes14081634",
+   "id": "pmid:37628685",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37628685",
+   "title": "Advancing Epidemiology and Genetic Approaches for the Treatment of Spinal and Bulbar Muscular Atrophy: Focus on Prevalence in the Indigenous Population of Western Canada.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "orphanet:481",
+   "link": "https://www.orpha.net/en/disease/detail/481",
+   "title": "V\u00e9rification de la connexion...",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1111/imj.16205",
+   "id": "pmid:37578398",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37578398",
+   "title": "Clinical spectrum, biochemical profile and disease progression of Kennedy disease in an Indian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/352077a0",
+   "id": "pmid:2062380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/2062380",
+   "title": "Androgen receptor gene mutations in X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.8.1324",
+   "id": "pmid:15313856",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15313856",
+   "title": "Bulbospinal muscular atrophy: Kennedy's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0010735",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010735",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1111/febs.70708",
+   "id": "pmid:42663068",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42663068",
+   "title": "SANS ankyrin repeats mediate non-classical nuclear import and dictate distinct pathogenic mechanisms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/jaa.s614763",
+   "id": "pmid:42549226",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42549226",
+   "title": "Circulating TFH2 Cell Expansion and GZMK",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-026-14032-4",
+   "id": "pmid:42538437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42538437",
+   "title": "Estimating the minimal clinically important difference of functional outcomes in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-26-0689",
+   "id": "pmid:42485097",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42485097",
+   "title": "A phase I dose-escalation/expansion study of fractionated-dose and multiple cycle anti-PSMA-targeted alpha emitter 225Ac-J591 in patients with prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21037/tau-2026-0182",
+   "id": "pmid:42436779",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42436779",
+   "title": "Effect of androgen receptor polymorphism on hypogonadism severity and efficacy of testosterone replacement therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.celrep.2026.117672",
+   "id": "pmid:42412610",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42412610",
+   "title": "Striatal neuron dysfunction in C9ORF72-FTD/ALS is driven by AIS and potassium channel dysregulation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.31083/fbl47325",
+   "id": "pmid:42411473",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42411473",
+   "title": "Icariin Attenuates Neuroinflammation and Dopaminergic Degeneration in a Rodent Model of Parkinson's Disease by Promoting the Expansion of Regulatory T Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.06.12.26354932",
+   "id": "pmid:42396269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42396269",
+   "title": "Repeat expansions in Parkinson's disease and parkinsonism across ancestries: insights from a global genetic cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21203/rs.3.rs-9372889/v1",
+   "id": "pmid:42239750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42239750",
+   "title": "A Novel Patient-Derived Xenograft Model of Inflammatory Breast Cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/andr.70250",
+   "id": "pmid:42138244",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42138244",
+   "title": "Limited Clinical Impact of Androgen Receptor Repeat Length (CAG and GGC) in Klinefelter Syndrome: A Multivariable Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12659/ajcr.951080",
+   "id": "pmid:42070078",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42070078",
+   "title": "Progressive Proximal Muscle Weakness Due to a 51 CAG Repeat Expansion in Exon 1 of the Androgen Receptor Gene: A Case Report of Kennedy Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-026-09052-x",
+   "id": "pmid:42067676",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42067676",
+   "title": "Reliability and construct validity of the Italian version of AMAT scale in SBMA subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jare.2026.01.051",
+   "id": "pmid:41564929",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41564929",
+   "title": "The alternative androgen receptor isoform A mitigates toxicity of polyglutamine-elongated mutant androgen receptor in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2025.102802",
+   "id": "pmid:41552385",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41552385",
+   "title": "An acyclic nucleic acid-modified siRNA targeting CAG expansions for polyglutamine disease treatment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13605-z",
+   "id": "pmid:41513898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41513898",
+   "title": "Heterogeneous phenotype and cardiovascular comorbidities in Swedish patients with spinobulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-025-04501-0",
+   "id": "pmid:41361869",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41361869",
+   "title": "Correlation between inflammatory burden index and hemorrhage expansion among large-artery atherosclerosis acute ischemic stroke with hemorrhagic transformation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/wrr.70114",
+   "id": "pmid:41246945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41246945",
+   "title": "Combinatorial Efficacy of Apigenin-Resveratrol Collagen Bio-Matrix for Wound Repair and Regeneration in Abnormal Lipid Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurot.2025.e00732",
+   "id": "pmid:40912964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40912964",
+   "title": "PROTACs therapeutically target the polyglutamine androgen receptor in spinal and bulbar muscular atrophy models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.animal.2025.101573",
+   "id": "pmid:40614362",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40614362",
+   "title": "Pigs exposed to nitrogen, argon or carbon dioxide filled high-expansion foam: behavioural responses, stun process and blood lactate concentration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200272",
+   "id": "pmid:40585427",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40585427",
+   "title": "Reanalysis of Next-Generation Sequencing Data to Detect Tandem Repeat Expansions in 1,106 Czech Probands With Neurologic Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1567292",
+   "id": "pmid:40488202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488202",
+   "title": "Feasibility of repetitive transcranial magnetic stimulation on non-motor symptoms of spinocerebellar ataxia type 3: a secondary analysis of a randomized clinical trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-025-05089-9",
+   "id": "pmid:40450087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40450087",
+   "title": "Accurate Quantification of Mutant and Wild-Type polyQ Proteins Using Simple Western Capillary Immunoassays.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pro.70154",
+   "id": "pmid:40371721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40371721",
+   "title": "Polyglutamine expansion induced dynamic misfolding of androgen receptor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddaf074",
+   "id": "pmid:40366765",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40366765",
+   "title": "Neuromuscular junction transcriptome analysis of spinal and bulbar muscular atrophy mice implicates sarcomere gene expression and calcium flux dysregulation in disease pathogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12122/j.issn.1673-4254.2025.02.01",
+   "id": "pmid:40031964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40031964",
+   "title": "GGN repeat length of the androgen receptor gene is associated with antral follicle count in Chinese women undergoing controlled ovarian stimulation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103649",
+   "id": "pmid:39755011",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39755011",
+   "title": "Generation of an induced pluripotent stem cell line from a Kennedy Disease patient with AR mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2024.103638",
+   "id": "pmid:39729861",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39729861",
+   "title": "Generation of an induced pluripotent stem cell (iPSC) line (INNDSUi007-A) from a patient with Kennedy disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00266-024-04610-0",
+   "id": "pmid:39694906",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39694906",
+   "title": "Enhancing Aesthetics in Bilateral DIEP Flap Breast Reconstruction: the Role of Tissue Pre-Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40618-024-02502-3",
+   "id": "pmid:39570490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39570490",
+   "title": "Androgen receptor CAG repeat polymorphism might be a possible cause of familial constitutional delay of growth and puberty.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jgc4.1964",
+   "id": "pmid:39189540",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39189540",
+   "title": "Expanded carrier screening for inherited genetic disease using exome and genome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/cpj.0000000000200213",
+   "id": "pmid:39140081",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39140081",
+   "title": "Patient-Reported Impact of Symptoms in Spinal and Bulbar Muscular Atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.2321408121",
+   "id": "pmid:38976730",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38976730",
+   "title": "Mutant androgen receptor induces neurite loss and senescence independently of ARE binding in a neuronal model of SBMA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.14565",
+   "id": "pmid:38860410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38860410",
+   "title": "Short stature and dysmorphic features in Asian Indian siblings with DAAM2-associated steroid-resistant nephrotic syndrome: Expansion of the phenotypic spectrum or a blended phenotype?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/tacg.s457634",
+   "id": "pmid:38737445",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38737445",
+   "title": "Preimplantation Genetic Diagnosis of Androgen Resistance Syndrome Caused by Mutation on the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/clinem/dgae302",
+   "id": "pmid:38701087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38701087",
+   "title": "The Influence of Trinucleotide Repeats in the Androgen Receptor Gene on Androgen-related Traits and Diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae087",
+   "id": "pmid:38585669",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38585669",
+   "title": "Repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jnr.25278",
+   "id": "pmid:38284836",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38284836",
+   "title": "A phenotypically robust model of spinal and bulbar muscular atrophy in Drosophila.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clbc.2023.11.006",
+   "id": "pmid:38171945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38171945",
+   "title": "The Impact of Medicaid Expansion Under the Affordable Care Act on the Gap Between American Indians and Whites in Breast Cancer Management and Prognosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13048-023-01295-y",
+   "id": "pmid:37936145",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37936145",
+   "title": "Investigation of androgen receptor CAG repeats length in polycystic ovary syndrome diagnosed using the new international evidence-based guideline.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cen.14962",
+   "id": "pmid:37718889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37718889",
+   "title": "Number of CAG repeats and mortality in middle aged and older men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/echo.15690",
+   "id": "pmid:37715620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37715620",
+   "title": "Spinal and bulbar muscular atrophy combined with hypertrophic cardiomyopathy and Brugada-pattern electrocardiographic changes: A case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.15586/aei.v51i4.853",
+   "id": "pmid:37422780",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37422780",
+   "title": "Rapid maxillary expansion and nasal patency in mouth breathing children with maxillary atresia due to or not due to allergic rhinitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-023-01582-1",
+   "id": "pmid:37269008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37269008",
+   "title": "X-linked SBMA model mice display relevant non-neurological phenotypes and their expression of mutant androgen receptor protein in motor neurons is not required for neuromuscular disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jos.2023.03.019",
+   "id": "pmid:37045687",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37045687",
+   "title": "Analysis of accuracy of pedicle screw placement in dysplastic pedicles in adolescent idiopathic scoliosis using the pedicle expansion technique with CT-based navigation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:36988133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36988133",
+   "title": "Differential expression of the androgen receptor gene is correlated with CAG polymorphic repeats in patients with prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13311-023-01343-x",
+   "id": "pmid:36717478",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36717478",
+   "title": "Bicalutamide and Trehalose Ameliorate Spinal and Bulbar Muscular Atrophy Pathology in Mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0279430",
+   "id": "pmid:36701310",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36701310",
+   "title": "The Genomic landscape of short tandem repeats across multiple ancestries.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40615-022-01501-5",
+   "id": "pmid:36622568",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36622568",
+   "title": "Racial/Ethnic Differences in Association Between Medicaid Expansion and Causes and Costs of Readmission After Acute Ischemic Stroke.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108924",
+   "id": "pmid:36599645",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36599645",
+   "title": "Fast and reliable detection of repeat expansions in spinocerebellar ataxia using exomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41419-022-05494-1",
+   "id": "pmid:36585400",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36585400",
+   "title": "The length of uninterrupted CAG repeats in stem regions of repeat disease associated hairpins determines the amount of short CAG oligonucleotides that are toxic to cells through RNA interference.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms231810594",
+   "id": "pmid:36142533",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36142533",
+   "title": "Androgen Receptor Gene CAG Repeat Length Varies and Affects Semen Quality in an Ethnic-Specific Fashion in Young Men from Russia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2022-329616",
+   "id": "pmid:36137740",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36137740",
+   "title": "Reliable virtual clinical assessment in spino-bulbar muscular atrophy (SBMA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13258-022-01300-6",
+   "id": "pmid:35982373",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35982373",
+   "title": "The relationship between common mutations in CFTR, AR genes, Y chromosome microdeletions and karyotyping abnormalities with very severe oligozoospermia in Iranian men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/neu.2022.0218",
+   "id": "pmid:35876459",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35876459",
+   "title": "Proposal of a Management Algorithm to Predict the Need for Expansion Duraplasty in American Spinal Injury Association Impairment Scale Grades A-C Traumatic Cervical Spinal Cord Injury Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.oooo.2022.04.047",
+   "id": "pmid:35872088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35872088",
+   "title": "Evaluating the changes in nasal airway volume and nasal airflow after surgically assisted rapid maxillary expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awac269",
+   "id": "pmid:35867854",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35867854",
+   "title": "Ligand-free mitochondria-localized mutant AR-induced cytotoxicity in spinal bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5603/pjnns.a2022.0039",
+   "id": "pmid:35661131",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35661131",
+   "title": "C9orf72 hexanucleotide repeat expansion found in suspected spinobulbar muscular atrophy (SBMA).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2022.811202",
+   "id": "pmid:35599735",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35599735",
+   "title": "The Clinical and Polynucleotide Repeat Expansion Analysis of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.18502/ijrm.v20i3.10711",
+   "id": "pmid:35571498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35571498",
+   "title": "Evaluation of CAG repeat length in the androgen receptor gene and polycystic ovary syndrome risk in Iranian women: A case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-05969-1",
+   "id": "pmid:35237894",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35237894",
+   "title": "Ultrasonographic evaluation reveals thinning of cervical nerve roots and peripheral nerves in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7554/elife.74638",
+   "id": "pmid:35230239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35230239",
+   "title": "Novel protein markers of androgen activity in humans: proteomic study of plasma from young chemically castrated men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijporl.2022.111074",
+   "id": "pmid:35189449",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35189449",
+   "title": "Evaluation of the effects of different rapid maxillary expansion appliances on airway by acoustic rhinometry: A randomized clinical trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-022-01022-3",
+   "id": "pmid:35165376",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35165376",
+   "title": "A female carrier of spinal and bulbar muscular atrophy diagnosed with DNAJB6-related distal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/00469580211062438",
+   "id": "pmid:34914563",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34914563",
+   "title": "Medicaid Expansion and Racial/Ethnic Differences in Readmission After Acute Ischemic Stroke.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fpsyt.2021.732759",
+   "id": "pmid:34744823",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34744823",
+   "title": "Size Matters: The CAG Repeat Length of the Androgen Receptor Gene, Testosterone, and Male Adolescent Depression Severity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.18502/ijrm.v19i9.9717",
+   "id": "pmid:34723064",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34723064",
+   "title": "CAG repeat polymorphism in androgen receptor and infertility: A case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/lt.26272",
+   "id": "pmid:34407295",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34407295",
+   "title": "Monitoring of Donor-Derived Cell-Free DNA by Short Tandem Repeats: Concentration of Total Cell-Free DNA and Fragment Size for Acute Rejection Risk Assessment in Liver Transplantation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cam4.4165",
+   "id": "pmid:34390226",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34390226",
+   "title": "Cognitive changes and brain connectomes, endocrine status, and risk genotypes in testicular cancer patients-A prospective controlled study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-021-00932-9",
+   "id": "pmid:34372915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34372915",
+   "title": "Genome-wide sequencing as a first-tier screening test for short tandem repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/03915603211017885",
+   "id": "pmid:34006154",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34006154",
+   "title": "CAG repeats and one polymorphism in androgen receptor gene are associated with renal calcium stone disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ttbdis.2021.101720",
+   "id": "pmid:33865179",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33865179",
+   "title": "Screening of tick-borne pathogens in argasid ticks in Zambia: Expansion of the geographic distribution of Rickettsia lusitaniae and Rickettsia hoogstraalii and detection of putative novel Anaplasma species.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omtn.2021.02.007",
+   "id": "pmid:33738134",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33738134",
+   "title": "Selective suppression of polyglutamine-expanded protein by lipid nanoparticle-delivered siRNA targeting CAG expansions in the mouse CNS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.yhbeh.2021.104966",
+   "id": "pmid:33714752",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33714752",
+   "title": "Androgen receptor CAG repeat length as a moderator of the relationship between free testosterone levels and cognition.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12903-020-01344-8",
+   "id": "pmid:33261594",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33261594",
+   "title": "Comparison of the effects of rapid maxillary expansion versus Twin Block appliance on mandibular growth in skeletal Class II patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.c.31854",
+   "id": "pmid:33191626",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33191626",
+   "title": "Genetic analysis for carrier diagnosis in hemophilia A and B in the Mexican population: 25\u2009years of experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000010945",
+   "id": "pmid:32989102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32989102",
+   "title": "Identification of GGC repeat expansion in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.31557/apjcp.2020.21.8.2271",
+   "id": "pmid:32856855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32856855",
+   "title": "Identification of Potential Genes for Benign Prostatic Hyperplasia and Prostate Cancer Susceptibility in Four X-chromosome Regions with High Frequency of Microvariant Alleles.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/978-3-030-32633-3_28",
+   "id": "pmid:32468478",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32468478",
+   "title": "Genetic Counseling for Adult-Onset Spinal and Bulbar Muscular Atrophy (Kennedy Syndrome): Multiple Cases of Prenatal Testing in a Family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mgg3.1207",
+   "id": "pmid:32216057",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32216057",
+   "title": "Comparison of NGS panel and Sanger sequencing for genotyping CAG repeats in the AR gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40618-020-01215-7",
+   "id": "pmid:32166698",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32166698",
+   "title": "The role of androgen receptor CAG repeat polymorphism in androgen excess disorder and idiopathic hirsutism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.042424",
+   "id": "pmid:32152060",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32152060",
+   "title": "Deterioration of muscle force and contractile characteristics are early pathological events in spinal and bulbar muscular atrophy mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13041-020-0561-1",
+   "id": "pmid:32070397",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32070397",
+   "title": "Unveiling synapse pathology in spinal bulbar muscular atrophy by genome-wide transcriptome analysis of purified motor neurons derived from disease specific iPSCs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:31901908",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31901908",
+   "title": "Polymorphisms in the androgen receptor CAG repeat sequence are related to tumour stage but not to ERG or androgen receptor expression in Malaysian men with prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2019.08.002",
+   "id": "pmid:31522753",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31522753",
+   "title": "Repeat variations in polyglutamine disease-associated genes and cognitive function in old age.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.psychres.2019.112503",
+   "id": "pmid:31446215",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31446215",
+   "title": "Evidence for enhanced androgen action in the prefrontal cortex of people with bipolar disorder but not schizophrenia or major depressive disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.stem.2019.06.007",
+   "id": "pmid:31303548",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31303548",
+   "title": "Remodeling of Bone Marrow Hematopoietic Stem Cell Niches Promotes Myeloid Cell Expansion during Premature or Physiological Aging.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7717/peerj.7004",
+   "id": "pmid:31179189",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31179189",
+   "title": "Fisher linear discriminant analysis for classification and prediction of genomic susceptibility to stomach and colorectal cancers based on six STR loci in a northern Chinese Han population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2019.04.151",
+   "id": "pmid:31040020",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31040020",
+   "title": "Purification and mutagenesis studies of TANC1 ankyrin repeats domain provide clues to understand mis-sense variants from diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/19396368.2019.1590478",
+   "id": "pmid:31030566",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31030566",
+   "title": "Possible role of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000495062",
+   "id": "pmid:31019916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31019916",
+   "title": "Sex-Specific Associations of Androgen Receptor CAG Trinucleotide Repeat Length and of Raloxifene Treatment with Testosterone Levels and Perceived Stress in Schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.15252/emmm.201708547",
+   "id": "pmid:30940675",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30940675",
+   "title": "DNA methylation inhibitor attenuates polyglutamine-induced neurodegeneration by regulating Hes5.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-019-41240-y",
+   "id": "pmid:30886222",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30886222",
+   "title": "Muscle contractility in spinobulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:30838350",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30838350",
+   "title": "Prevalence of metabolic syndrome and non-alcoholic fatty liver disease in a cohort of italian patients with spinal-bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-019-40118-3",
+   "id": "pmid:30837566",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30837566",
+   "title": "Gene expression analysis reveals early dysregulation of disease pathways and links Chmp7 to pathogenesis of spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10142-018-0651-7",
+   "id": "pmid:30612224",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30612224",
+   "title": "Clinical manifestations and AR gene mutations in Kennedy's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jsxm.2018.09.013",
+   "id": "pmid:30415810",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30415810",
+   "title": "Androgen Receptor Polymorphism and Female Sexual Function and Desire.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.13850",
+   "id": "pmid:30351503",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30351503",
+   "title": "Insights into the genetic epidemiology of spinal and bulbar muscular atrophy: prevalence estimation and multiple founder haplotypes in the Veneto Italian region.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.007",
+   "id": "pmid:30314815",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30314815",
+   "title": "Repeat length variations in ATXN1 and AR modify disease expression in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2018-01105",
+   "id": "pmid:30247609",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30247609",
+   "title": "Genetic Link Between Gender Dysphoria and Sex Hormone Signaling.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5152/turkjorthod.2018.17051",
+   "id": "pmid:30206564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30206564",
+   "title": "Differential Benefit of Two Different Tooth-Borne Rapid Maxillary Expansion Appliances in Female Subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-018-32062-5",
+   "id": "pmid:30206283",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30206283",
+   "title": "Unimpaired Neuropsychological Performance and Enhanced Memory Recall in Patients with Sbma: A Large Sample Comparative Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13697137.2018.1476967",
+   "id": "pmid:30156935",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30156935",
+   "title": "Microsatellite variation of ESR1, ESR2, and AR in Serbian women with primary ovarian insufficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/and.13121",
+   "id": "pmid:30156032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30156032",
+   "title": "Study of trinucleotide expansions and expression of androgen receptor in infertile men with abnormal spermogram referred to Royan institute.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.22034/apjcp.2018.19.8.2241",
+   "id": "pmid:30139231",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30139231",
+   "title": "Germline Mutations and Polymorphisms of Androgen Receptor in Prostate Cancer Patients: Frequency and Results of in Silico Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41366-018-0161-7",
+   "id": "pmid:30120431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30120431",
+   "title": "Repeat length variations in polyglutamine disease-associated genes affect body mass index.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:30043577",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30043577",
+   "title": "Polymorphism of the androgen receptor gene CAG repeat sequence and male climacteric syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/andr.12518",
+   "id": "pmid:30019487",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30019487",
+   "title": "Serotonin transporter (5-HTTLPR) genotypes and trinucleotide repeats of androgen receptor exert a combinatorial effect on hormonal milieu in patients with lifelong premature ejaculation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s40620-018-0513-3",
+   "id": "pmid:30019104",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30019104",
+   "title": "Testosterone in renal transplant patients: effect on body composition and clinical parameters.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jpurol.2018.05.011",
+   "id": "pmid:29914823",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29914823",
+   "title": "Association between androgen receptor polymorphic CAG and GGC repeat lengths and cryptorchidism: A meta-analysis of case-control studies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejogrb.2018.06.001",
+   "id": "pmid:29886316",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29886316",
+   "title": "A pharmacogenetic approach to improve low ovarian response: The role of CAG repeats length in the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci99042",
+   "id": "pmid:29809168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29809168",
+   "title": "Androgen receptor polyglutamine expansion drives age-dependent quality control defects and muscle dysfunction.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3906/sag-1710-183",
+   "id": "pmid:29714466",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29714466",
+   "title": "The relation between isolated micropenis in childhood with CAG and GGN repeat polymorphisms in the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.esxm.2018.04.002",
+   "id": "pmid:29706560",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29706560",
+   "title": "Androgen Receptor CAG Repeat Length as a Risk Factor of Late-Onset Hypogonadism in a Korean Male Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clgc.2018.02.004",
+   "id": "pmid:29571584",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29571584",
+   "title": "Using Genetic and Epigenetic Markers to Improve Differential Diagnosis of Prostate Cancer and Benign Prostatic Hyperplasia by Noninvasive Methods in Mexican Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12610-018-0068-0",
+   "id": "pmid:29556396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29556396",
+   "title": "Longer trinucleotide repeats of androgen receptor are associated with higher testosterone and low oxytocin levels in diabetic premature ejaculatory dysfunction patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-018-8790-2",
+   "id": "pmid:29464380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29464380",
+   "title": "The metabolic and endocrine characteristics in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/exd.13501",
+   "id": "pmid:29364557",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29364557",
+   "title": "Genome-wide single nucleotide polymorphism-based autozygosity mapping facilitates identification of mutations in consanguineous families with epidermolysis bullosa.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5534/wjmh.17029",
+   "id": "pmid:29299905",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29299905",
+   "title": "Positive Correlation between Androgen Receptor CAG Repeat Length and Metabolic Syndrome in a Korean Male Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2017.00399",
+   "id": "pmid:29249939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29249939",
+   "title": "Co-expression Patterns between",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/neurintsurg-2017-013371",
+   "id": "pmid:28963363",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28963363",
+   "title": "A population-based incidence of M2 strokes indicates potential expansion of large vessel occlusions amenable to endovascular therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejogrb.2017.09.005",
+   "id": "pmid:28915409",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28915409",
+   "title": "Androgen receptor cytosine, adenine, and guanine trinucleotide repeat polymorphism in Korean patients with endometriosis: A case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2017-316015",
+   "id": "pmid:28780536",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28780536",
+   "title": "Long-term treatment with leuprorelin for spinal and bulbar muscular atrophy: natural history-controlled study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tp.2017.116",
+   "id": "pmid:28585930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28585930",
+   "title": "Large normal-range TBP and ATXN7 CAG repeat lengths are associated with increased lifetime risk of depression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bpc.2017.05.003",
+   "id": "pmid:28511915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28511915",
+   "title": "Altered ionic currents and amelioration by IGF-1 and PACAP in motoneuron-derived cells modelling SBMA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40510-017-0163-3",
+   "id": "pmid:28367605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28367605",
+   "title": "Prediction of Class II improvement after rapid maxillary expansion in early mixed dentition.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cen.13326",
+   "id": "pmid:28295444",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28295444",
+   "title": "The polymorphic CAG repeat in exon 1 of androgen receptor is associated with level of HDL cholesterol and hypertension in Chinese middle-aged and elderly men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/1008-682x.191126",
+   "id": "pmid:27873769",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27873769",
+   "title": "Androgen receptor gene CAG and GGN repeat lengths as predictors of recovery of spermatogenesis following testicular germ cell cancer treatment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12965/jer.1632802.401",
+   "id": "pmid:27807533",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27807533",
+   "title": "Combined effect of polymorphisms in type III 5-\u03b1 reductase and androgen receptor gene with the risk of benign prostatic hyperplasia in Korea.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/onc.2016.334",
+   "id": "pmid:27669432",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27669432",
+   "title": "Cell cycle-coupled expansion of AR activity promotes cancer progression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1530/eje-16-0447",
+   "id": "pmid:27634944",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27634944",
+   "title": "The androgen receptor gene CAG repeat \u2028in relation to 4-year changes in \u2028androgen-sensitive endpoints in \u2028community-dwelling older European men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/eneuro.0062-16.2016",
+   "id": "pmid:27517091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27517091",
+   "title": "Non-Cell-Autonomous Regulation of Retrograde Motoneuronal Axonal Transport in an SBMA Mouse Model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11739-016-1479-6",
+   "id": "pmid:27251588",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27251588",
+   "title": "Androgen receptor GGC repeat might be more involved than CAG repeat in the regulation of the metabolic profile in men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/jhg.2016.49",
+   "id": "pmid:27193223",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27193223",
+   "title": "Androgen receptor CAG polymorphism and sporadic and early-onset prostate cancer among Mexican men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000045",
+   "id": "pmid:27066582",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27066582",
+   "title": "X-inactivation in the clinical phenotype of fragile X premutation carrier sisters.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-016-8038-y",
+   "id": "pmid:26872663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26872663",
+   "title": "Hypospadias as a novel feature in spinal bulbar muscle atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.humpath.2015.09.032",
+   "id": "pmid:26772404",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26772404",
+   "title": "Clonality assessment of adenomatoid tumor supports its neoplastic nature.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejmg.2015.12.004",
+   "id": "pmid:26691666",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26691666",
+   "title": "Haemophilia A and cardiovascular morbidity in a female SHAM syndrome carrier due to skewed X chromosome inactivation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5301/jbm.5000176",
+   "id": "pmid:26541420",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26541420",
+   "title": "Androgen receptor CAG repeat length and estrogen receptor status in postmenopausal breast cancer prognosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.rbmo.2015.09.007",
+   "id": "pmid:26511871",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26511871",
+   "title": "Polymorphism of CAG and GGN repeats of androgen receptor gene in women with polycystic ovary syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pros.23115",
+   "id": "pmid:26499105",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26499105",
+   "title": "Characterization of a novel metastatic prostate cancer cell line of LNCaP origin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2015.09.054",
+   "id": "pmid:26410037",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26410037",
+   "title": "Association of androgen receptor CAG repeat polymorphism and risk of epithelial ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/cbm-150525",
+   "id": "pmid:26406407",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26406407",
+   "title": "The polymorphism of CAG repeats in the androgen receptor gene and breast cancer mortality.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.18632/oncotarget.5146",
+   "id": "pmid:26355245",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26355245",
+   "title": "Molecular analysis of ovarian mucinous carcinoma reveals different cell of origins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/2015.august.28.10",
+   "id": "pmid:26345963",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26345963",
+   "title": "Androgen receptor (CAG)n polymorphisms and breast cancer risk in a Han Chinese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2015.07.015",
+   "id": "pmid:26298608",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26298608",
+   "title": "Spinal and bulbar muscular atrophy and Charcot-Marie-Tooth type 1A: Co-existence of two rare neuromuscular genetic diseases in the same patient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0134405",
+   "id": "pmid:26266536",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26266536",
+   "title": "Population genetics and new insight into range of CAG repeats of spinocerebellar ataxia type 3 in the Han Chinese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.22074/ijfs.2015.4239",
+   "id": "pmid:26246877",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26246877",
+   "title": "Assessment of Correlation between Androgen Receptor CAG Repeat Length and Infertility in Infertile Men Living in Khuzestan, Iran.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:26221130",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26221130",
+   "title": "Association of androgen receptor GGN repeat length polymorphism and male infertility in Khuzestan, Iran.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000430897",
+   "id": "pmid:26043854",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26043854",
+   "title": "Uniparental Disomy in Somatic Mosaicism 45,X/46,XY/46,XX Associated with Ambiguous Genitalia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cancergen.2015.02.007",
+   "id": "pmid:25979597",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25979597",
+   "title": "Loss of heterozygosity in tumor tissue in hormonal receptor genes is associated with poor prognostic criteria in breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10815-015-0484-4",
+   "id": "pmid:25925349",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25925349",
+   "title": "Androgen receptor (AR) gene CAG trinucleotide repeat length associated with body composition measures in non-syndromic obese, non-obese and Prader-Willi syndrome individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12974-015-0254-3",
+   "id": "pmid:25889790",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25889790",
+   "title": "Effect of thymic stimulation of CD4+ T cell expansion on disease onset and progression in mutant SOD1 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5414/np300829",
+   "id": "pmid:25828775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25828775",
+   "title": "Morphological changes of skeletal muscle in spinal and bulbar muscular atrophy (SBMA), Kennedy's disease: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3171/2014.10.spine14576",
+   "id": "pmid:25746115",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25746115",
+   "title": "Predictors of intramedullary lesion expansion rate on MR images of patients with subaxial spinal cord injury.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ortho.2014.12.011",
+   "id": "pmid:25665908",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25665908",
+   "title": "Nasal airway changes in bone-borne and tooth-borne rapid maxillary expansion treatments.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1535-7163.mct-14-0620",
+   "id": "pmid:25637315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25637315",
+   "title": "Polymorphic CAG Repeat and Protein Expression of Androgen Receptor Gene in Colorectal Cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25536734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25536734",
+   "title": "The place of androgen receptor gene mutation analysis in the molecular diagnosis of prostate cancer and genotype-phenotype relationship.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25520876",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25520876",
+   "title": "Involvement of different mechanisms for the association of CAG repeat length polymorphism in androgen receptor gene with prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2014-2834",
+   "id": "pmid:25514102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25514102",
+   "title": "Anthropometry in Klinefelter syndrome--multifactorial influences due to CAG length, testosterone treatment and possibly intrauterine hypogonadism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.anireprosci.2014.10.001",
+   "id": "pmid:25455261",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25455261",
+   "title": "Testicular disorder of sex development in four cats with a male karyotype (38,XY; SRY-positive).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/s-0034-1389901",
+   "id": "pmid:25230321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25230321",
+   "title": "Androgen Receptor CAG Repeat Length in Relation to Phenotype Among Females with Nonclassical 21-Hydroxylase Deficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13277-014-2570-0",
+   "id": "pmid:25217983",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25217983",
+   "title": "Association of androgen receptor exon 1 CAG repeat length with risk of hepatocellular carcinoma: a case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/s-0034-1387735",
+   "id": "pmid:25148265",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25148265",
+   "title": "Atypical polycystic ovary syndrome--a genetic analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddu419",
+   "id": "pmid:25122660",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25122660",
+   "title": "Synergic prodegradative activity of Bicalutamide and trehalose on the mutant androgen receptor responsible for spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0103714",
+   "id": "pmid:25078280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25078280",
+   "title": "5meCpG epigenetic marks neighboring a primate-conserved core promoter short tandem repeat indicate X-chromosome inactivation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2014.06.441",
+   "id": "pmid:25047668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25047668",
+   "title": "Early onset and novel features in a spinal and bulbar muscular atrophy patient with a 68 CAG repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25027083",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25027083",
+   "title": "Associations between androgen receptor CAG & GGN repeat polymorphism & recurrent spontaneous abortions in Chinese women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1470-2045(14)70240-2",
+   "id": "pmid:24974051",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24974051",
+   "title": "Activity and safety of ODM-201 in patients with progressive metastatic castration-resistant prostate cancer (ARADES): an open-label phase 1 dose-escalation and randomised phase 2 dose expansion trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/agg.s57771",
+   "id": "pmid:24966714",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24966714",
+   "title": "A preliminary case study of androgen receptor gene polymorphism association with impulsivity in women with alcoholism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-14-0020",
+   "id": "pmid:24925673",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24925673",
+   "title": "Androgen receptor CAG repeat polymorphism and risk of TMPRSS2:ERG-positive prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2014.05.038",
+   "id": "pmid:24925468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24925468",
+   "title": "Stem cell-derived motor neurons from spinal and bulbar muscular atrophy patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/cnd.0000000000000030",
+   "id": "pmid:24872216",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24872216",
+   "title": "Kennedy disease with biphasic clinical course and rapid progression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.urology.2014.03.015",
+   "id": "pmid:24824408",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24824408",
+   "title": "Androgen receptor CAG repeat length and TMPRSS2:ETS prostate cancer risk: results From the Prostate Cancer Prevention Trial.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/0300985814528217",
+   "id": "pmid:24793825",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24793825",
+   "title": "Demonstration of the cell clonality in canine hematopoietic tumors by X-chromosome inactivation pattern analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuron.2014.03.001",
+   "id": "pmid:24742458",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24742458",
+   "title": "Muscle expression of mutant androgen receptor accounts for systemic and motor neuron disease phenotypes in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1530/ec-14-0039",
+   "id": "pmid:24711544",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24711544",
+   "title": "Variation in the androgen receptor gene exon 1 CAG repeat correlates with manifestations of autoimmunity in women with lupus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10815-014-0221-4",
+   "id": "pmid:24691874",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24691874",
+   "title": "Could androgen receptor gene CAG tract polymorphism affect spermatogenesis in men with idiopathic infertility?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2407-14-144",
+   "id": "pmid:24581183",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24581183",
+   "title": "Androgen receptor CAG repeats, non-random X chromosome inactivation, and loss of heterozygosity at Xq25 in relation to breast cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00259-014-2724-8",
+   "id": "pmid:24566949",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24566949",
+   "title": "Cross sectional PET study of cerebral adenosine A\u2081 receptors in premanifest and manifest Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0084213",
+   "id": "pmid:24391916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24391916",
+   "title": "Serum testosterone levels and androgen receptor CAG polymorphism correlate with hepatitis B virus (HBV)-related acute liver failure in male HBV carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jsm.12398",
+   "id": "pmid:24274329",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24274329",
+   "title": "The (CA)n polymorphism of ER\u03b2 gene is associated with FtM transsexualism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2013.07.026",
+   "id": "pmid:24256885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24256885",
+   "title": "Postural leg tremor in X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/21678421.2013.837927",
+   "id": "pmid:24200287",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24200287",
+   "title": "Minor cognitive disturbances in X-linked spinal and bulbar muscular atrophy, Kennedy's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2013.09.016",
+   "id": "pmid:24120273",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24120273",
+   "title": "Cerebral involvement in spinal and bulbar muscular atrophy (Kennedy's disease): a pilot study of PET.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/tp.0b013e3182985414",
+   "id": "pmid:23799424",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23799424",
+   "title": "Expansion of memory-type CD8+ T cells correlates with the failure of early immunosuppression withdrawal after cadaver liver transplantation using high-dose ATG induction and rapamycin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4111/kju.2013.54.6.404",
+   "id": "pmid:23789051",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23789051",
+   "title": "Is the Expression of Androgen Receptor Protein Associated With the Length of AC Repeats in the Type III 5-\u03b1 Reductase Gene in Prostate Cancer Patients?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2013.05.013",
+   "id": "pmid:23732677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23732677",
+   "title": "Association between caffeine intake and age at onset in Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ane.12140",
+   "id": "pmid:23679084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23679084",
+   "title": "No evidence of cardiomyopathy in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.02.017",
+   "id": "pmid:23545426",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23545426",
+   "title": "Androgen receptor gene and sex-specific Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:23515294",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23515294",
+   "title": "Convenient diagnosis of spinal and bulbar muscular atrophy using a microchip electrophoresis system.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1752-4571.2012.00275.x",
+   "id": "pmid:23467468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23467468",
+   "title": "Androgen receptor polyglutamine repeat number: models of selection and disease susceptibility.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/1756-185x.12011",
+   "id": "pmid:23441776",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23441776",
+   "title": "Androgen receptor genetic variants in male patients with ankylosing spondylitis in Taiwan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00296-013-2687-2",
+   "id": "pmid:23388696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23388696",
+   "title": "Androgen receptor (CAG)n polymorphism and androgen levels in women with systemic lupus erythematosus and healthy controls.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.22287",
+   "id": "pmid:23377847",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23377847",
+   "title": "Making sense of intratumor genetic heterogeneity: altered frequency of androgen receptor CAG repeat length variants in breast cancer tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m112.408211",
+   "id": "pmid:23364790",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23364790",
+   "title": "Enhanced aggregation of androgen receptor in induced pluripotent stem cell-derived neurons from spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0054627",
+   "id": "pmid:23359804",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23359804",
+   "title": "Molecular markers in sex hormone pathway genes associated with the efficacy of androgen-deprivation therapy for prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0052271",
+   "id": "pmid:23272232",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23272232",
+   "title": "Long CAG repeat sequence and protein expression of androgen receptor considered as prognostic indicators in male breast carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-012-2293-5",
+   "id": "pmid:23184046",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23184046",
+   "title": "Androgen receptor GGC polymorphism and testosterone levels associated with high risk of prostate cancer and benign prostatic hyperplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2350-13-109",
+   "id": "pmid:23167717",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23167717",
+   "title": "The CAG repeat polymorphism in the androgen receptor gene modifies the risk for hypospadias in Caucasians.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4137/cmc.s10553",
+   "id": "pmid:23136466",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23136466",
+   "title": "Lack of Influence of the Androgen Receptor Gene CAG-Repeat Polymorphism on Clinical and Electrocardiographic Manifestations of the Brugada Syndrome in Man.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2012.09.008",
+   "id": "pmid:23062703",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23062703",
+   "title": "FUS is not dysregulated by the spinal bulbar muscular atrophy androgen receptor polyglutamine repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.23413",
+   "id": "pmid:22941760",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22941760",
+   "title": "Cross-sectional and longitudinal analysis of an oxidative stress biomarker for spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2012.07.021",
+   "id": "pmid:22819977",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22819977",
+   "title": "The androgen receptor facilitates inhibition of human dopamine transporter (DAT1) reporter gene expression by HESR1 and HESR2 via the variable number of tandem repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0040494",
+   "id": "pmid:22792352",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22792352",
+   "title": "Microsatellites in the estrogen receptor (ESR1, ESR2) and androgen receptor (AR) genes and breast cancer risk in African American and Nigerian women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s1677-55382012000300010",
+   "id": "pmid:22765868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22765868",
+   "title": "Androgen receptor CAG polymorphism and the risk of benign prostatic hyperplasia in a Brazilian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/dds246",
+   "id": "pmid:22736030",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22736030",
+   "title": "A polyglutamine expansion disease protein sequesters PTIP to attenuate DNA repair and increase genomic instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gtmb.2011.0322",
+   "id": "pmid:22731640",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22731640",
+   "title": "Association of androgen receptor, prostate-specific antigen, and CYP19 gene polymorphisms with prostate carcinoma and benign prostatic hyperplasia in a north Indian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/2012.may.18.1",
+   "id": "pmid:22653589",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22653589",
+   "title": "Evaluation of the effects of androgen receptor gene trinucleotide repeats and prostate-specific antigen gene polymorphisms on prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijporl.2012.05.002",
+   "id": "pmid:22652498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22652498",
+   "title": "Effects of rapid maxillary expansion on middle ear function: one-year follow-up.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2478/v10034-012-0005-z",
+   "id": "pmid:24052720",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24052720",
+   "title": "CAG Repeat Number in the Androgen Receptor Gene and Prostate Cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.meegid.2012.01.026",
+   "id": "pmid:22333840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22333840",
+   "title": "Molecular characterization of Neisseria gonorrhoeae isolates in Almaty, Kazakhstan, by VNTR analysis, Opa-typing and NG-MAST.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1468-1331.2011.03646.x",
+   "id": "pmid:22233359",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22233359",
+   "title": "CAG repeat length in androgen receptor gene is not associated with amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jsbmb.2011.11.006",
+   "id": "pmid:22107839",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22107839",
+   "title": "CAG repeat polymorphism in androgen receptor gene is not directly associated with polycystic ovary syndrome but influences serum testosterone levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1055/s-0031-1291343",
+   "id": "pmid:22068615",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22068615",
+   "title": "Role of the CAG repeat polymorphism of the androgen receptor gene in polycystic ovary syndrome (PCOS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00418-011-0871-6",
+   "id": "pmid:22038041",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22038041",
+   "title": "Evaluation of CAG repeat length of androgen receptor expressing cells in human testes showing different pictures of spermatogenic impairment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pros.21503",
+   "id": "pmid:22025404",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22025404",
+   "title": "Relationship of obesity, androgen receptor genotypes and biochemical failure after radical prostatectomy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2605.2011.01223.x",
+   "id": "pmid:21977989",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21977989",
+   "title": "Genotype and phenotype in Klinefelter syndrome - impact of androgen receptor polymorphism and skewed X inactivation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mce.2011.05.023",
+   "id": "pmid:21664238",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21664238",
+   "title": "Corepressor effect on androgen receptor activity varies with the length of the CAG encoded polyglutamine repeat and is dependent on receptor/corepressor ratio in prostate cancer cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-011-0979-8",
+   "id": "pmid:21643744",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21643744",
+   "title": "Polymorphism of CAG repeats in androgen receptor of carnivores.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/carcin/bgr104",
+   "id": "pmid:21642359",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21642359",
+   "title": "Heterogenous effect of androgen receptor CAG tract length on testicular germ cell tumor risk: shorter repeats associated with seminoma but not other histologic types.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1439-0272.2010.01100.x",
+   "id": "pmid:21486420",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21486420",
+   "title": "CAG repeat length in androgen receptor gene and male infertility in Egyptian patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10875-011-9519-5",
+   "id": "pmid:21445561",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21445561",
+   "title": "Expression of humoral autoimmunity is related to androgen receptor CAG repeat length in men with systemic lupus erythematosus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1464-410x.2010.10037.x",
+   "id": "pmid:21410629",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21410629",
+   "title": "Germline CAG repeat length of the androgen receptor and time to progression in patients with prostate cancer treated with androgen deprivation therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2010-1878",
+   "id": "pmid:21270324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21270324",
+   "title": "Bone mass in subjects with Klinefelter syndrome: role of testosterone levels and androgen receptor gene CAG polymorphism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkq1323",
+   "id": "pmid:21247881",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21247881",
+   "title": "Mutant CAG repeats of Huntingtin transcript fold into hairpins, form nuclear foci and are targets for RNA interference.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12253-010-9309-z",
+   "id": "pmid:21089003",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21089003",
+   "title": "Are GSTM1, GSTT1 and CAG repeat length of androgen receptor gene polymorphisms associated with risk of prostate cancer in Iranian patients?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejca.2010.08.017",
+   "id": "pmid:20880698",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20880698",
+   "title": "Polymorphic variation in the androgen receptor gene: association with risk of testicular germ cell cancer and metastatic disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000313682",
+   "id": "pmid:20689246",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20689246",
+   "title": "Prenatal flutamide enhances survival in a myogenic mouse model of spinal bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.33352",
+   "id": "pmid:20425835",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20425835",
+   "title": "FMR1 gene expansion, large deletion of Xp, and skewed X-inactivation in a girl with mental retardation and autism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4149/neo_2010_03_198",
+   "id": "pmid:20353269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20353269",
+   "title": "Interaction between estrogens and androgen receptor genes microsatellites, prostate-specific antigen and androgen receptor expressions in breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2009-1338",
+   "id": "pmid:20233785",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20233785",
+   "title": "No correlation between androgen receptor CAG and GGN repeat length and the degree of genital virilization in females with 21-hydroxylase deficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:20127024",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20127024",
+   "title": "CAG repeats in the androgen receptor gene are shorter in patients with pulmonary, esophageal or bladder carcinoma and longer in women with uterine leiomyoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1658-3876(09)50040-4",
+   "id": "pmid:20063560",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20063560",
+   "title": "Polymorphic (CAG)n repeats in the androgen receptor gene: a risk marker for endometriosis and uterine leiomyomas.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:19956434",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19956434",
+   "title": "Molecular mechanisms involving prostate cancer racial disparity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygyno.2009.09.020",
+   "id": "pmid:19818997",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19818997",
+   "title": "Impact of androgen receptor cytosine-adenine-guanine polymorphisms on clinical outcome in BRCA mutation-associated epithelial ovarian cancers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.003301",
+   "id": "pmid:19692580",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19692580",
+   "title": "Altered RNA splicing contributes to skeletal muscle pathology in Kennedy disease knock-in mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/dep296",
+   "id": "pmid:19684044",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19684044",
+   "title": "Longer CAG repeat length in the androgen receptor gene is associated with premature ovarian failure.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m109.011494",
+   "id": "pmid:19497852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19497852",
+   "title": "Small ubiquitin-like modifier (SUMO) modification of the androgen receptor attenuates polyglutamine-mediated aggregation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.anireprosci.2009.05.001",
+   "id": "pmid:19482445",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19482445",
+   "title": "Variability of CAG tandem repeats in exon 1 of the androgen receptor gene is not related with dog intersexuality.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0809819106",
+   "id": "pmid:19237573",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19237573",
+   "title": "Aberrant E2F activation by polyglutamine expansion of androgen receptor in SBMA neurotoxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.4072-08.2009",
+   "id": "pmid:19228953",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19228953",
+   "title": "Polyglutamine-expanded androgen receptor truncation fragments activate a Bax-dependent apoptotic cascade mediated by DP5/Hrk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000202983",
+   "id": "pmid:19218788",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19218788",
+   "title": "Relationship between the CAG repeat polymorphism in the androgen receptor gene and acne in the Han ethnic group.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2008.12.009",
+   "id": "pmid:19211034",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19211034",
+   "title": "Recovery of function in a myogenic mouse model of spinal bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2605.2008.00942.x",
+   "id": "pmid:19207614",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19207614",
+   "title": "Androgen receptor gene polymorphism and the metabolic syndrome in 60-80 years old Norwegian men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2008.11.007",
+   "id": "pmid:19100835",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19100835",
+   "title": "Androgens inhibit androgen receptor promoter activation in motor neurons.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jsbmb.2008.11.010",
+   "id": "pmid:19095061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19095061",
+   "title": "Short alleles of both GGN and CAG repeats at the exon-1 of the androgen receptor gene are associated to increased PSA staining and a higher Gleason score in human prostatic cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jss.2008.05.013",
+   "id": "pmid:19062046",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19062046",
+   "title": "Somatic mosaicism of androgen receptor CAG repeats in colorectal carcinoma epithelial cells from men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.biopsych.2008.08.033",
+   "id": "pmid:18962445",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18962445",
+   "title": "Androgen receptor repeat length polymorphism associated with male-to-female transsexualism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1939-1676.2008.0181.x",
+   "id": "pmid:18783352",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18783352",
+   "title": "Androgen receptor CAG repeat polymorphisms in canine prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1677/jme-08-0042",
+   "id": "pmid:18762554",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18762554",
+   "title": "Consequences of poly-glutamine repeat length for the conformation and folding of the androgen receptor amino-terminal domain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/09513590802210865",
+   "id": "pmid:18645714",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18645714",
+   "title": "Androgen receptor gene CAG repeat length in women with metabolic syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.21077",
+   "id": "pmid:18642379",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18642379",
+   "title": "Walking capacity evaluated by the 6-minute walk test in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1468-3083.2008.02891.x",
+   "id": "pmid:18624843",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18624843",
+   "title": "Combination of short CAG and GGN repeats in the androgen receptor gene is associated with acne risk in North East China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:18610651",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18610651",
+   "title": "Amplification of a single-locus variable-number direct repeats with restriction fragment length polymorphism (DR-PCR/RFLP) for genetic typing of Acinetobacter baumannii strains.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10067-008-0946-5",
+   "id": "pmid:18592136",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18592136",
+   "title": "Rare association of antisynthetase syndrome and Kennedy's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/00313020801911496",
+   "id": "pmid:18446630",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18446630",
+   "title": "Clonal status of fibrous dysplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00414-008-0225-7",
+   "id": "pmid:18365230",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18365230",
+   "title": "Reduced CAG repeats length in androgen receptor gene is associated with violent criminal behavior.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1161/strokeaha.107.508218",
+   "id": "pmid:18323476",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18323476",
+   "title": "Genetic variation of the androgen receptor and risk of myocardial infarction and ischemic stroke in women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2007.11.035",
+   "id": "pmid:18222439",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18222439",
+   "title": "CAG repeat polymorphism in the androgen receptor: a study on the effect of different numbers of repeats using Gene Ontology technique.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-007-0240-4",
+   "id": "pmid:18217192",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18217192",
+   "title": "The androgen receptor CAG and GGN repeat polymorphisms and prostate cancer susceptibility in African-American men: results from the Flint Men's Health Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2007.10.030",
+   "id": "pmid:18191848",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18191848",
+   "title": "Androgen receptor gene CAG repeat polymorphism in women with polycystic ovary syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/07357900701638251",
+   "id": "pmid:18181049",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18181049",
+   "title": "Polymorphic CAG and GGC repeat lengths in the androgen receptor gene and prostate cancer risk: analysis of a Brazilian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1745-7262.2007.00337.x",
+   "id": "pmid:18097504",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18097504",
+   "title": "Androgen insensitivity syndrome: do trinucleotide repeats in androgen receptor gene have any role?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2007.10.006",
+   "id": "pmid:17997416",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17997416",
+   "title": "A comparison of the lengths of androgen receptor triplet repeats in brain and blood in motor neuron diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000279521.81846.59",
+   "id": "pmid:17984450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17984450",
+   "title": "Pathophysiologic insights into motor axonal function in Kennedy disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0705501104",
+   "id": "pmid:17984063",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17984063",
+   "title": "Overexpression of wild-type androgen receptor in muscle recapitulates polyglutamine disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/dna.2007.0665",
+   "id": "pmid:17979523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17979523",
+   "title": "The androgen receptor CAG repeat length polymorphism associates with prostate volume in Finnish men with benign prostatic hyperplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2007.08.012",
+   "id": "pmid:17854832",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17854832",
+   "title": "Spinal and bulbar muscular atrophy: skeletal muscle pathology in male patients and heterozygous females.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/17482960701553915",
+   "id": "pmid:17852020",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17852020",
+   "title": "Pure bulbar motor neuron involvement linked to an abnormal CAG repeat expansion in the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygyno.2007.07.059",
+   "id": "pmid:17825390",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17825390",
+   "title": "Hyperandrogenism, mediated by obesity and receptor polymorphisms, promotes aggressive epithelial ovarian cancer biology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2007-0620",
+   "id": "pmid:17635942",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17635942",
+   "title": "Androgen receptor gene CAG repeat length and body mass index modulate the safety of long-term intramuscular testosterone undecanoate therapy in hypogonadal men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ejo/cjl069",
+   "id": "pmid:17556727",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17556727",
+   "title": "Comparison of nasal volume changes during rapid maxillary expansion using acoustic rhinometry and computed tomography.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-06-0767",
+   "id": "pmid:17507624",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17507624",
+   "title": "Evaluation of genetic variations in the androgen and estrogen metabolic pathways as risk factors for sporadic and familial prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/jhered/esm019",
+   "id": "pmid:17507457",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17507457",
+   "title": "Mutation in CEP290 discovered for cat model of human retinal degeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:17465263",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17465263",
+   "title": "Shorter CAG repeat in the AR gene is associated with atypical hyperplasia and breast carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.pcan.4500967",
+   "id": "pmid:17440439",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17440439",
+   "title": "Androgen receptor CAG repeat length contraction in diseased and non-diseased prostatic tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10067-007-0616-z",
+   "id": "pmid:17431729",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17431729",
+   "title": "Association of tri-nucleotide (CAG and GGC) repeat polymorphism of androgen receptor gene in Taiwanese women with refractory or remission rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-06-0868",
+   "id": "pmid:17372242",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17372242",
+   "title": "Trinucleotide repeat polymorphisms in the androgen receptor gene and risk of ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.archoralbio.2006.12.021",
+   "id": "pmid:17321486",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17321486",
+   "title": "Shorter CAG repeat length in the AR gene is associated with poor outcome in head and neck cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.22479",
+   "id": "pmid:17230529",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17230529",
+   "title": "Somatic mutations at the trinucleotide repeats of androgen receptor gene in male hepatocellular carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.intimp.2006.07.019",
+   "id": "pmid:17161354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17161354",
+   "title": "Peripheral CD4+ CD25+ Treg cell expansion in lung transplant recipients is not affected by calcineurin inhibitors.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2006.09.023",
+   "id": "pmid:17137601",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17137601",
+   "title": "Nonprogressive juvenile-onset spinal muscular atrophy: A clinico-radiological and CAG repeat study of androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2006.03.035",
+   "id": "pmid:17027356",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17027356",
+   "title": "Association between androgen receptor gene CAG trinucleotide repeat length and testicular histology in older men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cdp.2006.04.004",
+   "id": "pmid:16859836",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16859836",
+   "title": "Association of the polymorphisms of genes involved in androgen metabolism and signaling pathways with familial prostate cancer risk in a Japanese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/172460080602100205",
+   "id": "pmid:16847812",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16847812",
+   "title": "Identification of differentially expressed genes in prostatic epithelium in relation to androgen receptor CAG repeat length.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2265.2006.02554.x",
+   "id": "pmid:16817826",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16817826",
+   "title": "Genetic features of the X chromosome affect pubertal development and testicular degeneration in adolescent boys with Klinefelter syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s1677-55382006000300014",
+   "id": "pmid:16813680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16813680",
+   "title": "The CAG repeat within the androgen receptor gene and its relationship to cryptorchidism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2006-0372",
+   "id": "pmid:16804045",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16804045",
+   "title": "The A645D mutation in the hinge region of the human androgen receptor (AR) gene modulates AR activity, depending on the context of the polymorphic glutamine and glycine repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1530/eje.1.02195",
+   "id": "pmid:16793958",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16793958",
+   "title": "The androgen receptor CAG repeat modifies the impact of testosterone on insulin resistance in women with polycystic ovary syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddl148",
+   "id": "pmid:16772330",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16772330",
+   "title": "Loss of endogenous androgen receptor protein accelerates motor neuron degeneration and accentuates androgen insensitivity in a mouse model of X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1479-5876-4-21",
+   "id": "pmid:16696857",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16696857",
+   "title": "Clonal analysis of palmar fibromatosis: a study whether palmar fibromatosis is a real tumor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awl096",
+   "id": "pmid:16621916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16621916",
+   "title": "Natural history of spinal and bulbar muscular atrophy (SBMA): a study of 223 Japanese patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1525-1438.2006.00300.x",
+   "id": "pmid:16515589",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16515589",
+   "title": "CAG repeat length in exon 1 of the androgen receptor gene is related to age of diagnosis but not germ line BRCA1 mutation status in ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/03079450500465775",
+   "id": "pmid:16493814",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16493814",
+   "title": "Organization of the Mycoplasma synoviae WVU 1853T vlhA gene locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/01.coc.0000195085.34162.88",
+   "id": "pmid:16462497",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16462497",
+   "title": "Influence of number of CAG repeats on local control in the RTOG 86-10 protocol.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1043/0003-3219(2006)076[0066:rmeasa]2.0.co;2",
+   "id": "pmid:16448271",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16448271",
+   "title": "Rapid maxillary expansion and surgically assisted rapid maxillary expansion effects on nasal volume.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-005-0346-5",
+   "id": "pmid:16437189",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16437189",
+   "title": "South Indian men with reduced CAG repeat length in the androgen receptor gene have an increased risk of prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10552-005-0454-8",
+   "id": "pmid:16425097",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16425097",
+   "title": "Genetic Susceptibility to Prostate Cancer: Prostate-specific Antigen and its Interaction with the Androgen Receptor (United States).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2005-2354",
+   "id": "pmid:16403814",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16403814",
+   "title": "Decreased androgen receptor gene methylation in premature pubarche: a novel pathogenetic mechanism?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.psyneuen.2005.11.004",
+   "id": "pmid:16377095",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16377095",
+   "title": "Association study of androgen receptor CAG repeat polymorphism and male violent criminal activity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-05-0540",
+   "id": "pmid:16365010",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16365010",
+   "title": "AIB1 polymorphisms predict aggressive ovarian cancer phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.20735",
+   "id": "pmid:16358333",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16358333",
+   "title": "Mutant androgen receptor accumulation in spinal and bulbar muscular atrophy scrotal skin: a pathogenic marker.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-05-1058",
+   "id": "pmid:16299230",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16299230",
+   "title": "Androgen mediation of thrombocytosis in epithelial ovarian cancer biology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.21516",
+   "id": "pmid:16187285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16187285",
+   "title": "Alleles with short CAG and GGN repeats in the androgen receptor gene are associated with benign endometrial cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2265.2005.02354.x",
+   "id": "pmid:16117826",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16117826",
+   "title": "Androgen receptor polymorphism (CAG repeats) and androgenicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:16008071",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16008071",
+   "title": "Rapid maxillary expansion and nasal patency in children with Down syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2005-0432",
+   "id": "pmid:15956082",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15956082",
+   "title": "Androgen receptor CAGn repeat length influences phenotype of 47,XXY (Klinefelter) syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10709-004-5091-8",
+   "id": "pmid:15954500",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15954500",
+   "title": "CAG repeat length in an infertile male population of Irish origin.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2005.00450.x",
+   "id": "pmid:15952987",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15952987",
+   "title": "Is reduced CAG repeat length in androgen receptor gene associated with risk of prostate cancer in Indian population?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2004.11.080",
+   "id": "pmid:15950642",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15950642",
+   "title": "Androgen receptor gene CAG length polymorphism in women with polycystic ovary syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:15876692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15876692",
+   "title": "CAG repeat polymorphism in the androgen receptor (AR) gene of SBMA patients and a control group.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-04-0778",
+   "id": "pmid:15824176",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15824176",
+   "title": "The E211 G>A androgen receptor polymorphism is associated with a decreased risk of metastatic prostate cancer and androgenetic alopecia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1043/0003-3219(2005)075<0001:nacdtr>2.0.co;2",
+   "id": "pmid:15747808",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15747808",
+   "title": "Nasal airway changes due to rapid maxillary expansion timing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.leukres.2004.08.008",
+   "id": "pmid:15725470",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15725470",
+   "title": "The presence of clonal cell subpopulations in peripheral blood and bone marrow of patients with refractory cytopenia with multilineage dysplasia but not in patients with refractory anemia may reflect a multistep pathogenesis of myelodysplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2005.01.104",
+   "id": "pmid:15721279",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15721279",
+   "title": "GGC and StuI polymorphism on the androgen receptor gene in endometrial cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh381",
+   "id": "pmid:15659427",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15659427",
+   "title": "Widespread nuclear and cytoplasmic accumulation of mutant androgen receptor in SBMA patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10549-004-0781-6",
+   "id": "pmid:15609126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15609126",
+   "title": "Increased frequency of long androgen receptor CAG repeats in male breast cancers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pros.20178",
+   "id": "pmid:15599941",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15599941",
+   "title": "Polymorphic forms of prostate specific antigen and their interaction with androgen receptor trinucleotide repeats in prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/427224",
+   "id": "pmid:15570555",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15570555",
+   "title": "Systematic evaluation of genetic variation at the androgen receptor locus and risk of prostate cancer in a multiethnic cohort study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15216540400008952",
+   "id": "pmid:15545219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15545219",
+   "title": "Androgen receptor gene methylation and exon one CAG repeat length in ovarian cancer: differences from breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2004-0293",
+   "id": "pmid:15472213",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15472213",
+   "title": "Linkage between cryptorchidism, hypospadias, and GGN repeat length in the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ejo/26.4.397",
+   "id": "pmid:15366384",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15366384",
+   "title": "Evaluation of nasal airway resistance during rapid maxillary expansion using acoustic rhinometry.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2004.06.163",
+   "id": "pmid:15358199",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15358199",
+   "title": "Distribution of a single nucleotide polymorphism on codon 211 of the androgen receptor gene and its correlation with human renal cell cancer in Japanese patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejca.2004.06.004",
+   "id": "pmid:15341991",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15341991",
+   "title": "Linkage between androgen receptor gene CAG trinucleotide repeat length and testicular germ cell cancer histological type and clinical stage.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5144/0256-4947.2004.21",
+   "id": "pmid:15310009",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15310009",
+   "title": "Length and somatic mosaicism of CAG and GGN repeats in the androgen receptor gene and the risk of prostate cancer in men with benign prostatic hyperplasia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddh181",
+   "id": "pmid:15198988",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15198988",
+   "title": "Structural and functional consequences of glutamine tract variation in the androgen receptor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.20044",
+   "id": "pmid:15146455",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15146455",
+   "title": "The androgen receptor gene mutations database (ARDB): 2004 update.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jsgi.2003.11.002",
+   "id": "pmid:15120698",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15120698",
+   "title": "Androgen receptor gene cytosine, adenine, and guanine trinucleotide repeats in patients with endometriosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/molehr/gah054",
+   "id": "pmid:15044606",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15044606",
+   "title": "Androgen receptor gene CAG and GGC repeat lengths in idiopathic male infertility.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0896-6273(04)00082-0",
+   "id": "pmid:15003169",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15003169",
+   "title": "Androgen receptor YAC transgenic mice recapitulate SBMA motor neuronopathy and implicate VEGF164 in the motor neuron degeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2265.2003.01917.x",
+   "id": "pmid:14974917",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14974917",
+   "title": "The androgen receptor gene CAG polymorphism is associated with the severity of coronary artery disease in men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/0008-5472.can-03-2887",
+   "id": "pmid:14973115",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14973115",
+   "title": "Polymorphism in the androgen receptor and mammographic density in women taking and not taking estrogen and progestin therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1054/brst.1999.0070",
+   "id": "pmid:14731580",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14731580",
+   "title": "Androgen receptor CAG repeat lengths in ductal carcinoma in situ of breast, longest in apocrine variety.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2003.09.074",
+   "id": "pmid:14698481",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14698481",
+   "title": "The effect of polyglutamine expansion in the human androgen receptor on its ability to suppress beta-catenin-Tcf/Lef dependent transcription.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1368-8375(03)00149-0",
+   "id": "pmid:14693242",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14693242",
+   "title": "The CAG repeat polymorphism in the androgen receptor gene (AR) and its relationship to head and neck cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:14691592",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14691592",
+   "title": "Androgen receptor gene polymorphism and prostate cancer in Taiwan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/a:1026233927714",
+   "id": "pmid:14674723",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14674723",
+   "title": "Corticotroph carcinoma presenting as a silent corticotroph adenoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00404-002-0386-4",
+   "id": "pmid:14605819",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14605819",
+   "title": "Identification of a mutant allele of the androgen receptor gene in a family with androgen insensitivity syndrome: detection of carriers and prenatal diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0361-090x(03)00106-5",
+   "id": "pmid:14585317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14585317",
+   "title": "Androgen receptor CAG repeat polymorphism in prostate cancer from a Brazilian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2605.2003.00425.x",
+   "id": "pmid:14511217",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14511217",
+   "title": "Cytogenetic and molecular analysis of the Y chromosome: absence of a significant relationship between CAG repeat length in exon 1 of the androgen receptor gene and infertility in Indian men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:14506156",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14506156",
+   "title": "Short androgen receptor allele length is a poor prognostic factor in epithelial ovarian carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00404-002-0405-5",
+   "id": "pmid:12898143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12898143",
+   "title": "Identification of a mutant allele of the androgen receptor gene in a family with androgen insensitivity syndrome: detection of carriers and prenatal diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1200/jco.2003.11.102",
+   "id": "pmid:12860943",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12860943",
+   "title": "Androgen receptor mutations in androgen-independent prostate cancer: Cancer and Leukemia Group B Study 9663.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0006-291x(03)00883-0",
+   "id": "pmid:12767946",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12767946",
+   "title": "The CAG repeats in exon 1 of the androgen receptor gene are significantly longer in endometrial cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2605.2003.00415.x",
+   "id": "pmid:12755998",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12755998",
+   "title": "The polymorphic androgen receptor gene CAG repeat, pituitary-testicular function and andropausal symptoms in ageing men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m302975200",
+   "id": "pmid:12714591",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12714591",
+   "title": "Hsp105alpha suppresses the aggregation of truncated androgen receptor with expanded CAG repeats and cell toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0090-4295(02)02414-7",
+   "id": "pmid:12670590",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12670590",
+   "title": "Analysis of G/A polymorphism in the androgen response element I of the PSA gene and its interactions with the androgen receptor polymorphisms.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/j.1939-4640.2003.tb02673.x",
+   "id": "pmid:12634316",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12634316",
+   "title": "An increased CAG repeat length in the androgen receptor gene in azoospermic ICSI candidates.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:12632109",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12632109",
+   "title": "Difference between Swedish and Japanese men in the association between AR CAG repeats and prostate cancer suggesting a susceptibility-modifying locus overlapping the androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/a:1021369508561",
+   "id": "pmid:12602915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12602915",
+   "title": "Androgen receptor gene alterations in Finnish male breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1463-1326.2003.00243.x",
+   "id": "pmid:12542725",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12542725",
+   "title": "Aldose reductase gene polymorphism is associated with progression of diabetic nephropathy in Japanese patients with type 1 diabetes mellitus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2605.2003.00388.x",
+   "id": "pmid:12534937",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12534937",
+   "title": "Absence of association of androgen receptor trinucleotide expansion and poor semen quality.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-5347(05)64073-6",
+   "id": "pmid:12478141",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12478141",
+   "title": "Androgen receptor gene polyglutamine length is associated with testicular histology in infertile patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5200880",
+   "id": "pmid:12404104",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12404104",
+   "title": "Androgen receptor CAG repeat length in Jewish Israeli women who are BRCA1/2 mutation carriers: association with breast/ovarian cancer phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m209466200",
+   "id": "pmid:12388541",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12388541",
+   "title": "Ligand promotes intranuclear inclusions in a novel cell model of spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.10680",
+   "id": "pmid:12385020",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12385020",
+   "title": "Analysis of the polymorphic CAG repeat length in the androgen receptor gene in patients with testicular germ cell cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/carcin/23.10.1647",
+   "id": "pmid:12376473",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12376473",
+   "title": "Polymorphic CAG repeats in the androgen receptor gene, prostate-specific antigen polymorphism and prostate cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1399-0004.2002.620303.x",
+   "id": "pmid:12220434",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12220434",
+   "title": "Genotyping of Israeli infertile men with idiopathic oligozoospermia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-002-0776-5",
+   "id": "pmid:12189490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12189490",
+   "title": "Androgen receptor CAG polymorphism and prostate cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/11.18.2103",
+   "id": "pmid:12189162",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12189162",
+   "title": "A mouse model of spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1053/jhep.2002.33897",
+   "id": "pmid:12085360",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12085360",
+   "title": "Androgen receptor exon 1 CAG repeat length and risk of hepatocellular carcinoma in women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/17.6.1578",
+   "id": "pmid:12042281",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12042281",
+   "title": "Increased (CTG/CAG)(n) lengths in myotonic dystrophy type 1 and Machado-Joseph disease genes in idiopathic azoospermia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2605.2002.00339.x",
+   "id": "pmid:12031042",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12031042",
+   "title": "Association of oestrogen receptor alpha polymorphisms and androgen receptor CAG trinucleotide repeats with male infertility: a study in 109 Greek infertile men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11956643",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11956643",
+   "title": "Polymorphic CAG repeat length within the androgen receptor gene: identification of a subgroup of patients with increased risk of ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-001-0662-6",
+   "id": "pmid:11935317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11935317",
+   "title": "Polymorphic GGC repeats in the androgen receptor gene are associated with hereditary and sporadic prostate cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11927493",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11927493",
+   "title": "Polymorphic CAG/CAA repeat length in the AIB1/SRC-3 gene and prostate cancer risk: a population-based case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2265.2001.01403.x",
+   "id": "pmid:11894978",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11894978",
+   "title": "Lack of influence of the androgen receptor gene CAG-repeat polymorphism on sex steroid status and bone metabolism in elderly men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/11.5.515",
+   "id": "pmid:11875046",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11875046",
+   "title": "Molecular chaperones enhance the degradation of expanded polyglutamine repeat androgen receptor in a cellular model of spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1590/s0100-879x2002000200009",
+   "id": "pmid:11847524",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11847524",
+   "title": "Allelic frequencies of six polymorphic markers for risk of prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pd.236",
+   "id": "pmid:11810651",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11810651",
+   "title": "Detection of fetal cells in intrauterine lavage samples collected in the first trimester of pregnancy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/11.2.175",
+   "id": "pmid:11809726",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11809726",
+   "title": "Rescue of polyglutamine-mediated cytotoxicity by double-stranded RNA-mediated RNA interference.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.87.1.8137",
+   "id": "pmid:11788641",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11788641",
+   "title": "The androgen receptor CAG repeat polymorphism and X-chromosome inactivation in Australian Caucasian women with infertility related to polycystic ovary syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/bf02982062",
+   "id": "pmid:11721964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11721964",
+   "title": "Analysis of the distribution of CAG repeats and X-chromosome inactivation status of HUMARA gene in healthy female subjects using improved fluorescence-based assay.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1385/endo:15:2:213",
+   "id": "pmid:11720249",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11720249",
+   "title": "Tandem CAG repeats of the androgen receptor gene and prostate cancer risk in black and white men.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.86.11.7999",
+   "id": "pmid:11701709",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11701709",
+   "title": "Micropenis and the AR Gene: mutation and CAG repeat-length analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.86.10.7889",
+   "id": "pmid:11600555",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11600555",
+   "title": "The CAG repeat polymorphism in the AR gene affects high density lipoprotein cholesterol and arterial vasoreactivity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-0142(20010901)92:5<1190::aid-cncr1437>3.0.co;2-l",
+   "id": "pmid:11571732",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11571732",
+   "title": "The polymorphic CAG repeat in the androgen receptor gene in Jewish Israeli women with endometrial carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-0142(20010901)92:5<1130::aid-cncr1430>3.0.co;2-b",
+   "id": "pmid:11571725",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11571725",
+   "title": "Prostate carcinoma risk and allelic variants of genes involved in androgen biosynthesis and metabolism pathways.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1097-0142(20010815)92:4<941::aid-cncr1404>3.0.co;2-p",
+   "id": "pmid:11550169",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11550169",
+   "title": "A case-control study of the androgen receptor gene CAG repeat polymorphism in Australian prostate carcinoma subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/pros.1098",
+   "id": "pmid:11494335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11494335",
+   "title": "Polymorphic repeats in the androgen receptor gene in high-risk sibships.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/16.8.1653",
+   "id": "pmid:11473958",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11473958",
+   "title": "Mutation screening and CAG repeat length analysis of the androgen receptor gene in Klinefelter's syndrome patients with and without spermatogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.86.7.7674",
+   "id": "pmid:11443190",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11443190",
+   "title": "Evidence that longer androgen receptor polyglutamine repeats are a causal factor for genital abnormalities.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0304-3835(01)00473-6",
+   "id": "pmid:11368874",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11368874",
+   "title": "Lack of association between androgen receptor CAG polymorphism and familial breast/ovarian cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/molehr/7.5.409",
+   "id": "pmid:11331662",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11331662",
+   "title": "Hypospadias and the androgen receptor gene: mutation screening and CAG repeat length analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11330644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11330644",
+   "title": "Larger trinucleotide repeat size in the androgen receptor gene of infertile men with extremely severe oligozoospermia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004150170265",
+   "id": "pmid:11266016",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11266016",
+   "title": "Thirty-seven CAG repeats in the androgen receptor gene in two healthy individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1054/bjoc.2000.1681",
+   "id": "pmid:11259089",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11259089",
+   "title": "Codon 89 polymorphism in the human 5 alpha-reductase gene in primary breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0378-1119(00)00508-4",
+   "id": "pmid:11167027",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11167027",
+   "title": "In vivo expansion of trinucleotide repeats yields plasmid and YAC constructs for targeting and transgenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/jnci/92.24.2023",
+   "id": "pmid:11121465",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11121465",
+   "title": "Androgen-receptor gene CAG repeats, plasma testosterone levels, and risk of hepatitis B-related hepatocellular carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11016637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11016637",
+   "title": "Polymorphic CAG and GGN repeat lengths in the androgen receptor gene and prostate cancer risk: a population-based case-control study in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.85.9.6832",
+   "id": "pmid:10999852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10999852",
+   "title": "Androgen receptor gene CAG trinucleotide repeats in anovulatory infertility and polycystic ovaries.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.14.2197",
+   "id": "pmid:10958659",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10958659",
+   "title": "CREB-binding protein sequestration by expanded polyglutamine.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/molehr/6.9.861",
+   "id": "pmid:10956560",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10956560",
+   "title": "CAG trinucleotide repeats in the androgen receptor gene of infertile men exhibit stable inheritance in female offspring conceived after ICSI.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/rheumatology/39.5.530",
+   "id": "pmid:10852984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10852984",
+   "title": "Polymorphic CAG repeats of the androgen receptor gene in Japanese male patients with ankylosing spondylitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1053/hp.2000.6716",
+   "id": "pmid:10821498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10821498",
+   "title": "Molecular evidence that the stromal and epithelial cells in pleomorphic adenomas of salivary gland arise from the same origin: clonal analysis using human androgen receptor gene (HUMARA) assay.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1023/a:1006356502820",
+   "id": "pmid:10817350",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10817350",
+   "title": "Shorter CAG repeat length in the androgen receptor gene is associated with more aggressive forms of breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10794490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10794490",
+   "title": "The polymorphic exon 1 androgen receptor CAG repeat in men with a potential inherited predisposition to prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s100480050036",
+   "id": "pmid:10732798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10732798",
+   "title": "The mutation properties of spinal and bulbar muscular atrophy disease alleles.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1054/bjoc.1999.1007",
+   "id": "pmid:10732754",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10732754",
+   "title": "Desmoids in familial adenomatous polyposis are monoclonal proliferations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0959-8049(99)00310-x",
+   "id": "pmid:10717532",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10717532",
+   "title": "The androgen receptor exon 1 trinucleotide repeat does not act as a modifier of the age of presentation in breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.97.6.2898",
+   "id": "pmid:10717003",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10717003",
+   "title": "Effects of heat shock, heat shock protein 40 (HDJ-2), and proteasome inhibition on protein aggregation in cellular models of Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1464-5491.1999.00192.x",
+   "id": "pmid:10656235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10656235",
+   "title": "Length rather than a specific allele of dinucleotide repeat in the 5' upstream region of the aldose reductase gene is associated with diabetic retinopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0304-3940(99)00844-7",
+   "id": "pmid:10643885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10643885",
+   "title": "Polyglutamine repeat length influences human androgen receptor/c-Jun mediated transcription.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.leu.2401631",
+   "id": "pmid:10637497",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10637497",
+   "title": "Clonality analysis by methylation-specific PCR for the human androgen-receptor gene (HUMARA-MSP).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1076/opge.20.4.243.2273",
+   "id": "pmid:10617922",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10617922",
+   "title": "Exclusion of AR-CHED from the chromosome 20 region containing the PPMD and AD-CHED loci.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.bjc.6690746",
+   "id": "pmid:10574254",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10574254",
+   "title": "CAG repeat length in the androgen receptor gene is related to age at diagnosis of prostate cancer and response to endocrine therapy, but not to prostate cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19991126)87:3<245::aid-ajmg9>3.3.co;2-5",
+   "id": "pmid:10564878",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10564878",
+   "title": "Trinucleotide repeat polymorphism at five disease loci in mixed Hungarian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-0045(19991201)41:4<253::aid-pros5>3.0.co;2-9",
+   "id": "pmid:10544298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10544298",
+   "title": "Androgen receptor CAG repeat length polymorphism in benign prostatic hyperplasia (BPH): correlation with adenoma growth.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302578",
+   "id": "pmid:10486315",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10486315",
+   "title": "Tissue-specific somatic mosaicism in spinal and bulbar muscular atrophy is dependent on CAG-repeat length and androgen receptor--gene expression level.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/ard.58.8.500",
+   "id": "pmid:10419869",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10419869",
+   "title": "Polymorphic CAG repeats of the androgen receptor gene and rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.274.29.20229",
+   "id": "pmid:10400640",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10400640",
+   "title": "The linkage of Kennedy's neuron disease to ARA24, the first identified androgen receptor polyglutamine region-associated coactivator.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390050945",
+   "id": "pmid:10323251",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10323251",
+   "title": "Significance of the CAG repeat length in the androgen receptor gene (AR) for the transactivation function of an M780I mutant AR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5200298",
+   "id": "pmid:10234512",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10234512",
+   "title": "(CAG)nCAA and GGN repeats in the human androgen receptor gene are not associated with prostate cancer in a French-German population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000015160",
+   "id": "pmid:9925917",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9925917",
+   "title": "Polyclonal expansion of cells with trisomy 7 in synovia from patients with osteoarthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1471-4159.1999.0720185.x",
+   "id": "pmid:9886069",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9886069",
+   "title": "Kennedy's disease: caspase cleavage of the androgen receptor is a crucial event in cytotoxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/bcmd.1998.0213",
+   "id": "pmid:9880240",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9880240",
+   "title": "X chromosome inactivation patterns in normal females.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9815849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9815849",
+   "title": "Androgen receptor variants with short glutamine or glycine repeats may identify unique subpopulations of men with prostate cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/bbrc.1998.9624",
+   "id": "pmid:9813160",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9813160",
+   "title": "Caspase-3 cleaves the expanded androgen receptor protein of spinal and bulbar muscular atrophy in a polyglutamine repeat length-dependent manner.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.1998.tb03718.x",
+   "id": "pmid:9761394",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9761394",
+   "title": "Spinal and bulbar muscular atrophy (SBMA): somatic stability of an expanded CAG repeat in fetal tissues.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/pl00006391",
+   "id": "pmid:9732460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9732460",
+   "title": "Evolution of the primate androgen receptor: a structural basis for disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1097-0142(19980901)83:5<867::aid-cncr10>3.0.co;2-t",
+   "id": "pmid:9731888",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9731888",
+   "title": "Clonal analysis of superficial depressed-type gastric carcinoma in humans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8652(199808)58:4<263::aid-ajh2>3.0.co;2-o",
+   "id": "pmid:9692387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9692387",
+   "title": "Clonal analysis of hematopoietic cells using a novel polymorphic site of the X chromosome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/120347549800300103",
+   "id": "pmid:9677254",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9677254",
+   "title": "Androgen receptor polymorphisms (CAG repeat lengths) in androgenetic alopecia, hirsutism, and acne.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/7.6.959",
+   "id": "pmid:9580659",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9580659",
+   "title": "Androgen receptor YAC transgenic mice carrying CAG 45 alleles show trinucleotide repeat instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/7.4.693",
+   "id": "pmid:9499423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9499423",
+   "title": "Cleavage, aggregation and toxicity of the expanded androgen receptor in spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/514872",
+   "id": "pmid:9382110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9382110",
+   "title": "Deletion of all CGG repeats plus flanking sequences in FMR1 does not abolish gene expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.49.2.568",
+   "id": "pmid:9270598",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9270598",
+   "title": "Spinobulbar muscular atrophy can mimic ALS: the importance of genetic testing in male patients with atypical ALS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:9094973",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9094973",
+   "title": "Evidence for monoclonal expansion of epithelial cells in ovarian endometrial cysts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0297-197",
+   "id": "pmid:9020849",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9020849",
+   "title": "Instability of highly expanded CAG repeats in mice transgenic for the Huntington's disease mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s001250050605",
+   "id": "pmid:8960833",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8960833",
+   "title": "UKPDS 19: heterogeneity in NIDDM: separate contributions of IRS-1 and beta 3-adrenergic-receptor mutations to insulin resistance and obesity respectively with no evidence for glycogen synthase gene mutations. UK Prospective Diabetes Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jcem.81.12.8954049",
+   "id": "pmid:8954049",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8954049",
+   "title": "Androgen receptor CAG repeat lengths in prostate cancer: correlation with age of onset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1172/jci118984",
+   "id": "pmid:8878435",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8878435",
+   "title": "Demonstration of an osteoblast defect in two cases of human malignant osteopetrosis. Correction of the phenotype after bone marrow transplant.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0303-7207(95)03741-1",
+   "id": "pmid:8737374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8737374",
+   "title": "CAG-repeat expansion in androgen receptor in Kennedy's disease is not a loss of function mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0022-510x(95)00249-2",
+   "id": "pmid:8926495",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8926495",
+   "title": "Differential pattern in tissue-specific somatic mosaicism of expanded CAG trinucleotide repeats in dentatorubral-pallidoluysian atrophy, Machado-Joseph disease, and X-linked recessive spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1098-1004(1996)8:1<32::aid-humu4>3.0.co;2-r",
+   "id": "pmid:8807333",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8807333",
+   "title": "Somatic stability of the expanded CAG trinucleotide repeat in X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1651-2227.1995.tb13575.x",
+   "id": "pmid:8645957",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8645957",
+   "title": "Prevalence, genetics and clinical presentation of chronic granulomatous disease in Sweden.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2141.1995.tb08422.x",
+   "id": "pmid:7772520",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7772520",
+   "title": "Clonal analysis of peripheral blood and haemopoietic colonies in patients with aplastic anaemia and refractory anaemia using the polymorphic short tandem repeat on the human androgen-receptor (HUMARA) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/4.2.303",
+   "id": "pmid:7757084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7757084",
+   "title": "CAG repeat length variation in sperm from a patient with Kennedy's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0295-191",
+   "id": "pmid:7719348",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7719348",
+   "title": "Stability of an expanded trinucleotide repeat in the androgen receptor gene in transgenic mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/22.15.3181",
+   "id": "pmid:8065934",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8065934",
+   "title": "The length and location of CAG trinucleotide repeats in the androgen receptor N-terminal domain affect transactivation function.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0894-531",
+   "id": "pmid:7951325",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7951325",
+   "title": "Studying human mutations by sperm typing: instability of CAG trinucleotide repeats in the human androgen receptor gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0022-510x(94)90054-x",
+   "id": "pmid:7515106",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7515106",
+   "title": "Exonic trinucleotide repeats and expression of androgen receptor gene in spinal cord from X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/mcpr.1993.1045",
+   "id": "pmid:8232348",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8232348",
+   "title": "Fluorescent approaches to diagnosis of Lesch-Nyhan syndrome and quantitative analysis of carrier status.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.42.12.2300",
+   "id": "pmid:1461383",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1461383",
+   "title": "Strong correlation between the number of CAG repeats in androgen receptor genes and the clinical onset of features of spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/0006-291x(92)91761-e",
+   "id": "pmid:1734865",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1734865",
+   "title": "A novel primer extension method to detect the number of CAG repeats in the androgen receptor gene in families with X-linked spinal and bulbar muscular atrophy.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": "67545317-67545383",
+   "path": "coordinates.hg38",
+   "reason": "counted tract only. On the STRchive interval a normal 22-CAG reference reads as about 34 'copies', the benign maximum. Four extra CAG would read as 38, which is pathogenic",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "67545316-67545419 (103 bp)"
+    },
+    {
+     "source": "this work",
+     "value": "67545317-67545383 (66 bp)"
+    },
+    {
+     "source": "STRipy",
+     "value": "67545316-67545385"
+    }
+   ]
+  },
+  {
+   "chosen": 22,
+   "path": "motifs.ref_copies",
+   "reason": "STRchive value = interval length / 3",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 34.0
+    },
+    {
+     "source": "this work",
+     "value": 22
+    }
+   ]
+  },
+  {
+   "chosen": 38,
+   "path": "length_model.pathogenic_min",
+   "reason": "two sources agree",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 38
+    },
+    {
+     "source": "GeneReviews",
+     "value": 38
+    },
+    {
+     "source": "STRipy",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "chosen": 9,
+   "path": "length_model.benign_min",
+   "reason": "sampling floor only",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 9
+    },
+    {
+     "source": "GeneReviews",
+     "value": "5 or 7"
+    },
+    {
+     "source": "STRipy",
+     "value": 17
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=66765159;end=66765225"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1; end -36: STRchive runs through CAA + 15 bp of non-repeat + a second (CAG)6 tract (103 bp, ref_copies 34)",
+   "replaces": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 66765261,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     }
+    ],
+    "start0": 66765158
+   },
+   "value": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 66765225,
+    "length_bp": 66,
+    "start0": 66765159
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=67545317;end=67545383"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1; end -36: STRchive runs through CAA + 15 bp of non-repeat + a second (CAG)6 tract (103 bp, ref_copies 34)",
+   "replaces": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 67545419,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     }
+    ],
+    "start0": 67545316
+   },
+   "value": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 67545383,
+    "length_bp": 66,
+    "start0": 67545317
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=65975148;end=65975214"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1; end -36: STRchive runs through CAA + 15 bp of non-repeat + a second (CAG)6 tract (103 bp, ref_copies 34)",
+   "replaces": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 65975250,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SBMA_AR"
+     }
+    ],
+    "start0": 65975147
+   },
+   "value": {
+    "chrom": "chrX",
+    "convention": "0-based half-open",
+    "end": 65975214,
+    "length_bp": 66,
+    "start0": 65975148
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Amyotrophic Lateral Sclerosis Spectrum Disorders GCEP",
+   "Date": "08/08/2023",
+   "Description": "Curated as Kennedy disease (MONDO:0010735) and Spinal and bulbar muscular atrophy, X-linked 1 (MIM:313200) was an included phenotype https://search.clinicalgenome.org/CCID:004161",
+   "Disease_ID": "SBMA",
+   "Gene": "AR",
+   "Inheritance": "XR",
+   "Locus_ID": "SBMA_AR",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP9",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": 11,
+   "publication_interval_years": 32,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 7.5
+   },
+   "total_score": 13.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Typical: 20-49 [@pmid:11436124]; Range: 8 [@pmid:15851746] - 83 [@doi:10.17161/2tmg0f25]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 83.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 8.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "CGGV:assertion_a05eab29-c7e9-4b2a-9378-ac384962b69c-2023-08-08T190000.000Z",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "url": "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_a05eab29-c7e9-4b2a-9378-ac384962b69c-2023-08-08T190000.000Z"
+    }
+   ],
+   "value": {
+    "classification": "Definitive",
+    "id": "CGGV:assertion_a05eab29-c7e9-4b2a-9378-ac384962b69c-2023-08-08T190000.000Z",
+    "moi": "XL",
+    "mondo": "MONDO:0010735",
+    "panel": "ALS Spectrum Disorders GCEP, 2023-08-08"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Spinal and bulbar muscular atrophy, Kennedy Disease"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Kennedy's disease, also known as bulbospinal muscular atrophy (BSMA), is a rare X-linked recessive motor neuron disease characterized by proximal and bulbar muscle wasting [@mondo:0010735]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "SBMA"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "6818"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:644",
+     "release": "2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations"
+    }
+   ],
+   "value": {
+    "mondo": "MONDO:0010735",
+    "n_submitters": 6,
+    "strongest": "Definitive"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "HP:0000029 Testicular atrophy",
+    "HP:0000144 Decreased fertility",
+    "HP:0000153 Abnormality of the mouth",
+    "HP:0000763 Sensory neuropathy",
+    "HP:0000771 Gynecomastia",
+    "HP:0001252 Hypotonia",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001283 Bulbar palsy",
+    "HP:0001288 Gait disturbance",
+    "HP:0001337 Tremor",
+    "HP:0001618 Dysphonia",
+    "HP:0002015 Dysphagia",
+    "HP:0002380 Fasciculations",
+    "HP:0003119 Abnormal circulating lipid concentration",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003394 Muscle spasm",
+    "HP:0003690 Limb muscle weakness",
+    "HP:0005978 Type II diabetes mellitus",
+    "HP:0008981 Calf muscle hypertrophy",
+    "HP:0009830 Peripheral neuropathy",
+    "HP:0100022 Abnormality of movement",
+    "HP:0100639 Erectile dysfunction"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "XR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "SPN404"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Polyglutamine alters protein conformation leading to gain-of-function neurodegeneration [@pmid:29398703; @pmid:36169768]. Transcriptional dysregulation, axonal transport disruption, and mitochondrial dysfunction also play causative roles in the neurodegeneration [@pmid:22609045]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "333282"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0010735",
+     "query": "OMIM:313200",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "0010735"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "313200"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:481",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "481"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "1/30000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "1-2/100,000 (population-specific, higher in Finnish population, Canadian population) [@pmid:37628685]; 1/30,000 [@orphanet:481]; mutation frequency of 1:3182 10x more frequent than reported disease prevalence of 1 in 30,000 [@pmid:36797998]. Only documented in patients with European/Asian ancestry, including Scandinavian, English, Belgian, French, Italian, German, Polish, Spanish, Swiss, Moroccan, Turkish, Chinese, Japanese (more common because of a founder effect), East Indian (potentially related to Japanese founder mutation) [@pmid:37578398], Korean, and Vietnamese populations [@genereviews:NBK1333]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "source": "UCSC sequence, codon reading (inferred)"
+    },
+    {
+     "id": "NBK1333:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "polyQ: (CAG)n + CAA -> Q(n+1) (hg38 Q23), then E T S P R Q6"
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 49.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 20.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "note": "lengths chosen from length_model.categories",
+     "source": "this work (synthetic benchmark alleles)"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "(CAG)22"
+     ],
+     "id": "male_ref",
+     "sex": "XY"
+    },
+    {
+     "alleles": [
+      "(CAG)22",
+      "(CAG)19"
+     ],
+     "id": "female_ref",
+     "sex": "XX"
+    },
+    {
+     "alleles": [
+      "(CAG)35"
+     ],
+     "id": "male_uncertain_35",
+     "sex": "XY"
+    },
+    {
+     "alleles": [
+      "(CAG)44"
+     ],
+     "id": "male_pathogenic",
+     "sex": "XY"
+    },
+    {
+     "alleles": [
+      "(CAG)44",
+      "(CAG)21"
+     ],
+     "id": "female_carrier",
+     "sex": "XX"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "Polymorphism of the downstream (CAG)6 and CAA",
+  "Population length distribution not retrieved (STRipy cross-check only)",
+  "ClinVar (tool failed)",
+  "ExpansionHunter/TRGT/LongTR catalog definitions for this locus were not checked"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "AR"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "CAG/CTG phase consistent with strand",
+     "source": "UCSC sequence"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:644",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:644"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "SBMA_AR"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Coding Exon 1"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:644",
+     "note": "mane_select field, via call_tool",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000374690.9",
+    "refseq": "NM_000044.6"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "313700"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "1991 [@pmid:2062380]; the first triplet disease to be discovered [@pmid:15313856]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 34
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 9
+  },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "normal": [
+     9,
+     34
+    ],
+    "pathogenic": [
+     38,
+     68
+    ],
+    "reduced_penetrance": [
+     36,
+     37
+    ],
+    "sex_rule": "males hemizygous (1 haplotype); females 2 haplotypes, usually subclinical",
+    "uncertain": [
+     35,
+     35
+    ]
+   }
+  },
+  "count_convention": {
+   "provenance": [
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "UCSC sequence"
+    }
+   ],
+   "value": "Pure CAG count of the main tract starting at codon 58 (GeneReviews NBK1333:0038/0040, HGVS c.172_174CAG(n) on NM_000044.3). Reference = 22"
+  },
+  "intermediate_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 37
+  },
+  "intermediate_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 36
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 68
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/AR"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 38
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "pmid:42663068",
+    "pmid:42549226",
+    "pmid:42538437",
+    "pmid:42485097",
+    "pmid:42436779",
+    "pmid:42412610",
+    "pmid:42411473",
+    "pmid:42396269",
+    "pmid:42239750",
+    "pmid:42196324",
+    "pmid:42138244",
+    "pmid:42070078",
+    "pmid:42067676",
+    "pmid:41762523",
+    "pmid:41564929",
+    "pmid:41552385",
+    "pmid:41513898",
+    "pmid:41361869",
+    "pmid:41246945",
+    "pmid:40912964",
+    "pmid:40614362",
+    "pmid:40585427",
+    "pmid:40488202",
+    "pmid:40450087",
+    "pmid:40371721",
+    "pmid:40366765",
+    "pmid:40031964",
+    "pmid:39755011",
+    "pmid:39729861",
+    "pmid:39694906",
+    "pmid:39570490",
+    "pmid:39189540",
+    "pmid:39140081",
+    "pmid:38976730",
+    "pmid:38860410",
+    "pmid:38737445",
+    "pmid:38701087",
+    "pmid:38585669",
+    "pmid:38284836",
+    "pmid:38171945",
+    "pmid:37936145",
+    "pmid:37718889",
+    "pmid:37715620",
+    "pmid:37422780",
+    "pmid:37269008",
+    "pmid:37045687",
+    "pmid:36988133",
+    "pmid:36717478",
+    "pmid:36701310",
+    "pmid:36622568",
+    "pmid:36599645",
+    "pmid:36585400",
+    "pmid:36142533",
+    "pmid:36137740",
+    "pmid:35982373",
+    "pmid:35876459",
+    "pmid:35872088",
+    "pmid:35867854",
+    "pmid:35661131",
+    "pmid:35599735",
+    "pmid:35571498",
+    "pmid:35237894",
+    "pmid:35230239",
+    "pmid:35189449",
+    "pmid:35182509",
+    "pmid:35165376",
+    "pmid:34914563",
+    "pmid:34744823",
+    "pmid:34723064",
+    "pmid:34407295",
+    "pmid:34390226",
+    "pmid:34372915",
+    "pmid:34006154",
+    "pmid:33865179",
+    "pmid:33738134",
+    "pmid:33714752",
+    "pmid:33261594",
+    "pmid:33191626",
+    "pmid:32989102",
+    "pmid:32856855",
+    "pmid:32468478",
+    "pmid:32216057",
+    "pmid:32166698",
+    "pmid:32152060",
+    "pmid:32070397",
+    "pmid:31901908",
+    "pmid:31522753",
+    "pmid:31446215",
+    "pmid:31303548",
+    "pmid:31179189",
+    "pmid:31040020",
+    "pmid:31030566",
+    "pmid:31019916",
+    "pmid:30940675",
+    "pmid:30886222",
+    "pmid:30838350",
+    "pmid:30837566",
+    "pmid:30615214",
+    "pmid:30612224",
+    "pmid:30415810",
+    "pmid:30351503",
+    "pmid:30314815",
+    "pmid:30247609",
+    "pmid:30206564",
+    "pmid:30206283",
+    "pmid:30156935",
+    "pmid:30156032",
+    "pmid:30139231",
+    "pmid:30120431",
+    "pmid:30043577",
+    "pmid:30019487",
+    "pmid:30019104",
+    "pmid:29914823",
+    "pmid:29886316",
+    "pmid:29809168",
+    "pmid:29714466",
+    "pmid:29706560",
+    "pmid:29571584",
+    "pmid:29556396",
+    "pmid:29464380",
+    "pmid:29364557",
+    "pmid:29299905",
+    "pmid:29249939",
+    "pmid:28963363",
+    "pmid:28915409",
+    "pmid:28780536",
+    "pmid:28585930",
+    "pmid:28511915",
+    "pmid:28367605",
+    "pmid:28295444",
+    "pmid:27873769",
+    "pmid:27807533",
+    "pmid:27669432",
+    "pmid:27634944",
+    "pmid:27517091",
+    "pmid:27251588",
+    "pmid:27193223",
+    "pmid:27066582",
+    "pmid:26872663",
+    "pmid:26772404",
+    "pmid:26691666",
+    "pmid:26541420",
+    "pmid:26511871",
+    "pmid:26499105",
+    "pmid:26410037",
+    "pmid:26406407",
+    "pmid:26355245",
+    "pmid:26345963",
+    "pmid:26298608",
+    "pmid:26266536",
+    "pmid:26246877",
+    "pmid:26221130",
+    "pmid:26043854",
+    "pmid:25979597",
+    "pmid:25925349",
+    "pmid:25889790",
+    "pmid:25828775",
+    "pmid:25746115",
+    "pmid:25665908",
+    "pmid:25637315",
+    "pmid:25536734",
+    "pmid:25520876",
+    "pmid:25514102",
+    "pmid:25455261",
+    "pmid:25230321",
+    "pmid:25217983",
+    "pmid:25148265",
+    "pmid:25122660",
+    "pmid:25078280",
+    "pmid:25047668",
+    "pmid:25027083",
+    "pmid:24974051",
+    "pmid:24966714",
+    "pmid:24925673",
+    "pmid:24925468",
+    "pmid:24872216",
+    "pmid:24824408",
+    "pmid:24793825",
+    "pmid:24742458",
+    "pmid:24711544",
+    "pmid:24691874",
+    "pmid:24581183",
+    "pmid:24566949",
+    "pmid:24391916",
+    "pmid:24274329",
+    "pmid:24256885",
+    "pmid:24200287",
+    "pmid:24120273",
+    "pmid:23799424",
+    "pmid:23789051",
+    "pmid:23732677",
+    "pmid:23679084",
+    "pmid:23545426",
+    "pmid:23515294",
+    "pmid:23467468",
+    "pmid:23441776",
+    "pmid:23388696",
+    "pmid:23377847",
+    "pmid:23364790",
+    "pmid:23359804",
+    "pmid:23272232",
+    "pmid:23184046",
+    "pmid:23167717",
+    "pmid:23136466",
+    "pmid:23062703",
+    "pmid:22941760",
+    "pmid:22819977",
+    "pmid:22792352",
+    "pmid:22765868",
+    "pmid:22736030",
+    "pmid:22731640",
+    "pmid:22653589",
+    "pmid:22652498",
+    "pmid:24052720",
+    "pmid:22333840",
+    "pmid:22233359",
+    "pmid:22107839",
+    "pmid:22068615",
+    "pmid:22038041",
+    "pmid:22025404",
+    "pmid:21977989",
+    "pmid:21664238",
+    "pmid:21643744",
+    "pmid:21642359",
+    "pmid:21486420",
+    "pmid:21445561",
+    "pmid:21410629",
+    "pmid:21270324",
+    "pmid:21247881",
+    "pmid:21089003",
+    "pmid:20880698",
+    "pmid:20689246",
+    "pmid:20425835",
+    "pmid:20353269",
+    "pmid:20233785",
+    "pmid:20127024",
+    "pmid:20063560",
+    "pmid:19956434",
+    "pmid:19818997",
+    "pmid:19692580",
+    "pmid:19684044",
+    "pmid:19497852",
+    "pmid:19482445",
+    "pmid:19237573",
+    "pmid:19228953",
+    "pmid:19218788",
+    "pmid:19211034",
+    "pmid:19207614",
+    "pmid:19100835",
+    "pmid:19095061",
+    "pmid:19062046",
+    "pmid:18962445",
+    "pmid:18783352",
+    "pmid:18762554",
+    "pmid:18645714",
+    "pmid:18642379",
+    "pmid:18624843",
+    "pmid:18610651",
+    "pmid:18592136",
+    "pmid:18446630",
+    "pmid:18365230",
+    "pmid:18323476",
+    "pmid:18222439",
+    "pmid:18217192",
+    "pmid:18191848",
+    "pmid:18181049",
+    "pmid:18097504",
+    "pmid:17997416",
+    "pmid:17984450",
+    "pmid:17984063",
+    "pmid:17979523",
+    "pmid:17854832",
+    "pmid:17852020",
+    "pmid:17825390",
+    "pmid:17635942",
+    "pmid:17556727",
+    "pmid:17507624",
+    "pmid:17507457",
+    "pmid:17465263",
+    "pmid:17440439",
+    "pmid:17431729",
+    "pmid:17372242",
+    "pmid:17321486",
+    "pmid:17230529",
+    "pmid:17161354",
+    "pmid:17137601",
+    "pmid:17027356",
+    "pmid:16859836",
+    "pmid:16847812",
+    "pmid:16817826",
+    "pmid:16813680",
+    "pmid:16804045",
+    "pmid:16793958",
+    "pmid:16772330",
+    "pmid:16696857",
+    "pmid:16621916",
+    "pmid:16515589",
+    "pmid:16493814",
+    "pmid:16462497",
+    "pmid:16448271",
+    "pmid:16437189",
+    "pmid:16425097",
+    "pmid:16403814",
+    "pmid:16377095",
+    "pmid:16365010",
+    "pmid:16358333",
+    "pmid:16299230",
+    "pmid:16187285",
+    "pmid:16117826",
+    "pmid:16008071",
+    "pmid:15956082",
+    "pmid:15954500",
+    "pmid:15952987",
+    "pmid:15950642",
+    "pmid:15876692",
+    "pmid:15824176",
+    "pmid:15747808",
+    "pmid:15725470",
+    "pmid:15721279",
+    "pmid:15659427",
+    "pmid:15609126",
+    "pmid:15599941",
+    "pmid:15570555",
+    "pmid:15545219",
+    "pmid:15472213",
+    "pmid:15366384",
+    "pmid:15358199",
+    "pmid:15341991",
+    "pmid:15310009",
+    "pmid:15198988",
+    "pmid:15146455",
+    "pmid:15120698",
+    "pmid:15044606",
+    "pmid:15003169",
+    "pmid:14974917",
+    "pmid:14973115",
+    "pmid:14731580",
+    "pmid:14698481",
+    "pmid:14693242",
+    "pmid:14691592",
+    "pmid:14674723",
+    "pmid:14605819",
+    "pmid:14585317",
+    "pmid:14511217",
+    "pmid:14506156",
+    "pmid:12898143",
+    "pmid:12860943",
+    "pmid:12767946",
+    "pmid:12755998",
+    "pmid:12714591",
+    "pmid:12670590",
+    "pmid:12634316",
+    "pmid:12632109",
+    "pmid:12602915",
+    "pmid:12542725",
+    "pmid:12534937",
+    "pmid:12478141",
+    "pmid:12404104",
+    "pmid:12388541",
+    "pmid:12385020",
+    "pmid:12376473",
+    "pmid:12220434",
+    "pmid:12189490",
+    "pmid:12189162",
+    "pmid:12085360",
+    "pmid:12042281",
+    "pmid:12031042",
+    "pmid:11956643",
+    "pmid:11935317",
+    "pmid:11927493",
+    "pmid:11894978",
+    "pmid:11875046",
+    "pmid:11847524",
+    "pmid:11810651",
+    "pmid:11809726",
+    "pmid:11788641",
+    "pmid:11721964",
+    "pmid:11720249",
+    "pmid:11701709",
+    "pmid:11600555",
+    "pmid:11571732",
+    "pmid:11571725",
+    "pmid:11550169",
+    "pmid:11494335",
+    "pmid:11473958",
+    "pmid:11443190",
+    "pmid:11368874",
+    "pmid:11331662",
+    "pmid:11330644",
+    "pmid:11266016",
+    "pmid:11259089",
+    "pmid:11167027",
+    "pmid:11121465",
+    "pmid:11016637",
+    "pmid:10999852",
+    "pmid:10958659",
+    "pmid:10956560",
+    "pmid:10852984",
+    "pmid:10821498",
+    "pmid:10817350",
+    "pmid:10794490",
+    "pmid:10732798",
+    "pmid:10732754",
+    "pmid:10717532",
+    "pmid:10717003",
+    "pmid:10656235",
+    "pmid:10643885",
+    "pmid:10637497",
+    "pmid:10617922",
+    "pmid:10574254",
+    "pmid:10564878",
+    "pmid:10544298",
+    "pmid:10486315",
+    "pmid:10419869",
+    "pmid:10400640",
+    "pmid:10323251",
+    "pmid:10234512",
+    "pmid:9925917",
+    "pmid:9886069",
+    "pmid:9880240",
+    "pmid:9815849",
+    "pmid:9813160",
+    "pmid:9761394",
+    "pmid:9732460",
+    "pmid:9731888",
+    "pmid:9692387",
+    "pmid:9677254",
+    "pmid:9580659",
+    "pmid:9499423",
+    "pmid:9382110",
+    "pmid:9270598",
+    "pmid:9094973",
+    "pmid:9020849",
+    "pmid:8960833",
+    "pmid:8954049",
+    "pmid:8878435",
+    "pmid:8737374",
+    "pmid:8926495",
+    "pmid:8807333",
+    "pmid:8645957",
+    "pmid:7772520",
+    "pmid:7757084",
+    "pmid:7719348",
+    "pmid:8065934",
+    "pmid:7951325",
+    "pmid:7515106",
+    "pmid:8232348",
+    "pmid:1461383",
+    "pmid:1734865"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "NBK1333"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "pmid:11436124",
+    "pmid:15851746",
+    "doi:10.17161/2tmg0f25",
+    "pmid:29398703",
+    "pmid:36169768",
+    "pmid:22609045",
+    "genereviews:NBK1333",
+    "pmid:24041967",
+    "pmid:35245110",
+    "pmid:36797998",
+    "pmid:10398229",
+    "pmid:34922802",
+    "pmid:20184516",
+    "pmid:37628685",
+    "orphanet:481",
+    "pmid:37578398",
+    "pmid:2062380",
+    "pmid:15313856",
+    "mondo:0010735"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "TR169377"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "859199"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "sex_dependent_copy_number",
+   "segment_grammar",
+   "protein_consequence",
+   "somatic_mosaicism"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "id": "NBK1333:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "segment": "body",
+     "states": {
+      "CAA": "rare interruption (PMID 35245110)",
+      "CAG": "self-loop"
+     }
+    },
+    {
+     "literal": "CAAGAGACTAGCCCCAGGCAGCAGCAGCAGCAGCAG",
+     "note": "fixed in all references; polymorphism of the (CAG)6 not checked",
+     "segment": "suffix"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": 34.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "CAG",
+    "CAA"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1333:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "PCR fragment analysis or RP-PCR; short-read screens detect (STRchive notes.detection). The CAG repeat is also an X-inactivation marker (HUMARA assay); about 98% of females are heterozygous (GeneReviews NBK1333:0039)"
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Intermediate alleles indicate reduced penetrance [@genereviews:NBK1333]. Expansions larger than the pathogenic threshold in the AR gene should be evaluated carefully. Interruptions have not been observed in patient cases; it has been proposed that longer alleles with interruptions may not be pathogenic [@pmid:24041967]. Non-canonical motif CAA observed [@pmid:35245110]. Expansions are also detected ten-fold more often in a general population than would be expected by disease prevalence [@pmid:36797998]. Clinical evaluation and phenotypic matching may be necessary to determine diagnosis even in the presence of a pure expanded allele. It has been proposed that contractions may play a role in disease [@pmid:10398229]. Disease may be subclinical in females [@pmid:34922802], and can be clinically heterogeneous even within the same family [@pmid:20184516]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": "Although short-read sequencing screens have been used to detect this expansion [@pmid:36797998], sizing is generally validated with standard PCR fragment analysis or RP-PCR [@genereviews:NBK1333]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SBMA_AR"
+   },
+   "value": [
+    "contraction",
+    "somatic_instability",
+    "anticipation",
+    "paternal_expansion",
+    "length_affects_severity",
+    "length_affects_penetrance",
+    "length_affects_onset"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 22,
+   "normal": true,
+   "structure": "(CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6"
+  },
+  "hg38": {
+   "copies": 22,
+   "normal": true,
+   "structure": "(CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6"
+  },
+  "t2t": {
+   "copies": 22,
+   "normal": true,
+   "structure": "(CAG)22, then CAA GAG ACT AGC CCC AGG (CAG)6"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "SBMA_AR",
+ "unmapped": {},
+ "unverified": [
+  "GeneReviews uses NM_000044.3 for HGVS; MANE is NM_000044.6 (c. numbering assumed unchanged)"
+ ]
+}

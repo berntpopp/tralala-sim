@@ -1,0 +1,2385 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1007/s12311-008-0016-1",
+   "id": "pmid:18418687",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18418687",
+   "title": "Spinocerebellar ataxia 17 (SCA17) and Huntington's disease-like 4 (HDL4).",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:607136",
+   "link": "https://omim.org/entry/607136"
+  },
+  {
+   "doi": "10.3390/cells11020205",
+   "id": "pmid:35053321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35053321",
+   "title": "Molecular Mechanisms in Pentanucleotide Repeat Diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1438",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1438/",
+   "title": "Spinocerebellar Ataxia Type 17",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1093/brain/awg155",
+   "id": "pmid:12805114",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12805114",
+   "title": "Huntington's disease-like phenotype due to trinucleotide repeat expansions in the TBP and JPH3 genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2017.09.013",
+   "id": "pmid:29100084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29100084",
+   "title": "Profiling of Short-Tandem-Repeat Disease Alleles in 12,632 Human Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/8.11.2047",
+   "id": "pmid:10484774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10484774",
+   "title": "A neurological disease caused by an expanded CAG trinucleotide repeat in the TATA-binding protein gene: a new polyglutamine disease?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0011781",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011781",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1007/s12311-023-01620-7",
+   "id": "pmid:37906407",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37906407",
+   "title": "The Frequency of Intermediate Alleles in Patients with Cerebellar Phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200424",
+   "id": "pmid:42699715",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42699715",
+   "title": "Characteristics of a Cohort of Individuals With SCA27B Associated With Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2026.1882898",
+   "id": "pmid:42516548",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42516548",
+   "title": "Diagnostic redirection in dementia-first spinocerebellar ataxia type 17: a family-based case report and focused literature review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcag092",
+   "id": "pmid:42038259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42038259",
+   "title": "Detection of short tandem repeat expansions on a targeted neurological gene panel using STRipy improves the diagnostic rate for ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-01979-3",
+   "id": "pmid:41843312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41843312",
+   "title": "Childhood-Onset Huntington's Disease-Like Presentation of SCA17 with Intermediate Repeats, A Case Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26189213",
+   "id": "pmid:41009775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41009775",
+   "title": "Repeat Variants, Biomarkers, and Molecular Signatures in Parkinson's Disease:",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01868-1",
+   "id": "pmid:40478462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40478462",
+   "title": "Isolated Generalized Chorea in a Patient with Small-Expanded Allele Spinocerebellar Ataxia 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30147",
+   "id": "pmid:39950762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39950762",
+   "title": "TBP Repeat Expansion Analysis in Patients Carrying Heterozygous STUB1 Variants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01784-w",
+   "id": "pmid:39820777",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39820777",
+   "title": "ATXN10 Gene Expansions in Mexican Patients with Ataxia Without Epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01762-2",
+   "id": "pmid:39680235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39680235",
+   "title": "Case Series of Cerebellar Ataxia with Tremor Due to Heterozygous STUB1 Variants (SCA48) without TBP Expansions: Further Evidence for SCA48 as a Monogenic Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms252011205",
+   "id": "pmid:39456985",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39456985",
+   "title": "Identification and Copy Number Variant Analysis of Enhancer Regions of Genes Causing Spinocerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms25158190",
+   "id": "pmid:39125760",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39125760",
+   "title": "The New Face of Dynamic Mutation-The CAA [CAG]n CAA CAG Motif as a Mutable Unit in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29912",
+   "id": "pmid:38973070",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38973070",
+   "title": "A New Case Series Suggests That SCA48 (ATX/STUB1) Is Primarily a Monogenic Disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-024-07453-4",
+   "id": "pmid:38494459",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38494459",
+   "title": "Cognitive dysfunction, social behavior disorder, cerebellar ataxia, and atypical brain FDG-PET presentation in spinocerebellar ataxia 17: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/00207454.2023.2273766",
+   "id": "pmid:37855597",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37855597",
+   "title": "Dilemma in differentiation of spinocerebellar ataxia type 17 from Huntington's disease: comorbidity or independent disease?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13760-023-02351-6",
+   "id": "pmid:37632648",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37632648",
+   "title": "A DLB patient with complicated CAA interruptions and intermediate alleles of 43 CAG/CAA repeats in TBP.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.ade2044",
+   "id": "pmid:37146135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37146135",
+   "title": "Short tandem repeat expansions in sporadic amyotrophic lateral sclerosis and frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108924",
+   "id": "pmid:36599645",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36599645",
+   "title": "Fast and reliable detection of repeat expansions in spinocerebellar ataxia using exomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-022-01486-6",
+   "id": "pmid:36476347",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36476347",
+   "title": "Spinocerebellar ataxia type 17-digenic TBP/STUB1 disease: neuropathologic features of an autopsied patient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2022.10.009",
+   "id": "pmid:36422518",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36422518",
+   "title": "Intermediate repeat expansions of TBP and STUB1: Genetic modifier or pure digenic inheritance in spinocerebellar ataxias?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000526260",
+   "id": "pmid:35926480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35926480",
+   "title": "Clinical and Molecular Findings of Intermediate Allele Carriers in the HTT Gene from the Mexican Mestizo Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/eneuro.0129-22.2022",
+   "id": "pmid:35868859",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35868859",
+   "title": "Variation in TAF1 Expression in Female Carrier-Induced Pluripotent Stem Cells and Human Brain Ontogeny Has Implications for Adult Neostriatum Vulnerability in X-Linked Dystonia Parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2022.878236",
+   "id": "pmid:35493319",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35493319",
+   "title": "A Severe Dementia Syndrome Caused by Intron Retention and Cryptic Splice Site Activation in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00018-022-04274-6",
+   "id": "pmid:35482253",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35482253",
+   "title": "Calpains as novel players in the molecular pathogenesis of spinocerebellar ataxia type 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12031-021-01938-z",
+   "id": "pmid:35275350",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35275350",
+   "title": "Investigation of the Influence of TBP CAG/CAA Repeats in Conjunction with HTT CAG Repeats on Huntington's Disease Age at Onset in a Brazilian Sample.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2021.08.003",
+   "id": "pmid:34906452",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34906452",
+   "title": "Digenic inheritance of STUB1 variants and TBP polyglutamine expansions explains the incomplete penetrance of SCA17 and SCA48.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.11817/j.issn.1672-7347.2021.210230",
+   "id": "pmid:34565721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34565721",
+   "title": "Effect of CAG repeats on the age at onset of patients with spinocerebellar ataxia type 2 in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2021.06.021",
+   "id": "pmid:34256333",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34256333",
+   "title": "A patient with SCA17 featuring 41 CAG repeats presents with spastic paraplegia and involuntary movement.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.crstbi.2020.12.002",
+   "id": "pmid:34235484",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34235484",
+   "title": "Testing the length limit of loop grafting in a helical repeat protein.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10286-020-00759-1",
+   "id": "pmid:33502644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33502644",
+   "title": "Frequency of spinocerebellar ataxia mutations in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/21678421.2020.1867182",
+   "id": "pmid:33377399",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33377399",
+   "title": "Investigating",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jhd-200398",
+   "id": "pmid:32675418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32675418",
+   "title": "Investigations of Huntington's Disease and Huntington's Disease-Like Syndromes in Indian Choreatic Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa150",
+   "id": "pmid:32533168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32533168",
+   "title": "Pathogenic SREK1 decrease in Huntington's disease lowers TAF1 mimicking X-linked dystonia parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cell.2020.04.018",
+   "id": "pmid:32386547",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32386547",
+   "title": "Unblending of Transcriptional Condensates in Human Repeat Expansion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-019-04233-3",
+   "id": "pmid:31940111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31940111",
+   "title": "Frequency and distribution of polyQ disease intermediate-length repeat alleles in healthy Italian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41419-019-2193-x",
+   "id": "pmid:31919387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31919387",
+   "title": "Interferon mediated neuroinflammation in polyglutamine disease is not caused by RNA toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2019.08.002",
+   "id": "pmid:31522753",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31522753",
+   "title": "Repeat variations in polyglutamine disease-associated genes and cognitive function in old age.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mgg3.663",
+   "id": "pmid:30920184",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30920184",
+   "title": "Co-occurrence of ATXN3 and ATXN2 repeat expansions in Chinese ataxia patients with slow saccades.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.13954",
+   "id": "pmid:30891880",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30891880",
+   "title": "(CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-018-0998-2",
+   "id": "pmid:30617627",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30617627",
+   "title": "Autosomal Dominant Gene Negative Frontotemporal Dementia-Think of SCA17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2018.00429",
+   "id": "pmid:30532692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30532692",
+   "title": "Complexity of the Genetics and Clinical Presentation of Spinocerebellar Ataxia 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.007",
+   "id": "pmid:30314815",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30314815",
+   "title": "Repeat length variations in ATXN1 and AR modify disease expression in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41366-018-0161-7",
+   "id": "pmid:30120431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30120431",
+   "title": "Repeat length variations in polyglutamine disease-associated genes affect body mass index.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2018.04.031",
+   "id": "pmid:29801887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29801887",
+   "title": "A study of Huntington disease-like syndromes in black South African patients reveals a single SCA2 mutation and a unique distribution of normal alleles across five repeat loci.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40673-018-0086-x",
+   "id": "pmid:29564144",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29564144",
+   "title": "Spinocerebellar ataxia 17: full phenotype in a 41 CAG/CAA repeats carrier.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2017.00399",
+   "id": "pmid:29249939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29249939",
+   "title": "Co-expression Patterns between",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7916/d8gm8krh",
+   "id": "pmid:29057148",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29057148",
+   "title": "Postural Tremor and Ataxia Progression in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.0111-17.2017",
+   "id": "pmid:28821675",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28821675",
+   "title": "Synergistic Toxicity of Polyglutamine-Expanded TATA-Binding Protein in Glia and Neuronal Cells: Therapeutic Implications for Spinocerebellar Ataxia 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tp.2017.116",
+   "id": "pmid:28585930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28585930",
+   "title": "Large normal-range TBP and ATXN7 CAG repeat lengths are associated with increased lifetime risk of depression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awx081",
+   "id": "pmid:28444220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28444220",
+   "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuropharm.2017.01.029",
+   "id": "pmid:28153533",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28153533",
+   "title": "Dysregulation of gene expression in the striatum of BACHD rats expressing full-length mutant huntingtin and associated abnormalities on molecular and protein levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.dnarep.2016.10.003",
+   "id": "pmid:27865706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27865706",
+   "title": "Age-related length variability of polymorphic CAG repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2016.2215",
+   "id": "pmid:27400454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27400454",
+   "title": "Expanding the Spectrum of Genes Involved in Huntington Disease Using a Combined Clinical and Genetic Approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2016.05.008",
+   "id": "pmid:27172828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27172828",
+   "title": "Trinucleotide repeat expansion of TATA-binding protein gene associated with Parkinson's disease: A Thai multicenter study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2015.07.044",
+   "id": "pmid:26476771",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26476771",
+   "title": "Pathological repeat variation at the SCA17/TBP gene in south Indian patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.celrep.2015.08.060",
+   "id": "pmid:26387956",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26387956",
+   "title": "Large Polyglutamine Repeats Cause Muscle Degeneration in SCA17 Mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-015-0425-y",
+   "id": "pmid:26374734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26374734",
+   "title": "Analysis of SCA8, SCA10, SCA12, SCA17 and SCA19 in patients with unknown spinocerebellar ataxia: a Thai multicentre study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0135275",
+   "id": "pmid:26267067",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26267067",
+   "title": "The Pathogenic Role of Low Range Repeats in SCA17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11064-015-1530-4",
+   "id": "pmid:25672822",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25672822",
+   "title": "Trehalose attenuates the gait ataxia and gliosis of spinocerebellar ataxia type 17 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awu174",
+   "id": "pmid:24972706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24972706",
+   "title": "Modulation of the age at onset in spinocerebellar ataxia by CAG tracts in various genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cbin.10255",
+   "id": "pmid:24677642",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24677642",
+   "title": "Expansion of the polyQ repeats in THAP11 forms intranuclear aggregation and causes cell G0/G1 arrest.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2014.01.022",
+   "id": "pmid:24534762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24534762",
+   "title": "Evaluation of polyglutamine repeats in autosomal dominant Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbr.2013.04.042",
+   "id": "pmid:23665119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23665119",
+   "title": "Automated home cage assessment shows behavioral changes in a transgenic mouse model of spinocerebellar ataxia type 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-013-0466-y",
+   "id": "pmid:23475385",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23475385",
+   "title": "From normal gait to loss of ambulation in 6 months: a novel presentation of SCA17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-011-0662-9",
+   "id": "pmid:21710129",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21710129",
+   "title": "Early-onset SCA17 with 43 TBP repeats: expanding the phenotype?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0b013e31821f4447",
+   "id": "pmid:21562248",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21562248",
+   "title": "Evaluating the prevalence of polyglutamine repeat expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1001340",
+   "id": "pmid:21437269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21437269",
+   "title": "Triplet repeat-derived siRNAs enhance RNA-mediated toxicity in a Drosophila model for myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.2009.180711",
+   "id": "pmid:20587494",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20587494",
+   "title": "Spinocerebellar ataxia type 17 associated with an expansion of 42 glutamine residues in TATA-box binding protein gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/00207450903389149",
+   "id": "pmid:20199210",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20199210",
+   "title": "A spinocerebellar ataxia family with expanded alleles in the TATA-binding protein gene and ataxin-3 gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cca.2009.12.002",
+   "id": "pmid:20004653",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20004653",
+   "title": "SCA17 repeat expansion: mildly expanded CAG/CAA repeat alleles in neurological disorders and the functional implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2009.06.006",
+   "id": "pmid:19595623",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19595623",
+   "title": "Huntington's disease-like and ataxia syndromes: identification of a family with a de novo SCA17/TBP mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1601-183x.2009.00497.x",
+   "id": "pmid:19566714",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19566714",
+   "title": "TATA box-binding protein gene is associated with risk for schizophrenia, age at onset and prefrontal function.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m709674200",
+   "id": "pmid:18218637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18218637",
+   "title": "Polyglutamine expansion reduces the association of TATA-binding protein with DNA and induces DNA binding-independent neurotoxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201954",
+   "id": "pmid:18043721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18043721",
+   "title": "Instability of expanded CAG/CAA repeats in spinocerebellar ataxia type 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.64.4.545",
+   "id": "pmid:17420317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17420317",
+   "title": "Multiplex families with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/512129",
+   "id": "pmid:17273961",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17273961",
+   "title": "Reduced neuron-specific expression of the TAF1 gene is associated with X-linked dystonia-parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201721",
+   "id": "pmid:17033685",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17033685",
+   "title": "Repeat expansion in spinocerebellar ataxia type 17 alleles of the TATA-box binding protein gene: an evolutionary approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-006-0001-9",
+   "id": "pmid:16858508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16858508",
+   "title": "Exclusion of mutations in the PRNP, JPH3, TBP, ATN1, CREBBP, POU3F2 and FTL genes as a cause of disease in Portuguese patients with a Huntington-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1042/bss0730155",
+   "id": "pmid:16626296",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16626296",
+   "title": "Both normal and polyglutamine- expanded ataxin-7 are components of TFTC-type GCN5 histone acetyltransferase- containing complexes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2005.08.009",
+   "id": "pmid:16223509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16223509",
+   "title": "Minimum prevalence of spinocerebellar ataxia 17 in the north east of England.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.schres.2005.06.018",
+   "id": "pmid:16054804",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16054804",
+   "title": "Expanded trinucleotide repeats in the TBP/SCA17 gene mapped to chromosome 6q27 are associated with schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2005.03.203",
+   "id": "pmid:15850778",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15850778",
+   "title": "No evidence for association of the TATA-box binding protein glutamine repeat sequence or the flanking chromosome 6q27 region with type 1 diabetes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m409984200",
+   "id": "pmid:15533937",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15533937",
+   "title": "CAG repeats containing CAA interruptions form branched hairpin structures in spinocerebellar ataxia type 2 transcripts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-004-0520-2",
+   "id": "pmid:15503103",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15503103",
+   "title": "Mutation at the SCA17 locus is not a common cause of primary dystonia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbrc.2004.08.159",
+   "id": "pmid:15381080",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15381080",
+   "title": "Association of a CAG/CAA repeat sequence in the TBP gene with type I diabetes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00702-004-0197-9",
+   "id": "pmid:15365789",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15365789",
+   "title": "Analysis of polyglutamine-coding repeats in the TATA-binding protein in different neurodegenerative diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.molcel.2004.06.029",
+   "id": "pmid:15225551",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15225551",
+   "title": "Cellular toxicity of polyglutamine expansion proteins: mechanism of transcription factor deactivation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.molbrainres.2004.03.018",
+   "id": "pmid:15193429",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15193429",
+   "title": "TBP, a polyglutamine tract containing protein, accumulates in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.2003.015602",
+   "id": "pmid:14985389",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14985389",
+   "title": "Trinucleotide repeat expansion in SCA17/TBP in white patients with Huntington's disease-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.2.209",
+   "id": "pmid:14967767",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14967767",
+   "title": "Possible reduced penetrance of expansion of 44 to 47 CAG/CAA repeats in the TATA-binding protein gene in spinocerebellar ataxia type 17.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.10676",
+   "id": "pmid:12953269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12953269",
+   "title": "Clinical features and neuropathology of autosomal dominant spinocerebellar ataxia (SCA17).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5201018",
+   "id": "pmid:12891385",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12891385",
+   "title": "SCA17 caused by homozygous repeat expansion in TBP due to partial isodisomy 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1353-8020(03)00027-0",
+   "id": "pmid:12853230",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12853230",
+   "title": "Mutation at the SCA17 locus is not a common cause of parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0969-9961(03)00014-7",
+   "id": "pmid:12758065",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12758065",
+   "title": "Molecular investigation of TBP allele length: a SCA17 cellular model and population study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.4.623",
+   "id": "pmid:11939898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11939898",
+   "title": "Trinucleotide repeats in 202 families with ataxia: a small expanded (CAG)n allele at the SCA17 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/124.10.1939",
+   "id": "pmid:11571212",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11571212",
+   "title": "CAG repeat expansion in the TATA box-binding protein gene causes autosomal dominant cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5200617",
+   "id": "pmid:11313753",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11313753",
+   "title": "Different types of repeat expansion in the TATA-binding protein gene are associated with a new form of inherited ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mp.4000297",
+   "id": "pmid:9399691",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9399691",
+   "title": "No evidence for expanded polyglutamine sequences in bipolar disorder and schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/(sici)1096-8628(19960920)67:5<495::aid-ajmg12>3.0.co;2-i",
+   "id": "pmid:8886170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8886170",
+   "title": "Analysis of polyglutamine-coding repeats in the TATA-binding protein in different human populations and in patients with schizophrenia and bipolar affective disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.92.6.1901",
+   "id": "pmid:7892196",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7892196",
+   "title": "Isolation of active genes containing CAG repeats by DNA strand invasion by a peptide nucleic acid.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:8503450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8503450",
+   "title": "\"Cryptic\" repeating triplets of purines and pyrimidines (cRRY(i)) are frequent and polymorphic: analysis of coding cRRY(i) in the proopiomelanocortin (POMC) and TATA-binding protein (TBP) genes.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 38,
+   "path": "motifs.ref_copies",
+   "reason": "only the full CAG/CAA tract matches the clinical counting rule",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 37.0
+    },
+    {
+     "source": "this work, GeneReviews convention",
+     "value": 38
+    },
+    {
+     "source": "STRipy interval",
+     "value": 36
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)3 (CAA)3 (CAG)8 CAA CAG CAA (CAG)19 CAA CAG",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr6;start=170870995;end=170871109"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1 (last G of upstream AGG); end +4: STRchive stops 4 bp before the end of the terminal CAA CAG, which GeneReviews counts as part of the allele",
+   "replaces": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 170871105,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     }
+    ],
+    "start0": 170870994
+   },
+   "value": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 170871109,
+    "length_bp": 114,
+    "start0": 170870995
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)3 (CAA)3 (CAG)8 CAA CAG CAA (CAG)19 CAA CAG",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr6;start=170561907;end=170562021"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1 (last G of upstream AGG); end +4: STRchive stops 4 bp before the end of the terminal CAA CAG, which GeneReviews counts as part of the allele",
+   "replaces": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 170562017,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     }
+    ],
+    "start0": 170561906
+   },
+   "value": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 170562021,
+    "length_bp": 114,
+    "start0": 170561907
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CAG)3 (CAA)3 (CAG)11 CAA CAG CAA (CAG)16 CAA CAG",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=171935459;end=171935573"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +1 (last G of upstream AGG); end +4: STRchive stops 4 bp before the end of the terminal CAA CAG, which GeneReviews counts as part of the allele",
+   "replaces": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 171935569,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA17_TBP"
+     }
+    ],
+    "start0": 171935458
+   },
+   "value": {
+    "chrom": "chr6",
+    "convention": "0-based half-open",
+    "end": 171935573,
+    "length_bp": 114,
+    "start0": 171935459
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "Spinocerebellar ataxia type 17 (SCA17) is an autosomal dominant neurodegenerative disorder caused by CAG/CAA repeat expansion in the coding polyglutamine tract of TBP. Reported phenotypes include cerebellar ataxia, cognitive/psychiatric symptoms, chorea, dystonia, parkinsonism, and Huntington disease-like presentations. Genetic evidence includes unrelated probands with TBP expansions and population studies supporting pathogenicity of expanded alleles, although low-range alleles show reduced penetrance and uncertain thresholds. Experimental evidence supports altered TBP transcription-related function, condensate behavior, aggregation, and neurotoxicity in model systems.",
+   "Disease_ID": "SCA17",
+   "Gene": "TBP",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA17_TBP",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.0,
+    "Function": 1.0,
+    "Functional Alteration": 0.5,
+    "Models": 2.0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 2.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:35868859; pmid:32386547",
+     "Evidence detail": "PMID 32386547 showed disease-associated TBP polyQ expansion altered phase-separation behavior of TBP-containing transcriptional condensates; PMID 35868859 is TAF1/XDP-focused and is not TBP/SCA17 locus-specific.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-07-21",
+      "2020-05-28"
+     ]
+    },
+    {
+     "Citation": "pmid:32386547",
+     "Evidence detail": "experimental evidence using engineered constructs in non\u2011patient cells and in vitro systems. Pathogenic polyglutamine expansion in the TBP N\u2011terminal disordered region disrupts its normal phase separation behavior, providing a potential molecular mechanism for SCA17.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2008-03-28"
+     ]
+    },
+    {
+     "Citation": "pmid:18218637",
+     "Evidence detail": "Transgenic mice expressing truncated polyQ-expanded TBP developed neuronal nuclear inclusions and severe early neurological phenotypes/early death, supporting in vivo neurotoxicity of expanded TBP.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2008-03-28"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:12805114",
+     "Evidence detail": "Two unrelated HDL probands carried TBP CAG/CAA expansions (44 and 46 repeats) after exclusion of HTT CAG expansions; both had early-onset behavioral/gait symptoms, ataxia, and dementia, with one also showing chorea.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:12805114",
+     "Evidence detail": "Expanded alleles comprised 44 and 46 CAG/CAA repeats; the 46-repeat allele was inherited from an unaffected 59-year-old father, supporting reduced penetrance in the low-expansion range.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:27172828; pmid:26374734; pmid:26267067",
+     "Evidence detail": "PMIDs 26374734 and 27172828 support association of low-range TBP expansions with SCA17/PD phenotypes in Thai cohorts, while PMID 26267067 found overlapping 41\u201344 repeat frequencies in Korean patients and controls; low-range alleles require cautious interpretation.",
+     "Evidence type": "Case-control data",
+     "Score": 2.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2016-07-01",
+      "2015-09-15",
+      "2015-01-01"
+     ]
+    }
+   ],
+   "publication_count": 7,
+   "publication_interval_years": 19.06,
+   "references": [
+    "pmid:12805114",
+    "pmid:27172828",
+    "pmid:26374734",
+    "pmid:26267067",
+    "pmid:35868859",
+    "pmid:32386547",
+    "pmid:18218637"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 3.5,
+    "Genetic Evidence": 10.0
+   },
+   "total_score": 13.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Typical: 19-48; Range: 3-75 [@pmid:18418687], has a second variant to delay onset [@omim:607136]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 75.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 3.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "TBP",
+     "note": "no assertion in snapshot 2026-10-19 (not_found or 0 records)",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": null
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Spinocerebellar ataxia type 17"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "A rare subtype of type I autosomal dominant cerebellar ataxia (ADCA type I). It is characterized by a variable clinical picture which can include dementia, psychiatric disorders, parkinsonism, dystonia, chorea, spasticity, and epilepsy [@mondo:0011781]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "SCA17"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "10469"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:11588",
+     "release": "2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations"
+    }
+   ],
+   "value": {
+    "mondo": "MONDO:0011781",
+    "n_submitters": 4,
+    "strongest": "Definitive"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "HP:0000020 Urinary incontinence",
+    "HP:0000473 Torticollis",
+    "HP:0000640 Gaze-evoked nystagmus",
+    "HP:0000643 Blepharospasm",
+    "HP:0000708 Atypical behavior",
+    "HP:0000716 Depression",
+    "HP:0000718 Aggressive behavior",
+    "HP:0000726 Dementia",
+    "HP:0000727 Frontal lobe dementia",
+    "HP:0000738 Hallucinations",
+    "HP:0000743 Frontal release signs",
+    "HP:0000757 Lack of insight",
+    "HP:0001250 Seizure",
+    "HP:0001251 Ataxia",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001268 Mental deterioration",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001288 Gait disturbance",
+    "HP:0001289 Confusion",
+    "HP:0001300 Parkinsonism",
+    "HP:0001310 Dysmetria",
+    "HP:0001332 Dystonia",
+    "HP:0001336 Myoclonus",
+    "HP:0002015 Dysphagia",
+    "HP:0002063 Rigidity",
+    "HP:0002066 Gait ataxia",
+    "HP:0002067 Bradykinesia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002072 Chorea",
+    "HP:0002080 Intention tremor",
+    "HP:0002136 Broad-based gait",
+    "HP:0002171 Gliosis",
+    "HP:0002186 Apraxia",
+    "HP:0002300 Mutism",
+    "HP:0002356 Writer's cramp",
+    "HP:0002403 Positive Romberg sign",
+    "HP:0002506 Diffuse cerebral atrophy",
+    "HP:0002529 Neuronal loss in central nervous system",
+    "HP:0004305 Involuntary movements",
+    "HP:0007058 Generalized cerebral atrophy/hypoplasia",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0007366 Atrophy/Degeneration affecting the brainstem",
+    "HP:0007668 Impaired pursuit initiation and maintenance",
+    "HP:0011999 Paranoia",
+    "HP:0012082 Cerebellar Purkinje layer atrophy"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "SPN296"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "LoF/GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Polyglutamine expansion leading to transcriptional dysregulation [@pmid:35053321]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "337637"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0011781",
+     "query": "OMIM:607136",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "0011781"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "607136"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:98759",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "98759"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "0.2/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Unknown (global), <100 families, 0.47:1,000,000 (Japanese), 0.16/100,000 (England) [@genereviews:NBK1438; @pmid:29100084]: 0.2/100,000. Found across ethnicities/ancestries, with population-dependent prevalence [@genereviews:NBK1438]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "source": "UCSC sequence, codon reading (inferred)"
+    },
+    {
+     "id": "NBK1438:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "contiguous polyQ (CAG and CAA both Gln): Q38 on all three builds"
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 48.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 19.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "note": "lengths chosen from length_model.categories",
+     "source": "this work (synthetic benchmark alleles)"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "(CAG)3 (CAA)3 (CAG)8 CAACAGCAA (CAG)19 CAACAG",
+      "(CAG)3 (CAA)3 (CAG)9 CAACAGCAA (CAG)16 CAACAG"
+     ],
+     "id": "ref"
+    },
+    {
+     "alleles": [
+      "(CAG)3 (CAA)3 (CAG)11 CAACAGCAA (CAG)24 CAACAG",
+      "ref"
+     ],
+     "id": "reduced_penetrance_stable",
+     "note": "46"
+    },
+    {
+     "alleles": [
+      "(CAG)3 (CAA)3 (CAG)10 CAACAGCAA (CAG)36 CAACAG",
+      "ref"
+     ],
+     "id": "full_interrupted",
+     "note": "57"
+    },
+    {
+     "alleles": [
+      "(CAG)3 (CAA)3 (CAG)46 CAACAG",
+      "ref"
+     ],
+     "id": "full_pure_unstable",
+     "note": "54, middle block lost"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "Population distribution of x and y segment lengths",
+  "ClinGen: TBP not in snapshot",
+  "ClinVar (tool failed)",
+  "ExpansionHunter/TRGT/LongTR catalog definitions for this locus were not checked"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "TBP"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "CAG/CTG phase consistent with strand",
+     "source": "UCSC sequence"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:11588",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:11588"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "SCA17_TBP"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Coding Exon 3"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:11588",
+     "note": "mane_select field, via call_tool",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000392092.7",
+    "refseq": "NM_003194.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "600075"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "1999 [@pmid:10484774]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 40
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 25
+  },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "full_penetrance": [
+     49,
+     66
+    ],
+    "normal": [
+     25,
+     40
+    ],
+    "reduced_penetrance": [
+     41,
+     48
+    ],
+    "rule": "41-46 with STUB1 variant = SCA17-DI"
+   }
+  },
+  "count_convention": {
+   "provenance": [
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "UCSC sequence"
+    }
+   ],
+   "value": "Total CAG + CAA triplets of the whole polyQ-coding tract (GeneReviews NBK1438:0001). Reference = 38 under this rule; STRchive interval gives 37 and STRipy 36"
+  },
+  "intermediate_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 48
+  },
+  "intermediate_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 41
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 66
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/TBP"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 49
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "pmid:42699715",
+    "pmid:42516548",
+    "pmid:42196324",
+    "pmid:42038259",
+    "pmid:41843312",
+    "pmid:41762523",
+    "pmid:41009775",
+    "pmid:40488180",
+    "pmid:40478462",
+    "pmid:39950762",
+    "pmid:39820777",
+    "pmid:39680235",
+    "pmid:39456985",
+    "pmid:39125760",
+    "pmid:38973070",
+    "pmid:38961870",
+    "pmid:38494459",
+    "pmid:37855597",
+    "pmid:37632648",
+    "pmid:37146135",
+    "pmid:36599645",
+    "pmid:36476347",
+    "pmid:36422518",
+    "pmid:35926480",
+    "pmid:35868859",
+    "pmid:35493319",
+    "pmid:35482253",
+    "pmid:35275350",
+    "pmid:35182509",
+    "pmid:34906452",
+    "pmid:34600502",
+    "pmid:34565721",
+    "pmid:34256333",
+    "pmid:34235484",
+    "pmid:33502644",
+    "pmid:33377399",
+    "pmid:32675418",
+    "pmid:32533168",
+    "pmid:32386547",
+    "pmid:31940111",
+    "pmid:31919387",
+    "pmid:31522753",
+    "pmid:30920184",
+    "pmid:30891880",
+    "pmid:30617627",
+    "pmid:30615214",
+    "pmid:30532692",
+    "pmid:30314815",
+    "pmid:30120431",
+    "pmid:29801887",
+    "pmid:29564144",
+    "pmid:29249939",
+    "pmid:29057148",
+    "pmid:28821675",
+    "pmid:28585930",
+    "pmid:28444220",
+    "pmid:28153533",
+    "pmid:27865706",
+    "pmid:27400454",
+    "pmid:27172828",
+    "pmid:26476771",
+    "pmid:26387956",
+    "pmid:26374734",
+    "pmid:26267067",
+    "pmid:26077168",
+    "pmid:25672822",
+    "pmid:24972706",
+    "pmid:24677642",
+    "pmid:24534762",
+    "pmid:23665119",
+    "pmid:23475385",
+    "pmid:21710129",
+    "pmid:21562248",
+    "pmid:21437269",
+    "pmid:20587494",
+    "pmid:20199210",
+    "pmid:20004653",
+    "pmid:19595623",
+    "pmid:19566714",
+    "pmid:18218637",
+    "pmid:18043721",
+    "pmid:17961920",
+    "pmid:17420317",
+    "pmid:17273961",
+    "pmid:17033685",
+    "pmid:16858508",
+    "pmid:16626296",
+    "pmid:16223509",
+    "pmid:16054804",
+    "pmid:15850778",
+    "pmid:15533937",
+    "pmid:15503103",
+    "pmid:15381080",
+    "pmid:15365789",
+    "pmid:15225551",
+    "pmid:15193429",
+    "pmid:14985389",
+    "pmid:14967767",
+    "pmid:12953269",
+    "pmid:12891385",
+    "pmid:12853230",
+    "pmid:12758065",
+    "pmid:11939898",
+    "pmid:11571212",
+    "pmid:11313753",
+    "pmid:9399691",
+    "pmid:8886170",
+    "pmid:7892196",
+    "pmid:8503450"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "NBK1438"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "TBP"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "pmid:18418687",
+    "omim:607136",
+    "pmid:35053321",
+    "genereviews:NBK1438",
+    "pmid:12805114",
+    "pmid:35245110",
+    "pmid:29100084",
+    "pmid:10484774",
+    "mondo:0011781",
+    "pmid:37906407"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "TBP"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "TR72502"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "83566"
+   ]
+  }
+ },
+ "model": {
+  "class": "complex",
+  "engine_features": [
+   "segment_grammar",
+   "categorical_literal_segments",
+   "protein_consequence",
+   "somatic_mosaicism",
+   "digenic_modifier_tag"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "id": "NBK1438:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "literal": "CAGCAGCAG",
+     "segment": "s1"
+    },
+    {
+     "literal": "CAACAACAA",
+     "segment": "s2"
+    },
+    {
+     "segment": "x",
+     "unit": "CAG",
+     "variable": true
+    },
+    {
+     "choice": {
+      "canonical": "CAACAGCAA",
+      "lost": ""
+     },
+     "note": "present in all stably transmitted alleles; absent in unstable families (GeneReviews NBK1438:0002)",
+     "segment": "mid"
+    },
+    {
+     "segment": "y",
+     "unit": "CAG",
+     "variable": true
+    },
+    {
+     "literal": "CAACAG",
+     "segment": "tail"
+    }
+   ]
+  },
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "CAA"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "CAA"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": 37.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "CAG",
+    "CAA"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1438:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "PCR sizing up to ~66; short reads detect but cannot size >250 bp (STRchive notes.detection)"
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Benign range is 25-40 repeats, pathogenic range is 49+ repeats (largest to date 66 motifs, with mild correlation between size and age of onset), and intermediate alleles (41-48 repeats) are associated with reduced penetrance and potentially milder phenotypes [@genereviews:NBK1438]. Huntington's disease-like phenotype [@pmid:12805114]. CAA CAG CAA interruption is seen in all alleles stably transmitted across generations [@genereviews:NBK1438; @pmid:35245110]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": "Short-read sequencing is reported to detect expansions but cannot size alleles beyond 250 bp. PCR amplification may detect expansions of \u226466 repeats [@pmid:37906407; @genereviews:NBK1438]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA17_TBP"
+   },
+   "value": [
+    "somatic_instability",
+    "anticipation",
+    "paternal_expansion",
+    "length_affects_onset",
+    "length_affects_penetrance",
+    "length_affects_phenotype",
+    "motif_affects_instability"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 38,
+   "normal": true,
+   "structure": "(CAG)3 (CAA)3 (CAG)8 CAA CAG CAA (CAG)19 CAA CAG"
+  },
+  "hg38": {
+   "copies": 38,
+   "normal": true,
+   "structure": "(CAG)3 (CAA)3 (CAG)8 CAA CAG CAA (CAG)19 CAA CAG"
+  },
+  "t2t": {
+   "copies": 38,
+   "normal": true,
+   "structure": "(CAG)3 (CAA)3 (CAG)11 CAA CAG CAA (CAG)16 CAA CAG"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "SCA17_TBP",
+ "unmapped": {},
+ "unverified": [
+  "TBP STRchive location \"Coding Exon 3\" vs MANE not checked"
+ ]
+}

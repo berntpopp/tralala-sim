@@ -1,0 +1,1088 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.jns.2022.120527",
+   "id": "pmid:36563608",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36563608",
+   "title": "Spinocerebellar ataxia type 31: A clinical and radiological literature review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1750-1172-8-14",
+   "id": "pmid:23331413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23331413",
+   "title": "Autosomal dominant cerebellar ataxia type III: a review of the phenotypic and genotypic characteristics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurol.2022.09.004",
+   "id": "pmid:36371266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36371266",
+   "title": "Phenotype and management of neurologic intronic repeat disorders (NIRDs).",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:117210",
+   "link": "https://omim.org/entry/117210"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2009.09.019",
+   "id": "pmid:19878914",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19878914",
+   "title": "Spinocerebellar ataxia type 31 is associated with \"inserted\" penta-nucleotide repeats containing (TGGAA)n.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007296",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007296",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1038/jhg.2012.112",
+   "id": "pmid:22992774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22992774",
+   "title": "Pentanucleotide repeat-primed PCR for genetic diagnosis of spinocerebellar ataxia type 31.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41525-022-00331-y",
+   "id": "pmid:36289212",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36289212",
+   "title": "Rapid and comprehensive diagnostic method for repeat expansion diseases using nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/anie.202522077",
+   "id": "pmid:41841436",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41841436",
+   "title": "Phototriggered Morphological and Compositional Change of UGGAA Repeat RNA Foci by Photoswitchable RNA-Binding Ligand.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf482",
+   "id": "pmid:41426430",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41426430",
+   "title": "The role of disease-associated short tandem repeats in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1606305",
+   "id": "pmid:40765612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40765612",
+   "title": "Non-coding repeat analyses in patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/biol-2022-0762",
+   "id": "pmid:38152578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38152578",
+   "title": "Incidence of different pressure patterns of spinal cerebellar ataxia and analysis of imaging and genetic diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-023-01200-x",
+   "id": "pmid:37848721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37848721",
+   "title": "Prevalence of repeat expansions causing autosomal dominant spinocerebellar ataxias in Hokkaido, the northernmost island of Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fbioe.2023.1115159",
+   "id": "pmid:36970617",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36970617",
+   "title": "Synthesis and cloning of long repeat sequences using single-stranded circular DNA.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xhgg.2022.100137",
+   "id": "pmid:36092952",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36092952",
+   "title": "ATTCT and ATTCC repeat expansions in the ATXN10 gene affect disease penetrance of spinocerebellar ataxia type 10.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-021-01364-2",
+   "id": "pmid:35084690",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35084690",
+   "title": "Thymidine Kinase 2 and Mitochondrial Protein COX I in the Cerebellum of Patients with Spinocerebellar Ataxia Type 31 Caused by Penta-nucleotide Repeats (TTCCA)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40673-021-00134-4",
+   "id": "pmid:33785066",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33785066",
+   "title": "Midbrain atrophy related to parkinsonism in a non-coding repeat expansion disorder: five cases of spinocerebellar ataxia type 31 with nigrostriatal dopaminergic dysfunction.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-020-20487-4",
+   "id": "pmid:33431896",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33431896",
+   "title": "Small molecule targeting r(UGGAA)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-020-0733-y",
+   "id": "pmid:32066831",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32066831",
+   "title": "Long-read sequencing identifies the pathogenic nucleotide repeat expansion in RFC1 in a Japanese case of CANVAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ensci.2019.100211",
+   "id": "pmid:31737797",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31737797",
+   "title": "Spinocerebellar ataxia type 10 (SCA10): Mutation analysis and common haplotype based inference suggest its rarity in Indian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2017.08.3256",
+   "id": "pmid:29111027",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29111027",
+   "title": "Sequence configuration of spinocerebellar ataxia type 8 repeat expansions in a Japanese cohort of 797 ataxia subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuron.2017.02.046",
+   "id": "pmid:28343865",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28343865",
+   "title": "Regulatory Role of RNA Chaperone TDP-43 for RNA Misfolding and Repeat-Associated Translation in SCA31.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/bioinformatics/btt647",
+   "id": "pmid:24215022",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24215022",
+   "title": "Rapid detection of expanded short tandem repeats in personal genomics using hybrid sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/neup.12032",
+   "id": "pmid:23607545",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23607545",
+   "title": "Abnormal RNA structures (RNA foci) containing a penta-nucleotide repeat (UGGAA)n in the Purkinje cell nucleus is associated with spinocerebellar ataxia type 31 pathogenesis.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 66524369,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    }
+   ],
+   "start0": 66524299
+  },
+  "hg38": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 66490466,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    }
+   ],
+   "start0": 66490396
+  },
+  "t2t": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 72284761,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA31_BEAN1"
+    }
+   ],
+   "start0": 72284666
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/11/2025",
+   "Description": "SCA31 is an autosomal dominant, late-onset progressive cerebellar ataxia associated with a 2.5\u20133.8 kb complex pentanucleotide repeat insertion containing pathogenic (TGGAA)n at the shared intronic BEAN1/TK2 locus. The insertion was reported in 160 affected individuals from 98 SCA31 families, was absent from disease controls and SCA4 subjects, and rare control insertions were shorter and lacked the (TGGAA)n component. Repeat insertion length inversely correlates with age at onset, and patient Purkinje cells show sense-direction RNA foci, supporting a toxic RNA gain-of-function mechanism. The locus-disease relationship is classified as Definitive.",
+   "Disease_ID": "SCA31",
+   "Gene": "BEAN1",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA31_BEAN1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.0,
+    "Function": 2.0,
+    "Functional Alteration": 1.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 2.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:36371266",
+     "Evidence detail": "BEAN1 (TGGAA)n repeat is transcribed to (UGGAA)n RNA that forms RNA foci in Purkinje cells and binds TDP-43, FUS, and hnRNP A2/B1.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-03-01"
+     ]
+    },
+    {
+     "Citation": "pmid:36563608",
+     "Evidence detail": "Review-level, locus-specific evidence: TDP-43 is described as suppressing (UGGAA)n-mediated neurotoxicity; original interaction experiments are cited within the review but not presented in this source.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-01-15"
+     ]
+    },
+    {
+     "Citation": "pmid:23331413",
+     "Evidence detail": "Review-level, locus-specific evidence: the (TGGAA)n-containing insertion lies in the BEAN/TK2 shared intronic region and insertion length inversely correlates with age at onset, supporting length-dependent toxicity.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2013-01-18"
+     ]
+    },
+    {
+     "Citation": "pmid:36563608",
+     "Evidence detail": "Review-level evidence: the source summarizes neurotoxic RNA foci in human SCA31 Purkinje cells; original patient-cell experimental data are not presented in this review.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-01-15"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:19878914",
+     "Evidence detail": "The pathogenic 2.5\u20133.8 kb BEAN1/TK2 intronic repeat insertion containing (TGGAA)n was identified in 160 affected individuals from 98 SCA31 families.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2009-11-01"
+     ]
+    },
+    {
+     "Citation": "pmid:19878914",
+     "Evidence detail": "Insertion length inversely correlated with age at onset (r = -0.41, p = 0.010, n = 39), with subtle expansion documented in one family showing mild anticipation.",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2009-11-01"
+     ]
+    },
+    {
+     "Citation": "pmid:19878914",
+     "Evidence detail": "The SCA31 insertion was found in affected individuals and was absent from 21 disease controls and SCA4 subjects; 2/860 control chromosomes carried shorter insertions lacking (TGGAA)n and were considered non-pathogenic.",
+     "Evidence type": "Case-control data",
+     "Score": 2.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2009-11-01"
+     ]
+    }
+   ],
+   "publication_count": 4,
+   "publication_interval_years": 13.33,
+   "references": [
+    "pmid:19878914",
+    "pmid:36371266",
+    "pmid:36563608",
+    "pmid:23331413"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 3.0,
+    "Genetic Evidence": 9.0
+   },
+   "total_score": 12.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "Typical: 56-62 [@pmid:36563608]; Range: 8-83 [@pmid:23331413]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 83.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 8.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "Spinocerebellar ataxia type 31"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "Spinocerebellar ataxia type 31 (SCA31) is a very rare subtype of autosomal dominant cerebellar ataxia type III (ADCA type III) characterized by the late-onset of cerebellar ataxia, dysarthria and horizontal gaze nystagmus, and that is occasionally accompanied by pyramidal signs, tremor, decreased vibration sense and hearing difficulties [@mondo:0007296]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "SCA31"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "9975"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "HP:0000365 Hearing impairment",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000639 Nystagmus",
+    "HP:0001251 Ataxia",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001337 Tremor",
+    "HP:0001347 Hyperreflexia",
+    "HP:0002066 Gait ataxia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0006801 Hyperactive deep tendon reflexes",
+    "HP:0007979 Gaze-evoked horizontal nystagmus"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "SPN103"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "RNA toxicity and gain of function leading to neurodegeneration [@pmid:36371266]. Role in heterochromatin or chromosomal structure theorized [@omim:117210]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "348439"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "0007296"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "117210"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "217012"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "Has been found in Japanese populations [@omim:117210], one Korean family and one Chinese family [@pmid:36563608]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 62.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 56.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "BEAN1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "SCA31_BEAN1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "Intron 4/4"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "novel"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "612051"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "2009 [@pmid:19878914]"
+  }
+ },
+ "length_model": {
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 760
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 110
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "pmid:41841436",
+    "pmid:41426430",
+    "pmid:40765612",
+    "pmid:40488180",
+    "pmid:38961870",
+    "pmid:38152578",
+    "pmid:37848721",
+    "pmid:36970617",
+    "pmid:36092952",
+    "pmid:35084690",
+    "pmid:33785066",
+    "pmid:33431896",
+    "pmid:32066831",
+    "pmid:31737797",
+    "pmid:29111027",
+    "pmid:28343865",
+    "pmid:24215022",
+    "pmid:23607545"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "BEAN1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "pmid:36563608",
+    "pmid:23331413",
+    "pmid:36371266",
+    "omim:117210",
+    "pmid:19878914",
+    "mondo:0007296",
+    "pmid:22992774",
+    "pmid:36289212"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "BEAN1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "TR141992"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "STR_539736"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "812447",
+    "5971756"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 5
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AATGG",
+    "AATAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AATGG",
+    "AATAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": 14.4
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AATAA"
+   ]
+  },
+  "unknown_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AAAAA",
+    "AAAAC",
+    "AAATG",
+    "AAAAG",
+    "AAGAT",
+    "AAACT",
+    "AACAT",
+    "AATAC",
+    "AAATC",
+    "AATGC"
+   ]
+  },
+  "unknown_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "AAAAA",
+    "AAAAC",
+    "AAATG",
+    "AAAAG",
+    "AAGAT",
+    "AAACT",
+    "AACAT",
+    "AATAC",
+    "AAATC",
+    "AATGC"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "This locus is a novel STR-containing insertion, not present in reference genome; the pathogenic threshold (110-760) is based on the pure repeat of the pathogenic motif within the insertion [@pmid:19878914]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": "RP-PCR has accurately detected this insertion [@pmid:22992774], while long-read sequencing has resolved size and motif architecture [@pmid:36289212]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA31_BEAN1"
+   },
+   "value": [
+    "anticipation",
+    "motif_affects_onset",
+    "motif_affects_penetrance"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "SCA31_BEAN1",
+ "unmapped": {}
+}

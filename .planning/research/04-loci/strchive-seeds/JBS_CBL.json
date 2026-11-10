@@ -1,0 +1,956 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/376145a0",
+   "id": "pmid:7603564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7603564",
+   "title": "Association of a chromosome deletion syndrome with a fragile site within the proto-oncogene CBL2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.8.1201",
+   "id": "pmid:10767345",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10767345",
+   "title": "Co-localisation of CCG repeats and chromosome deletion breakpoints in Jacobsen syndrome: evidence for a common mechanism of chromosome breakage.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1750-1172-4-9",
+   "id": "pmid:19267933",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19267933",
+   "title": "Jacobsen syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:147791",
+   "link": "https://omim.org/entry/147791"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007838",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007838",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1002/ajmg.a.70165",
+   "id": "pmid:41964119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41964119",
+   "title": "CBL Syndrome With Granular Cell Tumor and caf\u00e9 au lait macules: Expansion of the Phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijbiomac.2023.125691",
+   "id": "pmid:37422244",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37422244",
+   "title": "Genome-wide identification of TaCIPK gene family members in wheat and their roles in host response to Blumeria graminis f. sp. tritici infection.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1593/neo.111192",
+   "id": "pmid:22131879",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22131879",
+   "title": "A high occurrence of acquisition and/or expansion of C-CBL mutant clones in the progression of high-risk myelodysplastic syndrome to acute myeloid leukemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4049/jimmunol.1102022",
+   "id": "pmid:22084433",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22084433",
+   "title": "Expansion of functionally anergic CD21-/low marginal zone-like B cell clones in hepatitis C virus infection-related autoimmunity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m511411200",
+   "id": "pmid:16474167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16474167",
+   "title": "The WD40 repeats of FANCL are required for Fanconi anemia core complex assembly.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr11",
+   "convention": "0-based half-open",
+   "end": 119077033,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    }
+   ],
+   "start0": 119076999
+  },
+  "hg38": {
+   "chrom": "chr11",
+   "convention": "0-based half-open",
+   "end": 119206323,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    }
+   ],
+   "start0": 119206289
+  },
+  "t2t": {
+   "chrom": "chr11",
+   "convention": "0-based half-open",
+   "end": 119226696,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/JBS_CBL"
+    }
+   ],
+   "start0": 119226662
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/12/2025",
+   "Description": "Jacobsen syndrome (JBS) is a contiguous-gene disorder caused by partial deletion of the distal long arm of chromosome 11. The FRA11B CCG repeat/fragile site at 11q23.3, located at the 5' end/immediately upstream of CBL/CBL2, has been implicated as a breakage-prone locus in a subset of JBS cases. The uploaded evidence supports a mechanism in which CCG repeat expansion and associated fragile-site instability can lead to downstream 11q deletion, rather than a CBL coding-variant mechanism.",
+   "Disease_ID": "JBS",
+   "Gene": "CBL",
+   "Inheritance": "AD",
+   "Locus_ID": "JBS_CBL",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 1.5,
+    "Functional Alteration": 1.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:7603564",
+     "Evidence detail": "PMID:7603564 localized FRA11B to the CBL2 p(CCG)n repeat by FISH and Southern/PCR analyses, supporting a locus-specific fragile-site/chromosome-breakage mechanism rather than CBL protein biochemical function.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1995-07-13"
+     ]
+    },
+    {
+     "Citation": "pmid:7603564; pmid:10767345",
+     "Evidence detail": "PMID:7603564 showed expansion of the CBL2 p(CCG)n repeat in FRA11B-expressing chromosomes and methylation of the adjacent CBL2 CpG island when repeat length exceeded fragile-site thresholds. PMID:10767345 supports CCG-repeat expansion/hypermethylation and replication-delay/secondary-structure mechanisms as contributors to chromosome breakage.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1995-07-13",
+      "2000-05-01"
+     ]
+    },
+    {
+     "Citation": "pmid:7603564; pmid:10767345",
+     "Evidence detail": "PMID:7603564 used patient/family-derived blood lymphocytes and an EBV-transformed cell line from a FRA11B-expressing individual to demonstrate CBL2 p(CCG)n expansion, adjacent CpG methylation, and 11q deletion breakpoint localization near FRA11B; PMID:10767345 further mapped JBS breakpoints in patient-derived material to CCG-repeat-containing clones.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1995-07-13",
+      "2000-05-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:7603564",
+     "Evidence detail": "PMID:7603564 reported two Jacobsen syndrome cases/families in which the deleted 11q chromosome derived from a chromosome carrying an expanded CBL2 p(CCG)n/FRA11B allele; the chromosome truncation occurred close to FRA11B.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1995-07-13"
+     ]
+    },
+    {
+     "Citation": "pmid:7887422; pmid:10767345",
+     "Evidence detail": "PMID:7887422 studied 17 individuals with de novo terminal 11q deletions; eight patients with the largest 11q23.3-to-11qter deletions had breakpoints between D11S924 and D11S1341, a region related to FRA11B. PMID:10767345 collated deletion mapping from 24 Jacobsen patients and additional cases, showing non-random co-localization of mapped deletion breakpoints with CCG-repeat-containing YAC/PAC clones in distal 11q.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1995-03-01",
+      "2000-05-01"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 5.17,
+   "references": [
+    "pmid:7603564",
+    "pmid:7887422",
+    "pmid:10767345"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 2.5,
+    "Genetic Evidence": 12.0
+   },
+   "total_score": 14.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "Condition at birth."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "Jacobsen syndrome (FRAX11B fragile site)"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "A multiple congenital anomaly/intellectual disability contiguous gene syndrome caused by partial deletion of the long arm of chromosome 11 [@mondo:0007838]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "JBS"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "307"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "HP:0000003 Multicystic kidney dysplasia",
+    "HP:0000023 Inguinal hernia",
+    "HP:0000028 Cryptorchidism",
+    "HP:0000047 Hypospadias",
+    "HP:0000060 Clitoral hypoplasia",
+    "HP:0000066 Labial hypoplasia",
+    "HP:0000126 Hydronephrosis",
+    "HP:0000174 Abnormal palate morphology",
+    "HP:0000238 Hydrocephalus",
+    "HP:0000243 Trigonocephaly",
+    "HP:0000252 Microcephaly",
+    "HP:0000256 Macrocephaly",
+    "HP:0000286 Epicanthus",
+    "HP:0000316 Hypertelorism",
+    "HP:0000319 Smooth philtrum",
+    "HP:0000324 Facial asymmetry",
+    "HP:0000343 Long philtrum",
+    "HP:0000347 Micrognathia",
+    "HP:0000348 High forehead",
+    "HP:0000358 Posteriorly rotated ears",
+    "HP:0000369 Low-set ears",
+    "HP:0000431 Wide nasal bridge",
+    "HP:0000463 Anteverted nares",
+    "HP:0000465 Webbed neck",
+    "HP:0000470 Short neck",
+    "HP:0000482 Microcornea",
+    "HP:0000486 Strabismus",
+    "HP:0000494 Downslanted palpebral fissures",
+    "HP:0000499 Abnormal eyelash morphology",
+    "HP:0000506 Telecanthus",
+    "HP:0000508 Ptosis",
+    "HP:0000518 Cataract",
+    "HP:0000567 Chorioretinal coloboma",
+    "HP:0000568 Microphthalmia",
+    "HP:0000579 Nasolacrimal duct obstruction",
+    "HP:0000612 Iris coloboma",
+    "HP:0000625 Eyelid coloboma",
+    "HP:0000646 Amblyopia",
+    "HP:0000648 Optic atrophy",
+    "HP:0000656 Ectropion",
+    "HP:0000767 Pectus excavatum",
+    "HP:0000921 Missing ribs",
+    "HP:0000964 Eczematoid dermatitis",
+    "HP:0001104 Macular hypoplasia",
+    "HP:0001156 Brachydactyly",
+    "HP:0001161 Hand polydactyly",
+    "HP:0001249 Intellectual disability",
+    "HP:0001250 Seizure",
+    "HP:0001257 Spasticity",
+    "HP:0001263 Global developmental delay",
+    "HP:0001274 Agenesis of corpus callosum",
+    "HP:0001290 Generalized hypotonia",
+    "HP:0001302 Pachygyria",
+    "HP:0001360 Holoprosencephaly",
+    "HP:0001371 Flexion contracture",
+    "HP:0001508 Failure to thrive",
+    "HP:0001510 Growth delay",
+    "HP:0001511 Intrauterine growth retardation",
+    "HP:0001622 Premature birth",
+    "HP:0001629 Ventricular septal defect",
+    "HP:0001631 Atrial septal defect",
+    "HP:0001650 Aortic valve stenosis",
+    "HP:0001680 Coarctation of aorta",
+    "HP:0001734 Annular pancreas",
+    "HP:0001763 Pes planus",
+    "HP:0001770 Toe syndactyly",
+    "HP:0001831 Short toe",
+    "HP:0001847 Long hallux",
+    "HP:0001863 Toe clinodactyly",
+    "HP:0001873 Thrombocytopenia",
+    "HP:0001883 Talipes",
+    "HP:0002007 Frontal bossing",
+    "HP:0002019 Constipation",
+    "HP:0002021 Pyloric stenosis",
+    "HP:0002059 Cerebral atrophy",
+    "HP:0002119 Ventriculomegaly",
+    "HP:0002205 Recurrent respiratory infections",
+    "HP:0002247 Duodenal atresia",
+    "HP:0002414 Spina bifida",
+    "HP:0002566 Intestinal malrotation",
+    "HP:0002650 Scoliosis",
+    "HP:0002827 Hip dislocation",
+    "HP:0003196 Short nose",
+    "HP:0003312 Abnormal vertebral body morphology",
+    "HP:0004209 Clinodactyly of the 5th finger",
+    "HP:0004322 Short stature",
+    "HP:0004378 Abnormality of the anus",
+    "HP:0004383 Hypoplastic left ventricle",
+    "HP:0004397 Ectopic anus",
+    "HP:0005280 Depressed nasal bridge",
+    "HP:0005469 Flat occiput",
+    "HP:0005528 Bone marrow hypocellularity",
+    "HP:0006101 Finger syndactyly",
+    "HP:0007018 Attention deficit hyperactivity disorder",
+    "HP:0007302 Bipolar affective disorder",
+    "HP:0008872 Feeding difficulties in infancy",
+    "HP:0008947 Floppy infant",
+    "HP:0009906 Aplasia/Hypoplasia of the earlobes",
+    "HP:0010059 Broad hallux phalanx",
+    "HP:0010761 Broad columella",
+    "HP:0010806 U-Shaped upper lip vermilion",
+    "HP:0100753 Schizophrenia",
+    "HP:0100840 Aplasia/Hypoplasia of the eyebrow"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "JCB001"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "Hypermethylation"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "DNA hypermethylation/11q deletion in sporadic cases [@pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "162878"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "0007838"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "147791"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "2308"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "1/100,000 births; female/male ratio 2:1 [@pmid:19267933]. Found across ancestries/ethnicities [@omim:147791]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "CBL"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "JBS_CBL"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "5' UTR"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "165360"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "1995 [@pmid:7603564]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 79
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 5
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 100
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 80
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 300
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 101
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "pmid:41964119",
+    "pmid:37422244",
+    "pmid:22131879",
+    "pmid:22084433",
+    "pmid:16474167"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "CBL"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "pmid:38467784",
+    "pmid:7603564",
+    "pmid:10767345",
+    "pmid:19267933",
+    "omim:147791",
+    "mondo:0007838"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "CBL"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "TR112816"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "STR_266122"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "6166081",
+    "430025"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": 11.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": [
+    "CGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/JBS_CBL"
+   },
+   "value": "70% of individuals have 11 repeats [@pmid:7603564], but pathogenic expansion can span hundreds of motifs [@pmid:10767345]. The CGG repeat expansion can lead to a fragile site and subsequent deletion of 11q (shown in 2 cases) but total causality is unclear; intermediate alleles are associated with a premutation [@pmid:19267933]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "JBS_CBL",
+ "unmapped": {}
+}

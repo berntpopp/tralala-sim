@@ -1,0 +1,1275 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1073/pnas.1712526114",
+   "id": "pmid:29229810",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29229810",
+   "title": "Disease onset in X-linked dystonia-parkinsonism correlates with expansion of a hexameric repeat within an SVA retrotransposon in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.12.1956",
+   "id": "pmid:15596620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15596620",
+   "title": "Phenotypic and molecular analyses of X-linked dystonia-parkinsonism (\"lubag\") in women.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.07.23.26358614",
+   "id": "pmid:42619813",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42619813",
+   "title": "Tau isoform imbalance and aggregation are pathological hallmarks of X-linked dystonia-parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2025.12.002",
+   "id": "pmid:41443196",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41443196",
+   "title": "MSH3 is a genetic modifier of somatic repeat instability in X-linked dystonia parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2025.05.14.653432",
+   "id": "pmid:40463055",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40463055",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41594-024-01320-8",
+   "id": "pmid:38834915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38834915",
+   "title": "Mini-heterochromatin domains constrain the cis-regulatory impact of SVA transposons in human brain development and disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29809",
+   "id": "pmid:38616406",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38616406",
+   "title": "Stability of Mosaic Divergent Repeat Interruptions in X-Linked Dystonia-Parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.15605/jafes.037.s6",
+   "id": "pmid:37234925",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37234925",
+   "title": "The Effect of Glucocorticoids on",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29183",
+   "id": "pmid:35971992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35971992",
+   "title": "Repeat-Associated Non-AUG Translation of AGAGGG Repeats that Cause X-Linked Dystonia-Parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/medgen-2022-2135",
+   "id": "pmid:38835911",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38835911",
+   "title": "Factors influencing reduced penetrance and variable expressivity in X-linked dystonia-parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/eneuro.0129-22.2022",
+   "id": "pmid:35868859",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35868859",
+   "title": "Variation in TAF1 Expression in Female Carrier-Induced Pluripotent Stem Cells and Human Brain Ontogeny Has Implications for Adult Neostriatum Vulnerability in X-Linked Dystonia Parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awac160",
+   "id": "pmid:35481544",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35481544",
+   "title": "Mosaic divergent repeat interruptions in XDP influence repeat stability and disease onset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-022-01349-0",
+   "id": "pmid:35395816",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35395816",
+   "title": "Tissue-specific and repeat length-dependent somatic instability of the X-linked dystonia parkinsonism-associated CCCTCT repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/medgen-2021-2105",
+   "id": "pmid:38835428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38835428",
+   "title": "X-linked dystonia-parkinsonism: over and above a repeat disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000608",
+   "id": "pmid:34250228",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34250228",
+   "title": "Brain Regional Differences in Hexanucleotide Repeat Length in X-Linked Dystonia-Parkinsonism Using Nanopore Sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2021.04.015",
+   "id": "pmid:34111553",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34111553",
+   "title": "Simultaneous Screening of the FRAXA and FRAXE Loci for Rapid Detection of FMR1 CGG and/or AFF2 CCG Repeat Expansions by Triplet-Primed PCR.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa150",
+   "id": "pmid:32533168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32533168",
+   "title": "Pathogenic SREK1 decrease in Huntington's disease lowers TAF1 mimicking X-linked dystonia parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.2003190117",
+   "id": "pmid:32152096",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32152096",
+   "title": "Correction for Cristopher Bragg et al., Disease onset in X-linked dystonia-parkinsonism correlates with expansion of a hexameric repeat within an SVA retrotransposon in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.celrep.2016.10.026",
+   "id": "pmid:27806289",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27806289",
+   "title": "Vulnerability of Purkinje Cells Generated from Spinocerebellar Ataxia Type 6 Patient-Derived iPSCs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2008.10.049",
+   "id": "pmid:18952144",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18952144",
+   "title": "Genetic study of an American family with DYT3 dystonia (lubag).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2008-1102",
+   "id": "pmid:18713817",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18713817",
+   "title": "Deoxyribonucleic acid profiling analysis of 40 human thyroid cancer cell lines reveals cross-contamination resulting in cell line redundancy and misidentification.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/512129",
+   "id": "pmid:17273961",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17273961",
+   "title": "Reduced neuron-specific expression of the TAF1 gene is associated with X-linked dystonia-parkinsonism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:7668293",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7668293",
+   "title": "Assignment of the dystonia-parkinsonism syndrome locus, DYT3, to a small region within a 1.8-Mb YAC contig of Xq13.1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/geno.1994.1465",
+   "id": "pmid:7829058",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7829058",
+   "title": "DXS106 and DXS559 flank the X-linked dystonia-parkinsonism syndrome locus (DYT3).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.89.17.8245",
+   "id": "pmid:1518853",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1518853",
+   "title": "Delineation of the dystonia-parkinsonism syndrome locus in Xq13.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chrX",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "identical to hg38",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=70672864;end=70673021"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 70672981,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    }
+   ],
+   "start0": 70672904
+  },
+  "hg38": {
+   "chrom": "chrX",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "GA-rich degenerate microsatellite; only 3 exact AGAGGG; no SVA in reference",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=71453014;end=71453171"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 71453131,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    }
+   ],
+   "start0": 71453054
+  },
+  "t2t": {
+   "chrom": "chrX",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "identical to hg38; no SVA in CHM13",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=69887113;end=69887270"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 69887230,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/XDP_TAF1"
+    }
+   ],
+   "start0": 69887153
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Elbay Aliyev",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "X-linked dystonia-parkinsonism (XDP) is an adult-onset, X-linked movement disorder most often affecting males of Filipino/Panay ancestry and associated with a founder SVA retrotransposon insertion in intron 32 of TAF1. The XDP SVA contains a variable (CCCTCT)n hexameric repeat whose length correlates inversely with age at onset and shows tissue-specific somatic instability in brain. Genetic studies support segregation of the XDP haplotype/SVA with disease, while functional studies show SVA-associated TAF1 dysregulation, including reduced TAF1 expression, intron 32 retention/aberrant splicing, and epigenetic effects involving DNA methylation and H3K9me3.",
+   "Disease_ID": "XDP",
+   "Gene": "TAF1",
+   "Inheritance": "XR",
+   "Locus_ID": "XDP_TAF1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 2,
+    "Functional Alteration": 1.5,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:38834915",
+     "Evidence detail": "PMID:38834915 showed that the KRAB zinc-finger protein ZNF91 recognizes SVAs in neural progenitor cells and helps establish H3K9me3/DNA methylation over the polymorphic XDP SVA; this supports a transposon-regulatory protein interaction rather than a direct TAF1 protein-protein interaction.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2024-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:17273961; pmid:29474918; pmid:30973967 ",
+     "Evidence detail": "PMID:17273961 identified the XDP-specific SVA insertion in TAF1 and reduced TAF1/DRD2 expression plus altered SVA methylation in XDP caudate. PMID:29474918 showed decreased cTAF1, SVA-proximal intron retention/aberrant splicing, and normalization after CRISPR/Cas9 SVA excision. PMID:30973967 provides clinical context only and does not add molecular regulatory evidence.",
+     "Evidence type": "Regulatory impact",
+     "Score": 2.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-03-01",
+      "2018-02-22",
+      "2019-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:35868859",
+     "Evidence detail": "PMID:35868859 characterized eight iPSC lines from three heterozygous female XDP carriers with X-chromosome-inactivation clones expressing either the wild-type or XDP haplotype, providing non-patient carrier cell resources for modeling TAF1/SVA effects.",
+     "Evidence type": "Patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-07-21"
+     ]
+    },
+    {
+     "Citation": "pmid:34250228",
+     "Evidence detail": "Repeat sizing and somatic instability in human postmortem brain tissues from two XDP patients showed higher median repeat numbers and higher degrees of repeat instability in the basal ganglia and cerebellum compared with blood.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2021-08-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:30973967",
+     "Evidence detail": "PMID:30973967 enrolled 52 male patients with clinically and genetically confirmed XDP, typical X-linked family history, Panay maternal ancestry, and molecular confirmation of TAF1 haplotype variants; this supports affected-case ascertainment but is not a primary locus-discovery cohort.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:29229810; pmid:38835911; pmid:35395816",
+     "Evidence detail": "PMID:29229810 identified polymorphic (CCCTCT)n repeat length within the XDP-specific TAF1 SVA in 140 patients, with 35-52 repeats and a significant inverse correlation with age at onset. PMID:35395816 confirmed repeat-length associations with age at onset/death and showed repeat-length-dependent somatic expansion in blood and brain; PMID:38835911 summarizes repeat length and modifier effects on variable expressivity.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-12-19",
+      "2022-06-01",
+      "2022-04-08"
+     ]
+    },
+    {
+     "Citation": "pmid:29229810; pmid:7668293",
+     "Evidence detail": "PMID:7668293 found the same DXS7117/DXS7119 haplotype in 42/47 unrelated XDP patients and used linkage disequilibrium to localize DYT3 to Xq13.1. PMID:29229810 reports that affected individuals share the XDP founder haplotype containing the TAF1 SVA and that these variants were not found in ethnically matched or other controls.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-12-19",
+      "1995-09-01"
+     ]
+    }
+   ],
+   "publication_count": 10,
+   "publication_interval_years": 29.08,
+   "references": [
+    "pmid:30973967",
+    "pmid:29229810",
+    "pmid:38835911",
+    "pmid:35395816",
+    "pmid:7668293",
+    "pmid:38834915",
+    "pmid:17273961",
+    "pmid:29474918",
+    "pmid:35868859",
+    "pmid:34250228"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 4.0,
+    "Genetic Evidence": 9.5
+   },
+   "total_score": 13.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "Average age of onset for XDP is 39.7 years in males, 52 years in females, range 12-79 years. ~99% of cases are male [@pmid:29229810; @pmid:38876750; @pmid:15596620]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 79.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 12.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "HGNC:11535",
+     "note": "snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": []
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "X-linked dystonia-parkinsonism (XDP) a.k.a. Dystonia 3, torsion, X-linked (DYT3)"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "X-linked dystonia-parkinsonism (XDP) associated with antisense insertion of a SINE-VNTR-Alu (SVA)-type retrotransposon within an intron of TAF1. Clinical features include focal and generalised dystonia, parkinsonism, cognitive dysfunction. XX individuals who are heterozygous carriers usually do not develop the full syndrome, although some patients have non-progressive focal dystonia with parkinsonism. Disease severity is associated with number of hexanucleotide repeats within the SVA. (Adapted) [@pmid:38876750]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "XDP"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "10533"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:11535",
+     "note": "release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": [
+    {
+     "mondo": "MONDO:0010747",
+     "n_submitters": 5,
+     "strongest": "Strong"
+    },
+    {
+     "mondo": "MONDO:0010500",
+     "note": "coding variants, not the SVA",
+     "strongest": "Definitive",
+     "title": "MRXS33"
+    }
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "HP:0000643 Blepharospasm",
+    "HP:0001288 Gait disturbance",
+    "HP:0001304 Torsion dystonia",
+    "HP:0001336 Myoclonus",
+    "HP:0001337 Tremor",
+    "HP:0002067 Bradykinesia",
+    "HP:0002072 Chorea",
+    "HP:0002172 Postural instability",
+    "HP:0002322 Resting tremor",
+    "HP:0002359 Frequent falls",
+    "HP:0002362 Shuffling gait",
+    "HP:0002378 Hand tremor",
+    "HP:0002451 Limb dystonia",
+    "HP:0002548 Parkinsonism with favorable response to dopaminergic medication",
+    "HP:0004373 Focal dystonia",
+    "HP:0006511 Laryngeal stridor",
+    "HP:0007158 Progressive extrapyramidal muscular rigidity",
+    "HP:0010808 Protruding tongue",
+    "HP:0011951 Aspiration pneumonia",
+    "HP:0031162 Impaired oropharyngeal swallow response"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "XR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "DYS064"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "Altered splicing with intron retention, haploinsufficiency [@pmid:38876750]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "326820"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0010747",
+     "note": "OMIM:314250 xref",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "0010747"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "314250"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:53351",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "53351"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "Philippines overall 0.34:100,000. Panay Islands 5.24:100,000. Capiz province 18.9:100,000. To date, all known cases are of Filipino descent [@pmid:38876750]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 39.7
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 39.7
+  }
+ },
+ "gaps": [
+  "XDP SVA full sequence and exact insertion breakpoint/target-site duplication not retrieved (PMC page blocked by captcha)",
+  "No benign range: non-carriers lack the SVA; hexamer copy number in non-XDP SVAs unknown",
+  "Not in STRipy (API: Invalid locus)",
+  "No ClinGen curation",
+  "ClinVar timed out"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "TAF1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:11535",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:11535"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "XDP_TAF1"
+  },
+  "location_in_gene": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "location_in_gene",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "hg38 71453054 lies between exon 32 end 71424238 and exon 33 start 71454170",
+     "source": "Ensembl REST",
+     "url": "https://rest.ensembl.org/lookup/id/ENST00000423759?expand=1"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "Intron 32"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:11535",
+     "note": "mane_select field",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000423759.6",
+    "refseq": "NM_004606.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "313650"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "2017 [@pmid:29229810]"
+  }
+ },
+ "length_model": {
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 52
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 35
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "pmid:42619813",
+    "pmid:41443196",
+    "pmid:40463055",
+    "pmid:38834915",
+    "pmid:38616406",
+    "pmid:37234925",
+    "pmid:35971992",
+    "pmid:38835911",
+    "pmid:35868859",
+    "pmid:35481544",
+    "pmid:35395816",
+    "pmid:38835428",
+    "pmid:34250228",
+    "pmid:34111553",
+    "pmid:32533168",
+    "pmid:32152096",
+    "pmid:27806289",
+    "pmid:18952144",
+    "pmid:18713817",
+    "pmid:17273961",
+    "pmid:7668293",
+    "pmid:7829058",
+    "pmid:1518853"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "NBK1489"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "pmid:29229810",
+    "pmid:38876750",
+    "pmid:15596620"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "TR592600"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "STR_1564408"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "861907"
+   ]
+  }
+ },
+ "model": {
+  "class": "complex",
+  "engine_features": [
+   "insertion_allele(non-reference template block)",
+   "nested_repeat_inside_insertion(hexamer + SVA VNTR)",
+   "sex_dependent_copy_number(X-linked; males hemizygous)",
+   "x_inactivation_skew(female carriers)",
+   "somatic_mosaicism(MSH3 modifier, PMID 41443196)"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "id": "NBK1489:0044",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1489/"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "disease_description",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "SVA domain order hexamer-Alu-like-VNTR-SINE-R-polyA is the canonical SVA structure, not verified for the XDP SVA here",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "allele_classes": {
+     "reference_like": {
+      "description": "no insertion; reference 77-bp GA-rich microsatellite unchanged"
+     },
+     "xdp_sva": {
+      "description": "~2.6 kb SVA retrotransposon inserted antisense in intron 32; its hexamer domain (CCCTCT)n in SVA orientation = (AGAGGG)n in TAF1 sense",
+      "segments": [
+       {
+        "kind": "repeat",
+        "name": "hexamer",
+        "pathogenic_copies": [
+         35,
+         52
+        ],
+        "unit_gene_orientation": "AGAGGG",
+        "unit_sva_orientation": "CCCTCT"
+       },
+       {
+        "kind": "fixed_template",
+        "name": "alu_like"
+       },
+       {
+        "kind": "vntr_template",
+        "name": "sva_vntr"
+       },
+       {
+        "kind": "fixed_template",
+        "name": "sine_r"
+       },
+       {
+        "kind": "homopolymer",
+        "name": "polyA"
+       }
+      ],
+      "template_source": "XDP SVA sequence (not retrieved; gap)"
+     }
+    },
+    "note": "STRchive models the hexamer as if at this reference interval; the expanded tract is non-reference sequence inside the insertion"
+   }
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 6
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "AGAGGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "AGAGGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": 4.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "AGAGGG"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "NBK1489:0002",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1489/"
+    },
+    {
+     "source": "inferred"
+    }
+   ],
+   "value": [
+    "PCR for SVA presence (founder haplotype)",
+    "Repeat-primed / fragment PCR of hexamer",
+    "Long-read sequencing across the SVA"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "long_read": "TRGT / Straglr / LongTR / vamos on HiFi or ONT reads (long-read sizing and sequence); requires a catalogue entry defined on an SVA-containing contig, not on hg38",
+    "note": "Caller catalogue membership and default locus definitions for this locus were not checked",
+    "short_read": "SVA insertion callers (MELT etc.); hexamer length not resolvable from short reads (inferred)"
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": "Strong inverse relationship between age of onset and insertion length, which varied between 35-52 repeats [@pmid:29229810]. Neuropathologically, XDP shows striatal medium spiny neuron loss and accumulation of hyperphosphorylated 4R tau without \u03b1-synuclein, TDP-43, or amyloid-\u03b2 pathology [@pmid:42619813]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/XDP_TAF1"
+   },
+   "value": [
+    "length_affects_onset"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 0,
+   "normal": true,
+   "note": "STRchive ref_copies 4 counts AGAGGG-like units in the GA-rich interval",
+   "sva_present": false
+  },
+  "hg38": {
+   "copies": 0,
+   "normal": true,
+   "sva_present": false
+  },
+  "t2t": {
+   "copies": 0,
+   "normal": true,
+   "sva_present": false
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "XDP_TAF1",
+ "unmapped": {},
+ "unverified": [
+  "Insertion point coincides with the STRchive interval (only intron 32 placement verified)",
+  "SVA internal segment order for the XDP element"
+ ]
+}

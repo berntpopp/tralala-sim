@@ -1,0 +1,878 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1002/mds.29412",
+   "id": "pmid:37148549",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37148549",
+   "title": "CAG Repeat Expansion in THAP11 Is Associated with a Novel Spinocerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cbin.10255",
+   "id": "pmid:24677642",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24677642",
+   "title": "Expansion of the polyQ repeats in THAP11 forms intranuclear aggregation and causes cell G0/G1 arrest.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30073",
+   "id": "pmid:39651830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39651830",
+   "title": "A Population-Wide Exploration of the THAP11 CAG Repeat Size and Structure in the 100,000 Genomes Project and UK Biobank.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.06.12.26354932",
+   "id": "pmid:42396269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42396269",
+   "title": "Repeat expansions in Parkinson's disease and parkinsonism across ancestries: insights from a global genetic cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jgg.2025.08.010",
+   "id": "pmid:40886825",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40886825",
+   "title": "Rapamycin alleviates neurodegeneration in a Drosophila model of spinocerebellar ataxia type 51.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-004-0194-8",
+   "id": "pmid:15368101",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15368101",
+   "title": "SMARCA2 and THAP11: potential candidates for polyglutamine disorders as evidenced from polymorphism and protein-folding simulation studies.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 67876853,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    }
+   ],
+   "start0": 67876765
+  },
+  "hg38": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 67842950,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    }
+   ],
+   "start0": 67842862
+  },
+  "t2t": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 73638724,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA51_THAP11"
+    }
+   ],
+   "start0": 73638636
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "Autosomal dominant spinocerebellar ataxia 51 (SCA51) is associated with an exonic CAG/polyglutamine repeat expansion in THAP11. Reported SCA-associated alleles include expanded THAP11 repeats in the pathogenic range of approximately 45-100 repeats, with affected Chinese families showing reduced CAA interruptions and long pure CAG tracts that correlate with earlier onset and greater ataxia severity. Population-scale studies indicate that THAP11 expansions are rare and that repeat structure varies by ancestry, while functional studies support polyQ length-dependent THAP11 aggregation, altered transcription-related interactions, and cellular toxicity.",
+   "Disease_ID": "SCA51",
+   "Gene": "THAP11",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA51_THAP11",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 1.0,
+    "Functional Alteration": 2.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 4.5,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:24677642",
+     "Evidence detail": "PMID 24677642: THAP11 is a transcription-associated nuclear protein; expanded THAP11(38Q) suppressed CRE-mediated transcriptional activity more strongly than THAP11(29Q) in PC12 cells.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:24677642",
+     "Evidence detail": "PMID 24677642: co-immunoprecipitation in PC12 cells showed expanded THAP11(38Q), but not THAP11(29Q), recruited TBP, CBP, and HSP70; PCBP1 interacted with both forms.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:24677642",
+     "Evidence detail": "Functional studies using PC12 cells, COS-7 cells, and neuronal/primary neuron cell models expressing THAP11 polyQ constructs. These experiments support THAP11 polyQ length-dependent aggregation, cellular toxicity, G0/G1 arrest, and altered transcription-related effects.",
+     "Evidence type": "Non-patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:37148549",
+     "Evidence detail": "PMID 37148549: Neuro-2a cells expressing expanded THAP11-(CAG)54 or THAP11-(CAG)100 showed increased intracellular/cytoplasmic aggregation and reduced viability compared with THAP11-(CAG)29.",
+     "Evidence type": "Non-patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-07-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:39651830;  pmid:37148549 ",
+     "Evidence detail": "PMID 37148549: two unrelated Chinese SCA pedigrees with THAP11 CAG expansions, including a five-generation family and a second family. PMID 39651830: population-scale follow-up identified three UK Biobank individuals with neurological diagnoses and THAP11 expansions \u2265 45 repeats, including one hereditary ataxia case; curator review is needed because that ataxia case also carried a CACNA1A/SCA6 expansion.",
+     "Evidence type": "Probands",
+     "Score": 4.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-03-01",
+      "2023-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39651830",
+     "Evidence detail": "PMID 39651830: THAP11 expansions \u2265 45 repeats were rare across Genomics England, UCL IoN, and UK Biobank datasets; expanded alleles in this study typically had 6 CAA interruptions and short 3\u2032 uninterrupted CAG tracts (9-10 repeats), supporting population-level repeat-size/structure assessment rather than direct SCA-specific allele severity.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-03-01"
+     ]
+    },
+    {
+     "Citation": "pmid:15368101; pmid:39651830; pmid:37148549",
+     "Evidence detail": "PMID 15368101: THAP11 is a polymorphic brain-expressed CAG/polyQ locus and folding simulations predicted increased unfolding/aggregation risk with longer polyQ tracts. PMID 37148549: predicted mutant THAP11 structures [(CAG)45/(CAG)100] showed altered polyQ/random-coil organization and potential protein-binding changes compared with shorter alleles. PMID 39651830: population-scale repeat-structure analysis showed ancestry-related differences in CAA interruptions and 3\u2032 CAG tract architecture.",
+     "Evidence type": "Computational",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2004-01-01",
+      "2025-03-01",
+      "2023-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:37148549",
+     "Evidence detail": "PMID 37148549: THAP11 CAG expansions cosegregated with ataxic or preataxic status in family 1, and linkage analysis identified the 16q22.1 region containing THAP11 with maximum LOD score 3.994.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2023-07-01"
+     ]
+    }
+   ],
+   "publication_count": 4,
+   "publication_interval_years": 21.16,
+   "references": [
+    "pmid:39651830",
+    "pmid:37148549",
+    "pmid:15368101",
+    "pmid:24677642"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 3.0,
+    "Genetic Evidence": 10.0
+   },
+   "total_score": 13.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Typical: 8-40 (small sample size); Range: 4-51 [@pmid:37148549]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 51.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 4.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Spinocerebellar ataxia 51"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "THAP11-caused SCA involves symptoms including gait ataxia, dysarthria, dysphagia, slow saccades, ptosis, and/or nystagmus [@pmid:37148549]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "SCA51"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "10748"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "HP:0000508 Ptosis",
+    "HP:0000514 Slow saccadic eye movements",
+    "HP:0000639 Nystagmus",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001336 Myoclonus",
+    "HP:0002015 Dysphagia",
+    "HP:0002066 Gait ataxia",
+    "HP:0003474 Somatic sensory dysfunction",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Polyglutamine expansion leading to gain of function toxicity [@pmid:37148549; @pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "431598"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "0975800"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "620947"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Has been observed in Chinese families [@pmid:37148549; @pmid:24677642]. Interruptions predisposing to expansion/disease appear to vary by ancestry [@pmid:39651830]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "THAP11"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "SCA51_THAP11"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Coding Exon 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "609119"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "2023 [@pmid:37148549]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 38
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 20
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 100
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 45
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "pmid:42396269",
+    "pmid:40886825",
+    "pmid:40488180",
+    "pmid:15368101"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "THAP11"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "pmid:37148549",
+    "pmid:38467784",
+    "pmid:24677642",
+    "pmid:39651830"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "TR142069"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "STR_540982"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "814002",
+    "5973136"
+   ]
+  }
+ },
+ "motifs": {
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "CAA"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "CAA"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": 29.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "CAG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": "Expansion (45-100 repeats) found in affected individuals from 2 families and not in 500 controls (benign range: 20-38 repeats) [@pmid:37148549]. Longer alleles were associated with earlier age of onset. For example, an individual with 100 repeats had age of onset at 4 years. CAA interruptions can reduce toxicity [@pmid:37148549]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA51_THAP11"
+   },
+   "value": [
+    "anticipation",
+    "length_affects_onset",
+    "length_affects_severity",
+    "motif_affects_onset",
+    "motif_affects_severity"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "SCA51_THAP11",
+ "unmapped": {}
+}

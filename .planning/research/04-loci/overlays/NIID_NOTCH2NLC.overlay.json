@@ -1,0 +1,596 @@
+{
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "NIID_NOTCH2NLC",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/NIID_NOTCH2NLC.md",
+  "coordinate_convention": {
+    "overlay": "0-based half-open"
+  },
+  "fields": [
+    {
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:53924",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:53924",
+          "note": "NOTCH2NLC"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000650865.2",
+        "refseq": "NM_001364013.2",
+        "note": "ClinVar HGVS uses NM_001364012.2 (c.-164GGC)"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:53924"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=149390802;end=149390842",
+          "note": "40 bp (GGC)9(GGA)2(GGC)2G; CGG frame AGG(CGG)9(AGG)2CGG CG; 13.33 triplets; BLAT 160/160 unique only at NOTCH2NLC"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=148519695;end=148519738",
+          "note": "43 bp (GGC)10(GGA)2(GGC)2G; 14.33 triplets"
+        }
+      ]
+    },
+    {
+      "path": "notes.reference_caveats",
+      "action": "add",
+      "value": {
+        "hg19": "STRchive/STRipy/PanelApp hg19 interval chr1:145209323-145209354 holds (GGC)7(GGA)2GGC G with the NOTCH2NLA/B-type downstream signature (GATACCC); UCSC ncbiRefSeq labels it NOTCH2NLA. No exact copy of the hg38 NOTCH2NLC +/-60 bp context exists on the hg19 primary assembly (best 149-150/160); exact 160/160 match only on fix patch chr1_jh636052_fix:6206155-6206315. Treat hg19 as a paralog proxy; prefer hg38/CHM13.",
+        "paralogs": {
+          "hg38": [
+            {
+              "gene": "NOTCH2NLR",
+              "pos": "chr1:120724068-120724230",
+              "identity_160bp": "157/160",
+              "identity_2kb": 0.968,
+              "ref_tract_gene_orientation": "(GGC)7(GGA)5GGC"
+            },
+            {
+              "gene": "NOTCH2",
+              "pos": "chr1:120069353-120069506(-)",
+              "identity_160bp": "150/160",
+              "identity_2kb": 0.969,
+              "ref_tract_gene_orientation": "(GGC)6(GGA)3GGC"
+            },
+            {
+              "gene": "NOTCH2NLA",
+              "pos": "chr1:146228728-146228881(-)",
+              "identity_160bp": "149/160",
+              "identity_2kb": 0.98,
+              "ref_tract_gene_orientation": "GGCGGCCGC(GGC)4(GGA)2GGC"
+            },
+            {
+              "gene": "NOTCH2NLB",
+              "pos": "chr1:148679481-148679625(-)",
+              "identity_160bp": "141/160",
+              "identity_2kb": 0.977,
+              "ref_tract_gene_orientation": "(GGC)4(GGA)2GGC"
+            },
+            {
+              "gene": "NOTCH2NLR (alt)",
+              "pos": "chr1_MU273330v1_alt:334561-334723",
+              "identity_160bp": "157/160"
+            }
+          ],
+          "hs1": [
+            {
+              "gene": "NOTCH2NLR",
+              "pos": "chr1:120737287-120737449",
+              "ref_tract": "(GGC)7(GGA)5GGC"
+            },
+            {
+              "gene": "NOTCH2",
+              "pos": "chr1:120082614-120082767(-)",
+              "ref_tract": "(GGC)6(GGA)3GGC"
+            },
+            {
+              "gene": "NOTCH2NLA",
+              "pos": "chr1:145345604-145345757(-)",
+              "ref_tract": "(GGC)7(GGA)2GGC"
+            },
+            {
+              "gene": "NOTCH2NLB",
+              "pos": "chr1:146108664-146108817(+)",
+              "ref_tract": "(GGC)7(GGA)2GGC"
+            }
+          ],
+          "left_flank_60bp": "identical (60/60) in all paralogs on all builds",
+          "distinguishing": "NOTCH2NLC: ...(GGA)2(GGC)2 G ACCGAGAAGATG...; NOTCH2NLA/B and hg19 primary: ...(GGA)2 GGC G ACCGAGAAGATA..."
+        }
+      },
+      "provenance": [
+        {
+          "source": "UCSC BLAT (hgBlat JSON)",
+          "url": "https://genome.ucsc.edu/cgi-bin/hgBlat",
+          "note": "query = hg38 interval +/-60 bp; hits >=85% identity"
+        },
+        {
+          "source": "UCSC ncbiRefSeq track via getData/track",
+          "note": "gene labels at BLAT hits"
+        },
+        {
+          "source": "Fiddes et al. 2018",
+          "id": "PMID:29856954",
+          "note": "NOTCH2NL paralog family, human-specific segmental duplications (unverified detail)"
+        }
+      ]
+    },
+    {
+      "path": "motifs.interruption_reconciliation",
+      "action": "add",
+      "value": {
+        "AGG (CGG frame)": "= GGA in GGC (gene/translation) frame; synonymous Gly in polyG frame",
+        "CAG (CGG frame)": "= AGC in GGC frame (Ser)",
+        "GGG": "frame-ambiguous within GGCGGC context",
+        "ACCGAGAAGATGCCCGCCCTGC": "NOT an interruption: it is the reference downstream flank immediately 3' of the hg38/CHM13 interval (verified by sequence); proposal in seed should be dropped"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=149390842;end=149390902"
+        },
+        {
+          "id": "PMID:38467784"
+        },
+        {
+          "id": "PMID:35245110"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "gene_orientation_GGC_frame": {
+          "body": "GGC",
+          "interruptions": [
+            "GGA",
+            "AGC"
+          ]
+        },
+        "strchive_CGG_frame": {
+          "body": "CGG",
+          "interruptions": [
+            "AGG",
+            "CAG"
+          ]
+        }
+      },
+      "provenance": [
+        {
+          "source": "seed motifs"
+        },
+        {
+          "id": "PMID:34718964"
+        },
+        {
+          "source": "Fitrah et al. 2023",
+          "id": "PMID:37371433",
+          "note": "112 GGC interrupted by 3 AGC then 2 GGA"
+        }
+      ]
+    },
+    {
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": {
+        "orientation": "gene = reference(+)",
+        "frame": "GGC",
+        "segments": [
+          {
+            "name": "body",
+            "unit": "GGC",
+            "variable": true,
+            "alt_states": [
+              "GGA",
+              "AGC"
+            ],
+            "note": "pure in many NIID expansions; GGA/AGC interspersed in others"
+          },
+          {
+            "name": "suffix",
+            "fixed_normal": "(GGA)2(GGC)2G",
+            "variable_copies": "GGA 0-3, GGC 0-2 (control variation, STRchive)"
+          }
+        ],
+        "control_variation_CGG_frame": "(AGG)(CGG)n(AGG)0-3(CGG)0-2"
+      },
+      "provenance": [
+        {
+          "source": "UCSC sequence"
+        },
+        {
+          "source": "seed notes.details"
+        },
+        {
+          "id": "PMID:31178126"
+        }
+      ]
+    },
+    {
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "GGC->GGC": "high",
+        "GGC->GGA": "allele-class dependent (GGA-rich expansions linked to muscle-weakness phenotype; unverified)",
+        "GGC->AGC": "rare, allele-class dependent",
+        "suffix": "fixed (GGA)k(GGC)m"
+      },
+      "provenance": [
+        {
+          "id": "PMID:31178126",
+          "note": "unverified full text"
+        },
+        {
+          "id": "PMID:37371433"
+        }
+      ]
+    },
+    {
+      "path": "disease.additional_mondo",
+      "action": "add",
+      "value": {
+        "OPDM3": {
+          "omim": "619473",
+          "mondo": "MONDO:0023671"
+        },
+        "ETM6": {
+          "omim": "618866",
+          "mondo": "MONDO:0030027"
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0023671"
+        },
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0030027"
+        }
+      ]
+    },
+    {
+      "path": "disease.orphanet",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/orphanet",
+          "tool": "orphanet_resolve_disease",
+          "id": "ORPHA:2289"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0011327"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen",
+      "action": "add",
+      "value": null,
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_search_genes",
+          "id": "NOTCH2NLC",
+          "note": "not in ClinGen snapshot"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc",
+      "action": "add",
+      "value": null,
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_gene_curations",
+          "id": "HGNC:53924",
+          "note": "not_found in release 2026-11-08"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "clinvar": "VCV000691867",
+          "hgvs": "NM_001364012.2:c.-164GGC[(66_517)]",
+          "class": "Pathogenic",
+          "review": "no assertion criteria"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "NCBI ClinVar eutils esummary",
+          "id": "VCV000691867",
+          "note": "c.-164GGC[(66_517)] (GeneFoundry clinvar_search_variants timed out/internal error)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRipy API (cross-check only)",
+          "url": "https://api.stripy.org/locus/NOTCH2NLC"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRipy API (cross-check only)",
+          "url": "https://api.stripy.org/locus/NOTCH2NLC"
+        },
+        {
+          "source": "NCBI ClinVar eutils esummary",
+          "id": "VCV000691867",
+          "note": "(66_517) (GeneFoundry clinvar_search_variants timed out/internal error)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "NCBI ClinVar eutils esummary",
+          "id": "VCV000691867",
+          "note": "(66_517) (GeneFoundry clinvar_search_variants timed out/internal error)"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "RP-PCR / GC-rich PCR",
+        "Cas9-targeted or adaptive ONT",
+        "PacBio long-read",
+        "methylation (long-read)",
+        "skin biopsy p62 inclusions (clinical)"
+      ],
+      "provenance": [
+        {
+          "id": "PMID:31178126"
+        },
+        {
+          "id": "PMID:37371433"
+        },
+        {
+          "id": "PMID:42411677"
+        },
+        {
+          "id": "PMID:34774111"
+        },
+        {
+          "id": "PMID:35245110"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": {
+        "short_read": [
+          "ExpansionHunter (STRipy) - paralog mis-mapping (MAPQ 0 reads) and GC dropout"
+        ],
+        "long_read": [
+          "TRGT",
+          "Straglr",
+          "NanoRepeat (inferred)"
+        ],
+        "requirement": "reads must anchor in NOTCH2NLC-specific flank variants >~150 bp from the tract (inferred from BLAT)"
+      },
+      "provenance": [
+        {
+          "source": "seed notes.detection",
+          "id": "PMID:34034831"
+        },
+        {
+          "source": "UCSC BLAT (hgBlat JSON)",
+          "url": "https://genome.ucsc.edu/cgi-bin/hgBlat",
+          "note": "query = hg38 interval +/-60 bp; hits >=85% identity"
+        }
+      ]
+    },
+    {
+      "path": "notes.gc_context",
+      "action": "add",
+      "value": {
+        "flank_gc_pct_500bp": [
+          68,
+          72
+        ],
+        "repeat_gc_pct": 100,
+        "sim_note": "simulate background reads from paralogs (NOTCH2NLA/B/R, NOTCH2) or flag off-target; GC-dependent Illumina dropout; ONT strand/homopolymer-like errors in GGC tracts"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "note": "GC% of +/-500 bp around interval computed by research agent"
+        },
+        {
+          "source": "UCSC BLAT (hgBlat JSON)",
+          "url": "https://genome.ucsc.edu/cgi-bin/hgBlat",
+          "note": "query = hg38 interval +/-60 bp; hits >=85% identity"
+        },
+        {
+          "source": "Aird et al. 2011",
+          "id": "PMID:21338519",
+          "note": "PCR-induced GC bias in Illumina libraries"
+        },
+        {
+          "source": "Benjamini & Speed 2012",
+          "id": "PMID:22323520",
+          "note": "GC-content bias model for coverage"
+        }
+      ]
+    },
+    {
+      "path": "links.panelapp_au",
+      "action": "add",
+      "value": {
+        "entity": "NOTCH2NLC_NIID_GGC",
+        "rating": "green",
+        "normal": 40,
+        "pathogenic": 60,
+        "grch37_1based": [
+          145209324,
+          145209344
+        ],
+        "grch38_1based": [
+          149390803,
+          149390829
+        ]
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/panelapp",
+          "tool": "panelapp_get_panel_genes",
+          "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.benign_max",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 37
+        },
+        {
+          "source": "STRipy NIID",
+          "value": 39
+        },
+        {
+          "source": "STRipy ETM6",
+          "value": 41
+        },
+        {
+          "source": "PanelApp AU",
+          "value": 40
+        }
+      ],
+      "chosen": 37,
+      "reason": "STRchive defines intermediate 38-65 explicitly"
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive/STRipy NIID/ClinVar",
+          "value": 66
+        },
+        {
+          "source": "STRipy ETM6 / PanelApp AU",
+          "value": 60
+        }
+      ],
+      "chosen": 66,
+      "reason": "NIID primary threshold; ETM6 60 recorded as phenotype-specific"
+    },
+    {
+      "path": "coordinates.hg19",
+      "values": [
+        {
+          "source": "STRchive/STRipy/PanelApp",
+          "value": "chr1:145209323-145209354"
+        },
+        {
+          "source": "BLAT exact NOTCH2NLC context",
+          "value": "chr1_jh636052_fix:6206215-6206255 (patch, inferred)"
+        }
+      ],
+      "chosen": "keep seed with caveat",
+      "reason": "community convention; primary hg19 lacks a true NOTCH2NLC copy"
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "segment_grammar",
+      "somatic_mosaicism",
+      "methylation",
+      "paralog_aware_background",
+      "gc_bias_coverage",
+      "biallelic_expansion",
+      "protein_consequence (uN2CpolyG, GGC frame)"
+    ]
+  },
+  "reference_alleles": {
+    "hg19": {
+      "copies": 10.33,
+      "normal": true,
+      "note": "paralog proxy (NOTCH2NLA-type), see notes.reference_caveats"
+    },
+    "hg38": {
+      "copies": 13.33,
+      "normal": true,
+      "note": "9 pure GGC + (GGA)2(GGC)2"
+    },
+    "t2t": {
+      "copies": 14.33,
+      "normal": true,
+      "note": "10 pure GGC + (GGA)2(GGC)2"
+    }
+  },
+  "gaps": [
+    "No ClinGen or GenCC curation despite Definitive STRchive evidence",
+    "No GeneReviews chapter",
+    "Quantitative interruption frequencies in expanded alleles",
+    "uN2CpolyG ORF coordinates not curated"
+  ],
+  "unverified": [
+    "GGA-interruption/muscle-weakness and pure-GGC/dementia association (attributed to PMID:31178126; full text not read)",
+    "Fiddes 2018 paralog identity figures (PMID:29856954)",
+    "hg19 fix-patch position as true NOTCH2NLC (inferred from BLAT only)",
+    "Biallelic expansions (PMID:42001002) not read"
+  ]
+}

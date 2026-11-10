@@ -1,0 +1,1623 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1007/s00415-017-8653-2",
+   "id": "pmid:29086017",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29086017",
+   "title": "Assessing the influence of age and gender on the phenotype of myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13023-019-1088-3",
+   "id": "pmid:31159885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31159885",
+   "title": "The DM-scope registry: a rare disease innovative framework bridging the gap between research and medical care.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddr568",
+   "id": "pmid:22140091",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22140091",
+   "title": "Muscle weakness in myotonic dystrophy associated with misregulated splicing and altered gating of Ca(V)1.1 calcium channel.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.052729",
+   "id": "pmid:42003432",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42003432",
+   "title": "Distinct cellular effects of myotonic dystrophy type 2 repeat-associated non-AUG tetrapeptides.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1466",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1466",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200220",
+   "id": "pmid:39703464",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39703464",
+   "title": "Updated Structure of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000524734",
+   "id": "pmid:35483324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35483324",
+   "title": "Global Prevalence of Myotonic Dystrophy: An Updated Systematic Review and Meta-Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/science.1062125",
+   "id": "pmid:11486088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11486088",
+   "title": "Myotonic dystrophy type 2 caused by a CCTG expansion in intron 1 of ZNF9.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0011266",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011266",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.7554/elife.80229",
+   "id": "pmid:36018009",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36018009",
+   "title": "Characterization of full-length",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40246-026-00954-7",
+   "id": "pmid:41937177",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41937177",
+   "title": "The novel (TCTG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.04.30.26352103",
+   "id": "pmid:42094143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42094143",
+   "title": "Genome-wide detection and clinical prioritization of tandem repeat outliers using long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0341655",
+   "id": "pmid:41610137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41610137",
+   "title": "Aberrant skeletal muscle morphogenesis and myofiber differentiation characterize equine myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.279491.124",
+   "id": "pmid:40113266",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40113266",
+   "title": "Optical genome mapping enables accurate testing of large repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ab.2025.115793",
+   "id": "pmid:39894140",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39894140",
+   "title": "High-resolution repeat structure analysis in myotonic dystrophy type 2 diagnostics using short-read whole genome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-240089",
+   "id": "pmid:39240646",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39240646",
+   "title": "Life expectancy and causes of death in patients with Myotonic Dystrophy Type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5114/ppn.2024.141382",
+   "id": "pmid:39119544",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39119544",
+   "title": "Co-occurrence of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/1873-3468.14952",
+   "id": "pmid:38922834",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38922834",
+   "title": "Effects of interrupting residues on DNA dumbbell structures formed by CCTG tetranucleotide repeats associated with myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/g3journal/jkad257",
+   "id": "pmid:37950892",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37950892",
+   "title": "Massive contractions of myotonic dystrophy type 2-associated CCTG tetranucleotide repeats occur via double-strand break repair with distinct requirements for DNA helicases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.07.06.548036",
+   "id": "pmid:37461657",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37461657",
+   "title": "Massive contractions of Myotonic Dystrophy Type 2-associated CCTG tetranucleotide repeats occur via double strand break repair with distinct requirements for helicases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.ade2044",
+   "id": "pmid:37146135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37146135",
+   "title": "Short tandem repeat expansions in sporadic amyotrophic lateral sclerosis and frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.02.02.526846",
+   "id": "pmid:36778282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36778282",
+   "title": "Quercetin selectively reduces expanded repeat RNA levels in models of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-022-01166-y",
+   "id": "pmid:35945246",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35945246",
+   "title": "Unexpected diagnosis of myotonic dystrophy type 2 repeat expansion by genome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac108",
+   "id": "pmid:35567413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35567413",
+   "title": "Mice lacking MBNL1 and MBNL2 exhibit sudden cardiac death and molecular signatures recapitulating myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.jmedchem.1c00414",
+   "id": "pmid:34101465",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34101465",
+   "title": "A Druglike Small Molecule that Targets r(CCUG) Repeats in Myotonic Dystrophy Type 2 Facilitates Degradation by RNA Quality Control Pathways.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jnd-210671",
+   "id": "pmid:34024776",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34024776",
+   "title": "Ancestral Origin of the First Indian Families with Myotonic Dystrophy Type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/cnd.0000000000000340",
+   "id": "pmid:33595997",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33595997",
+   "title": "Myotonic Muscular Dystrophy Type 2 in CT, USA: A Single-Center Experience With 50 Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.chembiol.2020.01.003",
+   "id": "pmid:31981476",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31981476",
+   "title": "A Toxic RNA Catalyzes the Cellular Synthesis of Its Own Inhibitor, Shunting It to Endogenous Decay Pathways.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acschembio.9b00958",
+   "id": "pmid:31927948",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31927948",
+   "title": "Structure-Specific Cleavage of an RNA Repeat Expansion with a Dimeric Small Molecule Is Advantageous over Sequence-Specific Recognition by an Oligonucleotide.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2478/bjmg-2018-0024",
+   "id": "pmid:30984523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30984523",
+   "title": "Myotonic Dystrophy-2: Unusual Phenotype Due to a Small CCTG-expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2018.00601",
+   "id": "pmid:30140252",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30140252",
+   "title": "Myotonic Dystrophy-A Progeroid Disease?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fphys.2018.00967",
+   "id": "pmid:30100878",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30100878",
+   "title": "Generation and Neuronal Differentiation of hiPSCs From Patients With Myotonic Dystrophy Type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2018.00463",
+   "id": "pmid:29973908",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29973908",
+   "title": "Distribution and Structure of DM2 Repeat Tract Alleles in the German Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbadis.2017.12.037",
+   "id": "pmid:29291944",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29291944",
+   "title": "Expanded [CCTG]n repetitions are not associated with abnormal methylation at the CNBP locus in myotonic dystrophy type 2 (DM2) patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.026179",
+   "id": "pmid:28623239",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28623239",
+   "title": "(CCUG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/2050313x17703021",
+   "id": "pmid:28491317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28491317",
+   "title": "Marathoning with myotonic dystrophy type 2 (proximal myotonic myopathy) and leukopenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m116.770768",
+   "id": "pmid:28130447",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28130447",
+   "title": "Pseudouridine Modification Inhibits Muscleblind-like 1 (MBNL1) Binding to CCUG Repeats and Minimally Structured RNA through Reduced RNA Flexibility.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cphg.22",
+   "id": "pmid:27727437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27727437",
+   "title": "Molecular Diagnosis of Myotonic Dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2016.41",
+   "id": "pmid:27222292",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27222292",
+   "title": "Identification of variants in MBNL1 in patients with a myotonic dystrophy-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:26586700",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26586700",
+   "title": "Optimization PCR for Detection CTG/CCTG-Repeat Expansions in the Diagnosis of Myotonic Dystrophies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2014.09.009",
+   "id": "pmid:25443993",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25443993",
+   "title": "Eosinophilic myositis as first manifestation in a patient with type 2 myotonic dystrophy CCTG expansion mutation and rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.24440",
+   "id": "pmid:25186227",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25186227",
+   "title": "Phenotypic variability and molecular genetics in proximal myotonic myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajpath.2014.04.013",
+   "id": "pmid:24907641",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24907641",
+   "title": "Abnormal splicing of NEDD4 in myotonic dystrophy type 2: possible link to statin adverse reactions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2013.03.059",
+   "id": "pmid:23570879",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23570879",
+   "title": "Myotonic dystrophy type 1 (DM1): a triplet repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0038379",
+   "id": "pmid:22723857",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22723857",
+   "title": "The unstable CCTG repeat responsible for myotonic dystrophy type 2 originates from an AluSx element insertion into an early primate genome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2012.108",
+   "id": "pmid:22643181",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22643181",
+   "title": "Best practice guidelines and recommendations on the molecular diagnosis of myotonic dystrophy types 1 and 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1751-7133.2011.00265.x",
+   "id": "pmid:22587749",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22587749",
+   "title": "Severe dilated cardiomyopathy in a patient with myotonic dystrophy type 2 and homozygous repeat expansion in ZNF9.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1096/fj.11-200337",
+   "id": "pmid:22459146",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22459146",
+   "title": "A role for PLC\u03b21 in myotonic dystrophies type 1 and 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:22332444",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22332444",
+   "title": "Clinical, electrophysiologic and pathologic findings in 10 patients with myotonic dystrophy 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddr515",
+   "id": "pmid:22062891",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22062891",
+   "title": "Activation of the innate immune response and interferon signalling in myotonic dystrophy type 1 and type 2 cataracts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.004150",
+   "id": "pmid:21303839",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21303839",
+   "title": "Zebrafish deficient for Muscleblind-like 2 exhibit features of myotonic dystrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ejhg.2010.233",
+   "id": "pmid:21224892",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21224892",
+   "title": "Dutch myotonic dystrophy type 2 patients and a North-African DM2 family carry the common European founder haplotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1399-0004.2010.01616.x",
+   "id": "pmid:21204798",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21204798",
+   "title": "Myotonia congenita and myotonic dystrophy in the same family: coexistence of a CLCN1 mutation and expansion in the CNBP (ZNF9) gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2353/ajpath.2010.100179",
+   "id": "pmid:20971734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20971734",
+   "title": "Mutant (CCTG)n expansion causes abnormal expression of zinc finger protein 9 (ZNF9) in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1468-1331.2010.03077.x",
+   "id": "pmid:20491895",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20491895",
+   "title": "Brugada-like cardiac disease in myotonic dystrophy type 2: report of two unrelated patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0009301",
+   "id": "pmid:20174632",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20174632",
+   "title": "ZNF9 activation of IRES-mediated translation of the human ODC mRNA is decreased in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4081/ejh.2009.e13",
+   "id": "pmid:19683984",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19683984",
+   "title": "Ribonuclear inclusions as biomarker of myotonic dystrophy type 2, even in improperly frozen or defrozen skeletal muscle biopsies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2009.07.009",
+   "id": "pmid:19632331",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19632331",
+   "title": "Absence of a differentiation defect in muscle satellite cells from DM2 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.0807699106",
+   "id": "pmid:19218442",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19218442",
+   "title": "A Z-DNA sequence reduces slipped-strand structure formation in the myotonic dystrophy type 2 (CCTG) x (CAGG) repeat.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2008.08.007",
+   "id": "pmid:18804219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18804219",
+   "title": "Colocalization of ribonuclear inclusions with muscle blind like-proteins in a family with myotonic dystrophy type 2 associated with a short CCTG expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0001466",
+   "id": "pmid:18213375",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18213375",
+   "title": "Repeat length and RNA expression level are not primary determinants in CUG expansion toxicity in Drosophila models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-006-0228-8",
+   "id": "pmid:16927100",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16927100",
+   "title": "Flies deficient in Muscleblind protein model features of myotonic dystrophy with altered splice forms of Z-band associated transcripts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddl103",
+   "id": "pmid:16624843",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16624843",
+   "title": "DM2 intronic expansions: evidence for CCUG accumulation without flanking sequence or effects on ZNF9 mRNA processing or protein expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.bbadis.2005.11.004",
+   "id": "pmid:16376058",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16376058",
+   "title": "Effect of the [CCTG]n repeat expansion on ZNF9 expression in myotonic dystrophy type II (DM2).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4081/918",
+   "id": "pmid:15718211",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15718211",
+   "title": "Biomolecular identification of (CCTG)n mutation in myotonic dystrophy type 2 (DM2) by FISH on muscle biopsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.20289",
+   "id": "pmid:15704146",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15704146",
+   "title": "Hyper-CK-emia as the sole manifestation of myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:15322428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15322428",
+   "title": "A long PCR-based molecular protocol for detecting normal and expanded ZNF9 alleles in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh210",
+   "id": "pmid:15231584",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15231584",
+   "title": "Homozygosity for CCTG mutation in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awh216",
+   "id": "pmid:15215218",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15215218",
+   "title": "A non-DM1, non-DM2 multisystem myotonic disorder with frontotemporal dementia: phenotype and suggestive mapping of the DM3 locus to chromosome 15q21-24.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/421528",
+   "id": "pmid:15114529",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15114529",
+   "title": "Insulin receptor splicing alteration in myotonic dystrophy type 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2004.01.002",
+   "id": "pmid:15019706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15019706",
+   "title": "New methods for molecular diagnosis and demonstration of the (CCTG)n mutation in myotonic dystrophy type 2 (DM2).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/378720",
+   "id": "pmid:14505273",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14505273",
+   "title": "Myotonic dystrophy type 2: human founder haplotype and evolutionary conservation of the repeat tract.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/378566",
+   "id": "pmid:12970845",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12970845",
+   "title": "Confirmation of the type 2 myotonic dystrophy (CCTG)n expansion mutation in patients with proximal myotonic myopathy/proximal myotonic dystrophy of different European origins: a single shared haplotype indicates an ancestral founder effect.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000054481.84978.f9",
+   "id": "pmid:12601109",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12601109",
+   "title": "Myotonic dystrophy type 2: molecular, diagnostic and clinical spectrum.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 128891499,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    }
+   ],
+   "start0": 128891419
+  },
+  "hg38": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 129172656,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    }
+   ],
+   "start0": 129172576
+  },
+  "t2t": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 131917557,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DM2_CNBP"
+    }
+   ],
+   "start0": 131917482
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Laurel Hiatt",
+   "Date": "07/21/2025",
+   "Description": "Myotonic dystrophy type 2 (DM2) is an autosomal dominant multisystem disorder caused by a CCTG repeat expansion in intron 1 of CNBP (formerly ZNF9). Genetic evidence includes genetically confirmed DM2 families with the expansion, allele-level differences between interrupted normal alleles and uninterrupted expanded alleles, and linkage/segregation support across European-origin kindreds. Experimental evidence supports toxic expanded CCUG RNA effects, including RNA foci, MBNL-dependent mis-splicing, disrupted Drosophila retinal morphology/apoptosis with partial molecular rescue by PKR inhibition, and altered CNBP/ZNF9 expression and splicing in DM2 patient muscle.",
+   "Disease_ID": "DM2",
+   "Gene": "CNBP",
+   "Inheritance": "AD",
+   "Locus_ID": "DM2_CNBP",
+   "Manual_evidence_level": "",
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 2.5,
+    "Function": 1.5,
+    "Functional Alteration": 1.5,
+    "Models": 2.0,
+    "Rescue": 2.0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:28623239",
+     "Evidence detail": "Drosophila DM2-106 model expressing noncoding (CCUG)106 repeats recapitulated DM2-like RNA foci, MBNL-dependent mis-splicing, retinal/eye disruption, and apoptosis.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:28623239",
+     "Evidence detail": "In DM2-106 fly muscle, expanded CCUG repeats caused aberrant Fhos exon 24 inclusion (>70% vs ~30% in controls) and altered INSR, TNNT2, and Tnnt3 spliceosensor reporters.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:28623239",
+     "Evidence detail": "Expanded (CCUG)106 transcripts formed predominantly nuclear RNA foci in fly muscle and retinal cells and sequestered MBNL proteins.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:28623239",
+     "Evidence detail": "Expression of DM2-106 in Drosophila retina disrupted photoreceptor, cone, and pigment cell organization and induced apoptosis in developing eye imaginal discs.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:28623239",
+     "Evidence detail": "PKR-I treatment reduced/disrupted CCUG RNA foci and apoptosis in DM2-106 eye imaginal discs; the paper notes adult eye morphology was not rescued after larval feeding.",
+     "Evidence type": "Rescue in non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:20971734",
+     "Evidence detail": "In DM2 skeletal muscle, the mutant CNBP/ZNF9 allele showed retention of intron 1 sequences and aberrant intron 3-retaining transcripts, consistent with impaired splicing and reduced mRNA/protein levels.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2010-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:20971734",
+     "Evidence detail": "Patient skeletal muscle biopsies and myoblast cultures from genetically confirmed DM2 cases showed reduced CNBP/ZNF9 mRNA/protein, altered localization, and aberrant splicing compared with normal and DM1 controls.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2010-12-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:14505273",
+     "Evidence detail": "Haplotype analysis of 71 families with genetically confirmed DM2; all affected individuals were diagnosed with DM and tested positive for the CNBP/ZNF9 CCTG expansion.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-10-01"
+     ]
+    },
+    {
+     "Citation": "pmid:11486088",
+     "Evidence detail": "DM2 alleles showed uninterrupted expansion of the CCTG portion of the intron 1 repeat tract (75\u2013~11,000 repeats; mean ~5,000), whereas sequenced normal alleles were interrupted and controls showed no expansion.",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2001-08-03"
+     ]
+    },
+    {
+     "Citation": "pmid:12970845",
+     "Evidence detail": "Linkage analysis across 17 European-origin PROMM/PDM/DM2 kindreds gave a peak multipoint LOD score of 19.521 at D3S3584; all affected individuals had the CNBP/ZNF9 CCTG expansion.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2003-10-01"
+     ]
+    }
+   ],
+   "publication_count": 5,
+   "publication_interval_years": 15.99,
+   "references": [
+    "pmid:14505273",
+    "pmid:11486088",
+    "pmid:12970845",
+    "pmid:28623239",
+    "pmid:20971734"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 8.5
+   },
+   "total_score": 14.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Typical: 28-56 [@pmid:29086017]; Range: 0-73 [@pmid:31159885]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 73.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Myotonic dystrophy type 2"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Myotonic dystrophy type 2 (MD2), also known as proximal myotonic myopathy, is a very rare genetic multi-system disorder of late childhood or adult-onset characterized by mild myotonia, muscle weakness, and rarely cardiac conduction disorders [@mondo:0011266]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "DM2"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "myotonic_dystrophy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "9728"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "HP:0000026 Male hypogonadism",
+    "HP:0000135 Hypogonadism",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000518 Cataract",
+    "HP:0000798 Oligozoospermia",
+    "HP:0000975 Hyperhidrosis",
+    "HP:0001249 Intellectual disability",
+    "HP:0001262 Excessive daytime somnolence",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001348 Brisk reflexes",
+    "HP:0001638 Cardiomyopathy",
+    "HP:0001649 Tachycardia",
+    "HP:0001962 Palpitations",
+    "HP:0002015 Dysphagia",
+    "HP:0002019 Constipation",
+    "HP:0002027 Abdominal pain",
+    "HP:0002292 Frontal balding",
+    "HP:0002360 Sleep disturbance",
+    "HP:0002486 Myotonia",
+    "HP:0002850 Decreased circulating IgM concentration",
+    "HP:0002870 Obstructive sleep apnea",
+    "HP:0002926 Abnormality of thyroid physiology",
+    "HP:0003077 Hyperlipidemia",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003326 Myalgia",
+    "HP:0003327 Axial muscle weakness",
+    "HP:0003552 Muscle stiffness",
+    "HP:0003554 Type 2 muscle fiber atrophy",
+    "HP:0003700 Generalized amyotrophy",
+    "HP:0003701 Proximal muscle weakness",
+    "HP:0003722 Neck flexor weakness",
+    "HP:0004313 Decreased circulating immunoglobulin concentration",
+    "HP:0004315 Decreased circulating IgG concentration",
+    "HP:0005978 Type II diabetes mellitus",
+    "HP:0006682 Premature ventricular contraction",
+    "HP:0007787 Posterior subcapsular cataract",
+    "HP:0007889 Iridescent posterior subcapsular cataract",
+    "HP:0008189 Insulin insensitivity",
+    "HP:0008232 Elevated circulating follicle stimulating hormone level",
+    "HP:0008981 Calf muscle hypertrophy",
+    "HP:0011712 Complete right bundle branch block",
+    "HP:0012036 Sternocleidomastoid amyotrophy",
+    "HP:0012378 Fatigue",
+    "HP:0012452 Restless legs",
+    "HP:0012899 Handgrip myotonia",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0030891 Periventricular white matter hyperintensities",
+    "HP:0031546 Cardiac conduction abnormality",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "MYT020"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Aberrant splicing, RAN translation [@pmid:22140091; @pmid:38467784]. Proposed pathogenesis contributions include nucleolar stress, autophagy dysregulation, and stress granule formation [@pmid:42003432]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "419137"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "0011266"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "602668"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "606"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "2.29/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "2.29/100,000 [@pmid:35483324]; population specific prevalence [@genereviews:NBK1466]. Most cases have European ancestry, but disease has been reported worldwide [@genereviews:NBK1466]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 56.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 28.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "CNBP"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "DM2_CNBP"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Intron 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "116955"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "2001 [@pmid:11486088]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 26
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 11
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 74
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 27
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 11000
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 75
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "pmid:42094143",
+    "pmid:41610137",
+    "pmid:41074692",
+    "pmid:40113266",
+    "pmid:39894140",
+    "pmid:39240646",
+    "pmid:39119544",
+    "pmid:38922834",
+    "pmid:37950892",
+    "pmid:37461657",
+    "pmid:37146135",
+    "pmid:36778282",
+    "pmid:35945246",
+    "pmid:35567413",
+    "pmid:34101465",
+    "pmid:34024776",
+    "pmid:33595997",
+    "pmid:31981476",
+    "pmid:31927948",
+    "pmid:30984523",
+    "pmid:30140252",
+    "pmid:30100878",
+    "pmid:29973908",
+    "pmid:29291944",
+    "pmid:28623239",
+    "pmid:28491317",
+    "pmid:28130447",
+    "pmid:27727437",
+    "pmid:27222292",
+    "pmid:26586700",
+    "pmid:25443993",
+    "pmid:25186227",
+    "pmid:24907641",
+    "pmid:23570879",
+    "pmid:22723857",
+    "pmid:22643181",
+    "pmid:22587749",
+    "pmid:22459146",
+    "pmid:22332444",
+    "pmid:22062891",
+    "pmid:21303839",
+    "pmid:21224892",
+    "pmid:21204798",
+    "pmid:20971734",
+    "pmid:20491895",
+    "pmid:20174632",
+    "pmid:19683984",
+    "pmid:19632331",
+    "pmid:19218442",
+    "pmid:18804219",
+    "pmid:18213375",
+    "pmid:16927100",
+    "pmid:16624843",
+    "pmid:16376058",
+    "pmid:15718211",
+    "pmid:15704146",
+    "pmid:15322428",
+    "pmid:15231584",
+    "pmid:15215218",
+    "pmid:15114529",
+    "pmid:15019706",
+    "pmid:14505273",
+    "pmid:12970845",
+    "pmid:12601109"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "NBK1466"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CNBP"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "pmid:29086017",
+    "pmid:31159885",
+    "pmid:22140091",
+    "pmid:38467784",
+    "pmid:42003432",
+    "genereviews:NBK1466",
+    "pmid:35245110",
+    "pmid:39703464",
+    "pmid:35483324",
+    "pmid:11486088",
+    "mondo:0011266",
+    "pmid:36018009",
+    "pmid:41937177"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CNBP"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "TR35563",
+    "TR35564",
+    "TR35565"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "741073"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    {
+     "count": null,
+     "motif": "CAGG",
+     "type": "pathogenic_repeat"
+    },
+    {
+     "count": 10,
+     "motif": "CAGA",
+     "type": "flank_repeat"
+    },
+    {
+     "count": 19,
+     "motif": "CA",
+     "type": "flank_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 4
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CCTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CAGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": 20.8
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CAGG"
+   ]
+  },
+  "unknown_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "CTGT"
+   ]
+  },
+  "unknown_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "unknown_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "ACAG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "\u226430 uninterrupted CCTG repeats or 11-26 CCTG repeats with GCTC/TCTG interruptions are considered benign; 27-29 repeats with interruptions have currently unknown significance, ~30-~54 repeats are considered premutations, ~55-74 repeats are premutations with possible reduced penetrance, and >74 repeat alleles are considered pathogenic [@genereviews:NBK1466]. Penetrance is age-dependent and approaches 100%. Locus structure is (TG)n(TCTG)n(CCTG)n. CCTG expansion causes DM2, but the other repeat units are also variable. Interruptions include GCTG/TCTG/GGCT [@pmid:35245110]. Many DM2 expansions include a downstream 3' (TCTG)n block after the main array. One cohort found this structure in 88% of DM2 patients [@pmid:39703464]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": "Bidirectional RP-PCR and Southern blotting are commonly used for detection [@genereviews:NBK1466]. A downstream 3' (TCTG)n block can cause false negative or unclear results, so TCTG targeted RP-PCR or long-read sequencing has been used to resolve these cases [@pmid:36018009; @pmid:41937177]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DM2_CNBP"
+   },
+   "value": [
+    "somatic_instability",
+    "motif_affects_instability"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "DM2_CNBP",
+ "unmapped": {}
+}

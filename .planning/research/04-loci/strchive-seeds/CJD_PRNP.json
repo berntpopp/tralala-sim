@@ -1,0 +1,1188 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1229",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1229/",
+   "title": "Genetic Prion Disease",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1016/j.jns.2023.120707",
+   "id": "pmid:37379724",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37379724",
+   "title": "Genetic screening for Huntington disease phenocopies in Sweden: A tertiary center case series focused on short tandem repeat (STR) disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-026-02300-3",
+   "id": "pmid:42021413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42021413",
+   "title": "The octapeptide repeats of prion protein play critical roles in the pathogenesis of prion diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1110/ps.051822606",
+   "id": "pmid:16452616",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16452616",
+   "title": "Octapeptide repeat insertions increase the rate of protease-resistant prion protein formation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.ppat.1000390",
+   "id": "pmid:19381258",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19381258",
+   "title": "Early onset prion disease from octarepeat expansion correlates with copper binding properties.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41439-023-00237-w",
+   "id": "pmid:36977684",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36977684",
+   "title": "Genetic Creutzfeldt\u2012Jakob disease with 5-octapeptide repeats presented as frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.18632/aging.100543",
+   "id": "pmid:23515139",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23515139",
+   "title": "Protease-sensitive prions with 144-bp insertion mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "id": "pmid:29939637",
+   "link": "https://pubmed.ncbi.nlm.nih.gov/29939637"
+  },
+  {
+   "doi": "10.1073/pnas.88.23.10926",
+   "id": "pmid:1683708",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1683708",
+   "title": "Transmissible familial Creutzfeldt-Jakob disease associated with five, seven, and eight extra octapeptide coding repeats in the PRNP gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "https://doi.org/10.1016/b978-0-444-63945-5.00013-1",
+   "id": "doi:https://doi.org/10.1016/B978-0-444-63945-5.00013-1",
+   "link": "https://doi.org/hb6bxs",
+   "title": "Genetic Creutzfeldt\u2013Jakob disease",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1002/advs.77475",
+   "id": "pmid:42667167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42667167",
+   "title": "Optimized Cas9-Enriched Nanopore Sequencing and Analysis Workflow for Clinical Diagnosis of Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fvets.2026.1782728",
+   "id": "pmid:41890154",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41890154",
+   "title": "Novel polymorphisms and functional characterization of the prion protein gene in sparrows (",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26189213",
+   "id": "pmid:41009775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41009775",
+   "title": "Repeat Variants, Biomarkers, and Molecular Signatures in Parkinson's Disease:",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.tcam.2025.101006",
+   "id": "pmid:40803449",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40803449",
+   "title": "Highly conserved prion protein sequences in random bred cats with three novel synonymous PRNP gene variants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13195-024-01565-x",
+   "id": "pmid:39256877",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39256877",
+   "title": "Clinical, neuropathological, and molecular characteristics of rapidly progressive dementia with Lewy bodies: a distinct clinicopathological entity?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000526260",
+   "id": "pmid:35926480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35926480",
+   "title": "Clinical and Molecular Findings of Intermediate Allele Carriers in the HTT Gene from the Mexican Mestizo Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fvets.2022.935476",
+   "id": "pmid:35903139",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35903139",
+   "title": "Novel Polymorphisms and Genetic Characteristics of the Prion Protein Gene in Pheasants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06168-8",
+   "id": "pmid:35752680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35752680",
+   "title": "Genetic landscape of early-onset dementia in Hungary.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-022-12130-7",
+   "id": "pmid:35585119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35585119",
+   "title": "Prion protein gene mutation detection using long-read Nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.14621",
+   "id": "pmid:33131137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33131137",
+   "title": "Co-incidental C9orf72 expansion mutation-related frontotemporal lobar degeneration pathology and sporadic Creutzfeldt-Jakob disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12864-019-6315-8",
+   "id": "pmid:31795947",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31795947",
+   "title": "Absence of single nucleotide polymorphisms (SNPs) in the open reading frame (ORF) of the prion protein gene (PRNP) in a large sampling of various chicken breeds.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jad-181256",
+   "id": "pmid:31127772",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31127772",
+   "title": "Mutation Analysis of the Genes Linked to Early Onset Alzheimer's Disease and Frontotemporal Lobar Degeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2019.02.011",
+   "id": "pmid:30777654",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30777654",
+   "title": "Neuropathological and genetic characteristics of a post-mortem series of cases with dementia with Lewy bodies clinically suspected of Creutzfeldt-Jakob's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jad-180482",
+   "id": "pmid:30530974",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30530974",
+   "title": "Next Generation Sequencing Analysis in Early Onset Dementia Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/19336896.2018.1471922",
+   "id": "pmid:29966485",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29966485",
+   "title": "The first report of genetic variations in the chicken prion protein gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/gr.210609.116",
+   "id": "pmid:28003435",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28003435",
+   "title": "Genetic compendium of 1511 human brains available through the UK Medical Research Council Brain Banks Network Resource.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2016.2215",
+   "id": "pmid:27400454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27400454",
+   "title": "Expanding the Spectrum of Genes Involved in Huntington Disease Using a Combined Clinical and Genetic Approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1750-1326-9-38",
+   "id": "pmid:25239657",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25239657",
+   "title": "Genetic modifiers in carriers of repeat expansions in the C9ORF72 gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.07.017",
+   "id": "pmid:23998997",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23998997",
+   "title": "Validation of next-generation sequencing technologies in genetic diagnosis of dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/bcr.08.2008.0711",
+   "id": "pmid:21686668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21686668",
+   "title": "De novo seven extra repeat expanded mutation in the PRNP gene in an Italian patient with early onset dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/maj.0b013e3181643e50",
+   "id": "pmid:19092329",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19092329",
+   "title": "A patient with Creutzfeldt-Jakob disease with an insertion of 7 octa-repeats in the PRNP gene: molecular characteristics and clinical features.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1865-1682.2007.00997.x",
+   "id": "pmid:18397498",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18397498",
+   "title": "In silico comparative analysis of DNA and amino acid sequences for prion protein gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2091-9-7",
+   "id": "pmid:18366654",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18366654",
+   "title": "Prion protein insertional mutations increase aggregation propensity but not fiber stability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000267642.41594.9d",
+   "id": "pmid:17709704",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17709704",
+   "title": "Inherited prion disease with 5-OPRI: phenotype modification by repeat length and codon 129.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-006-0001-9",
+   "id": "pmid:16858508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16858508",
+   "title": "Exclusion of mutations in the PRNP, JPH3, TBP, ATN1, CREBBP, POU3F2 and FTL genes as a cause of disease in Portuguese patients with a Huntington-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2003.10.022",
+   "id": "pmid:14729275",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14729275",
+   "title": "A processed pseudogene contributes to apparent mule deer prion gene heterogeneity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg155",
+   "id": "pmid:12805114",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12805114",
+   "title": "Huntington's disease-like phenotype due to trinucleotide repeat expansions in the TBP and JPH3 genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000035533.86833.28",
+   "id": "pmid:12451210",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12451210",
+   "title": "Creutzfeldt-Jakob disease associated with a deletion of two repeats in the prion protein gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/324414",
+   "id": "pmid:11593450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11593450",
+   "title": "Huntington disease phenocopy is a familial prion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3109/13506129909007336",
+   "id": "pmid:10611945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10611945",
+   "title": "Internal repeats of prion protein and A beta PP, and reciprocal similarity with the amyloid-related proteins.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.51.2.548",
+   "id": "pmid:9710033",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9710033",
+   "title": "APOE in non-Alzheimer amyloidoses: transmissible spongiform encephalopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.273.19.11980",
+   "id": "pmid:9565627",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/9565627",
+   "title": "Abnormal properties of prion protein with insertional mutations in different cell types.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1749-6632.1994.tb38922.x",
+   "id": "pmid:8030952",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8030952",
+   "title": "Evidence that homologous ssDNA is present in scrapie, Creutzfeldt-Jakob disease, and bovine spongiform encephalopathy.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr20",
+   "convention": "0-based half-open",
+   "end": 4680139,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    }
+   ],
+   "start0": 4680043
+  },
+  "hg38": {
+   "chrom": "chr20",
+   "convention": "0-based half-open",
+   "end": 4699493,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    }
+   ],
+   "start0": 4699397
+  },
+  "t2t": {
+   "chrom": "chr20",
+   "convention": "0-based half-open",
+   "end": 4738705,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CJD_PRNP"
+    }
+   ],
+   "start0": 4738633
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "PRNP octapeptide repeat insertions (OPRIs) in the exon 2/N-terminal coding repeat region are associated with autosomal dominant genetic Creutzfeldt-Jakob disease/inherited prion disease. Uploaded sources describe the normal five-octapeptide repeat structure, familial CJD/CJD-GSS cases with expanded alleles, published OPRI genetic CJD case summaries across 1\u20137 additional repeats, and newer 5-OPRI reports with atypical frontotemporal dementia-like or Huntington disease-like presentations.",
+   "Disease_ID": "CJD",
+   "Gene": "PRNP",
+   "Inheritance": "AD",
+   "Locus_ID": "CJD_PRNP",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 1.0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:37379724",
+     "Evidence detail": "In an HD-phenocopy screening cohort, one patient with inherited prion disease carried PRNP 5-OPRI and Met/Met at codon 129; the authors reported neuropathologically proven prion disease and protease-resistant PrP fragments. This is PRNP OPRI-associated prion biochemistry/pathology rather than a mechanistic functional assay.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2023-08-15"
+     ]
+    },
+    {
+     "Citation": "pmid:29939637",
+     "Evidence detail": "Gene-level, not OPRI-specific: the clinical CJD review describes pathogenic PrPSc associating with normal cellular PrP and converting alpha-helical PrPC into protease-resistant beta-pleated aggregates; no PRNP OPRI-specific protein-interaction assay was provided.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2026-01-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:29887139",
+     "Evidence detail": "Review summarized published genetic CJD cases with PRNP octapeptide-repeat insertions across 1\u20137 additional-repeat haplotypes, including 5-OPRI, 6-OPRI, and 7-OPRI groups with variable age at onset, disease duration, family history, and diagnostic findings.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2018-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:1683708",
+     "Evidence detail": "Goldfarb et al. screened familial spongiform encephalopathy kindreds and identified expanded PRNP octapeptide-repeat alleles in affected CJD/CJD-GSS families: 10 repeats in Kel, 12 repeats in three tested affected Ald family members with four unaffected relatives carrying normal alleles, and 13 repeats in Che, including the proband and one at-risk niece while another niece was normal.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1991-12-01"
+     ]
+    }
+   ],
+   "publication_count": 4,
+   "publication_interval_years": 34.09,
+   "references": [
+    "pmid:29887139",
+    "pmid:1683708",
+    "pmid:37379724",
+    "pmid:29939637"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.0,
+    "Genetic Evidence": 7.5
+   },
+   "total_score": 8.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Typical: 50-60 [@genereviews:NBK1229]; Range: 31-63 [@pmid:37379724]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 63.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 31.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Creutzfeldt-Jakob disease and Gerstmann-Straussler-Scheinker syndrome"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Inherited or familial Creutzfeldt-Jakob disease (fCJD) and Gerstmann-Straussler-Scheinker syndrome (GSS) are rare forms of genetic prion disease characterized by cognitive difficulties, ataxia, and myoclonus [@genereviews:NBK1229]. These diseases are associated with the larger Prion Disease phenotypic spectrum, but other phenotypes have not been associated with this tandem repeat [@doi:https://doi.org/10.1016/B978-0-444-63945-5.00013-1]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "CJD"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "17307"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "HP:0000504 Abnormality of vision",
+    "HP:0000505 Visual impairment",
+    "HP:0000605 Supranuclear gaze palsy",
+    "HP:0000639 Nystagmus",
+    "HP:0000709 Psychosis",
+    "HP:0000712 Emotional lability",
+    "HP:0000716 Depression",
+    "HP:0000718 Aggressive behavior",
+    "HP:0000726 Dementia",
+    "HP:0000736 Short attention span",
+    "HP:0000737 Irritability",
+    "HP:0000738 Hallucinations",
+    "HP:0000739 Anxiety",
+    "HP:0000741 Apathy",
+    "HP:0000746 Delusion",
+    "HP:0000751 Personality changes",
+    "HP:0001250 Seizure",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001262 Excessive daytime somnolence",
+    "HP:0001268 Mental deterioration",
+    "HP:0001269 Hemiparesis",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001284 Areflexia",
+    "HP:0001289 Confusion",
+    "HP:0001300 Parkinsonism",
+    "HP:0001315 Diminished deep tendon reflex",
+    "HP:0001317 Abnormal cerebellum morphology",
+    "HP:0001324 Muscle weakness",
+    "HP:0001336 Myoclonus",
+    "HP:0001337 Tremor",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001350 Slurred speech",
+    "HP:0001824 Weight loss",
+    "HP:0002062 Abnormal pyramidal tract morphology",
+    "HP:0002063 Rigidity",
+    "HP:0002066 Gait ataxia",
+    "HP:0002067 Bradykinesia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002071 Abnormality of extrapyramidal motor function",
+    "HP:0002072 Chorea",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002078 Truncal ataxia",
+    "HP:0002185 Neurofibrillary tangles",
+    "HP:0002186 Apraxia",
+    "HP:0002283 Global brain atrophy",
+    "HP:0002312 Clumsiness",
+    "HP:0002354 Memory impairment",
+    "HP:0002360 Sleep disturbance",
+    "HP:0002381 Aphasia",
+    "HP:0002401 Stroke-like episode",
+    "HP:0002446 Astrocytosis",
+    "HP:0002464 Spastic dysarthria",
+    "HP:0002529 Neuronal loss in central nervous system",
+    "HP:0002922 Increased CSF protein concentration",
+    "HP:0003401 Paresthesia",
+    "HP:0003487 Babinski sign",
+    "HP:0005327 Loss of facial expression",
+    "HP:0006943 Diffuse spongiform leukoencephalopathy",
+    "HP:0007009 Central nervous system degeneration",
+    "HP:0007017 Progressive forgetfulness",
+    "HP:0007076 Extrapyramidal muscular rigidity",
+    "HP:0007158 Progressive extrapyramidal muscular rigidity",
+    "HP:0007183 Focal T2 hyperintense basal ganglia lesion",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0007340 Lower limb muscle weakness",
+    "HP:0007686 Abnormal pupillary function",
+    "HP:0007772 Impaired smooth pursuit",
+    "HP:0010542 Vestibular nystagmus",
+    "HP:0010846 EEG with persistent abnormal rhythmic activity",
+    "HP:0011099 Spastic hemiparesis",
+    "HP:0011730 Abnormal central sensory function",
+    "HP:0012332 Abnormal autonomic nervous system physiology",
+    "HP:0012534 Dysesthesia",
+    "HP:0012672 Akinetic mutism",
+    "HP:0025152 Poor visual behavior for age",
+    "HP:0030223 Perseverative thought",
+    "HP:0031006 Acroparesthesia",
+    "HP:0045084 Limb myoclonus",
+    "HP:0100256 Senile plaques",
+    "HP:0100292 Amyloidosis of peripheral nerves",
+    "HP:0100543 Cognitive impairment",
+    "HP:0100661 Trigeminal neuralgia",
+    "HP:0100785 Insomnia",
+    "HP:0410263 Brain imaging abnormality"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "CRT072"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Insertions increase self association of the N-terminal octarepeat domain and its interaction with the adjacent polybasic tail, which is proposed to accelerate conversion of the protein to a PrPSc-like state without directly altering the amyloidogenic core [@pmid:42021413; @pmid:16452616]. 8 or more repeats also alter copper ion coordination and increase binding affinity. This is correlated with a sharp decrease in age of onset, though it is unclear if this is causal or a correlated consequence [@pmid:19381258]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "155837"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "0007403",
+    "0007656"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "123400",
+    "137440"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "282166",
+    "356"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "<0.0225/1,000,000: <15% of CJ variants are repeat expansions [@genereviews:NBK535148]. 15% of newly diagnosed prion disease cases are genetic [@genereviews:NBK1229], 1 individual per million per year worldwide (350 cases annually in US) [@pmid:29939637]. Found worldwide [@genereviews:NBK1229]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 60.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 50.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "PRNP"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "CJD_PRNP"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Coding Exon 2"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "176640"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "1991 [@pmid:1683708]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 4
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 4
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 16
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 5
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "pmid:42667167",
+    "pmid:41890154",
+    "pmid:41009775",
+    "pmid:40803449",
+    "pmid:39256877",
+    "pmid:35926480",
+    "pmid:35903139",
+    "pmid:35752680",
+    "pmid:35585119",
+    "pmid:33131137",
+    "pmid:31795947",
+    "pmid:31127772",
+    "pmid:30777654",
+    "pmid:30530974",
+    "pmid:29966485",
+    "pmid:28003435",
+    "pmid:27400454",
+    "pmid:25239657",
+    "pmid:23998997",
+    "pmid:21686668",
+    "pmid:19092329",
+    "pmid:18397498",
+    "pmid:18366654",
+    "pmid:17709704",
+    "pmid:16858508",
+    "pmid:14729275",
+    "pmid:12805114",
+    "pmid:12451210",
+    "pmid:11593450",
+    "pmid:10611945",
+    "pmid:9710033",
+    "pmid:9565627",
+    "pmid:8030952"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "NBK1229"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "PRNP"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "genereviews:NBK1229",
+    "pmid:37379724",
+    "pmid:42021413",
+    "pmid:16452616",
+    "pmid:19381258",
+    "pmid:36977684",
+    "pmid:23515139",
+    "genereviews:NBK535148",
+    "pmid:29939637",
+    "pmid:1683708",
+    "doi:https://doi.org/10.1016/B978-0-444-63945-5.00013-1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "TR157963",
+    "TR157964"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    {
+     "count": 1,
+     "motif": "CCTCAGGGCGGTGGTGGCTGGGGGCAG",
+     "type": "flank_repeat"
+    },
+    {
+     "count": null,
+     "motif": "CCTCATGGTGGTGGCTGGGGGCAG",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": 24
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "AGCCTCATGGTGGTGGCTGGGGGC"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "AGCCTCATGGTGGTGGCTGGGGGC"
+   ]
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "GGTGGTGGCTGGGGGCAGCCTCAT"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": "Normal PRNP alleles have one nonapeptide followed by four octapeptide tandem repeat sequences, each of which comprises the amino acids: Pro-(His/Gln)-Gly-Gly-Gly-(-/Trp)-Gly-Gln; any additional repeat leads to pathogenicity, with the largest repeat observed at 16 motifs [@genereviews:NBK1229]. Insertion length may correspond to phenotype, such as CJD versus frontotemporal dementia [@pmid:36977684]. Insertions occur in the N-terminal domain, outside of the protease-resistant core that constitutes the infectious PrPSc particle [@pmid:23515139]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CJD_PRNP"
+   },
+   "value": [
+    "length_affects_phenotype"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "CJD_PRNP",
+ "unmapped": {}
+}

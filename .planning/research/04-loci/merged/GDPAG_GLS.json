@@ -1,0 +1,1080 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1056/nejmoa1806627",
+   "id": "pmid:30970188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30970188",
+   "title": "Glutaminase Deficiency Caused by Short Tandem Repeat Expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddac173",
+   "id": "pmid:35913761",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35913761",
+   "title": "Repeat expansions nested within tandem CNVs: a unique structural change in GLS exemplifies the diagnostic challenges of non-coding pathogenic variation.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:618412",
+   "link": "https://omim.org/entry/618412"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0600001",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0600001",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1007/s12311-026-02053-8",
+   "id": "pmid:42484951",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42484951",
+   "title": "Comprehensive Characterization of Clinical Phenotypes and CTG Repeat-Associated Manifestations in Spinocerebellar Ataxia Type 8.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41586-025-09886-z",
+   "id": "pmid:41501457",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41501457",
+   "title": "Insights into DNA repeat expansions among 900,000 biobank participants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gim.2025.101462",
+   "id": "pmid:40417743",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40417743",
+   "title": "A genome-wide approach for the discovery of novel repeat expansion disorders in the Undiagnosed Diseases Network cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30083",
+   "id": "pmid:39699045",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39699045",
+   "title": "Genetic Analysis of GCA Repeats in the GLS Gene: Implications for Undiagnosed Ataxia and Spinocerebellar Ataxia 3 in Mainland China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.11.25.625248",
+   "id": "pmid:39651202",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39651202",
+   "title": "Insights into the causes and consequences of DNA repeat expansions from 700,000 biobank participants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-024-64480-z",
+   "id": "pmid:38877099",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38877099",
+   "title": "All three MutL complexes are required for repeat expansion in a human stem cell model of CAG-repeat expansion mediated glutaminase deficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41439-024-00281-0",
+   "id": "pmid:38871700",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38871700",
+   "title": "Identifying unstable CNG repeat loci in the human genome: a heuristic approach and implications for neurological disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2023.12.26.573357",
+   "id": "pmid:38260514",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38260514",
+   "title": "All three MutL complexes are required for repeat expansion in a human stem cell model of CAG-repeat expansion mediated glutaminase deficiency.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-21-1204",
+   "id": "pmid:34285061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34285061",
+   "title": "A Phase I Dose-Escalation and Expansion Study of Telaglenastat in Patients with Advanced or Metastatic Solid Tumors.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jhepr.2021.100264",
+   "id": "pmid:34013182",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34013182",
+   "title": "Controlled underdilation using novel VIATORR\u00ae controlled expansion stents improves survival after transjugular intrahepatic portosystemic shunt implantation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejca.2021.01.020",
+   "id": "pmid:33691262",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33691262",
+   "title": "Dose escalation and expansion (phase Ia/Ib) study of GLS-010, a recombinant fully human antiprogrammed death-1 monoclonal antibody for advanced solid tumors or lymphoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-020-00853-3",
+   "id": "pmid:33413375",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33413375",
+   "title": "Genome-wide survey of tandem repeats by nanopore sequencing shows that disease-associated repeats are more polymorphic in the general population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2141.2003.04553.x",
+   "id": "pmid:14510958",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14510958",
+   "title": "Pure red cell aplasia associated with expansion of CD3+ CD8+ granular lymphocytes expressing cytotoxicity against HLA-E+ cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2337/diab.44.5.592",
+   "id": "pmid:7729621",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7729621",
+   "title": "Isolation of a cDNA clone encoding a KATP channel-like protein expressed in insulin-secreting cells, localization of the human gene to chromosome band 21q22.1, and linkage studies with NIDDM.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 38,
+   "path": "length_model.benign_max",
+   "reason": "seed; STRchive notes the benign range is inferred, so the larger observed value is safer for not labelling normal alleles pathogenic",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 38
+    },
+    {
+     "source": "STRipy",
+     "value": 26
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GCA)16",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr2;start=191745558;end=191745686"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/GLS"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 191745646,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    }
+   ],
+   "start0": 191745598
+  },
+  "hg38": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GCA)16 = G (CAG)15 CA",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr2;start=190880832;end=190880960"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/GLS"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 190880920,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    }
+   ],
+   "start0": 190880872
+  },
+  "t2t": {
+   "chrom": "chr2",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(GCA)14",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr2;start=191369942;end=191370064"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 191370024,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/GDPAG_GLS"
+    }
+   ],
+   "start0": 191369982
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Aminoacidopathy GCEP",
+   "Date": "07/09/2021",
+   "Description": "Curation included five unique variants (nonsense, frameshift, and missense) as well as a 5 prime UTR repeat expansion (normally occurring in 8 or 16 repeats) ranging from 680 to 1500 repeats. https://search.clinicalgenome.org/CCID:004965",
+   "Disease_ID": "GDPAG",
+   "Gene": "GLS",
+   "Inheritance": "AR",
+   "Locus_ID": "GDPAG_GLS",
+   "Manual_evidence_level": null,
+   "SOP_version": "ClinGen Gene Validity Evaluation Criteria SOP7",
+   "Source": "ClinGen",
+   "category_summary": {
+    "Collective Evidence": null,
+    "Function": null,
+    "Functional Alteration": null,
+    "Models": null,
+    "Rescue": null,
+    "Singular Evidence": null,
+    "Statistics": null
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [],
+   "genetic_evidence_details": [],
+   "publication_count": 5,
+   "publication_interval_years": 6,
+   "references": null,
+   "supercategory_summary": {
+    "Experimental Evidence": 2,
+    "Genetic Evidence": 9.5
+   },
+   "total_score": 11.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Early childhood (2-4) [@pmid:30970188; @pmid:35913761]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 4.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 2.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "HGNC:4331",
+     "note": "snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Definitive",
+     "id": "CGGV:assertion_1eedd351-1520-4354-9608-cf8d56ce9bd9-2021-07-09T170141.305Z",
+     "moi": "AR",
+     "mondo": "MONDO:0600001"
+    }
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Glutaminase deficiency"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Glutaminase deficiency is characterized by refractory seizures, respiratory failure, brain abnormalities and death in the neonatal period, though milder cases with spastic ataxia-dysarthria have also been reported. This condition is caused by mutations in the glutaminase (GLS) gene [@mondo:0600001]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "GDPAG"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:4331",
+     "note": "release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": [
+    {
+     "mondo": "MONDO:0600001",
+     "strongest": "Definitive"
+    },
+    {
+     "mondo": "MONDO:0032733",
+     "strongest": "Strong",
+     "title": "global developmental delay, progressive ataxia, and elevated glutamine"
+    }
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "HP:0000750 Delayed speech and language development",
+    "HP:0001263 Global developmental delay",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002194 Delayed gross motor development",
+    "HP:0002373 Febrile seizure (within the age range of 3 months to 6 years)",
+    "HP:0003217 Hyperglutaminemia"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "SPS235"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Change in histone modification decreases transcription [@omim:618412]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "987241"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "0600001"
+   ]
+  },
+  "mondo_omim_xref": {
+   "provenance": [
+    {
+     "id": "MONDO:0032733",
+     "note": "OMIM:618412 xref; STRchive uses umbrella MONDO:0600001",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "value": "MONDO:0032733"
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "618412"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:557056",
+     "note": "Spastic ataxia-dysarthria due to glutaminase deficiency",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "557056"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "As of 2019, only 7 cases total of GLS deficiency, including non-repeat. Identified unrelated patients have been Canadian [@pmid:30970188], Kurdish (Turkey) [@pmid:35913761], and US-American (Northern European/Native American descent) [@pmid:35913761]."
+  }
+ },
+ "gaps": [
+  "Population length distribution",
+  "Whether expanded alleles carry interruptions ('complex alleles' per STRchive detection note)",
+  "ClinVar timed out"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "GLS"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:4331",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:4331"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "GDPAG_GLS"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "5' UTR"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:4331",
+     "note": "mane_select field",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000320717.8",
+    "refseq": "NM_014905.5"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "138280"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "2019 [@pmid:30970188]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 38
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 5
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 1500
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 680
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "pmid:42484951",
+    "pmid:41501457",
+    "pmid:40488180",
+    "pmid:40417743",
+    "pmid:39699045",
+    "pmid:39651202",
+    "pmid:38877099",
+    "pmid:38871700",
+    "pmid:38260514",
+    "pmid:34285061",
+    "pmid:34013182",
+    "pmid:33691262",
+    "pmid:33413375",
+    "pmid:14510958",
+    "pmid:7729621"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "GLS"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "pmid:30970188",
+    "pmid:35913761",
+    "omim:618412",
+    "genereviews:NBK535148",
+    "mondo:0600001"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "GLS"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "TR24838"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "STR_803303"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "333878",
+    "5494902"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "biallelic_genotype_preset(AR; expansion + SNV/indel compound het)",
+   "very_long_alleles(680-1500 units = 2-4.5 kb, GC-rich 5'UTR)"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": 16.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/GLS"
+    },
+    {
+     "id": "PMID:39699045",
+     "source": "PubTator"
+    }
+   ],
+   "value": {
+    "gene_orientation": [
+     "GCA"
+    ],
+    "note": "STRchive CAG and STRipy/literature GCA are rotations of one cyclic motif; tract phase starts with G"
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "RP-PCR (confirmation)",
+    "Short-read genome (flags expansion)",
+    "Optical genome mapping / long-read (size and structure)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "long_read": "TRGT / Straglr / LongTR / vamos on HiFi or ONT reads (long-read sizing and sequence)",
+    "note": "Caller catalogue membership and default locus definitions for this locus were not checked; exome does not reliably detect",
+    "short_read": "ExpansionHunter / GangSTR / ExpansionHunter Denovo on short reads (in-read-repeat based size estimate; cannot size alleles much longer than the fragment)"
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Pathogenic range from 3 unrelated probands; benign range inferred from mutation data [@genereviews:NBK535148]. Disease cases can be caused by homozygosity or compound heterozygosity [@omim:618412]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/GDPAG_GLS"
+   },
+   "value": "Exome sequencing does not reliably detect these expansions. Short-read sequencing has flagged expanded alleles while RP-PCR has confirmed them. Complex alleles may require optical genome mapping or long-read sequencing to resolve size and structure [@pmid:30970188; @pmid:35913761]."
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 16,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 16,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 14,
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "GDPAG_GLS",
+ "unmapped": {},
+ "unverified": []
+}

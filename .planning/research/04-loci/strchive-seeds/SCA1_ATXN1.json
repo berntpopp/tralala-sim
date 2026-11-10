@@ -1,0 +1,1672 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "url:https://www.uptodate.com/contents/autosomal-dominant-spinocerebellar-ataxias",
+   "link": "https://www.uptodate.com/contents/autosomal-dominant-spinocerebellar-ataxias",
+   "title": "UpToDate",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1002/ana.410230609",
+   "id": "pmid:3165612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/3165612",
+   "title": "Spinocerebellar ataxia: variable age of onset and linkage to human leukocyte antigen in a large kindred.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1600-0404.1996.tb00173.x",
+   "id": "pmid:8825276",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8825276",
+   "title": "Clinical features and natural history of spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK1184",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1184",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.omtm.2022.04.004",
+   "id": "pmid:35573049",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35573049",
+   "title": "Combined overexpression of ATXN1L and mutant ATXN1 knockdown by AAV rescue motor phenotypes and gene signatures in SCA1 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-023-01620-7",
+   "id": "pmid:37906407",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37906407",
+   "title": "The Frequency of Intermediate Alleles in Patients with Cerebellar Phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pgen.1003648",
+   "id": "pmid:23935513",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23935513",
+   "title": "The role of interruptions in polyQ in the pathology of SCA1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng0793-221",
+   "id": "pmid:8358429",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8358429",
+   "title": "Expansion of an unstable trinucleotide CAG repeat in spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0008119",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0008119",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.3343/alm.2022.42.2.274",
+   "id": "pmid:34635619",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34635619",
+   "title": "Detection Methods and Status of CAT Interruption of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/nrr.nrr-d-25-01950",
+   "id": "pmid:42608759",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42608759",
+   "title": "Relationship of polyglutamine expansion and loss of ataxin-1 function in neurological diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.06.12.26354932",
+   "id": "pmid:42396269",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42396269",
+   "title": "Repeat expansions in Parkinson's disease and parkinsonism across ancestries: insights from a global genetic cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms27104345",
+   "id": "pmid:42196324",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42196324",
+   "title": "Computational Short Tandem Repeat Genotyping Reveals Clinically Relevant Expansions in a Large Turkish Neurodegeneration Disease Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.02.10.705104",
+   "id": "pmid:41727128",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41727128",
+   "title": "Mutant ATXN1 impacts human and mouse microglia and contributes to cognitive, mood, and motor deficits in SCA1 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.compbiolchem.2025.108838",
+   "id": "pmid:41435767",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41435767",
+   "title": "Valosin-Containing Protein as a therapeutic target in CAG repeat-driven Spinocerebellar ataxias: Integrative transcriptomic and computational insights.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf482",
+   "id": "pmid:41426430",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41426430",
+   "title": "The role of disease-associated short tandem repeats in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xhgg.2025.100547",
+   "id": "pmid:41254939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41254939",
+   "title": "Unbiased human genomic characterization of polyglutamine disorder genes to guide biological understanding and therapeutic strategies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jpm15100451",
+   "id": "pmid:41149812",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41149812",
+   "title": "Genetic and Clinical Insights into ALS/FTD: Profiling a Rare Cohort to Explore Spectrum Heterogeneity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01904-0",
+   "id": "pmid:40900235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40900235",
+   "title": "The Case of Spinocerebellar Ataxias in Amazonas (Northern Brazil): An Analysis of Disease Frequency from a Geographic, Historical, and Genetic-Evolutionary Perspective.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-025-05089-9",
+   "id": "pmid:40450087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40450087",
+   "title": "Accurate Quantification of Mutant and Wild-Type polyQ Proteins Using Simple Western Capillary Immunoassays.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-024-01784-w",
+   "id": "pmid:39820777",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39820777",
+   "title": "ATXN10 Gene Expansions in Mexican Patients with Ataxia Without Epilepsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms252011205",
+   "id": "pmid:39456985",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39456985",
+   "title": "Identification and Copy Number Variant Analysis of Enhancer Regions of Genes Causing Spinocerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-024-03846-2",
+   "id": "pmid:39289638",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39289638",
+   "title": "Early-onset phenotype in a patient with an intermediate allele and a large SCA1 expansion: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.08.17.608349",
+   "id": "pmid:39211226",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39211226",
+   "title": "CAG repeat-selective compounds reduce abundance of expanded CAG RNAs in patient cell and murine models of SCAs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2024.03.015",
+   "id": "pmid:38626762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38626762",
+   "title": "CAG repeat mosaicism is gene specific in spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae087",
+   "id": "pmid:38585669",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38585669",
+   "title": "Repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-024-01542-w",
+   "id": "pmid:38308084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38308084",
+   "title": "Diagnostic uplift through the implementation of short tandem repeat analysis using exome sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2023.1280546",
+   "id": "pmid:38125008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38125008",
+   "title": "Intranuclear inclusions of polyQ-expanded ATXN1 sequester RNA molecules.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cell.2023.09.008",
+   "id": "pmid:37827155",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37827155",
+   "title": "Antagonistic roles of canonical and Alternative-RPA in disease-associated tandem CAG repeat instability.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad329",
+   "id": "pmid:37776516",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37776516",
+   "title": "Widespread alternative splicing dysregulation occurs presymptomatically in CAG expansion spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21769/bioprotoc.4704",
+   "id": "pmid:37397792",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37397792",
+   "title": "Triplet-primed PCR and Melting Curve Analysis for Rapid Molecular Screening of Spinocerebellar Ataxia Types 1, 2, and 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.ade2044",
+   "id": "pmid:37146135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37146135",
+   "title": "Short tandem repeat expansions in sporadic amyotrophic lateral sclerosis and frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad120",
+   "id": "pmid:37043475",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37043475",
+   "title": "Genetic variability in sporadic amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/neuroglia4010005",
+   "id": "pmid:42639497",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42639497",
+   "title": "Modest Reduction in CAG Repeat Length Rescues Motor Deficits but Not Purkinje Cell Pathology and Gliosis in Spinocerebellar Ataxia Type 1 Mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2022-108924",
+   "id": "pmid:36599645",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36599645",
+   "title": "Fast and reliable detection of repeat expansions in spinocerebellar ataxia using exomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2022.11.011",
+   "id": "pmid:36549973",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36549973",
+   "title": "Genetic landscape of ALS in Malta based on a quinquennial analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/cells11203323",
+   "id": "pmid:36291186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36291186",
+   "title": "Spatial and Temporal Diversity of Astrocyte Phenotypes in Spinocerebellar Ataxia Type 1 Mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-022-16772-5",
+   "id": "pmid:35869263",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35869263",
+   "title": "Amyotrophic lateral sclerosis and cerebellum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2022.04.002",
+   "id": "pmid:35525134",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35525134",
+   "title": "Re-analysis of the Hungarian amyotrophic lateral sclerosis population and evaluation of novel ALS genetic risk variants.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(21)00462-2",
+   "id": "pmid:35182509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35182509",
+   "title": "Whole genome sequencing for the diagnosis of neurological repeat expansion disorders in the UK: a retrospective diagnostic accuracy and prospective clinical validation study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jcm10225271",
+   "id": "pmid:34830553",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34830553",
+   "title": "Macular Morpho-Functional and Visual Pathways Functional Assessment in Patients with Spinocerebellar Type 1 Ataxia with or without Neurological Signs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-021-00932-9",
+   "id": "pmid:34372915",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34372915",
+   "title": "Genome-wide sequencing as a first-tier screening test for short tandem repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ibneur.2021.02.002",
+   "id": "pmid:34179866",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34179866",
+   "title": "Repeats expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10286-020-00759-1",
+   "id": "pmid:33502644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33502644",
+   "title": "Frequency of spinocerebellar ataxia mutations in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jpm10040262",
+   "id": "pmid:33276461",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33276461",
+   "title": "Genomic Portrait of a Sporadic Amyotrophic Lateral Sclerosis Case in a Large Spinocerebellar Ataxia Type 1 Family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28341",
+   "id": "pmid:33159825",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33159825",
+   "title": "Expanded CAG Repeats in ATXN1, ATXN2, ATXN3, and HTT in the 1000 Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaa064",
+   "id": "pmid:32954321",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32954321",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddaa139",
+   "id": "pmid:32761094",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32761094",
+   "title": "Patterns of CAG repeat instability in the central nervous system and periphery in Huntington's disease and in spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/bpa.12872",
+   "id": "pmid:32580238",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32580238",
+   "title": "Abnormal scaffold attachment factor 1 expression and localization in spinocerebellar ataxias and Huntington's chorea.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2020.116842",
+   "id": "pmid:32339968",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32339968",
+   "title": "CAG repeats\u202f\u2265\u202f34 in Ataxin-1 gene are associated with amyotrophic lateral sclerosis in a Brazilian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-019-04233-3",
+   "id": "pmid:31940111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31940111",
+   "title": "Frequency and distribution of polyQ disease intermediate-length repeat alleles in healthy Italian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2019.10.017",
+   "id": "pmid:31810584",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31810584",
+   "title": "Role for ATXN1, ATXN2, and HTT intermediate repeats in frontotemporal dementia and Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15257770.2019.1671592",
+   "id": "pmid:31645175",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31645175",
+   "title": "Limits of using oligonucleotides for allele-selective inhibition at trinucleotide repeat sequences - targeting the CAG repeat within ataxin-1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.13954",
+   "id": "pmid:30891880",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30891880",
+   "title": "(CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13816810.2019.1571614",
+   "id": "pmid:30729852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30729852",
+   "title": "Macular degeneration as a common cause of visual loss in spinocerebellar ataxia type 1 (SCA1) patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-018-9087-1",
+   "id": "pmid:30324307",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30324307",
+   "title": "Structural signature in SCA1: clinical correlates, determinants and natural history.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2018.09.007",
+   "id": "pmid:30314815",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30314815",
+   "title": "Repeat length variations in ATXN1 and AR modify disease expression in Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41366-018-0161-7",
+   "id": "pmid:30120431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30120431",
+   "title": "Repeat length variations in polyglutamine disease-associated genes affect body mass index.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2018.00200",
+   "id": "pmid:30108484",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30108484",
+   "title": "PolyQ Tract Toxicity in SCA1 is Length Dependent in the Absence of CAG Repeat Interruption.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/mmr.2018.9043",
+   "id": "pmid:29845242",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29845242",
+   "title": "Diagnosis of polyglutamine spinocerebellar ataxias by polymerase chain reaction amplification and Sanger sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2018.03.018",
+   "id": "pmid:29656178",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29656178",
+   "title": "Generation of 3 spinocerebellar ataxia type 1 (SCA1) patient-derived induced pluripotent stem cell lines LUMCi002-A, B, and C and 2 unaffected sibling control induced pluripotent stem cell lines LUMCi003-A and B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-018-22290-0",
+   "id": "pmid:29497168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29497168",
+   "title": "Analysis of (CAG)",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2017.11.011",
+   "id": "pmid:29274668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29274668",
+   "title": "ATXN1 intermediate-length polyglutamine expansions are associated with amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnmol.2017.00399",
+   "id": "pmid:29249939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29249939",
+   "title": "Co-expression Patterns between",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7916/d8gm8krh",
+   "id": "pmid:29057148",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29057148",
+   "title": "Postural Tremor and Ataxia Progression in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tp.2017.116",
+   "id": "pmid:28585930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28585930",
+   "title": "Large normal-range TBP and ATXN7 CAG repeat lengths are associated with increased lifetime risk of depression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awx081",
+   "id": "pmid:28444220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28444220",
+   "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuroscience.2015.01.003",
+   "id": "pmid:25595967",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25595967",
+   "title": "Early activation of microglia and astrocytes in mouse models of spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12881-014-0114-5",
+   "id": "pmid:25344417",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25344417",
+   "title": "Genetic characterization of Spinocerebellar ataxia 1 in a South Indian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-014-0605-0",
+   "id": "pmid:25255716",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25255716",
+   "title": "Decreased expression of glutamate transporter GLAST in Bergmann glia is associated with the loss of Purkinje neurons in the spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awu174",
+   "id": "pmid:24972706",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24972706",
+   "title": "Modulation of the age at onset in spinocerebellar ataxia by CAG tracts in various genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddu081",
+   "id": "pmid:24594842",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24594842",
+   "title": "The histone deacetylase HDAC3 is essential for Purkinje cell function, potentially complicating the use of HDAC inhibitors in SCA1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2014.01.022",
+   "id": "pmid:24534762",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24534762",
+   "title": "Evaluation of polyglutamine repeats in autosomal dominant Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0b013e318278b618",
+   "id": "pmid:23197749",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23197749",
+   "title": "Ataxin-1 and ataxin-2 intermediate-length PolyQ expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2012.07.024",
+   "id": "pmid:22884877",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22884877",
+   "title": "LANP mediates neuritic pathology in Spinocerebellar ataxia type 1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/nature06731",
+   "id": "pmid:18337722",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18337722",
+   "title": "Opposing effects of polyglutamine expansion on native protein complexes contribute to SCA1.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-007-0242-2",
+   "id": "pmid:18301861",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18301861",
+   "title": "Direct and accurate measurement of CAG repeat configuration in the ataxin-1 (ATXN-1) gene by \"dual-fluorescence labeled PCR-restriction fragment length analysis\".",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.64.4.545",
+   "id": "pmid:17420317",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17420317",
+   "title": "Multiplex families with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1365-2141.2006.06388.x",
+   "id": "pmid:17116127",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17116127",
+   "title": "Trinucleotide repeat dynamic mutation identifying susceptibility in familial and sporadic chronic lymphocytic leukaemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/humu.20075",
+   "id": "pmid:15300851",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15300851",
+   "title": "Patterns of CAG repeat interruptions in SCA1 and SCA2 genes in relation to repeat instability.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr6",
+   "convention": "0-based half-open",
+   "end": 16327955,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    }
+   ],
+   "start0": 16327864
+  },
+  "hg38": {
+   "chrom": "chr6",
+   "convention": "0-based half-open",
+   "end": 16327724,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    }
+   ],
+   "start0": 16327633
+  },
+  "t2t": {
+   "chrom": "chr6",
+   "convention": "0-based half-open",
+   "end": 16200282,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
+    }
+   ],
+   "start0": 16200188
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/12/2025",
+   "Description": "Spinocerebellar ataxia type 1 (SCA1) is an autosomal dominant neurodegenerative disorder caused by a heterozygous CAG repeat expansion in the coding region of ATXN1. The locus was first supported by linkage of autosomal dominant spinocerebellar ataxia to chromosome 6p/HLA in a large multigenerational kindred and later by identification of an unstable expanded ATXN1 CAG repeat that segregates with disease and shows repeat-length association with age at onset. Uploaded cohort studies support the clinical phenotype and biomarker profile of genetically confirmed SCA1, while mouse model studies support pathogenic gain-of-function and disease-relevant molecular and motor phenotypes.",
+   "Disease_ID": "SCA1",
+   "Gene": "ATXN1",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA1_ATXN1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 0.5,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 2.0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:8358429",
+     "Evidence detail": "PMID 8358429 identified the disease-associated ATXN1-region CAG repeat within a transcribed sequence and showed the repeat is present in a ~10 kb mRNA expressed in multiple tissues, including brain and skeletal muscle; this is locus-level transcript evidence rather than direct biochemical function.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1993-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:35573049",
+     "Evidence detail": "In symptomatic B05 SCA1 mice expressing polyglutamine-expanded human ATXN1, AAV-delivered human ATXN1L alone or combined with miS1 targeting mutant ATXN1 improved rotarod motor phenotypes and partially normalized disease-associated cerebellar gene-expression changes.",
+     "Evidence type": "Rescue in non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Rescue",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-06-09"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:3165612",
+     "Evidence detail": "A seven-generation autosomal dominant SCA kindred included 41 affected individuals, with 26 examined neurologically and 15 identified from medical records or family history; this is pre-ATXN1-repeat, chromosome 6p/HLA-linked SCA1-region evidence rather than repeat-specific genotyping.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1988-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:30933216",
+     "Evidence detail": "Population genotyping of polyglutamine disease genes defined ATXN1 intermediate alleles as 36-38 CAG repeats and pathological alleles as 39-91 CAG repeats; among 13,668 long ATXN1 alleles, 636 were intermediate and 9 were in the pathological range (39-44), but CAT interruptions were not assessed.",
+     "Evidence type": "Allele",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:3165612",
+     "Evidence detail": "In the same seven-generation kindred, linkage analysis of a 93-member pedigree showed strong linkage of the SCA1-region disease locus to HLA loci, with maximum LOD score 5.83 at recombination fraction 0.12; this supports segregation of the linked region, not direct repeat-level segregation.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "1988-06-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39096063; pmid:20502998;  pmid:19028133 ",
+     "Evidence detail": "These studies compare genetically confirmed SCA1 individuals with controls for balance, neuropsychological features, or longitudinal biomarkers, supporting the clinical phenotype and biomarker profile of genetically confirmed SCA1. While, these studies are not ideal case-control designs, collectively, they are supportive.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-10-01",
+      "2010-09-01",
+      "2009-07-01"
+     ]
+    }
+   ],
+   "publication_count": 7,
+   "publication_interval_years": 36.33,
+   "references": [
+    "pmid:3165612",
+    "pmid:30933216",
+    "pmid:39096063",
+    "pmid:20502998",
+    "pmid:19028133",
+    "pmid:8358429",
+    "pmid:35573049"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 2.5,
+    "Genetic Evidence": 12
+   },
+   "total_score": 14.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Typical: 20-39 [@url:https://www.uptodate.com/contents/autosomal-dominant-spinocerebellar-ataxias]; Range: 6 [@pmid:3165612] - 63 [@pmid:8825276]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 63.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 6.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Spinocerebellar ataxia type 1"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Spinocerebellar ataxia type 1 (SCA1) is a subtype of type I autosomal dominant cerebellar ataxia (ADCA type I) characterized by dysarthria, writing difficulties, limb ataxia, and commonly nystagmus and saccadic abnormalities [@mondo:0008119]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "SCA1"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "4071"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "HP:0000496 Abnormality of eye movement",
+    "HP:0000514 Slow saccadic eye movements",
+    "HP:0000543 Optic disc pallor",
+    "HP:0000597 Ophthalmoparesis",
+    "HP:0000623 Supranuclear ophthalmoplegia",
+    "HP:0000639 Nystagmus",
+    "HP:0000640 Gaze-evoked nystagmus",
+    "HP:0000641 Dysmetric saccades",
+    "HP:0000648 Optic atrophy",
+    "HP:0001151 Impaired horizontal smooth pursuit",
+    "HP:0001252 Hypotonia",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001283 Bulbar palsy",
+    "HP:0001284 Areflexia",
+    "HP:0001288 Gait disturbance",
+    "HP:0001290 Generalized hypotonia",
+    "HP:0001310 Dysmetria",
+    "HP:0001324 Muscle weakness",
+    "HP:0001332 Dystonia",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001350 Slurred speech",
+    "HP:0002015 Dysphagia",
+    "HP:0002067 Bradykinesia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002071 Abnormality of extrapyramidal motor function",
+    "HP:0002072 Chorea",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002075 Dysdiadochokinesis",
+    "HP:0002078 Truncal ataxia",
+    "HP:0002141 Gait imbalance",
+    "HP:0002168 Scanning speech",
+    "HP:0002174 Postural tremor",
+    "HP:0002198 Dilated fourth ventricle",
+    "HP:0002354 Memory impairment",
+    "HP:0002363 Abnormal brainstem morphology",
+    "HP:0002380 Fasciculations",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002483 Bulbar signs",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0002503 Spinocerebellar tract degeneration",
+    "HP:0002542 Olivopontocerebellar atrophy",
+    "HP:0002839 Urinary bladder sphincter dysfunction",
+    "HP:0002878 Respiratory failure",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003394 Muscle spasm",
+    "HP:0003401 Paresthesia",
+    "HP:0003431 Decreased motor nerve conduction velocity",
+    "HP:0003448 Decreased sensory nerve conduction velocity",
+    "HP:0003487 Babinski sign",
+    "HP:0003693 Distal amyotrophy",
+    "HP:0003701 Proximal muscle weakness",
+    "HP:0006801 Hyperactive deep tendon reflexes",
+    "HP:0006937 Impaired distal tactile sensation",
+    "HP:0007001 Loss of Purkinje cells in the cerebellar vermis",
+    "HP:0007006 Dorsal column degeneration",
+    "HP:0007078 Decreased amplitude of sensory action potentials",
+    "HP:0007263 Spinocerebellar atrophy",
+    "HP:0007328 Impaired pain sensation",
+    "HP:0007338 Hypermetric saccades",
+    "HP:0007366 Atrophy/Degeneration affecting the brainstem",
+    "HP:0007377 Abnormality of somatosensory evoked potentials",
+    "HP:0007928 Abnormal flash visual evoked potentials",
+    "HP:0009830 Peripheral neuropathy",
+    "HP:0010831 Impaired proprioception",
+    "HP:0025331 Upgaze palsy",
+    "HP:0025401 Staring gaze",
+    "HP:0030216 Inertia",
+    "HP:0040129 Abnormal nerve conduction velocity",
+    "HP:0100543 Cognitive impairment",
+    "HP:0410011 Abnormality of masticatory muscle"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "SPN294"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "GoF/LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Polyglutamine expansion leading to toxic gain of function with eventual misregulation-based loss of function/dominant negative [@genereviews:NBK1184; @pmid:35573049]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "155703"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "0008119"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "164400"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "98755"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "1.5/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "1-2/100,000. Cases have been reported worldwide, although prevalence varies by ancestry/ethnicity [@genereviews:NBK1184]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 39.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 20.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "ATXN1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "SCA1_ATXN1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Coding Exon 8"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "601556"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "1993 [@pmid:8358429]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 35
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 6
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 38
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 36
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 91
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 39
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "pmid:42608759",
+    "pmid:42396269",
+    "pmid:42196324",
+    "pmid:41727128",
+    "pmid:41435767",
+    "pmid:41426430",
+    "pmid:41254939",
+    "pmid:41149812",
+    "pmid:40900235",
+    "pmid:40488180",
+    "pmid:40450087",
+    "pmid:39820777",
+    "pmid:39456985",
+    "pmid:39289638",
+    "pmid:39211226",
+    "pmid:38961870",
+    "pmid:38626762",
+    "pmid:38585669",
+    "pmid:38308084",
+    "pmid:38125008",
+    "pmid:37827155",
+    "pmid:37776516",
+    "pmid:37397792",
+    "pmid:37146135",
+    "pmid:37043475",
+    "pmid:42639497",
+    "pmid:36599645",
+    "pmid:36549973",
+    "pmid:36291186",
+    "pmid:35869263",
+    "pmid:35525134",
+    "pmid:35182509",
+    "pmid:34830553",
+    "pmid:34600502",
+    "pmid:34372915",
+    "pmid:34179866",
+    "pmid:33502644",
+    "pmid:33276461",
+    "pmid:33159825",
+    "pmid:32954321",
+    "pmid:32761094",
+    "pmid:32580238",
+    "pmid:32339968",
+    "pmid:31940111",
+    "pmid:31810584",
+    "pmid:31645175",
+    "pmid:30891880",
+    "pmid:30729852",
+    "pmid:30615214",
+    "pmid:30324307",
+    "pmid:30314815",
+    "pmid:30120431",
+    "pmid:30108484",
+    "pmid:29845242",
+    "pmid:29656178",
+    "pmid:29497168",
+    "pmid:29274668",
+    "pmid:29249939",
+    "pmid:29057148",
+    "pmid:28585930",
+    "pmid:28444220",
+    "pmid:26077168",
+    "pmid:25595967",
+    "pmid:25344417",
+    "pmid:25255716",
+    "pmid:24972706",
+    "pmid:24594842",
+    "pmid:24534762",
+    "pmid:23197749",
+    "pmid:22884877",
+    "pmid:18337722",
+    "pmid:18301861",
+    "pmid:17961920",
+    "pmid:17420317",
+    "pmid:17116127",
+    "pmid:15300851"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "NBK1184"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "ATXN1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "url:https://www.uptodate.com/contents/autosomal-dominant-spinocerebellar-ataxias",
+    "pmid:3165612",
+    "pmid:8825276",
+    "genereviews:NBK1184",
+    "pmid:35573049",
+    "pmid:37906407",
+    "pmid:35245110",
+    "pmid:23935513",
+    "pmid:8358429",
+    "mondo:0008119",
+    "pmid:34635619"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "ATXN1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "TR63118"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "Expansion_SCA1/ATXN1"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "5767842"
+   ]
+  }
+ },
+ "motifs": {
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "ATC",
+    "CAA"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "GAT",
+    "TTG"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": 30.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "CTG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "Penetrance is dependent on sequence purity in addition to expansion length: pure repeats are pathogenic at 39 repeats [@pmid:37906407], while CAT interruptions [@pmid:35245110] can lead to reduced penetrance at comparable lengths [@genereviews:NBK1184]. Regardless, intermediate alleles are considered premutations which may lead to disease upon transmission [@genereviews:NBK1184]. CAA interruptions have also been reported, but not linked to any phenotypic consequences [@pmid:23935513]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": "PCR fragment analysis is commonly used for sizing [@genereviews:NBK1184]. Standard fragment analysis does not resolve CAT interruptions, which require targeted analysis like RP-PCR or Sanger sequencing [@pmid:34635619; @genereviews:NBK1184]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA1_ATXN1"
+   },
+   "value": [
+    "somatic_instability",
+    "anticipation",
+    "paternal_expansion",
+    "length_affects_onset",
+    "length_affects_penetrance",
+    "length_affects_severity",
+    "motif_affects_instability",
+    "motif_affects_onset",
+    "motif_affects_penetrance",
+    "motif_affects_severity"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "SCA1_ATXN1",
+ "unmapped": {}
+}

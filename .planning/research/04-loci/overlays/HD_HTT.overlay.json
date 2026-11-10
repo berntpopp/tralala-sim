@@ -1,0 +1,1048 @@
+{
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "HD_HTT",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/HTT.md",
+  "coordinate_convention": {
+    "overlay": "0-based half-open",
+    "note": "Deep file already uses 0-based half-open; starts equal STRchive, ends extended to the end of (CCG)7."
+  },
+  "fields": [
+    {
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:4851",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:4851"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000355072",
+        "refseq": "NM_001388492.1"
+      },
+      "provenance": [
+        {
+          "source": "Ensembl REST",
+          "note": "mane=1, 2026-11-10"
+        }
+      ]
+    },
+    {
+      "path": "identity.first_repeat_codon",
+      "action": "add",
+      "value": 18,
+      "provenance": [
+        {
+          "source": "Ensembl REST",
+          "note": "CDS start 3074826; hg38 exon 1 = 3074681-3075088 (1-based)"
+        },
+        {
+          "source": "inferred",
+          "note": "translation of verified left flank: MATLEKLMKAFESLKSF"
+        }
+      ]
+    },
+    {
+      "path": "identity.location_in_gene",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "location_in_gene",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "Ensembl REST"
+        }
+      ]
+    },
+    {
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "Ensembl REST"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg19",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 3076603,
+        "end": 3076693,
+        "convention": "0-based half-open",
+        "length_bp": 90
+      },
+      "reason": "Body extended from CAG-tract end 3076660 (STRchive/STRipy) through end of (CCG)7 so interruption and Pro blocks are simulated; start unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=3076603;end=3076693",
+          "note": "(CAG)19 CAA CAG CCG CCA (CCG)7"
+        },
+        {
+          "source": "ExpansionHunter/TRGT",
+          "note": "(CAG)*CAACAG(CCG)* ends at 3076693"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 3074876,
+        "end": 3074966,
+        "convention": "0-based half-open",
+        "length_bp": 90
+      },
+      "reason": "Body extended from CAG-tract end 3074933 (STRchive/STRipy) through end of (CCG)7 so interruption and Pro blocks are simulated; start unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=3074876;end=3074966",
+          "note": "(CAG)19 CAA CAG CCG CCA (CCG)7"
+        },
+        {
+          "source": "ExpansionHunter/TRGT",
+          "note": "(CAG)*CAACAG(CCG)* ends at 3074966"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 3073603,
+        "end": 3073720,
+        "convention": "0-based half-open",
+        "length_bp": 117
+      },
+      "reason": "Body extended from CAG-tract end 3073687 (STRchive/STRipy) through end of (CCG)7 so interruption and Pro blocks are simulated; start unchanged",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=3073603;end=3073720",
+          "note": "(CAG)28 CAA CAG CCG CCA (CCG)7"
+        },
+        {
+          "source": "inferred",
+          "note": "CHM13 end derived (+33 bp past CAG tract) and verified by sequence"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.flanks",
+      "action": "add",
+      "value": {
+        "orientation": "reference",
+        "left_80": "GGGACTGCCGTGCCGGGCGGGAGACCGCCATGGCGACCCTGGAAAAGCTGATGAAGGCCTTCGAGTCCCTCAAGTCCTTC",
+        "right_80": "CCTCCTCAGCTTCCTCAGCCGCCGCCGCAGGCACAGCCGCTGCTGCCTCAGCCGCAGCCGCCCCCGCCGCCGCCCCCGCC",
+        "identical_across_builds": true,
+        "note": "right flank partly repetitive (CAG CCG CCG CCG CAG) (inferred)"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=3074796;end=3075046",
+          "note": "80 bp each side"
+        }
+      ]
+    },
+    {
+      "path": "motifs.ref_copies",
+      "action": "override",
+      "value": 19,
+      "reason": "STRchive 21.3 equals polyQ (19 CAG + CAA + CAG), i.e. glutamine codons (inferred); clinical/pure CAG count is 19 (CHM13: 28)",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=3074876;end=3074933",
+          "note": "(CAG)19 pure"
+        }
+      ]
+    },
+    {
+      "path": "motifs.locus_structure",
+      "action": "confirm",
+      "note": "(CAG)n, CAACAG interruption, CCG flank repeat; CCGCCA Pro block precedes (CCG)7",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "locus_structure",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": [
+        "CAG",
+        "CAA",
+        "CCG",
+        "CCA"
+      ],
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/HTT.md",
+          "section": "10. Draft locus pack"
+        }
+      ]
+    },
+    {
+      "path": "motifs.structure",
+      "action": "add",
+      "value": {
+        "prefix": "flanks.left",
+        "suffix": "flanks.right",
+        "body": [
+          {
+            "segment": "cag_tract",
+            "unit": "CAG",
+            "length": "length_model.cag"
+          },
+          {
+            "segment": "interruption_block",
+            "choice": {
+              "canonical": "CAACAG",
+              "cag_loi": "CAGCAG",
+              "doi": "CAACAGCAACAG"
+            },
+            "prior": "motifs.priors.interruption"
+          },
+          {
+            "segment": "pro_block",
+            "choice": {
+              "canonical": "CCGCCA",
+              "ccg_loi": "CCGCCG"
+            },
+            "prior": "motifs.priors.pro_block"
+          },
+          {
+            "segment": "ccg_tract",
+            "unit": "CCG",
+            "length": "length_model.ccg"
+          }
+        ],
+        "combined": "CAG-CCG LOI = cag_loi + ccg_loi (most common LOI)",
+        "synonymous": true
+      },
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:31104771"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39140258"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0016/0017/0058"
+        }
+      ]
+    },
+    {
+      "path": "motifs.priors",
+      "action": "add",
+      "value": {
+        "interruption": {
+          "canonical": 0.95,
+          "cag_loi": null,
+          "doi": null
+        },
+        "pro_block": {
+          "canonical": null,
+          "ccg_loi": null
+        },
+        "pure_cag_any_loi_total": 0.01,
+        "conditional_on_symptomatic_36_39": {
+          "any_loi": 0.322
+        },
+        "loi_in_symptomatic_hd": 0.0102,
+        "loi_by_cag": {
+          "37": 0.667,
+          "38": 0.45,
+          "39": 0.2
+        },
+        "joint_haplotype": null
+      },
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0019"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31607598"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31398342"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31104771"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:32741964"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39140258"
+        }
+      ]
+    },
+    {
+      "path": "length_model.count_convention",
+      "action": "add",
+      "value": "clinical CAG = CAG codons before the penultimate CAA as inferred by assay; truth stores pure_CAG, polyQ and assay_reported_CAG",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0058"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "confirm",
+      "note": "simulation floor 6",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305"
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "intermediate_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305"
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "intermediate_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0019"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "length_model.reduced_penetrance",
+      "action": "add",
+      "value": [
+        36,
+        39
+      ],
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0019"
+        }
+      ]
+    },
+    {
+      "path": "length_model.full_penetrance_min",
+      "action": "add",
+      "value": 40,
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0019"
+        }
+      ]
+    },
+    {
+      "path": "length_model.juvenile_min",
+      "action": "add",
+      "value": 61,
+      "note": ">60 CAG, onset before 20",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "length_model.population",
+      "action": "add",
+      "value": {
+        "ALL": {
+          "alleles": 4909,
+          "mode": 17,
+          "pct_27_35": 2.0,
+          "pct_ge36": 0.1
+        },
+        "AFR": {
+          "alleles": 1289,
+          "mode": 15,
+          "pct_27_35": 2.1,
+          "pct_ge36": 0.2
+        },
+        "AMR": {
+          "alleles": 682,
+          "mode": 17,
+          "pct_27_35": 3.1,
+          "pct_ge36": 0.3
+        },
+        "EAS": {
+          "alleles": 988,
+          "mode": 17,
+          "pct_27_35": 0.7,
+          "pct_ge36": 0
+        },
+        "EUR": {
+          "alleles": 990,
+          "mode": 17,
+          "pct_27_35": 2.9,
+          "pct_ge36": 0.1
+        },
+        "SAS": {
+          "alleles": 961,
+          "mode": 17,
+          "pct_27_35": 1.4,
+          "pct_ge36": 0
+        },
+        "dist": "empirical_counts (STRipy; cross-check only)"
+      },
+      "provenance": [
+        {
+          "source": "STRipy",
+          "url": "https://stripy.org/database/HTT",
+          "note": "1000 Genomes-derived"
+        }
+      ]
+    },
+    {
+      "path": "length_model.ccg",
+      "action": "add",
+      "value": {
+        "general_population": {
+          "7": 0.67,
+          "9": 0.02,
+          "10": 0.3,
+          "11": 0.005,
+          "12": 0.005
+        },
+        "hd_chromosomes": {
+          "7": 0.93,
+          "10": 0.07
+        },
+        "n": {
+          "normal": 205,
+          "hd": 113
+        }
+      },
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:8162053"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0007739",
+          "note": "query OMIM:143100"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen_validity",
+      "action": "add",
+      "value": {
+        "classification": "Definitive",
+        "moi": "AD",
+        "gcep": "General GCEP",
+        "date": "2021-11-08",
+        "assertion": "CGGV:assertion_617c18ee-9476-4bc0-b403-20bc55150c7c-2021-11-08T193955.489Z"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "CGGV:assertion_617c18ee-9476-4bc0-b403-20bc55150c7c-2021-11-08T193955.489Z"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc_validity",
+      "action": "add",
+      "value": {
+        "strongest": "Definitive",
+        "n_submitters": 4,
+        "conflict": false,
+        "release": "2026-11-08",
+        "diseases": [
+          {
+            "mondo": "MONDO:0007739",
+            "title": "Huntington disease",
+            "strongest": "Definitive",
+            "min": "Supportive",
+            "n_submitters": 4,
+            "moi": "AD"
+          },
+          {
+            "mondo": "MONDO:0054573",
+            "title": "Lopes-Maciel-Rodan syndrome",
+            "strongest": "Strong",
+            "min": "Limited",
+            "n_submitters": 2,
+            "moi": "AR",
+            "note": "not repeat-related (inferred)"
+          },
+          {
+            "mondo": "MONDO:0016621",
+            "title": "juvenile Huntington disease",
+            "strongest": "Supportive",
+            "n_submitters": 1,
+            "moi": "AD"
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:4851",
+          "note": "added by overlay agent 2026-11-10; GenCC release 2026-11-08, CC0-1.0"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "inheritance",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0047"
+        }
+      ]
+    },
+    {
+      "path": "disease.penetrance",
+      "action": "add",
+      "value": "36-39 reduced (asymptomatic carriers common); >=40 complete within normal lifespan; LOI raises penetrance in 36-39",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0019"
+        }
+      ]
+    },
+    {
+      "path": "disease.interruption_effects",
+      "action": "add",
+      "value": {
+        "loi": "onset 20.4 y earlier than diagnosed CAG predicts, 9.5 y after correcting 2-CAG undercount (PMID:32741964)",
+        "cag_ccg_loi_and_ccg_loi": "~12.5 y earlier, faster TMS progression (PMID:39140258)",
+        "doi": "later onset (PMID:31104771)"
+      },
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:32741964"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39140258"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31104771"
+        }
+      ]
+    },
+    {
+      "path": "disease.germline_instability",
+      "action": "add",
+      "value": "expansion mostly paternal; >7-CAG jumps almost only paternal; contraction more often maternal; expanded alleles somatically unstable",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0046/0047/0058"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "normal_hg38_like",
+          "alleles": [
+            {
+              "cag": 19
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "intermediate",
+          "alleles": [
+            {
+              "cag": 30
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "reduced_penetrance_canonical",
+          "alleles": [
+            {
+              "cag": 38
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "reduced_penetrance_cag_ccg_loi",
+          "alleles": [
+            {
+              "cag": 38,
+              "interruption": "cag_loi",
+              "pro_block": "ccg_loi"
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "full_penetrance",
+          "alleles": [
+            {
+              "cag": 44
+            },
+            {
+              "cag": 18
+            }
+          ]
+        },
+        {
+          "id": "full_penetrance_doi",
+          "alleles": [
+            {
+              "cag": 44,
+              "interruption": "doi"
+            },
+            {
+              "cag": 18
+            }
+          ]
+        },
+        {
+          "id": "juvenile",
+          "alleles": [
+            {
+              "cag": 75
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "ccg10_near_cutoff",
+          "alleles": [
+            {
+              "cag": 35,
+              "ccg": 10
+            },
+            {
+              "cag": 17
+            }
+          ]
+        },
+        {
+          "id": "somatic_mosaic",
+          "mixture": [
+            {
+              "allele": {
+                "cag": 45
+              },
+              "fraction": 0.7
+            },
+            {
+              "allele": {
+                "cag": 50
+              },
+              "fraction": 0.2
+            },
+            {
+              "allele": {
+                "cag": 60
+              },
+              "fraction": 0.1
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/HTT.md",
+          "section": "10. Draft locus pack"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "polyq_length": "count(CAG|CAA codons) from codon 18 to first CCG",
+        "polyp_length": "count(CCG|CCA|CCT codons) in pro_block + ccg_tract + downstream CCTCCT",
+        "frame_check": "body_length_mod_3 == 0",
+        "doi_effect": "polyQ +2 (inferred)"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "codon translation of reference, standard genetic code"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        {
+          "id": "fragment_pcr",
+          "max_sizable_cag": 115,
+          "reported_cag": "pure_cag - (2 if interruption == cag_loi else 0)",
+          "ccg_bias": "placeholder",
+          "src": "GeneReviews NBK1305:0058/0060; PMID:8162053"
+        },
+        {
+          "id": "tp_pcr",
+          "output": "expansion presence",
+          "src": "GeneReviews"
+        },
+        {
+          "id": "southern_or_long_range_pcr",
+          "src": "GeneReviews"
+        },
+        {
+          "id": "loi_detection_pcr",
+          "src": "PMID:32741964"
+        },
+        {
+          "id": "amplicon_or_long_read",
+          "resolves": [
+            "LOI",
+            "DOI",
+            "CCG"
+          ],
+          "src": "PMID:31607598; PMID:35245110"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK1305",
+          "note": "0058/0060"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:32741964"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31607598"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:35245110"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:8162053"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        {
+          "tool": "ExpansionHunter",
+          "model": "(CAG)*CAACAG(CCG)* (HTT, HTT_CCG)",
+          "risk": "literal CAACAG mis-models LOI/DOI (inferred, untested)",
+          "src": "EH variant_catalog/hg38; PMID:31134279"
+        },
+        {
+          "tool": "TRGT",
+          "model": "(CAG)nCAACAG(CCG)n over 3074876-3074966",
+          "risk": "same literal (inferred)",
+          "src": "PMID:38168995"
+        },
+        {
+          "tool": "LongTR / STRling / GangSTR",
+          "risk": "single-motif; no LOI separation",
+          "src": "PMID:38965568; PMID:36517892; PMID:31194863"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:31134279"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:38168995"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:38965568"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:36517892"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:31194863"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.benign_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 6
+        },
+        {
+          "source": "STRipy",
+          "value": 9
+        },
+        {
+          "source": "GeneReviews",
+          "value": "<=26"
+        }
+      ],
+      "chosen": 6,
+      "reason": "only affects sampling floor"
+    },
+    {
+      "path": "motifs.ref_copies",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 21.3
+        },
+        {
+          "source": "hg38 sequence pure CAG",
+          "value": 19
+        }
+      ],
+      "chosen": 19,
+      "reason": "STRchive appears to count polyQ codons (inferred)"
+    },
+    {
+      "path": "coordinates.*.end",
+      "values": [
+        {
+          "source": "STRchive/STRipy",
+          "value": "CAG tract end"
+        },
+        {
+          "source": "EH/TRGT",
+          "value": "end of (CCG)7"
+        }
+      ],
+      "chosen": "end of (CCG)7",
+      "reason": "interruption and Pro-block variants must be inside the simulated body"
+    }
+  ],
+  "model": {
+    "class": "complex",
+    "engine_features": [
+      "ordered_segments",
+      "categorical_literal_segments",
+      "multiple_length_definitions",
+      "protein_consequence",
+      "somatic_mosaicism_mixture",
+      "assay_reporting_model"
+    ]
+  },
+  "reference_alleles": {
+    "hg19": {
+      "copies": 19,
+      "ccg": 7,
+      "interruption": "canonical",
+      "normal": true
+    },
+    "hg38": {
+      "copies": 19,
+      "ccg": 7,
+      "interruption": "canonical",
+      "normal": true
+    },
+    "t2t": {
+      "copies": 28,
+      "ccg": 7,
+      "interruption": "canonical",
+      "normal": false,
+      "note": "intermediate (27-35); reference used as negative control is not normal"
+    }
+  },
+  "gaps": [
+    "no general-population LOI/DOI/CCG-LOI frequencies per ancestry (Dawson 2024 full text not retrieved)",
+    "no joint CAG x CCG x interruption haplotype distribution; independence is known wrong for CCG7 on HD chromosomes",
+    "primer positions not retrieved; ccg_bias placeholder",
+    "somatic expansion rates per tissue not retrieved",
+    "caller behaviour on LOI/DOI untested (benchmark hypothesis)"
+  ],
+  "unverified": [
+    "Andrew 1994 cohort ancestry (assumed mostly European)",
+    "STRchive PMID:41512049 and 21-35 CAG brain-structure claims",
+    "earlier-literature RefSeq transcripts for HGVS mapping",
+    "CCG10 mis-assignment to CAG by assay (detail not retrieved)"
+  ],
+  "unmapped": [
+    "Lopes-Maciel-Rodan syndrome (GenCC, AR) is a non-repeat HTT disease; recorded in gencc_validity only, not modelled"
+  ]
+}

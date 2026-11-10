@@ -1,0 +1,2892 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "id": "omim:603472",
+   "link": "https://omim.org/entry/603472"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200057",
+   "id": "pmid:37090934",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37090934",
+   "title": "Clinical Features and Classification of Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2023.1190981",
+   "id": "pmid:37305750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37305750",
+   "title": "Rapidly progressive adult-onset neuronal intranuclear inclusion disease beginning with autonomic symptoms: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11604-022-01343-5",
+   "id": "pmid:36169768",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36169768",
+   "title": "Clinical and neuroimaging review of triplet repeat diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1797076",
+   "id": "pmid:42058219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42058219",
+   "title": "Immunological characterization of neuronal intranuclear inclusion disease with kidney injury: an exploratory analysis in a multi-center cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12964-025-02079-1",
+   "id": "pmid:39920690",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39920690",
+   "title": "uN2CpolyG-mediated p65 nuclear sequestration suppresses the NF-\u03baB-NLRP3 pathway in neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106127",
+   "id": "pmid:41539185",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41539185",
+   "title": "Plasma p-tau species are elevated in presymptomatic and symptomatic neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-026-71516-7",
+   "id": "pmid:41942455",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41942455",
+   "title": "ASO therapy rescues NOTCH2NLC GGC repeat expansion-induced genomic damage, 3D chromatin structural abnormalities, and senescence.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/advs.76702",
+   "id": "pmid:42489345",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42489345",
+   "title": "A Second Pathogenic Protein, PolyGN2C-iso2, Reveals a Dual-Protein Pathology in Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200174",
+   "id": "pmid:39055960",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39055960",
+   "title": "Erratum: Prevalence and Characterization of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/md.0000000000040279",
+   "id": "pmid:39496005",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39496005",
+   "title": "Familial adult-onset neuronal intranuclear inclusion disease: A case report and literature review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2019.05.013",
+   "id": "pmid:31178126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31178126",
+   "title": "Expansion of Human-Specific GGC Repeat in Neuronal Intranuclear Inclusion Disease-Related Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14336/ad.2024.0131-1",
+   "id": "pmid:38377026",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38377026",
+   "title": "Neuronal Intranuclear Inclusion Disease with NOTCH2NLC GGC Repeat Expansion: A Systematic Review and Challenges of Phenotypic Characterization.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12035-021-02616-2",
+   "id": "pmid:34718964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34718964",
+   "title": "The Phenotypes and Mechanisms of NOTCH2NLC-Related GGC Repeat Expansion Disorders: a Comprehensive Review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.abm5386",
+   "id": "pmid:35245110",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35245110",
+   "title": "Comprehensive genetic diagnosis of tandem repeat expansion disorders with programmable targeted nanopore sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/brainsci13060955",
+   "id": "pmid:37371433",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37371433",
+   "title": "Heterogenous Genetic, Clinical, and Imaging Features in Patients with Neuronal Intranuclear Inclusion Disease Carrying",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-019-0458-z",
+   "id": "pmid:31332380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31332380",
+   "title": "Noncoding CGG repeat expansions in neuronal intranuclear inclusion disease, oculopharyngodistal myopathy and an overlapping disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0011327",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011327",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1136/jnnp-2022-329772",
+   "id": "pmid:36150844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36150844",
+   "title": "Clinical features of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awac135",
+   "id": "pmid:35411397",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35411397",
+   "title": "Neuronal intranuclear inclusion disease in patients with adult-onset non-vascular leukoencephalopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1782547",
+   "id": "pmid:41929501",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41929501",
+   "title": "Neuronal intranuclear inclusion disease with initial manifestation of intractable nausea and vomiting responsive to corticosteroids: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7759/cureus.105488",
+   "id": "pmid:42005169",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42005169",
+   "title": "Adult-Onset Neuronal Intranuclear Inclusion Disease Initially Manifesting as Bladder Dysfunction: A Case Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-026-04898-2",
+   "id": "pmid:42001002",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42001002",
+   "title": "Subclinical peripheral nerve demyelination without overt symptoms in a family with neuronal intranuclear inclusion disease harboring biallelic repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-021-01201-x",
+   "id": "pmid:34034831",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34034831",
+   "title": "An update on the neurological short tandem repeat expansion disorders and the emergence of long-read sequencing diagnostics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7754/clin.lab.2025.250803",
+   "id": "pmid:42411677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42411677",
+   "title": "Saliva-Based Triple-Primed PCR as a Non-Invasive Tool for Detecting NOTCH2NLC GGC Repeat Expansions in NIID.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13148-021-01192-5",
+   "id": "pmid:34774111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34774111",
+   "title": "Father-to-offspring transmission of extremely long NOTCH2NLC repeat expansions with contractions: genetic and epigenetic profiling with long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-026-01509-3",
+   "id": "pmid:42716992",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42716992",
+   "title": "Non-coding repeat expansions within NOTCH2NLC and RFC1 genes contribute to unsolved inherited peripheral neuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1248/bpb.b26-00313",
+   "id": "pmid:42686620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42686620",
+   "title": "Sequestration of CAPNS1 into Polyglycine Aggregates in a Cellular Model of NOTCH2NLC Repeat Expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/advs.77475",
+   "id": "pmid:42667167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42667167",
+   "title": "Optimized Cas9-Enriched Nanopore Sequencing and Analysis Workflow for Clinical Diagnosis of Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2026.1905689",
+   "id": "pmid:42643490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42643490",
+   "title": "High burden of kidney involvement in neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnagi.2026.1827292",
+   "id": "pmid:42490784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42490784",
+   "title": "Novel proteomics and neuropathology of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/advs.76630",
+   "id": "pmid:42474087",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42474087",
+   "title": "PolyG Fibrils Coalesce Into Nuclear Ribbons That Engage Proteostasis Machinery in Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcag206",
+   "id": "pmid:42396598",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42396598",
+   "title": "Evolutionary implications of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fmed.2026.1838444",
+   "id": "pmid:42245955",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42245955",
+   "title": "Case Report: Neuronal intranuclear inclusion disease mimicking recurrent stroke in the setting of intracranial stenosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/ajcp/aqag041",
+   "id": "pmid:42177789",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42177789",
+   "title": "Re-evaluating archival specimens as a pathologic diagnostic resource for neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4103/ant.ant-d-25-00037",
+   "id": "pmid:42033810",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42033810",
+   "title": "Unilateral Cortical Ribboning and Corticomedullary Lesions in a Rare Case of Coexisting Anti-N-methyl-D-aspartate Receptor Encephalitis and Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2169/internalmedicine.6946-25",
+   "id": "pmid:42021030",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42021030",
+   "title": "A Case of Neuronal Intranuclear Inclusion Disease Mimicking Acute Stroke.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13256-026-06049-0",
+   "id": "pmid:42015293",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42015293",
+   "title": "Overflow urinary incontinence as an early manifestation of neuronal intranuclear inclusion disease (NIID): a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12659/ajcr.951749",
+   "id": "pmid:41964975",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41964975",
+   "title": "Recurrent Bilateral Macular Edema Linked to NOTCH2NLC GGC Repeat Expansion: A Case Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13073-026-01617-x",
+   "id": "pmid:41888971",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41888971",
+   "title": "Pathogenic CGG expansions in oculopharyngodistal myopathy exhibit distinct characteristics of each causative gene on the flanking sequences as well as methylation status.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-026-01470-1",
+   "id": "pmid:41882342",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41882342",
+   "title": "Clinical and imaging characteristics of NOTCH3-negative CADASIL-suspected patients with NOTCH2NLC GGC repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-026-02272-4",
+   "id": "pmid:41792844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41792844",
+   "title": "Translation of expanded CGG repeats in LRP12 associated oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2026.1747202",
+   "id": "pmid:41756172",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41756172",
+   "title": "Recurrent migraine with visual aura as the primary phenotype of familial neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13578-026-01542-x",
+   "id": "pmid:41731582",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41731582",
+   "title": "NOTCH2NLC GGC repeat expansions cause retinal neurodegeneration in neuronal intranuclear inclusion disease mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-026-04705-y",
+   "id": "pmid:41688968",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41688968",
+   "title": "Neuronal intranuclear inclusion disease: a diagnostic pitfall for MELAS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-026-04696-w",
+   "id": "pmid:41634634",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41634634",
+   "title": "Levodopa intolerance as a potential clinical red flag for neuronal intranuclear inclusion disease (NIID) in atypical parkinsonism: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/jnc.70352",
+   "id": "pmid:41556371",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41556371",
+   "title": "Proteomic Landscape of Sweat Glands in Neuronal Intranuclear Inclusion Disease Reveals a Pathogenic Triad of Abnormal Autophagy, Mitochondrial Dysfunction, and a Failed Oxidative Stress Response.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41467-026-68385-5",
+   "id": "pmid:41526374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41526374",
+   "title": "Precise excision of expanded GGC repeats in NOTCH2NLC via CRISPR/Cas9 for treating neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5414/np301709",
+   "id": "pmid:41235412",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41235412",
+   "title": "Bizarre astrocytes with cytoplasmic/intranuclear inclusions in an individual with alternating hemiplegia, migraine, and brain swelling associated with a GGC repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/brainsci15101026",
+   "id": "pmid:41154122",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41154122",
+   "title": "Type B Fibers: A Novel Ultrastructural Biomarker for Cognitive Impairment in Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fimmu.2025.1650420",
+   "id": "pmid:40934004",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40934004",
+   "title": "Dual diagnosis at the neuro-immune interface: a case report of neuronal intranuclear inclusion disease with acute anti-CASPR2 encephalitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.30290",
+   "id": "pmid:40879637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40879637",
+   "title": "Prevalence of NOTCH2NLC and FMR1 Repeat Expansions in Atypical Parkinsonism Compared to Asymptomatic Elderly Individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1606305",
+   "id": "pmid:40765612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40765612",
+   "title": "Non-coding repeat analyses in patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70147",
+   "id": "pmid:40708231",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40708231",
+   "title": "NOTCH2NLC Repeat Expansions in Parkinsonian Disorders: Clinical and Neuroimaging Characteristics.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2025-336590",
+   "id": "pmid:40645757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40645757",
+   "title": "CGG repeat expansions in Charcot-Marie-Tooth disease: insights from the 100 000 Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3988/jcn.2024.0526",
+   "id": "pmid:40635536",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40635536",
+   "title": "Diverse Clinical Phenotypes of Neuronal Intranuclear Inclusion Disease in South Korea.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2025.103761",
+   "id": "pmid:40609325",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40609325",
+   "title": "Generation of an induced pluripotent stem cell line (HZSMHCi002-A) from a patient with neuronal intranuclear inclusion disease carrying GGC repeat expansion in the NOTCH2NLC gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10633-025-10035-0",
+   "id": "pmid:40517194",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40517194",
+   "title": "Retinal degeneration as an initial manifestation in a patient with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/pcn.13854",
+   "id": "pmid:40515658",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40515658",
+   "title": "Psychiatric-onset neuronal intranuclear inclusion disease in a psychiatry-based dementia-enriched cohort in Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-025-01892-z",
+   "id": "pmid:40514451",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40514451",
+   "title": "Detection and characterization of rare variants in NOTCH2NLC causing false negative molecular diagnosis through long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2025.103717",
+   "id": "pmid:40267536",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40267536",
+   "title": "Generation of an induced pluripotent stem cell line (PNUYHi003-A) from peripheral blood mononuclear cells of a patient with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2025.1472907",
+   "id": "pmid:40084170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40084170",
+   "title": "A case report of oculopharyngodistal myopathy with 126 CGG repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/15548627.2025.2466144",
+   "id": "pmid:39936620",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39936620",
+   "title": "Heat-shock chaperone HSPB1 mitigates poly-glycine-induced neurodegeneration via restoration of autophagic flux.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13024-024-00780-2",
+   "id": "pmid:39609868",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39609868",
+   "title": "NOTCH2NLC GGC intermediate repeat with serine induces hypermyelination and early Parkinson's disease-like phenotypes in mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2024.1464991",
+   "id": "pmid:39529621",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39529621",
+   "title": "Neuronal Intranuclear Inclusion Disease Presenting with Acute-Onset Dementia and Cortical Edema: A Case Report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3988/jcn.2023.0486",
+   "id": "pmid:39505310",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39505310",
+   "title": "CGG Repeat Expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/clinchem/hvae164",
+   "id": "pmid:39492694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39492694",
+   "title": "dmTGS: Precise Targeted Enrichment Long-Read Sequencing Panel for Tandem Repeat Detection.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nmd.2024.104465",
+   "id": "pmid:39418922",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39418922",
+   "title": "Sequential development of parkinsonism in two patients with oculopharyngodistal type myopathy in GIPC1-related repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awae274",
+   "id": "pmid:39167540",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39167540",
+   "title": "GGC repeat expansions in NOTCH2NLC cause uN2CpolyG cerebral amyloid angiopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12593-w",
+   "id": "pmid:39078482",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39078482",
+   "title": "A family with neuronal intranuclear inclusion disease with focal segmental glomerulosclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200147",
+   "id": "pmid:38779172",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38779172",
+   "title": "Prevalence and Characterization of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/cells13080677",
+   "id": "pmid:38667292",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38667292",
+   "title": "Investigating Repeat Expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2024.122987",
+   "id": "pmid:38579412",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38579412",
+   "title": "Neuronal intranuclear inclusion disease in New Zealand: A novel discovery.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/neup.12971",
+   "id": "pmid:38477063",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38477063",
+   "title": "The predominance of \"astrocytic\" intranuclear inclusions in neuronal intranuclear inclusion disease manifesting encephalopathy-like symptoms: A case series with brain biopsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fmed.2024.1188193",
+   "id": "pmid:38288273",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38288273",
+   "title": "Adult-onset neuronal intranuclear inclusion disease related retinal degeneration: a Chinese case series.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2023.106391",
+   "id": "pmid:38145851",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38145851",
+   "title": "Pathologic changes in neuronal intranuclear inclusion disease are linked to aberrant FUS interaction under hyperosmotic stress.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16145",
+   "id": "pmid:37975799",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37975799",
+   "title": "GGC expansions in NOTCH2NLC contribute to Parkinson disease and dopaminergic neuron degeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2023-109345",
+   "id": "pmid:37923380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37923380",
+   "title": "Non-coding CGG repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-023-01586-9",
+   "id": "pmid:37864208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37864208",
+   "title": "A large pedigree study confirmed the CGG repeat expansion of RILPL1 Is associated with oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.16102",
+   "id": "pmid:37823700",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37823700",
+   "title": "Utility of labial salivary gland biopsy in the histological diagnosis of neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s13578-023-01111-6",
+   "id": "pmid:37644522",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37644522",
+   "title": "Expression of expanded GGC repeats within NOTCH2NLC causes cardiac dysfunction in mouse models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-023-11821-z",
+   "id": "pmid:37365282",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37365282",
+   "title": "The genetic and clinical spectrum in a cohort of 39 families with complex inherited peripheral neuropathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15905",
+   "id": "pmid:37271829",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37271829",
+   "title": "First case of adult onset neuronal intranuclear inclusion disease with both typical radiological signs and NOTCH2NLC repeat expansions in a Caucasian individual.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51794",
+   "id": "pmid:37237429",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37237429",
+   "title": "Genetic spectrum and clinical features\u00a0of adult leukoencephalopathies in a Chinese cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-023-06845-2",
+   "id": "pmid:37184590",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37184590",
+   "title": "A comprehensive study of clinicopathological and genetic features of neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-023-01564-3",
+   "id": "pmid:37131242",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37131242",
+   "title": "NOTCH2NLC GGC repeat expansion causes retinal pathology with intranuclear inclusions throughout the retina and causes visual impairment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2023.120618",
+   "id": "pmid:37001413",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37001413",
+   "title": "Clinical, radiological, and molecular analyses of neuronal intranuclear inclusion disease with polyglycine inclusions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2022-330769",
+   "id": "pmid:36948577",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36948577",
+   "title": "Clinical phenotypic diversity of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1161/strokeaha.122.041848",
+   "id": "pmid:36942588",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36942588",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awad058",
+   "id": "pmid:36825461",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36825461",
+   "title": "GGC repeat expansion in NOTCH2NLC induces dysfunction in ribosome biogenesis and translation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-023-30393-6",
+   "id": "pmid:36823368",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36823368",
+   "title": "NOTCH2NLC GGC repeats are not expanded in Italian amyotrophic lateral sclerosis patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-023-06688-x",
+   "id": "pmid:36809423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36809423",
+   "title": "Autonomic dysfunction-dominant phenotype in a Chinese family with biallelic GGC repeat expansions in NOTCH2NLC.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-023-06644-9",
+   "id": "pmid:36715780",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36715780",
+   "title": "Neuronal intranuclear inclusion disease mimicking progressive supranuclear palsy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/brainsci13010085",
+   "id": "pmid:36672065",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36672065",
+   "title": "Intermediate-Length GGC Repeat Expansion in NOTCH2NLC Was Identified in Chinese Patients with Amyotrophic Lateral Sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2023.105989",
+   "id": "pmid:36621630",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36621630",
+   "title": "Proteomic profile of nuclei containing p62-positive inclusions in a patient with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2022.1085283",
+   "id": "pmid:36588885",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36588885",
+   "title": "Unraveling rare form of adult-onset NIID by characteristic brain MRI features: A single-center retrospective review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2022.1081383",
+   "id": "pmid:36570826",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36570826",
+   "title": "Characteristic cerebral perfusion pattern in neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2022.1056261",
+   "id": "pmid:36545534",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36545534",
+   "title": "Clinical characteristics of two patients with neuronal intranuclear inclusion disease and literature review.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12998/wjcc.v10.i33.12388",
+   "id": "pmid:36483830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36483830",
+   "title": "Typical imaging manifestation of neuronal intranuclear inclusion disease in a man with unsteady gait: A case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5414/np301499",
+   "id": "pmid:36458450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36458450",
+   "title": "Neuropathological features of adult-onset neuronal intranuclear inclusion disease with fluid-attenuated inversion recovery high-intensity signals in the cerebellar paravermal area from an early stage: A case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.add6391",
+   "id": "pmid:36417528",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36417528",
+   "title": "Expression of expanded GGC repeats within",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15606",
+   "id": "pmid:36263606",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36263606",
+   "title": "Subclinical peripheral neuropathy is common in neuronal intranuclear inclusion disease with dominant encephalopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2022.09.005",
+   "id": "pmid:36216675",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36216675",
+   "title": "Intermediate-length CGG repeat expansion in NOTCH2NLC is associated with pathologically confirmed Alzheimer's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/svn-2022-001631",
+   "id": "pmid:36207023",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36207023",
+   "title": "",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.2208649119",
+   "id": "pmid:36191230",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36191230",
+   "title": "CGG repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnagi.2022.977604",
+   "id": "pmid:36172483",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36172483",
+   "title": "Urine cytological study in patients with clinicopathologically confirmed neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.braindev.2022.09.002",
+   "id": "pmid:36150977",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36150977",
+   "title": "First detailed case report of a pediatric patient with neuronal intranuclear inclusion disease diagnosed by NOTCH2NLC genetic testing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15552",
+   "id": "pmid:36086903",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36086903",
+   "title": "Clinical features and reclassification of essential tremor with NOTCH2NLC GGC repeat expansions based on a long-term follow-up.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2022.986504",
+   "id": "pmid:36061987",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36061987",
+   "title": "Multi-type",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ygeno.2022.110469",
+   "id": "pmid:36041634",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36041634",
+   "title": "Patients with biallelic GGC repeat expansions in NOTCH2NLC exhibiting a typical neuronal intranuclear inclusion disease phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fnins.2022.960680",
+   "id": "pmid:36033605",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36033605",
+   "title": "Case report: Adult-onset neuronal intranuclear inclusion disease with an amyotrophic lateral sclerosis phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06339-7",
+   "id": "pmid:35974122",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35974122",
+   "title": "Muscle and skin fibroblast TDP-43 expression, dynamic mutation analysis of NOTCH2NLC and C9orf72 in patients with FOSMN.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29155",
+   "id": "pmid:35866887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35866887",
+   "title": "Profiling the NOTCH2NLC GGC Repeat Expansion in Parkinson's Disease in the European Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-022-11272-y",
+   "id": "pmid:35857137",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35857137",
+   "title": "DNA hypermethylation of NOTCH2NLC in neuronal intranuclear inclusion disease: a case-control study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06252-z",
+   "id": "pmid:35838850",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35838850",
+   "title": "Absence of diffusion-weighted imaging abnormalities in a patient with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-022-02766-3",
+   "id": "pmid:35788208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35788208",
+   "title": "NOTCH2NLC-related oculopharyngodistal myopathy type 3 complicated with focal segmental glomerular sclerosis: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2022.102844",
+   "id": "pmid:35772299",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35772299",
+   "title": "Generation of an induced pluripotent stem cell line (ZZUi036-A) derived from skin fibroblasts of a Neuronal intranuclear inclusion disease patient with GGC repeat expansion in the NOTCH2NLC gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26436",
+   "id": "pmid:35700120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35700120",
+   "title": "GGC Repeat Expansion of RILPL1 is Associated with Oculopharyngodistal Myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06057-0",
+   "id": "pmid:35419641",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35419641",
+   "title": "Adult-onset autosomal dominant leukodystrophy and neuronal intranuclear inclusion disease: lessons from two new Chinese families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.13382",
+   "id": "pmid:35402653",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35402653",
+   "title": "Neuronal Intranuclear Inclusion Disease Presenting with Voice Tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-022-11092-0",
+   "id": "pmid:35366689",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35366689",
+   "title": "GGC repeat expansions in NOTCH2NLC causing a phenotype of lower motor neuron syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-022-06005-y",
+   "id": "pmid:35314910",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35314910",
+   "title": "Oculopharyngodistal myopathy with CGG repeat expansions in GIPC1: the first report from southwestern China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51543",
+   "id": "pmid:35297556",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35297556",
+   "title": "Genetic spectrum in a cohort of patients with distal hereditary motor neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2022.02.004",
+   "id": "pmid:35180462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35180462",
+   "title": "Assessing the NOTCH2NLC GGC repeat expansion in Taiwanese patients with hereditary spastic paraplegia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26325",
+   "id": "pmid:35152460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35152460",
+   "title": "GIPC1 CGG Repeat Expansion Is Associated with Movement Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2022.01.012",
+   "id": "pmid:35148830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35148830",
+   "title": "The CGG repeat expansion in RILPL1 is associated with oculopharyngodistal myopathy type 4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15283",
+   "id": "pmid:35147270",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35147270",
+   "title": "The role of NOTCH2NLC in Parkinson's disease: A clinical, neuroimaging, and pathological study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/nan.12787",
+   "id": "pmid:34927285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34927285",
+   "title": "Intranuclear inclusions in skin biopsies are not limited to neuronal intranuclear inclusion disease but can also be seen in oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-021-05748-4",
+   "id": "pmid:34797461",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34797461",
+   "title": "Characteristics of ocular findings of patients with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ene.15169",
+   "id": "pmid:34750918",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34750918",
+   "title": "Neuronal intranuclear inclusion disease tremor-dominant subtype: A mimicker of essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00401-021-02375-3",
+   "id": "pmid:34694469",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34694469",
+   "title": "Upstream open reading frame with NOTCH2NLC GGC expansion generates polyglycine aggregates and disrupts nucleocytoplasmic transport: implications for polyglycine diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000013008",
+   "id": "pmid:34675106",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34675106",
+   "title": "GGC Repeat Expansion of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02425-z",
+   "id": "pmid:34641814",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34641814",
+   "title": "FXTAS is difficult to differentiate from neuronal intranuclear inclusion disease through skin biopsy: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2021.07.011",
+   "id": "pmid:34392981",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34392981",
+   "title": "Analysis of NOTCH2NLC GGC repeat expansion in Taiwanese patients with amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2021.694790",
+   "id": "pmid:34306035",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34306035",
+   "title": "GGC Repeat Expansion in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02306-5",
+   "id": "pmid:34243731",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34243731",
+   "title": "Coexistence of neuronal intranuclear inclusion disease and amyotrophic lateral sclerosis: an autopsy case.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fncel.2021.655568",
+   "id": "pmid:34054431",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34054431",
+   "title": "Therapeutic Development for CGG Repeat Expansion-Associated Neurodegeneration.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2021.624321",
+   "id": "pmid:34017298",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34017298",
+   "title": "The Value of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51371",
+   "id": "pmid:33943039",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33943039",
+   "title": "GGC repeat expansions in NOTCH2NLC causing a phenotype of distal motor neuropathy and myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuron.2021.03.038",
+   "id": "pmid:33887199",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33887199",
+   "title": "Translation of GGC repeat expansions into a toxic polyglycine protein in NIID defines a novel class of human genetic disorders: The polyG diseases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2021.0747",
+   "id": "pmid:33871559",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33871559",
+   "title": "Questions on NOTCH2NLC Repeat Expansions in Parkinson Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2021.0768",
+   "id": "pmid:33871549",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33871549",
+   "title": "Questions on NOTCH2NLC Repeat Expansions in Parkinson Disease-Reply.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmedgenet-2020-107649",
+   "id": "pmid:33766934",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33766934",
+   "title": "Genetic origin of sporadic cases and RNA toxicity in neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awab077",
+   "id": "pmid:33693509",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33693509",
+   "title": "The GGC repeat expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2021.618595",
+   "id": "pmid:33679585",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33679585",
+   "title": "Case Report: Neuronal Intranuclear Inclusion Disease With Oromandibular Dystonia Onset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2021.102257",
+   "id": "pmid:33626493",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33626493",
+   "title": "Generation of an induced pluripotent stem cell line (ZZUi020-A) from a patient with Parkinson's disease harboring the intermediate-length GGC repeat expansions in the NOTCH2NLC gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13760-021-01622-4",
+   "id": "pmid:33625684",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33625684",
+   "title": "Expanding the clinical spectrum of adult-onset neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.clineuro.2020.106456",
+   "id": "pmid:33388663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33388663",
+   "title": "Long-term MRI findings of adult-onset neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26003",
+   "id": "pmid:33377220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33377220",
+   "title": "NOTCH2NLC Intermediate-Length Repeat Expansion and Parkinson's Disease in Patients of European Descent.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26005",
+   "id": "pmid:33377207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33377207",
+   "title": "Reply to \"NOTCH2NLC Intermediate-Length Repeat Expansions Are Associated with Parkinson Disease\".",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-020-01084-4",
+   "id": "pmid:33239111",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33239111",
+   "title": "CGG expansion in NOTCH2NLC is associated with oculopharyngodistal myopathy with neurological manifestations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa349",
+   "id": "pmid:33201994",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33201994",
+   "title": "Reply: Assessing the NOTCH2NLC GGC expansion in essential tremor patients from eastern China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa348",
+   "id": "pmid:33201988",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33201988",
+   "title": "Assessing the NOTCH2NLC GGC expansion in essential tremor patients from eastern China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa292",
+   "id": "pmid:33146692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33146692",
+   "title": "Reply: Assessing the NOTCH2NLC GGC expansion in European patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa291",
+   "id": "pmid:33146671",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33146671",
+   "title": "Assessing the NOTCH2NLC GGC expansion in European patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.28302",
+   "id": "pmid:33026126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33026126",
+   "title": "Low Prevalence of NOTCH2NLC GGC Repeat Expansion in White Patients with Movement Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25925",
+   "id": "pmid:33016348",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33016348",
+   "title": "NOTCH2NLC Intermediate-Length Repeat Expansions Are Associated with Parkinson Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.0000000000010945",
+   "id": "pmid:32989102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32989102",
+   "title": "Identification of GGC repeat expansion in the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1167/iovs.61.11.27",
+   "id": "pmid:32931575",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32931575",
+   "title": "Clinical Characteristics of Neuronal Intranuclear Inclusion Disease-Related Retinopathy With CGG Repeat Expansions in the NOTCH2NLC Gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2020.3023",
+   "id": "pmid:32852534",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32852534",
+   "title": "Association of NOTCH2NLC Repeat Expansions With Parkinson Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/jnen/nlaa070",
+   "id": "pmid:32827029",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32827029",
+   "title": "NOTCH2NLC CGG Repeats Are Not Expanded and Skin Biopsy Was Negative in an Infantile Patient With Neuronal Intranuclear Inclusion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.heliyon.2020.e04675",
+   "id": "pmid:32817896",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32817896",
+   "title": "A case of neuronal intranuclear inclusion disease with recurrent vomiting and without apparent DWI abnormality for the first seven years.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51151",
+   "id": "pmid:32777174",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32777174",
+   "title": "Neuronal intranuclear inclusion disease is genetically heterogeneous.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2020.07.008",
+   "id": "pmid:32768149",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32768149",
+   "title": "No genetic evidence for the involvement of GGC repeat expansions of the NOTCH2NLC gene in Chinese patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cge.13802",
+   "id": "pmid:32602554",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32602554",
+   "title": "Phenotypic bases of NOTCH2NLC GGC expansion positive neuronal intranuclear inclusion disease in a Southeast Asian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-020-09945-7",
+   "id": "pmid:32535679",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32535679",
+   "title": "Clinical and pathological features in adult-onset NIID patients with cortical enhancement.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa144",
+   "id": "pmid:32516806",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32516806",
+   "title": "GGC repeat expansion in NOTCH2NLC is rare in European patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25803",
+   "id": "pmid:32495371",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32495371",
+   "title": "NOTCH2NLC GGC Repeat Expansions Are Associated with Sporadic Essential Tremor: Variable Disease Expressivity on Long-Term Follow-up.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awaa142",
+   "id": "pmid:32449905",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32449905",
+   "title": "Essential tremor as the early symptom of NOTCH2NLC gene-related repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-020-01712-5",
+   "id": "pmid:32268889",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32268889",
+   "title": "Multiple reversible encephalitic attacks: a rare manifestation of neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.51021",
+   "id": "pmid:32250060",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32250060",
+   "title": "Repeat expansion scanning of the NOTCH2NLC gene in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2020.01.010",
+   "id": "pmid:32081467",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32081467",
+   "title": "Identification of expanded repeats in NOTCH2NLC in neurodegenerative dementias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13816810.2020.1723119",
+   "id": "pmid:32039647",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32039647",
+   "title": "Heterozygous GGC repeat expansion of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awz404",
+   "id": "pmid:31886491",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31886491",
+   "title": "Essential phenotypes of NOTCH2NLC-related repeat expansion disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awz372",
+   "id": "pmid:31819945",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31819945",
+   "title": "Expansion of GGC repeat in the human-specific NOTCH2NLC gene is associated with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25586",
+   "id": "pmid:31433517",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31433517",
+   "title": "GGC Repeat Expansion of NOTCH2NLC in Adult Patients with Leukoencephalopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmedgenet-2019-106268",
+   "id": "pmid:31413119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31413119",
+   "title": "Long-read sequencing identified repeat expansions in the 5'UTR of the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41588-019-0459-y",
+   "id": "pmid:31332381",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31332381",
+   "title": "Long-read sequencing identifies GGC repeat expansions in NOTCH2NLC associated with neuronal intranuclear inclusion disease.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 37,
+   "path": "length_model.benign_max",
+   "reason": "STRchive defines intermediate 38-65 explicitly",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 37
+    },
+    {
+     "source": "STRipy NIID",
+     "value": 39
+    },
+    {
+     "source": "STRipy ETM6",
+     "value": 41
+    },
+    {
+     "source": "PanelApp AU",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "chosen": 66,
+   "path": "length_model.pathogenic_min",
+   "reason": "NIID primary threshold; ETM6 60 recorded as phenotype-specific",
+   "values": [
+    {
+     "source": "STRchive/STRipy NIID/ClinVar",
+     "value": 66
+    },
+    {
+     "source": "STRipy ETM6 / PanelApp AU",
+     "value": 60
+    }
+   ]
+  },
+  {
+   "chosen": "keep seed with caveat",
+   "path": "coordinates.hg19",
+   "reason": "community convention; primary hg19 lacks a true NOTCH2NLC copy",
+   "values": [
+    {
+     "source": "STRchive/STRipy/PanelApp",
+     "value": "chr1:145209323-145209354"
+    },
+    {
+     "source": "BLAT exact NOTCH2NLC context",
+     "value": "chr1_jh636052_fix:6206215-6206255 (patch, inferred)"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr1",
+   "convention": "0-based half-open",
+   "end": 145209354,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    }
+   ],
+   "start0": 145209323
+  },
+  "hg38": {
+   "chrom": "chr1",
+   "confirmed_by": [
+    {
+     "note": "40 bp (GGC)9(GGA)2(GGC)2G; CGG frame AGG(CGG)9(AGG)2CGG CG; 13.33 triplets; BLAT 160/160 unique only at NOTCH2NLC",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=149390802;end=149390842"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 149390842,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    }
+   ],
+   "start0": 149390802
+  },
+  "t2t": {
+   "chrom": "chr1",
+   "confirmed_by": [
+    {
+     "note": "43 bp (GGC)10(GGA)2(GGC)2G; 14.33 triplets",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=148519695;end=148519738"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 148519738,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+    }
+   ],
+   "start0": 148519695
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "Autosomal dominant NIID is caused by heterozygous GGC/CGG repeat expansions in the 5\u2032 UTR of NOTCH2NLC (also reported as NBPF19/NOTCH2NLC). The association is supported by independent long-read sequencing and repeat-primed/GC-rich PCR studies in familial and sporadic NIID, segregation in affected families, expansion enrichment in disease cohorts compared with controls, and replicated clinical/pathologic findings including multisystem neurodegeneration, characteristic DWI corticomedullary-junction hyperintensity/white matter disease, and eosinophilic p62/ubiquitin-positive intranuclear inclusions. Reported functional observations include altered methylation/regulatory findings and patient tissue pathology.",
+   "Disease_ID": "NIID",
+   "Gene": "NOTCH2NLC",
+   "Inheritance": "AD",
+   "Locus_ID": "NIID_NOTCH2NLC",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 1.0,
+    "Functional Alteration": 1.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 6.0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:31332380",
+     "Evidence detail": "SMRT/IPD analysis suggested the expanded CGG repeat in the 5\u2032 UTR of NBPF19/NOTCH2NLC tended to be hypermethylated, but RNA-seq from NIID brains (n=3) versus controls (n=8) did not show a significant difference in NBPF19 expression.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2019-08-01"
+     ]
+    },
+    {
+     "Citation": "pmid:39055960",
+     "Evidence detail": "In a Korean NOTCH2NLC-expanded NIID cohort/family study, skin biopsies from two patients confirmed intranuclear inclusions using H&E with ubiquitin and p62 immunostaining; patient/family DNA methylation profiling showed lower promoter methylation in affected offspring than an asymptomatic expanded-repeat father.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2024-08-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:37090934",
+     "Evidence detail": "A multicenter Chinese NIID cohort described 223 patients/probands with NOTCH2NLC 5\u2032 UTR GGC repeat expansions (>60 repeats), skin-biopsy p62-positive intranuclear inclusions, and characteristic neurologic/MRI features; for familial NIID, only probands were included in the final analysis.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2023-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:31178126",
+     "Evidence detail": "In a five-generation Chinese Han NIID family, linkage mapped the disease locus to 1p13.3\u2013q23.1 (maximum LOD 3.184), WES did not identify a causal coding variant, and long-read sequencing identified a NOTCH2NLC 5\u2032 GGC expansion. RP-PCR/GC-PCR showed expanded alleles in affected family members, whereas unaffected relatives carried normal-range repeats; additional familial/sporadic NIID cases also carried expansions.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-07-03"
+     ]
+    },
+    {
+     "Citation": "pmid:36570826; pmid:36086903; pmid:35857137; pmid:34675106",
+     "Evidence detail": "Available genetic case-control support includes NOTCH2NLC GGC expansions in 7/127 genetically undiagnosed Taiwanese CMT patients, including 7/66 CMT2 cases (10.6%), and 0/200 controls (pmid:34675106), plus pathogenic expansions in 27/597 ET pedigrees and 3/412 sporadic ET cases with intermediate alleles enriched versus 1085 controls (pmid:36086903). PMID:35857137 and pmid:36570826 are case-control studies of methylation/perfusion phenotypes rather than primary genetic enrichment studies.",
+     "Evidence type": "Case-control data",
+     "Score": 6.0,
+     "category_max_score": 12,
+     "evidence_category": "Statistics",
+     "evidence_max_score": 12,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2022-01-01",
+      "2022-12-01",
+      "2022-11-01",
+      "2022-01-11"
+     ]
+    }
+   ],
+   "publication_count": 8,
+   "publication_interval_years": 5.08,
+   "references": [
+    "pmid:37090934",
+    "pmid:31178126",
+    "pmid:36570826",
+    "pmid:36086903",
+    "pmid:35857137",
+    "pmid:34675106",
+    "pmid:31332380",
+    "pmid:39055960"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 2.0,
+    "Genetic Evidence": 12
+   },
+   "total_score": 14.0
+  }
+ },
+ "disease": {
+  "additional_mondo": {
+   "provenance": [
+    {
+     "id": "MONDO:0023671",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    },
+    {
+     "id": "MONDO:0030027",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "value": {
+    "ETM6": {
+     "mondo": "MONDO:0030027",
+     "omim": "618866"
+    },
+    "OPDM3": {
+     "mondo": "MONDO:0023671",
+     "omim": "619473"
+    }
+   }
+  },
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Typical: 30-70 [@omim:603472]; Range: 7 [@pmid:36948577] - 78 [@pmid:37305750]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 78.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 7.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "NOTCH2NLC",
+     "note": "not in ClinGen snapshot",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_search_genes"
+    }
+   ],
+   "value": null
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Neuronal intranuclear inclusion disease, Alzheimer disease and parkinsonism phenotype, Oculopharyngodistal myopathy (OPDM) type 3, hereditary essential tremor type 6"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Neuronal intranuclear inclusion disease (NIID) is a very rare multisystem neurodegenerative disorder characterized by the presence of eosinophilic intranuclear inclusions in neuronal and glial cells, and neuronal loss [@mondo:0011327]. Stroke-like episodes may occur in over one third of patients and can be misdiagnosed as recurrent ischemic stroke [@pmid:36150844; @pmid:35411397]. Often presents with gastrointestinal symptoms, including chronic refractory nausea, which preceded neurologic manifestations by decades in one documented case [@pmid:41929501]. Renal involvement has been reported and may occasionally precede neurological symptoms [@pmid:42643490; @pmid:42058219; @pmid:42005169]. Peripheral neuropathy has been reported in NOTCH2NLC-related NIID [@pmid:42001002], where expansions account for ~1-5.5% of genetically undiagnosed inherited peripheral neuropathy cases, typically motor-dominant [@pmid:42716992]. Due to overlapping phenotypes and the shared locus, it is unclear whether these four diseases are comorbid, synonymous, or entirely separate."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "NIID"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "phenotypic_spectrum"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "3971"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:53924",
+     "note": "not_found in release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations"
+    }
+   ],
+   "value": null
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "HP:0000020 Urinary incontinence",
+    "HP:0000405 Conductive hearing impairment",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000467 Neck muscle weakness",
+    "HP:0000508 Ptosis",
+    "HP:0000580 Pigmentary retinopathy",
+    "HP:0000600 Abnormality of the pharynx",
+    "HP:0000602 Ophthalmoplegia",
+    "HP:0000613 Photophobia",
+    "HP:0000616 Miosis",
+    "HP:0000639 Nystagmus",
+    "HP:0000648 Optic atrophy",
+    "HP:0000708 Atypical behavior",
+    "HP:0000726 Dementia",
+    "HP:0001250 Seizure",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001276 Hypertonia",
+    "HP:0001279 Syncope",
+    "HP:0001288 Gait disturbance",
+    "HP:0001324 Muscle weakness",
+    "HP:0001337 Tremor",
+    "HP:0001347 Hyperreflexia",
+    "HP:0002015 Dysphagia",
+    "HP:0002063 Rigidity",
+    "HP:0002119 Ventriculomegaly",
+    "HP:0002167 Abnormal speech pattern",
+    "HP:0002352 Leukoencephalopathy",
+    "HP:0002353 EEG abnormality",
+    "HP:0002572 Episodic vomiting",
+    "HP:0002650 Scoliosis",
+    "HP:0002922 Increased CSF protein concentration",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003298 Spina bifida occulta",
+    "HP:0003312 Abnormal vertebral body morphology",
+    "HP:0003403 EMG: decremental response of compound muscle action potential to repetitive nerve stimulation",
+    "HP:0003431 Decreased motor nerve conduction velocity",
+    "HP:0003448 Decreased sensory nerve conduction velocity",
+    "HP:0003457 EMG abnormality",
+    "HP:0003474 Somatic sensory dysfunction",
+    "HP:0003557 Increased variability in muscle fiber diameter",
+    "HP:0003690 Limb muscle weakness",
+    "HP:0003693 Distal amyotrophy",
+    "HP:0003700 Generalized amyotrophy",
+    "HP:0003805 Rimmed vacuoles",
+    "HP:0007185 Loss of consciousness",
+    "HP:0012229 CSF pleocytosis",
+    "HP:0020068 Intranuclear inclusion bodies",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0031237 Internally nucleated skeletal muscle fibers",
+    "HP:0100022 Abnormality of movement",
+    "HP:0100297 Increased endomysial connective tissue",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "NRN008"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Polyglycine expansion; may relate to methylation or RNA pathogenicity [@omim:603472; @pmid:36169768; @pmid:38467784]. Proposed mechanisms include toxic uN2CpolyG/polyglycine aggregation, RNA pathogenicity, impaired autophagy, mitochondrial dysfunction, and innate immune activation [@pmid:42058219]. The polyglycine-containing protein sequesters a key subunit of transcription factor NF-\u03baB in nuclear inclusions, leading to impaired autophagy [@pmid:39920690]. Tau pathology is evident; changes in p-tau levels and tau deposition have been reported [@pmid:41539185]. Expanded polyG proteins also induce nucleolar stress through interaction with NPM1 and rRNA. This disrupts ribosomal homeostasis and alters 3D chromatin organization through reduced CTCF/RAD21 expression [@pmid:41942455]. Aggregates of a second polyglycine protein translated from NOTCH2NLC variant 2 are present in the majority of p62-positive intranuclear inclusions in patient skin and skeletal muscle and co-localize with uN2CpolyG [@pmid:42489345]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "355075"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "id": "MONDO:0011327",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "0011327"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "603472",
+    "619473"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "id": "ORPHA:2289",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "2289"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": ">400 patients reported in literature [@pmid:37371433]. Found in individuals of East Asian ancestry [@pmid:38876750]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 70.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 30.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "VCV000691867",
+     "note": "c.-164GGC[(66_517)] (GeneFoundry clinvar_search_variants timed out/internal error)",
+     "source": "NCBI ClinVar eutils esummary"
+    }
+   ],
+   "value": [
+    {
+     "class": "Pathogenic",
+     "clinvar": "VCV000691867",
+     "hgvs": "NM_001364012.2:c.-164GGC[(66_517)]",
+     "review": "no assertion criteria"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "No ClinGen or GenCC curation despite Definitive STRchive evidence",
+  "No GeneReviews chapter",
+  "Quantitative interruption frequencies in expanded alleles",
+  "uN2CpolyG ORF coordinates not curated"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "NOTCH2NLC"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:53924",
+     "note": "NOTCH2NLC",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:53924"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "NIID_NOTCH2NLC"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "5' UTR"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:53924",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000650865.2",
+    "note": "ClinVar HGVS uses NM_001364012.2 (c.-164GGC)",
+    "refseq": "NM_001364013.2"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "618025"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "2019 [@pmid:31332380]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 37
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/NOTCH2NLC"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 7
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 65
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 38
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "id": "VCV000691867",
+     "note": "(66_517) (GeneFoundry clinvar_search_variants timed out/internal error)",
+     "source": "NCBI ClinVar eutils esummary"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 517
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "source": "STRipy API (cross-check only)",
+     "url": "https://api.stripy.org/locus/NOTCH2NLC"
+    },
+    {
+     "id": "VCV000691867",
+     "note": "(66_517) (GeneFoundry clinvar_search_variants timed out/internal error)",
+     "source": "NCBI ClinVar eutils esummary"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 66
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "pmid:42716992",
+    "pmid:42686620",
+    "pmid:42667167",
+    "pmid:42643490",
+    "pmid:42490784",
+    "pmid:42474087",
+    "pmid:42396598",
+    "pmid:42245955",
+    "pmid:42177789",
+    "pmid:42033810",
+    "pmid:42021030",
+    "pmid:42015293",
+    "pmid:41964975",
+    "pmid:41888971",
+    "pmid:41882342",
+    "pmid:41792844",
+    "pmid:41762523",
+    "pmid:41756172",
+    "pmid:41731582",
+    "pmid:41688968",
+    "pmid:41634634",
+    "pmid:41556371",
+    "pmid:41526374",
+    "pmid:41235412",
+    "pmid:41154122",
+    "pmid:41074692",
+    "pmid:40934004",
+    "pmid:40879637",
+    "pmid:40765612",
+    "pmid:40708231",
+    "pmid:40645757",
+    "pmid:40635536",
+    "pmid:40609325",
+    "pmid:40517194",
+    "pmid:40515658",
+    "pmid:40514451",
+    "pmid:40267536",
+    "pmid:40084170",
+    "pmid:39936620",
+    "pmid:39609868",
+    "pmid:39529621",
+    "pmid:39505310",
+    "pmid:39492694",
+    "pmid:39418922",
+    "pmid:39167540",
+    "pmid:39078482",
+    "pmid:38779172",
+    "pmid:38667292",
+    "pmid:38579412",
+    "pmid:38477063",
+    "pmid:38288273",
+    "pmid:38145851",
+    "pmid:37975799",
+    "pmid:37923380",
+    "pmid:37864208",
+    "pmid:37823700",
+    "pmid:37644522",
+    "pmid:37365282",
+    "pmid:37271829",
+    "pmid:37237429",
+    "pmid:37184590",
+    "pmid:37131242",
+    "pmid:37001413",
+    "pmid:36948577",
+    "pmid:36942588",
+    "pmid:36825461",
+    "pmid:36823368",
+    "pmid:36809423",
+    "pmid:36715780",
+    "pmid:36672065",
+    "pmid:36621630",
+    "pmid:36588885",
+    "pmid:36570826",
+    "pmid:36545534",
+    "pmid:36483830",
+    "pmid:36458450",
+    "pmid:36417528",
+    "pmid:36263606",
+    "pmid:36216675",
+    "pmid:36207023",
+    "pmid:36191230",
+    "pmid:36172483",
+    "pmid:36150977",
+    "pmid:36086903",
+    "pmid:36061987",
+    "pmid:36041634",
+    "pmid:36033605",
+    "pmid:35974122",
+    "pmid:35866887",
+    "pmid:35857137",
+    "pmid:35838850",
+    "pmid:35788208",
+    "pmid:35772299",
+    "pmid:35700120",
+    "pmid:35419641",
+    "pmid:35402653",
+    "pmid:35366689",
+    "pmid:35314910",
+    "pmid:35297556",
+    "pmid:35180462",
+    "pmid:35152460",
+    "pmid:35148830",
+    "pmid:35147270",
+    "pmid:34927285",
+    "pmid:34797461",
+    "pmid:34750918",
+    "pmid:34694469",
+    "pmid:34675106",
+    "pmid:34641814",
+    "pmid:34392981",
+    "pmid:34306035",
+    "pmid:34243731",
+    "pmid:34054431",
+    "pmid:34017298",
+    "pmid:33943039",
+    "pmid:33887199",
+    "pmid:33871559",
+    "pmid:33871549",
+    "pmid:33766934",
+    "pmid:33693509",
+    "pmid:33679585",
+    "pmid:33626493",
+    "pmid:33625684",
+    "pmid:33388663",
+    "pmid:33377220",
+    "pmid:33377207",
+    "pmid:33239111",
+    "pmid:33201994",
+    "pmid:33201988",
+    "pmid:33146692",
+    "pmid:33146671",
+    "pmid:33026126",
+    "pmid:33016348",
+    "pmid:32989102",
+    "pmid:32931575",
+    "pmid:32852534",
+    "pmid:32827029",
+    "pmid:32817896",
+    "pmid:32777174",
+    "pmid:32768149",
+    "pmid:32602554",
+    "pmid:32535679",
+    "pmid:32516806",
+    "pmid:32495371",
+    "pmid:32449905",
+    "pmid:32268889",
+    "pmid:32250060",
+    "pmid:32081467",
+    "pmid:32039647",
+    "pmid:31886491",
+    "pmid:31819945",
+    "pmid:31433517",
+    "pmid:31413119",
+    "pmid:31332381"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "NOTCH2NLC"
+   ]
+  },
+  "panelapp_au": {
+   "provenance": [
+    {
+     "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panel_genes"
+    }
+   ],
+   "value": {
+    "entity": "NOTCH2NLC_NIID_GGC",
+    "grch37_1based": [
+     145209324,
+     145209344
+    ],
+    "grch38_1based": [
+     149390803,
+     149390829
+    ],
+    "normal": 40,
+    "pathogenic": 60,
+    "rating": "green"
+   }
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "omim:603472",
+    "pmid:37090934",
+    "pmid:37305750",
+    "pmid:36169768",
+    "pmid:38467784",
+    "pmid:42058219",
+    "pmid:39920690",
+    "pmid:41539185",
+    "pmid:41942455",
+    "pmid:42489345",
+    "genereviews:NBK535148",
+    "pmid:39055960",
+    "pmid:39496005",
+    "pmid:31178126",
+    "pmid:38377026",
+    "pmid:34718964",
+    "pmid:35245110",
+    "pmid:37371433",
+    "pmid:38876750",
+    "pmid:31332380",
+    "mondo:0011327",
+    "pmid:36150844",
+    "pmid:35411397",
+    "pmid:41929501",
+    "pmid:42005169",
+    "pmid:42001002",
+    "pmid:34034831",
+    "pmid:42411677",
+    "pmid:34774111"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "NOTCH2NLC"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "TR7525"
+   ]
+  }
+ },
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "segment_grammar",
+   "somatic_mosaicism",
+   "methylation",
+   "paralog_aware_background",
+   "gc_bias_coverage",
+   "biallelic_expansion",
+   "protein_consequence (uN2CpolyG, GGC frame)"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "source": "UCSC sequence"
+    },
+    {
+     "source": "seed notes.details"
+    },
+    {
+     "id": "PMID:31178126"
+    }
+   ],
+   "value": {
+    "control_variation_CGG_frame": "(AGG)(CGG)n(AGG)0-3(CGG)0-2",
+    "frame": "GGC",
+    "orientation": "gene = reference(+)",
+    "segments": [
+     {
+      "alt_states": [
+       "GGA",
+       "AGC"
+      ],
+      "name": "body",
+      "note": "pure in many NIID expansions; GGA/AGC interspersed in others",
+      "unit": "GGC",
+      "variable": true
+     },
+     {
+      "fixed_normal": "(GGA)2(GGC)2G",
+      "name": "suffix",
+      "variable_copies": "GGA 0-3, GGC 0-2 (control variation, STRchive)"
+     }
+    ]
+   }
+  },
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "AGG",
+    "CAG"
+   ]
+  },
+  "interruption_reconciliation": {
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=149390842;end=149390902"
+    },
+    {
+     "id": "PMID:38467784"
+    },
+    {
+     "id": "PMID:35245110"
+    }
+   ],
+   "value": {
+    "ACCGAGAAGATGCCCGCCCTGC": "NOT an interruption: it is the reference downstream flank immediately 3' of the hg38/CHM13 interval (verified by sequence); proposal in seed should be dropped",
+    "AGG (CGG frame)": "= GGA in GGC (gene/translation) frame; synonymous Gly in polyG frame",
+    "CAG (CGG frame)": "= AGC in GGC frame (Ser)",
+    "GGG": "frame-ambiguous within GGCGGC context"
+   }
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "AGG",
+    "CAG"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": 13.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "id": "PMID:31178126",
+     "note": "unverified full text"
+    },
+    {
+     "id": "PMID:37371433"
+    }
+   ],
+   "value": {
+    "GGC->AGC": "rare, allele-class dependent",
+    "GGC->GGA": "allele-class dependent (GGA-rich expansions linked to muscle-weakness phenotype; unverified)",
+    "GGC->GGC": "high",
+    "suffix": "fixed (GGA)k(GGC)m"
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "source": "seed motifs"
+    },
+    {
+     "id": "PMID:34718964"
+    },
+    {
+     "id": "PMID:37371433",
+     "note": "112 GGC interrupted by 3 AGC then 2 GGA",
+     "source": "Fitrah et al. 2023"
+    }
+   ],
+   "value": {
+    "gene_orientation_GGC_frame": {
+     "body": "GGC",
+     "interruptions": [
+      "GGA",
+      "AGC"
+     ]
+    },
+    "strchive_CGG_frame": {
+     "body": "CGG",
+     "interruptions": [
+      "AGG",
+      "CAG"
+     ]
+    }
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:31178126"
+    },
+    {
+     "id": "PMID:37371433"
+    },
+    {
+     "id": "PMID:42411677"
+    },
+    {
+     "id": "PMID:34774111"
+    },
+    {
+     "id": "PMID:35245110"
+    }
+   ],
+   "value": [
+    "RP-PCR / GC-rich PCR",
+    "Cas9-targeted or adaptive ONT",
+    "PacBio long-read",
+    "methylation (long-read)",
+    "skin biopsy p62 inclusions (clinical)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "id": "PMID:34034831",
+     "source": "seed notes.detection"
+    },
+    {
+     "note": "query = hg38 interval +/-60 bp; hits >=85% identity",
+     "source": "UCSC BLAT (hgBlat JSON)",
+     "url": "https://genome.ucsc.edu/cgi-bin/hgBlat"
+    }
+   ],
+   "value": {
+    "long_read": [
+     "TRGT",
+     "Straglr",
+     "NanoRepeat (inferred)"
+    ],
+    "requirement": "reads must anchor in NOTCH2NLC-specific flank variants >~150 bp from the tract (inferred from BLAT)",
+    "short_read": [
+     "ExpansionHunter (STRipy) - paralog mis-mapping (MAPQ 0 reads) and GC dropout"
+    ]
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Benign alleles are less than 38 repeats, while pathogenic alleles contain 66+ repeats [@genereviews:NBK535148]. Intermediate alleles may be associated with a phenotypic spectrum, and even pathogenic cases can have variable phenotype [@pmid:39055960; @pmid:39496005]: NOTCH2NLC expansions have been linked to Alzheimer's disease and Parkinson's disease, leading to a potential role in NIID-related disorders [@pmid:31178126]. Age of onset inversely related to allele size [@pmid:38377026]. Motif variation in controls: (AGG)(CGG)n(AGG)0-3(CGG)0-2. GGA and AGC interruptions may influence phenotype [@pmid:34718964]. Interruptions documented: GGA, GGG [@pmid:35245110]; ACCGAGAAGATGCCCGCCCTGC interruption proposed but not confirmed [@pmid:38467784]. Detection may be challenging due to paralogy between genes: C253572.1, NOTCH2, NOTCH2NL, NBPF14, NBPF19."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": "Short-read sequencing is reported to be unreliable for sizing of large or complex expansions [@pmid:34034831]. RP-PCR has screened for expansions [@pmid:37371433; @pmid:42411677], while long-read sequencing has resolved size, structure, and methylation [@pmid:34774111]."
+  },
+  "gc_context": {
+   "provenance": [
+    {
+     "note": "GC% of +/-500 bp around interval computed by research agent",
+     "source": "UCSC hg38 sequence"
+    },
+    {
+     "note": "query = hg38 interval +/-60 bp; hits >=85% identity",
+     "source": "UCSC BLAT (hgBlat JSON)",
+     "url": "https://genome.ucsc.edu/cgi-bin/hgBlat"
+    },
+    {
+     "id": "PMID:21338519",
+     "note": "PCR-induced GC bias in Illumina libraries",
+     "source": "Aird et al. 2011"
+    },
+    {
+     "id": "PMID:22323520",
+     "note": "GC-content bias model for coverage",
+     "source": "Benjamini & Speed 2012"
+    }
+   ],
+   "value": {
+    "flank_gc_pct_500bp": [
+     68,
+     72
+    ],
+    "repeat_gc_pct": 100,
+    "sim_note": "simulate background reads from paralogs (NOTCH2NLA/B/R, NOTCH2) or flag off-target; GC-dependent Illumina dropout; ONT strand/homopolymer-like errors in GGC tracts"
+   }
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   },
+   "value": [
+    "somatic_instability",
+    "paternal_expansion",
+    "length_affects_onset",
+    "length_affects_phenotype",
+    "motif_affects_onset",
+    "motif_affects_phenotype"
+   ]
+  },
+  "reference_caveats": {
+   "provenance": [
+    {
+     "note": "query = hg38 interval +/-60 bp; hits >=85% identity",
+     "source": "UCSC BLAT (hgBlat JSON)",
+     "url": "https://genome.ucsc.edu/cgi-bin/hgBlat"
+    },
+    {
+     "note": "gene labels at BLAT hits",
+     "source": "UCSC ncbiRefSeq track via getData/track"
+    },
+    {
+     "id": "PMID:29856954",
+     "note": "NOTCH2NL paralog family, human-specific segmental duplications (unverified detail)",
+     "source": "Fiddes et al. 2018"
+    }
+   ],
+   "value": {
+    "hg19": "STRchive/STRipy/PanelApp hg19 interval chr1:145209323-145209354 holds (GGC)7(GGA)2GGC G with the NOTCH2NLA/B-type downstream signature (GATACCC); UCSC ncbiRefSeq labels it NOTCH2NLA. No exact copy of the hg38 NOTCH2NLC +/-60 bp context exists on the hg19 primary assembly (best 149-150/160); exact 160/160 match only on fix patch chr1_jh636052_fix:6206155-6206315. Treat hg19 as a paralog proxy; prefer hg38/CHM13.",
+    "paralogs": {
+     "distinguishing": "NOTCH2NLC: ...(GGA)2(GGC)2 G ACCGAGAAGATG...; NOTCH2NLA/B and hg19 primary: ...(GGA)2 GGC G ACCGAGAAGATA...",
+     "hg38": [
+      {
+       "gene": "NOTCH2NLR",
+       "identity_160bp": "157/160",
+       "identity_2kb": 0.968,
+       "pos": "chr1:120724068-120724230",
+       "ref_tract_gene_orientation": "(GGC)7(GGA)5GGC"
+      },
+      {
+       "gene": "NOTCH2",
+       "identity_160bp": "150/160",
+       "identity_2kb": 0.969,
+       "pos": "chr1:120069353-120069506(-)",
+       "ref_tract_gene_orientation": "(GGC)6(GGA)3GGC"
+      },
+      {
+       "gene": "NOTCH2NLA",
+       "identity_160bp": "149/160",
+       "identity_2kb": 0.98,
+       "pos": "chr1:146228728-146228881(-)",
+       "ref_tract_gene_orientation": "GGCGGCCGC(GGC)4(GGA)2GGC"
+      },
+      {
+       "gene": "NOTCH2NLB",
+       "identity_160bp": "141/160",
+       "identity_2kb": 0.977,
+       "pos": "chr1:148679481-148679625(-)",
+       "ref_tract_gene_orientation": "(GGC)4(GGA)2GGC"
+      },
+      {
+       "gene": "NOTCH2NLR (alt)",
+       "identity_160bp": "157/160",
+       "pos": "chr1_MU273330v1_alt:334561-334723"
+      }
+     ],
+     "hs1": [
+      {
+       "gene": "NOTCH2NLR",
+       "pos": "chr1:120737287-120737449",
+       "ref_tract": "(GGC)7(GGA)5GGC"
+      },
+      {
+       "gene": "NOTCH2",
+       "pos": "chr1:120082614-120082767(-)",
+       "ref_tract": "(GGC)6(GGA)3GGC"
+      },
+      {
+       "gene": "NOTCH2NLA",
+       "pos": "chr1:145345604-145345757(-)",
+       "ref_tract": "(GGC)7(GGA)2GGC"
+      },
+      {
+       "gene": "NOTCH2NLB",
+       "pos": "chr1:146108664-146108817(+)",
+       "ref_tract": "(GGC)7(GGA)2GGC"
+      }
+     ],
+     "left_flank_60bp": "identical (60/60) in all paralogs on all builds"
+    }
+   }
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 10.33,
+   "normal": true,
+   "note": "paralog proxy (NOTCH2NLA-type), see notes.reference_caveats"
+  },
+  "hg38": {
+   "copies": 13.33,
+   "normal": true,
+   "note": "9 pure GGC + (GGA)2(GGC)2"
+  },
+  "t2t": {
+   "copies": 14.33,
+   "normal": true,
+   "note": "10 pure GGC + (GGA)2(GGC)2"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "NIID_NOTCH2NLC",
+ "unmapped": {},
+ "unverified": [
+  "GGA-interruption/muscle-weakness and pure-GGC/dementia association (attributed to PMID:31178126; full text not read)",
+  "Fiddes 2018 paralog identity figures (PMID:29856954)",
+  "hg19 fix-patch position as true NOTCH2NLC (inferred from BLAT only)",
+  "Biallelic expansions (PMID:42001002) not read"
+ ]
+}

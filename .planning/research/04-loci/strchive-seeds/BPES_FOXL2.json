@@ -1,0 +1,919 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1441",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK1441",
+   "title": "Checking your browser - reCAPTCHA",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1136/jmg.2004.024356",
+   "id": "pmid:15591279",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15591279",
+   "title": "A recurrent polyalanine expansion in the transcription factor FOXL2 induces extensive nuclear and cytoplasmic protein aggregation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1086/346118",
+   "id": "pmid:12529855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12529855",
+   "title": "FOXL2 and BPES: mutational hotspots, phenotypic variability, and revision of the genotype-phenotype correlation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007201",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007201",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1155/humu/8478740",
+   "id": "pmid:42100494",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42100494",
+   "title": "Variant Curation of the Largest Compendium of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejmg.2019.05.007",
+   "id": "pmid:31077882",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31077882",
+   "title": "Screening of a large cohort of blepharophimosis, ptosis, and epicanthus inversus syndrome patients reveals a very strong paternal inheritance bias and a wide spectrum of novel FOXL2 mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/des306",
+   "id": "pmid:22926839",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22926839",
+   "title": "The combination of polyalanine expansion mutation and a novel missense substitution in transcription factor FOXL2 leads to different ovarian phenotypes in blepharophimosis-ptosis-epicanthus inversus syndrome (BPES) patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddm373",
+   "id": "pmid:18158309",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18158309",
+   "title": "Differential aggregation and functional impairment induced by polyalanine expansions in FOXL2, a transcription factor involved in cranio-facial and ovarian development.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-006-0276-0",
+   "id": "pmid:17089161",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17089161",
+   "title": "A novel polyalanine expansion in FOXL2: the first evidence for a recessive form of the blepharophimosis syndrome (BPES) associated with ovarian dysfunction.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/4.5.963",
+   "id": "pmid:7633459",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/7633459",
+   "title": "Definition of the blepharophimosis, ptosis, epicanthus inversus syndrome critical region at chromosome 3q23 based on the analysis of chromosomal anomalies.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 138664904,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    }
+   ],
+   "start0": 138664861
+  },
+  "hg38": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 138946062,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    }
+   ],
+   "start0": 138946019
+  },
+  "t2t": {
+   "chrom": "chr3",
+   "convention": "0-based half-open",
+   "end": 141687054,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    }
+   ],
+   "start0": 141687011
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Laurel Hiatt",
+   "Date": "06/04/2025",
+   "Description": "FOXL2 pathogenic variants, including polyalanine-tract expansions, are associated with blepharophimosis-ptosis-epicanthus inversus syndrome (BPES), an eyelid malformation syndrome with or without premature ovarian failure. Reported evidence includes multiple unrelated probands and families with heterozygous FOXL2 variants, segregation of a polyalanine expansion in a multigeneration BPES type II family, absence from controls/population databases, conservation and in silico support for a polyalanine-region insertion, and experimental data showing altered FOXL2 localization, aggregation, transactivation, and BPES-like eyelid/ovarian phenotypes in models.",
+   "Disease_ID": "BPES",
+   "Gene": "FOXL2",
+   "Inheritance": "AD/AR",
+   "Locus_ID": "BPES_FOXL2",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3.0,
+    "Function": 0,
+    "Functional Alteration": 0.5,
+    "Models": 4,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:15591279",
+     "Evidence detail": "COS-7 cells expressing the FOXL2-Ala24 polyalanine-expansion construct showed intranuclear aggregates and marked cytoplasmic mislocalization/aggregation compared with predominantly nuclear wild-type FOXL2-Ala14; immunofluorescence confirmed the findings, and co-transfection suggested mutant and wild-type FOXL2 can co-aggregate.",
+     "Evidence type": "Cell culture",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Models",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2004-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:18372316",
+     "Evidence detail": "COS-7 localization assays and KGN granulosa-like luciferase assays of 17 disease-causing FOXL2 missense mutants showed that many forkhead-domain mutants cause nuclear/cytoplasmic mislocalization and aggregation with impaired transactivation. Evidence is gene-level and not specific to the polyalanine repeat locus.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2008-07-01"
+     ]
+    },
+    {
+     "Citation": "pmid:22248822",
+     "Evidence detail": "Review summarizes two Foxl2 knockout mouse models and the Polled Intersex Syndrome goat regulatory-deletion model: surviving homozygous mice show BPES-like severe eyelid malformation/open eyes at birth and ovarian failure, while goat and conditional mouse data support FOXL2 roles in ovarian development/maintenance. Evidence is gene-level and not tandem-repeat-specific.",
+     "Evidence type": "Non-human model organism",
+     "Score": 4.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2012-01-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:11468277",
+     "Evidence detail": "FOXL2 screening in BPES type I/II/unknown and sporadic cases identified 21 coding mutations and one microdeletion in 67% of BPES patients; variants included familial and sporadic BPES and were absent from 200 control chromosomes and tested unaffected relatives. Evidence is gene-level and includes both polyalanine-expansion and non-repeat FOXL2 variants.",
+     "Evidence type": "Probands",
+     "Score": 2.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2001-07-15"
+     ]
+    },
+    {
+     "Citation": "pmid:27283035",
+     "Evidence detail": "Among 14 Czech/Slovak BPES probands, 13 (93%) carried pathogenic heterozygous FOXL2 variants, including three novel variants, six polyalanine-expansion duplications, two frameshift duplications, one frameshift deletion, and one FOXL2 ORF deletion; all probands had typical ocular BPES. Evidence is gene-level and includes repeat and non-repeat FOXL2 variants.",
+     "Evidence type": "Probands",
+     "Score": 3.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2016-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:33875939",
+     "Evidence detail": "The FOXL2 polyalanine insertion c.672_701insGCGGCTGCCGCCGCAGCTGCTGCAGGCGCT (p.Ala234_Gly235linsAAAAAAAAGA) expands the polyalanine tract from 14 to 24 residues, was absent from population databases, affected a conserved region, and was predicted damaging/disease-causing by MutationTaster (score 1), PolyPhen-2 (score 1.000), and SIFT (score 0.00).",
+     "Evidence type": "Computational",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:33875939",
+     "Evidence detail": "In a four-generation Chinese BPES type II family, the FOXL2 polyalanine insertion p.Ala234_Gly235linsAAAAAAAAGA was present in all 13 tested affected individuals and absent from 8 unaffected relatives by sequencing; no LOD score was reported.",
+     "Evidence type": "Segregation",
+     "Score": 2.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-01-01"
+     ]
+    }
+   ],
+   "publication_count": 6,
+   "publication_interval_years": 19.47,
+   "references": [
+    "pmid:11468277",
+    "pmid:27283035",
+    "pmid:33875939",
+    "pmid:15591279",
+    "pmid:18372316",
+    "pmid:22248822"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 5.5,
+    "Genetic Evidence": 9.0
+   },
+   "total_score": 14.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "0 (birth)"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "Blepharophimosis, epicanthus inversus, and ptosis"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "Blepharophimosis, Ptosis, and Epicanthus Inversus syndrome (BPES) is an ophthalmic disorder characterized by blepharophimosis, ptosis, epicanthus inversus, and telecanthus, that can appear associated with (type I) or without premature ovarian failure (POF) (type II) [@mondo:0007201]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "BPES"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "23"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "HP:0000013 Hypoplasia of the uterus",
+    "HP:0000141 Amenorrhea",
+    "HP:0000218 High palate",
+    "HP:0000252 Microcephaly",
+    "HP:0000286 Epicanthus",
+    "HP:0000378 Cupped ear",
+    "HP:0000431 Wide nasal bridge",
+    "HP:0000482 Microcornea",
+    "HP:0000486 Strabismus",
+    "HP:0000506 Telecanthus",
+    "HP:0000508 Ptosis",
+    "HP:0000537 Epicanthus inversus",
+    "HP:0000540 Hypermetropia",
+    "HP:0000545 Myopia",
+    "HP:0000568 Microphthalmia",
+    "HP:0000581 Blepharophimosis",
+    "HP:0000639 Nystagmus",
+    "HP:0000664 Synophrys",
+    "HP:0000769 Abnormality of the breast",
+    "HP:0000837 Increased circulating gonadotropin level",
+    "HP:0000858 Irregular menstruation",
+    "HP:0002225 Sparse pubic hair",
+    "HP:0002553 Highly arched eyebrow",
+    "HP:0005280 Depressed nasal bridge",
+    "HP:0008209 Premature ovarian insufficiency",
+    "HP:0008222 Female infertility",
+    "HP:0011481 Abnormal lacrimal duct morphology",
+    "HP:0045025 Narrow palpebral fissure"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "AD",
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "BLP046"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "GoF/LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "Polyalanine expansion leads to haploinsufficiency, likely due to decreased protein availability due to mislocalization following nuclear inclusion [@genereviews:NBK1441; @pmid:15591279]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "66312"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "0007201"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "110100"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "126"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "0.3/50000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "1 in 50,000 births globally for all BPES, with FOXL2 expansions ~30% of pathogenic variants [@genereviews:NBK1441; @genereviews:NBK535148; @pmid:12529855]. Found worldwide, without differences in prevalence based on sex/ethnicity [@genereviews:NBK1441]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 0.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 0.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "FOXL2"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "BPES_FOXL2"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "Coding Exon 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "605597"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "2003 [@pmid:12529855]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 14
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 14
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 24
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 15
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "pmid:22926839",
+    "pmid:18158309",
+    "pmid:17089161",
+    "pmid:7633459"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "NBK1441"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "FOXL2"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "genereviews:NBK1441",
+    "pmid:15591279",
+    "genereviews:NBK535148",
+    "pmid:12529855",
+    "mondo:0007201",
+    "pmid:42100494",
+    "pmid:31077882"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "FOXL2"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "TR36092"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "GCN"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "NGC"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": 14.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": [
+    "GCN"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "14 repeats appears highly constrained in humans: homozygous expansions from 14 polyalanines to 19 lead to disease, which can be limited to isolated palpebral defects [@pmid:15591279]. Heterozygous expansions to 24 polyalanines also lead to disease [@pmid:15591279]. Locus start can differ between catalogs, which can affect genotyping."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/BPES_FOXL2"
+   },
+   "value": "These expansions are generally within the standard short-read sequencing flanking region and show up with dedicated STR callers, though allelic dropout has been reported [@pmid:42100494]. PCR based assays with subsequent capillary electrophoresis have accurately detected this expansion when used with a GC-enhancing co solvent [@pmid:31077882]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "BPES_FOXL2",
+ "unmapped": {}
+}

@@ -1,0 +1,216 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "JBS_CBL",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:1541",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:1541"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": [
+    "NM_005188.4",
+    "ENST00000264033.6"
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references",
+     "id": "HGNC:1541"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": {
+    "mondo": "MONDO:0013308",
+    "disease": "CBL-related disorder (RASopathy)",
+    "classification": "Definitive",
+    "moi": "AD",
+    "note": "not the repeat locus"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "CBL"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": [
+    {
+     "mondo": "MONDO:0013308",
+     "strongest": "Definitive",
+     "n_submitters": 6,
+     "note": "not Jacobsen"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr11;start=119076979;end=119077053",
+     "note": "(CGG)11+C"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr11;start=119206269;end=119206343",
+     "note": "(CGG)11+C; STRipy 119206289-119206322"
+    },
+    {
+     "source": "STRchive locus page",
+     "url": "https://strchive.org/loci/jbs_cbl/",
+     "note": "matches seed (page shows 1-based start)"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr11;start=119226642;end=119226716",
+     "note": "(CGG)11+C"
+    }
+   ]
+  },
+  {
+   "path": "motifs.ref_copies",
+   "action": "override",
+   "value": 11,
+   "reason": "seed 11.3 includes trailing C",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr11;start=119206269;end=119206343",
+     "note": "11 full units"
+    }
+   ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "OMIM:147791 -> MONDO:0007838"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "type": "expansion",
+     "min": 101,
+     "max": 300,
+     "methylated": true,
+     "consequence": "fragile site -> de novo distal 11q deletion in offspring"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:7603564"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:10767345"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "length_model.benign_max",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 79
+    },
+    {
+     "source": "STRipy",
+     "value": 80
+    }
+   ],
+   "chosen": 79,
+   "reason": "STRchive bins contiguous with intermediate 80-100"
+  },
+  {
+   "path": "length_model.intermediate_min",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 80
+    },
+    {
+     "source": "STRipy",
+     "value": 85
+    }
+   ],
+   "chosen": 80,
+   "reason": "contiguous bins"
+  }
+ ],
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "methylation"
+  ]
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 11,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 11,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 11,
+   "normal": true
+  }
+ },
+ "gaps": [
+  "11q deletion consequence not modelled (needs SV, not repeat)"
+ ],
+ "unverified": [
+  "PMID 38467784 composition data not read"
+ ]
+}

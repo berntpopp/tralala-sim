@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/berntpopp/tralala/schemas/locus-pack.schema.json",
+  "title": "tralala locus pack",
+  "description": "Everything locus-specific, as data. Coordinates are 0-based half-open. See .planning/design/locus-pack-schema.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "licence", "attribution", "identity", "chrom_class",
+               "count_convention", "unit_orientation", "builds", "units", "segments", "provenance"],
+  "properties": {
+    "schema": {"const": "tralala-locus-pack/1"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$", "description": "STRchive locus ID where one exists"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "licence": {"type": "string", "description": "SPDX expression for the pack data"},
+    "attribution": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "repeat_class": {"enum": ["pure_str", "interrupted_str", "motif_replacement", "vntr", "complex"]},
+    "identity": {
+      "type": "object",
+      "required": ["gene", "strand"],
+      "properties": {
+        "gene": {"type": "string"},
+        "hgnc_id": {"type": "string", "pattern": "^HGNC:\\d+$"},
+        "mane_select": {"type": ["string", "null"]},
+        "refseq_select": {"type": ["string", "null"]},
+        "strand": {"enum": ["+", "-"]},
+        "region_type": {"type": "string"}
+      }
+    },
+    "diseases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "inheritance", "association"],
+        "properties": {
+          "name": {"type": "string"},
+          "mondo": {"type": "string", "pattern": "^MONDO:\\d{7}$"},
+          "omim": {"type": "string", "pattern": "^\\d{6}$"},
+          "inheritance": {"enum": ["AD", "AR", "XD", "XR", "XL", "MT", "unknown"]},
+          "association": {"enum": ["mendelian", "risk", "modifier", "refuted", "disputed"]}
+        }
+      }
+    },
+    "chrom_class": {"enum": ["autosome", "X", "Y", "MT"], "description": "With sample sex this sets the copy number"},
+    "count_convention": {"type": "string", "description": "What one counted unit is, and which segments are counted"},
+    "unit_orientation": {"enum": ["reference", "gene"], "description": "Orientation of unit sequences; gene on a minus-strand locus means the engine reverse-complements"},
+    "builds": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[A-Za-z0-9_.-]+$"},
+      "additionalProperties": {"$ref": "#/$defs/build"}
+    },
+    "flank_bp": {"type": "integer", "minimum": 0, "description": "Default flank length taken from the reference FASTA; run config may override"},
+    "units": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/dna"}
+    },
+    "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/segment"}},
+    "allele_classes": {
+      "type": "array",
+      "description": "Allele-level states (motif replacement, insertion alleles). Each class overrides segments by id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "weight", "segments"],
+        "properties": {
+          "id": {"type": "string"},
+          "weight": {"type": "number", "minimum": 0},
+          "label": {"enum": ["benign", "pathogenic", "uncertain", "risk"]},
+          "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}}
+        }
+      }
+    },
+    "ranges": {
+      "type": "object",
+      "description": "Classification only (truth labels), never sampling",
+      "properties": {
+        "note": {"type": "string"},
+        "counted_segments": {"type": "array", "items": {"type": "string"}},
+        "zygosity_rule": {"enum": ["monoallelic", "biallelic"]},
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "min", "max"],
+            "properties": {
+              "label": {"enum": ["normal", "intermediate", "reduced_penetrance", "uncertain", "pathogenic", "risk", "contraction_pathogenic"]},
+              "min": {"type": "integer", "minimum": 0},
+              "max": {"type": ["integer", "null"], "minimum": 0},
+              "phenotype": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segment", "allowed_units", "edits", "kind", "strict"],
+        "properties": {
+          "segment": {"type": "string"},
+          "allowed_units": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "allowed_indices": {"type": "array", "items": {"type": "integer", "minimum": 1}, "description": "1-based unit indices where the variant may be placed (e.g. CEL proximal repeats)"},
+          "edits": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "del_len", "ins"],
+              "properties": {
+                "start": {"type": "integer", "minimum": 1, "description": "1-based position in the current unit; applied in order"},
+                "del_len": {"type": "integer", "minimum": 0},
+                "ins": {"type": "string", "pattern": "^[ACGT]*$"}
+              }
+            }
+          },
+          "net_len": {"type": "integer"},
+          "kind": {"enum": ["real", "synthetic"]},
+          "class": {"enum": ["pathogenic", "likely_pathogenic", "uncertain", "likely_benign", "benign"]},
+          "citation": {"type": ["string", "null"]},
+          "strict": {"type": "boolean", "description": "true: error when the target unit is not allowed (no silent retargeting)"}
+        }
+      }
+    },
+    "variant_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "segment", "class"],
+        "properties": {
+          "id": {"type": "string"},
+          "segment": {"type": "string"},
+          "net_len_mod3": {"type": "integer", "minimum": 0, "maximum": 2},
+          "allowed_indices": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+          "class": {"enum": ["pathogenic", "likely_pathogenic", "uncertain", "likely_benign", "benign"]}
+        }
+      }
+    },
+    "paralogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["build", "chrom", "start0", "end"],
+        "properties": {
+          "build": {"type": "string"}, "chrom": {"type": "string"},
+          "start0": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "assays": {
+      "type": "object",
+      "properties": {
+        "amplicon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "forward_primer", "reverse_primer"],
+            "properties": {
+              "name": {"type": "string"},
+              "forward_primer": {"$ref": "#/$defs/dna"},
+              "reverse_primer": {"$ref": "#/$defs/dna"},
+              "pcr_bias": {"type": "object", "properties": {"e_max": {"type": "number"}, "alpha": {"type": "number"}, "cycles": {"type": "integer"}}}
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "description": "Optional locus-specific plugins (assay simulation, protein consequence). Engine core never reads params.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["module", "params"],
+        "properties": {"module": {"type": "string", "pattern": "^[a-z0-9-]+/\\d+$"}, "params": {"type": "object"}}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "JSON pointer -> sources. Every present top-level data section must be covered (checked by tralala validate).",
+      "propertyNames": {"pattern": "^/"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "object", "required": ["source"], "properties": {"source": {"type": "string"}}}
+      }
+    }
+  },
+  "$defs": {
+    "dna": {"type": "string", "pattern": "^[ACGT]+$"},
+    "weights": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chrom", "start0", "end", "reference_allele"],
+      "properties": {
+        "chrom": {"type": "string"},
+        "start0": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "reference_allele": {
+          "type": "object",
+          "properties": {
+            "copies": {"type": ["number", "null"]},
+            "tiles_cleanly": {"type": "boolean"},
+            "normal": {"type": "boolean", "description": "false when the build's reference allele is not normal (e.g. HTT on CHM13)"},
+            "structure": {"type": "string"},
+            "note": {"type": "string"}
+          }
+        },
+        "patches": {
+          "type": "array",
+          "description": "Sequence replacing [start0,end) when the build lacks or truncates the locus (e.g. XYLT1 hg19/hg38)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start0", "end", "sequence", "reason"],
+            "properties": {
+              "start0": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0},
+              "sequence": {"type": "string", "pattern": "^[ACGT]*$"}, "reason": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "length": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"],
+         "properties": {"kind": {"const": "fixed"}, "value": {"type": "integer", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "min", "max"],
+         "properties": {"kind": {"const": "uniform"}, "min": {"type": "integer", "minimum": 0}, "max": {"type": "integer", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "mean", "sd", "min", "max"],
+         "properties": {"kind": {"const": "truncated_normal"}, "mean": {"type": "number"}, "sd": {"type": "number", "exclusiveMinimum": 0},
+                        "min": {"type": "integer", "minimum": 0}, "max": {"type": "integer", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "pmf"],
+         "properties": {"kind": {"const": "empirical"}, "pmf": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^\\d+$"},
+                        "additionalProperties": {"type": "number", "minimum": 0}}}}
+      ]
+    },
+    "segment": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["id", "kind", "sequence"],
+         "properties": {"id": {"type": "string"}, "kind": {"const": "fixed"}, "sequence": {"type": "string", "pattern": "^[ACGT]*$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "kind", "options"],
+         "properties": {"id": {"type": "string"}, "kind": {"const": "choice"},
+                        "options": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+                                    "required": ["sequence", "weight"], "properties": {"sequence": {"type": "string", "pattern": "^[ACGT]*$"},
+                                    "weight": {"type": "number", "exclusiveMinimum": 0}}}}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "kind", "chain", "length"],
+         "properties": {
+           "id": {"type": "string"}, "kind": {"const": "repeat"},
+           "chain": {"type": "object", "additionalProperties": false, "required": ["start", "transitions"],
+                     "properties": {
+                       "start": {"$ref": "#/$defs/weights"},
+                       "end_states": {"type": "array", "items": {"type": "string"}, "description": "Chain must end in one of these; sampling is conditioned on exact length"},
+                       "transitions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/weights"}}}},
+           "length": {"$ref": "#/$defs/length"}}}
+      ]
+    }
+  }
+}

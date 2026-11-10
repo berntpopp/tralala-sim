@@ -1,0 +1,495 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "FAME6_TNRC6A",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/FAME6_TNRC6A.md",
+ "coordinate_convention": {
+  "overlay": "0-based half-open",
+  "note": "All seed intervals verified by sequence; none changed."
+ },
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:11969",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:11969"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000395799",
+    "refseq": "NM_014494.4"
+   },
+   "provenance": [
+    {
+     "source": "Ensembl REST",
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript"
+    }
+   ]
+  },
+  {
+   "path": "identity.location_in_gene",
+   "action": "override",
+   "value": "Upstream of MANE Select (MANE starts chr16:24729651, ~116 kb 3'); inside intron 1/2 of non-coding ENST00000566108 (hg38 chr16:24610485-24640883)",
+   "reason": "STRchive 'Intron 1/23' does not hold for MANE NM_014494.4; only an Ensembl non-coding transcript spans the repeat (2026-11-10). A long 5' isoform with 24 exons may exist in RefSeq (unverified).",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "location_in_gene",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "Ensembl REST",
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript"
+    }
+   ]
+  },
+  {
+   "path": "identity.gene_strand",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "gene_strand",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "Ensembl REST",
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=24624759;end=24624853",
+     "note": "18 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=24613438;end=24613532",
+     "note": "18 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=24890366;end=24890430",
+     "note": "12 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": [
+    "TTTTA",
+    "TTTCA"
+   ],
+   "provenance": [
+    {
+     "source": "this work",
+     "note": "reference = gene orientation."
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    }
+   ]
+  },
+  {
+   "path": "motifs.grammar",
+   "action": "add",
+   "value": {
+    "orientation": "gene (5'->3' of transcript)",
+    "gene_strand": "+",
+    "classes": [
+     "ref: (TTTTA)18 hg38 / 12 T2T",
+     "benign: (TTTTA)40-120 in 9 healthy subjects, possibly longer in 2 (STRchive details, PMID:29507423)",
+     "pathogenic: (TTTTA)22 (TTTCA)exp~1100 (TTTTA)exp - THREE segments, TTTCA flanked on both sides (STRchive details, PMID:29507423)"
+    ],
+    "reference_orientation_note": "Plus-strand gene. Note the 3-segment form with a TTTTA prefix of only 22 units: the TTTCA insertion sits near the 5' end of the tract, not at the 3' end as in FAME3."
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    }
+   ]
+  },
+  {
+   "path": "motifs.transitions",
+   "action": "add",
+   "value": {
+    "states": [
+     "TTTTA",
+     "TTTCA"
+    ],
+    "probabilities": null,
+    "note": "unfitted; derive from published per-segment counts (gap). Pathogenic class = ordered segments, each a self-transitioning state; split/embedded forms need inter-state edges."
+   },
+   "provenance": [
+    {
+     "source": "this work",
+     "note": "(inferred)"
+    }
+   ]
+  },
+  {
+   "path": "motifs.reference_structure",
+   "action": "add",
+   "value": {
+    "reference_orientation": "A (TTTTA)18 TTT  [= (ATTTT)18 ATTT]; T2T: A (TTTTA)12 TTT",
+    "gene_orientation": "same (plus strand)",
+    "interruptions": "none (pure)",
+    "flanks": "Right flank `ACTTATTTATTTAGAGATAGAGTCTTGCTCTGTCGCCCAG` is Alu (reverse); (inferred) Alu-tail derivative. Seed locus_structure count 10 matches neither build (18 hg38, 12 T2T)."
+   },
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds, +/-40 bp)",
+     "note": "94 bp in hg19/hg38, 64 bp in T2T (6 units shorter)"
+    }
+   ]
+  },
+  {
+   "path": "motifs.locus_structure",
+   "action": "override",
+   "value": [
+    {
+     "count": 18,
+     "motif": "TTTTA",
+     "type": "internal_repeat",
+     "build": "hg38"
+    },
+    {
+     "count": null,
+     "motif": "TTTCA",
+     "type": "pathogenic_repeat"
+    }
+   ],
+   "reason": "Seed count 10 matches no build (hg38 18, T2T 12).",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "locus_structure",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg38 sequence",
+     "note": "(TTTTA)18; hs1 12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_rule",
+   "action": "add",
+   "value": {
+    "segment": "TTTCA",
+    "min_units": null,
+    "min_units_note": "unknown; ~1100 observed",
+    "requires": "TTTTA expanded on 3' side",
+    "inheritance": "AD"
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/TNRC6A"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/TNRC6A"
+    }
+   ]
+  },
+  {
+   "path": "length_model.unit_convention",
+   "action": "add",
+   "value": "Motif-gated (TTTCA presence); 1100 single-family point estimate as sampling centre.",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": "No ClinGen validity record",
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "TNRC6A",
+     "note": "ClinGen snapshot 2026-10-19"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": "Limited (Labcorp, PanelApp Australia) for MONDO:0054846",
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "TNRC6A",
+     "note": "GenCC release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.panelapp",
+   "action": "add",
+   "value": "PanelApp AU Mendeliome / Genetic Epilepsy red",
+   "provenance": [
+    {
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panels_for_genes",
+     "id": "TNRC6A"
+    }
+   ]
+  },
+  {
+   "path": "disease.hpo_summary",
+   "action": "add",
+   "value": "11 HPO annotations (OMIM:618074)",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hpo",
+     "tool": "hpo_get_phenotypes_for_gene",
+     "id": "TNRC6A",
+     "note": "HPO 2026-09-01"
+    }
+   ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "mondo",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "MONDO:0054846",
+     "note": "MONDO release 2026-10-06"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "id": "fame6_canonical",
+     "alleles": [
+      "(TTTTA)22(TTTCA)~1100(TTTTA)exp",
+      "ref"
+     ]
+    },
+    {
+     "id": "benign_tttta_exp",
+     "alleles": [
+      "(TTTTA)40-120",
+      "ref"
+     ]
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": [
+    {
+     "id": "rp_pcr",
+     "src": "PMID:29507423"
+    },
+    {
+     "id": "nanopore_wgs",
+     "src": "PMID:29507423"
+    },
+    {
+     "id": "long_read_cas9_panel",
+     "src": "PMID:41219789"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    }
+   ]
+  },
+  {
+   "path": "notes.callers",
+   "action": "add",
+   "value": [
+    {
+     "tool": "not specified",
+     "note": "not checked"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:29507423"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    }
+   ]
+  },
+  {
+   "path": "links.stripy_coordinates",
+   "action": "add",
+   "value": {
+    "hg38": "chr16:24613439-24613529",
+    "hg19": "chr16:24624760-24624850"
+   },
+   "provenance": [
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/TNRC6A"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "motifs.locus_structure",
+   "values": [
+    {
+     "source": "STRchive locus_structure",
+     "value": "TTTTA x10"
+    },
+    {
+     "source": "STRchive ref_copies",
+     "value": 18.8
+    },
+    {
+     "source": "UCSC hg38",
+     "value": 18
+    },
+    {
+     "source": "UCSC hs1",
+     "value": 12
+    }
+   ],
+   "chosen": 18,
+   "reason": "Sequence-verified hg38 count; T2T differs (12)."
+  }
+ ],
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "allele_class_level",
+   "ordered_segments (3: prefix TTTTA, TTTCA, suffix TTTTA)",
+   "build_specific_reference_length (T2T 12 vs hg38 18)"
+  ],
+  "note": "Three ordered segments, each a self-transitioning state; fits prefix/body/suffix grammar directly."
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 18,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=24624759;end=24624853"
+  },
+  "hg38": {
+   "copies": 18,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=24613438;end=24613532"
+  },
+  "t2t": {
+   "copies": 12,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=24890366;end=24890430"
+  }
+ },
+ "gaps": [
+  "Suffix TTTTA size",
+  "Lower pathogenic bound",
+  "Transcript context (which isoform has 24 exons)"
+ ],
+ "unverified": [
+  "STRchive 'Intron 1/23' transcript",
+  "ClinVar repeat variants: GeneFoundry clinvar_search_variants timed out / internal error (3 attempts, 2026-11-10); not checked"
+ ]
+}

@@ -1,0 +1,857 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.ajhg.2013.11.020",
+   "id": "pmid:24360810",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24360810",
+   "title": "A noncoding expansion in EIF4A3 causes Richieri-Costa-Pereira syndrome, a craniofacial disorder associated with limb defects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "",
+   "id": "gnomad:EIF4A3",
+   "link": "https://gnomad.broadinstitute.org/short-tandem-repeat/EIF4A3?dataset=gnomad_r4",
+   "title": "gnomAD",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1111/cge.13169",
+   "id": "pmid:29112243",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29112243",
+   "title": "Richieri-Costa-Pereira syndrome: Expanding its phenotypic and genotypic spectrum.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.omsc.2023.100340",
+   "id": "doi:10.1016/j.omsc.2023.100340",
+   "link": "https://doi.org/g8rxvs",
+   "title": "Treatment of the median mandibular cleft in Richieri-Costa-Pereira syndrome with a customized total mandibular prosthesis: A case report",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0009998",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0009998",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1002/ajmg.1320420511",
+   "id": "pmid:1632438",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/1632438",
+   "title": "Short stature, Robin sequence, cleft mandible, pre/postaxial hand anomalies, and clubfoot: a new autosomal recessive syndrome.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr17",
+   "convention": "0-based half-open",
+   "end": 78120938,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    }
+   ],
+   "start0": 78120808
+  },
+  "hg38": {
+   "chrom": "chr17",
+   "convention": "0-based half-open",
+   "end": 80147139,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    }
+   ],
+   "start0": 80147009
+  },
+  "t2t": {
+   "chrom": "chr17",
+   "convention": "0-based half-open",
+   "end": 81047534,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/RCPS_EIF4A3"
+    }
+   ],
+   "start0": 81047404
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": null,
+   "Curator": "Laurel Hiatt",
+   "Date": "06/02/2025",
+   "Description": "Richieri-Costa-Pereira syndrome (RCPS) is an autosomal recessive acrofacial dysostosis caused primarily by biallelic EIF4A3 5' UTR repeat expansions, most commonly 15-16 repeats compared with 3-12 repeats in controls, with additional pathogenic compound heterozygosity involving a 14-repeat allele and EIF4A3 missense variant. The locus-disease relationship is supported by affected families/probands with biallelic EIF4A3 variants, linkage and segregation at 17q25.3, reduced EIF4A3 expression and neural crest/osteochondrogenic defects in patient-derived cells, and zebrafish and mouse models of EIF4A3 deficiency that reproduce craniofacial developmental abnormalities relevant to RCPS.",
+   "Disease_ID": "RCPS",
+   "Gene": "EIF4A3",
+   "Inheritance": "AR",
+   "Locus_ID": "RCPS_EIF4A3",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 0,
+    "Functional Alteration": 2,
+    "Models": 4,
+    "Rescue": 0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:28334780",
+     "Evidence detail": "RCPS patient-derived iPSCs were differentiated into iNCCs and nMSCs; RCPS iNCCs showed reduced EIF4A3 mRNA/protein and decreased wound-healing migration, while nMSCs showed altered chondrogenic markers and premature osteogenic differentiation.",
+     "Evidence type": "Patient cells",
+     "Score": 2,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-06-15"
+     ]
+    },
+    {
+     "Citation": "pmid:28334780",
+     "Evidence detail": "Gene-level, not repeat-allele-specific: conditional Eif4a3 haploinsufficient mouse models, including NCC-specific Wnt1-Cre;Eif4a3lx/+ embryos, showed RCPS-relevant craniofacial defects including impaired mandibular development, micrognathia, reduced Meckel's cartilage, premature clavicle ossification, and mandibular hypoplasia.",
+     "Evidence type": "Non-human model organism",
+     "Score": 3,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2017-06-15"
+     ]
+    },
+    {
+     "Citation": "pmid:24360810",
+     "Evidence detail": "Gene-level, not repeat-allele-specific: zebrafish eif4a3 morpholino knockdown caused craniofacial cartilage and bone underdevelopment, lower-jaw clefting, and underdeveloped pharyngeal arches; most abnormalities were rescued by eif4a3-EGFP mRNA.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-01-02"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:29112243",
+     "Evidence detail": "Seven affected individuals from six families had RCPS clinical features and biallelic EIF4A3 variants involving 14-, 15-, or 16-repeat 5' UTR expansion alleles and/or c.809A>G in trans; the cohort included mild and severe presentations and expanded the phenotypic/genotypic spectrum.",
+     "Evidence type": "Probands",
+     "Score": 6,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2018-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:24360810",
+     "Evidence detail": "Linkage and segregation in 20 affected individuals from 17 families refined the RCPS locus to 17q25.3 and showed significant linkage at rs2289534 (maximum LOD 9.533); expanded EIF4A3 5' UTR alleles segregated with autosomal-recessive disease in tested families.",
+     "Evidence type": "Segregation",
+     "Score": 3,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-01-02"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 4.24,
+   "references": [
+    "pmid:29112243",
+    "pmid:24360810",
+    "pmid:28334780"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 9
+   },
+   "total_score": 15
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "0 (birth)"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "Richieri-Costa-Pereira syndrome"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "Richieri Costa-Pereira syndrome is characterized by short stature, Robin sequence, cleft mandible, pre/postaxial hand anomalies (including hypoplastic thumbs), and clubfoot. It has been described in 14 Brazilian families and in one unrelated French patient. Prominent low set ears and a highly arched palate were also observed. Transmission is autosomal recessive [@mondo:0009998]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "RCPS"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "4718"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "HP:0000160 Narrow mouth",
+    "HP:0000175 Cleft palate",
+    "HP:0000193 Bifid uvula",
+    "HP:0000201 Pierre-Robin sequence",
+    "HP:0000218 High palate",
+    "HP:0000308 Microretrognathia",
+    "HP:0000347 Micrognathia",
+    "HP:0000369 Low-set ears",
+    "HP:0000377 Abnormal pinna morphology",
+    "HP:0000411 Protruding ear",
+    "HP:0000448 Prominent nose",
+    "HP:0000690 Agenesis of maxillary lateral incisor",
+    "HP:0000750 Delayed speech and language development",
+    "HP:0001245 Small thenar eminence",
+    "HP:0001263 Global developmental delay",
+    "HP:0001328 Specific learning disability",
+    "HP:0001608 Abnormality of the voice",
+    "HP:0001609 Hoarse voice",
+    "HP:0001762 Talipes equinovarus",
+    "HP:0002643 Neonatal respiratory distress",
+    "HP:0002827 Hip dislocation",
+    "HP:0002984 Hypoplasia of the radius",
+    "HP:0003038 Fibular hypoplasia",
+    "HP:0004209 Clinodactyly of the 5th finger",
+    "HP:0004322 Short stature",
+    "HP:0004987 Mesomelic leg shortening",
+    "HP:0005011 Mesomelic arm shortening",
+    "HP:0005736 Short tibia",
+    "HP:0005867 4-5 metacarpal synostosis",
+    "HP:0006355 Agenesis of mandibular central incisor",
+    "HP:0006536 Airway obstruction",
+    "HP:0008744 Abnormal aryepiglottic fold morphology",
+    "HP:0008753 Aplasia of the epiglottis",
+    "HP:0008807 Acetabular dysplasia",
+    "HP:0008872 Feeding difficulties in infancy",
+    "HP:0009094 Cleft lower alveolar ridge",
+    "HP:0009237 Short 5th finger",
+    "HP:0009486 Radial deviation of the hand",
+    "HP:0009601 Aplasia/Hypoplasia of the thumb",
+    "HP:0009623 Proximal placement of thumb",
+    "HP:0009778 Short thumb",
+    "HP:0009803 Short phalanx of finger",
+    "HP:0010049 Short metacarpal",
+    "HP:0010109 Short hallux",
+    "HP:0010487 Small hypothenar eminence",
+    "HP:0010565 Aplasia/Hypoplasia of the Epiglottis",
+    "HP:0010752 Cleft mandible",
+    "HP:0011051 Agenesis of premolar",
+    "HP:0011968 Feeding difficulties",
+    "HP:0012789 Hypoplasia of the calcaneus",
+    "HP:0030043 Hip subluxation",
+    "HP:0100499 Tibial deviation of toes",
+    "HP:0200154 Agenesis of mandibular lateral incisor"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "RBN014"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "LoF from a hypomorphic allele [@pmid:24360810]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "336581"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "0009998"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "268305"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "3102"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "49 cases as of Nov 2023 [@doi:10.1016/j.omsc.2023.100340]. Found in Brazilian families and one unrelated French patient [@mondo:0009998]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 0.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 0.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "EIF4A3"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "RCPS_EIF4A3"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "5' UTR"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "608546"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "2014 [@pmid:24360810]; syndrome described in 1992 [@pmid:1632438]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 12
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 1
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 13
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 13
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 16
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 14
+  }
+ },
+ "links": {
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "EIF4A3"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "pmid:24360810",
+    "genereviews:NBK535148",
+    "gnomad:EIF4A3",
+    "pmid:29112243",
+    "doi:10.1016/j.omsc.2023.100340",
+    "mondo:0009998",
+    "pmid:1632438"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "TR148462"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": 20
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "ACAGCGAGGTCGGCAGCGGC"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "GCCGCTGCCGACCTCGCTGT"
+   ]
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": [
+    "CCTCGCTGTGCCGCTGCCGA"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "Complex repeat of 18-20 nucleotides expands to cause disease: disease is found in individuals with 14-16 repeats [@pmid:24360810], while controls have typically 3-12 repeats with as low as 1 repeat [@genereviews:NBK535148; @gnomad:EIF4A3]. Significance of intermediate alleles is unknown [@pmid:29112243]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/RCPS_EIF4A3"
+   },
+   "value": "Short-read sequencing and exome sequencing do not reliably detect this expansion. Targeted 5' UTR PCR with Sanger sequencing is the common detection methodology [@pmid:29112243; @pmid:24360810]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "RCPS_EIF4A3",
+ "unmapped": {}
+}

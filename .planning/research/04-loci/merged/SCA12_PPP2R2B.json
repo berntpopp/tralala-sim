@@ -1,0 +1,1505 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "id": "omim:604326",
+   "link": "https://omim.org/entry/604326"
+  },
+  {
+   "doi": "10.1007/s12311-026-02015-0",
+   "id": "pmid:42105155",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42105155",
+   "title": "Abnormal Amyloidogenesis Identified in Plasma of Patients with Spinocerebellar Ataxia Type 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-023-01620-7",
+   "id": "pmid:37906407",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37906407",
+   "title": "The Frequency of Intermediate Alleles in Patients with Cerebellar Phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11198281",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11198281",
+   "title": "SCA12 is a rare locus for autosomal dominant cerebellar ataxia: a study of an Indian family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2021.10.023",
+   "id": "pmid:34711523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34711523",
+   "title": "Spinocerebellar ataxias in Asia: Prevalence, phenotypes and management.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/70493",
+   "id": "pmid:10581021",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10581021",
+   "title": "Expansion of a novel CAG trinucleotide repeat in the 5' region of PPP2R2B is associated with SCA12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0011439",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011439",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1093/clinchem/hvac011",
+   "id": "pmid:35262663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35262663",
+   "title": "Single-Tube Screen for Rapid Detection of Repeat Expansions in Seven Common Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcag092",
+   "id": "pmid:42038259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42038259",
+   "title": "Detection of short tandem repeat expansions on a targeted neurological gene panel using STRipy improves the diagnostic rate for ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200360",
+   "id": "pmid:41788301",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41788301",
+   "title": "Precision Diagnosis of Wilson Disease Using a MultiGene Panel: Insights From a Prospective Cohort Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2026.108228",
+   "id": "pmid:41691974",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41691974",
+   "title": "Mitochondrial quality control gene expression in peripheral blood mononuclear cells of SCA12 patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddae166",
+   "id": "pmid:39565297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39565297",
+   "title": "De novo missense variants in the PP2A regulatory subunit PPP2R2B in a neurodevelopmental syndrome: potential links to mitochondrial dynamics and spinocerebellar ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2024.1464149",
+   "id": "pmid:39469072",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39469072",
+   "title": "Non-motor symptoms in patients with Spinocerebellar ataxia type 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.29839",
+   "id": "pmid:38798069",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38798069",
+   "title": "Role of B\u03b21 overexpression in the pathogenesis of SCA12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.isci.2024.109768",
+   "id": "pmid:38711441",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38711441",
+   "title": "Molecular clues unveiling spinocerebellar ataxia type-12 pathogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-023-09023-x",
+   "id": "pmid:38227102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38227102",
+   "title": "Early-onset familial essential tremor is associated with nucleotide expansions of spinocerebellar ataxia in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200050",
+   "id": "pmid:38058854",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38058854",
+   "title": "Copy Number Variant Analysis of Spinocerebellar Ataxia Genes in a Cohort of Dutch Patients With Cerebellar Ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5334/tohm.686",
+   "id": "pmid:35531119",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35531119",
+   "title": "Clinical, Radiological, and Genetic Profile of Spinocerebellar Ataxia 12: A Hospital-Based Cohort Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10286-020-00759-1",
+   "id": "pmid:33502644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33502644",
+   "title": "Frequency of spinocerebellar ataxia mutations in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jhd-200398",
+   "id": "pmid:32675418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32675418",
+   "title": "Investigations of Huntington's Disease and Huntington's Disease-Like Syndromes in Indian Choreatic Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10815-020-01718-5",
+   "id": "pmid:32124191",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32124191",
+   "title": "Live births following preimplantation genetic testing for dynamic mutation diseases by karyomapping: a report of three cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2018.08.008",
+   "id": "pmid:30130680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30130680",
+   "title": "Generation of three spinocerebellar ataxia type-12 patients derived induced pluripotent stem cell lines (IGIBi002-A, IGIBi003-A and IGIBi004-A).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7916/d8gm8krh",
+   "id": "pmid:29057148",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29057148",
+   "title": "Postural Tremor and Ataxia Progression in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/aww269",
+   "id": "pmid:27864267",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27864267",
+   "title": "Clinical behaviour of spinocerebellar ataxia type 12 and intermediate length abnormal CAG repeats in PPP2R2B.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.26348",
+   "id": "pmid:26340331",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26340331",
+   "title": "Neuropathology and Cellular Pathogenesis of Spinocerebellar Ataxia Type 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.01.006",
+   "id": "pmid:25634432",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25634432",
+   "title": "Identification of 46 CAG repeats within PPP2R2B as probably the\u00a0shortest pathogenic allele for SCA12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2014.12.045",
+   "id": "pmid:25586539",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25586539",
+   "title": "Unusual cerebral white matter change in a Chinese family with Spinocerebellar ataxia type 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.12659/msm.891104",
+   "id": "pmid:25274186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25274186",
+   "title": "Diffusion tensor imaging of spinocerebellar ataxia type 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.09.024",
+   "id": "pmid:24269018",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24269018",
+   "title": "Evaluating noncoding nucleotide repeat expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2010.10.055",
+   "id": "pmid:21029765",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21029765",
+   "title": "Association between CAG repeat length in the PPP2R2B gene and Alzheimer disease in the Japanese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneurol.2010.231",
+   "id": "pmid:20937954",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20937954",
+   "title": "Mapping of autosomal dominant cerebellar ataxia without the pathogenic PPP2R2B mutation to the locus for spinocerebellar ataxia 12.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-010-0843-2",
+   "id": "pmid:20533062",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20533062",
+   "title": "The CAG repeat in SCA12 functions as a cis element to up-regulate PPP2R2B expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m800989200",
+   "id": "pmid:18940801",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18940801",
+   "title": "The spinocerebellar ataxia 12 gene product and protein phosphatase 2A regulatory subunit Bbeta2 antagonizes neuronal survival by promoting mitochondrial fission.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30785",
+   "id": "pmid:18484086",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18484086",
+   "title": "PPP2R2B CAG repeat length in the Han Chinese in Taiwan: Association analyses in neurological and psychiatric disorders and potential functional implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.schres.2005.06.018",
+   "id": "pmid:16054804",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16054804",
+   "title": "Expanded trinucleotide repeats in the TBP/SCA17 gene mapped to chromosome 6q27 are associated with schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.56.3.299",
+   "id": "pmid:11171892",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11171892",
+   "title": "SCA-12: Tremor with cerebellar and cortical atrophy is associated with a CAG repeat expansion.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 40,
+   "path": "length_model.intermediate_min",
+   "reason": "STRchive cites PMID:37906407; 33-39 left unclassified by STRchive",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 40
+    },
+    {
+     "source": "STRipy",
+     "value": 33
+    }
+   ]
+  },
+  {
+   "chosen": 51,
+   "path": "length_model.pathogenic_min",
+   "reason": "two curated catalogues agree; >=43 is an Indian-cohort statement",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 51
+    },
+    {
+     "source": "STRipy",
+     "value": 51
+    },
+    {
+     "source": "Ahmad 2026 PMID:42551077 (PubTator snippet)",
+     "value": 43
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)10 = gene (CAG)10",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr5;start=146258291;end=146258321"
+    },
+    {
+     "note": "hg19 146258291-146258321",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/PPP2R2B"
+    }
+   ],
+   "reason": "Seed interval includes 1 partial-unit base at each end (G...C); unit-aligned (CTG)10. Matches STRipy.",
+   "replaces": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 146258322,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     }
+    ],
+    "start0": 146258290
+   },
+   "value": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 146258321,
+    "length_bp": 30,
+    "start0": 146258291
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)10 = gene (CAG)10",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr5;start=146878728;end=146878758"
+    },
+    {
+     "note": "hg38 146878728-146878758",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/PPP2R2B"
+    }
+   ],
+   "reason": "Seed interval includes 1 partial-unit base at each end; unit-aligned (CTG)10. Matches STRipy.",
+   "replaces": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 146878759,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     }
+    ],
+    "start0": 146878727
+   },
+   "value": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 146878758,
+    "length_bp": 30,
+    "start0": 146878728
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)15 = gene (CAG)15",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr5;start=147414734;end=147414779"
+    }
+   ],
+   "reason": "Same 1-bp trim at each end as hg19/hg38.",
+   "replaces": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 147414780,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+     }
+    ],
+    "start0": 147414733
+   },
+   "value": {
+    "chrom": "chr5",
+    "convention": "0-based half-open",
+    "end": 147414779,
+    "length_bp": 45,
+    "start0": 147414734
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/11/2025",
+   "Description": "Spinocerebellar ataxia 12 (SCA12) is an autosomal dominant repeat expansion disorder associated with a CAG repeat expansion in the 5\u2032 region/promoter of PPP2R2B. Reported families support segregation of expanded alleles with an adult-onset phenotype that often begins with coarse action tremor of the hands/head and later develops cerebellar ataxia; incomplete/age-dependent penetrance has been reported. The locus is rare globally but enriched in a northern Indian founder population. PPP2R2B encodes the brain-enriched PP2A-PR55\u03b2 regulatory subunit; the pathogenic mechanism is still incompletely established, with proposed regulatory effects and possible gain-of-function/RAN-translation mechanisms.",
+   "Disease_ID": "SCA12",
+   "Gene": "PPP2R2B",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA12_PPP2R2B",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.0,
+    "Function": 1.5,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:10581021",
+     "Evidence detail": "Gene-level evidence: PPP2R2B encodes brain-specific PP2A-PR55\u03b2, a regulatory subunit of protein phosphatase PP2A; PP2A is implicated in cell-cycle progression, tau phosphorylation, and apoptosis. Not SCA12-repeat-specific functional proof.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:10581021",
+     "Evidence detail": "Gene-level evidence: PR55\u03b2/PPP2R2B is described as a regulatory subunit of the trimeric PP2A holoenzyme. This supports pathway context but is not a direct SCA12 repeat-expansion protein-interaction assay.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-12-01"
+     ]
+    },
+    {
+     "Citation": "pmid:10581021",
+     "Evidence detail": "Locus-specific regulatory context: the SCA12 CAG repeat lies in the 5\u2032 region/putative 5\u2032 UTR near PPP2R2B transcription-start and promoter elements; patient lymphoblastoid cells had no detectable PPP2R2B RNA or protein, so direct regulatory impact was not demonstrated in disease-relevant tissue.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-12-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:34711523",
+     "Evidence detail": "SCA12 is described as relatively frequent in a northern Indian endogamous community due to a founder effect, caused by PPP2R2B repeat expansion, rare outside India, and characterized initially by coarse action tremor with later cerebellar signs.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-11-01"
+     ]
+    },
+    {
+     "Citation": "pmid:38467784",
+     "Evidence detail": "PPP2R2B SCA12 is listed as an autosomal dominant promoter CAG repeat expansion disorder with proposed gain-of-function/polyalanine and RAN-translation mechanisms; this is locus-specific but not primary allele-size correlation data.",
+     "Evidence type": "Allele",
+     "Score": 1.0,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-07-01"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 24.58,
+   "references": [
+    "pmid:34711523",
+    "pmid:38467784",
+    "pmid:10581021"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.5,
+    "Genetic Evidence": 7.0
+   },
+   "total_score": 8.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Typical: 26-50; Range: 8-62 [@omim:604326; @pmid:42105155]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 62.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 8.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "PPP2R2B",
+     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": {
+    "status": "no ClinGen gene-disease validity assertion"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Spinocerebellar ataxia type 12"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Spinocerebellar ataxia type 12 (SCA12) is a very rare subtype of type I autosomal dominant cerebellar ataxia (ADCA type I). It is characterized by the presence of action tremor associated with relatively mild cerebellar ataxia. Associated pyramidal and extrapyramidal signs and dementia have been reported [@mondo:0011439]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "SCA12"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "10476"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "GenCC release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "MONDO:0011439": {
+     "classification": "Strong (Labcorp); Moderate (Ambry); Supportive (Orphanet)",
+     "moi": "Autosomal dominant"
+    }
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "HP:0000317 Facial myokymia",
+    "HP:0000496 Abnormality of eye movement",
+    "HP:0000708 Atypical behavior",
+    "HP:0000716 Depression",
+    "HP:0000726 Dementia",
+    "HP:0000739 Anxiety",
+    "HP:0000746 Delusion",
+    "HP:0001251 Ataxia",
+    "HP:0001260 Dysarthria",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001288 Gait disturbance",
+    "HP:0001300 Parkinsonism",
+    "HP:0001310 Dysmetria",
+    "HP:0001317 Abnormal cerebellum morphology",
+    "HP:0001347 Hyperreflexia",
+    "HP:0002059 Cerebral atrophy",
+    "HP:0002067 Bradykinesia",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002075 Dysdiadochokinesis",
+    "HP:0002080 Intention tremor",
+    "HP:0002120 Cerebral cortical atrophy",
+    "HP:0002174 Postural tremor",
+    "HP:0002317 Unsteady gait",
+    "HP:0002345 Action tremor",
+    "HP:0002346 Head tremor",
+    "HP:0002375 Hypokinesia",
+    "HP:0002406 Limb dysmetria",
+    "HP:0002530 Axial dystonia",
+    "HP:0007010 Poor fine motor coordination",
+    "HP:0007141 Sensorimotor neuropathy",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0030188 Tremor by anatomical site",
+    "HP:0100543 Cognitive impairment"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "SPN293"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Polyalanine gain of function associated with RAN translation [@pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "347653"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "0011439"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "604326"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "98762"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Frequent in India; rare in other populations [@pmid:34711523]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 50.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 26.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "VCV003056407",
+     "note": "esummary",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)"
+    },
+    {
+     "id": "VCV003910485",
+     "note": "esummary",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Benign",
+     "id": "VCV003056407",
+     "name": "NM_181674.3(PPP2R2B):c.75-562AGC[9]"
+    },
+    {
+     "classification": "Benign",
+     "id": "VCV003910485",
+     "name": "NM_181674.3(PPP2R2B):c.75-562AGC[14]"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "GeneReviews SCA12 chapter (NBK1202) is retired and absent from the GeneFoundry corpus",
+  "Interruption content of expanded alleles unknown; location 5' UTR vs intron is transcript-dependent (ClinVar uses NM_181674.3 c.75-562)"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "PPP2R2B"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:9305",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:9305"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "SCA12_PPP2R2B"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "5' UTR"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:9305",
+     "note": "mane_select",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references (call_tool)"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000394411.9",
+    "refseq": "NM_181675.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "604325"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "1999 [@pmid:10581021]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:37906407",
+     "source": "PubMed"
+    },
+    {
+     "note": "normal 6-32",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/PPP2R2B"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 32
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 6
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 49
+  },
+  "intermediate_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 40
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 78
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "PMID:37906407",
+     "source": "PubMed"
+    },
+    {
+     "note": "pathogenic >=51",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/PPP2R2B"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 51
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "pmid:42038259",
+    "pmid:41788301",
+    "pmid:41762523",
+    "pmid:41691974",
+    "pmid:41074692",
+    "pmid:40488180",
+    "pmid:39565297",
+    "pmid:39469072",
+    "pmid:38961870",
+    "pmid:38798069",
+    "pmid:38711441",
+    "pmid:38227102",
+    "pmid:38058854",
+    "pmid:35531119",
+    "pmid:33502644",
+    "pmid:32675418",
+    "pmid:32124191",
+    "pmid:30130680",
+    "pmid:29057148",
+    "pmid:27864267",
+    "pmid:26340331",
+    "pmid:26077168",
+    "pmid:25634432",
+    "pmid:25586539",
+    "pmid:25274186",
+    "pmid:24269018",
+    "pmid:21029765",
+    "pmid:20937954",
+    "pmid:20533062",
+    "pmid:18940801",
+    "pmid:18484086",
+    "pmid:17961920",
+    "pmid:16054804",
+    "pmid:11171892"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "PPP2R2B"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "omim:604326",
+    "pmid:42105155",
+    "pmid:38467784",
+    "pmid:37906407",
+    "pmid:11198281",
+    "pmid:34711523",
+    "pmid:10581021",
+    "mondo:0011439",
+    "pmid:35262663"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "PPP2R2B"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "TR59714"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "Expansion_SCA12/PPP2R2B"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "985593",
+    "6072892"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "gene_strand_minus (report CAG)"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": 10.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "note": "gene orientation; pure in reference",
+     "source": "UCSC sequence (all builds)"
+    }
+   ],
+   "value": [
+    "CAG"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "flanking PCR fragment analysis",
+    "RP-PCR",
+    "Southern blot (large)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "note": "generic STR callers (inferred)",
+     "source": "inferred"
+    }
+   ],
+   "value": [
+    "ExpansionHunter",
+    "TRGT",
+    "LongTR"
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "Benign range is 6-32 repeats, intermediate range 40-49, and pathogenic range is 51-78 [@pmid:37906407]; intermediate alleles are associated with reduced penetrance [@pmid:11198281]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": "RP-PCR generally detects expansions, while PCR fragment analysis approximates allele size. Large expansions may require Southern blot confirmation [@pmid:35262663; @pmid:10581021]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+   },
+   "value": [
+    "length_affects_penetrance"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 10,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 10,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 15,
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "SCA12_PPP2R2B",
+ "unmapped": {},
+ "unverified": [
+  "Primary ranges (Holmes 1999 PMID:10581021) not read",
+  "seed links.genereviews NBK535148 is the generic GeneReviews repeat-disorder table, not an SCA12 chapter"
+ ]
+}

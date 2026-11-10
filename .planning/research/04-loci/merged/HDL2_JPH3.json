@@ -1,0 +1,1630 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1529",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1529/",
+   "title": "Huntington Disease-Like 2",
+   "type": "chapter"
+  },
+  {
+   "doi": "",
+   "id": "orphanet:98934",
+   "link": "https://www.orpha.net/en/disease/detail/98934",
+   "title": "V\u00e9rification de la connexion...",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.arcmed.2025.103208",
+   "id": "pmid:40187026",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40187026",
+   "title": "West-Central African Ancestry of the Repeat-Expansion Founder Mutation on the JPH3 Gene in Mexican Patients With Huntington's Disease-Like 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng760",
+   "id": "pmid:11694876",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11694876",
+   "title": "A repeat expansion in the gene encoding junctophilin-3 is associated with Huntington disease-like 2.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0011671",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0011671",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1038/s41525-026-00567-y",
+   "id": "pmid:41957010",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41957010",
+   "title": "Unraveling the genetic architecture of non-Huntington chorea: a biobank-scale study of rare variants and repeat expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.70379",
+   "id": "pmid:41074680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074680",
+   "title": "Huntington's Disease and Huntington's Disease-like 2 (HDL2) in Martinique.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2025.108023",
+   "id": "pmid:40914005",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40914005",
+   "title": "Huntington's disease-like 2 patients' profile in a Brazilian cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1101/2024.06.21.600119",
+   "id": "pmid:38948793",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38948793",
+   "title": "NMR structures of small molecules bound to a model of an RNA CUG repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.14052",
+   "id": "pmid:38725192",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38725192",
+   "title": "Atypical Presentations of Huntington Disease-like 2 in South African Individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5334/tohm.859",
+   "id": "pmid:38617831",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38617831",
+   "title": "The First Case of Huntington's Disease like 2 in Mali, West Africa.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2023.120707",
+   "id": "pmid:37379724",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37379724",
+   "title": "Genetic screening for Huntington disease phenocopies in Sweden: A tertiary center case series focused on short tandem repeat (STR) disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/000526260",
+   "id": "pmid:35926480",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35926480",
+   "title": "Clinical and Molecular Findings of Intermediate Allele Carriers in the HTT Gene from the Mexican Mestizo Population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41431-021-00866-1",
+   "id": "pmid:33824468",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33824468",
+   "title": "Allelic and phenotypic heterogeneity in Junctophillin-3 related neurodevelopmental and movement disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jhd-200422",
+   "id": "pmid:33044188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33044188",
+   "title": "The Neuropsychiatry of Huntington Disease-Like 2: A Comparison with Huntington's Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/jhd-200398",
+   "id": "pmid:32675418",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32675418",
+   "title": "Investigations of Huntington's Disease and Huntington's Disease-Like Syndromes in Indian Choreatic Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2020.01.008",
+   "id": "pmid:32028232",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32028232",
+   "title": "Huntington disease like 2 (HDL-2) with parkinsonism and abnormal DAT-SPECT - A novel observation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nicl.2019.101666",
+   "id": "pmid:30682531",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30682531",
+   "title": "Emerging differences between Huntington's disease-like 2 and Huntington's disease: A comparison using MRI brain volumetry.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.25409",
+   "id": "pmid:30615214",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30615214",
+   "title": "Large normal alleles of ATXN2 decrease age at onset in transthyretin familial amyloid polyneuropathy Val30Met patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2018.04.031",
+   "id": "pmid:29801887",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29801887",
+   "title": "A study of Huntington disease-like syndromes in black South African patients reveals a single SCA2 mutation and a unique distribution of normal alleles across five repeat loci.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1242/dmm.029082",
+   "id": "pmid:29208631",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29208631",
+   "title": "The",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jocn.2017.10.025",
+   "id": "pmid:29066237",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29066237",
+   "title": "Huntington's disease-like 2 with an expansion mutation of the Junctophilin-3 gene; first reported case from Botswana.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/jamaneurol.2016.2215",
+   "id": "pmid:27400454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27400454",
+   "title": "Expanding the Spectrum of Genes Involved in Huntington Disease Using a Combined Clinical and Genetic Approach.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddw166",
+   "id": "pmid:27288455",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27288455",
+   "title": "A Drosophila model of Huntington disease-like 2 exhibits nuclear toxicity and distinct pathogenic mechanisms from Huntington disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.32332",
+   "id": "pmid:26079385",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26079385",
+   "title": "Junctophilin 3 (JPH3) expansion mutations causing Huntington disease like 2 (HDL2) are common in South African patients with African ancestry and a Huntington disease phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neurobiolaging.2013.09.024",
+   "id": "pmid:24269018",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24269018",
+   "title": "Evaluating noncoding nucleotide repeat expansions in amyotrophic lateral sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10048-012-0318-9",
+   "id": "pmid:22447335",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22447335",
+   "title": "JPH3 repeat expansions cause a progressive akinetic-rigid syndrome with severe dementia and putaminal rim in a five-generation African-American family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.22598",
+   "id": "pmid:22367996",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22367996",
+   "title": "Loss of junctophilin-3 contributes to Huntington disease-like 2 pathogenesis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6430-9",
+   "id": "pmid:22297462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22297462",
+   "title": "Genetic screening of Greek patients with Huntington\u2019s disease phenocopies identifies an SCA8 expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neuron.2011.03.021",
+   "id": "pmid:21555070",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21555070",
+   "title": "An antisense CAG repeat transcript at JPH3 locus mediates expanded polyglutamine protein toxicity in Huntington's disease-like 2 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.21417",
+   "id": "pmid:17516481",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17516481",
+   "title": "Huntington's disease like-2 neuropathology.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10038-006-0001-9",
+   "id": "pmid:16858508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16858508",
+   "title": "Exclusion of mutations in the PRNP, JPH3, TBP, ATN1, CREBBP, POU3F2 and FTL genes as a cause of disease in Portuguese patients with a Huntington-like phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/00207450590519571",
+   "id": "pmid:15764008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15764008",
+   "title": "Yugoslav HD phenocopies analyzed on the presence of mutations in PrP, ferritin, and Jp-3 genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.20248",
+   "id": "pmid:15468075",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15468075",
+   "title": "Huntington's Disease-like 2 (HDL2) in North America and Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/01.wnl.0000085866.68470.6d",
+   "id": "pmid:14557581",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14557581",
+   "title": "Huntington's disease--like 2 can present as chorea-acanthocytosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg155",
+   "id": "pmid:12805114",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12805114",
+   "title": "Huntington's disease-like phenotype due to trinucleotide repeat expansions in the TBP and JPH3 genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/bbrc.2002.6649",
+   "id": "pmid:11906164",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11906164",
+   "title": "Motor discoordination in mutant mice lacking junctophilin type 3.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": "exon 2A of alternative transcripts (JPH3-202 ENST00000301008, JPH3-206 ENST00001124505)",
+   "path": "identity.location_in_gene",
+   "reason": "protein consequence cannot be taken from MANE",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": "Coding Exon 2"
+    },
+    {
+     "source": "Ensembl MANE ENST00000284262",
+     "value": "no MANE exon overlaps the repeat (intronic for MANE)"
+    },
+    {
+     "source": "GeneReviews",
+     "value": "exon 2A, absent from primary transcript; may encode polyA/polyL or be 3' UTR"
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CTG)14",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=87637893;end=87637935"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +5 on every build: STRchive starts at G CTG C, one CTG and a lone C before the pure (CTG)n; end exact",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 87637935,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     }
+    ],
+    "start0": 87637888
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 87637935,
+    "length_bp": 42,
+    "start0": 87637893
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CTG)14",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=87604287;end=87604329"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +5 on every build: STRchive starts at G CTG C, one CTG and a lone C before the pure (CTG)n; end exact",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 87604329,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     }
+    ],
+    "start0": 87604282
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 87604329,
+    "length_bp": 42,
+    "start0": 87604287
+   }
+  },
+  "t2t": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "gene orientation: (CTG)16",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=93675728;end=93675776"
+    }
+   ],
+   "reason": "Codon-aligned counted tract; STRchive boundary differs: start +5 on every build: STRchive starts at G CTG C, one CTG and a lone C before the pure (CTG)n; end exact",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 93675776,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/HDL2_JPH3"
+     }
+    ],
+    "start0": 93675723
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 93675776,
+    "length_bp": 48,
+    "start0": 93675728
+   }
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Harriet Dashnow",
+   "Curator": "Laurel Hiatt",
+   "Date": "06/04/2025",
+   "Description": "HDL2 is an autosomal dominant Huntington disease phenocopy caused by a CAG/CTG repeat expansion in alternatively spliced exon 2A of JPH3. Human evidence includes published genetically confirmed HDL2 cases, an inverse relationship between repeat length and age at onset, and shared African-origin founder haplotypes in multiple populations. Experimental evidence includes BAC-HDL2 mouse models with motor and neurodegenerative phenotypes, CUG RNA foci and polyQ nuclear inclusions, gene-level Drosophila junctophilin models modifying neuronal/polyQ phenotypes, and localization of the repeat to alternatively spliced JPH3 exon 2A.",
+   "Disease_ID": "HDL2",
+   "Gene": "JPH3",
+   "Inheritance": "AD",
+   "Locus_ID": "HDL2_JPH3",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 3,
+    "Function": 2,
+    "Functional Alteration": 0,
+    "Models": 4,
+    "Rescue": 0,
+    "Singular Evidence": 6,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:21555070",
+     "Evidence detail": "BAC-HDL2 mice carrying expanded CTG/CAG repeats in JPH3 exon 2A showed age-dependent motor deficits, forebrain/cortical atrophy, CUG RNA foci, ubiquitin/polyQ nuclear inclusions and antisense HDL2-CAG/polyQ pathogenesis.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2011-05-12"
+     ]
+    },
+    {
+     "Citation": "pmid:29208631",
+     "Evidence detail": "Gene-level, not HDL2 repeat-locus-specific: altered Drosophila junctophilin (jp) expression caused muscular, cardiac and neuronal phenotypes and modified Htt-Ex1-pQ93/SCA3-Q89 polyQ retinal degeneration.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2018-01-17"
+     ]
+    },
+    {
+     "Citation": "pmid:11694876",
+     "Evidence detail": "The HDL2 CTG repeat was localized 760 nt 3' of JPH3 exon 1 within alternatively spliced exon 2A; RT-PCR of normal brain mRNA confirmed three exon 1-exon 2A splice variants using different acceptor sites.",
+     "Evidence type": "Regulatory impact",
+     "Score": 2,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2001-12-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:28339400",
+     "Evidence detail": "Systematic review identified 69 published genetically confirmed HDL2 cases through 2016; clinical features overlapped Huntington disease, including chorea, dementia, parkinsonism and psychiatric manifestations.",
+     "Evidence type": "Probands",
+     "Score": 6,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:28339400",
+     "Evidence detail": "Across published HDL2 cases, expanded JPH3 repeat length showed a strong inverse correlation with age at onset (Pearson r = -0.76; p < 0.0001).",
+     "Evidence type": "Allele",
+     "Score": 2,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2017-01-01"
+     ]
+    },
+    {
+     "Citation": "pmid:40187026",
+     "Evidence detail": "Twelve JPH3 expansion carriers from five Mexican families shared a 746-kb African-origin haplotype within a 1.1-Mb African segment flanking JPH3, supporting a founder mutation; formal LOD-based segregation was not reported.",
+     "Evidence type": "Segregation",
+     "Score": 1,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2025-07-01"
+     ]
+    }
+   ],
+   "publication_count": 5,
+   "publication_interval_years": 23.58,
+   "references": [
+    "pmid:28339400",
+    "pmid:40187026",
+    "pmid:21555070",
+    "pmid:29208631",
+    "pmid:11694876"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 6,
+    "Genetic Evidence": 9
+   },
+   "total_score": 15
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Typical: 30-52; Range: 12-66 [@genereviews:NBK1529]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 66.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 12.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "JPH3",
+     "note": "no assertion in snapshot 2026-10-19 (not_found or 0 records)",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": null
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Huntington disease-like 2"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Huntington disease-like 2 (HDL2) is a severe neurodegenerative disorder considered part of the neuroacanthocytosis syndromes characterized by a triad of movement, psychiatric, and cognitive abnormalities [@mondo:0011671]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "HDL2"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "16874"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "HGNC:14203",
+     "release": "2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_gene_curations"
+    }
+   ],
+   "value": {
+    "mondo": "MONDO:0011671",
+    "n_submitters": 3,
+    "strongest": "Definitive"
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "HP:0000708 Atypical behavior",
+    "HP:0000716 Depression",
+    "HP:0000726 Dementia",
+    "HP:0000737 Irritability",
+    "HP:0000738 Hallucinations",
+    "HP:0000739 Anxiety",
+    "HP:0000741 Apathy",
+    "HP:0000746 Delusion",
+    "HP:0000751 Personality changes",
+    "HP:0001260 Dysarthria",
+    "HP:0001288 Gait disturbance",
+    "HP:0001300 Parkinsonism",
+    "HP:0001332 Dystonia",
+    "HP:0001347 Hyperreflexia",
+    "HP:0001824 Weight loss",
+    "HP:0002060 Abnormal cerebral morphology",
+    "HP:0002063 Rigidity",
+    "HP:0002067 Bradykinesia",
+    "HP:0002072 Chorea",
+    "HP:0002120 Cerebral cortical atrophy",
+    "HP:0002340 Caudate atrophy",
+    "HP:0002345 Action tremor",
+    "HP:0002354 Memory impairment",
+    "HP:0002476 Primitive reflex",
+    "HP:0004302 Functional motor deficit",
+    "HP:0004305 Involuntary movements",
+    "HP:0007123 Subcortical dementia",
+    "HP:0010994 Abnormal corpus striatum morphology",
+    "HP:0030216 Inertia",
+    "HP:0100022 Abnormality of movement"
+   ]
+  },
+  "inheritance": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "inheritance",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "HNT004"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "LoF/GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Non-mutually exclusive mechanisms include loss of function from RNA sequestration and gain of function from toxic transcripts and increased protein expression [@genereviews:NBK1529]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "341120"
+   ]
+  },
+  "mondo": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "mondo",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "MONDO:0011671",
+     "query": "OMIM:606438",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "0011671"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "606438"
+   ]
+  },
+  "orphanet": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "orphanet",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "ORPHA:98934",
+     "source": "GeneFoundry/orphanet",
+     "tool": "orphanet_resolve_disease"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "98934"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "<1/1,000,000 [@orphanet:98934]. Largely in individuals of African ancestry [@genereviews:NBK1529], where a possible JPH3 founder mutation has been identified [@pmid:40187026]."
+  },
+  "protein_consequence": {
+   "provenance": [
+    {
+     "source": "UCSC sequence, codon reading (inferred)"
+    },
+    {
+     "id": "NBK1529:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "Not defined under MANE. Sense: polyA/polyL/UTR depending on exon 2A splice acceptor. Antisense JPH3-AS: CAG = putative polyQ (GeneReviews NBK1529:0041)"
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 52.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 30.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "note": "lengths chosen from length_model.categories",
+     "source": "this work (synthetic benchmark alleles)"
+    }
+   ],
+   "value": [
+    {
+     "alleles": [
+      "CTGC (CTG)14",
+      "CTGC (CTG)16"
+     ],
+     "id": "ref"
+    },
+    {
+     "alleles": [
+      "CTGC (CTG)34",
+      "CTGC (CTG)14"
+     ],
+     "id": "questionable"
+    },
+    {
+     "alleles": [
+      "CTGC (CTG)50",
+      "CTGC (CTG)14"
+     ],
+     "id": "pathogenic"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "JPH3-AS transcript coordinates",
+  "ClinGen: JPH3 not in snapshot",
+  "ClinVar (tool failed)",
+  "ExpansionHunter/TRGT/LongTR catalog definitions for this locus were not checked"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "JPH3"
+  },
+  "gene_strand": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "CAG/CTG phase consistent with strand",
+     "source": "UCSC sequence"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:14203",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:14203"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "HDL2_JPH3"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Coding Exon 2"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:14203",
+     "note": "mane_select field, via call_tool",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000284262.3",
+    "refseq": "NM_020655.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "605268"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "2001 [@pmid:11694876]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 28
+  },
+  "benign_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 6
+  },
+  "categories": {
+   "provenance": [
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "details",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": {
+    "normal": [
+     6,
+     28
+    ],
+    "pathogenic": [
+     40,
+     60
+    ],
+    "questionable": [
+     29,
+     39
+    ]
+   }
+  },
+  "count_convention": {
+   "provenance": [
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "UCSC sequence"
+    }
+   ],
+   "value": "Pure CTG count on the plus (JPH3 sense) strand. GeneReviews counts CTG (NBK1529:0001). Whether the CTG before the lone C is counted is not stated, so the count could be 15 vs 14 (unverified)"
+  },
+  "intermediate_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 39
+  },
+  "intermediate_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 29
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 60
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "source": "STRipy (cross-check only)",
+     "url": "https://api.stripy.org/locus/JPH3"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 40
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "pmid:41957010",
+    "pmid:41074680",
+    "pmid:40914005",
+    "pmid:38948793",
+    "pmid:38725192",
+    "pmid:38617831",
+    "pmid:37379724",
+    "pmid:35926480",
+    "pmid:33824468",
+    "pmid:33044188",
+    "pmid:32675418",
+    "pmid:32028232",
+    "pmid:30682531",
+    "pmid:30615214",
+    "pmid:29801887",
+    "pmid:29208631",
+    "pmid:29066237",
+    "pmid:27400454",
+    "pmid:27288455",
+    "pmid:26079385",
+    "pmid:24269018",
+    "pmid:22447335",
+    "pmid:22367996",
+    "pmid:22297462",
+    "pmid:21555070",
+    "pmid:17516481",
+    "pmid:16858508",
+    "pmid:15764008",
+    "pmid:15468075",
+    "pmid:14557581",
+    "pmid:12805114",
+    "pmid:11906164"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "NBK1529"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "JPH3"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "genereviews:NBK1529",
+    "orphanet:98934",
+    "pmid:40187026",
+    "pmid:11694876",
+    "mondo:0011671"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "JPH3"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "TR143309"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "Expansion_HDL2/JPH3"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "828516",
+    "5987878"
+   ]
+  }
+ },
+ "model": {
+  "class": "pure_str",
+  "engine_features": [
+   "strand_aware_motif",
+   "antisense_transcript_annotation",
+   "somatic_mosaicism"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "id": "NBK1529:molecular_genetics",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    {
+     "literal": "CTGC",
+     "note": "one CTG plus a single C 5' of the tract, in all builds",
+     "segment": "prefix"
+    },
+    {
+     "segment": "body",
+     "states": {
+      "CTG": "self-loop"
+     }
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": 15.6667
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds)"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "CTG"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "detection",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1529:diagnosis",
+     "source": "GeneReviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "PCR-based assays; ATXN-panel style fragment sizing (GeneReviews NBK1529:0001, detail truncated)"
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": "Intermediate alleles (29-39) may either be premutations or associated with reduced penetrance; the longest pathogenic expansion (40+ motifs) to date is 60 repeats [@genereviews:NBK1529]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HDL2_JPH3"
+   },
+   "value": [
+    "somatic_instability",
+    "length_affects_phenotype",
+    "length_affects_onset",
+    "length_affects_penetrance",
+    "length_affects_severity"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 14,
+   "normal": true,
+   "structure": "(CTG)14"
+  },
+  "hg38": {
+   "copies": 14,
+   "normal": true,
+   "structure": "(CTG)14"
+  },
+  "t2t": {
+   "copies": 16,
+   "normal": true,
+   "structure": "(CTG)16"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "HDL2_JPH3",
+ "unmapped": {},
+ "unverified": [
+  "Clinical counting rule for the CTG before the lone C",
+  "Population distribution (African ancestry enrichment)"
+ ]
+}

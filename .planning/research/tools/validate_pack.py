@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Validate tralala locus packs: JSON Schema + the semantic rules the schema cannot express.
+
+    python3 -I validate_pack.py <schema.json> <pack.json>...      (needs python3-jsonschema)
+
+This is the executable specification for tralala-core's `validate()`; Phase 4 ports it to Rust.
+Errors fail (exit 1); warnings are printed.
+"""
+import json
+import sys
+from pathlib import Path
+
+import jsonschema
+
+SECTIONS = ["identity", "diseases", "builds", "units", "segments", "allele_classes", "ranges",
+            "variants", "variant_rules", "assays", "modules", "paralogs"]
+
+
+def reachable(chain):
+    seen, todo = set(), list(chain["start"])
+    while todo:
+        s = todo.pop()
+        if s not in seen:
+            seen.add(s)
+            todo += list(chain["transitions"].get(s, {}))
+    return seen
+
+
+def can_end(chain, lo, hi):
+    """Is some chain of length L in [lo, hi] (counting units) ending in end_states possible?"""
+    if not chain.get("end_states"):
+        return True
+    frontier = set(chain["start"])  # states possible as unit n
+    for n in range(1, hi + 1):
+        if n >= lo and frontier & set(chain["end_states"]):
+            return True
+        frontier = {t for s in frontier for t in chain["transitions"].get(s, {})}
+        if not frontier:
+            return False
+    return False
+
+
+def check(pack):
+    err, warn = [], []
+    units = pack["units"]
+    seg_ids = [s["id"] for s in pack["segments"]]
+    if len(set(seg_ids)) != len(seg_ids):
+        err.append("duplicate segment ids")
+    for b, c in pack["builds"].items():
+        if c["start0"] >= c["end"]:
+            err.append(f"builds.{b}: start0 >= end")
+        for p in c.get("patches", []):
+            if not (c["start0"] <= p["start0"] <= p["end"] <= c["end"]):
+                err.append(f"builds.{b}: patch outside locus interval")
+    reach_all = set()
+    for seg in pack["segments"] + [s for ac in pack.get("allele_classes", []) for s in ac["segments"]]:
+        if seg["kind"] != "repeat":
+            continue
+        ch, ln = seg["chain"], seg["length"]
+        named = set(ch["start"]) | set(ch["transitions"]) | set(ch.get("end_states", []))
+        named |= {t for row in ch["transitions"].values() for t in row}
+        for s in sorted(named - set(units)):
+            err.append(f"segment {seg['id']}: state {s!r} has no unit sequence")
+        r = reachable(ch)
+        reach_all |= r
+        for s in sorted(r - set(ch["transitions"]) - set(ch.get("end_states", []))):
+            err.append(f"segment {seg['id']}: reachable state {s!r} has no outgoing row and is not an end state")
+        lo = ln.get("min", ln.get("value", 0))
+        hi = ln.get("max", ln.get("value", lo))
+        if ln["kind"] == "empirical":
+            ks = [int(k) for k in ln["pmf"]]
+            lo, hi = min(ks), max(ks)
+        if lo > hi:
+            err.append(f"segment {seg['id']}: length min > max")
+        elif not can_end(ch, max(lo, 1), hi):
+            err.append(f"segment {seg['id']}: no chain of allowed length reaches an end state")
+    for u in sorted(set(units) - reach_all):
+        warn.append(f"unit {u!r} is unreachable by any chain (only placeable via explicit structure)")
+    for name, v in pack.get("variants", {}).items():
+        if v["segment"] not in seg_ids:
+            err.append(f"variant {name}: unknown segment {v['segment']}")
+        missing = [u for u in v["allowed_units"] if u not in units]
+        if missing:
+            err.append(f"variant {name}: unknown units {missing}")
+        if not set(v["allowed_units"]) & reach_all:
+            warn.append(f"variant {name}: no allowed unit is reachable; random placement impossible")
+        for u in set(v["allowed_units"]) & set(units):
+            n = len(units[u])
+            for e in v["edits"]:
+                if e["start"] - 1 > n or e["start"] - 1 + e["del_len"] > n:
+                    err.append(f"variant {name}: edit {e} exceeds unit {u} (len {n})")
+                n += len(e["ins"]) - e["del_len"]
+    for rule in pack.get("variant_rules", []):
+        if rule["segment"] not in seg_ids:
+            err.append(f"variant_rule {rule['id']}: unknown segment")
+    for s in (pack.get("ranges") or {}).get("counted_segments", []):
+        if s not in seg_ids:
+            err.append(f"ranges.counted_segments: unknown segment {s}")
+    prov = pack["provenance"]
+    for sec in SECTIONS:
+        if pack.get(sec) and not any(k == f"/{sec}" or k.startswith(f"/{sec}/") for k in prov):
+            err.append(f"provenance: section /{sec} has no provenance entry")
+    for k in prov:
+        node = pack
+        for part in k.strip("/").split("/"):
+            node = node[int(part)] if isinstance(node, list) and part.isdigit() else (
+                node.get(part) if isinstance(node, dict) else None)
+            if node is None:
+                err.append(f"provenance key {k} points at nothing")
+                break
+    return err, warn
+
+
+def main():
+    schema = json.loads(Path(sys.argv[1]).read_text())
+    jsonschema.Draft202012Validator.check_schema(schema)
+    val = jsonschema.Draft202012Validator(schema)
+    bad = 0
+    for p in sys.argv[2:]:
+        pack = json.loads(Path(p).read_text())
+        errs = [f"schema: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}" for e in val.iter_errors(pack)]
+        warns = []
+        if not errs:
+            e2, warns = check(pack)
+            errs += e2
+        for w in warns:
+            print(f"{p}: warning: {w}")
+        for e in errs:
+            print(f"{p}: ERROR: {e}")
+        print(f"{p}: {'FAIL' if errs else 'ok'} ({len(errs)} errors, {len(warns)} warnings)")
+        bad += bool(errs)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

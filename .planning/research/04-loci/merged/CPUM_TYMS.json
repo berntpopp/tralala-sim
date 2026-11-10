@@ -1,0 +1,2112 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.3892/br.2025.2016",
+   "id": "pmid:40589716",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40589716",
+   "title": "Intronic hexanucleotide repeat expansion in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1159/ned/adwag003",
+   "id": "pmid:42531186",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42531186",
+   "title": "Revisiting the Link Between Huntington's Disease and Cancer: Evidence from the Enroll-HD dataset.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cns.71016",
+   "id": "pmid:42403360",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42403360",
+   "title": "Mapping the Disrupted Connectome in Spinocerebellar Ataxia Type 3: A Network-Based Statistics Study Identifying Novel Therapeutic Targets for Neuromodulation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.xhgg.2026.100624",
+   "id": "pmid:42083296",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42083296",
+   "title": "Genome sequencing for the diagnosis of rare disorders: The Brazilian Rare Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41598-025-34531-0",
+   "id": "pmid:41507280",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41507280",
+   "title": "Genotype-phenotype correlations in breast cancer susceptibility: evaluating MMP-2, TYMS, and eNOS variants in the Jordanian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fcimb.2025.1681807",
+   "id": "pmid:41181325",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41181325",
+   "title": "RNA and protein immunization with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.70379",
+   "id": "pmid:41074680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074680",
+   "title": "Huntington's Disease and Huntington's Disease-like 2 (HDL2) in Martinique.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12903-025-06829-y",
+   "id": "pmid:41024012",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41024012",
+   "title": "Comparison of changes in nasal cavity and maxillary sinus volumes after facemask treatment with or without expansion in class III maxillary deficiency subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-025-04378-z",
+   "id": "pmid:40890629",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40890629",
+   "title": "Long-read sequencing identifies ATXN3 repeat expansions, and transcriptomics reveals disease progression biomarkers and druggable targets for spinocerebellar ataxia type 3.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4132/jptm.2024.11.05",
+   "id": "pmid:40195828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40195828",
+   "title": "Association study of TYMS gene expression with TYMS and ENOSF1 genetic variants in neoadjuvant chemotherapy response of gastric cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jcyt.2024.03.003",
+   "id": "pmid:38625071",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38625071",
+   "title": "CAR-T cell expansion platforms yield distinct T cell differentiation states.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1039/d3an02107f",
+   "id": "pmid:38411001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38411001",
+   "title": "Real-time",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.24014",
+   "id": "pmid:38379425",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38379425",
+   "title": "High Levels of Mutant Huntingtin Protein in Tear Fluid From Huntington's Disease Gene Expansion Carriers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10067-024-06892-w",
+   "id": "pmid:38311638",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38311638",
+   "title": "The impact of folate pathway variants on the outcome of methotrexate therapy in rheumatoid arthritis patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(23)00454-4",
+   "id": "pmid:38280392",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38280392",
+   "title": "Safety and efficacy of laquinimod for Huntington's disease (LEGATO-HD): a multicentre, randomised, double-blind, placebo-controlled, phase 2 study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ccell.2023.11.011",
+   "id": "pmid:38134936",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38134936",
+   "title": "Immune determinants of CAR-T cell expansion in solid tumor patients receiving GD2 CAR-T cell therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/epi.17466",
+   "id": "pmid:36398398",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36398398",
+   "title": "Short- and long-interval intracortical inhibition in EPM1 is related to genotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-022-02912-x",
+   "id": "pmid:36209056",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36209056",
+   "title": "Moyamoya associated with Turner syndrome in a patient with type 2 spinocerebellar ataxia-Occam's razor or Hickam's dictum: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/acs.biochem.2c00027",
+   "id": "pmid:35608245",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35608245",
+   "title": "DNA Sequence Specificity Reveals a Role of the HLTF HIRAN Domain in the Recognition of Trinucleotide Repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcac037",
+   "id": "pmid:35233526",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35233526",
+   "title": "Abnormal sensorimotor cortex and thalamo-cortical networks in familial adult myoclonic epilepsy type 2: pathophysiology and diagnostic implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jpm12010120",
+   "id": "pmid:35055435",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35055435",
+   "title": "\"Spazio Huntington\": Tracing the Early Motor, Cognitive and Behavioral Profiles of Kids with Proven Pediatric Huntington Disease and Expanded Mutations > 80 CAG Repeats.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/mco.2021.2398",
+   "id": "pmid:34650802",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34650802",
+   "title": "Thymidylate synthase locus LOH in combination with genotype has prognostic and predictive significance in colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41380-021-01277-w",
+   "id": "pmid:34526668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34526668",
+   "title": "Elevated common variant genetic risk for tourette syndrome in a densely-affected pedigree.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkab573",
+   "id": "pmid:34197619",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34197619",
+   "title": "Strand-specific effect of Rad26 and TFIIS in rescuing transcriptional arrest by CAG trinucleotide repeat slip-outs.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/fpc.0000000000000442",
+   "id": "pmid:34149004",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34149004",
+   "title": "Pharmacogenetic study in gastric cancer patients treated with adjuvant fluorouracil/leucovorin or epirubicin/cisplatin/fluorouracil before and after chemoradiation on CALGB 80101 (Alliance).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/brainsci11040413",
+   "id": "pmid:33805940",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33805940",
+   "title": "Longitudinal Evaluation of the Effect of Tricyclic Antidepressants and Neuroleptics on the Course of Huntington's Disease-Data from a Real World Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jpm10040181",
+   "id": "pmid:33086767",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33086767",
+   "title": "A Novel Nomenclature for Repeat Motifs in the Thymidylate Synthase Enhancer Region and Its Relevance for Pharmacogenetic Studies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/jpem-2020-0104",
+   "id": "pmid:32813677",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32813677",
+   "title": "Impact of parental origin of X-chromosome on clinical and biochemical profile in Turner syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:32695278",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32695278",
+   "title": "The Role of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fped.2020.00307",
+   "id": "pmid:32612964",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32612964",
+   "title": "Polymorphisms of SLC19A1 80 G>A, MTHFR 677 C>T, and Tandem TS Repeats Influence Pharmacokinetics, Acute Liver Toxicity, and Vomiting in Children With Acute Lymphoblastic Leukemia Treated With High Doses of Methotrexate.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/jcm9030625",
+   "id": "pmid:32110891",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32110891",
+   "title": "A New Risk Variant for Multiple Sclerosis at 11q23.3",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/metabo9120298",
+   "id": "pmid:31817852",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31817852",
+   "title": "Plasma Homocysteine and Polymorphisms of Genes Involved in Folate Metabolism Correlate with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms20153754",
+   "id": "pmid:31370354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31370354",
+   "title": "Association of Polymorphisms in Genes Involved in One-Carbon Metabolism with",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00213-019-05281-5",
+   "id": "pmid:31161452",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31161452",
+   "title": "Effect of alcohol use disorder on cellular aging.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mdc3.12706",
+   "id": "pmid:30838312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30838312",
+   "title": "Comparing Risperidone and Olanzapine to Tetrabenazine for the Management of Chorea in Huntington Disease: An Analysis from the Enroll-HD Database.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.21037/cco.2019.01.10",
+   "id": "pmid:30823845",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30823845",
+   "title": "Thymidylate synthase gene polymorphism predicts disease free survival in stage II-III rectal adenocarcinoma patients receiving adjuvant 5-FU-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fonc.2018.00541",
+   "id": "pmid:30533396",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30533396",
+   "title": "A Pharmacogenetic Study of VDR fok1 and TYMS Polymorphisms and Their Association With Glucocorticoid-Induced Osteonecrosis in Egyptian Children With Acute Lymphoblastic Leukemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2147/pgpm.s172467",
+   "id": "pmid:30464574",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30464574",
+   "title": "Influence of MSI and 18q LOH markers on capecitabine adjuvant monotherapy in colon cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2018.07.017",
+   "id": "pmid:30122542",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30122542",
+   "title": "Genetic Modification of Huntington Disease Acts Early in the Prediagnosis Phase.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-018-4236-2",
+   "id": "pmid:29995270",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29995270",
+   "title": "Machine learning algorithm-based risk prediction model of coronary artery disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gaitpost.2018.03.039",
+   "id": "pmid:29660633",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29660633",
+   "title": "Objective assessment of gait and posture in premanifest and manifest Huntington disease - A multi-center study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0192316",
+   "id": "pmid:29394274",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29394274",
+   "title": "XRCC3 Thr241Met and TYMS variable number tandem repeat polymorphisms are associated with time-to-metastasis in colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12041-017-0856-x",
+   "id": "pmid:29321350",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29321350",
+   "title": "Neuro-fuzzy model of homocysteine metabolism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gene.2017.11.055",
+   "id": "pmid:29162511",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29162511",
+   "title": "The thymidylate synthase enhancer region (TSER) polymorphism increases the risk of thymic lymphoid hyperplasia in patients with Myasthenia Gravis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4149/neo_2017_620",
+   "id": "pmid:28895423",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28895423",
+   "title": "Distribution of the most common polymorphisms in TYMS gene in Slavic population of central Europe.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10067-017-3608-7",
+   "id": "pmid:28349270",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28349270",
+   "title": "Effect of thymidylate synthase (TYMS) gene polymorphisms with methotrexate treatment outcome in south Indian Tamil patients with rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7759/cureus.995",
+   "id": "pmid:28280649",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28280649",
+   "title": "First Case of Foot Drop Associated with Capecitabine in a Patient with Thymidylate Synthase Polymorphism.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00508-016-1147-x",
+   "id": "pmid:28074308",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28074308",
+   "title": "Influence of TS and ABCB1\u00a0gene polymorphisms on survival outcomes of 5\u2011FU-based chemotherapy in a\u00a0Chinese population of advanced gastric cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1128/mbio.02048-16",
+   "id": "pmid:28074022",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28074022",
+   "title": "Making Home Sweet and Sturdy: Toxoplasma gondii ppGalNAc-Ts Glycosylate in Hierarchical Order and Confer Cyst Wall Rigidity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tpj.2016.81",
+   "id": "pmid:27995989",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27995989",
+   "title": "Pharmacogenetic variants associated with outcome in patients with advanced gastric cancer treated with fluoropyrimidine and platinum-based triplet combinations: a pooled analysis of three prospective studies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.32514",
+   "id": "pmid:27868347",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27868347",
+   "title": "Identification of extreme motor phenotypes in Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/cen.13283",
+   "id": "pmid:27864985",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27864985",
+   "title": "Telomeric repeat-containing RNA (TERRA) related to polycystic ovary syndrome (PCOS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:27685916",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27685916",
+   "title": "Thymidylate synthase polymorphism in Mexican patients with colon cancer treated with 5-fluorouracil.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jmoldx.2016.05.002",
+   "id": "pmid:27375073",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27375073",
+   "title": "Defining the Performance Parameters of a Rapid Screening Tool for FMR1 CGG-Repeat Expansions Based on Direct Triplet-Primed PCR and Melt Curve Analysis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2217/pme-2015-0014",
+   "id": "pmid:29767611",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29767611",
+   "title": "Tandem repeats of TSER significantly influence the efficacy of 5-fluorouracil in the treatment of plantar warts.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7314/apjcp.2015.16.18.8287",
+   "id": "pmid:26745074",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26745074",
+   "title": "Thymidylate Synthase Polymorphisms and Risk of Lung Cancer among the Jordanian Population: a Case Control Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2015.11.020",
+   "id": "pmid:26621114",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26621114",
+   "title": "Differential changes in thalamic and cortical excitatory synapses onto striatal spiny projection neurons in a Huntington disease mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12253-015-9966-z",
+   "id": "pmid:26277606",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26277606",
+   "title": "The Effectiveness of Pemetrexed Monotherapy Depending on Polymorphisms in TS and MTHFR Genes as Well as Clinical Factors in Advanced NSCLC Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1165/rcmb.2015-0084oc",
+   "id": "pmid:26196219",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26196219",
+   "title": "Urban Particulate Matter-Activated Human Dendritic Cells Induce the Expansion of Potent Inflammatory Th1, Th2, and Th17 Effector Cells.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.29694",
+   "id": "pmid:26189437",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26189437",
+   "title": "Increased risk of severe fluoropyrimidine-associated toxicity in patients carrying a G to C substitution in the first 28-bp tandem repeat of the thymidylate synthase 2R allele.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/or.2015.3954",
+   "id": "pmid:25955097",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25955097",
+   "title": "Prognostic implications of thymidylate synthase gene polymorphisms in patients with advanced small bowel adenocarcinoma treated with first-line fluoropyrimidine-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-015-3856-z",
+   "id": "pmid:25648260",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25648260",
+   "title": "Multifactor dimensionality reduction analysis to elucidate the cross-talk between one-carbon and xenobiotic metabolic pathways in multi-disease models.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25536611",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25536611",
+   "title": "The influence of methylenetetrahydrofolate reductase and thymidylate synthetase gene polymorphisms on lung adenocarcinoma occurrence.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/2014.october.27.16",
+   "id": "pmid:25366766",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25366766",
+   "title": "Association between polymorphisms in the thymidylate synthase gene and risk of breast cancer in a Mexican population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-014-3494-x",
+   "id": "pmid:25341694",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25341694",
+   "title": "Tyms double (2R) and triple repeat (3R) confers risk for human oral squamous cell carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00280-014-2589-3",
+   "id": "pmid:25294632",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25294632",
+   "title": "Phase II trial of carboplatin and pemetrexed as first-line chemotherapy for non-squamous non-small cell lung cancer, and correlation between the efficacy/toxicity and genetic polymorphisms associated with pemetrexed metabolism: Hokkaido Lung Cancer Clinical Study Group Trial (HOT) 0902.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0108165",
+   "id": "pmid:25279663",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25279663",
+   "title": "Role of key TYMS polymorphisms on methotrexate therapeutic outcome in portuguese rheumatoid arthritis patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.26027",
+   "id": "pmid:25258183",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25258183",
+   "title": "Variable number tandem repeats in dopamine receptor D4 in Tourette's syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cllc.2014.06.009",
+   "id": "pmid:25246386",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25246386",
+   "title": "Correlation between TS, MTHFR, and ERCC1 gene polymorphisms and the efficacy of platinum in combination with pemetrexed first-line chemotherapy in mesothelioma patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00432-014-1756-6",
+   "id": "pmid:25028118",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25028118",
+   "title": "Polymorphisms in TS, MTHFR and ERCC1 genes as predictive markers in first-line platinum and pemetrexed therapy in NSCLC patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/fpc.0000000000000069",
+   "id": "pmid:25007187",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25007187",
+   "title": "Genetic polymorphisms in candidate genes predict increased toxicity with methotrexate therapy in Lebanese children with acute lymphoblastic leukemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1479-5876-12-98",
+   "id": "pmid:24726028",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24726028",
+   "title": "Thymidylate synthase polymorphisms in genomic DNA as clinical outcome predictors in a European population of advanced non-small cell lung cancer patients receiving pemetrexed.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2014.03.044",
+   "id": "pmid:24686188",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24686188",
+   "title": "Association of seven functional polymorphisms of one-carbon metabolic pathway with total plasma homocysteine levels and susceptibility to Parkinson's disease among South Indians.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7314/apjcp.2014.15.4.1719",
+   "id": "pmid:24641398",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24641398",
+   "title": "Association of thymidylate synthase 5'-UTR 28bp tandem repeat and serine hydroxymethyltransfarase C1420T polymorphisms with susceptibility to acute leukemia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4137/cmo.s12701",
+   "id": "pmid:24596472",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24596472",
+   "title": "Folate Levels and Polymorphisms in the Genes MTHFR, MTR, and TS in Colorectal Cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-014-3197-3",
+   "id": "pmid:24554028",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24554028",
+   "title": "Thymidylate synthase polymorphisms are associated to therapeutic outcome of advanced non-small cell lung cancer patients treated with platinum-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1080/13554794.2013.873061",
+   "id": "pmid:24422758",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24422758",
+   "title": "Family-based association study between monoamine oxidase A (MAOA) gene promoter VNTR polymorphism and Tourette's syndrome in Chinese Han population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12032-013-0825-z",
+   "id": "pmid:24415354",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24415354",
+   "title": "Thymidylate synthase polymorphism in sporadic colorectal and gastric cancer in Tunisian population: a predictive role in 5-fluorouracil based chemotherapy treatment.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/jc.2013-3685",
+   "id": "pmid:24302747",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24302747",
+   "title": "A possible new mechanism in the pathophysiology of polycystic ovary syndrome (PCOS): the discovery that leukocyte telomere length is strongly associated with PCOS.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/ol.2013.1467",
+   "id": "pmid:24137384",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24137384",
+   "title": "Polymorphisms of",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/gtmb.2013.0171",
+   "id": "pmid:23968134",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23968134",
+   "title": "Thymidylate synthase gene polymorphism and survival of colorectal cancer patients receiving adjuvant 5-fluorouracil.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/cad.0b013e3283614fef",
+   "id": "pmid:23571497",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23571497",
+   "title": "Genetic polymorphisms of enzymes related to oral tegafur/uracil therapeutic efficacy in patients with hepatocellular carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:23481061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23481061",
+   "title": "Genetic variability & chemotoxicity of 5-fluorouracil & cisplatin in head & neck cancer patients: a preliminary study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/or.2012.2177",
+   "id": "pmid:23232805",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23232805",
+   "title": "Factors predicting the response to oral fluoropyrimidine drugs: a phase II trial on the individualization of postoperative adjuvant chemotherapy using oral fluorinated pyrimidines in stage III colorectal cancer treated by curative resection (ACT-01 Study).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/etm.2012.730",
+   "id": "pmid:23226765",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23226765",
+   "title": "Correlation between thymidylate synthase gene polymorphisms and efficacy of pemetrexed in advanced non-small cell lung cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2217/pgs.12.136",
+   "id": "pmid:23148637",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23148637",
+   "title": "Polymorphic thymidylate synthase gene impacts on overall survival of patients with epithelial ovarian cancer after platinum-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7314/apjcp.2012.13.4.1553",
+   "id": "pmid:22799365",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22799365",
+   "title": "Relationship between antimetabolite toxicity and pharmacogenetics in Turkish cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00228-012-1341-3",
+   "id": "pmid:22763757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22763757",
+   "title": "Association of the TYMS 3G/3G genotype with poor response and GGH 354GG genotype with the bone marrow toxicity of the methotrexate in RA patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/2012.april.10.6",
+   "id": "pmid:22576918",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22576918",
+   "title": "Thymidylate synthase enhancer region polymorphism not related to susceptibility to acute lymphoblastic leukemia in the Kashmir population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mc.21830",
+   "id": "pmid:22086855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22086855",
+   "title": "Association of aberrations in one-carbon metabolism with molecular phenotype and grade of breast cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/fpc.0b013e32834d8376",
+   "id": "pmid:22044939",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22044939",
+   "title": "Impact of SHMT1 polymorphism on the clinical outcome of patients with metastatic colorectal cancer treated with first-line FOLFIRI+bevacizumab.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13402-011-0030-z",
+   "id": "pmid:21630057",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21630057",
+   "title": "TS gene polymorphisms are not good markers of response to 5-FU therapy in stage III colon cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2217/pgs.10.196",
+   "id": "pmid:21449681",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21449681",
+   "title": "Use of a comprehensive panel of biomarkers to predict response to a fluorouracil-oxaliplatin regimen in patients with metastatic colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ymgme.2010.12.015",
+   "id": "pmid:21269855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21269855",
+   "title": "Thymidylate synthase gene polymorphisms and markers of DNA methylation capacity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2741/3733",
+   "id": "pmid:21196216",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21196216",
+   "title": "TS gene tandem repeats in esophageal cancer patients receiving chemoradiotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.seizure.2010.10.010",
+   "id": "pmid:21075014",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21075014",
+   "title": "Primary motor cortex alterations in a compound heterozygous form of Unverricht-Lundborg disease (EPM1).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3233/acp-clo-2010-0526",
+   "id": "pmid:20966539",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20966539",
+   "title": "TS gene polymorphisms are not good markers of response to 5-FU therapy in stage III colon cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5551/jat.5702",
+   "id": "pmid:20962453",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20962453",
+   "title": "Interactions of 5'-UTR thymidylate synthase polymorphism with 677C \u2192 T methylene tetrahydrofolate reductase and 66A \u2192 G methyltetrahydrofolate homocysteine methyl-transferase reductase polymorphisms determine susceptibility to coronary artery disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ijrobp.2010.06.049",
+   "id": "pmid:20932673",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20932673",
+   "title": "Thymidylate synthase gene polymorphism affects the response to preoperative 5-fluorouracil chemoradiation therapy in patients with rectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.echo.2010.08.022",
+   "id": "pmid:20880668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20880668",
+   "title": "Dyssynchronous systolic expansion of carotid artery in patients with marfan syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/hon.965",
+   "id": "pmid:20824655",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20824655",
+   "title": "Xenobiotic and folate pathway gene polymorphisms and risk of childhood acute lymphoblastic leukaemia in Javanese children.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:20651387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20651387",
+   "title": "Polymorphisms of thymidylate synthase gene 5'- and 3'-untranslated region and risk of gastric cancer in Koreans.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.23243",
+   "id": "pmid:20645403",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20645403",
+   "title": "Tongue force analysis assesses motor phenotype in premanifest and symptomatic Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddq250",
+   "id": "pmid:20570968",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20570968",
+   "title": "Large inverted repeats within Xp11.2 are present at the breakpoints of isodicentric X chromosomes in Turner syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/tpj.2010.43",
+   "id": "pmid:20531375",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20531375",
+   "title": "Association of thymidylate synthase enhancer region polymorphisms with thymidylate synthase activity in vivo.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/or_00000776",
+   "id": "pmid:20372856",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20372856",
+   "title": "Influence of thymidylate synthase DNA polymorphisms and gender on the clinical evolution of patients with advanced colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.transproceed.2009.09.072",
+   "id": "pmid:20005374",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20005374",
+   "title": "A significant expansion of CD8+ CD28- T-suppressor cells in adult-to-adult living donor liver transplant recipients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.25096",
+   "id": "pmid:19998340",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19998340",
+   "title": "Molecular analysis of the polymorphisms of thymidylate synthase on cell-free circulating DNA in blood of patients with advanced colorectal carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nutres.2009.10.006",
+   "id": "pmid:19917450",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19917450",
+   "title": "Significant association between methylenetetrahydrofolate reductase 677T allele and hyperuricemia among adult Japanese subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jso.21412",
+   "id": "pmid:19798689",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19798689",
+   "title": "Relationship of polymorphism of the tandem repeat sequence in the thymidylate synthase gene and the survival of stage III colorectal cancer patients receiving adjuvant 5-flurouracil-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3816/ccc.2009.n.024",
+   "id": "pmid:19632929",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19632929",
+   "title": "Polymorphisms in the enhancer region of the thymidylate synthase gene are associated with thymidylate synthase levels in normal tissues but not in malignant tissues of patients with colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1378/chest.08-2448",
+   "id": "pmid:19349389",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19349389",
+   "title": "Is full postpleurodesis lung expansion a determinant of a successful outcome after talc pleurodesis?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00280-009-0986-9",
+   "id": "pmid:19306093",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19306093",
+   "title": "Thymidylate synthetase allelic imbalance in clear cell renal carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.biopsych.2008.12.026",
+   "id": "pmid:19200948",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19200948",
+   "title": "Abnormal motor cortex excitability in preclinical and very early Huntington's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:19082493",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19082493",
+   "title": "Combination of polymorphisms within 5' and 3' untranslated regions of thymidylate synthase gene modulates survival in 5 fluorouracil-treated colorectal cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1055-9965.epi-08-0470",
+   "id": "pmid:18843018",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18843018",
+   "title": "Alcohol drinking and one-carbon metabolism-related gene polymorphisms on pancreatic cancer risk.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.bjc.6604555",
+   "id": "pmid:18728661",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18728661",
+   "title": "Liver-only metastatic colorectal cancer patients and thymidylate synthase polymorphisms for predicting response to 5-fluorouracil-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00280-008-0815-6",
+   "id": "pmid:18704422",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18704422",
+   "title": "The polymorphisms of TS and MTHFR predict survival of gastric cancer patients treated with fluorouracil-based adjuvant chemotherapy in Chinese population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.23740",
+   "id": "pmid:18661526",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18661526",
+   "title": "Thymidylate synthase genotyping is more predictive for therapy response than immunohistochemistry in patients with colon cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cdp.2008.02.004",
+   "id": "pmid:18406541",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18406541",
+   "title": "Folate pathway genetic polymorphisms and susceptibility of central nervous system tumors in Thai children.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.4238/vol7-1gmr391",
+   "id": "pmid:18273818",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18273818",
+   "title": "Size of the exon 1-CAG repeats of the androgen receptor gene employed as a molecular marker in the diagnosis of Turner syndrome in girls with short stature.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/1471-2407-8-50",
+   "id": "pmid:18267032",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18267032",
+   "title": "ERCC2 2251A>C genetic polymorphism was highly correlated with early relapse in high-risk stage II and stage III colorectal cancer patients: a preliminary study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3748/wjg.14.617",
+   "id": "pmid:18203297",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18203297",
+   "title": "Polymorphism of thymidylate synthase gene associated with its protein expression in human colon cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1245/s10434-007-9719-7",
+   "id": "pmid:18095031",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18095031",
+   "title": "Multiple Genetic Polymorphisms of GSTP1 313AG, MDR1 3435CC, and MTHFR 677CC highly correlated with early relapse of breast cancer patients in Taiwan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30517",
+   "id": "pmid:17508355",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17508355",
+   "title": "Dopaminergic candidate genes in Tourette syndrome: association between tic severity and 3' UTR polymorphism of the dopamine transporter gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.7150/ijms.4.98",
+   "id": "pmid:17396161",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17396161",
+   "title": "No associations of Helicobacter pylori infection and gastric atrophy with plasma total homocysteine in Japanese.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.22568",
+   "id": "pmid:17278107",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17278107",
+   "title": "Identification of a novel single nucleotide polymorphism in the first tandem repeat sequence of the thymidylate synthase 2R allele.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:17273745",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17273745",
+   "title": "Combined analysis of genetic polymorphisms in thymidylate synthase, uridine diphosphate glucoronosyltransferase and X-ray cross complementing factor 1 genes as a prognostic factor in advanced colorectal cancer patients treated with 5-fluorouracil plus oxaliplatin or irinotecan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2133/dmpk.21.509",
+   "id": "pmid:17220568",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17220568",
+   "title": "Fourteen novel genetic variations and haplotype structures of the TYMS gene encoding human thymidylate synthase (TS).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:17201138",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17201138",
+   "title": "Polymorphisms of 5,10-methylenetetrahydrofolate reductase (MTHFR C677T) and thymidylate synthase enhancer region (TSER) as a risk factor of cholangiocarcinoma in a Korean population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.2217/14622416.8.1.41",
+   "id": "pmid:17187508",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17187508",
+   "title": "Pharmacogenetic study of methylenetetrahydrofolate reductase and thymidylate synthase in Japanese and assessment of ethnic and gender differences.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/01.fpc.0000230412.89973.c0",
+   "id": "pmid:17047490",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17047490",
+   "title": "A haplotype of the methylenetetrahydrofolate reductase gene predicts poor tumor response in rectal cancer patients receiving preoperative chemoradiation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/0008-5472.can-06-2165",
+   "id": "pmid:17018589",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17018589",
+   "title": "Genomic copy number changes affecting the thymidylate synthase (TYMS) gene in cancer: a model for patient classification to aid fluoropyrimidine therapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.22235",
+   "id": "pmid:16929515",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16929515",
+   "title": "The thymidylate synthase tandem repeat promoter polymorphism: A predictor for tumor-related survival in neoadjuvant treated locally advanced gastric cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-05-2665",
+   "id": "pmid:16818689",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16818689",
+   "title": "Orotate phosphoribosyltransferase gene polymorphism predicts toxicity in patients treated with bolus 5-fluorouracil regimen.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:16596248",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16596248",
+   "title": "Thymidylate synthase expression pattern, expression level and single nucleotide polymorphism are predictors for disease-free survival in patients of colorectal cancer treated with 5-fluorouracil.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cncr.21722",
+   "id": "pmid:16456808",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16456808",
+   "title": "Uridine diphosphate glucuronosyl transferase 1A1 promoter polymorphism predicts the risk of gastrointestinal toxicity and fatigue induced by irinotecan-based chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:16334126",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16334126",
+   "title": "Prognostic significance of the polymorphisms in thymidylate synthase and methylenetetrahydrofolate reductase gene in lung cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.bjc.6602900",
+   "id": "pmid:16333305",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16333305",
+   "title": "The prognostic significance of genetic polymorphisms (Methylenetetrahydrofolate Reductase C677T, Methionine Synthase A2756G, Thymidilate Synthase tandem repeat polymorphism) in multimodally treated oesophageal squamous cell carcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1542-3565(05)00156-4",
+   "id": "pmid:16234002",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16234002",
+   "title": "Genetic polymorphisms in methylenetetrahydrofolate reductase and thymidylate synthase and risk of pancreatic cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ejca.2005.06.016",
+   "id": "pmid:16182121",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16182121",
+   "title": "Relationships between promoter polymorphisms in the thymidylate synthase gene and mRNA levels in colorectal cancers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-04-2428",
+   "id": "pmid:15897576",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15897576",
+   "title": "Prognostic role of thymidylate synthase polymorphisms in gastric cancer patients treated with surgery and adjuvant chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/carcin/bgi090",
+   "id": "pmid:15817609",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15817609",
+   "title": "Significant increase in risk of gastroesophageal cancer is associated with interaction between promoter polymorphisms in thymidylate synthase and serum folate status.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.gassur.2004.09.030",
+   "id": "pmid:15749593",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15749593",
+   "title": "Thymidylate synthase gene polymorphism as a prognostic factor for colon cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5301/jbm.2008.3961",
+   "id": "pmid:15646842",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15646842",
+   "title": "Genetic heterogeneity of variable number tandem repeats in thymidylate synthase gene in colorectal cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/carcin/bgh351",
+   "id": "pmid:15579479",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15579479",
+   "title": "Case-control analysis of thymidylate synthase polymorphisms and risk of lung cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1081/ncn-200027629",
+   "id": "pmid:15571262",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15571262",
+   "title": "Thymidylate synthase polymorphism and microsatellite instability: association in colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:15510613",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15510613",
+   "title": "Methylenetetrahydrofolate reductase and thymidylate synthase polymorphisms are not associated with breast cancer risk or phenotype.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/art.20460",
+   "id": "pmid:15457444",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15457444",
+   "title": "Polyglutamation of methotrexate with common polymorphisms in reduced folate carrier, aminoimidazole carboxamide ribonucleotide transformylase, and thymidylate synthase are associated with methotrexate effects in rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ijc.20487",
+   "id": "pmid:15386371",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15386371",
+   "title": "Single nucleotide polymorphism in the 5' tandem repeat sequences of thymidylate synthase gene predicts for response to fluorouracil-based chemotherapy in advanced colorectal cancer patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/carcin/bgh247",
+   "id": "pmid:15284183",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15284183",
+   "title": "Association of the thymidylate synthase polymorphisms with esophageal squamous cell carcinoma and gastric cardiac adenocarcinoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00008571-200405000-00007",
+   "id": "pmid:15115918",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15115918",
+   "title": "A 6 bp polymorphism in the thymidylate synthase gene causes message instability and is associated with decreased intratumoral TS mRNA levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:14522928",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14522928",
+   "title": "Identification and functional analysis of single nucleotide polymorphism in the tandem repeat sequence of thymidylate synthase gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:12684695",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12684695",
+   "title": "Polymorphisms in the thymidylate synthase and methylenetetrahydrofolate reductase genes and sensitivity to the low-dose methotrexate therapy in patients with rheumatoid arthritis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:12604405",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12604405",
+   "title": "Associations between polymorphisms in the thymidylate synthase and serine hydroxymethyltransferase genes and susceptibility to malignant lymphoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.1349-7006.2002.tb01227.x",
+   "id": "pmid:12460463",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12460463",
+   "title": "Functional polymorphism of the thymidylate synthase gene in colorectal cancer accompanied by frequent loss of heterozygosity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.mp.4001085",
+   "id": "pmid:12232785",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12232785",
+   "title": "Association between the dopamine transporter gene and posttraumatic stress disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-002-0779-2",
+   "id": "pmid:12215845",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12215845",
+   "title": "Thymidylate synthase: a novel genetic determinant of plasma homocysteine and folate levels.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(02)00086-2",
+   "id": "pmid:12039668",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12039668",
+   "title": "Changes of cortical excitability of human motor cortex in spinocerebellar ataxia type 2. A study with paired transcranial magnetic stimulation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.tpj.6500012",
+   "id": "pmid:11913730",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11913730",
+   "title": "Thymidylate synthase gene polymorphism determines response and toxicity of 5-FU chemotherapy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/intimm/14.3.299",
+   "id": "pmid:11867566",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11867566",
+   "title": "The Trypanosoma cruzi trans-sialidase is a T cell-independent B cell mitogen and an inducer of non-specific Ig secretion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11751507",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11751507",
+   "title": "Different lengths of a polymorphic repeat sequence in the thymidylate synthase gene affect translational efficiency but not its gene expression.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1365-2249.2001.01620.x",
+   "id": "pmid:11529907",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11529907",
+   "title": "Children with atopic dermatitis who carry toxin-positive Staphylococcus aureus strains have an expansion of blood CD5- B lymphocytes without an increase in disease severity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3892/ijo.19.2.383",
+   "id": "pmid:11445856",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11445856",
+   "title": "Polymorphism in the thymidylate synthase promoter enhancer region in colorectal cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10652619",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10652619",
+   "title": "Polymorphic tandem repeats in the thymidylate synthase gene is associated with its protein expression in human gastrointestinal cancers.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.275.3.2174",
+   "id": "pmid:10636923",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10636923",
+   "title": "DNA polymerase III proofreading mutants enhance the expansion and deletion of triplet repeat sequences in Escherichia coli.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1021/bi991658w",
+   "id": "pmid:10625460",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10625460",
+   "title": "Estimating the degree of expansion in the transition state for protein unfolding: analysis of the pH dependence of the rate constant for caricain denaturation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1128/iai.64.9.3884-3892.1996",
+   "id": "pmid:8751943",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/8751943",
+   "title": "Invasive phenotype of Trypanosoma cruzi restricted to a population expressing trans-sialidase.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:3002689",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/3002689",
+   "title": "Cytomegalovirus infection in cardiac transplant recipients associated with chronic T cell subset ratio inversion with expansion of a Leu-7+ TS-C+ subset.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr18",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "sequence identical to hg38",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr18;start=666851;end=667672"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 667632,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    }
+   ],
+   "start0": 666891
+  },
+  "hg38": {
+   "chrom": "chr18",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "741 bp GATGGW array",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr18;start=666851;end=667672"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 667632,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    }
+   ],
+   "start0": 666891
+  },
+  "t2t": {
+   "chrom": "chr18",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "670 bp",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr18;start=821195;end=821945"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 821905,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    }
+   ],
+   "start0": 821235
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "A biallelic intronic GATGGT repeat expansion in TYMS was reported in monozygotic twin girls with congenital progressive universal melanosis (CPUM), a congenital, progressive, diffuse hyperpigmentation phenotype without other accompanying symptoms. Long-read whole-genome sequencing and STR analysis identified 210-259 repeat units in both affected twins; each unaffected parent was heterozygous for an expanded allele, and 236 controls had repeat sizes up to 172 units [@pmid:40589716].",
+   "Disease_ID": "CPUM",
+   "Gene": "TYMS",
+   "Inheritance": "AR",
+   "Locus_ID": "CPUM_TYMS",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 0.0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 1.5,
+    "Statistics": 0
+   },
+   "classification": "Limited",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:40589716",
+     "Evidence detail": "RT-qPCR and western blotting did not show a consistent regulatory effect of the TYMS repeat expansion in available patient-derived samples. TYMS mRNA levels in PBMCs and cultured skin fibroblasts from the twins were within control ranges, and fibroblast TYMS protein levels varied between twins but remained within the control range. Methylation analysis identified DMRs, but significant enrichments were not related to skin pigmentation or melanogenesis.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-04-01"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:40589716",
+     "Evidence detail": "One non-consanguineous family with monozygotic twin probands with CPUM. Both affected twins carried biallelic intronic TYMS GATGGT expansions (210-259 repeat units), while each unaffected parent was heterozygous for an expanded allele, consistent with autosomal recessive inheritance; 236 controls had repeat sizes <=172 units and no biallelic expansions.",
+     "Evidence type": "Probands",
+     "Score": 1.5,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2014-09-04"
+     ]
+    }
+   ],
+   "publication_count": 1,
+   "publication_interval_years": 0.43,
+   "references": [
+    "pmid:40589716"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 0.0,
+    "Genetic Evidence": 1.5
+   },
+   "total_score": 1.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "0 (birth) [@pmid:40589716]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "TYMS",
+     "note": "not_found in snapshot 2026-10-19",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": []
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "Congenital Progressive Universal Melanosis"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "CPUM is characterized by progressive widespread hyperpigmentation beginning at birth without accompanying symptoms. Studied children with CPUM have been born to unaffected parents. The children studied have been born with diffuse, universal, and progressive hyperpigmentation at 15 years of age. At this time the hyperpigmentation had fully progressed [@pmid:40589716]. It is not entirely clear that this is a distinct disease as it shares features with acquired universal melanosis (most similar), erythema dyschromicum perstans, lichen planus pigmentosus, and familial progressive hyperpigmentation."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "CPUM"
+  },
+  "evidence": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "evidence",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "matches seed",
+     "source": "STRchive locus page v2.28.0",
+     "url": "https://strchive.org/loci/CPUM_TYMS/"
+    },
+    {
+     "note": "Limited, total score 1.5",
+     "source": "STRchive criTRia"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "Limited"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "TYMS",
+     "note": "unresolved/not_found, release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": []
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "Proposed mechanism involves repeat expansions in non-coding regions of the gene, reducing expression in melanocytes or keratinocytes, leading to a disruption in nucleotide balance in DNA repair and hyperpigmentation. Missense mutations disrupt nucleotide metabolism, resulting in loss-of-function and genome instability [@pmid:40589716]."
+  },
+  "mondo": {
+   "provenance": [
+    {
+     "id": "none",
+     "note": "'congenital progressive universal melanosis' only fuzzy-matched MONDO:0007771 (familial progressive hyperpigmentation), rejected",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "value": null
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "Found in two monozygotic twins in Thailand [@pmid:40589716]."
+  }
+ },
+ "gaps": [
+  "Not in STRipy (API: Invalid locus), ClinGen, GenCC, MONDO, Orphanet",
+  "Unit of STRchive ranges (42-172 benign, 210-259 pathogenic) assumed hexamer copies; page renders them run-together",
+  "Population distribution",
+  "ClinVar timed out"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "TYMS"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "-"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:12441",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:12441"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "CPUM_TYMS"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "Intron 3"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:12441",
+     "note": "mane_select field",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000323274.15",
+    "refseq": "NM_001071.4"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "188350"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "2025 [@pmid:40589716]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 172
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 42
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 259
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 210
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "pmid:42531186",
+    "pmid:42403360",
+    "pmid:42083296",
+    "pmid:41507280",
+    "pmid:41181325",
+    "pmid:41074680",
+    "pmid:41024012",
+    "pmid:40890629",
+    "pmid:40195828",
+    "pmid:38625071",
+    "pmid:38411001",
+    "pmid:38379425",
+    "pmid:38311638",
+    "pmid:38280392",
+    "pmid:38134936",
+    "pmid:36398398",
+    "pmid:36209056",
+    "pmid:35608245",
+    "pmid:35233526",
+    "pmid:35055435",
+    "pmid:34650802",
+    "pmid:34526668",
+    "pmid:34197619",
+    "pmid:34149004",
+    "pmid:33805940",
+    "pmid:33086767",
+    "pmid:32813677",
+    "pmid:32695278",
+    "pmid:32612964",
+    "pmid:32110891",
+    "pmid:31817852",
+    "pmid:31370354",
+    "pmid:31161452",
+    "pmid:30838312",
+    "pmid:30823845",
+    "pmid:30533396",
+    "pmid:30464574",
+    "pmid:30122542",
+    "pmid:29995270",
+    "pmid:29660633",
+    "pmid:29394274",
+    "pmid:29321350",
+    "pmid:29162511",
+    "pmid:28895423",
+    "pmid:28349270",
+    "pmid:28280649",
+    "pmid:28074308",
+    "pmid:28074022",
+    "pmid:27995989",
+    "pmid:27868347",
+    "pmid:27864985",
+    "pmid:27685916",
+    "pmid:27375073",
+    "pmid:29767611",
+    "pmid:26745074",
+    "pmid:26621114",
+    "pmid:26277606",
+    "pmid:26196219",
+    "pmid:26189437",
+    "pmid:25955097",
+    "pmid:25648260",
+    "pmid:25536611",
+    "pmid:25366766",
+    "pmid:25341694",
+    "pmid:25294632",
+    "pmid:25279663",
+    "pmid:25258183",
+    "pmid:25246386",
+    "pmid:25028118",
+    "pmid:25007187",
+    "pmid:24726028",
+    "pmid:24686188",
+    "pmid:24641398",
+    "pmid:24596472",
+    "pmid:24554028",
+    "pmid:24422758",
+    "pmid:24415354",
+    "pmid:24302747",
+    "pmid:24137384",
+    "pmid:23968134",
+    "pmid:23571497",
+    "pmid:23481061",
+    "pmid:23232805",
+    "pmid:23226765",
+    "pmid:23148637",
+    "pmid:22799365",
+    "pmid:22763757",
+    "pmid:22576918",
+    "pmid:22086855",
+    "pmid:22044939",
+    "pmid:21630057",
+    "pmid:21449681",
+    "pmid:21269855",
+    "pmid:21196216",
+    "pmid:21075014",
+    "pmid:20966539",
+    "pmid:20962453",
+    "pmid:20932673",
+    "pmid:20880668",
+    "pmid:20824655",
+    "pmid:20651387",
+    "pmid:20645403",
+    "pmid:20570968",
+    "pmid:20531375",
+    "pmid:20372856",
+    "pmid:20005374",
+    "pmid:19998340",
+    "pmid:19917450",
+    "pmid:19798689",
+    "pmid:19632929",
+    "pmid:19349389",
+    "pmid:19306093",
+    "pmid:19200948",
+    "pmid:19082493",
+    "pmid:18843018",
+    "pmid:18728661",
+    "pmid:18704422",
+    "pmid:18661526",
+    "pmid:18406541",
+    "pmid:18273818",
+    "pmid:18267032",
+    "pmid:18203297",
+    "pmid:18095031",
+    "pmid:17508355",
+    "pmid:17396161",
+    "pmid:17278107",
+    "pmid:17273745",
+    "pmid:17220568",
+    "pmid:17201138",
+    "pmid:17187508",
+    "pmid:17047490",
+    "pmid:17018589",
+    "pmid:16929515",
+    "pmid:16818689",
+    "pmid:16596248",
+    "pmid:16456808",
+    "pmid:16334126",
+    "pmid:16333305",
+    "pmid:16234002",
+    "pmid:16182121",
+    "pmid:15897576",
+    "pmid:15817609",
+    "pmid:15749593",
+    "pmid:15646842",
+    "pmid:15579479",
+    "pmid:15571262",
+    "pmid:15510613",
+    "pmid:15457444",
+    "pmid:15386371",
+    "pmid:15284183",
+    "pmid:15115918",
+    "pmid:14522928",
+    "pmid:12684695",
+    "pmid:12604405",
+    "pmid:12460463",
+    "pmid:12232785",
+    "pmid:12215845",
+    "pmid:12039668",
+    "pmid:11913730",
+    "pmid:11867566",
+    "pmid:11751507",
+    "pmid:11529907",
+    "pmid:11445856",
+    "pmid:10652619",
+    "pmid:10636923",
+    "pmid:10625460",
+    "pmid:8751943",
+    "pmid:3002689"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "pmid:40589716"
+   ]
+  }
+ },
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "two_state_markov(GATGGT/GATGGA)",
+   "phase_shift_fragments",
+   "biallelic_genotype_preset(AR)",
+   "label_set_limited(evidence Limited; single family)"
+  ]
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": 6
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "ACCATC"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "GATGGT"
+   ]
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": [
+    "GATGGT"
+   ]
+  },
+  "transitions": {
+   "provenance": [
+    {
+     "note": "this work, tokenisation of UCSC sequence",
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "hg38": {
+     "GATGGA": {
+      "GATGGA": 0.194,
+      "GATGGG": 0.028,
+      "GATGGT": 0.778
+     },
+     "GATGGT": {
+      "GATG": 0.012,
+      "GATGGA": 0.341,
+      "GATGGG": 0.012,
+      "GATGGT": 0.634
+     }
+    },
+    "note": "empirical from one reference haplotype each; ponytail: replace with population-derived estimates",
+    "t2t": {
+     "GATGGA": {
+      "GATGGA": 0.294,
+      "GATGGT": 0.706
+     },
+     "GATGGT": {
+      "GATGGA": 0.329,
+      "GATGGG": 0.027,
+      "GATGGT": 0.644
+     }
+    }
+   }
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "note": "greedy tokenisation: 83 GATGGT, 36 GATGGA, 2 GATGGG, 1 GATG, 11 single nt",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr18;start=666851;end=667672"
+    }
+   ],
+   "value": {
+    "rare_fragments": [
+     "GATG",
+     "single-nt phase shifts"
+    ],
+    "reference_orientation": [
+     "GATGGT",
+     "GATGGA",
+     "GATGGG"
+    ]
+   }
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "PMID:40589716",
+     "source": "PubTator"
+    }
+   ],
+   "value": [
+    "Long-read / as in PMID 40589716 (method not read)"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "source": "inferred"
+    }
+   ],
+   "value": {
+    "long_read": "TRGT / Straglr / LongTR / vamos on HiFi or ONT reads (long-read sizing and sequence)",
+    "note": "Caller catalogue membership and default locus definitions for this locus were not checked",
+    "short_read": "array (~0.7 kb) exceeds short-read length; size not resolvable (inferred)"
+   }
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPUM_TYMS"
+   },
+   "value": "A study has identified an intronic GATGGT hexanucleotide tandem repeat in the TYMS gene. Both parents were found to be heterozygous carriers of the expansion, suggesting a recessive inheritance pattern. Evidence is limited; only a single family with monozygotic twins has been reported and no change in expression of the gene has been observed [@pmid:40589716]."
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 123.5,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 123.5,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 111.7,
+   "normal": true
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "CPUM_TYMS",
+ "unmapped": {},
+ "unverified": [
+  "Range units",
+  "Whether STRchive 'copies' are length/6 or counted motifs (seed ref_copies absent)"
+ ]
+}

@@ -1,0 +1,2177 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1268",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1268/",
+   "title": "Spinocerebellar Ataxia Type 8",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1101/gr.279634.124",
+   "id": "pmid:40015980",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40015980",
+   "title": "A prospective trial comparing programmable targeted long-read sequencing and short-read genome sequencing for genetic diagnosis of cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:608768",
+   "link": "https://omim.org/entry/608768"
+  },
+  {
+   "doi": "10.1038/ng1827",
+   "id": "pmid:16804541",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16804541",
+   "title": "Bidirectional expression of CUG and CAG expansion transcripts and intranuclear polyglutamine inclusions in spinocerebellar ataxia type 8.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.21948",
+   "id": "pmid:20373340",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20373340",
+   "title": "RNA-mediated neurodegeneration in repeat expansion disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000150",
+   "id": "pmid:28451643",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28451643",
+   "title": "SCA8 should not be tested in isolation for ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.15252/emmm.202114095",
+   "id": "pmid:34632710",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34632710",
+   "title": "CCG\u2022CGG interruptions in high-penetrance SCA8 families increase RAN translation and protein toxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2017.09.013",
+   "id": "pmid:29100084",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29100084",
+   "title": "Profiling of Short-Tandem-Repeat Disease Alleles in 12,632 Human Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/7710",
+   "id": "pmid:10192387",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10192387",
+   "title": "An untranslated CTG expansion causes a novel form of spinocerebellar ataxia (SCA8).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0012116",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0012116",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1002/advs.77475",
+   "id": "pmid:42667167",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42667167",
+   "title": "Optimized Cas9-Enriched Nanopore Sequencing and Analysis Workflow for Clinical Diagnosis of Repeat Expansion Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02053-8",
+   "id": "pmid:42484951",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42484951",
+   "title": "Comprehensive Characterization of Clinical Phenotypes and CTG Repeat-Associated Manifestations in Spinocerebellar Ataxia Type 8.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/nar/gkag730",
+   "id": "pmid:42483834",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42483834",
+   "title": "Upstream non-AUG initiation and ribosomal -1 frameshifting in ATXN8OS CTA/CTG repeat-associated translation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02041-y",
+   "id": "pmid:42371259",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42371259",
+   "title": "Phenotype and Genetics of Spinocerebellar Ataxia Type 27B: Novel Movement-disorder Features, Cognitive Impairment, and Repeat Expansion Findings.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02019-w",
+   "id": "pmid:42105044",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42105044",
+   "title": "Novel Imaging Phenotype in Spinal Cerebellar Ataxia Type 8: Symmetrical White Matter Changes without Cerebellar Atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-026-02003-4",
+   "id": "pmid:42096001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42096001",
+   "title": "Identification of FGF14 GAA Expansions in Polish Patients with Undiagnosed Cerebellar Ataxia - A Preliminary Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.64898/2026.04.30.26352103",
+   "id": "pmid:42094143",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42094143",
+   "title": "Genome-wide detection and clinical prioritization of tandem repeat outliers using long-read sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.26508/lsa.202503555",
+   "id": "pmid:41771688",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41771688",
+   "title": "Metformin improves RAN protein pathology, alternative splicing, and behavioral phenotypes in SCA8 mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.ebiom.2026.106190",
+   "id": "pmid:41762523",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41762523",
+   "title": "Short tandem repeat expansions in patients with neurodegenerative dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.scr.2025.103879",
+   "id": "pmid:41353794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41353794",
+   "title": "Generation of an induced pluripotent stem cell line (KCGMHi003-A) from a patient with spinocerebellar ataxia type 8 (SCA8).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2025.108075",
+   "id": "pmid:41082794",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41082794",
+   "title": "The genetic landscape of spinocerebellar ataxias in Taiwan: Insights from 876 genetically confirmed cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1177/25424823251385561",
+   "id": "pmid:41079917",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41079917",
+   "title": "Cognitive-predominant spinocerebellar ataxia type 8 with posterior cingulate cortex hypoperfusion mimicking early-onset Alzheimer's disease: A case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.70081",
+   "id": "pmid:41074692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41074692",
+   "title": "Association of Non-Coding Repeat Expansions with Parkinson's Disease Risk: Evidence from a UK Biobank-Based Whole-Genome Sequencing Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1661707",
+   "id": "pmid:41001200",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41001200",
+   "title": "Spinocerebellar ataxias masquerading as movement disorders: clinical and genetic characterization.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-025-01906-y",
+   "id": "pmid:40906330",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40906330",
+   "title": "Ocular Motor and Vestibular Profile in Spinocerebellar Ataxia Type 27B: Toward a Practical Bedside Diagnostic Framework.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-025-04391-2",
+   "id": "pmid:40890648",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40890648",
+   "title": "Hemichorea as the sole clinical manifestation of spinocerebellar ataxia type 8: a case report.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13328-1",
+   "id": "pmid:40844737",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40844737",
+   "title": "Whole genome sequencing analysis in primary lateral sclerosis (PLS) patients reveals mutations in neurological diseases-causing genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fneur.2025.1606305",
+   "id": "pmid:40765612",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40765612",
+   "title": "Non-coding repeat analyses in patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcaf188",
+   "id": "pmid:40488180",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40488180",
+   "title": "Diagnostic yield and limitations of whole-genome sequencing for hereditary cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/acn3.70008",
+   "id": "pmid:40007153",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40007153",
+   "title": "Targeted Long-Read Sequencing as a Single Assay Improves the Diagnosis of Spastic-Ataxia Disorders.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcae217",
+   "id": "pmid:38961870",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38961870",
+   "title": "Tremor-associated short tandem repeat intermediate and pathogenic expansions in familial essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s11033-023-09023-x",
+   "id": "pmid:38227102",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38227102",
+   "title": "Early-onset familial essential tremor is associated with nucleotide expansions of spinocerebellar ataxia in China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-023-01651-0",
+   "id": "pmid:38165578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38165578",
+   "title": "The Cerebellar Cognitive Affective/Schmahmann Syndrome Scale in Spinocerebellar Ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1515/biol-2022-0762",
+   "id": "pmid:38152578",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38152578",
+   "title": "Incidence of different pressure patterns of spinal cerebellar ataxia and analysis of imaging and genetic diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-023-01620-7",
+   "id": "pmid:37906407",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37906407",
+   "title": "The Frequency of Intermediate Alleles in Patients with Cerebellar Phenotypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s10038-023-01200-x",
+   "id": "pmid:37848721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37848721",
+   "title": "Prevalence of repeat expansions causing autosomal dominant spinocerebellar ataxias in Hokkaido, the northernmost island of Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/sciadv.ade2044",
+   "id": "pmid:37146135",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37146135",
+   "title": "Short tandem repeat expansions in sporadic amyotrophic lateral sclerosis and frontotemporal dementia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.nbd.2023.106112",
+   "id": "pmid:37003406",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37003406",
+   "title": "Systematic assessment of plasma biomarkers in spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/neup.12894",
+   "id": "pmid:36703300",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36703300",
+   "title": "Neuropathology of spinocerebellar ataxia type 8: Common features and unique tauopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000200038",
+   "id": "pmid:36530930",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36530930",
+   "title": "Diagnostic Efficacy of Genetic Studies in a Series of Hereditary Cerebellar Ataxias in Eastern Spain.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/braincomms/fcab207",
+   "id": "pmid:34622207",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34622207",
+   "title": "Genome sequencing identifies rare tandem repeat expansions and copy number variants in Lennox-Gastaut syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2021.07.010",
+   "id": "pmid:34284285",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34284285",
+   "title": "Genetic etiology of a Chinese ataxia cohort: Expanding the mutational spectrum of hereditary ataxias.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41398-021-01211-2",
+   "id": "pmid:33526774",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33526774",
+   "title": "Genome sequencing broadens the range of contributing variants with clinical implications in schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10286-020-00759-1",
+   "id": "pmid:33502644",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33502644",
+   "title": "Frequency of spinocerebellar ataxia mutations in patients with multiple system atrophy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-019-09519-2",
+   "id": "pmid:31471687",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/31471687",
+   "title": "Genetic and clinical analyses of spinocerebellar ataxia type 8 in mainland China.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000252",
+   "id": "pmid:30109267",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30109267",
+   "title": "Noncoding repeat expansions for ALS in Japan are associated with the",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-017-1009-9",
+   "id": "pmid:29316893",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29316893",
+   "title": "Frequency of SCA8, SCA10, SCA12, SCA36, FXTAS and C9orf72 repeat expansions in SCA patients negative for the most common SCA subtypes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2017.08.3256",
+   "id": "pmid:29111027",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29111027",
+   "title": "Sequence configuration of spinocerebellar ataxia type 8 repeat expansions in a Japanese cohort of 797 ataxia subjects.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.14802/jmd.17011",
+   "id": "pmid:28782341",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28782341",
+   "title": "Genetic Screening for Spinocerebellar Ataxia Genes in a Japanese Single-Hospital Cohort.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/ane.12744",
+   "id": "pmid:28229454",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28229454",
+   "title": "Analysis of a fully penetrant spinocerebellar ataxia type 8 Brazilian family.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/nxg.0000000000000123",
+   "id": "pmid:27896316",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27896316",
+   "title": "Compound heterozygous intermediate MJD alleles cause cerebellar ataxia with sensory neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-015-0425-y",
+   "id": "pmid:26374734",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26374734",
+   "title": "Analysis of SCA8, SCA10, SCA12, SCA17 and SCA19 in patients with unknown spinocerebellar ataxia: a Thai multicentre study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2015.06.004",
+   "id": "pmid:26077168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/26077168",
+   "title": "Genetic analysis of ten common degenerative hereditary ataxia loci in patients with essential tremor.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2014.10.036",
+   "id": "pmid:25466696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25466696",
+   "title": "Mutational screening of 320 Brazilian patients with autosomal dominant spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/neup.12042",
+   "id": "pmid:23711133",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23711133",
+   "title": "Novel neuronal cytoplasmic inclusions in a patient carrying SCA8 expansion mutation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.09.006",
+   "id": "pmid:23026538",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23026538",
+   "title": "Investigation of SCA10 in the Cypriot population: further exclusion of SCA dynamic repeat mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.5114/ninp.2012.28253",
+   "id": "pmid:22581592",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22581592",
+   "title": "Rapid detection of large expansions in progressive myoclonus epilepsy type 1, myotonic dystrophy type 2 and spinocerebellar ataxia type 8.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2012.03.019",
+   "id": "pmid:22520093",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22520093",
+   "title": "Analysis of spinocerebellar ataxias due to expanded triplet repeats in Greek patients with cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-012-6430-9",
+   "id": "pmid:22297462",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22297462",
+   "title": "Genetic screening of Greek patients with Huntington\u2019s disease phenocopies identifies an SCA8 expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:22053702",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22053702",
+   "title": "Detection of large expansions in SCA8 using a fluorescent repeat-primed PCR assay.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1073/pnas.1013343108",
+   "id": "pmid:21173221",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21173221",
+   "title": "Non-ATG-initiated translation directed by microsatellite expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2010.03.006",
+   "id": "pmid:20403608",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20403608",
+   "title": "Coexisting huntingtin and SCA8 repeat expansion: case report of a severe complex neurodegenerative syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-009-0015-2",
+   "id": "pmid:19259763",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19259763",
+   "title": "The genetic aetiology of late-onset chronic progressive cerebellar ataxia. A population-based study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00439-009-0641-x",
+   "id": "pmid:19229559",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19229559",
+   "title": "SCA8 repeat expansion: large CTA/CTG repeat alleles in neurological disorders and functional implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jns.2008.06.003",
+   "id": "pmid:18684474",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18684474",
+   "title": "Severe symptoms of 16q-ADCA coexisting with SCA8 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s12311-008-0010-7",
+   "id": "pmid:18418692",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18418692",
+   "title": "Bidirectional expression of the SCA8 expansion mutation: one mutation, two genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2007.09.055",
+   "id": "pmid:17961920",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17961920",
+   "title": "Case control analysis of repeat expansion size in ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1523/jneurosci.2595-06.2006",
+   "id": "pmid:17005861",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17005861",
+   "title": "Targeted deletion of a single Sca8 ataxia locus allele in mice causes abnormal gait, progressive loss of motor coordination, and Purkinje cell dendritic deficits.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.b.30235",
+   "id": "pmid:16184604",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16184604",
+   "title": "Haplotype diversity and somatic instability in normal and expanded SCA8 alleles.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.schres.2005.06.018",
+   "id": "pmid:16054804",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16054804",
+   "title": "Expanded trinucleotide repeats in the TBP/SCA17 gene mapped to chromosome 6q27 are associated with schizophrenia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00239-004-2628-5",
+   "id": "pmid:15553088",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15553088",
+   "title": "Comparative genetics of functional trinucleotide tandem repeats in humans and apes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.61.5.727",
+   "id": "pmid:15148151",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15148151",
+   "title": "Molecular genetics of hereditary spinocerebellar ataxia: mutation analysis of spinocerebellar ataxia genes and CAG/CTG repeat expansion detection in 225 Italian families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1046/j.1600-0404.2003.00229.x",
+   "id": "pmid:15080863",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15080863",
+   "title": "Analysis of trinucleotide repeats in different SCA loci in spinocerebellar ataxia patients and in normal population of Taiwan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.cub.2004.01.034",
+   "id": "pmid:14972680",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14972680",
+   "title": "The spinocerebellar ataxia 8 noncoding RNA causes neurodegeneration and associates with staufen in Drosophila.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp.2002.004895",
+   "id": "pmid:14966163",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14966163",
+   "title": "Autosomal dominant cerebellar ataxia: SCA2 is the most frequent mutation in eastern India.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:14960773",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14960773",
+   "title": "Polymorphism of trinucleotide repeats in non-translated regions of SCA8 and SCA12 genes: allele distribution in a Polish control group.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/j.0009-9163.2004.00213.x",
+   "id": "pmid:14756671",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/14756671",
+   "title": "Genetic testing in spinocerebellar ataxia in Taiwan: expansions of trinucleotide repeats in SCA8 and SCA17 are associated with typical Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.10608",
+   "id": "pmid:12838526",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12838526",
+   "title": "Do CTG expansions at the SCA8 locus cause ataxia?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awg130",
+   "id": "pmid:12764052",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12764052",
+   "title": "A novel autosomal dominant spinocerebellar ataxia (SCA22) linked to chromosome 1p21-q23.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/367775",
+   "id": "pmid:12545428",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12545428",
+   "title": "SCA8 repeat expansion: large CTA/CTG repeat alleles are more common in ataxic patients, including those with SCA6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0304-3940(02)01249-1",
+   "id": "pmid:12505613",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12505613",
+   "title": "Understanding the dynamics of Spinocerebellar Ataxia 8 (SCA8) locus through a comparative genetic approach in humans and apes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.12.1952",
+   "id": "pmid:12470185",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12470185",
+   "title": "A family with spinocerebellar ataxia type 8 expansion and vitamin E deficiency ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1399-0004.2002.620509.x",
+   "id": "pmid:12431257",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12431257",
+   "title": "SCA8 in the Spanish population including one homozygous patient.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1034/j.1399-0004.2002.620412.x",
+   "id": "pmid:12372061",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12372061",
+   "title": "Genetic and clinical analysis of spinocerebellar ataxia type 8 repeat expansion in Yugoslavia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-002-0760-y",
+   "id": "pmid:12140678",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12140678",
+   "title": "Analysis of SCA8 and SCA12 loci in 134 Italian ataxic patients negative for SCA1-3, 6 and 7 CAG expansions.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/humrep/17.6.1578",
+   "id": "pmid:12042281",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12042281",
+   "title": "Increased (CTG/CAG)(n) lengths in myotonic dystrophy type 1 and Machado-Joseph disease genes in idiopathic azoospermia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.59.4.623",
+   "id": "pmid:11939898",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11939898",
+   "title": "Trinucleotide repeats in 202 families with ataxia: a small expanded (CAG)n allele at the SCA17 locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.58.3.411",
+   "id": "pmid:11839840",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11839840",
+   "title": "Spastic paraplegia, ataxia, mental retardation (SPAR): a novel genetic disorder.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/00041444-200112000-00004",
+   "id": "pmid:11807410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11807410",
+   "title": "Is the 31 CAG repeat allele of the spinocerebellar ataxia 1 (SCA1) gene locus non-specifically associated with trinucleotide expansion diseases?",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.11.1856",
+   "id": "pmid:11708995",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11708995",
+   "title": "Genetic and clinical analysis of spinocerebellar ataxia type 8 repeat expansion in Italy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.57.7.1310",
+   "id": "pmid:11591855",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11591855",
+   "title": "SCA8 repeat expansions in ataxia: a controversial association.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1001/archneur.58.7.1105",
+   "id": "pmid:11448300",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11448300",
+   "title": "Frequency analysis of autosomal dominant cerebellar ataxias in Taiwanese patients and clinical and molecular characterization of spinocerebellar ataxia type 6.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.56.2.234",
+   "id": "pmid:11160961",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11160961",
+   "title": "Clinical features and genetic analysis of a new form of spinocerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:11121196",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11121196",
+   "title": "Detection of expansion regions in Portuguese bipolar families.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(00)00446-9",
+   "id": "pmid:11102643",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11102643",
+   "title": "Asymptomatic CTG expansion at the SCA8 locus is associated with cerebellar atrophy on MRI.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s004390000346",
+   "id": "pmid:11030410",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11030410",
+   "title": "Genetic background of apparently idiopathic sporadic cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:10976642",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10976642",
+   "title": "Clinical and genetic findings in Finnish ataxia patients with the spinocerebellar ataxia 8 repeat expansion.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/9.14.2125",
+   "id": "pmid:10958651",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10958651",
+   "title": "SCA8 CTG repeat: en masse contractions in sperm and intergenerational sequence changes may play a role in reduced penetrance.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s0022-510x(00)00313-0",
+   "id": "pmid:10785256",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10785256",
+   "title": "Prevalence of triplet repeat expansion in ataxia patients from Hokkaido, the northernmost island of Japan.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1086/302803",
+   "id": "pmid:10712198",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10712198",
+   "title": "An unstable trinucleotide-repeat region on chromosome 13 implicated in spinocerebellar ataxia: a common expansion locus.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/73411",
+   "id": "pmid:10700168",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10700168",
+   "title": "Large, expanded repeats in SCA8 are not confined to patients with cerebellar ataxia.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1212/wnl.54.4.950",
+   "id": "pmid:10690991",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10690991",
+   "title": "Molecular and clinical analyses of spinocerebellar ataxia type 8 in Japan.",
+   "type": "article-journal"
+  }
+ ],
+ "conflicts": [
+  {
+   "chosen": 50,
+   "path": "length_model.benign_max",
+   "reason": "GeneReviews = STRchive (combined CTA+CTG); STRipy counts CTG only (normal 2-37, intermediate 38-79, pathogenic >=80)",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 50
+    },
+    {
+     "source": "GeneReviews NBK1268",
+     "value": 50
+    },
+    {
+     "source": "STRipy",
+     "value": 37
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "path": "length_model.pathogenic_min",
+   "reason": "GeneReviews; note reduced penetrance at all sizes",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 71
+    },
+    {
+     "source": "GeneReviews NBK1268",
+     "value": 71
+    },
+    {
+     "source": "STRipy",
+     "value": 80
+    }
+   ]
+  },
+  {
+   "chosen": 25,
+   "path": "motifs.ref_copies",
+   "reason": "GeneReviews counting convention is combined; CTG-only count is 15",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 15.3
+    },
+    {
+     "source": "UCSC hg38 CTG only",
+     "value": 15
+    },
+    {
+     "source": "UCSC hg38 CTA+CTG",
+     "value": 25
+    }
+   ]
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)15; seed end included 1 bp (C) of the 3' flank",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713515;end=70713560"
+    },
+    {
+     "note": "hg19 chr13:70713515-70713560",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ATXN8OS"
+    }
+   ],
+   "reason": "Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg19 end 70713560.",
+   "replaces": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 70713561,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     }
+    ],
+    "start0": 70713515
+   },
+   "value": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 70713560,
+    "length_bp": 45,
+    "start0": 70713515
+   }
+  },
+  "hg38": {
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)15, preceded by (CTA)10 outside interval",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139383;end=70139428"
+    },
+    {
+     "note": "hg38 chr13:70139383-70139428",
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ATXN8OS"
+    }
+   ],
+   "reason": "Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg38 end 70139428.",
+   "replaces": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 70139429,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+     }
+    ],
+    "start0": 70139383
+   },
+   "value": {
+    "chrom": "chr13",
+    "convention": "0-based half-open",
+    "end": 70139428,
+    "length_bp": 45,
+    "start0": 70139383
+   }
+  },
+  "t2t": {
+   "chrom": "chr13",
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "note": "(CTG)9, preceded by (CTA)9; already unit-aligned",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361243;end=69361270"
+    }
+   ],
+   "convention": "0-based half-open",
+   "end": 69361270,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    }
+   ],
+   "start0": 69361243
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Harriet Dashnow",
+   "Curator": "Macayla Weiner",
+   "Date": "08/12/2025",
+   "Description": "SCA8 is associated with a dominantly inherited CTG\u2022CAG repeat expansion at the ATXN8OS/ATXN8 locus. Evidence includes expanded alleles in SCA8 families with reduced penetrance, enrichment of CCG\u2022CGG interruptions in higher-penetrance families, bidirectional transcription producing noncoding CUG-containing ATXN8OS RNA and CAG/polyglutamine products, and cell/model data supporting RNA and protein gain-of-function mechanisms.",
+   "Disease_ID": "SCA8",
+   "Gene": "ATXN8OS",
+   "Inheritance": "AD",
+   "Locus_ID": "SCA8_ATXN8OS",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 2,
+    "Functional Alteration": 0,
+    "Models": 3.0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Definitive",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:10192387",
+     "Evidence detail": "ATXN8OS is transcribed through the SCA8 CTG repeat as a processed, untranslated CUG-containing RNA; brain/cerebellar expression supports a locus-specific RNA function.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:10192387",
+     "Evidence detail": "Supports ATXN8OS transcription and possible antisense regulatory biology.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:10192387",
+     "Evidence detail": "Strand-specific RT-PCR/RACE showed the CTG repeat is in a spliced, polyadenylated ATXN8OS transcript expressed in brain and overlapping an opposite-strand transcript, supporting locus-specific regulatory impact.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:16804541",
+     "Evidence detail": "A transgenic SCA8 mouse model was created with the full-length human SCA8 (CTG)116 expansion transcribed under its endogenous promoter. The mice developed a progressive neurological phenotype and reduced cerebellar-cortical inhibition.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "1999-04-01"
+     ]
+    },
+    {
+     "Citation": "pmid:34632710",
+     "Evidence detail": "Patient-derived repeat constructs in T98/HEK293T cells showed CCG\u2022CGG interruptions increased cell toxicity, p-eIF2\u03b1 activation, and polyAla/polySer RAN protein levels independent of RNA abundance.",
+     "Evidence type": "Cell culture",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Models",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2021-11-08"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:34632710",
+     "Evidence detail": "Large SCA8 cohort of 77 families including 199 expansion carriers (111 affected, 88 asymptomatic); 10 families showed autosomal-dominant inheritance and CCG\u2022CGG interruptions were enriched in families with multiple affected individuals.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2021-11-08"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 22.61,
+   "references": [
+    "pmid:34632710",
+    "pmid:10192387",
+    "pmid:16804541"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 5.5,
+    "Genetic Evidence": 6.0
+   },
+   "total_score": 11.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Typical: third to fifth decade (20-49); Range: 0 [@genereviews:NBK1268] - 76 [@pmid:40015980]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 76.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "clingen": {
+   "provenance": [
+    {
+     "id": "ATXN8OS",
+     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)",
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity"
+    }
+   ],
+   "value": {
+    "status": "no ClinGen gene-disease validity assertion"
+   }
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Spinocerebellar ataxia type 8"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Spinocerebellar ataxia type 8 (SCA8) is a subtype of type I autosomal dominant cerebellar ataxia (ADCA type I) characterized by cerebellar ataxia and cognitive dysfunction in almost three quarters of patients and pyramidal and sensory signs in approximately a third of patients [@mondo:0012116]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "SCA8"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "spinocerebellar_ataxia"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "Definitive"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "4956"
+   ]
+  },
+  "gencc": {
+   "provenance": [
+    {
+     "id": "GenCC release 2026-11-08",
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations"
+    }
+   ],
+   "value": {
+    "MONDO:0012116": {
+     "classification": "Moderate",
+     "moi": "Autosomal dominant",
+     "submitters": [
+      "Ambry Genetics"
+     ]
+    }
+   }
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "HP:0000020 Urinary incontinence",
+    "HP:0000273 Facial grimacing",
+    "HP:0000514 Slow saccadic eye movements",
+    "HP:0000639 Nystagmus",
+    "HP:0000641 Dysmetric saccades",
+    "HP:0000716 Depression",
+    "HP:0000763 Sensory neuropathy",
+    "HP:0000802 Impotence",
+    "HP:0001251 Ataxia",
+    "HP:0001257 Spasticity",
+    "HP:0001260 Dysarthria",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001332 Dystonia",
+    "HP:0001337 Tremor",
+    "HP:0001347 Hyperreflexia",
+    "HP:0002015 Dysphagia",
+    "HP:0002062 Abnormal pyramidal tract morphology",
+    "HP:0002063 Rigidity",
+    "HP:0002066 Gait ataxia",
+    "HP:0002067 Bradykinesia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002073 Progressive cerebellar ataxia",
+    "HP:0002172 Postural instability",
+    "HP:0002311 Incoordination",
+    "HP:0002317 Unsteady gait",
+    "HP:0002464 Spastic dysarthria",
+    "HP:0002495 Impaired vibratory sensation",
+    "HP:0002835 Aspiration",
+    "HP:0006855 Cerebellar vermis atrophy",
+    "HP:0007256 Abnormal pyramidal sign",
+    "HP:0007772 Impaired smooth pursuit",
+    "HP:0009830 Peripheral neuropathy",
+    "HP:0012110 Hypoplasia of the pons"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "SPN304"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Polyglutamine/toxic gain-of-function [@omim:608768; @genereviews:NBK1268]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "332457"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "0012116"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "608768"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "98760"
+   ]
+  },
+  "prevalence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "0.5/100000"
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "<1/100,000 [@pmid:29100084]; expansion in 1:100-1200 chromosomes [@genereviews:NBK1268]. Found across ethnicities/ancestries, with population-dependent prevalence [@genereviews:NBK1268]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 49.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 20.0
+  },
+  "variant_catalog": {
+   "provenance": [
+    {
+     "id": "VCV000000192",
+     "note": "esummary",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)"
+    },
+    {
+     "id": "VCV000562101",
+     "note": "esummary",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Benign",
+     "id": "VCV000000192",
+     "name": "NR_002717.2(ATXN8OS):n.1103CTG[15_40]"
+    },
+    {
+     "classification": "Pathogenic; risk factor",
+     "id": "VCV000562101",
+     "name": "NR_002717.2(ATXN8OS):n.1103CTG[(107_127)]"
+    }
+   ]
+  }
+ },
+ "gaps": [
+  "PanelApp has no gene-level ATXN8OS record; STR-entity panels not checked",
+  "No per-ancestry allele frequency used; interruption positions in expanded alleles not quantified"
+ ],
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "ATXN8OS"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "+"
+  },
+  "hgnc_id": {
+   "provenance": [
+    {
+     "id": "HGNC:10561",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol"
+    }
+   ],
+   "value": "HGNC:10561"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "SCA8_ATXN8OS"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Coding Exon 1, or 3' UTR depending on transcript"
+  },
+  "mane_select": {
+   "provenance": [
+    {
+     "id": "HGNC:10561",
+     "note": "mane_select",
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references (call_tool)"
+    }
+   ],
+   "value": {
+    "ensembl": "ENST00000424524.3",
+    "refseq": "NR_185841.1"
+   }
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "603680"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "1999 [@pmid:10192387]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1268:0037",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 50
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 15
+  },
+  "counting_convention": {
+   "provenance": [
+    {
+     "id": "NBK1268:0036",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1268:0035",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": "combined (CTA)n + (CTG)n repeat count (GeneReviews NBK1268); STRchive interval spans the CTG tract only"
+  },
+  "intermediate_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "intermediate_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 70
+  },
+  "intermediate_min": {
+   "provenance": [
+    {
+     "id": "NBK1268:0037",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "STRchive intermediate_min 50 equals benign_max 50 (overlap); GeneReviews NBK1268 Table 9 footnote 8 gives 51-70.",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "intermediate_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    },
+    "value": 50
+   },
+   "value": 51
+  },
+  "pathogenic_max": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_max",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1268:0037",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 1300
+  },
+  "pathogenic_min": {
+   "confirmed_by": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    },
+    {
+     "id": "NBK1268:0037",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 71
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "pmid:42667167",
+    "pmid:42484951",
+    "pmid:42483834",
+    "pmid:42371259",
+    "pmid:42105044",
+    "pmid:42096001",
+    "pmid:42094143",
+    "pmid:41771688",
+    "pmid:41762523",
+    "pmid:41353794",
+    "pmid:41082794",
+    "pmid:41079917",
+    "pmid:41074692",
+    "pmid:41001200",
+    "pmid:40906330",
+    "pmid:40890648",
+    "pmid:40844737",
+    "pmid:40765612",
+    "pmid:40488180",
+    "pmid:40007153",
+    "pmid:38961870",
+    "pmid:38227102",
+    "pmid:38165578",
+    "pmid:38152578",
+    "pmid:37906407",
+    "pmid:37848721",
+    "pmid:37146135",
+    "pmid:37003406",
+    "pmid:36703300",
+    "pmid:36530930",
+    "pmid:34622207",
+    "pmid:34600502",
+    "pmid:34284285",
+    "pmid:33526774",
+    "pmid:33502644",
+    "pmid:31471687",
+    "pmid:30109267",
+    "pmid:29316893",
+    "pmid:29111027",
+    "pmid:28782341",
+    "pmid:28229454",
+    "pmid:27896316",
+    "pmid:26374734",
+    "pmid:26077168",
+    "pmid:25466696",
+    "pmid:23711133",
+    "pmid:23026538",
+    "pmid:22581592",
+    "pmid:22520093",
+    "pmid:22297462",
+    "pmid:22053702",
+    "pmid:21173221",
+    "pmid:20403608",
+    "pmid:19259763",
+    "pmid:19229559",
+    "pmid:18684474",
+    "pmid:18418692",
+    "pmid:17961920",
+    "pmid:17005861",
+    "pmid:16184604",
+    "pmid:16054804",
+    "pmid:15553088",
+    "pmid:15148151",
+    "pmid:15080863",
+    "pmid:14972680",
+    "pmid:14966163",
+    "pmid:14960773",
+    "pmid:14756671",
+    "pmid:12838526",
+    "pmid:12764052",
+    "pmid:12545428",
+    "pmid:12505613",
+    "pmid:12470185",
+    "pmid:12431257",
+    "pmid:12372061",
+    "pmid:12140678",
+    "pmid:12042281",
+    "pmid:11939898",
+    "pmid:11839840",
+    "pmid:11807410",
+    "pmid:11708995",
+    "pmid:11591855",
+    "pmid:11448300",
+    "pmid:11160961",
+    "pmid:11121196",
+    "pmid:11102643",
+    "pmid:11030410",
+    "pmid:10976642",
+    "pmid:10958651",
+    "pmid:10785256",
+    "pmid:10712198",
+    "pmid:10700168",
+    "pmid:10690991"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "NBK1268"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "ATXN8OS"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "genereviews:NBK1268",
+    "pmid:40015980",
+    "omim:608768",
+    "pmid:16804541",
+    "pmid:20373340",
+    "pmid:28451643",
+    "pmid:34632710",
+    "pmid:29100084",
+    "pmid:10192387",
+    "mondo:0012116"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "ATXN8OS"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "TR125263",
+    "TR125264"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "Expansion_SCA8/ATXN8"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "5356762"
+   ]
+  }
+ },
+ "model": {
+  "class": "complex",
+  "engine_features": [
+   "segment_grammar",
+   "rare_interruption_states",
+   "parent_of_origin_instability (maternal expansion)",
+   "reduced_penetrance_labels"
+  ]
+ },
+ "motifs": {
+  "grammar": {
+   "provenance": [
+    {
+     "id": "NBK1268:0035",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "PMID:16804541",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:34632710",
+     "note": "CCG/CGG interruptions raise RAN translation (seed note)",
+     "source": "PubMed"
+    }
+   ],
+   "value": [
+    {
+     "count_range": [
+      1,
+      21
+     ],
+     "note": "adjacent (CTA)n, 1-21 units; reference (CTA)10 hg38, (CTA)9 CHM13",
+     "segment": "prefix",
+     "states": {
+      "CTA": "self-loop"
+     }
+    },
+    {
+     "note": "interruptions seen in full-penetrance expansions; most normal alleles pure",
+     "segment": "body",
+     "states": {
+      "CCG|CTA|CTC|CCA|CTT": "rare interruption",
+      "CTG": "self-loop"
+     }
+    }
+   ]
+  },
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "CCG",
+    "ACT",
+    "CCT",
+    "ACC",
+    "CTT"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "CCG",
+    "ACT",
+    "CCT",
+    "ACC",
+    "CTT"
+   ]
+  },
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    {
+     "count": 10,
+     "motif": "CTA",
+     "type": "flank_repeat"
+    },
+    {
+     "count": null,
+     "motif": "CTG",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": 15.3
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "unit_alphabet": {
+   "provenance": [
+    {
+     "id": "NBK1268:0035",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "interruption_reference_orientation",
+     "file": "data/STRchive-loci.json",
+     "source": "STRchive"
+    }
+   ],
+   "value": [
+    "CTA",
+    "CTG",
+    "CCG",
+    "CTC",
+    "CCA",
+    "CTT"
+   ]
+  }
+ },
+ "notes": {
+  "assays": {
+   "provenance": [
+    {
+     "id": "NBK1268:0037",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "value": [
+    "conventional PCR (normal sizing)",
+    "RP-PCR / TP-PCR",
+    "long-range PCR",
+    "Southern blot",
+    "long-read sequencing"
+   ]
+  },
+  "callers": {
+   "provenance": [
+    {
+     "note": "generic STR callers (inferred)",
+     "source": "inferred"
+    }
+   ],
+   "value": [
+    "ExpansionHunter",
+    "TRGT",
+    "LongTR"
+   ]
+  },
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Two genes span the CTG/CAG repeat and are expressed in opposite directions: ATXN8, a nearly pure polyglutamine repeat protein in the CAG direction, and ATXN8OS, which is transcribed to a noncoding CUG repeat RNA [@pmid:16804541]. Reduced penetrance is found in alleles of all sizes, although penetrance appears higher at 71+ repeats and repeats at 50-70 appear less likely to result in disease [@genereviews:NBK1268; @pmid:20373340]. Roda et al. suggested that the ATXN8 or ATXN8OS gene should not be evaluated in isolation as a candidate gene for spinocerebellar degenerative disease [@pmid:28451643]. CCG/CGG interruptions in high-penetrance SCA8 families increase RAN translation and protein toxicity [@pmid:34632710]; Interruptions in CTG/CAG expansion by 1 or more CCG/CGG, CTA/TAG, CTC/GAG, CCA/TGG, or CTT/AAG trinucleotides have been observed in full-penetrance repeats [@pmid:16804541; @genereviews:NBK1268]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": "Short-read sequencing has been reported to underestimate expansion size [@pmid:40015980; @genereviews:NBK1268]. RP-PCR has detected large expansions while long-read sequencing and Southern blotting estimated size more accurately [@genereviews:NBK1268]. At low coverage, assembly-derived genotypes occasionally misrepresented single expansions as biallelic, which was resolved by using read-alignment-based genotyping instead [@pmid:42686677]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+   },
+   "value": [
+    "somatic_instability",
+    "anticipation",
+    "maternal_expansion",
+    "motif_affects_onset",
+    "motif_affects_penetrance"
+   ]
+  }
+ },
+ "reference_alleles": {
+  "hg19": {
+   "combined_cta_ctg": 25,
+   "copies": 15,
+   "normal": true,
+   "structure": "(CTA)10(CTG)15"
+  },
+  "hg38": {
+   "combined_cta_ctg": 25,
+   "copies": 15,
+   "normal": true,
+   "structure": "(CTA)10(CTG)15"
+  },
+  "t2t": {
+   "combined_cta_ctg": 18,
+   "copies": 9,
+   "normal": true,
+   "structure": "(CTA)9(CTG)9"
+  }
+ },
+ "schema": "tralala-locus-draft/1",
+ "strchive_id": "SCA8_ATXN8OS",
+ "unmapped": {},
+ "unverified": [
+  "(CTA)n range 1-21 taken from GeneReviews citing Koob 1999 / Moseley 2000 (primary not read)",
+  "Caller list is generic (inferred)"
+ ]
+}

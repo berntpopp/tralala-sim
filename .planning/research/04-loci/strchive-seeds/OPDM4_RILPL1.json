@@ -1,0 +1,945 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.ajhg.2022.01.012",
+   "id": "pmid:35148830",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35148830",
+   "title": "The CGG repeat expansion in RILPL1 is associated with oculopharyngodistal myopathy type 4.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ana.26436",
+   "id": "pmid:35700120",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35700120",
+   "title": "GGC Repeat Expansion of RILPL1 is Associated with Oculopharyngodistal Myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/s41576-024-00696-z",
+   "id": "pmid:38467784",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38467784",
+   "title": "Sequence composition changes in short tandem repeats: heterogeneity, detection, mechanisms and clinical implications.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12920-023-01586-9",
+   "id": "pmid:37864208",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37864208",
+   "title": "A large pedigree study confirmed the CGG repeat expansion of RILPL1 Is associated with oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s40478-026-02272-4",
+   "id": "pmid:41792844",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41792844",
+   "title": "Translation of expanded CGG repeats in LRP12 associated oculopharyngodistal myopathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2025-336590",
+   "id": "pmid:40645757",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40645757",
+   "title": "CGG repeat expansions in Charcot-Marie-Tooth disease: insights from the 100 000 Genomes Project.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3389/fgene.2025.1472907",
+   "id": "pmid:40084170",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40084170",
+   "title": "A case report of oculopharyngodistal myopathy with 126 CGG repeat expansions in",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mus.28200",
+   "id": "pmid:39044557",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39044557",
+   "title": "Clinical and pathological characteristics of OPDM4 patients in advanced disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jnnp-2024-333403",
+   "id": "pmid:39013564",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39013564",
+   "title": "Linking LRP12 CGG repeat expansion to inherited peripheral neuropathy.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg-2023-109345",
+   "id": "pmid:37923380",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/37923380",
+   "title": "Non-coding CGG repeat expansion in",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 124018297,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    }
+   ],
+   "start0": 124018267
+  },
+  "hg38": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 123533750,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    }
+   ],
+   "start0": 123533720
+  },
+  "t2t": {
+   "chrom": "chr12",
+   "convention": "0-based half-open",
+   "end": 123532603,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM4_RILPL1"
+    }
+   ],
+   "start0": 123532573
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/14/2025",
+   "Description": "A CGG/GGC repeat expansion in the 5\u2032 UTR/promoter region of RILPL1 is associated with autosomal dominant oculopharyngodistal myopathy type 4 (OPDM4). Uploaded sources report RILPL1 expansions in multiple affected individuals, including cohort-level evidence of 11 OPDM4 individuals, with pathogenic repeat sizes around 135\u2013197 repeats and much smaller repeat ranges in controls. Supporting evidence includes linkage/co-segregation in OPDM4 families, patient muscle pathology with rimmed vacuoles and p62-positive intranuclear inclusions, repeat-containing RNA foci with RNA-binding protein/p62 co-localization, and polyG/p62 co-localization in patient muscle. Regulatory studies show locus methylation/transcriptional context and bidirectional transcription across the repeat, but no consistent change in RILPL1 mRNA or protein levels in OPDM4 muscle.",
+   "Disease_ID": "OPDM4",
+   "Gene": "RILPL1",
+   "Inheritance": "AD",
+   "Locus_ID": "OPDM4_RILPL1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 1.5,
+    "Function": 1.5,
+    "Functional Alteration": 1.0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:35148830",
+     "Evidence detail": "In OPDM4 patient muscle, immunofluorescence showed glycine/polyG signal co-localized with p62 in intranuclear inclusions, consistent with repeat-associated polyG protein aggregation; the paper also notes gene-level RILPL1/RAB10 interaction biology.",
+     "Evidence type": "Protein interaction",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-03-03"
+     ]
+    },
+    {
+     "Citation": "pmid:35700120",
+     "Evidence detail": "Targeted methylation showed hypermethylation at the RILPL1 locus in unaffected ultralong expansion carriers, while OPDM4 patient muscle showed no significant RILPL1 mRNA or protein change; CAGE-seq and strand-specific RNA-seq supported alternative/antisense TSSs and bidirectional transcription across the repeat locus.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-09-01"
+     ]
+    },
+    {
+     "Citation": "pmid:35148830",
+     "Evidence detail": "Patient muscle biopsies showed rimmed vacuoles and intranuclear filamentous inclusions; RNA FISH/immunofluorescence showed expanded RILPL1 RNA foci co-localized with MBNL1 and p62 in intranuclear inclusions in OPDM4 muscle but not control muscle.",
+     "Evidence type": "Patient cells",
+     "Score": 1.0,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2022-03-03"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:37923380",
+     "Evidence detail": "In a 94-case Chinese OPDM cohort, 11 individuals were reported with RILPL1 CGG/GGC repeat expansions (OPDM4) after screening known OPDM repeat loci; the paper provides cohort-level support rather than detailed new RILPL1 proband descriptions.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2024-03-21"
+     ]
+    },
+    {
+     "Citation": "pmid:35700120",
+     "Evidence detail": "Parametric linkage analysis in Family 1 mapped disease to 12q24.3 with a maximum LOD score of 2.4007; RILPL1 GGC expansion was identified within the linked interval, tracked with affected relatives, and shared haplotype data supported a founder effect across families.",
+     "Evidence type": "Segregation",
+     "Score": 1.5,
+     "category_max_score": 3,
+     "evidence_category": "Collective Evidence",
+     "evidence_max_score": 3,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2022-09-01"
+     ]
+    }
+   ],
+   "publication_count": 3,
+   "publication_interval_years": 2.05,
+   "references": [
+    "pmid:37923380",
+    "pmid:35700120",
+    "pmid:35148830"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 2.5,
+    "Genetic Evidence": 7.5
+   },
+   "total_score": 10.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Typical: 18-30 [@pmid:35148830]; Range: 10-30 [@pmid:35700120]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 30.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 10.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Oculopharyngodistal myopathy type 4"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Ptosis, external ophthalmoplegia, facial weakness, and pharyngeal and distal limb weakness [@pmid:38876750]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "OPDM4"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "oculopharyngodistal_myopathy"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "12592"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "HP:0000183 Tongue muscle weakness",
+    "HP:0000218 High palate",
+    "HP:0000301 Abnormality of facial musculature",
+    "HP:0000408 Progressive sensorineural hearing impairment",
+    "HP:0000508 Ptosis",
+    "HP:0000544 External ophthalmoplegia",
+    "HP:0000590 Progressive external ophthalmoplegia",
+    "HP:0000597 Ophthalmoparesis",
+    "HP:0000651 Diplopia",
+    "HP:0001260 Dysarthria",
+    "HP:0001284 Areflexia",
+    "HP:0001288 Gait disturbance",
+    "HP:0001337 Tremor",
+    "HP:0001604 Vocal cord paresis",
+    "HP:0001611 Hypernasal speech",
+    "HP:0001824 Weight loss",
+    "HP:0002015 Dysphagia",
+    "HP:0002058 Myopathic facies",
+    "HP:0002091 Restrictive ventilatory defect",
+    "HP:0002100 Recurrent aspiration pneumonia",
+    "HP:0002174 Postural tremor",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002465 Poor speech",
+    "HP:0002505 Loss of ambulation",
+    "HP:0002705 High, narrow palate",
+    "HP:0002747 Respiratory insufficiency due to muscle weakness",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003458 EMG: myopathic abnormalities",
+    "HP:0003557 Increased variability in muscle fiber diameter",
+    "HP:0003736 Autophagic vacuoles",
+    "HP:0003805 Rimmed vacuoles",
+    "HP:0007149 Distal upper limb amyotrophy",
+    "HP:0007838 Progressive ptosis",
+    "HP:0008376 Nasal dysarthria",
+    "HP:0008756 Bowing of the vocal cords",
+    "HP:0008944 Distal lower limb amyotrophy",
+    "HP:0008959 Distal upper limb muscle weakness",
+    "HP:0008963 Tibialis muscle weakness",
+    "HP:0009027 Foot dorsiflexor weakness",
+    "HP:0009053 Distal lower limb muscle weakness",
+    "HP:0009063 Progressive distal muscle weakness",
+    "HP:0009073 Progressive proximal muscle weakness",
+    "HP:0012548 Fatty replacement of skeletal muscle",
+    "HP:0030192 Fatigable weakness of bulbar muscles",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0031162 Impaired oropharyngeal swallow response",
+    "HP:0200136 Oral-pharyngeal dysphagia",
+    "HP:0430015 Abnormal morphology of musculature of pharynx",
+    "HP:3000005 Abnormality of masseter muscle"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "OCL085"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Polyglutamine expansion leading to RNA-mediated gain-of-function mechanism [@pmid:38467784]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "1809981"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "0030712"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "619790"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "98897"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Population dependent: 21.6% of one OPDM cohort [@pmid:35148830]. Typically found in individuals of East Asian ancestry [@pmid:38876750]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 30.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 18.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "RILPL1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "OPDM4_RILPL1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "5' UTR"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "614092"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "2022 [@pmid:35148830]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 16
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 6
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 197
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 120
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "pmid:41792844",
+    "pmid:40645757",
+    "pmid:40084170",
+    "pmid:39044557",
+    "pmid:39013564",
+    "pmid:37923380"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "RILPL1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "pmid:35148830",
+    "pmid:35700120",
+    "pmid:38467784",
+    "pmid:37864208",
+    "pmid:38876750"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "RILPL1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "TR121403"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "STR_347096"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "5128610",
+    "609239"
+   ]
+  }
+ },
+ "motifs": {
+  "interruption_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "ACC",
+    "ACG",
+    "CCT"
+   ]
+  },
+  "interruption_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "interruption_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "GGT",
+    "CGT",
+    "AGG"
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": 11.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": [
+    "CGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/OPDM4_RILPL1"
+   },
+   "value": "Benign alleles have been documented to have 6-16 repeats [@pmid:37864208], while pathogenic repeats range from 120 to 197 repeats; there is no apparent relationship between allele size and age of onset [@pmid:37864208; @pmid:35148830]. Intermediate alleles may be associated with incomplete penetrance, or milder phenotypes [@pmid:35148830]. AGG, TGG, and CGT interruptions observed [@pmid:35148830; @pmid:35700120]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "OPDM4_RILPL1",
+ "unmapped": {}
+}

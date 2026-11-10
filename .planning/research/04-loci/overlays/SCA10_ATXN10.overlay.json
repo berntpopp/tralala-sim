@@ -1,0 +1,411 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "SCA10_ATXN10",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/SCA10_ATXN10.md",
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:10549",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:10549"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000252934.10",
+    "refseq": "NM_013236.4"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_get_gene_cross_references (call_tool)",
+     "id": "HGNC:10549",
+     "note": "mane_select"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg19",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=46191234;end=46191304",
+     "note": "(ATTCT)14 pure"
+    },
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ATXN10",
+     "note": "same interval"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_hg38",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=45795354;end=45795424",
+     "note": "(ATTCT)14 pure"
+    },
+    {
+     "source": "STRipy",
+     "url": "https://api.stripy.org/locus/ATXN10",
+     "note": "same interval"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "start_t2t",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=46280059;end=46280134",
+     "note": "(ATTCT)15 pure"
+    }
+   ]
+  },
+  {
+   "path": "length_model.benign_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "benign_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1175:0001"
+    }
+   ]
+  },
+  {
+   "path": "length_model.intermediate_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "intermediate_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1175:0001"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1175:0002"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_max",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_max",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1175:0002"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": [
+    "ATTCT",
+    "ATTCC",
+    "ATCCT",
+    "ATCCC",
+    "ATTTCT",
+    "ATATTCT",
+    "ATTCTTCT",
+    "ATGCT"
+   ],
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "interruption_reference_orientation",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:36092952"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:24318420"
+    }
+   ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "add",
+   "value": [
+    {
+     "class": "normal",
+     "structure": "(ATTCT)10-32 pure"
+    },
+    {
+     "class": "pure_expansion",
+     "structure": "(ATTCT)n",
+     "note": "reduced/no penetrance (Morato Torres 2022: PD or unaffected)"
+    },
+    {
+     "class": "mixed_ATTCC",
+     "structure": "(ATTCT)n-(ATTCC)n",
+     "note": "ATTCC block 3' of ATTCT (order inferred from notation)"
+    },
+    {
+     "class": "ATCCT_interrupted",
+     "structure": "(ATTCT)n with ATCCT/ATCCC blocks",
+     "note": "associated with seizures"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:36092952"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:24318420"
+    },
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "details",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": {
+    "MONDO:0011330": {
+     "classification": "Strong (Labcorp); Supportive (Orphanet)",
+     "moi": "Autosomal dominant"
+    }
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "GenCC release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": {
+    "status": "no ClinGen gene-disease validity assertion"
+   },
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "ATXN10",
+     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "id": "VCV000000999",
+     "name": "NM_013236.5(ATXN10):c.1173+54822_1173ATTCT[10_32]",
+     "classification": "Benign"
+    },
+    {
+     "id": "VCV003779389",
+     "name": "NM_013236.4(ATXN10):c.1174-11604ATTCT[13]",
+     "classification": "Uncertain significance"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+     "id": "VCV000000999",
+     "note": "esummary"
+    },
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+     "id": "VCV003779389",
+     "note": "esummary"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": [
+    "flanking PCR",
+    "ATTCT RP-PCR",
+    "Southern blot",
+    "long-range PCR",
+    "amplification-free targeted long reads (PacBio No-Amp)",
+    "optical genome mapping"
+   ],
+   "provenance": [
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1175:0002"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:36092952"
+    }
+   ]
+  },
+  {
+   "path": "notes.callers",
+   "action": "add",
+   "value": [
+    "ExpansionHunter",
+    "TRGT",
+    "LongTR"
+   ],
+   "provenance": [
+    {
+     "source": "inferred",
+     "note": "generic STR callers (inferred)"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "length_model.benign_max",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 32
+    },
+    {
+     "source": "GeneReviews NBK1175",
+     "value": 32
+    },
+    {
+     "source": "STRipy",
+     "value": 29
+    }
+   ],
+   "chosen": 32,
+   "reason": "GeneReviews (Matsuura 2000, Wang 2010)"
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 800
+    },
+    {
+     "source": "GeneReviews",
+     "value": 800
+    },
+    {
+     "source": "STRipy",
+     "value": 800
+    },
+    {
+     "source": "Morato Torres 2022 PMID:36092952",
+     "value": 850
+    }
+   ],
+   "chosen": 800,
+   "reason": "consensus; overlap 800-850 with reduced-penetrance range is acknowledged by GeneReviews"
+  }
+ ],
+ "model": {
+  "class": "interrupted_str",
+  "engine_features": [
+   "allele_motif_class",
+   "segment_grammar (ATTCT then ATTCC blocks)",
+   "somatic_mosaicism",
+   "penetrance_depends_on_motif"
+  ]
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 14,
+   "normal": true
+  },
+  "hg38": {
+   "copies": 14,
+   "normal": true
+  },
+  "t2t": {
+   "copies": 15,
+   "normal": true
+  }
+ },
+ "gaps": [
+  "Block lengths and ordering of ATTCC/ATCCT within expansions not quantified per population",
+  "PanelApp gene-level max is red; STR-entity listing not checked"
+ ],
+ "unverified": [
+  "ATTCC-block-at-3'-end position rule (inferred from (ATTCT)n-(ATTCC)n notation, full text not read)",
+  "Caller list generic (inferred)"
+ ]
+}

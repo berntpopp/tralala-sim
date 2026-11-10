@@ -1,0 +1,1098 @@
+{
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "ADTKD_MUC1",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/MUC1.md",
+  "coordinate_convention": {
+    "overlay": "0-based half-open",
+    "note": "Deep file gives 1-based closed coordinates (MucOneUp convention); starts converted by -1, ends unchanged. STRchive seed starts are already 0-based."
+  },
+  "fields": [
+    {
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:7508",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:7508"
+        }
+      ]
+    },
+    {
+      "path": "identity.ensembl_gene",
+      "action": "add",
+      "value": "ENSG00000185499",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:7508"
+        }
+      ]
+    },
+    {
+      "path": "identity.entrez_gene",
+      "action": "add",
+      "value": "4582",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:7508"
+        }
+      ]
+    },
+    {
+      "path": "identity.uniprot",
+      "action": "add",
+      "value": "P15941",
+      "provenance": [
+        {
+          "source": "GeneFoundry/uniprot",
+          "tool": "uniprot_get_protein",
+          "id": "P15941",
+          "note": "canonical 1,255 aa"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": null,
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:7508",
+          "note": "mane_select: [] (no MANE Select)"
+        }
+      ]
+    },
+    {
+      "path": "identity.refseq_select",
+      "action": "add",
+      "value": {
+        "transcript": "NM_001371720.2",
+        "protein": "NP_001358649.2"
+      },
+      "provenance": [
+        {
+          "source": "NCBI Datasets v2 product_report",
+          "id": "gene:4582"
+        }
+      ]
+    },
+    {
+      "path": "identity.legacy_transcript",
+      "action": "add",
+      "value": {
+        "transcript": "NM_002456.5",
+        "protein": "NP_002447.4"
+      },
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723",
+          "note": "Table 6"
+        }
+      ]
+    },
+    {
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "Ensembl"
+        }
+      ]
+    },
+    {
+      "path": "identity.location_in_gene",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "location_in_gene",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "NCBI Datasets",
+          "note": "T2T NM_001371720.2 exon 2 = 154327779-154330873 holds the whole array"
+        }
+      ]
+    },
+    {
+      "path": "identity.omim_gene",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene",
+          "id": "HGNC:7508"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "omim_gene",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "override",
+      "value": {
+        "chrom": "chr1",
+        "start0": 155188486,
+        "end": 155192239,
+        "convention": "0-based half-open",
+        "length_bp": 3753
+      },
+      "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:155188487-155192239; converted to 0-based start 155188486. STRchive start0 155188505 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+      "note": "3,753 bp, not a multiple of 60; reference does not tile into exact units",
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "44",
+          "note": "vntr_region, 1-based closed"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr1;start=155188486;end=155192239",
+          "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg19",
+      "action": "override",
+      "value": {
+        "chrom": "chr1",
+        "start0": 155160962,
+        "end": 155162030,
+        "convention": "0-based half-open",
+        "length_bp": 1068
+      },
+      "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:155160963-155162030; converted to 0-based start 155160962. STRchive start0 155160981 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+      "note": "1,068 bp; collapsed array, only units 1-2-3-4-5-C decode",
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "49",
+          "note": "vntr_region, 1-based closed"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr1;start=155160962;end=155162030",
+          "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr1",
+        "start0": 154328102,
+        "end": 154330802,
+        "convention": "0-based half-open",
+        "length_bp": 2700
+      },
+      "reason": "Keep MucOneUp boundary because the unit alphabet is defined against it. Deep file gives 1-based closed chr1:154328103-154330802; converted to 0-based start 154328102. STRchive start0 154328121 begins 19 bp further into the array (trims part of unit 9 in gene orientation).",
+      "note": "2,700 bp = 45 x 60; verified by sequence, not lifted over",
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/MUC1.md",
+          "section": "2. Coordinates"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=154328102;end=154330802",
+          "note": "array between MucOneUp 25-bp flank anchors (config.json:42-43); unit 1 through unit 9"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.flanks",
+      "action": "add",
+      "value": {
+        "orientation": "reference",
+        "anchor_left": "AGAGGTGCCGTTGTGCACCAGAGTAGAAGC",
+        "anchor_right": "TTCTCCACCTGGGGTAGAGCTTGCATGACC",
+        "identical_across_builds": true,
+        "long_flanks": "MucOneUp config.json:40-51, 10 kb each, gene orientation; hg19 and hg38 strings differ"
+      },
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/MUC1.md",
+          "section": "2. Coordinates"
+        },
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "40-51"
+        }
+      ]
+    },
+    {
+      "path": "motifs.motif_len",
+      "action": "override",
+      "value": 60,
+      "reason": "Unit length is 60 bp; STRchive motif_len 61 is the length of its dupC (C8) pathogenic unit. STRchive benign/reference motifs are 60 bp.",
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/MUC1.md",
+          "section": "3. Repeat structure"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_motif_reference_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_orientation",
+      "action": "add",
+      "value": "gene",
+      "note": "units are coding-strand; engine reverse-complements onto the + reference",
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "2-38"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "unit_length": 60,
+        "n_units": 36,
+        "file": "units/muc1_units.fa",
+        "source_units": "MucOneUp config.json:2-38",
+        "frame0_X_peptide": "AHGVTSAPDTRPAPGSTAPP",
+        "classes": {
+          "prefix": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4p",
+            "5"
+          ],
+          "body": [
+            "X",
+            "C",
+            "D",
+            "F",
+            "H",
+            "I",
+            "M",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "V",
+            "W",
+            "B",
+            "G",
+            "bJ",
+            "E",
+            "K",
+            "L",
+            "N",
+            "S",
+            "aH",
+            "5C",
+            "A",
+            "J"
+          ],
+          "suffix": [
+            "V",
+            "6",
+            "6p",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "flagged_conflicts": {
+          "L": "pos49 G (MucOneUp) / A (VNtyper)",
+          "R": "pos20 C/G",
+          "S": "pos18 G/A"
+        },
+        "known_incomplete": "Vrbacka 2026 reports 80 distinct units (46 novel); MucOneUp has 36"
+      },
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "2-38"
+        },
+        {
+          "source": "VNtyper",
+          "file": "reference/MUC1_motifs_Rev_com.fa",
+          "note": "34 units, reverse-complemented; lacks aH, bJ"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:41961547"
+        }
+      ]
+    },
+    {
+      "path": "motifs.structure",
+      "action": "add",
+      "value": {
+        "prefix": [
+          "1",
+          "2",
+          "3",
+          [
+            "4",
+            "4p"
+          ],
+          "5"
+        ],
+        "body": "markov",
+        "suffix_entry": "V",
+        "suffix": [
+          [
+            "6",
+            "6p"
+          ],
+          "7",
+          "8",
+          "9"
+        ],
+        "suffix_skip": {
+          "from": "6p",
+          "to": "8",
+          "p": 0.05
+        },
+        "suffix_counts_toward_length": true
+      },
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "docs/getting-started/concepts.md",
+          "lines": "114-123"
+        }
+      ]
+    },
+    {
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "order": 1,
+        "matrix": "MucOneUp config.json:66-189",
+        "end_state": "END after 9",
+        "fit": "first-order MLE from ~36 Wenzel 2018 structures (data/examples/vntr_database.tsv); recomputed within one structure"
+      },
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "66-189"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:29520014"
+        }
+      ]
+    },
+    {
+      "path": "motifs.reference_haplotype_t2t",
+      "action": "add",
+      "value": "1-2-3-4-5-C-X-D-E-C-X-X-X-A-A-B-X-X-X-X-B-A-A-B-X-X-X-X-X-X-G-A-B-X-X-X-X-X-X-X-V-6-7-8-9",
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/MUC1.md",
+          "section": "3. Repeat structure"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr1;start=154328102;end=154330802",
+          "note": "45/45 exact unit matches"
+        }
+      ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "empirical",
+      "note": "empirical histogram over Wenzel 2018 lengths (or two-component mixture); replaces normal(60) of MucOneUp config.json:190-196",
+      "provenance": [
+        {
+          "source": "tralala deep research",
+          "file": "04-loci/MUC1.md",
+          "section": "5. Length data"
+        }
+      ]
+    },
+    {
+      "path": "length_model.support",
+      "action": "add",
+      "value": [
+        20,
+        125
+      ],
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723"
+        }
+      ]
+    },
+    {
+      "path": "length_model.data",
+      "action": "add",
+      "value": {
+        "source": "MucOneUp data/examples/vntr_database.tsv (Wenzel 2018)",
+        "n_alleles": 44,
+        "range": [
+          42,
+          85
+        ],
+        "bimodal": {
+          "42-52": 22,
+          "69-85": 22
+        }
+      },
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "data/examples/vntr_database.tsv"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:29520014"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "add",
+      "value": null,
+      "note": "no pathogenic length range: disease is a frameshift in one unit, not a length change",
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0020726",
+          "note": "query OMIM:174000"
+        }
+      ]
+    },
+    {
+      "path": "disease.omim",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "OMIM:174000"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen_validity",
+      "action": "add",
+      "value": {
+        "classification": "Definitive",
+        "moi": "AD",
+        "date": "2021-01-13"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "MUC1"
+        },
+        {
+          "source": "STRchive criTRia",
+          "id": "CCID:005506"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc_validity",
+      "action": "add",
+      "value": {
+        "strongest": "Definitive",
+        "n_submitters": 5,
+        "range": [
+          "Limited",
+          "Definitive"
+        ],
+        "conflict": false
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:7508"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "confirm",
+      "note": "de novo cases occur",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "inheritance",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:42498060"
+        }
+      ]
+    },
+    {
+      "path": "disease.mechanism",
+      "action": "confirm",
+      "note": "frameshift -> MUC1fs neoprotein, toxic gain of function, accumulates in ERGIC; no LoF alleles known",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "mechanism",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723",
+          "note": "passage 0041"
+        }
+      ]
+    },
+    {
+      "path": "disease.modifier",
+      "action": "add",
+      "value": "fast progressors have fewer units on the wild-type allele and more on the mutant allele (~6% of variance)",
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:41000883"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:41961547"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_rule",
+      "action": "add",
+      "value": {
+        "class": "frameshift_into_MUC1fs",
+        "net_indel_mod3": 1,
+        "scope": "any_body_unit",
+        "in_frame_mod3_0": "benign_or_synthetic",
+        "mod3_minus1": "unknown",
+        "unit_index_rule": "affected unit differs between families, constant within a family",
+        "coordinates": "in-unit 1-based position plus unit index; insert-before semantics (muc_one_up/mutate.py:320-327)"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "from GeneReviews 'always the same MUC1fs'"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": {
+        "source": "MucOneUp config.json:197-502",
+        "entries": [
+          {
+            "id": "dupC",
+            "change": "ins C before pos 60 (C7->C8)",
+            "net": 1,
+            "units": [
+              "X"
+            ],
+            "class": "pathogenic",
+            "note": "~90-95% of families; Vrbacka '59dupC'; Bensouna '27dupC'",
+            "pmids": [
+              23396133
+            ]
+          },
+          {
+            "id": "dupA",
+            "change": "ins A before pos 60",
+            "net": 1,
+            "units": [
+              "X",
+              "C"
+            ],
+            "class": "pathogenic",
+            "pmids": [
+              32450155
+            ]
+          },
+          {
+            "id": "insG",
+            "change": "ins G before pos 59",
+            "net": 1,
+            "units": [
+              "X"
+            ],
+            "class": "pathogenic",
+            "pmids": [
+              32450155
+            ]
+          },
+          {
+            "id": "delinsAT",
+            "change": "delins AT at 54-56",
+            "net": 1,
+            "net_inferred": true,
+            "units": [
+              "X"
+            ],
+            "class": "pathogenic",
+            "pmids": [
+              32450155
+            ]
+          },
+          {
+            "id": "insCCCC",
+            "change": "ins CCCC before 60",
+            "net": 4,
+            "units": [
+              "X"
+            ],
+            "class": "pathogenic",
+            "doi": "10.1101/2025.09.06.673538"
+          },
+          {
+            "id": "delGCCCA",
+            "change": "del 1-5",
+            "net": -5,
+            "units": "22 body units",
+            "class": "pathogenic",
+            "pmids": [
+              37456840
+            ]
+          },
+          {
+            "id": "ins25bp",
+            "change": "ins 25 bp before 31",
+            "net": 25,
+            "units": [
+              "A",
+              "B",
+              "J",
+              "K",
+              "N",
+              "S",
+              "X"
+            ],
+            "class": "pathogenic",
+            "pmids": [
+              37456840
+            ]
+          },
+          {
+            "id": "vrbacka2025_set",
+            "members": [
+              "insC_pos23",
+              "insG_pos58",
+              "insG_pos54",
+              "insA_pos54",
+              "del18_31",
+              "ins16bp"
+            ],
+            "net_mod3": 1,
+            "class": "pathogenic",
+            "lines": "config.json:357-447",
+            "doi": "10.1101/2025.09.06.673538"
+          },
+          {
+            "id": "dup15bp_GeneReviews",
+            "change": "dupGCCGGCCCCGGGTCC",
+            "net": 15,
+            "class": "listed as frameshift by GeneReviews; arithmetic does not fit (unverified)"
+          },
+          {
+            "id": "delAG_preVNTR",
+            "change": "hg19 g.155161911_155161912del",
+            "net": -2,
+            "class": "pathogenic (<1%), outside VNTR"
+          },
+          {
+            "id": "synthetic_controls",
+            "members": [
+              "insCCC",
+              "insCCCCCC",
+              "delCCC",
+              "del3bp_pos30",
+              "bigDel",
+              "snpA"
+            ],
+            "class": "synthetic benign",
+            "lines": "config.json:330-356, 448-501"
+          }
+        ]
+      },
+      "note": "MucOneUp cites Olinger 2020 as PMID:32647000 (config.json:239,255,270); correct PMID is 32450155",
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "197-502"
+        },
+        {
+          "source": "GeneReviews",
+          "id": "NBK153723",
+          "note": "Table 6"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:23396133"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:32450155"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:37456840"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:39325540"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "frame0_wt_repeat": "AHGVTSAPDTRPAPGSTAPP",
+        "mutant_motif": "RCHLGPGHQAGPGLHR"
+      },
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "631-645"
+        },
+        {
+          "source": "inferred",
+          "note": "reproduced by translating X+dupC (deep file)"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        {
+          "id": "long_range_pcr_smrt",
+          "fwd": "GGAGAAAAGGAGACTTCGGCTACCCAG",
+          "rev": "GCCGTTGTGCACCAGAGTAGAAGCTGA",
+          "size_bp": [
+            500,
+            15000
+          ],
+          "src": "MucOneUp config.json:540-551; PMID:29520014"
+        },
+        {
+          "id": "pacmuc1_smrt",
+          "src": "PMID:41961547"
+        },
+        {
+          "id": "targeted_long_read_vntr",
+          "src": "PMID:42498060"
+        },
+        {
+          "id": "mwoI_probe_extension_ms",
+          "detects": [
+            "dupC",
+            "dupA"
+          ],
+          "sensitivity": "~85-90% of families",
+          "src": "PMID:23396133; PMID:27157321"
+        },
+        {
+          "id": "snapshot",
+          "pcr_fwd": "GGCCGGCCCCGGGCTCCACC",
+          "pcr_rev": "TGTCACCTCGGCCCCGGA",
+          "enzyme": "MwoI GCNNNNNNNGC",
+          "extension_primer": "CGGGCTCCACCGCCCCCCC",
+          "mutant_signal": "C (black, dTAMRA)",
+          "src": "MucOneUp config.json:582-630 (original paper unverified)"
+        },
+        {
+          "id": "ihc_MUC1fs",
+          "src": "PMID:29967284"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "MucOneUp",
+          "file": "config.json",
+          "lines": "540-551, 582-630"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:29520014"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:41961547"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:42498060"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:23396133"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:27157321"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:29967284"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        {
+          "tool": "VNtyper / VNtyper 2",
+          "note": "Kestrel k=20 short reads; filters exclude 6/6p/7/8/9",
+          "src": "PMID:37456840; vntyper/scripts/kestrel_config.json:49-56; doi 10.64898/2026.05.27.26352937"
+        },
+        {
+          "tool": "adVNTR / code-adVNTR",
+          "src": "PMID:30352806; PMID:35982790"
+        },
+        {
+          "tool": "TRGT",
+          "src": "PMID:38168995"
+        },
+        {
+          "tool": "vamos",
+          "src": "PMID:37501141"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:37456840"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:30352806"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:35982790"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:38168995"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:37501141"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "coordinates.hg38.start0",
+      "values": [
+        {
+          "source": "MucOneUp config.json:44 (1-based 155188487)",
+          "value": 155188486
+        },
+        {
+          "source": "STRchive",
+          "value": 155188505
+        },
+        {
+          "source": "VNtyper heuristic vntyper/config.json:88-91 (convention unverified)",
+          "value": 155188530
+        }
+      ],
+      "chosen": 155188486,
+      "reason": "unit alphabet is defined against the MucOneUp boundary"
+    },
+    {
+      "path": "coordinates.hg19.start0",
+      "values": [
+        {
+          "source": "MucOneUp config.json:49 (1-based 155160963)",
+          "value": 155160962
+        },
+        {
+          "source": "STRchive",
+          "value": 155160981
+        },
+        {
+          "source": "VNtyper heuristic vntyper/config.json:82-85",
+          "value": 155161000
+        }
+      ],
+      "chosen": 155160962,
+      "reason": "same as hg38"
+    },
+    {
+      "path": "length_model.distribution",
+      "values": [
+        {
+          "source": "MucOneUp config.json:190-196",
+          "value": "normal mean 60, min 20, max 130"
+        },
+        {
+          "source": "MucOneUp docs/reference/configuration.md:230-233",
+          "value": "mean 63.3, min 42, max 85"
+        },
+        {
+          "source": "Wenzel 2018 vntr_database.tsv",
+          "value": "42-85 bimodal"
+        },
+        {
+          "source": "GeneReviews NBK153723 / STRchive details",
+          "value": "20-125"
+        },
+        {
+          "source": "Gamaarachchi 2025 PMID:41285770",
+          "value": "40-83 (20 haplotypes)"
+        }
+      ],
+      "chosen": "empirical over Wenzel 2018, clipped to 20-125",
+      "reason": "a single normal misrepresents the bimodality"
+    },
+    {
+      "path": "motifs.unit_alphabet.L/R/S",
+      "values": [
+        {
+          "source": "MucOneUp config.json:2-38"
+        },
+        {
+          "source": "VNtyper MUC1_motifs_Rev_com.fa"
+        }
+      ],
+      "chosen": "MucOneUp (flagged)",
+      "reason": "unresolved; must be reconciled before the pack is frozen"
+    }
+  ],
+  "model": {
+    "class": "vntr",
+    "engine_features": [
+      "unit_alphabet",
+      "segment_grammar",
+      "markov_body",
+      "frameshift_variant_rule",
+      "protein_consequence",
+      "empirical_length_model"
+    ]
+  },
+  "reference_alleles": {
+    "hg19": {
+      "copies": null,
+      "normal": null,
+      "note": "collapsed/misassembled 1,068 bp; only 1-2-3-4-5-C decode"
+    },
+    "hg38": {
+      "copies": null,
+      "normal": null,
+      "note": "3,753 bp (62.55 x 60), not tileable by exact 60-mers"
+    },
+    "t2t": {
+      "copies": 45,
+      "normal": true,
+      "note": "clean haplotype, all 45 units match MucOneUp alphabet"
+    }
+  },
+  "gaps": [
+    "L, R, S unit sequences disagree between MucOneUp and VNtyper",
+    "44 units described by Vrbacka 2026 are missing from the alphabet",
+    "MucOneUp config cites wrong PMID for Olinger 2020 (32647000 -> 32450155) at config.json:239,255,270",
+    "MucOneUp docs vs config length model disagree; normal does not fit bimodal data",
+    "GRCh38 array cannot be decoded into exact units (needs fuzzy decoder)",
+    "HPRC/pangenome haplotypes not examined; no ancestry-stratified length/structure data",
+    "whether net -1 (mod 3) indels inside the VNTR are pathogenic is unknown",
+    "higher-order / position-dependent transitions (recurring C-X-D-E-C prefix region) not captured by order-1 chain"
+  ],
+  "unverified": [
+    "L/R/S correct base",
+    "whether Vrbacka 2026 supplement holds per-allele unit strings",
+    "penetrance figure",
+    "original publication of the SnaPshot assay",
+    "GeneReviews 15-bp 'frameshift' arithmetic",
+    "VNtyper heuristic interval convention",
+    "Plender 2026 mucin pangenome (PMID:42428052) use of HPRC"
+  ],
+  "unmapped": [
+    "deep-file 'STRchive start differs by +18' compares a 1-based start to a 0-based start; the true offset is 19 bp in every build",
+    "flank 10-kb sequences are referenced by file location, not inlined",
+    "transition matrix and unit FASTA referenced by MucOneUp file/line, not inlined"
+  ]
+}

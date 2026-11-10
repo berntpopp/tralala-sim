@@ -1,0 +1,48 @@
+# Ponytail ledger: left out of v0.1 on purpose
+
+**Summary**
+- v0.1 has three goals: prove the formalism on MUC1 (VNTR) and HTT (STR), give exact truth, and run reproducibly with zero external tools. Everything below is deferred, and each item names the trigger that brings it in.
+- Never cut: validation at trust boundaries (packs, configs, adapter TOML, argv rendering), hard errors instead of silent fallbacks, determinism, and provenance.
+
+## Deferred features
+| Item | v0.1 instead | Upgrade trigger / path |
+|---|---|---|
+| Capture / target-enrichment model | `wgs` coverage over the extracted region only | first exome benchmark. Add a per-segment capture weight applied when fragments are sampled, in haplotype space (replaces MucOneUp's alignment-time penalty, which is dropped; see 01 §3) |
+| Molecule artefacts (smear, chimera, concatemer, off-target, stutter) | none; amplicon = clean template + PCR length bias | first ONT amplicon parity test. Port the MucOneUp molecule model spec (01 §2.8) as a core `library` stage |
+| Empirical error channel (MucOneUp native) | `NativeBasic`: substitutions only, fixed Phred | when a native long-read simulator is needed without pbsim. Implement as a second native `ReadSimulator` |
+| Methylation output (MM/ML tags, bisulfite) | allele attribute recorded in `truth.json` only | FMR1/C9orf72/FRA benchmarks. Needs BAM/uBAM output |
+| Somatic mosaicism beyond fixed fractions (length distributions per tissue) | fixed fractions per component | DMPK/HTT instability benchmarks. Replace fixed components with a length pmf |
+| Region packs with distant loci (`reference` segment kind) | multi-segment packs with literal `fixed` spacers | ARX, HOXA13 and RUNX2 packs (v0.2) |
+| Structural variant kinds (CEL-HYB, PLIN4 block duplication) | unit edits only | CEL and PLIN4 packs (v0.2) |
+| Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |
+| GC-dependent coverage | uniform | GC-rich CGG loci (v0.3); per-base weight in the fragment sampler |
+| Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
+| gzip I/O | plain FASTQ/TSV | first run whose outputs exceed about 1 GB, or an adapter whose output must be parsed while gzipped (flate2 + zlib-rs) |
+| BAM/SAM parsing for origins | MAF and name-regex origins; plain-text SAM | first adapter that emits only BAM |
+| ccs (PacBio multi-pass → HiFi) | pbsim3 single pass with a HiFi-like ERRHMM | when CLR→HiFi realism matters; ccs is not seedable (recorded as `none`) |
+| SNaPshot and ORF/toxic-protein modules | stored in `pack.modules`, not executed | v0.2 plugin: `tralala assay <module>` reading `truth.json` |
+| Fitting transitions from structures (`fit-transitions`) | transitions taken from MucOneUp's table | v0.2 core tool, for building packs from HPRC/T2T structures |
+| Ploidy > 2 for autosomes, aneuploidy | from sample sex + chrom_class (1 or 2 copies) | when requested |
+| clap, anyhow, proptest, insta, criterion, mdBook, release-plz, cargo-dist, schemars, jsonschema, rayon | lexopt, thiserror, hand-rolled golden files, std threads | each named in 05 §11 with its trigger |
+| JSON Schema for run config | serde types + this doc | Phase 4 (hand-written alongside the types) |
+
+## Dropped from MucOneUp (not deferred: they don't come back)
+| Item | Why (01 §3/§4) |
+|---|---|
+| Forced end block | replaced by the conditioned sampler (A1) |
+| Silent random unit conversion | strict by default (A7) |
+| SNP back-translation heuristics | coordinate map (A6) |
+| Second truth system (source tracking from read names/BAMs) | single manifest from the coordinate map (A10) |
+| Capture penalty + ratio downsampling after alignment | haplotype-space capture model later (A12) |
+| Seeds spread over about 8 keys, implicit 42 | one seed, derived streams (A8) |
+| Provenance error sentinels, env flags, ImportError fallbacks | fail loudly (A9) |
+| Config auto-migration, extra CLI entry points, numpy | no legacy users (A14, A15) |
+| NanoSim-specific correction factor in code | adapter param, if NanoSim is used at all |
+
+## Shortcuts that will carry `ponytail:` comments in code
+- first-order chains only (higher order through state expansion in packs);
+- `.fai` required (no FASTA indexing of our own);
+- adapters run one haplotype at a time;
+- single-motif reference checker;
+- in-repo goldens with `TRALALA_BLESS=1` instead of insta;
+- hand-written schemas.

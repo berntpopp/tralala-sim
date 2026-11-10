@@ -1,0 +1,934 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "",
+   "id": "genereviews:NBK1423",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK1423/",
+   "title": "Hand-Foot-Genital Syndrome",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1093/hmg/ddh306",
+   "id": "pmid:15385446",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15385446",
+   "title": "Polyalanine expansion in HOXA13: three new affected families and the molecular consequences in a mouse model.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.31967",
+   "id": "pmid:17935235",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/17935235",
+   "title": "Molecular characterization of HOXA13 polyalanine expansion proteins in hand-foot-genital syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "mondo:0007698",
+   "link": "https://www.ebi.ac.uk/ols4/ontologies/mondo/entities/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0007698",
+   "title": "Ontology Lookup Service (OLS)",
+   "type": "webpage"
+  },
+  {
+   "doi": "10.1016/j.cell.2020.04.018",
+   "id": "pmid:32386547",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/32386547",
+   "title": "Unblending of Transcriptional Condensates in Human Repeat Expansion Disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/ajmg.a.35843",
+   "id": "pmid:23532960",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23532960",
+   "title": "Analysis of de novo HOXA13 polyalanine expansions supports replication slippage without repair in their generation.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.fertnstert.2009.05.057",
+   "id": "pmid:19591980",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19591980",
+   "title": "A novel mutation of HOXA13 in a family with hand-foot-genital syndrome and the role of polyalanine expansions in the spectrum of M\u00fcllerian fusion anomalies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1136/jmg.39.11.852",
+   "id": "pmid:12414828",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12414828",
+   "title": "Severe digital abnormalities in a patient heterozygous for both a novel missense mutation in HOXD13 and a polyalanine tract expansion in HOXA13.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1006/dbio.2001.0382",
+   "id": "pmid:11543619",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/11543619",
+   "title": "The mouse Hoxd13(spdh) mutation, a polyalanine expansion similar to human type II synpolydactyly (SPD), disrupts the function but not the expression of other Hoxd genes.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 27239585,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    }
+   ],
+   "start0": 27239543
+  },
+  "hg38": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 27199966,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    }
+   ],
+   "start0": 27199924
+  },
+  "t2t": {
+   "chrom": "chr7",
+   "convention": "0-based half-open",
+   "end": 27335954,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-I"
+    }
+   ],
+   "start0": 27335912
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt, Elbay Aliyev",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "This HFG-I HOXA13 curation is based on experimental evidence from PMID 17935235 and primary mouse-model evidence from PMID 15385446. PMID 17935235 reports a father and daughter with hand-foot-genital syndrome carrying a heterozygous +14 alanine expansion in HOXA13 polyalanine tract III and shows, in COS-7 cells, length-dependent cytoplasmic aggregation of HOXA13 polyalanine expansion proteins, altered steady-state abundance after geldanamycin treatment, and sequestration of wild-type HOXA13/HOXD13. PMID 15385446 reports human HOXA13 polyalanine expansions in all three large tracts and a Hoxa13Ala28 knock-in mouse model with a +10 alanine expansion in tract III, showing a Hoxa13 loss-of-function-like phenotype with normal RNA expression/splicing but reduced steady-state HOXA13 protein abundance. Evidence is primarily experimental and supports a loss-of-function mechanism through post-transcriptional reduction/degradation of expanded HOXA13 protein. Note that there are three reported pathogenic polyalanine tracts in HOXA13 and only PMID 17935235 was able to be directly tied to this specific tract.",
+   "Disease_ID": "HFG-I",
+   "Gene": "HOXA13",
+   "Inheritance": "AD",
+   "Locus_ID": "HFG_HOXA13-I",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 1.0,
+    "Functional Alteration": 0.5,
+    "Models": 2.0,
+    "Rescue": 0,
+    "Singular Evidence": 0,
+    "Statistics": 0
+   },
+   "classification": "Limited",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:17935235; pmid:15385446",
+     "Evidence detail": "HOXA13 polyalanine expansion proteins showed misfolding/cytoplasmic aggregation and reduced steady-state protein abundance; mouse Hoxa13Ala28 data showed normal RNA expression/splicing but reduced HOXA13 protein abundance, supporting post-transcriptional protein loss.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-12-15",
+      "2004-11-15"
+     ]
+    },
+    {
+     "Citation": "pmid:17935235",
+     "Evidence detail": "Co-expression assays showed polyalanine-expanded HOXA13 sequestered wild-type HOXA13 and wild-type HOXD13 proteins into cytoplasmic aggregates; this is locus-relevant protein interaction evidence from non-patient cell assays.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-12-15"
+     ]
+    },
+    {
+     "Citation": "pmid:17935235; pmid:15385446",
+     "Evidence detail": "No evidence of regulatory impact. Western blot and immunohistochemistry data showed reduced steady-state HOXA13 protein abundance for the expanded allele despite normal RNA expression and splicing, indicating post-transcriptional protein reduction rather than altered transcription, epigenetic regulation, or splicing.",
+     "Evidence type": "Regulatory impact",
+     "Score": 0.0,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-12-15",
+      "2004-11-15"
+     ]
+    },
+    {
+     "Citation": "pmid:17935235",
+     "Evidence detail": "COS-7 transfection/immunocytochemistry assays showed wild-type HOXA13 localized to the nucleus, while +10 and +14 HOXA13 polyalanine expansion proteins formed cytoplasmic aggregates, with greater aggregation for longer expansions.",
+     "Evidence type": "Non-patient cells",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Functional Alteration",
+     "evidence_max_score": 1,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2007-12-15"
+     ]
+    },
+    {
+     "Citation": "pmid:15385446",
+     "Evidence detail": "Mouse Hoxa13Ala28 knock-in model with a +10 alanine expansion in polyalanine tract III showed a phenotype indistinguishable from Hoxa13 null mice. Mutant limb buds had normal Hoxa13 RNA expression and splicing but reduced steady-state HOXA13 protein by immunohistochemistry and Western blot, supporting loss of function through in vivo degradation of the expanded protein.",
+     "Evidence type": "Non-human model organism",
+     "Score": 2.0,
+     "category_max_score": 4,
+     "evidence_category": "Models",
+     "evidence_max_score": 4,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2004-11-15"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [],
+   "publication_count": 2,
+   "publication_interval_years": 3.08,
+   "references": [
+    "pmid:17935235",
+    "pmid:15385446"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 3.5,
+    "Genetic Evidence": 0
+   },
+   "total_score": 3.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "0 (birth)"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Hand-foot-genital syndrome 1"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Hand-foot-genital syndrome (HFGS) is a very rare multiple congenital abnormality syndrome characterized by distal limb malformations and urogenital defects [@mondo:0007698]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "HFG-I"
+  },
+  "disease_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "hand_foot_genital_syndrome"
+   ]
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "Limited"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "2594"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "HP:0000010 Recurrent urinary tract infections",
+    "HP:0000011 Neurogenic bladder",
+    "HP:0000013 Hypoplasia of the uterus",
+    "HP:0000041 Chordee",
+    "HP:0000047 Hypospadias",
+    "HP:0000048 Bifid scrotum",
+    "HP:0000054 Micropenis",
+    "HP:0000074 Ureteropelvic junction obstruction",
+    "HP:0000076 Vesicoureteral reflux",
+    "HP:0000083 Renal insufficiency",
+    "HP:0000126 Hydronephrosis",
+    "HP:0000130 Abnormality of the uterus",
+    "HP:0000486 Strabismus",
+    "HP:0000787 Kidney stone",
+    "HP:0000795 Abnormality of the urethra",
+    "HP:0000807 Glanular hypospadias",
+    "HP:0000808 Penoscrotal hypospadias",
+    "HP:0000813 Bicornuate uterus",
+    "HP:0000960 Sacral dimple",
+    "HP:0001032 Absent distal interphalangeal creases",
+    "HP:0001081 Cholelithiasis",
+    "HP:0001162 Postaxial hand polydactyly",
+    "HP:0001216 Delayed ossification of carpal bones",
+    "HP:0001241 Capitate-hamate fusion",
+    "HP:0001245 Small thenar eminence",
+    "HP:0001629 Ventricular septal defect",
+    "HP:0001762 Talipes equinovarus",
+    "HP:0001763 Pes planus",
+    "HP:0001773 Short foot",
+    "HP:0001792 Small nail",
+    "HP:0001798 Anonychia",
+    "HP:0001799 Short nail",
+    "HP:0001822 Hallux valgus",
+    "HP:0001857 Short distal phalanx of toe",
+    "HP:0001885 Short 2nd toe",
+    "HP:0002019 Constipation",
+    "HP:0002144 Tethered cord",
+    "HP:0003259 Elevated circulating creatinine concentration",
+    "HP:0003762 Uterus didelphys",
+    "HP:0004180 Short distal phalanx of the 3rd finger",
+    "HP:0004209 Clinodactyly of the 5th finger",
+    "HP:0004220 Short middle phalanx of the 5th finger",
+    "HP:0004243 Abnormal scaphoid morphology",
+    "HP:0005048 Synostosis of carpal bones",
+    "HP:0006110 Shortening of all middle phalanges of the fingers",
+    "HP:0007477 Abnormal dermatoglyphics",
+    "HP:0008080 Hallux varus",
+    "HP:0008103 Delayed tarsal ossification",
+    "HP:0008111 Broad distal hallux",
+    "HP:0008368 Tarsal synostosis",
+    "HP:0008551 Microtia",
+    "HP:0008740 Longitudinal vaginal septum",
+    "HP:0009237 Short 5th finger",
+    "HP:0009246 Aplasia of the distal phalanx of the 5th finger",
+    "HP:0009290 Short distal phalanx of the 4th finger",
+    "HP:0009464 Ulnar deviation of the 2nd finger",
+    "HP:0009566 Short distal phalanx of the 2nd finger",
+    "HP:0009623 Proximal placement of thumb",
+    "HP:0009702 Carpal synostosis",
+    "HP:0009778 Short thumb",
+    "HP:0009882 Short distal phalanx of finger",
+    "HP:0010034 Short 1st metacarpal",
+    "HP:0010055 Broad hallux",
+    "HP:0010086 Broad proximal phalanx of the hallux",
+    "HP:0010103 Short distal phalanx of hallux",
+    "HP:0010105 Short first metatarsal",
+    "HP:0010109 Short hallux",
+    "HP:0010584 Pseudoepiphyses",
+    "HP:0011937 Hypoplastic fifth toenail",
+    "HP:0012330 Pyelonephritis",
+    "HP:0012386 Absent hallux",
+    "HP:0012704 Widened subarachnoid space",
+    "HP:0025633 Abnormal ureter morphology",
+    "HP:0030084 Clinodactyly",
+    "HP:0040025 Clinodactyly of the 4th finger",
+    "HP:0100329 Tarsometatarsal synostosis",
+    "HP:0100341 Tibial deviation of the 4th toe",
+    "HP:0100343 Tibial deviation of the 3rd toe",
+    "HP:0100347 Tibial deviation of the 5th toe",
+    "HP:0100499 Tibial deviation of toes",
+    "HP:0200055 Small hand",
+    "HP:6000184 Filum terminale lipoma",
+    "HP:6000414 Duplicate uterine cervix"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "HND004"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Polyalanine expansions leading to haploinsufficiency [@genereviews:NBK1423]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "331103"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "0007698"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "140000"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "2438"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Extremely rare, published cases generally European ancestry or unknown [@pmid:15385446; @pmid:17935235; @genereviews:NBK1423]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "HOXA13"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "HFG_HOXA13-I"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Coding Exon 1"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "142959"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "2004 [@pmid:15385446]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 14
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 14
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 22
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 22
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "pmid:32386547",
+    "pmid:23532960",
+    "pmid:19591980",
+    "pmid:12414828",
+    "pmid:11543619"
+   ]
+  },
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "NBK1423"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "HOXA13_1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "genereviews:NBK1423",
+    "pmid:15385446",
+    "pmid:17935235",
+    "mondo:0007698"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "HOXA13_1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "TR74138"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "STR_1311037"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "5679832"
+   ]
+  }
+ },
+ "motifs": {
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "GCN"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "NGC"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": 14.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": [
+    "GCN"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "Anticipation does not occur, and expansions appear fully penetrant [@genereviews:NBK1423]."
+  },
+  "detection": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "detection",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/HFG_HOXA13-I"
+   },
+   "value": "PCR amplification of tract I, followed by fragment analysis or Sanger sequencing, has detected and sized these alleles. Standard short-read sequencing may miss expanded repeats [@genereviews:NBK1423]."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "HFG_HOXA13-I",
+ "unmapped": {}
+}

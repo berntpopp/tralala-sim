@@ -1,0 +1,880 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.ajhg.2018.11.005",
+   "id": "pmid:30554721",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/30554721",
+   "title": "GGC Repeat Expansion and Exon 1 Methylation of XYLT1 Is a Common Pathogenic Variant in Baratela-Scott Syndrome.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "gnomad:XYLT1",
+   "link": "https://gnomad.broadinstitute.org/short-tandem-repeat/XYLT1?dataset=gnomad_r4",
+   "title": "gnomAD",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "orphanet:1425",
+   "link": "https://www.orpha.net/en/disease/detail/1425",
+   "title": "V\u00e9rification de la connexion...",
+   "type": "webpage"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK535148",
+   "link": "https://www.ncbi.nlm.nih.gov/books/NBK535148/",
+   "title": "Resources for Genetics Professionals \u2014 Genetic Disorders Caused by Nucleotide Repeat Expansions and Contractions",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.1016/j.ajhg.2014.01.020",
+   "id": "pmid:24581741",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24581741",
+   "title": "XYLT1 mutations in Desbuquois dysplasia type 2.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 17564779,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    }
+   ],
+   "start0": 17564764
+  },
+  "hg38": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 17470922,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    }
+   ],
+   "start0": 17470907
+  },
+  "t2t": {
+   "chrom": "chr16",
+   "convention": "0-based half-open",
+   "end": 17478002,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    }
+   ],
+   "start0": 17477909
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "Autosomal recessive DBQD2/Baratela-Scott syndrome is associated with biallelic XYLT1 pathogenic variants, including a promoter/5' UTR GGC repeat expansion that causes XYLT1 exon 1 hypermethylation and transcriptional silencing. XYLT1 encodes xylosyltransferase I, which initiates proteoglycan glycosaminoglycan-chain biosynthesis; gene-level patient fibroblast studies show reduced XYLT1 expression and impaired cellular proteoglycan synthesis, supporting disease relevance but not always repeat-specific mechanism.",
+   "Disease_ID": "DBQD2",
+   "Gene": "XYLT1",
+   "Inheritance": "AR",
+   "Locus_ID": "DBQD2_XYLT1",
+   "Manual_evidence_level": null,
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 2,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Moderate",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:24581741",
+     "Evidence detail": "Gene-level, not tandem-repeat-specific: XYLT1 encodes XT-I, which catalyzes the first step of proteoglycan biosynthesis by transferring xylose to serine residues of proteoglycan core proteins to initiate GAG-chain synthesis.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:24581741",
+     "Evidence detail": "PMID 24581741 describes XT-I enzymatic function and effects on proteoglycan biosynthesis.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-03-06"
+     ]
+    },
+    {
+     "Citation": "pmid:24581741",
+     "Evidence detail": "Gene-level, not tandem-repeat-specific: qPCR in two patient fibroblast lines with truncating XYLT1 variants showed a dramatic reduction of XYLT1 cDNA; XYLT2 expression was decreased compared with one control, whereas B4GALT7 was not affected.",
+     "Evidence type": "Regulatory impact",
+     "Score": 1.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2014-03-06"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:30554721",
+     "Evidence detail": "Twelve affected individuals from 10 unrelated BSS/DBQD2-spectrum families were investigated; XYLT1 pathogenic alleles included biallelic sequence/CNV variants and a promoter/5' UTR GGC repeat expansion associated with exon 1 hypermethylation. The methylated/expanded allele accounted for 50% of disease alleles and segregated in trans with sequence variants or deletions where assessable.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2019-01-03"
+     ]
+    }
+   ],
+   "publication_count": 2,
+   "publication_interval_years": 4.83,
+   "references": [
+    "pmid:30554721",
+    "pmid:24581741"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 2.5,
+    "Genetic Evidence": 6.0
+   },
+   "total_score": 8.5
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "0 (birth)"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "Baratela-Scott Syndrome/Desbuquois dysplasia 2"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "Desbuquois dysplasia, which belongs to the multiple dislocation group of disorders, is characterized by dislocations of large joints, severe pre- and postnatal growth retardation, joint laxity, and flat face with prominent eyes. Radiologic features include short long bones with an exaggerated trochanter that gives a 'monkey wrench' appearance to the proximal femur, and advanced carpal and tarsal ossification [@pmid:24581741]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "DBQD2, BSS"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "Moderate"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "16466"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "HP:0000175 Cleft palate",
+    "HP:0000193 Bifid uvula",
+    "HP:0000252 Microcephaly",
+    "HP:0000280 Coarse facial features",
+    "HP:0000286 Epicanthus",
+    "HP:0000311 Round face",
+    "HP:0000343 Long philtrum",
+    "HP:0000358 Posteriorly rotated ears",
+    "HP:0000463 Anteverted nares",
+    "HP:0000470 Short neck",
+    "HP:0000499 Abnormal eyelash morphology",
+    "HP:0000501 Glaucoma",
+    "HP:0000520 Proptosis",
+    "HP:0000592 Blue sclerae",
+    "HP:0000664 Synophrys",
+    "HP:0000668 Hypodontia",
+    "HP:0000678 Dental crowding",
+    "HP:0000750 Delayed speech and language development",
+    "HP:0000767 Pectus excavatum",
+    "HP:0000768 Pectus carinatum",
+    "HP:0000774 Narrow chest",
+    "HP:0000894 Short clavicles",
+    "HP:0000926 Platyspondyly",
+    "HP:0000944 Abnormal metaphysis morphology",
+    "HP:0000954 Single transverse palmar crease",
+    "HP:0001249 Intellectual disability",
+    "HP:0001252 Hypotonia",
+    "HP:0001263 Global developmental delay",
+    "HP:0001382 Joint hypermobility",
+    "HP:0001511 Intrauterine growth retardation",
+    "HP:0001591 Bell-shaped thorax",
+    "HP:0001629 Ventricular septal defect",
+    "HP:0001763 Pes planus",
+    "HP:0001769 Broad foot",
+    "HP:0001840 Metatarsus adductus",
+    "HP:0001863 Toe clinodactyly",
+    "HP:0001956 Truncal obesity",
+    "HP:0002643 Neonatal respiratory distress",
+    "HP:0002650 Scoliosis",
+    "HP:0002656 Epiphyseal dysplasia",
+    "HP:0002673 Coxa valga",
+    "HP:0002812 Coxa vara",
+    "HP:0002816 Genu recurvatum",
+    "HP:0002827 Hip dislocation",
+    "HP:0002938 Lumbar hyperlordosis",
+    "HP:0002970 Genu varum",
+    "HP:0002974 Radioulnar synostosis",
+    "HP:0002999 Patellar dislocation",
+    "HP:0003016 Metaphyseal widening",
+    "HP:0003026 Short long bone",
+    "HP:0003042 Elbow dislocation",
+    "HP:0003048 Radial head subluxation",
+    "HP:0003180 Flat acetabular roof",
+    "HP:0003366 Abnormal femoral neck/head morphology",
+    "HP:0003510 Severe short stature",
+    "HP:0004209 Clinodactyly of the 5th finger",
+    "HP:0004233 Advanced ossification of carpal bones",
+    "HP:0004482 Relative macrocephaly",
+    "HP:0004976 Knee dislocation",
+    "HP:0005280 Depressed nasal bridge",
+    "HP:0005616 Accelerated skeletal maturation",
+    "HP:0008070 Sparse hair",
+    "HP:0008873 Disproportionate short-limb short stature",
+    "HP:0008897 Postnatal growth retardation",
+    "HP:0009803 Short phalanx of finger",
+    "HP:0010049 Short metacarpal",
+    "HP:0010318 Aplasia/Hypoplasia of the abdominal wall musculature",
+    "HP:0011304 Broad thumb",
+    "HP:0012368 Flat face",
+    "HP:0012725 Cutaneous syndactyly",
+    "HP:0031936 Delayed ability to walk",
+    "HP:0033102 Monkey wrench femoral neck",
+    "HP:0100490 Camptodactyly of finger",
+    "HP:0200055 Small hand",
+    "HP:6000816 Prominent lesser trochanter"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "AR"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "DSB005"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "LoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "Methylation [@pmid:30554721]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "862731"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "0014343"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "615777"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "1425"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "<1/1,000,000 births [@orphanet:1425]; repeat expansions comprise half of DBQD variants [@genereviews:NBK535148]. <50 DBQD cases. Has been found in Belgian and Emirati families."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "XYLT1"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "DBQD2_XYLT1"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "5' promoter region. Note, it can also be annotated coding or intronic depending on the reference, due to missing sequences in some reference genomes."
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "608124"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "2019 [@pmid:30554721]"
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 20
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0
+  },
+  "pathogenic_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 110
+  },
+  "pathogenic_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 72
+  }
+ },
+ "links": {
+  "genereviews": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "genereviews",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "NBK535148"
+   ]
+  },
+  "gnomad": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gnomad",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "XYLT1"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "pmid:30554721",
+    "gnomad:XYLT1",
+    "orphanet:1425",
+    "genereviews:NBK535148",
+    "pmid:24581741"
+   ]
+  },
+  "stripy": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stripy",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "XYLT1"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "TR139509"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "793606"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    {
+     "count": 0,
+     "motif": "GCC",
+     "type": "internal_repeat"
+    },
+    {
+     "count": 0,
+     "motif": "TCGGCTCGCCGCTGCTCCTCCTCC",
+     "type": "interruption"
+    },
+    {
+     "count": null,
+     "motif": "GCC",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "CGG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "CCG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": 0.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": [
+    "CCG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   "value": "Benign range (0-20) taken from primary literature of unaffected individuals and gnomAD data [@pmid:30554721; @gnomad:XYLT1]. Minimum repeat size to cause disease thought to range between 72 and 110 repeats [@pmid:30554721]. Repeat is within a 238bp sequence which is missing from hg38 but present in T2T-CHM13."
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "DBQD2_XYLT1",
+ "unmapped": {}
+}

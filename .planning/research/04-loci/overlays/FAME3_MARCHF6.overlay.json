@@ -1,0 +1,519 @@
+{
+ "schema": "tralala-locus-overlay/1",
+ "strchive_id": "FAME3_MARCHF6",
+ "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+ "curated_by": "research-agent",
+ "curated_on": "2026-11-10",
+ "derived_from": "04-loci/FAME3_MARCHF6.md",
+ "coordinate_convention": {
+  "overlay": "0-based half-open",
+  "note": "All seed intervals verified by sequence; none changed."
+ },
+ "fields": [
+  {
+   "path": "identity.hgnc_id",
+   "action": "add",
+   "value": "HGNC:30550",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hgnc",
+     "tool": "hgnc_resolve_symbol",
+     "id": "HGNC:30550"
+    }
+   ]
+  },
+  {
+   "path": "identity.mane_select",
+   "action": "add",
+   "value": {
+    "ensembl": "ENST00000274140",
+    "refseq": "NM_005885.4"
+   },
+   "provenance": [
+    {
+     "source": "Ensembl REST",
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript"
+    }
+   ]
+  },
+  {
+   "path": "identity.location_in_gene",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "location_in_gene",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "Ensembl REST",
+     "note": "Intron 1/25 of MANE (hg38 chr5:10353918-10377797)"
+    }
+   ]
+  },
+  {
+   "path": "identity.gene_strand",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "gene_strand",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "Ensembl REST",
+     "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg19",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr5;start=10356455;end=10356523",
+     "note": "12 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.hg38",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr5;start=10356343;end=10356411",
+     "note": "12 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "coordinates.t2t",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr5;start=10295525;end=10295593",
+     "note": "12 reference units; structure in motifs.reference_structure"
+    }
+   ]
+  },
+  {
+   "path": "motifs.unit_alphabet",
+   "action": "add",
+   "value": [
+    "TTTTA",
+    "TTTCA",
+    "TTGTA"
+   ],
+   "provenance": [
+    {
+     "source": "this work",
+     "note": "reference = gene orientation."
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    }
+   ]
+  },
+  {
+   "path": "motifs.grammar",
+   "action": "add",
+   "value": {
+    "orientation": "gene (5'->3' of transcript)",
+    "gene_strand": "+",
+    "classes": [
+     "ref: (TTTTA)12 (controls 9-20, STRchive details citing GeneReviews resource NBK535148)",
+     "pathogenic canonical: (TTTTA)exp (TTTCA)exp, total 650-1035 units, 3.3-14 kb, highly somatically unstable, micro-rearrangements in 20% of cells for largest (PMID:31664039)",
+     "pathogenic small-insertion: (TTTTA)388-454 (TTTCA)5-11 at the 3' terminus; meiotically stable; myoclonus without epilepsy (PMID:40200849)",
+     "pathogenic: (TTTTA)661 (TTTCA)12, mosaic (PMID:40788430)",
+     "pathogenic complex: TTTTA and TTGTA expansions flanking a TTTCA expansion (PME family) (PMID:41268177)",
+     "pathogenic hidden: TTTCA blocks embedded within a TTTTA expansion (PMID:41268177)"
+    ],
+    "reference_orientation_note": "Plus-strand gene: segment order is the same in reference orientation (TTTTA block 5', TTTCA block 3')."
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41268177"
+    }
+   ]
+  },
+  {
+   "path": "motifs.transitions",
+   "action": "add",
+   "value": {
+    "states": [
+     "TTTTA",
+     "TTTCA",
+     "TTGTA"
+    ],
+    "probabilities": null,
+    "note": "unfitted; derive from published per-segment counts (gap). Pathogenic class = ordered segments, each a self-transitioning state; split/embedded forms need inter-state edges."
+   },
+   "provenance": [
+    {
+     "source": "this work",
+     "note": "(inferred)"
+    }
+   ]
+  },
+  {
+   "path": "motifs.reference_structure",
+   "action": "add",
+   "value": {
+    "reference_orientation": "TTTA (TTTTA)12 TTTT  [= (TTTAT)13 TTT]",
+    "gene_orientation": "same (plus strand)",
+    "interruptions": "none (pure)",
+    "flanks": "Left flank `...GTTCTGTTTTTTA` adds ~1 more TTTTA-like unit 1-7 bp outside the interval (boundary soft by <=7 bp). Right flank `CCGAGATGGAGTCTTGCCCTGTTGCCCAGGCTGAAGTGCA` is Alu (reverse) - poly(T) Alu-tail derivative (inferred)."
+   },
+   "provenance": [
+    {
+     "source": "UCSC sequence (all builds, +/-40 bp)",
+     "note": "68 bp, identical in all 3 builds"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_rule",
+   "action": "add",
+   "value": {
+    "segment": "TTTCA",
+    "min_units": 5,
+    "requires": "TTTTA segment expanded (>=388 observed)",
+    "inheritance": "AD",
+    "phenotype_note": "5-11 TTTCA -> myoclonus without epilepsy"
+   },
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41268177"
+    },
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/MARCHF6"
+    }
+   ]
+  },
+  {
+   "path": "length_model.pathogenic_min",
+   "action": "override",
+   "value": 393,
+   "reason": "Alleles of 388-454 TTTTA + 5-11 TTTCA (393-465 units) segregate with cortical myoclonus in 8 affected (PMID:40200849); STRchive 650 predates this.",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    }
+   ]
+  },
+  {
+   "path": "length_model.unit_convention",
+   "action": "add",
+   "value": "Motif-gated: pathogenic iff TTTCA >=5 on an expanded TTTTA background (PMID:40200849). STRchive's 650 total-unit floor is overridden to 393 because alleles with 393-465 total units segregate with disease.",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "pathogenic_min",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    }
+   ]
+  },
+  {
+   "path": "disease.clingen",
+   "action": "add",
+   "value": "No ClinGen validity record",
+   "provenance": [
+    {
+     "source": "GeneFoundry/clingen",
+     "tool": "clingen_get_gene_validity",
+     "id": "MARCHF6",
+     "note": "ClinGen snapshot 2026-10-19"
+    }
+   ]
+  },
+  {
+   "path": "disease.gencc",
+   "action": "add",
+   "value": "Supportive (Orphanet) for BAFME MONDO:0019448 only",
+   "provenance": [
+    {
+     "source": "GeneFoundry/gencc",
+     "tool": "gencc_get_genes_curations",
+     "id": "MARCHF6",
+     "note": "GenCC release 2026-11-08"
+    }
+   ]
+  },
+  {
+   "path": "disease.panelapp",
+   "action": "add",
+   "value": "Not found in PanelApp under MARCHF6 or MARCH6 (panelapp_get_panels_for_genes)",
+   "provenance": [
+    {
+     "source": "GeneFoundry/panelapp",
+     "tool": "panelapp_get_panels_for_genes",
+     "id": "MARCHF6"
+    }
+   ]
+  },
+  {
+   "path": "disease.hpo_summary",
+   "action": "add",
+   "value": "22 HPO annotations (OMIM:613608)",
+   "provenance": [
+    {
+     "source": "GeneFoundry/hpo",
+     "tool": "hpo_get_phenotypes_for_gene",
+     "id": "MARCHF6",
+     "note": "HPO 2026-09-01"
+    }
+   ]
+  },
+  {
+   "path": "disease.mondo",
+   "action": "confirm",
+   "provenance": [
+    {
+     "source": "STRchive",
+     "file": "data/STRchive-loci.json",
+     "field": "mondo",
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+    },
+    {
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease",
+     "id": "MONDO:0013322",
+     "note": "MONDO release 2026-10-06"
+    }
+   ]
+  },
+  {
+   "path": "disease.variant_catalog",
+   "action": "add",
+   "value": [
+    {
+     "id": "fame3_canonical",
+     "alleles": [
+      "TTTTA_exp+TTTCA_exp",
+      "ref"
+     ]
+    },
+    {
+     "id": "fame3_small_tttca",
+     "alleles": [
+      "(TTTTA)388-454(TTTCA)5-11",
+      "ref"
+     ]
+    },
+    {
+     "id": "fame3_complex_ttgta",
+     "alleles": [
+      "TTTTA_exp+TTTCA_exp+TTGTA_exp",
+      "ref"
+     ]
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    }
+   ]
+  },
+  {
+   "path": "notes.assays",
+   "action": "add",
+   "value": [
+    {
+     "id": "rp_pcr",
+     "output": "detects TTTCA but misses complex/hidden configurations",
+     "src": "PMID:41268177"
+    },
+    {
+     "id": "long_range_pcr_plus_nanopore",
+     "src": "PMID:40200849"
+    },
+    {
+     "id": "molecular_combing",
+     "src": "PMID:31664039"
+    },
+    {
+     "id": "pacbio_hifi_wgs",
+     "src": "PMID:40788430"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    }
+   ]
+  },
+  {
+   "path": "notes.callers",
+   "action": "add",
+   "value": [
+    {
+     "tool": "TRGT (+ TRGT-instability)",
+     "src": "PMID:40788430"
+    },
+    {
+     "tool": "mixSTR",
+     "note": "built for complex FAME3 alleles",
+     "src": "PMID:41268177"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:31664039"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40200849"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40788430"
+    }
+   ]
+  },
+  {
+   "path": "links.stripy_coordinates",
+   "action": "add",
+   "value": {
+    "hg38": "chr5:10356347-10356407",
+    "hg19": "chr5:10356459-10356519"
+   },
+   "provenance": [
+    {
+     "source": "STRipy API",
+     "url": "https://api.stripy.org/locus/MARCHF6"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "path": "length_model.pathogenic_min",
+   "values": [
+    {
+     "source": "STRchive",
+     "value": 650,
+     "unit": "total"
+    },
+    {
+     "source": "STRipy",
+     "value": 668
+    },
+    {
+     "source": "PMID:40200849",
+     "value": 393,
+     "unit": "total (388 TTTTA + 5 TTTCA)"
+    }
+   ],
+   "chosen": 393,
+   "reason": "Newest family data; a total-size threshold is anyway secondary to TTTCA presence."
+  }
+ ],
+ "model": {
+  "class": "motif_replacement",
+  "engine_features": [
+   "allele_class_level",
+   "ordered_segments",
+   "multi_state_segment (embedded TTTCA, TTGTA)",
+   "somatic_mosaicism (high)",
+   "micro_rearrangement (not v1)"
+  ],
+  "note": "Three motif states (TTTTA, TTTCA, TTGTA). Canonical and small-insertion forms are two ordered segments; the PME and 'hidden' forms need a multi-state Markov body."
+ },
+ "reference_alleles": {
+  "hg19": {
+   "copies": 12,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr5;start=10356455;end=10356523"
+  },
+  "hg38": {
+   "copies": 12,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr5;start=10356343;end=10356411"
+  },
+  "t2t": {
+   "copies": 12,
+   "motif": "TTTTA",
+   "normal": true,
+   "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr5;start=10295525;end=10295593"
+  }
+ },
+ "gaps": [
+  "Segment order of TTGTA relative to TTTCA in the PME allele",
+  "Distribution of TTTCA blocks in 'hidden' alleles",
+  "Benign TTTTA expansion frequency"
+ ],
+ "unverified": [
+  "GeneReviews '9-20' normal range (taken from seed; NBK535148 not in GeneFoundry corpus)",
+  "ClinVar repeat variants: GeneFoundry clinvar_search_variants timed out / internal error (3 attempts, 2026-11-10); not checked"
+ ]
+}

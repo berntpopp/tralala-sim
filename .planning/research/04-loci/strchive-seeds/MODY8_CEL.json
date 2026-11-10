@@ -1,0 +1,800 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1007/s00439-009-0740-8",
+   "id": "pmid:19760265",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19760265",
+   "title": "Mutations in the VNTR of the carboxyl-ester lipase gene (CEL) are a rare cause of monogenic diabetes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m111.222679",
+   "id": "pmid:21784842",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/21784842",
+   "title": "Diabetes and pancreatic exocrine dysfunction due to mutations in the carboxyl ester lipase gene-maturity onset diabetes of the young (CEL-MODY): a protein misfolding disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1074/jbc.m116.734384",
+   "id": "pmid:27650499",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27650499",
+   "title": "A Carboxyl Ester Lipase (CEL) Mutant Causes Chronic Pancreatitis by Forming Intracellular Aggregates That Activate Apoptosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jbc.2021.100661",
+   "id": "pmid:33862081",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/33862081",
+   "title": "The position of single-base deletions in the VNTR sequence of the carboxyl ester lipase (CEL) gene determines proteotoxicity.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/hmg/ddae034",
+   "id": "pmid:38483348",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38483348",
+   "title": "Common single-base insertions in the VNTR of the carboxyl ester lipase (CEL) gene are benign and also likely to arise somatically in the exocrine pancreas.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1210/clinem/dgab864",
+   "id": "pmid:34850019",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34850019",
+   "title": "Two New Mutations in the CEL Gene Causing Diabetes and Hereditary Pancreatitis: How to Correctly Identify MODY8 Cases.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s13353-024-00907-7",
+   "id": "pmid:39361122",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39361122",
+   "title": "Unraveling the genetic basis of MODY: insights from next-generation sequencing.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/ng1708",
+   "id": "pmid:16369531",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/16369531",
+   "title": "Mutations in the CEL VNTR cause a syndrome of diabetes and pancreatic exocrine dysfunction.",
+   "type": "article-journal"
+  },
+  {
+   "id": "omim:609812",
+   "link": "https://omim.org/entry/609812"
+  },
+  {
+   "doi": "",
+   "id": "genereviews:NBK500456",
+   "link": "http://www.ncbi.nlm.nih.gov/books/NBK500456/",
+   "title": "Maturity-Onset Diabetes of the Young Overview",
+   "type": "chapter"
+  },
+  {
+   "doi": "10.2337/dc07-2217",
+   "id": "pmid:18544793",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/18544793",
+   "title": "Neurological features and enzyme therapy in patients with endocrine and exocrine pancreas dysfunction due to CEL mutations.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/bjh.70825",
+   "id": "pmid:42704001",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42704001",
+   "title": "Dynamic risk stratification using early CAR-T expansion in R/R LBCL treated with axicabtagene ciloleucel.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1126/scitranslmed.aed0039",
+   "id": "pmid:42525783",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42525783",
+   "title": "Robust CD4",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1182/blood.2025032844",
+   "id": "pmid:42418682",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/42418682",
+   "title": "Rapid Peak Cilta-cel Expansion is Associated with Delayed Neurotoxicity in Multiple Myeloma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1182/bloodadvances.2025018639",
+   "id": "pmid:41894686",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41894686",
+   "title": "Dexamethasone prophylaxis for excessive lymphocyte expansion after cilta-cel in multiple myeloma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/hon.70139",
+   "id": "pmid:41057236",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41057236",
+   "title": "Routine Monitoring of CAR-T-Cells Expansion and Persistence in Patients With Aggressive Large B-Cell Lymphoma by Flow Cytometry: A Single-Center Experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1530/edm-24-0151",
+   "id": "pmid:40840513",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40840513",
+   "title": "Early-onset diabetes with low utilization of lipid as an energy source carrying a rare missense mutation in the CEL gene.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/jcph.70075",
+   "id": "pmid:40641008",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40641008",
+   "title": "Characterizing Cellular Expansion of Idecabtagene Vicleucel and Association with Clinical Efficacy and Safety in Patients with Triple-Class-Exposed Relapsed/Refractory Multiple Myeloma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1111/bjh.19961",
+   "id": "pmid:39710966",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39710966",
+   "title": "Brexucabtagene autoleucel in-vivo expansion and BTKi refractoriness have a negative influence on progression-free survival in mantle cell lymphoma: Results from CART-SIE study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms25052673",
+   "id": "pmid:38473919",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38473919",
+   "title": "Unlocking Predictive Power: Quantitative Assessment of CAR-T Expansion with Digital Droplet Polymerase Chain Reaction (ddPCR).",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.jtct.2024.03.003",
+   "id": "pmid:38458477",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38458477",
+   "title": "Early Chimeric Antigen Receptor T Cell Expansion Is Associated with Prolonged Progression-Free Survival for Patients with Relapsed/Refractory Multiple Myeloma Treated with Ide-Cel: A Retrospective Monocentric Study.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.pan.2022.11.003",
+   "id": "pmid:36379850",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/36379850",
+   "title": "The genetic risk factor CEL-HYB1 causes proteotoxicity and chronic pancreatitis in mice.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1158/1078-0432.ccr-22-0164",
+   "id": "pmid:35583610",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35583610",
+   "title": "Phenotypic Composition of Commercial Anti-CD19 CAR T Cells Affects In Vivo Expansion and Disease Response in Patients with Large B-cell Lymphoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/v14020358",
+   "id": "pmid:35215948",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35215948",
+   "title": "High Phenotypic Variation between an In Vitro-Passaged Fowl Adenovirus Serotype 1 (FAdV-1) and Its Virulent Progenitor Strain despite Almost Complete Sequence Identity of the Whole Genomes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/cpt.2561",
+   "id": "pmid:35156195",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35156195",
+   "title": "In Vivo Cellular Expansion of Lisocabtagene Maraleucel and Association With Efficacy and Safety in Relapsed/Refractory Large B-Cell Lymphoma.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1620/tjem.256.37",
+   "id": "pmid:35082198",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/35082198",
+   "title": "Identification of a Novel Mutation in Carboxyl Ester Lipase Gene in a Patient with MODY-like Diabetes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.pan.2021.09.001",
+   "id": "pmid:34507899",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34507899",
+   "title": "Homozygosity of short VNTR lengths in the CEL gene may confer susceptibility to idiopathic chronic pancreatitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1182/bloodadvances.2020003959",
+   "id": "pmid:34100900",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34100900",
+   "title": "Axicabtagene ciloleucel in vivo expansion and treatment outcome in aggressive B-cell lymphoma in a real-world setting.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1371/journal.pone.0165567",
+   "id": "pmid:27802312",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27802312",
+   "title": "Length of Variable Numbers of Tandem Repeats in the Carboxyl Ester Lipase (CEL) Gene May Confer Susceptibility to Alcoholic Liver Cirrhosis but Not Alcoholic Chronic Pancreatitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.pan.2016.10.006",
+   "id": "pmid:27773618",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/27773618",
+   "title": "Copy number variants and VNTR length polymorphisms of the carboxyl-ester lipase (CEL) gene as risk factors in pancreatic cancer.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.pan.2012.12.059",
+   "id": "pmid:23395566",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23395566",
+   "title": "The number of tandem repeats in the carboxyl-ester lipase (CEL) gene as a risk factor in alcoholic and idiopathic chronic pancreatitis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1097/01.mpa.0000160960.21580.ml",
+   "id": "pmid:15841033",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15841033",
+   "title": "Carboxylester lipase gene polymorphism as a risk of alcohol-induced pancreatitis.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 135947124,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    }
+   ],
+   "start0": 135946564
+  },
+  "hg38": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 133071737,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    }
+   ],
+   "start0": 133071177
+  },
+  "t2t": {
+   "chrom": "chr9",
+   "convention": "0-based half-open",
+   "end": 145285861,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/MODY8_CEL"
+    }
+   ],
+   "start0": 145285333
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "11-17 [@pmid:19760265]"
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": 17.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": 11.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "Mendelian"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "Maturity-Onset Diabetes of the Young Type 8"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "Maturity-onset diabetes of the young type 8 (MODY8) is characterized by onset of diabetes before age 25 years, with slowly progressive pancreatic exocrine dysfunction, fatty replacement of pancreatic parenchyma (lipomatosis), and development of pancreatic cysts [@omim:609812]. Other types of this disease have been associated with various genes and variant types, notably whole gene or whole exon deletions [@genereviews:NBK500456]. In some CEL VNTR deletion carriers, chronic pancreatitis may precede diabetes, and one reported family had hereditary pancreatitis as the predominant phenotype [@pmid:34850019]. Comorbidity has been proposed between MODY and fecal elastase deficiency (FED) [@pmid:18544793]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "MODY8"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "Provisional"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "HP:0000112 Nephropathy",
+    "HP:0000488 Retinopathy",
+    "HP:0000825 Hyperinsulinemic hypoglycemia",
+    "HP:0000831 Insulin-resistant diabetes mellitus",
+    "HP:0001511 Intrauterine growth retardation",
+    "HP:0001520 Large for gestational age",
+    "HP:0001738 Exocrine pancreatic insufficiency",
+    "HP:0001952 Glucose intolerance",
+    "HP:0001998 Neonatal hypoglycemia",
+    "HP:0002027 Abdominal pain",
+    "HP:0003074 Hyperglycemia",
+    "HP:0003076 Glycosuria",
+    "HP:0004904 Maturity-onset diabetes of the young",
+    "HP:0004924 Abnormal oral glucose tolerance",
+    "HP:0008255 Transient neonatal diabetes mellitus",
+    "HP:0025502 Overweight",
+    "HP:0030794 Abnormal circulating C-peptide concentration",
+    "HP:0040214 Abnormal circulating insulin concentration",
+    "HP:0040216 Hypoinsulinemia",
+    "HP:0040217 Elevated hemoglobin A1c"
+   ]
+  },
+  "inheritance": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "AD"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "MTR082"
+   ]
+  },
+  "mechanism": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "GoF"
+  },
+  "mechanism_detail": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mechanism_detail",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "Proximal CEL VNTR frameshift variants alter the C-terminal tandem-repeat domain and become pathogenic through protein misfolding and proteotoxic gain-of-function. Pathogenic proximal deletion variants show increased aggregation, reduced secretion, ER stress, and unfolded protein response, while enzymatic activity is largely preserved [@pmid:21784842; @pmid:27650499; @pmid:33862081]. Functional testing of CEL VNTR insertion variants showed that proximal insertions had greater aggregation and UPR effects [@pmid:38483348]."
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "342845"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "0012348"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "609812"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "552"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "Found in individuals of Danish and Norwegian ancestry [@pmid:16369531; @pmid:19760265]."
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "CEL"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "+"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "MODY8_CEL"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "Exon 11"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "114840"
+   ]
+  },
+  "year": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "year",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "2005"
+  }
+ },
+ "length_model": {},
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "pmid:42704001",
+    "pmid:42525783",
+    "pmid:42418682",
+    "pmid:41894686",
+    "pmid:41057236",
+    "pmid:40840513",
+    "pmid:40641008",
+    "pmid:39710966",
+    "pmid:38473919",
+    "pmid:38458477",
+    "pmid:36379850",
+    "pmid:35583610",
+    "pmid:35215948",
+    "pmid:35156195",
+    "pmid:35082198",
+    "pmid:34507899",
+    "pmid:34100900",
+    "pmid:27802312",
+    "pmid:27773618",
+    "pmid:23395566",
+    "pmid:15841033"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "pmid:19760265",
+    "pmid:21784842",
+    "pmid:27650499",
+    "pmid:33862081",
+    "pmid:38483348",
+    "pmid:34850019",
+    "pmid:39361122",
+    "pmid:16369531",
+    "omim:609812",
+    "genereviews:NBK500456",
+    "pmid:18544793"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    {
+     "count": null,
+     "motif": "GGCCCCCCCGTGCCGCCCACGGGTGACTCCGG",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": 33
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "ACGGGTGACTCCGGGGCCCCCCCGTGCCGCCC"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "ACGGGTGACTCCGGGGCCCCCCCGTGCCGCCC"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": 17.0
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "GGCCCCCCCCGTGCCGCCCACGGGTGACTCCGG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": "The locus contains 17 imperfect 33 bp motifs, with a stretch of 7 perfect GGCCCCCCCCGTGCCGCCCACGGGTGACTCCGG motifs. Several pathogenic mutations have been proposed. The most supported pathogenic variants are single base deletions in the proximal VNTR, reported in repeat segments 1, 4, and 5 [@pmid:34850019]. One reported proximal VNTR deletion is a 1bp deletion of (C)8 to (C)7 within the VNTR, causing a motif change (this is the pathogenic motif represented here). Distal CEL VNTR single-base insertions, particularly INS9/INS10/INS12, have been reported as likely benign polymorphisms, while proximal insertion variants may have greater pathogenic potential [@pmid:38483348]. Also, a contraction that deletes one of the VNTR repeats may be pathogenic, with reduced penetrance, although evidence for this is sparse [@pmid:19760265]. Another study identified a c.2041_2042delinsCGG p.(Val681Argfs*6) mutation in the 12th motif (one of the imperfect motifs) [@pmid:39361122]. Several non-tandem repeat pathogenic MODY variants have also been reported in this gene. Given limited data and multiple proposed pathogenic variants, the normal and pathogenic ranges are currently difficult to define."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/MODY8_CEL"
+   },
+   "value": [
+    "contraction",
+    "motif_affects_pathogenicity"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "MODY8_CEL",
+ "unmapped": {}
+}

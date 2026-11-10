@@ -1,0 +1,934 @@
+{
+ "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
+ "citations": [
+  {
+   "doi": "10.1016/j.neulet.2010.04.021",
+   "id": "pmid:20399836",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20399836",
+   "title": "POLG1 polyglutamine tract variants associated with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2010.08.082",
+   "id": "pmid:20826197",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20826197",
+   "title": "Variations of the CAG trinucleotide repeat in DNA polymerase \u03b3 (POLG1) is associated with Parkinson's disease in Sweden.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1038/sj.ejhg.5200244",
+   "id": "pmid:10196696",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/10196696",
+   "title": "Analysis of the trinucleotide CAG repeat from the human mitochondrial DNA polymerase gene in healthy and diseased individuals.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mito.2012.08.004",
+   "id": "pmid:22963882",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/22963882",
+   "title": "Number of CAG repeats in POLG1 and its association with Parkinson disease in the Norwegian population.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10072-008-1026-y",
+   "id": "pmid:19043662",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/19043662",
+   "title": "Association between trinucleotide CAG repeats of the DNA polymerase gene (POLG) with age of onset of Iranian Friedreich's ataxia patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "url:https://strchive.org/critria/CPEO_POLG",
+   "link": "https://strchive.org",
+   "title": "STRchive",
+   "type": "webpage"
+  },
+  {
+   "id": "omim:258450",
+   "link": "https://omim.org/entry/258450"
+  },
+  {
+   "id": "omim:157640",
+   "link": "https://omim.org/entry/157640"
+  },
+  {
+   "doi": "10.1016/s1474-4422(24)00167-4",
+   "id": "pmid:38876750",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/38876750",
+   "title": "Neurological disorders caused by novel non-coding repeat expansions: clinical features and differential diagnosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.3390/ijms26189213",
+   "id": "pmid:41009775",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/41009775",
+   "title": "Repeat Variants, Biomarkers, and Molecular Signatures in Parkinson's Disease:",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-025-13328-1",
+   "id": "pmid:40844737",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/40844737",
+   "title": "Whole genome sequencing analysis in primary lateral sclerosis (PLS) patients reveals mutations in neurological diseases-causing genes.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s00415-024-12772-9",
+   "id": "pmid:39812846",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/39812846",
+   "title": "Diagnosis of hereditary ataxias: a real-world single center experience.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1186/s12883-021-02409-z",
+   "id": "pmid:34600502",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/34600502",
+   "title": "Molecular epidemiology of hereditary ataxia in Finland.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.parkreldis.2017.09.021",
+   "id": "pmid:29029963",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/29029963",
+   "title": "Genetic risk factors in Finnish patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1093/brain/awx081",
+   "id": "pmid:28444220",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/28444220",
+   "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:25767537",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/25767537",
+   "title": "The POLG Polyglutamine Tract Variants in Iranian Patients with Multiple Sclerosis.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.mito.2014.01.004",
+   "id": "pmid:24491464",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/24491464",
+   "title": "Rare POLG1 CAG variants do not influence Parkinson's disease or polymerase gamma function.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1007/s10815-013-0058-2",
+   "id": "pmid:23912752",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23912752",
+   "title": "Mitochondrial DNA polymerase gamma gene polymorphism is not associated with male infertility.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "",
+   "id": "pmid:23493802",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/23493802",
+   "title": "The POLG Gene Polymorphism in Iranian Varicocele-Associated Infertility Patients.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1002/mds.23286",
+   "id": "pmid:20803511",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/20803511",
+   "title": "POLG, but not PEO1, is a frequent cause of cerebellar ataxia in Central Europe.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1016/j.neulet.2004.11.023",
+   "id": "pmid:15694274",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/15694274",
+   "title": "Analysis of the trinucleotide CAG repeat from the DNA polymerase gamma gene (POLG) in patients with Parkinson's disease.",
+   "type": "article-journal"
+  },
+  {
+   "doi": "10.1089/088922202753747879",
+   "id": "pmid:12036482",
+   "link": "https://www.ncbi.nlm.nih.gov/pubmed/12036482",
+   "title": "Lack of correlation between length variation in the DNA polymerase gamma gene CAG repeat and lactic acidosis or neuropathy during antiretroviral treatment.",
+   "type": "article-journal"
+  }
+ ],
+ "coordinates": {
+  "hg19": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 89876860,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg19",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    }
+   ],
+   "start0": 89876819
+  },
+  "hg38": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 89333629,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_hg38",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    }
+   ],
+   "start0": 89333588
+  },
+  "t2t": {
+   "chrom": "chr15",
+   "convention": "0-based half-open",
+   "end": 87088452,
+   "provenance": [
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "chrom",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "start_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    },
+    {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "stop_t2t",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPEO_POLG"
+    }
+   ],
+   "start0": 87088411
+  }
+ },
+ "critria_curation": {
+  "provenance": {
+   "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+   "file": "data/criTRia-curations.json",
+   "licence": "CC-BY-4.0",
+   "source": "STRchive criTRia"
+  },
+  "value": {
+   "Contributors": "Laurel Hiatt",
+   "Curator": "Macayla Weiner",
+   "Date": "08/18/2025",
+   "Description": "The curated POLG CAG/polyglutamine repeat has disputed relevance to CPEO. The provided sources evaluate the repeat primarily as a modifier/association signal in Parkinson disease and Friedreich ataxia, and note that pathogenic POLG coding variants can cause progressive external ophthalmoplegia; they do not provide direct evidence that POLG CAG-repeat variation causes CPEO.",
+   "Disease_ID": "CPEO",
+   "Gene": "POLG",
+   "Inheritance": null,
+   "Locus_ID": "CPEO_POLG",
+   "Manual_evidence_level": "Disputed",
+   "SOP_version": "criTRia v0",
+   "Source": "criTRia",
+   "category_summary": {
+    "Collective Evidence": 0,
+    "Function": 1.0,
+    "Functional Alteration": 0,
+    "Models": 0,
+    "Rescue": 0,
+    "Singular Evidence": 6.0,
+    "Statistics": 0
+   },
+   "classification": "Disputed",
+   "experimental_evidence_details": [
+    {
+     "Citation": "pmid:22963882",
+     "Evidence detail": "Gene-level evidence: POLG encodes the catalytic subunit of mitochondrial DNA polymerase gamma, which replicates and repairs mtDNA; PMID 22963882 does not provide a CPEO-specific functional assay of the CAG repeat.",
+     "Evidence type": "Biochemical function",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2008-12-09"
+     ]
+    },
+    {
+     "Citation": "pmid:22963882",
+     "Evidence detail": "Gene-level evidence: polymerase gamma is described as a heterotrimer comprising one POLG1 catalytic subunit and two POLG2 accessory subunits; no CAG-repeat- or CPEO-specific altered interaction is shown.",
+     "Evidence type": "Protein interaction",
+     "Score": 0.5,
+     "category_max_score": 2,
+     "evidence_category": "Function",
+     "evidence_max_score": 2,
+     "evidence_supercategory": "Experimental Evidence",
+     "publication_dates": [
+      "2008-12-09"
+     ]
+    }
+   ],
+   "genetic_evidence_details": [
+    {
+     "Citation": "pmid:22963882",
+     "Evidence detail": "Reports 191 Parkinson disease cases and 191 controls sequenced for the POLG1 CAG repeat; it does not describe CPEO probands.",
+     "Evidence type": "Probands",
+     "Score": 6.0,
+     "category_max_score": 6,
+     "evidence_category": "Singular Evidence",
+     "evidence_max_score": 6,
+     "evidence_supercategory": "Genetic Evidence",
+     "publication_dates": [
+      "2008-12-09"
+     ]
+    }
+   ],
+   "publication_count": 1,
+   "publication_interval_years": null,
+   "references": [
+    "pmid:22963882"
+   ],
+   "supercategory_summary": {
+    "Experimental Evidence": 1.0,
+    "Genetic Evidence": 6.0
+   },
+   "total_score": 7.0
+  }
+ },
+ "disease": {
+  "age_onset": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "Typical: 57 [@pmid:20399836] - 59 [@pmid:20826197]; Range: 23-87 [@pmid:20399836]."
+  },
+  "age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 87.0
+  },
+  "age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 23.0
+  },
+  "association_type": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "Mendelian",
+    "Risk",
+    "Modifier"
+   ]
+  },
+  "disease": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "Progressive external ophthalmoplegia, Parkinson's disease"
+  },
+  "disease_description": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_description",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "Sensory ataxic neuropathy, dysarthria, and ophthalmoparesis [@pmid:38876750]."
+  },
+  "disease_id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease_id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "CPEO"
+  },
+  "evidence": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "Disputed"
+   ]
+  },
+  "gard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "15215",
+    "13174"
+   ]
+  },
+  "hpo_terms": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "hpo_terms",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "HP:0000029 Testicular atrophy",
+    "HP:0000407 Sensorineural hearing impairment",
+    "HP:0000505 Visual impairment",
+    "HP:0000508 Ptosis",
+    "HP:0000518 Cataract",
+    "HP:0000565 Esotropia",
+    "HP:0000590 Progressive external ophthalmoplegia",
+    "HP:0000648 Optic atrophy",
+    "HP:0000651 Diplopia",
+    "HP:0000712 Emotional lability",
+    "HP:0000716 Depression",
+    "HP:0000786 Primary amenorrhea",
+    "HP:0000815 Hypergonadotropic hypogonadism",
+    "HP:0000869 Secondary amenorrhea",
+    "HP:0001260 Dysarthria",
+    "HP:0001265 Hyporeflexia",
+    "HP:0001272 Cerebellar atrophy",
+    "HP:0001284 Areflexia",
+    "HP:0001300 Parkinsonism",
+    "HP:0001332 Dystonia",
+    "HP:0001350 Slurred speech",
+    "HP:0001488 Bilateral ptosis",
+    "HP:0001618 Dysphonia",
+    "HP:0001634 Mitral valve prolapse",
+    "HP:0001638 Cardiomyopathy",
+    "HP:0001653 Mitral regurgitation",
+    "HP:0001761 Pes cavus",
+    "HP:0002015 Dysphagia",
+    "HP:0002063 Rigidity",
+    "HP:0002066 Gait ataxia",
+    "HP:0002067 Bradykinesia",
+    "HP:0002070 Limb ataxia",
+    "HP:0002078 Truncal ataxia",
+    "HP:0002080 Intention tremor",
+    "HP:0002151 Increased circulating lactate concentration",
+    "HP:0002322 Resting tremor",
+    "HP:0002378 Hand tremor",
+    "HP:0002403 Positive Romberg sign",
+    "HP:0002460 Distal muscle weakness",
+    "HP:0002548 Parkinsonism with favorable response to dopaminergic medication",
+    "HP:0002578 Gastroparesis",
+    "HP:0002650 Scoliosis",
+    "HP:0002747 Respiratory insufficiency due to muscle weakness",
+    "HP:0002922 Increased CSF protein concentration",
+    "HP:0003200 Ragged-red muscle fibers",
+    "HP:0003201 Rhabdomyolysis",
+    "HP:0003202 Skeletal muscle atrophy",
+    "HP:0003236 Elevated circulating creatine kinase activity",
+    "HP:0003323 Progressive muscle weakness",
+    "HP:0003376 Steppage gait",
+    "HP:0003390 Sensory axonal neuropathy",
+    "HP:0003434 Sensory ataxic neuropathy",
+    "HP:0003458 EMG: myopathic abnormalities",
+    "HP:0003487 Babinski sign",
+    "HP:0003546 Exercise intolerance",
+    "HP:0003548 Subsarcolemmal accumulations of abnormally shaped mitochondria",
+    "HP:0003551 Difficulty climbing stairs",
+    "HP:0003557 Increased variability in muscle fiber diameter",
+    "HP:0003688 Cytochrome C oxidase-negative muscle fibers",
+    "HP:0003689 Multiple mitochondrial DNA deletions",
+    "HP:0003690 Limb muscle weakness",
+    "HP:0003700 Generalized amyotrophy",
+    "HP:0003701 Proximal muscle weakness",
+    "HP:0003713 Muscle fiber necrosis",
+    "HP:0003722 Neck flexor weakness",
+    "HP:0003737 Mitochondrial myopathy",
+    "HP:0006858 Impaired distal proprioception",
+    "HP:0006886 Impaired distal vibration sensation",
+    "HP:0007641 Dyschromatopsia",
+    "HP:0007824 Total ophthalmoplegia",
+    "HP:0008180 Mildly elevated creatine kinase",
+    "HP:0008209 Premature ovarian insufficiency",
+    "HP:0010628 Facial palsy",
+    "HP:0030319 Weakness of facial musculature",
+    "HP:0100295 Muscle fiber atrophy"
+   ]
+  },
+  "malacard": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "malacard",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "PRG130",
+    "PRK002"
+   ]
+  },
+  "medgen": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "medgen",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "897191",
+    "371919"
+   ]
+  },
+  "mondo": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "0009783",
+    "0024528"
+   ]
+  },
+  "omim": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "258450",
+    "157640"
+   ]
+  },
+  "orphanet": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "orphanet",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "520820"
+   ]
+  },
+  "prevalence_details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "prevalence_details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "Disease association unclear but largely studied in European cohorts/patients [@omim:258450; @omim:157640]."
+  },
+  "typ_age_onset_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 59.0
+  },
+  "typ_age_onset_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "typ_age_onset_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 57.0
+  }
+ },
+ "identity": {
+  "gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "POLG"
+  },
+  "gene_strand": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "-"
+  },
+  "id": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "CPEO_POLG"
+  },
+  "location_in_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "location_in_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "Coding Exon 2"
+  },
+  "novel": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "novel",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "ref"
+  },
+  "omim_gene": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim_gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "174763"
+   ]
+  }
+ },
+ "length_model": {
+  "benign_max": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 10
+  },
+  "benign_min": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 10
+  }
+ },
+ "links": {
+  "additional_literature": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "additional_literature",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "pmid:41009775",
+    "pmid:40844737",
+    "pmid:39812846",
+    "pmid:34600502",
+    "pmid:29029963",
+    "pmid:28444220",
+    "pmid:25767537",
+    "pmid:24491464",
+    "pmid:23912752",
+    "pmid:23493802",
+    "pmid:20803511",
+    "pmid:15694274",
+    "pmid:12036482"
+   ]
+  },
+  "references": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "references",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "pmid:20399836",
+    "pmid:20826197",
+    "pmid:10196696",
+    "pmid:22963882",
+    "pmid:19043662",
+    "url:https://strchive.org/critria/CPEO_POLG",
+    "omim:258450",
+    "omim:157640",
+    "pmid:38876750"
+   ]
+  },
+  "tr_atlas": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "tr_atlas",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "TR137533"
+   ]
+  },
+  "webstr_hg19": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "STR_493430"
+   ]
+  },
+  "webstr_hg38": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "webstr_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "5177947"
+   ]
+  }
+ },
+ "motifs": {
+  "locus_structure": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_structure",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    {
+     "count": 2,
+     "motif": "GCT",
+     "type": "flank_repeat"
+    },
+    {
+     "count": 1,
+     "motif": "GTT",
+     "type": "flank_repeat"
+    },
+    {
+     "count": null,
+     "motif": "GCT",
+     "type": "pathogenic_repeat"
+    }
+   ]
+  },
+  "motif_len": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motif_len",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 3
+  },
+  "pathogenic_motif_gene_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_gene_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "CAG"
+   ]
+  },
+  "pathogenic_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "CTG"
+   ]
+  },
+  "ref_copies": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "ref_copies",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": 13.7
+  },
+  "reference_motif_reference_orientation": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "CTG"
+   ]
+  }
+ },
+ "notes": {
+  "details": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": "There is conflicting evidence for the association between this repeat expansion and Parkinson's risk [@pmid:20399836; @pmid:10196696; @pmid:22963882], as well as overall disease significance. May be predisposing factor in earlier age of onset in FRDA patients [@pmid:19043662]. This locus's relevance to CPEO specifically is disputed: the cited sources evaluate the POLG CAG repeat primarily as a modifier/association signal in Parkinson's disease and Friedreich ataxia cohorts rather than in CPEO patients directly [@pmid:22963882]; pathogenic POLG coding variants, which are distinct from this repeat, are a separately well-established cause of CPEO. See the criTRia curation for full evidence details [@url:https://strchive.org/critria/CPEO_POLG]."
+  },
+  "locus_tags": {
+   "provenance": {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "locus_tags",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/CPEO_POLG"
+   },
+   "value": [
+    "proposed_modifier"
+   ]
+  }
+ },
+ "schema": "tralala-locus-seed/1",
+ "strchive_id": "CPEO_POLG",
+ "unmapped": {}
+}
