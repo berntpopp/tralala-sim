@@ -16,7 +16,7 @@
 | Structural variant kinds (CEL-HYB, PLIN4 block duplication) | unit edits only | CEL and PLIN4 packs (v0.2) |
 | Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |
 | GC-dependent coverage | uniform | GC-rich CGG loci (v0.3); per-base weight in the fragment sampler |
-| Truth VCF + ExpansionHunter/TRGT/LongTR catalogs | `truth.json` + manifest | v0.2 (format specs in 02 §3) |
+| Truth VCF + caller catalogues | done (v0.2, docs/outputs.md): pack interval, not STRchive's; EH `(primary)*` only; no MS/AP; mosaic minor components only in truth.json | structured STRchive interval per build; per-segment EH regions |
 | Region-mode alignment | BAM files aligned to the loci ± `align_pad_bp` and lifted to the genome; no read can land outside the region | paralog benchmarks (NOTCH2NLC, GOLGA8A): `[reference.<build>] align = "genome"` already exists; make it the default there |
 | SAM lift tag list | only `SA:Z` and `XA:Z` carry coordinates (bwa 0.7.18, minimap2 2.30); other tags copied | an aligner that writes another coordinate tag: a per-aligner tag list |
 | gzip I/O | adapter outputs ending in `.gz` are read with flate2 + miniz_oxide (ADR 0008, whole file in memory); `[run] gzip = true` writes `reads/*.fastq.gz` (plain gzip, not BGZF, compressed in memory); manifest/truth/provenance stay plain | first run whose outputs exceed about 1 GB: stream instead of buffering; BGZF when a reader needs random access |

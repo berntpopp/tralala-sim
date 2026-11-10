@@ -22,3 +22,5 @@ als = "als" # amyotrophic lateral sclerosis
 tru = "tru" # TruSeq (Illumina library kit)
 hpe = "hpe" # holoprosencephaly (STRchive HPE5_ZIC2)
 stard = "stard" # STARD7 gene (STRchive FAME2_STARD7)
+struc = "struc" # TRGT repeat-definition key STRUC
+repid = "repid" # ExpansionHunter VCF INFO key REPID

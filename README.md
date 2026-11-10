@@ -69,7 +69,10 @@ v0.1 definition of done (all in progress):
 | 9 | Determinism | `threads=1` vs `threads=8` byte-identical; double run identical; NanoSim example adapter recorded as `none` |
 | 10 | Packaging | static musl binary, container image, CITATION.cff, bioconda recipe draft |
 
-Later: multi-locus packs from all 82 STRchive loci, truth VCF and caller catalogues (v0.2);
+Every run also writes `truth.vcf` and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr,
+strkit); see [docs/outputs.md](docs/outputs.md).
+
+Later: the rest of the 82 STRchive loci and region packs (v0.2);
 catalogue-scale runs and capture/GC realism (v0.3). Full roadmap:
 [.planning/design/roadmap.md](.planning/design/roadmap.md).
 

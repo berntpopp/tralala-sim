@@ -120,5 +120,8 @@ is in the BAM, that reads from a flank start at the reference position `truth.js
 (±5 bp), that reads spanning the repeat carry the +78 bp insertion (45 − 19 CAG), and that a
 rerun with `-t 4` into another directory is byte-identical. Needs `bwa`, `minimap2` and `samtools`.
 
+`tests/callers.rs` runs ExpansionHunter on a simulated SCA7 BAM with the emitted catalogue and
+requires the truth `REPCN`; see [outputs.md](outputs.md). Needs `ExpansionHunter`, `bwa` and `samtools`.
+
 Full specification: [`.planning/design/config-schema.md`](../.planning/design/config-schema.md) §3 and
 [`.planning/design/architecture.md`](../.planning/design/architecture.md) §5.

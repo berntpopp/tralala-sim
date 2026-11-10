@@ -119,7 +119,7 @@ pub trait ReadSimulator { fn id(&self) -> &str;
 | `reads/{adapter}.manifest.tsv` | read_id, hap, orig_name, hap_start, hap_end, strand, first_unit, last_unit, variants, spans_repeat |
 | `provenance.json` | tralala version, fingerprint, seeds by stream, inputs with SHA-256, adapter argv, version and determinism, timings |
 
-ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `.maf.gz`) are read with flate2 + miniz_oxide (ADR 0008). Write `.gz` when files get large. Truth VCF and caller catalogues (ExpansionHunter, TRGT, LongTR) come in v0.2 (see roadmap).
+ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `.maf.gz`) are read with flate2 + miniz_oxide (ADR 0008). Write `.gz` when files get large. Truth VCF and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr, strkit) are written by every run (docs/outputs.md).
 
 ## 8. Builds
 

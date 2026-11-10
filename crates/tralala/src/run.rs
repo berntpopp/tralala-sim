@@ -12,7 +12,7 @@ use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, NativeBasic, Quantity,
     ReadSimulator, SimReads,
 };
-use tralala_core::allele::{Assembled, MapKind, assemble};
+use tralala_core::allele::{Assembled, assemble};
 use tralala_core::config::{Library, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::library;
@@ -24,6 +24,9 @@ use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
+
+mod truth;
+use truth::truth_json;
 
 /// Bin-level errors are messages with their context already attached.
 pub(crate) type Res<T> = Result<T, String>;
@@ -38,6 +41,10 @@ struct Locus {
     build: String,
     flank5: Vec<u8>,
     flank3: Vec<u8>,
+    /// Reference contig (after `chrom_alias`), its length, and `[start0 - 1, end)`.
+    chrom: String,
+    chrom_len: u64,
+    ref_padded: Vec<u8>,
     copies: u32,
     haps: Vec<Haplotype>,
     asm: Vec<Assembled>,
@@ -200,10 +207,11 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
     let chrom = reference
         .chrom_alias
         .get(&build.chrom)
-        .unwrap_or(&build.chrom);
+        .unwrap_or(&build.chrom)
+        .clone();
     let chrom_len = read_fai(&fai)
         .map_err(ctx(fai.display()))?
-        .get(chrom)
+        .get(&chrom)
         .map(|e| e.len)
         .ok_or_else(|| format!("{}: no chrom {chrom:?}", fai.display()))?;
     let flank = spec.flank_bp.or(pack.flank_bp).unwrap_or(0);
@@ -213,27 +221,29 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
         if a == b {
             return Ok(Vec::new());
         }
-        fetch(fasta, &fai, chrom, a, b).map_err(ctx(format!("{}:{chrom}:{a}-{b}", fasta.display())))
+        fetch(fasta, &fai, &chrom, a, b)
+            .map_err(ctx(format!("{}:{chrom}:{a}-{b}", fasta.display())))
     };
     let (flank5, flank3) = (get(f5_start, build.start0)?, get(build.end, f3_end)?);
     let pad = align::pad(reference, flank).map_err(ctx(format!("config: {}", pack.id)))?;
-    let piece = Piece::around(chrom, build.start0, build.end, pad, chrom_len);
-    let region = [flank5.as_slice(), &get(build.start0, build.end)?, &flank3].concat();
+    let piece = Piece::around(&chrom, build.start0, build.end, pad, chrom_len);
+    let no_pad = || format!("{}: locus at position 0 has no VCF padding base", pack.id);
+    let ref_padded = get(build.start0.checked_sub(1).ok_or_else(no_pad)?, build.end)?;
+    let region = [flank5.as_slice(), &ref_padded[1..], &flank3].concat();
 
     // Each locus gets its own master seed so two loci never share a stream.
     let master = derive_seed(cfg.run.seed, &format!("locus/{}", pack.id));
     let haps = resolve(&pack, &cfg.sample, &spec.haplotype, master).map_err(ctx(&pack.id))?;
     let copies = copy_number(&pack, &cfg.sample).map_err(ctx(&pack.id))?;
-    let asm = haps
-        .iter()
-        .map(|h| assemble(&pack, h, build_name, &flank5, &flank3))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(ctx(&pack.id))?;
+    let asm = assemble_all(&pack, &haps, build_name, &flank5, &flank3)?;
     let locus = Locus {
         pack,
         build: build_name.clone(),
         flank5,
         flank3,
+        chrom,
+        chrom_len,
+        ref_padded,
         copies,
         haps,
         asm,
@@ -242,13 +252,20 @@ fn load_locus(cfg: &RunConfig, i: usize) -> Res<(Locus, String, Vec<String>)> {
     Ok((locus, sha256_hex(&region), report.warnings))
 }
 
+fn assemble_all(
+    p: &Pack,
+    haps: &[Haplotype],
+    b: &str,
+    f5: &[u8],
+    f3: &[u8],
+) -> Res<Vec<Assembled>> {
+    let asm = haps.iter().map(|h| assemble(p, h, b, f5, f3));
+    asm.collect::<Result<_, _>>().map_err(ctx(&p.id))
+}
+
 fn twin_locus(l: &Locus) -> Res<Locus> {
     let haps = wildtype_twin(&l.pack, &l.haps);
-    let asm = haps
-        .iter()
-        .map(|h| assemble(&l.pack, h, &l.build, &l.flank5, &l.flank3))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(ctx(&l.pack.id))?;
+    let asm = assemble_all(&l.pack, &haps, &l.build, &l.flank5, &l.flank3)?;
     Ok(Locus {
         haps,
         asm,
@@ -256,6 +273,9 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         build: l.build.clone(),
         flank5: l.flank5.clone(),
         flank3: l.flank3.clone(),
+        chrom: l.chrom.clone(),
+        chrom_len: l.chrom_len,
+        ref_padded: l.ref_padded.clone(),
         copies: l.copies,
         piece: l.piece.clone(),
     })
@@ -354,6 +374,7 @@ fn write_run(
         .flat_map(|l| l.haps.iter().zip(&l.asm).map(|(h, a)| truth_json(l, h, a)))
         .collect();
     write_json(&dir.join("truth.json"), &Value::Array(truth))?;
+    truth::write_caller_truth(dir, cfg, loci, fp)?;
 
     let run8 = fp
         .trim_start_matches("sha256:")
@@ -606,36 +627,6 @@ fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()
 fn write_json(path: &Path, v: &Value) -> Res<()> {
     let text = serde_json::to_string_pretty(v).map_err(ctx(path.display()))?;
     fs::write(path, text + "\n").map_err(ctx(path.display()))
-}
-
-fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled) -> Value {
-    let segments: Vec<Value> = h
-        .segments
-        .iter()
-        .map(|s| {
-            json!({
-                "id": s.id, "repeat": s.repeat, "units": s.units.len(),
-                "chain": s.units.iter().map(|u| u.symbol.as_str()).collect::<Vec<_>>(),
-                "variants": s.units.iter().enumerate()
-                    .filter_map(|(i, u)| u.variant.as_ref().map(|v| json!({"unit": i + 1, "name": v})))
-                    .collect::<Vec<_>>(),
-            })
-        })
-        .collect();
-    let map: Vec<Value> = a
-        .map
-        .iter()
-        .map(|r| match &r.kind {
-            MapKind::Flank { ref_start0 } => json!({"hap": [r.hap_start, r.hap_end], "flank_ref_start0": ref_start0}),
-            MapKind::Unit { segment, index, symbol, variant } => {
-                json!({"hap": [r.hap_start, r.hap_end], "segment": segment, "unit": index, "symbol": symbol, "variant": variant})
-            }
-        })
-        .collect();
-    json!({
-        "haplotype": h.name, "locus": l.pack.id, "copy": h.copy, "fraction": h.fraction,
-        "class": h.class, "length_bp": a.sequence.len(), "segments": segments, "map": map,
-    })
 }
 
 fn write_provenance(
