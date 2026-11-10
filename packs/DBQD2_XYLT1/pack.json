@@ -516,12 +516,8 @@
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DBQD2_XYLT1"
+    "note": "conflict length_model.pathogenic_min: STRchive 72, STRipy 110; Phase 1 chose 110",
+    "source": "tralala curation"
    },
    {
     "field": "notes.details",
@@ -765,13 +761,13 @@
    },
    {
     "label": "uncertain",
-    "max": 71,
+    "max": 109,
     "min": 21
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 72
+    "min": 110
    }
   ],
   "counted_segments": [
