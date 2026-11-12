@@ -36,8 +36,6 @@ FEATURES = {
 STOPPED = {
     "EPM_CSNK1E": "issue #14: two CCG tracts (8 and 9) with a 42-bp spacer; which one expands (and so what the bands "
                   "count) is unknown",
-    "OPDM_TBC1D7": "issue #14: (CCGCTG)3 (CCG)4 with reference copies 4.33; whether CCGCTG expands and the count "
-                   "convention are unknown (single preprint)",
     "XDP_TAF1": "issue #13: the disease allele is an SVA insertion whose sequence, breakpoint and TSD are not retrieved; "
                 "a reference-only pack has no pathogenic allele",
     "MODY8_CEL": "issue #15: pathogenic alleles are single-base deletions inside units and CEL-HYB hybrids (no engine "

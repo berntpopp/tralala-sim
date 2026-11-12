@@ -83,7 +83,7 @@ FEATURES = {
     "rare insertion segments": None, "build_specific_reference_structure": "builds/reference_allele",
     "purity_based_labelling": None, "somatic_mosaic_interruptions": None, "flank_haplotype_variation": None,
     "insertion_segment_grammar": "allele_classes/segments", "kb_scale_length_model": None,
-    "paternal_instability": None, "linker_segment": None, "paralog_mappability": None,
+    "paternal_instability": None, "linker_segment": None, "paralog_mappability": None, "biallelic_expansion": None,
 } | pack_segments.FEATURES
 
 
@@ -435,11 +435,12 @@ def build_pack(oid, d, genomes, builds, lk):
     motif, pmotif = value(d, "motifs.reference_motif_reference_orientation")
     codon = cls == "interrupted_str" and is_codon_locus(d, motif)
     if cls != "pure_str":
-        class_stops(d, codon)
+        class_stops(d, codon, builds)
     if len(motif) != 1 or not re.fullmatch("[ACGTN]+" if codon else "[ACGT]+", motif[0]):
         raise BuildError(f"reference motif {motif!r}: one ACGT motif expected")
     features, info = engine_features(d), []
     P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
+    omitted_builds(d, oid, builds, P)
     ident = build_identity(d, oid, lk, P)
     diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
     banded = cls != "motif_replacement" or one_motif_classes(d, motif[0])
@@ -507,6 +508,7 @@ def segmented_pack(oid, d, cls, genomes, builds, lk):
     """complex / vntr loci (and STRs with a counted fixed spacer) from motifs.segments: tools/pack_segments.py."""
     features, info = engine_features(d), []
     P = {"/id": value(d, "identity.id")[1], "/repeat_class": [overlay_prov(oid, "model.class")]}
+    omitted_builds(d, oid, builds, P)
     ident = build_identity(d, oid, lk, P)
     diseases, moi, refuted, level = build_diseases(d, oid, lk, P)
     bands, normal_band = build_bands(d, 3, refuted, level, P, info)
@@ -575,13 +577,26 @@ def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, 
     return blocks, chain, used, conv, mode
 
 
-def class_stops(d, codon):
+def omitted_builds(d, oid, builds, P):
+    """Record in /builds provenance why any draft build is absent from the requested builds (e.g. issue #6)."""
+    caveat, pc = value(d, "notes.reference_caveats") if "reference_caveats" in d.get("notes", {}) else ({}, [])
+    for b in sorted(set(d.get("coordinates") or {}) & set(UCSC_DB) - set(builds)):
+        why = (caveat.get(b) if isinstance(caveat, dict) else None) or \
+            ((d.get("reference_alleles") or {}).get(b) or {}).get("note") or "not requested in --builds"
+        P.setdefault("/builds", []).extend(
+            [note("tralala build_pack", f"{b} omitted (built for {','.join(builds)} only): {why}",
+                  file=f"04-loci/overlays/{oid}.overlay.json")] + pc)
+
+
+def class_stops(d, codon, builds):
     """interrupted_str loci this builder must not force (reported, built elsewhere or after curation)."""
     if any("build_dependent_strand" in f for f in d["model"].get("engine_features", [])) and \
             not (codon and "gene_strand_by_build" in d["identity"]):
         # ponytail: reverse builds are read for codon loci only; upgrade: revcomp in build_coords too
         raise BuildError("build-dependent strand: needs identity.gene_strand_by_build on a codon locus")
-    for b, ra in sorted((d.get("reference_alleles") or {}).items()):
+    refs = d.get("reference_alleles") or {}
+    for b in builds:
+        ra = refs.get(b) or {}
         if "paralog" in str(ra.get("note", "")):
             raise BuildError(f"{b} coordinates point at a paralog ({ra['note']}; issue #6)")
 
