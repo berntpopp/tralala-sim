@@ -1,4 +1,152 @@
 {
+ "allele_classes": [
+  {
+   "id": "muconeup_parity",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "9"
+      ],
+      "start": {
+       "1": 1.0
+      },
+      "transitions": {
+       "1": {
+        "2": 1.0
+       },
+       "2": {
+        "3": 1.0
+       },
+       "3": {
+        "4": 0.9722222222222222,
+        "4p": 0.027777777777777776
+       },
+       "4": {
+        "5": 1.0
+       },
+       "4p": {
+        "5": 1.0
+       },
+       "5": {
+        "C": 1.0
+       },
+       "6": {
+        "7": 1.0
+       },
+       "6p": {
+        "7": 0.95,
+        "8": 0.05
+       },
+       "7": {
+        "8": 1.0
+       },
+       "8": {
+        "9": 1.0
+       },
+       "A": {
+        "A": 0.43333333333333335,
+        "B": 0.44333333333333336,
+        "G": 0.0033333333333333335,
+        "J": 0.0033333333333333335,
+        "N": 0.0033333333333333335,
+        "Q": 0.0033333333333333335,
+        "V": 0.006666666666666667,
+        "X": 0.10333333333333333
+       },
+       "B": {
+        "A": 0.09090909090909091,
+        "B": 0.08080808080808081,
+        "D": 0.06565656565656566,
+        "E": 0.005050505050505051,
+        "P": 0.005050505050505051,
+        "X": 0.7525252525252525
+       },
+       "C": {
+        "A": 0.020202020202020204,
+        "C": 0.04040404040404041,
+        "F": 0.1414141414141414,
+        "X": 0.797979797979798
+       },
+       "D": {
+        "C": 0.02040816326530612,
+        "E": 0.9795918367346939
+       },
+       "E": {
+        "C": 0.9827586206896551,
+        "X": 0.017241379310344827
+       },
+       "F": {
+        "C": 0.07142857142857142,
+        "X": 0.9285714285714286
+       },
+       "G": {
+        "A": 0.6808510638297872,
+        "B": 0.1276595744680851,
+        "G": 0.10638297872340426,
+        "J": 0.0851063829787234
+       },
+       "H": {
+        "X": 1.0
+       },
+       "I": {
+        "X": 1.0
+       },
+       "J": {
+        "B": 1.0
+       },
+       "L": {
+        "X": 1.0
+       },
+       "N": {
+        "R": 1.0
+       },
+       "P": {
+        "X": 1.0
+       },
+       "Q": {
+        "X": 1.0
+       },
+       "R": {
+        "X": 1.0
+       },
+       "V": {
+        "6": 0.3333333333333333,
+        "6p": 0.3958333333333333,
+        "D": 0.020833333333333332,
+        "G": 0.08333333333333333,
+        "V": 0.14583333333333334,
+        "X": 0.020833333333333332
+       },
+       "X": {
+        "6p": 0.0008873114463176575,
+        "A": 0.10470275066548358,
+        "B": 0.03371783496007098,
+        "D": 0.031055900621118012,
+        "E": 0.007985803016858917,
+        "G": 0.032830523513753325,
+        "H": 0.001774622892635315,
+        "I": 0.0026619343389529724,
+        "L": 0.0008873114463176575,
+        "V": 0.03460514640638864,
+        "X": 0.748890860692103
+       }
+      }
+     },
+     "id": "vntr",
+     "kind": "repeat",
+     "length": {
+      "kind": "truncated_normal",
+      "max": 130,
+      "mean": 60,
+      "min": 20,
+      "sd": 27.5
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "assays": {
   "amplicon": [
    {
@@ -10,7 +158,8 @@
  },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus ADTKD_MUC1 at commit 84a798a3",
-  "MucOneUp (https://github.com/berntpopp/MucOneUp) config.json at e85ccdf, MIT"
+  "MucOneUp (https://github.com/berntpopp/MucOneUp) config.json at e85ccdf, MIT",
+  "Wenzel et al. 2018, Sci Rep 8:4170, PMID 29520014, PMC5843638, CC BY 4.0 (unit L; VNTR length mixture)"
  ],
  "builds": {
   "hg19": {
@@ -140,6 +289,15 @@
   }
  },
  "provenance": {
+  "/allele_classes": [
+   {
+    "commit": "e85ccdf",
+    "file": "config.json",
+    "lines": "190-196",
+    "note": "muconeup_parity: MucOneUp's length model, gauss(mean, (max-min)/4) rounded and truncated; chain as /segments/0",
+    "source": "MucOneUp"
+   }
+  ],
   "/assays/amplicon": [
    {
     "commit": "e85ccdf",
@@ -234,11 +392,9 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "e85ccdf",
-    "file": "config.json",
-    "lines": "190-196",
-    "note": "MucOneUp behaviour: gauss(mean, (max-min)/4) truncated; data are bimodal (gap)",
-    "source": "MucOneUp"
+    "id": "PMID:29520014",
+    "note": "CC BY 4.0. Two-component normal mixture fitted by EM to the 37 allele lengths deduplicated by (family, structure): w 0.459/0.541, mean 45.41/77.50, sd 3.22/4.70; per-unit mass on [20, 130], renormalised, < 1e-6 dropped, rounded to 6 dp. European ADTKD families only",
+    "source": "Wenzel et al. 2018, Sci Rep 8:4170, Fig. 4"
    }
   ],
   "/units": [
@@ -246,8 +402,15 @@
     "commit": "e85ccdf",
     "file": "config.json",
     "lines": "2-39",
-    "note": "units L/R/S differ from VNtyper by 1 bp each (open gap)",
+    "note": "R and S match Wenzel 2018 Fig. 5; VNtyper's R and S differ by 1 bp each (VNtyper wrong). L corrected, see /units/L",
     "source": "MucOneUp"
+   }
+  ],
+  "/units/L": [
+   {
+    "id": "PMID:29520014",
+    "note": "CC BY 4.0, PMC5843638. X + G18A + C55G. MucOneUp (>= 0.50.1) and the Vrbacka dictionary have G at position 49, VNtyper and Wenzel A; tralala follows Wenzel, so MucOneUp parity differs for L",
+    "source": "Wenzel et al. 2018, Sci Rep 8:4170, Fig. 5"
    }
   ],
   "/variant_rules": [
@@ -261,7 +424,7 @@
     "commit": "e85ccdf",
     "file": "config.json",
     "lines": "197-502",
-    "note": "converted to {start, del_len, ins}; equivalence checked per unit",
+    "note": "converted to {start, del_len, ins}; equivalence checked per unit; Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC)",
     "source": "MucOneUp"
    }
   ]
@@ -405,11 +568,78 @@
    "id": "vntr",
    "kind": "repeat",
    "length": {
-    "kind": "truncated_normal",
-    "max": 130,
-    "mean": 60,
-    "min": 20,
-    "sd": 27.5
+    "kind": "empirical",
+    "pmf": {
+     "31": 3e-06,
+     "32": 1e-05,
+     "33": 3.6e-05,
+     "34": 0.000111,
+     "35": 0.000316,
+     "36": 0.000816,
+     "37": 0.001916,
+     "38": 0.004088,
+     "39": 0.007924,
+     "40": 0.013956,
+     "41": 0.022338,
+     "42": 0.032487,
+     "43": 0.042933,
+     "44": 0.051558,
+     "45": 0.056261,
+     "46": 0.055788,
+     "47": 0.050268,
+     "48": 0.041157,
+     "49": 0.030621,
+     "50": 0.020702,
+     "51": 0.012718,
+     "52": 0.007099,
+     "53": 0.003601,
+     "54": 0.00166,
+     "55": 0.000696,
+     "56": 0.000266,
+     "57": 9.5e-05,
+     "58": 3.7e-05,
+     "59": 2.8e-05,
+     "60": 4.7e-05,
+     "61": 9.8e-05,
+     "62": 0.000202,
+     "63": 0.000397,
+     "64": 0.000747,
+     "65": 0.001344,
+     "66": 0.002311,
+     "67": 0.003798,
+     "68": 0.005967,
+     "69": 0.008962,
+     "70": 0.012863,
+     "71": 0.017649,
+     "72": 0.023144,
+     "73": 0.02901,
+     "74": 0.034756,
+     "75": 0.039801,
+     "76": 0.043565,
+     "77": 0.045579,
+     "78": 0.045579,
+     "79": 0.043565,
+     "80": 0.039801,
+     "81": 0.034756,
+     "82": 0.02901,
+     "83": 0.023144,
+     "84": 0.017648,
+     "85": 0.012863,
+     "86": 0.008962,
+     "87": 0.005967,
+     "88": 0.003798,
+     "89": 0.002311,
+     "90": 0.001344,
+     "91": 0.000747,
+     "92": 0.000397,
+     "93": 0.000201,
+     "94": 9.8e-05,
+     "95": 4.5e-05,
+     "96": 2e-05,
+     "97": 9e-06,
+     "98": 3e-06,
+     "99": 1e-06
+    }
    }
   }
  ],
@@ -438,7 +668,7 @@
   "I": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCGCCCCCA",
   "J": "GCCCACGGTGTCACCTCGGCACCGGAGAGCAGGCCGGCCCCGGGCTCCACCGCGCCCGCA",
   "K": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCCTGGGCTCCACCGCCCCCCCA",
-  "L": "GCCCACGGTGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCGCCGCCGCCCCA",
+  "L": "GCCCACGGTGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCGCCCCA",
   "M": "GCCCACGGTGTCACCTCGGCACCGGACACCAGGCCGGCCCCGGGCTCCACCGCCCCCCCA",
   "N": "GCCCACGGTGTCACCTCGGCCCCGGAGAGCAGGCCGGCCACGGGCTCCACCGCCCCCCCA",
   "O": "GCCCACGGTGTCACCTCGGCCCCGGACACCAGGCCGGCCCCAGGCTCCACCGCCCCCCCA",
@@ -571,7 +801,7 @@
    "allowed_units": [
     "X"
    ],
-   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038",
+   "citation": "Olinger et al. 2020, Kidney Int 98(3):717-731, PMID:32450155, 10.1016/j.kint.2020.04.038",
    "edits": [
     {
      "del_len": 1,
@@ -589,7 +819,7 @@
     "X",
     "C"
    ],
-   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038; Vrback\u00e1 et al. 2025 (C:60dupA), 10.1101/2025.09.06.673538",
+   "citation": "Olinger et al. 2020, Kidney Int 98(3):717-731, PMID:32450155, 10.1016/j.kint.2020.04.038; Vrback\u00e1 et al. 2025 (C:60dupA), 10.1101/2025.09.06.673538",
    "edits": [
     {
      "del_len": 0,
@@ -749,7 +979,7 @@
    "allowed_units": [
     "X"
    ],
-   "citation": "Olinger et al. 2020, PMID:32647000, 10.1016/j.kint.2020.04.038",
+   "citation": "Olinger et al. 2020, Kidney Int 98(3):717-731, PMID:32450155, 10.1016/j.kint.2020.04.038",
    "edits": [
     {
      "del_len": 0,
@@ -815,5 +1045,5 @@
    "strict": true
   }
  },
- "version": "0.1.0"
+ "version": "0.2.0"
 }

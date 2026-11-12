@@ -39,7 +39,37 @@ fn revcomp(s: &[u8]) -> Vec<u8> {
         .collect()
 }
 
-/// G1: every catalogued variant on every allowed unit matches MucOneUp's mutated unit.
+/// Intentional divergence from MucOneUp: the pack's unit L follows Wenzel 2018 Fig. 5 (A at 1-based
+/// position 49); MucOneUp has G there. Returns MucOneUp's L, rebuilt from the pack's.
+fn muconeup_unit(pack: &Pack, unit: &str) -> String {
+    let mut seq = pack.units[unit].clone();
+    if unit == "L" {
+        assert_eq!(
+            &seq[48..49],
+            "A",
+            "pack L follows Wenzel 2018 at position 49"
+        );
+        seq.replace_range(48..49, "G");
+    }
+    seq
+}
+
+#[test]
+fn unit_l_diverges_from_muconeup_only_at_position_49() {
+    let pack = muc1();
+    let (ours, theirs) = (&pack.units["L"], muconeup_unit(&pack, "L"));
+    let diff: Vec<usize> = (0..60)
+        .filter(|&i| ours.as_bytes()[i] != theirs.as_bytes()[i])
+        .collect();
+    assert_eq!(diff, vec![48]);
+    assert_eq!(
+        ours,
+        "GCCCACGGTGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCGCCCCA"
+    );
+}
+
+/// G1: every catalogued variant on every allowed unit matches MucOneUp's mutated unit, applied to
+/// MucOneUp's unit sequence (`muconeup_unit`), so the edit semantics are checked for L too.
 #[test]
 fn g1_variant_edits() {
     let pack = muc1();
@@ -57,7 +87,7 @@ fn g1_variant_edits() {
             v.allowed_units.iter().any(|u| u == unit),
             "{name} on {unit} not allowed in pack"
         );
-        let got = apply_edits(&pack.units[unit], &v.edits).expect("edit applies");
+        let got = apply_edits(&muconeup_unit(&pack, unit), &v.edits).expect("edit applies");
         assert_eq!(got, expected, "{name} on {unit}");
     }
 }

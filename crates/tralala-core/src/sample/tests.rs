@@ -180,6 +180,28 @@ fn config_errors() {
     assert!(resolve(&pack, &xx(), &[unknown], 1).is_err());
 }
 
+/// The muc1 pack's default length is the Wenzel mixture pmf (31..=99); the weight-0 class `muconeup_parity`
+/// restores MucOneUp's truncated normal on [20, 130] and is drawn only on request.
+#[test]
+fn muc1_length_models() {
+    let pack = muc1();
+    let (mut parity, mut outside) = (spec(1), 0);
+    parity.class = Some("muconeup_parity".into());
+    for seed in 0..300 {
+        let haps = resolve(&pack, &xx(), std::slice::from_ref(&parity), seed).expect("resolve");
+        assert_eq!(haps[0].class, "muconeup_parity");
+        assert_eq!(haps[1].class, "default");
+        assert!((31..=99).contains(&haps[1].segments[0].units.len()));
+        let n = haps[0].segments[0].units.len();
+        assert!((20..=130).contains(&n));
+        outside += usize::from(!(31..=99).contains(&n));
+    }
+    assert!(
+        outside > 0,
+        "parity class draws outside the mixture support"
+    );
+}
+
 #[test]
 fn htt_classes_and_fixed() {
     let pack = htt();
