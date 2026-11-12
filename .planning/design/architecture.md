@@ -116,7 +116,7 @@ pub trait ReadSimulator { fn id(&self) -> &str;
 | `haplotypes.fa` | one record per haplotype: `{locus}.{hap}` |
 | `truth.json` | per haplotype: class, segments, unit chain, lengths per segment, variants placed, labels (band, rule), coordinate map, mosaic fraction |
 | `reads/L{lib}.{adapter}.R1.fastq[.R2]` (`.fastq.gz` with `[run] gzip = true`) | renamed reads, concatenated in haplotype order |
-| `reads/{adapter}.manifest.tsv` | read_id, hap, orig_name, hap_start, hap_end, strand, first_unit, last_unit, variants, spans_repeat |
+| `reads/{adapter}.manifest.tsv` | read_id, hap, orig_name, hap_start, hap_end, strand, first_unit, last_unit, variants, spans_repeat, molecule (amplicon artefact or `.`) |
 | `provenance.json` | tralala version, fingerprint, seeds by stream, inputs with SHA-256, adapter argv, version and determinism, timings |
 
 ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `.maf.gz`) are read with flate2 + miniz_oxide (ADR 0008). Write `.gz` when files get large. Truth VCF and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr, strkit) are written by every run (docs/outputs.md).

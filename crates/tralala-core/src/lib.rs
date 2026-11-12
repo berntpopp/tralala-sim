@@ -7,11 +7,12 @@
 //!
 //! Data flow: [`config::RunConfig`] + [`pack::Pack`] → [`sample::resolve`] (genotype) →
 //! [`grammar`] (unit chains) → [`allele::assemble`] (sequence + coordinate map) →
-//! [`library`] (per-haplotype read quantities) → [`adapter::ReadSimulator`] → [`truth`].
+//! [`library`] (per-haplotype read quantities; [`artefact`] molecules) → [`adapter::ReadSimulator`] → [`truth`].
 
 pub mod adapter;
 pub mod aligner;
 pub mod allele;
+pub mod artefact;
 pub mod assay;
 pub mod config;
 pub mod emit;
