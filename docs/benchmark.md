@@ -176,6 +176,9 @@ Every per-segment miss is an allele at or beyond the read length. CCD_RUNX2 stil
 its tracts are multi-state chains, so EH gets one `(GCG)*` over polyQ + spacer + polyA and its
 count is the whole interval (error ≈ polyQ length, 41–48). The fix is the ledger's upgrade path,
 per-run EH regions for multi-state chains.
+**Fixed after this run (not yet re-benchmarked):** multi-unit tracts get IUPAC-motif segment
+regions, CCD_RUNX2 `(CAR)*GAG(GCD)*`, REGION_ARX `(BGC)*<gap>(BGC)*`, DM2_CNBP
+`(CAGG)*(CAGA)*(CA)*` (see [outputs.md](outputs.md)).
 
 Not covered: hg19/T2T, ReSeq2 error profiles, long-read callers (LongTR, straglr, strkit need
 PBSIM3 + minimap2 BAMs), and the seven packs without length bands.
