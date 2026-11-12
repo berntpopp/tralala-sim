@@ -17,6 +17,7 @@ pub mod config;
 pub mod emit;
 pub mod error;
 pub mod fingerprint;
+pub mod fit;
 pub mod grammar;
 pub mod library;
 pub mod pack;

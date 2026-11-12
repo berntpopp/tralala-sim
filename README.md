@@ -73,7 +73,10 @@ v0.1 definition of done (all in progress):
 Every run also writes `truth.vcf` and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr,
 strkit); see [docs/outputs.md](docs/outputs.md). `tralala assay <pack.json> <run_dir> [module]`
 runs a pack's assay modules (ORF/toxic-protein score, PCR–digest–SNaPshot; parity G15/G16) on a
-finished run; see [docs/assays.md](docs/assays.md).
+finished run; see [docs/assays.md](docs/assays.md). `tralala fit-transitions <pack.json> <chains.txt>`
+fits a repeat segment's chain from observed unit chains or sequences (`--sequences`) and prints it
+or writes a patched pack (`--write-pack`); see
+[docs/locus-pack.md](docs/locus-pack.md#fitting-a-chain-from-observed-alleles).
 
 Later: the rest of the 82 STRchive loci and region packs (v0.2);
 catalogue-scale runs and capture/GC realism (v0.3). Full roadmap:
