@@ -322,6 +322,53 @@
           "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16"
         }
       ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ABCD3",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ABCD3?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "4": 0.000153,
+        "5": 0.000889,
+        "6": 0.000951,
+        "7": 0.95255,
+        "8": 0.018434,
+        "9": 0.008373,
+        "10": 0.005766,
+        "11": 0.007729,
+        "12": 0.004478,
+        "13": 0.000276,
+        "27": 0.000215,
+        "30": 0.000184
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ABCD3",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ABCD3?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 3-44; bins with < 5 alleles dropped (32603/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
     }
   ],
   "conflicts": [

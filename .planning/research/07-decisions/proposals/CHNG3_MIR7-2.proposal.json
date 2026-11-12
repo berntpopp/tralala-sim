@@ -28,8 +28,7 @@
    "alleles_in_band": 28034,
    "counts_all": {
     "3": 33,
-    "4": 28034,
-    "5": 3
+    "4": 28034
    },
    "other_repunits_dropped": [],
    "frac_below_band": 0.001176,

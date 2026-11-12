@@ -23,5 +23,13 @@ Genome Medicine 2025, doi:10.1186/s13073-025-01454-4.
 Other sources
 -------------
 
+Packs whose `attribution` names gnomAD include allele-length distributions from the gnomAD v3.1
+short tandem repeat allele-size histograms (https://gnomad.broadinstitute.org), released under CC0
+with attribution requested; only pooled counts (bins of 5 or more alleles) are used. Cite:
+Rajan-Babu I.S. et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y.
+
+Packs with a `clinvar` section list public ClinVar records (NCBI, public domain; cite ClinVar,
+https://www.ncbi.nlm.nih.gov/clinvar/).
+
 `packs/ADTKD_MUC1/` also uses the MUC1 repeat-unit model of MucOneUp
 (https://github.com/berntpopp/MucOneUp, commit e85ccdf, MIT).

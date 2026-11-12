@@ -66,6 +66,20 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_175929.3(FGF14):c.208+239747CTT[349]",
+   "variation_id": 1710296
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_175929.3(FGF14):c.208+239747CTT[250]",
+   "variation_id": 2430157
+  }
+ ],
  "count_convention": "longest pure GAA tract; non-GAA-pure expansions likely not pathogenic; allele classes replace ['body'] with their own units",
  "diseases": [
   {
@@ -349,6 +363,15 @@
    {
     "note": "from chromosome chr13 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "FGF14[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

@@ -306,6 +306,25 @@
     "scope": "gene-level (CHD with heterotaxy), not repeat-specific"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "ZIC3[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_003413.4(ZIC3):c.163GCC[3] (p.Ala54_Ala55dup)",
+     "variation_id": 29955
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

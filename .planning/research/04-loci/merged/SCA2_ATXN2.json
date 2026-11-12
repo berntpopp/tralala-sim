@@ -2959,6 +2959,43 @@
     "panel": "ALS Spectrum Disorders GCEP, 2024-02-13"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "ATXN2[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic; risk factor",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_002973.4(ATXN2):c.16CAG[33_?] (p.6Gln[33_?])",
+     "variation_id": 929858
+    },
+    {
+     "classification": "Likely pathogenic; risk factor",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_001372574.1(ATXN2):c.18GCA[28] (p.Gln14_Gln28dup)",
+     "variation_id": 976652
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_001372574.1(ATXN2):c.18GCA[43] (p.Gln28_Pro29insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "variation_id": 3238749
+    },
+    {
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_001372574.1(ATXN2):c.18GCA[38] (p.Gln28_Pro29insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "variation_id": 3775779
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -3657,6 +3694,20 @@
    },
    "value": 32
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN2",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN2?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "confirmed_by": [
     {
@@ -3712,6 +3763,41 @@
     "url": "https://strchive.org/loci/SCA2_ATXN2"
    },
    "value": 35
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN2",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCT; counts shifted by +0 to segment 'body' units; cut to the pack normal band 14-31; bins with < 5 alleles dropped (32610/32652 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN2?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "14": 0.000245,
+    "15": 0.002239,
+    "16": 0.00046,
+    "17": 0.004017,
+    "18": 0.000675,
+    "19": 0.003281,
+    "20": 0.003005,
+    "21": 0.004048,
+    "22": 0.774701,
+    "23": 0.170807,
+    "24": 0.010978,
+    "25": 0.006317,
+    "26": 0.001411,
+    "27": 0.010978,
+    "28": 0.00046,
+    "29": 0.004538,
+    "30": 0.001319,
+    "31": 0.000521
+   }
   }
  },
  "links": {

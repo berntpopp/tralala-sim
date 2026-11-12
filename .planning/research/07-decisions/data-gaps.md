@@ -39,7 +39,7 @@ copied into `04-loci/overlays/<ID>.overlay.json`. `review[]` lists what a curato
 **Source.** `https://gnomad.broadinstitute.org/api`, query `short_tandem_repeat(id, dataset: gnomad_r3) { allele_size_distribution }`.
 It covers 78 loci, about 16.3k genomes (32,652 autosomal alleles), from ExpansionHunter on 150 bp PCR-free short reads. Each
 locus record carries `strchive_id`, but HOXA13_1/2/3 are all tagged HFG_HOXA13-III and ARX_1/2 are swapped, so the mapping
-here goes by hg38 interval overlap. Citation: Weisburd et al., Nat Commun 2026, PMID:42686677. Licence: gnomAD terms
+here goes by hg38 interval overlap. Citation: Rajan-Babu et al. (Weisburd third author), Nat Commun 2026, PMID:42686677 (checked in PubMed at ingest; the proposals say "Weisburd et al.", `tools/ingest.py` corrects it). Licence: gnomAD terms
 (`broadinstitute/gnomad-browser browser/about/policies/terms.md` @ 86cc268): primary data under CC0, attribution
 requested, no re-identification.
 
@@ -180,7 +180,7 @@ has exactly one exact match per build on the expected strand, and the outer ends
    - Aneichyk 2018 PMID:29474918
    - CEL PMID:27802312
    - PLIN4 PMID:32451610
-   - Weisburd Nat Commun 2026 PMID:42686677, for the methods and caveats on the gnomAD STR calls
+   - Rajan-Babu et al. Nat Commun 2026 PMID:42686677, for the methods and caveats on the gnomAD STR calls
 7. **HTT amplicon.** Accept the real HD1/HD3 primers as a deliberately biased assay (that would need `find_amplicon` to
    tolerate a primer inside the body), or wait for a pair that flanks the CCG tract?
 8. **FXN on T2T.** 517F has no exact match on CHM13. Use setI_long only, or allow a 1-mismatch primer?

@@ -988,6 +988,25 @@
    ],
    "value": null
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "ATXN1[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_000332.4(ATXN1):c.589CAG[36_38] (p.Gln208[36_38])",
+     "variation_id": 8071
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1688,6 +1707,20 @@
    },
    "value": 36
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN1",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN1?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "confirmed_by": [
     {
@@ -1743,6 +1776,42 @@
     "url": "https://strchive.org/loci/SCA1_ATXN1"
    },
    "value": 39
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN1",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit TGC; counts shifted by -1 to segment 'body' units; cut to the pack normal band 6-35; bins with < 5 alleles dropped (32057/32652 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN1?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "15": 0.00025,
+    "17": 0.000312,
+    "19": 0.005053,
+    "20": 0.004118,
+    "21": 0.001466,
+    "22": 0.001591,
+    "23": 0.00287,
+    "24": 0.001092,
+    "25": 0.002371,
+    "26": 0.060424,
+    "27": 0.040678,
+    "28": 0.080014,
+    "29": 0.243129,
+    "30": 0.308856,
+    "31": 0.105094,
+    "32": 0.092367,
+    "33": 0.031631,
+    "34": 0.010637,
+    "35": 0.008048
+   }
   }
  },
  "links": {

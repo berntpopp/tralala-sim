@@ -564,6 +564,100 @@
      "id": "NBK1196:diagnosis"
     }
    ]
+  },
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "6": 0.000184,
+    "7": 0.000276,
+    "8": 0.190494,
+    "9": 0.001348,
+    "10": 0.000429,
+    "11": 0.000306,
+    "12": 0.010726,
+    "13": 0.021146,
+    "14": 0.036162,
+    "15": 0.073335,
+    "16": 0.076369,
+    "17": 0.204529,
+    "18": 0.04747,
+    "19": 0.017192,
+    "20": 0.018878,
+    "21": 0.100763,
+    "22": 0.055928,
+    "23": 0.023934,
+    "24": 0.024854,
+    "25": 0.017437,
+    "26": 0.01612,
+    "27": 0.020594,
+    "28": 0.017652,
+    "29": 0.010971,
+    "30": 0.005608,
+    "31": 0.003402,
+    "32": 0.001747,
+    "33": 0.000858,
+    "34": 0.000552,
+    "35": 0.000276,
+    "36": 0.000184,
+    "37": 0.000276
+   },
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CTG; counts shifted by -2 to segment 'body' units; cut to the pack normal band 5-38; bins with < 5 alleles dropped (32631/32652 alleles kept); renormalised, 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 3551,
+     "classification": "Pathogenic; risk factor",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004993.6(ATXN3):c.892CAG[8_36]"
+    },
+    {
+     "variation_id": 209995,
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004993.5(ATXN3):c.886_888CAG(60_86) (p.Gln305_Gly306insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ATXN3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [

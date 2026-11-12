@@ -93,15 +93,11 @@
    "alleles_total": 23149,
    "alleles_in_band": 22963,
    "counts_all": {
-    "6": 2,
     "7": 19,
-    "8": 2,
     "9": 6,
     "10": 22963,
     "11": 46,
-    "12": 105,
-    "13": 4,
-    "14": 2
+    "12": 105
    },
    "other_repunits_dropped": [],
    "frac_below_band": 0.001253,

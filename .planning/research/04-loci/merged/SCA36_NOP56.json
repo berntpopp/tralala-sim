@@ -730,6 +730,31 @@
     "status": "no ClinGen gene-disease validity assertion"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "NOP56[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_006392.4(NOP56):c.3+71_3GGCCTG[16_?]",
+     "variation_id": 31106
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_006392.4(NOP56):c.3+71GGCCTG[(650_?)]",
+     "variation_id": 126457
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1174,6 +1199,20 @@
    },
    "value": 15
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NOP56",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOP56?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1214,6 +1253,34 @@
     "url": "https://strchive.org/loci/SCA36_NOP56"
    },
    "value": 650
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NOP56",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGCCTG; counts shifted by +0 to segment 'body' units; cut to the pack normal band 3-14; bins with < 5 alleles dropped (32640/32652 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOP56?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "10": 0.007598,
+    "11": 0.005055,
+    "12": 0.001317,
+    "13": 0.000368,
+    "3": 0.0019,
+    "4": 0.311642,
+    "5": 0.107445,
+    "6": 0.077022,
+    "7": 0.37261,
+    "8": 0.042341,
+    "9": 0.072702
+   }
   }
  },
  "links": {

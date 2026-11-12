@@ -503,6 +503,27 @@
     }
    ],
    "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC."
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 4862,
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [

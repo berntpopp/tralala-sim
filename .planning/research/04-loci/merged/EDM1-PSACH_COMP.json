@@ -378,6 +378,43 @@
     "scope": "gene-level"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "COMP[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_000095.3(COMP):c.1405GAC[7] (p.Asp472_Asp473dup)",
+     "variation_id": 9192
+    },
+    {
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_000095.3(COMP):c.1405GAC[6] (p.Asp473dup)",
+     "variation_id": 9193
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_000095.3(COMP):c.1405GAC[4] (p.Asp473del)",
+     "variation_id": 40988
+    },
+    {
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_000095.3(COMP):c.1368GGA[1] (p.Glu457del)",
+     "variation_id": 807399
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

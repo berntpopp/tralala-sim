@@ -35,6 +35,14 @@
   }
  },
  "chrom_class": "X",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_003413.4(ZIC3):c.163GCC[3] (p.Ala54_Ala55dup)",
+   "variation_id": 29955
+  }
+ ],
  "count_convention": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene orientation, GCN in reference orientation)",
  "diseases": [
   {
@@ -235,6 +243,15 @@
    {
     "note": "from chromosome chrX of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "ZIC3[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

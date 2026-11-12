@@ -547,6 +547,83 @@
      "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr6;start=45257495;end=45257618"
     }
    ]
+  },
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "RUNX2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/RUNX2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "11": 0.040463,
+    "14": 0.000712,
+    "16": 0.000217,
+    "17": 0.958608
+   },
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "RUNX2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/RUNX2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCN; counts shifted by +3 to segment 'polyA' units; cut to the pack normal band 4-17; bins with < 5 alleles dropped (32301/32652 alleles kept); renormalised, 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
+  },
+  {
+   "path": "length_model.target_segment",
+   "action": "add",
+   "value": "polyA",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "segment the gnomAD counts were shifted to (proposal evidence.length.segment)"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 3659536,
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_001024630.4(RUNX2):c.209_210insACAGCAGGCAGCAGCA (p.Glu72fs)"
+    },
+    {
+     "variation_id": 4713411,
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_001024630.4(RUNX2):c.213_214insCAATAGCAGCAGCAGCAGCAG (p.Glu72delinsGlnTer)"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "RUNX2[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [],

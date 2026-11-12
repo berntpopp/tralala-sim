@@ -396,6 +396,46 @@
     }
    ],
    "reason": "OMIM 105400 is ALS1 (SOD1), not a NIPA1 phenotype; the pack keeps the umbrella term MONDO:0004976 for the disputed NIPA1 GCG modifier association and carries no OMIM id."
+  },
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NIPA1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NIPA1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "6": 0.005563,
+    "7": 0.277667,
+    "8": 0.694889,
+    "9": 0.006362,
+    "10": 0.01552
+   },
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NIPA1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NIPA1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCG; counts shifted by +0 to segment 'body' units; cut to the pack normal band 6-10; bins with < 5 alleles dropped (32539/32650 alleles kept); renormalised, 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
   }
  ],
  "conflicts": [

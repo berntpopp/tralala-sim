@@ -2703,6 +2703,1105 @@
    ],
    "value": []
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "DMPK[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_001081560.3(DMPK):c.*224CTG[51_?]",
+     "variation_id": 5049
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[102]",
+     "variation_id": 187907
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[103]",
+     "variation_id": 187908
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[107]",
+     "variation_id": 187909
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[1080]",
+     "variation_id": 187910
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[1140]",
+     "variation_id": 187911
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[1142]",
+     "variation_id": 187912
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[1189]",
+     "variation_id": 187913
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[122]",
+     "variation_id": 187914
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[123]",
+     "variation_id": 187915
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[1236]",
+     "variation_id": 187916
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[124]",
+     "variation_id": 187917
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[127]",
+     "variation_id": 187918
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[131]",
+     "variation_id": 187919
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[132]",
+     "variation_id": 187920
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[134]",
+     "variation_id": 187921
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[135]",
+     "variation_id": 187922
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[142]",
+     "variation_id": 187923
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.4(DMPK):c.*224CTG[146]",
+     "variation_id": 187924
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.4(DMPK):c.*224CTG[1502]",
+     "variation_id": 187925
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[158]",
+     "variation_id": 187926
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[160]",
+     "variation_id": 187927
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[168]",
+     "variation_id": 187928
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.4(DMPK):c.*224CTG[1681]",
+     "variation_id": 187929
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[169]",
+     "variation_id": 187930
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[175]",
+     "variation_id": 187931
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[181]",
+     "variation_id": 187932
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[182]",
+     "variation_id": 187933
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[194]",
+     "variation_id": 187934
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[195]",
+     "variation_id": 187935
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[197]",
+     "variation_id": 187936
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[214]",
+     "variation_id": 187937
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[216]",
+     "variation_id": 187938
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[225]",
+     "variation_id": 187939
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[229]",
+     "variation_id": 187940
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[232]",
+     "variation_id": 187941
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[235]",
+     "variation_id": 187942
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[236]",
+     "variation_id": 187943
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[238]",
+     "variation_id": 187944
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[241]",
+     "variation_id": 187945
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[255]",
+     "variation_id": 187946
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[256]",
+     "variation_id": 187947
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[260]",
+     "variation_id": 187948
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[261]",
+     "variation_id": 187949
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[264]",
+     "variation_id": 187950
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[265]",
+     "variation_id": 187951
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[271]",
+     "variation_id": 187952
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[281]",
+     "variation_id": 187953
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[303]",
+     "variation_id": 187954
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[307]",
+     "variation_id": 187955
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[313]",
+     "variation_id": 187956
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[318]",
+     "variation_id": 187957
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[327]",
+     "variation_id": 187958
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[333]",
+     "variation_id": 187959
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[339]",
+     "variation_id": 187960
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[345]",
+     "variation_id": 187961
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[347]",
+     "variation_id": 187962
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[351]",
+     "variation_id": 187963
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[352]",
+     "variation_id": 187964
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[353]",
+     "variation_id": 187965
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[354]",
+     "variation_id": 187966
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[364]",
+     "variation_id": 187967
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[371]",
+     "variation_id": 187968
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[372]",
+     "variation_id": 187969
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[373]",
+     "variation_id": 187970
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[375]",
+     "variation_id": 187971
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[376]",
+     "variation_id": 187972
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[377]",
+     "variation_id": 187973
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[391]",
+     "variation_id": 187974
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[395]",
+     "variation_id": 187975
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[397]",
+     "variation_id": 187976
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[398]",
+     "variation_id": 187977
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[407]",
+     "variation_id": 187978
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[421]",
+     "variation_id": 187979
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[435]",
+     "variation_id": 187980
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[436]",
+     "variation_id": 187981
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[437]",
+     "variation_id": 187982
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[440]",
+     "variation_id": 187983
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[448]",
+     "variation_id": 187984
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[449]",
+     "variation_id": 187985
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[455]",
+     "variation_id": 187986
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[46]",
+     "variation_id": 187987
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[461]",
+     "variation_id": 187988
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[462]",
+     "variation_id": 187989
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[482]",
+     "variation_id": 187990
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[490]",
+     "variation_id": 187991
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[50]",
+     "variation_id": 187992
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[501]",
+     "variation_id": 187993
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[505]",
+     "variation_id": 187994
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[508]",
+     "variation_id": 187995
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[513]",
+     "variation_id": 187996
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[52]",
+     "variation_id": 187997
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[53]",
+     "variation_id": 187998
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[536]",
+     "variation_id": 187999
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[539]",
+     "variation_id": 188000
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[54]",
+     "variation_id": 188001
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[541]",
+     "variation_id": 188002
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[542]",
+     "variation_id": 188003
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[56]",
+     "variation_id": 188004
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[562]",
+     "variation_id": 188005
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[563]",
+     "variation_id": 188006
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[583]",
+     "variation_id": 188007
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[586]",
+     "variation_id": 188008
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[59]",
+     "variation_id": 188009
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[593]",
+     "variation_id": 188010
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[594]",
+     "variation_id": 188011
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[60]",
+     "variation_id": 188012
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[609]",
+     "variation_id": 188013
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[614]",
+     "variation_id": 188014
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[62]",
+     "variation_id": 188015
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[64]",
+     "variation_id": 188016
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[640]",
+     "variation_id": 188017
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[65]",
+     "variation_id": 188018
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[666]",
+     "variation_id": 188019
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[68]",
+     "variation_id": 188020
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[688]",
+     "variation_id": 188021
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[69]",
+     "variation_id": 188022
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[71]",
+     "variation_id": 188023
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[72]",
+     "variation_id": 188024
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[721]",
+     "variation_id": 188025
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[74]",
+     "variation_id": 188026
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[75]",
+     "variation_id": 188027
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[758]",
+     "variation_id": 188028
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[76]",
+     "variation_id": 188029
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[780]",
+     "variation_id": 188030
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[80]",
+     "variation_id": 188031
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[814]",
+     "variation_id": 188032
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[816]",
+     "variation_id": 188033
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[82]",
+     "variation_id": 188034
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[823]",
+     "variation_id": 188035
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[83]",
+     "variation_id": 188036
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[84]",
+     "variation_id": 188037
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[88]",
+     "variation_id": 188038
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[887]",
+     "variation_id": 188039
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[92]",
+     "variation_id": 188040
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[93]",
+     "variation_id": 188041
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[96]",
+     "variation_id": 188042
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[98]",
+     "variation_id": 188043
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_001081563.2(DMPK):c.*224_*283CTG[30]CCG[2]CTG[2]CCG[1]CTG[105]",
+     "variation_id": 254213
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_001081563.2(DMPK):c.*224_*283CTG[28]CCG[2]CTG[2]CCG[1]CTG[88]",
+     "variation_id": 254214
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NC_000019.10:g.45770205_45770264CAG[(53_67)]CAGGCC[(53_67)]CAG[(180_230)]",
+     "variation_id": 523754
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NC_000019.10:g.45770205_45770264CAG[(41_59)]CGG[1]CAG[(200_300)]",
+     "variation_id": 523755
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NC_000019.10:g.45770205_45770264CAG[(15_23)]CAGCAGCGG[(10_14)]CAG[(260_320)]",
+     "variation_id": 523756
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[597]",
+     "variation_id": 523757
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[383]",
+     "variation_id": 523758
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[105]",
+     "variation_id": 523759
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[288]",
+     "variation_id": 523760
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[90]",
+     "variation_id": 523761
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004409.5(DMPK):c.*224CTG[496]",
+     "variation_id": 523764
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[110]",
+     "variation_id": 623360
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[38]",
+     "variation_id": 810786
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[180]",
+     "variation_id": 810787
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[117]",
+     "variation_id": 810788
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[41]",
+     "variation_id": 810790
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[39]",
+     "variation_id": 810791
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[44]",
+     "variation_id": 810792
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[35]",
+     "variation_id": 810793
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[31]",
+     "variation_id": 810795
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[47]",
+     "variation_id": 810796
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[34]",
+     "variation_id": 810799
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[40]",
+     "variation_id": 810800
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[43]",
+     "variation_id": 810801
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[51]",
+     "variation_id": 810802
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[55]",
+     "variation_id": 810806
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[100]",
+     "variation_id": 810807
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[86]",
+     "variation_id": 810808
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[33]",
+     "variation_id": 810812
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[49]",
+     "variation_id": 810813
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[73]",
+     "variation_id": 810814
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[130]",
+     "variation_id": 810815
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[57]",
+     "variation_id": 810816
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[61]",
+     "variation_id": 810817
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[45]",
+     "variation_id": 810818
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[37]",
+     "variation_id": 810819
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[42]",
+     "variation_id": 810820
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[58]",
+     "variation_id": 810821
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[36]",
+     "variation_id": 810822
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[280]",
+     "variation_id": 810825
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[230]",
+     "variation_id": 810826
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*224CTG[330]",
+     "variation_id": 810828
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004409.5(DMPK):c.*265_*283GCT[18]GCCGCTGCTGCTGCTGCTGCTG[1]",
+     "variation_id": 810848
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -3273,6 +4372,20 @@
    },
    "value": 35
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "DMPK",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/DMPK?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -3312,6 +4425,53 @@
     "url": "https://strchive.org/loci/DM1_DMPK"
    },
    "value": 50
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "DMPK",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CAG; counts shifted by +0 to segment 'body' units; cut to the pack normal band 5-34; bins with < 5 alleles dropped (32606/32652 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/DMPK?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "10": 0.031528,
+    "11": 0.139116,
+    "12": 0.168098,
+    "13": 0.148807,
+    "14": 0.07793,
+    "15": 0.009538,
+    "16": 0.011716,
+    "17": 0.003343,
+    "18": 0.001687,
+    "19": 0.003374,
+    "20": 0.009722,
+    "21": 0.017481,
+    "22": 0.010336,
+    "23": 0.005214,
+    "24": 0.004938,
+    "25": 0.003834,
+    "26": 0.003711,
+    "27": 0.002883,
+    "28": 0.001932,
+    "29": 0.001165,
+    "30": 0.000951,
+    "31": 0.000705,
+    "32": 0.000307,
+    "33": 0.000337,
+    "34": 0.000215,
+    "5": 0.315341,
+    "6": 0.004539,
+    "7": 0.009906,
+    "8": 0.008649,
+    "9": 0.002699
+   }
   }
  },
  "links": {

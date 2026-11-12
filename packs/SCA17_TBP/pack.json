@@ -48,6 +48,26 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic; risk factor",
+   "review_status": "no assertion criteria provided",
+   "title": "NG_008165.1:g.12526CAR[46_?]",
+   "variation_id": 562072
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_003194.5(TBP):c.225GCA[25] (p.Gln95_Ala96insGlnGlnGlnGlnGlnGln)",
+   "variation_id": 2576597
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_003194.5(TBP):c.215_216insGCAACAACAACAGCAGCAGCAGCAGCAGCAGCAGCAGCA (p.Gln95_Ala96insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+   "variation_id": 3572894
+  }
+ ],
  "count_convention": "Total CAG + CAA triplets of the whole polyQ-coding tract (GeneReviews NBK1438:0001). Reference = 38 under this rule; STRchive interval gives 37 and STRipy 36",
  "diseases": [
   {
@@ -307,6 +327,15 @@
    {
     "note": "from chromosome chr6 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "TBP[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
