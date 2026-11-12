@@ -7,7 +7,7 @@ IMAGE ?= ghcr.io/berntpopp/tralala-sim
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
 BIN := target/release/tralala
 
-.PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke packs packs-check smoke-packs image image-scan \
+.PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke packs packs-check smoke-packs bench image image-scan \
 	release-verify release-patch release-minor release-major
 
 help: ## List targets
@@ -90,6 +90,12 @@ smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with 
 	cargo build --release --locked
 	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES) \
 		$(foreach id,$(GENERATED) $(HANDMADE_SMOKE),packs/$(id)/pack.json)
+
+# ponytail: ExpansionHunter only; upgrade: long-read callers (LongTR, straglr, strkit) on minimap2 BAMs
+bench: ## ExpansionHunter on run/sweep dirs vs truth.vcf -> TSV (RUNS= dirs, REF= genome FASTA; SLURM: scripts/bench-slurm.sh)
+	$(if $(and $(RUNS),$(REF)),,$(error set RUNS= run or sweep dirs with aligned BAMs and REF= the genome FASTA))
+	python3 -I tools/bench.py call $(RUNS) --reference $(REF) --tsv bench.tsv
+	python3 -I tools/bench.py summary bench.tsv
 
 image: ## Build the container image
 	docker build -t $(IMAGE):$(VERSION) .
