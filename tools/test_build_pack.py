@@ -298,6 +298,28 @@ class Builder(Genome):
         with self.assertRaisesRegex(bp.BuildError, "excluded from the catalogue"):
             bp.build_pack("CPEO_POLG", d, self.genomes, ["hg38"], self.lk)
 
+    def test_paralog_stop_filters_by_requested_builds(self):
+        d = codon_draft()
+        d["coordinates"]["hg19"] = dict(d["coordinates"]["hg38"], start0=10, end=28)
+        d["reference_alleles"]["hg19"] = {"copies": 6, "normal": True, "note": "paralog proxy (NOTCH2NLA-type)"}
+        d["notes"] = {"reference_caveats": f({"hg19": "primary hg19 maps to paralog NOTCH2NLA"})}
+        g = dict(self.genomes, hg38=CodonBuilder_fa(self.genomes["hg38"].path.parent))
+        with self.assertRaisesRegex(bp.BuildError, "hg19 coordinates point at a paralog"):
+            bp.build_pack("TOY_GENE1", d, g, ["hg19", "hg38"], self.lk)
+        with self.assertRaisesRegex(bp.BuildError, "hg19 coordinates point at a paralog"):
+            bp.build_pack("TOY_GENE1", d, g, ["hg19"], self.lk)
+        pack, _, _ = bp.build_pack("TOY_GENE1", d, g, ["hg38"], self.lk)
+        self.assertEqual(sorted(pack["builds"]), ["hg38"])
+        self.assertIn("NOTCH2NLA", pack["provenance"]["/builds"][0]["note"])
+
+
+def CodonBuilder_fa(tmp):
+    seq = FLANK5 + TRACT + FLANK3
+    fa = tmp / "codon.fa"
+    fa.write_text(f">chr1\n{seq}\n")
+    (tmp / "codon.fa.fai").write_text(f"chr1\t{len(seq)}\t6\t{len(seq)}\t{len(seq) + 1}\n")
+    return bp.Fasta(fa)
+
 
 def codon_draft():
     d = copy.deepcopy(DRAFT)
