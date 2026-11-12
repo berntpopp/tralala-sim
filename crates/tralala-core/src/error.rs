@@ -27,6 +27,9 @@ pub enum Error {
     /// A read simulator failed or produced untraceable output.
     #[error("simulator {id}: {reason}")]
     Simulator { id: String, reason: String },
+    /// Chains cannot be fitted (bad symbol, untileable sequence, empty input, bad pseudocount).
+    #[error("fit-transitions: {0}")]
+    Fit(String),
     /// Malformed JSON input.
     #[error("json: {0}")]
     Json(#[from] serde_json::Error),

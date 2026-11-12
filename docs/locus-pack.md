@@ -69,5 +69,31 @@ tralala validate packs/HD_HTT/pack.json   # the Rust validator (schema shape, pa
 make schemas                              # JSON Schema + semantic rules via Python
 ```
 
+## Fitting a chain from observed alleles
+
+`tralala fit-transitions <pack.json> <chains.txt>` fits a repeat segment's `chain` (start
+weights, transitions, `end_states`) by maximum likelihood and prints it as JSON; the summary
+(alleles, length range, states, natural-log likelihood) goes to stderr.
+
+- **Input:** one allele per line; blank lines and `#` comments are skipped. A line is unit symbols
+  separated by spaces, commas or dashes (MucOneUp's `1-2-3-...-9` works as is). With `--sequences`
+  a line is the repeat sequence in the units' orientation, tiled exactly into the pack's units.
+  An unknown symbol, a sequence with no tiling or with two tilings is an error naming the line.
+- **Fit:** start and transition weights are normalised counts; `end_states` are the observed last
+  units. `--pseudocount X` adds `X` to every transition between observed units (not to `start`).
+  `--unique` drops repeated chains first. Every observed length must be reachable under the
+  conditioned sampler, or the command fails.
+- **Output:** `--write-pack OUT.json` also writes the pack with that segment's chain replaced (in
+  the packs' JSON style), after validating it. `--segment ID` picks the segment when the pack has
+  several repeat segments.
+
+MUC1 check: MucOneUp's transition table (the MUC1 pack's chain) is the maximum-likelihood fit of
+the 36 distinct structure strings in MucOneUp's `data/examples/vntr_database.tsv`. Refitting them
+reproduces `packs/ADTKD_MUC1/pack.json` byte for byte (`crates/tralala/tests/fit.rs`, run with
+`TRALALA_MUCONEUP=<checkout> ... -- --ignored`; the structures are from real individuals and are
+not committed). MucOneUp deduplicates raw strings, so one structure written with two kinds of
+dash counts twice; `--unique` (which deduplicates unit chains) gives 35 alleles and a slightly
+different table.
+
 Full specification: [`.planning/design/locus-pack-schema.md`](../.planning/design/locus-pack-schema.md).
 Architecture: [`.planning/design/architecture.md`](../.planning/design/architecture.md).
