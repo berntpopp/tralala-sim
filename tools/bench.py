@@ -156,17 +156,6 @@ def lr_records(text, caller, motifs=None):
     return out
 
 
-def trgt05_bed(text):
-    """tralala's trgt.bed -> TRGT v0.5.0 syntax: STRUC=<TR> (TRGT >= 0.7.0) panics v0.5.0, so spell it (m1)n(m2)n...
-    ponytail: motifs in MOTIFS order, not segment order; only labels (MC/MS) depend on it, AL does not; upgrade: emit
-    the pack's segment structure."""
-    out = []
-    for ln in text.splitlines(keepends=True):
-        motifs = ln.split("MOTIFS=")[1].split(";")[0].split(",")
-        out.append(ln.replace("STRUC=<TR>", "STRUC=" + "".join(f"({m})n" for m in motifs)))
-    return "".join(out)
-
-
 def run_caller(a, bam, d, prefix):
     """Run a.caller on one BAM with the run's catalogue -> parsed calls (records shape)."""
     cat = d / "catalogs"
@@ -184,9 +173,6 @@ def run_caller(a, bam, d, prefix):
         bam = f"{prefix}.{a.caller}.bam"
         subprocess.run(["samtools", "view", "-b", "-o", bam, "-"], input="".join(sam), text=True, check=True)
         subprocess.run(["samtools", "index", bam], check=True)
-    if a.caller == "trgt":
-        bed = Path(f"{prefix}.trgt.bed")
-        bed.write_text(trgt05_bed((cat / "trgt.bed").read_text()))
     argv, out = {
         "expansionhunter": ([a.expansionhunter, "--reads", bam, "--reference", a.reference,
                              "--variant-catalog", cat / "expansionhunter.json", "--output-prefix", prefix,

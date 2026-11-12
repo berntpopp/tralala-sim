@@ -94,8 +94,6 @@ class LongRead(unittest.TestCase):
         calls = bench.lr_records(trgt, "trgt")
         self.assertEqual(calls["SCA7_ATXN7"][3], {"REPCN": "23/33", "REPCI": "63-72,95-102"})
         self.assertEqual(calls["DM2"][3]["REPCN"], ".")
-        bed = "chr4\t99\t107\tID=DM2;MOTIFS=CCTG,TG;STRUC=<TR>\n"
-        self.assertEqual(bench.trgt05_bed(bed), "chr4\t99\t107\tID=DM2;MOTIFS=CCTG,TG;STRUC=(CCTG)n(TG)n\n")
 
 
 class Sweep(unittest.TestCase):
