@@ -286,6 +286,20 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NC_000004.12:g.39348425AAAGG[10_25]AAGGG[n]",
+   "variation_id": 986302
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "(AAGGG)exp",
+   "variation_id": 1333160
+  }
+ ],
  "count_convention": "all units of segment 'body' (AAAAG and interruptions; gene orientation CTTTT); allele classes replace ['body', 'body2', 'body3'] with their own units",
  "diseases": [
   {
@@ -987,6 +1001,15 @@
    {
     "note": "from chromosome chr4 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "RFC1[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
