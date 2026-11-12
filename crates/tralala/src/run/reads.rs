@@ -1,0 +1,135 @@
+//! Running one adapter over a library's jobs: rename, annotate and write the reads.
+
+use std::fs;
+use std::path::Path;
+
+use tralala_core::adapter::{
+    AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads,
+};
+use tralala_core::config::RunConfig;
+use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
+
+use super::libjobs::Job;
+use super::{ReadsInfo, Res, conversion, ctx, simulate_jobs};
+use crate::io::{gzip, write_fastq};
+
+pub(super) struct RunCtx<'a> {
+    pub(super) cfg: &'a RunConfig,
+    pub(super) run8: &'a str,
+    pub(super) lib: usize,
+    pub(super) adapter: &'a str,
+}
+
+pub(super) fn simulate_adapter(
+    dir: &Path,
+    c: &RunCtx<'_>,
+    def: &AdapterDef,
+    sim: &dyn ReadSimulator,
+    jobs: &[Job<'_>],
+) -> Res<ReadsInfo> {
+    let (mut r1, mut r2, mut rows) = (Vec::new(), Vec::new(), Vec::<ManifestRow>::new());
+    let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
+    let mut post_argv = Vec::new();
+    let mut conversions = Vec::new();
+    let outs = simulate_jobs(c, def, sim, jobs);
+    for (job, out) in jobs.iter().zip(outs) {
+        conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
+        let mut out: SimReads = out.map_err(ctx(c.adapter))?;
+        if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
+            return Err(format!(
+                "{}: mixed single- and paired-end output",
+                c.adapter
+            ));
+        }
+        argv.push(std::mem::take(&mut out.argv));
+        post_argv.push(std::mem::take(&mut out.post_argv));
+        version = std::mem::take(&mut out.tool_version);
+        collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
+    }
+    let base = format!("L{}.{}", c.lib, c.adapter);
+    let fastq = write_lib_reads(dir, &base, [&r1, &r2], paired == Some(true), c.cfg.run.gzip)?;
+    fs::write(
+        dir.join("reads").join(format!("{base}.manifest.tsv")),
+        manifest_tsv(&rows),
+    )
+    .map_err(ctx(&base))?;
+    Ok(ReadsInfo {
+        file: base,
+        adapter: c.adapter.to_owned(),
+        determinism: adapter_determinism(def),
+        tool_version: version,
+        argv,
+        post_argv,
+        reads: rows.len(),
+        conversions,
+        fastq,
+        alignment: None,
+    })
+}
+
+fn adapter_determinism(def: &AdapterDef) -> Determinism {
+    match def.kind {
+        AdapterKind::Native => Determinism::Exact,
+        AdapterKind::Command => def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism),
+    }
+}
+
+type Sinks<'s> = (
+    &'s mut Vec<FastqRecord>,
+    &'s mut Vec<FastqRecord>,
+    &'s mut Vec<ManifestRow>,
+);
+
+/// Rename one haplotype's reads `tll:{run8}:{hap}:{n}` and annotate them against the map.
+fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
+    let mates = out.r2.unwrap_or_default();
+    for (i, rec) in out.r1.into_iter().enumerate() {
+        let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
+        let span = out
+            .origins
+            .get(i)
+            .copied()
+            .flatten()
+            .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
+        rows.push(annotate(job.asm, &name, &rec.name, span));
+        if let Some(m) = mates.get(i) {
+            r2.push(FastqRecord {
+                name: name.clone(),
+                ..m.clone()
+            });
+        }
+        r1.push(FastqRecord { name, ..rec });
+    }
+}
+
+/// Writes `name`, or `name.gz` when `gz`.
+/// Write R1 (and R2 when paired); returns the file names as written, for the aligner.
+fn write_lib_reads(
+    dir: &Path,
+    base: &str,
+    reads: [&[FastqRecord]; 2],
+    paired: bool,
+    gz: bool,
+) -> Res<Vec<String>> {
+    let ext = if gz { "fastq.gz" } else { "fastq" };
+    let mut names = Vec::new();
+    for (mate, recs) in ["R1", "R2"].iter().zip(reads).take(1 + usize::from(paired)) {
+        write_reads(dir, &format!("{base}.{mate}.fastq"), recs, gz)?;
+        names.push(format!("{base}.{mate}.{ext}"));
+    }
+    Ok(names)
+}
+
+fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()> {
+    let mut buf = Vec::new();
+    write_fastq(&mut buf, recs).map_err(ctx(name))?;
+    let (name, buf) = if gz {
+        (format!("{name}.gz"), gzip(&buf).map_err(ctx(name))?)
+    } else {
+        (name.to_owned(), buf)
+    };
+    fs::write(dir.join("reads").join(&name), buf).map_err(ctx(&name))
+}
