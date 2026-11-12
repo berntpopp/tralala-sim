@@ -1,6 +1,7 @@
-//! tralala CLI: `validate`, `simulate`, `version`. File and process I/O live here, never in core.
+//! tralala CLI: `validate`, `simulate`, `assay`, `version`. File and process I/O live here, never in core.
 
 mod align;
+mod assay;
 mod external;
 mod io;
 mod run;
@@ -19,6 +20,7 @@ tralala — truth-tracked diploid tandem-repeat haplotype and read simulator
 USAGE:
     tralala validate <pack.json | run.toml | adapter.toml>...
     tralala simulate <run.toml> [--adapters DIR] [--force]
+    tralala assay <pack.json> <run_dir> [module]   run pack modules, write run_dir/assay/
     tralala version
 
 OPTIONS:
@@ -85,6 +87,7 @@ fn dispatch() -> Result<(), Failure> {
             validate(&files)
         }
         "simulate" => simulate(&mut parser),
+        "assay" => run_assay(&mut parser),
         other => Err(Failure::Usage(format!("unknown command {other:?}"))),
     }
 }
@@ -111,6 +114,23 @@ fn simulate(parser: &mut lexopt::Parser) -> Result<(), Failure> {
         say_err(&format!("warning: {w}"));
     }
     say(&format!("wrote {}", out.display()));
+    Ok(())
+}
+
+fn run_assay(parser: &mut lexopt::Parser) -> Result<(), Failure> {
+    let args: Vec<PathBuf> = parser.values()?.map(PathBuf::from).collect();
+    let (pack, run, module) = match args.as_slice() {
+        [p, r] => (p, r, None),
+        [p, r, m] => (p, r, Some(m.to_string_lossy())),
+        _ => {
+            return Err(Failure::Usage(
+                "assay needs <pack.json> <run_dir> [module]".into(),
+            ));
+        }
+    };
+    for line in assay::assay(pack, run, module.as_deref()).map_err(Failure::Run)? {
+        say(&line);
+    }
     Ok(())
 }
 

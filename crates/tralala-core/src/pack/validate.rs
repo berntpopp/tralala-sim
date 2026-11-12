@@ -88,6 +88,9 @@ impl Pack {
             });
             let path = format!("modules/{k}/module");
             pattern(&path, &m.module, ok, "^[a-z0-9-]+/\\d+$", r);
+            if let (true, Err(e)) = (ok, crate::assay::Assay::parse(m)) {
+                r.errors.push(format!("modules/{k}: {e}"));
+            }
         }
         for k in self.provenance.keys() {
             pattern("provenance (key)", k, k.starts_with('/'), "^/", r);

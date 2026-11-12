@@ -201,10 +201,43 @@ fn schema_patterns() {
     for (edit, needle) in cases {
         rejects(edit, needle);
     }
+}
+
+/// Module ids and params are checked at load.
+#[test]
+fn module_params() {
+    let muc1: Value = serde_json::from_str(&pack_text("ADTKD_MUC1")).unwrap();
     let mut v: Value = serde_json::from_str(&pack_text("HD_HTT")).unwrap();
-    v["modules"] = json!({"m": {"module": "assay-x/12", "params": {}}});
+    v["modules"] = muc1["modules"].clone();
     v["provenance"]["/modules"] = json!([{"source": "test"}]);
     Pack::from_json(&v.to_string()).unwrap();
+    let with = |m: Value| {
+        move |v: &mut Value| {
+            v["modules"] = json!({"m": m});
+            v["provenance"]["/modules"] = json!([{"source": "test"}]);
+        }
+    };
+    rejects(
+        with(json!({"module": "assay-x/12", "params": {}})),
+        "modules/m: unknown module \"assay-x/12\"",
+    );
+    let mut orf = muc1["modules"]["protein"].clone();
+    orf["params"]["identity_threshold"] = json!(1.5);
+    rejects(with(orf.clone()), "modules/m: identity_threshold");
+    orf["params"]["extra"] = json!(1);
+    rejects(with(orf), "unknown field `extra`");
+    let mut snap = muc1["modules"]["snapshot"].clone();
+    snap["params"]["dupC"]["snapshot"]["primary_primer"] = json!("nope");
+    rejects(
+        with(snap.clone()),
+        "modules/m: dupC: snapshot/primary_primer",
+    );
+    snap["params"]["dupC"]["pcr"]["forward_primer"] = json!("ACGX");
+    rejects(with(snap), "pcr/forward_primer");
+    rejects(
+        with(json!({"module": "pcr-digest-snapshot/0", "params": {}})),
+        "no assays",
+    );
 }
 
 /// No locus names in core code; tests (after the first `#[cfg(test)]`) may use them.

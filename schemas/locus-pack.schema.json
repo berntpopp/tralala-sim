@@ -177,11 +177,11 @@
     },
     "modules": {
       "type": "object",
-      "description": "Optional locus-specific plugins (assay simulation, protein consequence). Engine core never reads params.",
+      "description": "Assay modules run by `tralala assay` (docs/assays.md); params are checked by tralala validate.",
       "additionalProperties": {
         "type": "object",
         "required": ["module", "params"],
-        "properties": {"module": {"type": "string", "pattern": "^[a-z0-9-]+/[0-9]+$"}, "params": {"type": "object"}}
+        "properties": {"module": {"type": "string", "enum": ["orf-motif-score/0", "pcr-digest-snapshot/0"]}, "params": {"type": "object"}}
       }
     },
     "provenance": {
