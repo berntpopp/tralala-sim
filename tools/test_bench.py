@@ -84,6 +84,19 @@ class LongRead(unittest.TestCase):
         (row,) = [r for r in bench.compare(truth, bench.lr_records(strkit, "strkit")) if r["locus"] == "SCA7"]
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), ("12/59", 0, 23))
 
+    def test_trgt(self):
+        # TRGT v0.5.0 on the SCA7 23/33 sweep point (hg38, PBSIM3 HiFi), ALT sequences shortened; then a no-call
+        trgt = H + ("chr3\t63912686\t.\tCAGCAGCAGCAGCAGCAGCAGCAGCAGCAG\tCAGCAG,CAGCAGCAG\t0\t.\t"
+                    "TRID=SCA7_ATXN7;END=63912715;MOTIFS=CAG;STRUC=(CAG)n\tGT:AL:ALLR:SD:MC:MS:AP:AM\t"
+                    "1/2:69,99:63-72,95-102:13,14:23,33:0(0-69),0(0-99):1,1:.,.\n"
+                    "chr4\t100\t.\tCCTGCCTG\t.\t0\t.\tTRID=DM2;END=107;MOTIFS=CCTG,TG;STRUC=(CCTG)n(TG)n\t"
+                    "GT:AL:ALLR:SD:MC:MS:AP:AM\t.:.:.:.:.:.:.:.\n")
+        calls = bench.lr_records(trgt, "trgt")
+        self.assertEqual(calls["SCA7_ATXN7"][3], {"REPCN": "23/33", "REPCI": "63-72,95-102"})
+        self.assertEqual(calls["DM2"][3]["REPCN"], ".")
+        bed = "chr4\t99\t107\tID=DM2;MOTIFS=CCTG,TG;STRUC=<TR>\n"
+        self.assertEqual(bench.trgt05_bed(bed), "chr4\t99\t107\tID=DM2;MOTIFS=CCTG,TG;STRUC=(CCTG)n(TG)n\n")
+
 
 class Sweep(unittest.TestCase):
     def test_values_and_segment(self):
