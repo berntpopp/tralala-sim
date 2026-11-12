@@ -8,8 +8,19 @@ types (spec: .planning/research/01-muconeup.md section 2.3) to one generic form:
     {start (1-based in the current unit), del_len, ins}, applied in order.
 The script proves the conversion by applying both semantics to every catalogued variant on every
 allowed unit and requiring identical output. It exits non-zero on any difference.
+
+Three explicit corrections to the MucOneUp data (user-approved; evidence in
+.planning/research/07-decisions/muc1.md, issues #1, #3, #19):
+  1. Unit L gets A, not G, at position 49 (Wenzel 2018 Fig. 5). Parity fixtures keep MucOneUp's L.
+  2. The default VNTR length model is a two-component normal mixture fitted by EM to the 37
+     Wenzel 2018 allele lengths, discretised to an `empirical` pmf. MucOneUp's truncated normal
+     stays available as the weight-0 allele class `muconeup_parity` (select it with
+     `class = "muconeup_parity"` on a `[[locus.haplotype]]`).
+  3. Olinger 2020 is PMID 32450155, not 32647000.
 """
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +66,22 @@ def edit_apply(seq, edits):
     return seq
 
 
-units = cfg["repeats"]
+units = dict(cfg["repeats"])
+
+# Correction 1 (#1): Wenzel et al. 2018, Sci Rep 8:4170, Fig. 5 (CC BY 4.0, PMC5843638) defines L as
+# X + G18A + C55G. MucOneUp (since 0.50.1) and the Vrbacka dictionary carry an extra A49G.
+WENZEL_L = "GCCCACGGTGTCACCTCAGCCCCGGACACCAGGCCGGCCCCGGGCTCCACCGCCGCCCCA"
+MUCONEUP_L = WENZEL_L[:48] + "G" + WENZEL_L[49:]
+if units["L"] not in (WENZEL_L, MUCONEUP_L):
+    raise SystemExit(f"unit L is neither Wenzel 2018 nor the known MucOneUp variant: {units['L']}")
+units["L"] = WENZEL_L
+
+
+def olinger(citation):
+    """Correction 3 (#19): MucOneUp cites Olinger 2020 with PMID 32647000 (an unrelated paper)."""
+    return citation and re.sub(r"Olinger et al\. 2020, PMID:(32647000|32450155)",
+                               "Olinger et al. 2020, Kidney Int 98(3):717-731, PMID:32450155", citation)
+
 variants, checked = {}, 0
 for name, v in sorted(cfg["mutations"].items()):
     edits = [to_edit(c) for c in v["changes"]]
@@ -67,20 +93,70 @@ for name, v in sorted(cfg["mutations"].items()):
     variants[name] = {
         "segment": "vntr", "allowed_units": v["allowed_repeats"], "edits": edits,
         "net_len": len(edit_apply(units[v["allowed_repeats"][0]], edits)) - len(units[v["allowed_repeats"][0]]),
-        "kind": v.get("type", "real"), "citation": v.get("citation"),
+        "kind": v.get("type", "real"), "citation": olinger(v.get("citation")),
         "strict": True,  # tralala default: no silent retargeting (01-muconeup.md A7)
     }
 
 lm = cfg["length_model"]
+LO, HI = lm["min_repeats"], lm["max_repeats"]
+
+# Correction 2 (#3): allele lengths (units 1..9 inclusive) of the Wenzel 2018 Fig. 4 structures
+# (CC BY 4.0), deduplicated by (family, structure): n = 37. Aggregate counts only, no structures.
+WENZEL_LENGTHS = {42: 1, 43: 4, 44: 7, 46: 1, 50: 1, 51: 2, 52: 1, 69: 1, 70: 3, 75: 1, 76: 2,
+                  77: 3, 78: 1, 79: 2, 80: 1, 82: 3, 83: 2, 85: 1}
+
+
+def fit_mixture(counts, iters=2000):
+    """Two-component normal mixture by EM (MLE variances), started at the split < 60 / >= 60."""
+    xs = [x for x, n in counts.items() for _ in range(n)]
+    comps = []
+    for part in ([x for x in xs if x < 60], [x for x in xs if x >= 60]):
+        m = sum(part) / len(part)
+        comps.append([len(part) / len(xs), m, math.sqrt(sum((x - m) ** 2 for x in part) / len(part))])
+    for _ in range(iters):
+        dens = [[w * math.exp(-((x - m) / s) ** 2 / 2) / s for w, m, s in comps] for x in xs]
+        resp = [[d / sum(row) for d in row] for row in dens]
+        for j, c in enumerate(comps):
+            r = [row[j] for row in resp]
+            n = sum(r)
+            m = sum(ri * x for ri, x in zip(r, xs)) / n
+            c[:] = [n / len(xs), m, math.sqrt(sum(ri * (x - m) ** 2 for ri, x in zip(r, xs)) / n)]
+    return comps
+
+
+def discretise(comps, lo, hi):
+    """Mass of [k - 0.5, k + 0.5) per integer k in [lo, hi], renormalised; < 1e-6 dropped."""
+    def cdf(x, m, s):
+        return 0.5 * (1 + math.erf((x - m) / (s * math.sqrt(2))))
+    mass = {k: sum(w * (cdf(k + 0.5, m, s) - cdf(k - 0.5, m, s)) for w, m, s in comps)
+            for k in range(lo, hi + 1)}
+    total = sum(mass.values())
+    return {str(k): round(v / total, 6) for k, v in mass.items() if v / total >= 1e-6}
+
+
+MIXTURE = fit_mixture(WENZEL_LENGTHS)
+(w1, m1, s1), (w2, m2, s2) = MIXTURE
+# muc1.md #3 Option B: w 0.459/0.541, mean 45.41/77.50, sd 3.22/4.70
+assert abs(w1 - 0.459) < 1e-3 and abs(m1 - 45.41) < 0.01 and abs(m2 - 77.50) < 0.01, MIXTURE
+assert abs(s1 - 3.22) < 0.01 and abs(s2 - 4.70) < 0.01, MIXTURE
+PMF = discretise(MIXTURE, LO, HI)
+MIX_NOTE = (f"w {w1:.3f}/{w2:.3f}, mean {m1:.2f}/{m2:.2f}, sd {s1:.2f}/{s2:.2f}; per-unit mass on "
+            f"[{LO}, {HI}], renormalised, < 1e-6 dropped, rounded to 6 dp")
+chain = {"start": {"1": 1.0}, "end_states": ["9"],
+         "transitions": {f: {t: w for t, w in row.items() if t != "END"}
+                         for f, row in cfg["probabilities"].items()
+                         if any(t != "END" for t in row)}}
 pack = {
     "schema": "tralala-locus-pack/1",
     "id": "ADTKD_MUC1",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "licence": "CC-BY-4.0",
     "repeat_class": "vntr",
     "attribution": [
         "STRchive (https://strchive.org), CC BY 4.0, locus ADTKD_MUC1 at commit 84a798a3",
         f"MucOneUp (https://github.com/berntpopp/MucOneUp) config.json at {commit}, MIT",
+        "Wenzel et al. 2018, Sci Rep 8:4170, PMID 29520014, PMC5843638, CC BY 4.0 "
+        "(unit L; VNTR length mixture)",
     ],
     "identity": {"gene": "MUC1", "hgnc_id": "HGNC:7508", "mane_select": None,
                  "refseq_select": "NM_001371720.2", "strand": "-", "region_type": "coding_exon"},
@@ -101,16 +177,13 @@ pack = {
     # MucOneUp stores flank *sequence*; packs store only a length, flanks come from the reference FASTA
     "flank_bp": len(cfg["constants"]["hg38"]["left"]),
     "units": units,
-    "segments": [{
-        "id": "vntr", "kind": "repeat",
-        "chain": {"start": {"1": 1.0}, "end_states": ["9"],
-                  "transitions": {f: {t: w for t, w in row.items() if t != "END"}
-                                  for f, row in cfg["probabilities"].items()
-                                  if any(t != "END" for t in row)}},
-        "length": {"kind": "truncated_normal", "mean": lm["mean_repeats"],
-                   "sd": (lm["max_repeats"] - lm["min_repeats"]) / 4,
-                   "min": lm["min_repeats"], "max": lm["max_repeats"]},
-    }],
+    "segments": [{"id": "vntr", "kind": "repeat", "chain": chain,
+                  "length": {"kind": "empirical", "pmf": PMF}}],
+    # MucOneUp's length model, for parity runs only (weight 0: never drawn unless requested).
+    "allele_classes": [{"id": "muconeup_parity", "weight": 0, "segments": [{
+        "id": "vntr", "kind": "repeat", "chain": chain,
+        "length": {"kind": "truncated_normal", "mean": lm["mean_repeats"], "sd": (HI - LO) / 4,
+                   "min": LO, "max": HI}}]}],
     "ranges": {"note": "MUC1 disease is caused by frameshifts, not length; no length ranges"},
     "variants": variants,
     "variant_rules": [{"id": "muc1_frameshift", "segment": "vntr", "net_len_mod3": 1,
@@ -135,14 +208,25 @@ pack = {
         "/builds/t2t": [{"source": "UCSC hs1", "note": "derived by flank anchoring; 45 clean units",
                          "file": "04-loci/MUC1.md"}],
         "/flank_bp": src("40-50"),
-        "/units": src("2-39", "units L/R/S differ from VNtyper by 1 bp each (open gap)"),
+        "/units": src("2-39", "R and S match Wenzel 2018 Fig. 5; VNtyper's R and S differ by 1 bp "
+                      "each (VNtyper wrong). L corrected, see /units/L"),
+        "/units/L": [{"source": "Wenzel et al. 2018, Sci Rep 8:4170, Fig. 5", "id": "PMID:29520014",
+                      "note": "CC BY 4.0, PMC5843638. X + G18A + C55G. MucOneUp (>= 0.50.1) and the "
+                              "Vrbacka dictionary have G at position 49, VNtyper and Wenzel A; "
+                              "tralala follows Wenzel, so MucOneUp parity differs for L"}],
         "/segments/0/chain": src("66-189", "MLE from Wenzel 2018 structures (PMID 29520014); "
                                  "END rows folded into end_states"),
-        "/segments/0/length": src("190-196", "MucOneUp behaviour: gauss(mean, (max-min)/4) truncated; "
-                                  "data are bimodal (gap)"),
+        "/segments/0/length": [{"source": "Wenzel et al. 2018, Sci Rep 8:4170, Fig. 4",
+                                "id": "PMID:29520014",
+                                "note": "CC BY 4.0. Two-component normal mixture fitted by EM to the 37 "
+                                        "allele lengths deduplicated by (family, structure): " + MIX_NOTE +
+                                        ". European ADTKD families only"}],
+        "/allele_classes": src("190-196", "muconeup_parity: MucOneUp's length model, "
+                               "gauss(mean, (max-min)/4) rounded and truncated; chain as /segments/0"),
         "/ranges": [{"source": "GeneReviews", "id": "NBK153723",
                      "note": "ADTKD-MUC1 is frameshift-driven; VNTR length is not diagnostic"}],
-        "/variants": src("197-502", "converted to {start, del_len, ins}; equivalence checked per unit"),
+        "/variants": src("197-502", "converted to {start, del_len, ins}; equivalence checked per unit; "
+                         "Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC)"),
         "/variant_rules": [{"source": "04-loci/MUC1.md", "note": "net +1 (mod 3) indel in any unit"}],
         "/assays/amplicon": src("540-551", "PMID 29520014"),
         "/modules/snapshot": src("582-630"),

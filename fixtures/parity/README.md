@@ -25,6 +25,21 @@ asserts that `muc_one_up` was imported from `--muconeup`. It also prints MucOneU
 madritsch2025_r10 slopes (ln(n_long/n_short) per 60 bp at 10⁶ reads): −0.05975, −0.05600 and
 −0.05203 for 2000–3000, 2700–4700 and 4000–6000 bp.
 
+## Intentional divergences from MucOneUp
+
+The pack is ported by `.planning/research/tools/port_muconeup.py`, which applies documented
+corrections (`.planning/research/07-decisions/muc1.md`). Two change what parity means; the
+fixtures are MucOneUp's output and stay unchanged:
+
+- **Unit L** follows Wenzel 2018 Fig. 5 (A at position 49); MucOneUp has G there. G1 applies the
+  edits to MucOneUp's L (the pack's L with position 49 set back to G, `muconeup_unit` in
+  `parity.rs`), and `unit_l_diverges_from_muconeup_only_at_position_49` pins the difference. G8,
+  G15 and G16 use no L. A tralala haplotype containing L differs from MucOneUp's by that base.
+- **Length model.** The default is a two-component mixture fitted to the Wenzel 2018 lengths
+  (`empirical` pmf). MucOneUp's truncated normal (mean 60, sd 27.5, [20, 130]) is the weight-0
+  allele class `muconeup_parity`; select it per haplotype with `class = "muconeup_parity"` in a
+  `[[locus.haplotype]]` table for parity runs.
+
 Limits: G8 compares units only (no flanks, no variants); G9 matches MucOneUp on two alleles only
 (MucOneUp's model is two-allele only; `g9_pcr_split_many_alleles` checks 3–6 alleles for sum,
 determinism and monotonicity instead).
