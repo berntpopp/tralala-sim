@@ -77,6 +77,7 @@
      "C",
      "H"
     ],
+    "min_orf_aa": 100,
     "toxic_cutoff": 0.5,
     "weights": {
      "composition": 0.4,
@@ -85,7 +86,7 @@
    }
   },
   "snapshot": {
-   "module": "muc1-snapshot/0",
+   "module": "pcr-digest-snapshot/0",
    "params": {
     "dupC": {
      "description": "8C mutation validation via MwoI digest selection",
@@ -123,6 +124,7 @@
         "dye": "dROX"
        }
       },
+      "primary_primer": "primer_7c",
       "primers": {
        "primer_7c": "CGGGCTCCACCGCCCCCCC",
        "primer_repeat_r": "TGTCACCTCGGCCCCGGA"

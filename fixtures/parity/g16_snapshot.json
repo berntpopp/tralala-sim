@@ -1,0 +1,716 @@
+{
+ "haplotypes": [
+  {
+   "haplotype": "a_normal",
+   "mutation_detected": false,
+   "survivors": 0,
+   "products": [
+    {
+     "forward_pos": 1331,
+     "reverse_pos": 1368,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1391,
+     "reverse_pos": 1428,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1451,
+     "reverse_pos": 1488,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1511,
+     "reverse_pos": 1548,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1571,
+     "reverse_pos": 1608,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1631,
+     "reverse_pos": 1668,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1691,
+     "reverse_pos": 1728,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1751,
+     "reverse_pos": 1788,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1811,
+     "reverse_pos": 1848,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1871,
+     "reverse_pos": 1908,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1931,
+     "reverse_pos": 1968,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1991,
+     "reverse_pos": 2028,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2051,
+     "reverse_pos": 2088,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2111,
+     "reverse_pos": 2148,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2171,
+     "reverse_pos": 2208,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2231,
+     "reverse_pos": 2268,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2291,
+     "reverse_pos": 2328,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2351,
+     "reverse_pos": 2388,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2489,
+     "reverse_pos": 2526,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    }
+   ]
+  },
+  {
+   "haplotype": "a_dupC20",
+   "mutation_detected": true,
+   "survivors": 1,
+   "products": [
+    {
+     "forward_pos": 1331,
+     "reverse_pos": 1368,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1391,
+     "reverse_pos": 1428,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1451,
+     "reverse_pos": 1488,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1511,
+     "reverse_pos": 1548,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1571,
+     "reverse_pos": 1608,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1631,
+     "reverse_pos": 1668,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1691,
+     "reverse_pos": 1728,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1751,
+     "reverse_pos": 1788,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1811,
+     "reverse_pos": 1848,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1871,
+     "reverse_pos": 1908,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1931,
+     "reverse_pos": 1968,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1991,
+     "reverse_pos": 2028,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2051,
+     "reverse_pos": 2088,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2111,
+     "reverse_pos": 2148,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2171,
+     "reverse_pos": 2209,
+     "length": 56,
+     "mutation_type": "mutant",
+     "site_count": 0,
+     "next_base": "C",
+     "fluorophore": "Black"
+    },
+    {
+     "forward_pos": 2232,
+     "reverse_pos": 2269,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2292,
+     "reverse_pos": 2329,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2352,
+     "reverse_pos": 2389,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 2490,
+     "reverse_pos": 2527,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    }
+   ]
+  },
+  {
+   "haplotype": "b_normal",
+   "mutation_detected": false,
+   "survivors": 0,
+   "products": [
+    {
+     "forward_pos": 1331,
+     "reverse_pos": 1368,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1391,
+     "reverse_pos": 1428,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1451,
+     "reverse_pos": 1488,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1631,
+     "reverse_pos": 1668,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1691,
+     "reverse_pos": 1728,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1751,
+     "reverse_pos": 1788,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1811,
+     "reverse_pos": 1848,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1871,
+     "reverse_pos": 1908,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1931,
+     "reverse_pos": 1968,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1991,
+     "reverse_pos": 2028,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    }
+   ]
+  },
+  {
+   "haplotype": "b_dupC7",
+   "mutation_detected": true,
+   "survivors": 1,
+   "products": [
+    {
+     "forward_pos": 1331,
+     "reverse_pos": 1368,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1391,
+     "reverse_pos": 1429,
+     "length": 56,
+     "mutation_type": "mutant",
+     "site_count": 0,
+     "next_base": "C",
+     "fluorophore": "Black"
+    },
+    {
+     "forward_pos": 1452,
+     "reverse_pos": 1489,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1632,
+     "reverse_pos": 1669,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1692,
+     "reverse_pos": 1729,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1752,
+     "reverse_pos": 1789,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1812,
+     "reverse_pos": 1849,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1872,
+     "reverse_pos": 1909,
+     "length": 55,
+     "mutation_type": "normal",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1932,
+     "reverse_pos": 1969,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    },
+    {
+     "forward_pos": 1992,
+     "reverse_pos": 2029,
+     "length": 55,
+     "mutation_type": "unknown",
+     "site_count": 1,
+     "next_base": null,
+     "fluorophore": null
+    }
+   ]
+  }
+ ],
+ "digest": [
+  {
+   "seq": "GAAGTGCGACCGGAATTGAGCCCAGACTCGGCTTCCGTGGTGCCGCCTGTACGTGATGGCTTAAGACTATAGCGGGCTTC",
+   "sites": 0
+  },
+  {
+   "seq": "GGTTCTGGCTGTGCGGAGAGATACAAAGGTGCACTCCGGCCTCCCACGATAGGGGCGCGTGGGCGACTCGTCTGTGGTCG",
+   "sites": 0
+  },
+  {
+   "seq": "CCGAGGCCGGAGGTATTCGATGCCAGTTAAACCCCTCCCCGTGCATCTGGACGGCTATAATGCGAGTACGCCCTCCACAC",
+   "sites": 0
+  },
+  {
+   "seq": "GGAGGGCGCTCCAAGTCCGGGGCGGCCACACGTGGCGGCATATGTACTGTATGCAGGGCTCGCAGTGGAGGTAAAGCGGG",
+   "sites": 1
+  },
+  {
+   "seq": "AGGCGGTACGCGAGCAATAGGGCCCGCCTTAGCTCAGCCGTCGGTCGCTGGCACCCTCCACGGCGCCACGTCAGCTCTGA",
+   "sites": 1
+  },
+  {
+   "seq": "CTGCACGAGTCAATACCGCTCGGGCGTGGAAACGATCGCGGATTCGACACGGTGCCTGGTGGGGAAACGAGGTTGAGTGA",
+   "sites": 0
+  },
+  {
+   "seq": "TTGGGACATCAAGCGGCCGAGGCCGCAGCTGGGTTGGGGCCGTAGTATGACGCGGCAGAATTTGGGGAACGGGCTGCCGA",
+   "sites": 2
+  },
+  {
+   "seq": "ACATGCGCCTGAGGCATCACGAGCAGCCGTTCAGGTTGCCGGGCTACTGGGACGTGAGCCTAGAGTCGCCACGTTAGCAG",
+   "sites": 3
+  },
+  {
+   "seq": "CCCGGGATCGGGGGCCCCTACACATCCGACGCAAAATGGGCCCGGACGGCGGGTGCACTGCCGCATAGCGTCGGGCGCCG",
+   "sites": 3
+  },
+  {
+   "seq": "GCCGAACGGGACACCGAGATGGCAGGACAGCCGTATCACCTCATCGTACGTGGACCTATCTTCCAGAGGTGCCCCTGGGT",
+   "sites": 0
+  },
+  {
+   "seq": "CGGAAGGTGGTGGTGCCGGGGCAGGGGAGATTCAGTCCATCACTTCTGTGCTAGGAACGCGGAGGCCCTCAGGTGACTCG",
+   "sites": 1
+  },
+  {
+   "seq": "TGACCGCACTGCTTCGTCCCCCCACCCGACGGGGTACGCACCGTCTGAGCCCGCGCGCGGTCGCTGCGAGTCATCCTTCG",
+   "sites": 1
+  },
+  {
+   "seq": "CACCACGGCGTGATGAGCGTTCTGTCTCTGGGCCCGGTCTTGGTCAGCCGGGGACTCCAGCGCGAGTGGGCGCGTGCGTT",
+   "sites": 1
+  },
+  {
+   "seq": "CCCGCGTTGCAGCTCGAGACGTGAGCCAAGCTAGCCCTAGAGAACCGTTGAGTTGACGGGTGCGGGTTGGGGTTGCGGCG",
+   "sites": 1
+  },
+  {
+   "seq": "CAGACGGTGTTGACGGTGCTGGTTGGGCTGGCCAGTCGTCGATCGCAACCGTCGCCCCAAAAACGCGCTGGACCCCCCCA",
+   "sites": 2
+  },
+  {
+   "seq": "GAGTGCCTTGAGCCCACAGAGCGCCGAGTTTTGGGAGCGTCCCCCTCCAGGAGTAGATTCCACCAATCTACCACCCGCCG",
+   "sites": 1
+  },
+  {
+   "seq": "CCGCCTAGCCAACCCTATGCACACTTTCGGTTGCATCGCGCTGACCGCGGATTGTGCACAAAAGCCAAGTTTTGGCCTTC",
+   "sites": 2
+  },
+  {
+   "seq": "GCAACACTACTCCTCCCGGGGTGTCGGGGCCTCCGGGGCCCACAGGGCCGTAGACCCACCGCCCACGCTGGCCGTGCTGC",
+   "sites": 3
+  },
+  {
+   "seq": "GCGAGATCCTGTCCTACGACACGGGCGGTGCAAGTGTTTCCATTGCGTTGTACGGACGCTGCCGCCCGGAGGACCTCCCT",
+   "sites": 0
+  },
+  {
+   "seq": "GACGCTGGGCCCGCAGCCCCCCGCTAGGCGGGAAGTCTCTCATCAGTGTGCTCCGCACCAGCGGACCACCGGGCTCCACA",
+   "sites": 1
+  },
+  {
+   "seq": "CAACGCCGTCCCGGCCGGCGCGGTACGTTCCGGGCCCGACGCCAAGGATTGGTACCCAAGAACACCCTTCGCCCGTGAAC",
+   "sites": 1
+  },
+  {
+   "seq": "GTTGGAGGCGAATCAGAACCCGAGGCTCCGTGGGACGTGGCGGCCGCCCCAGTAGTTCGCGACCCCCGCCGTGCGGGAGG",
+   "sites": 1
+  },
+  {
+   "seq": "ATGGTAATAAGACTCGACAAGTGTAGGCCCTGGTCTGGGGGTATCCGGCCGCGTGCGAGCCAGACGGCAACCGCGATCGG",
+   "sites": 0
+  },
+  {
+   "seq": "TACAACTAGCAGCCGTCATCCTAGGTCAGGAACGGTGTCCGGGTGGACGGCCTCGGGGCTTGAGGAGGCGATCAACGCCA",
+   "sites": 1
+  },
+  {
+   "seq": "ATTCCTGCGTCGCTGCGCCGTTAGGCTCTCAGAGTGGGCCTACTAACCCACAACAGTTCGCCCAGAATGTGCCAATCACA",
+   "sites": 0
+  },
+  {
+   "seq": "ACGAGTCCGTCTGCGACGGCGGGTGCCTGCCGTCCAAAGGGCCGAGTGGGCACTTTGAGATGCGACCGCGGGGGACCAGG",
+   "sites": 1
+  },
+  {
+   "seq": "TTTTTACGGGGGTTCTGTTGCTACGACCCGGGTCCAAGCGTGCCTCTCTGCGCAATGTTTCTGGGCCTAGTCGAAGGCTA",
+   "sites": 0
+  },
+  {
+   "seq": "CGCCCATACCGCTCGCGTGCGCCAGGAGCCCGTGCTCGCCCTCGACGGCAGCACTCAAGGAGCGGCGACGCGCCCATCTC",
+   "sites": 2
+  },
+  {
+   "seq": "TGCCCTCGACGGGAGGGACGTGAGCCTGCGCCGGGGCTCTTAGGGCTGTCGGGTCGCCGGTGCACAGCCGCTGTGGTGGA",
+   "sites": 1
+  },
+  {
+   "seq": "GCACGTGGCACGGGCATGCCCTGGGCGGCGTCACCAGGCCGGGCTGCCCGCGCAGTTGCCCGCCCCCCGAAAGTGTGAAC",
+   "sites": 1
+  },
+  {
+   "seq": "CGAGCGCAGGGCGGCCAGGCCGCGCAGGCCCCTCGGCAAGCTGCTCATGGAGCGTGAATGCGACTGAGGCAGCCAGGGGT",
+   "sites": 3
+  },
+  {
+   "seq": "CGGAAGGAGAATCTGTCCGCCTAGTCTTGGACGAGCCCCGCCACCTCCCGCTCCCCAGCGCGGCCCCCGCACGCGGCTTC",
+   "sites": 1
+  },
+  {
+   "seq": "GCACGGGGACGCTTGAGGGAGGTCCTGTATTCGAGGGTCGCCTTCTCGTGACGCGTGGTGCGCCCGTAAGTCCGCGACGA",
+   "sites": 1
+  },
+  {
+   "seq": "GTTACCCGCCCGTCGATGCCCGTACGTGAGGCCCTGGCTCAGGGATGGGCGCATCTGCGAGAACGTGCCAGTCCAAGATG",
+   "sites": 0
+  },
+  {
+   "seq": "GATATGCCGCGGGTGCCGGTGCGCGCGGCCGCCCCCTCCGTCCTAGCGGTGGAGTCCGCCTGAGAGGCGCCCGGTCCATC",
+   "sites": 2
+  },
+  {
+   "seq": "GCCCGCCTGCCCCCAGTTCGGGAGGACGGCTTACCGTTGCTTTGTACACCGGCCACCAGGAGGCGCTATCGTAGGGGCTT",
+   "sites": 0
+  },
+  {
+   "seq": "GCGTCCCTTGCCTCGGCAGATGGCGCGCGCCCCGCGTCCAGTAAGGCACACTGGGAGATCGGCGCAGCCATCAGATTTGT",
+   "sites": 3
+  },
+  {
+   "seq": "CGGCGGCCTGGCCGCGGGGCCCAGCCGGACTCTGCCCTCGTAGCGGGTGAGACGTGGCGGCAGGCACAGCGGCCGAGGAC",
+   "sites": 2
+  },
+  {
+   "seq": "GGCACTCCTATTTCGCGAGTTCGCATCTGCACAGATCTTAATCCGGGCCGCACACCCCATGGCGCCAACATTGGCTTGGT",
+   "sites": 0
+  },
+  {
+   "seq": "CGCGCTACGGAAAACACGGAGTGCCAGGTACACTGCCCACGAGCTTGAAACGGGTAACCCCCTGCGGGACGCCCGGCCCT",
+   "sites": 0
+  }
+ ]
+}

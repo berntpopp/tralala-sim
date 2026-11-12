@@ -118,8 +118,13 @@ pack = {
     "assays": {"amplicon": [{"name": "wenzel2018_lr_pcr", **{k: cfg["amplicon_params"][k]
                              for k in cfg["amplicon_params"] if k in ("forward_primer", "reverse_primer")}}]},
     "modules": {
-        "snapshot": {"module": "muc1-snapshot/0", "params": cfg["snapshot_validation"]},
-        "protein": {"module": "orf-motif-score/0", "params": cfg["toxic_protein_detection"]},
+        # tralala-only keys: the primer MucOneUp picks by name (snapshot_validator.py) and the
+        # ORF length floor of `muconeup analyze orfs --orf-min-aa` (default 100).
+        "snapshot": {"module": "pcr-digest-snapshot/0", "params": {
+            k: v | {"snapshot": v["snapshot"] | {"primary_primer": "primer_7c"}}
+            for k, v in cfg["snapshot_validation"].items()}},
+        "protein": {"module": "orf-motif-score/0",
+                    "params": cfg["toxic_protein_detection"] | {"min_orf_aa": 100}},
     },
     "provenance": {
         "/identity": [{"source": "GeneFoundry", "tool": "hgnc_resolve_symbol", "id": "HGNC:7508"},
