@@ -43,6 +43,20 @@
   }
  },
  "chrom_class": "X",
+ "clinvar": [
+  {
+   "classification": "Pathogenic/Likely pathogenic",
+   "review_status": "criteria provided, multiple submitters, no conflicts",
+   "title": "NM_139058.3(ARX):c.306GGC[17] (p.Ala109_Ala115dup)",
+   "variation_id": 11186
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, multiple submitters, no conflicts",
+   "title": "NM_139058.3(ARX):c.306GGC[18] (p.Ala108_Ala115dup)",
+   "variation_id": 210327
+  }
+ ],
  "count_convention": "Ala codons of segments 'prts' and 'eiee1' (summed; no bands: the two tracts have their own, see PRTS_ARX and EIEE1_ARX): one unit is one alanine codon (GCN in gene orientation, NGC in reference orientation)",
  "diseases": [
   {
@@ -419,6 +433,15 @@
    {
     "note": "from chromosome chrX of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "ARX[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

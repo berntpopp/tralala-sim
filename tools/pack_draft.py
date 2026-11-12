@@ -93,3 +93,53 @@ def interval(d, oid, b):
 def genome_cite(b, fa, chrom, s, e):
     url = f"https://api.genome.ucsc.edu/getData/sequence?genome={UCSC_DB[b]};chrom={chrom};start={s};end={e}"
     return {"source": f"UCSC {UCSC_DB[b]} sequence", "file": fa.path.name, "genome_url": GENOME_URL[b], "url": url}
+
+
+CLINVAR_PLP = {"Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic", "Pathogenic; risk factor",
+               "Likely pathogenic; risk factor"}
+
+
+def population_length(d, P, seg_ids):
+    """Overlay length_model.kind 'categorical' + weights (+ target_segment, default 'body') -> (segment id,
+    empirical length), provenance at /segments/<i>/length; None without a kind (other drafts' weights, e.g.
+    per-class priors, are not a length model). Anything else is a hard error."""
+    lm = d["length_model"]
+    if "kind" not in lm or str(lm["kind"]["value"]).startswith("per_class"):
+        return None
+    kind, pk = value(d, "length_model.kind")
+    weights, pw = value(d, "length_model.weights")
+    target, pt = value(d, "length_model.target_segment") if "target_segment" in lm else ("body", [])
+    if kind != "categorical":
+        raise BuildError(f"length_model.kind {kind!r} not supported")
+    if target not in seg_ids:
+        raise BuildError(f"length_model.target_segment {target!r} is not one of the repeat segments {seg_ids}")
+    if not weights or any(int(c) < 1 or not w > 0 for c, w in weights.items()):
+        raise BuildError(f"length_model.weights {weights!r}: positive weights over lengths >= 1 expected")
+    P[f"/segments/{seg_ids.index(target)}/length"] = pk + pw + pt
+    pmf = {str(int(c)): w for c, w in sorted(weights.items(), key=lambda x: int(x[0]))}
+    return target, {"kind": "empirical", "pmf": pmf}
+
+
+def attribution(oid, P):
+    """The STRchive line, plus the `attribution` of every provenance entry that carries one (e.g. gnomAD)."""
+    extra = sorted({q["attribution"] for ps in P.values() for q in ps if "attribution" in q})
+    return [f"STRchive (https://strchive.org), CC BY 4.0, locus {oid} at commit {COMMIT[:8]}; "
+            "re-structured by tralala"] + extra
+
+
+def clinvar(d, P):
+    """Overlay disease.clinvar -> pack `clinvar`: ClinVar pathogenic / likely pathogenic records
+    {variation_id, classification, review_status, title}, sorted by id. Not the synthetic variant_catalog."""
+    if "clinvar" not in d["disease"]:
+        return None
+    recs, p = value(d, "disease.clinvar")
+    keys = {"variation_id", "classification", "review_status", "title"}
+    for r in recs:
+        if set(r) != keys or not isinstance(r["variation_id"], int) or r["variation_id"] < 1 \
+                or r["classification"] not in CLINVAR_PLP or not r["review_status"] or not r["title"]:
+            raise BuildError(f"disease.clinvar {r!r}: needs {sorted(keys)}, a positive id and a P/LP classification")
+    ids = [r["variation_id"] for r in recs]
+    if not recs or len(set(ids)) != len(ids):
+        raise BuildError("disease.clinvar: empty, or duplicate variation ids")
+    P["/clinvar"] = p
+    return sorted(recs, key=lambda r: r["variation_id"])

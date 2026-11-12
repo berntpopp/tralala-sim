@@ -35,6 +35,14 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_003418.5(CNBP):c.-14-833_-14-806CCTG[(75_11000)]",
+   "variation_id": 17564
+  }
+ ],
  "count_convention": "all units of the CCTG tract (CAGG in reference orientation) including its TCTG/GCTG interruptions; the TG and TCTG tracts are not counted",
  "diseases": [
   {
@@ -273,6 +281,15 @@
    {
     "note": "from chromosome chr3 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "CNBP[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

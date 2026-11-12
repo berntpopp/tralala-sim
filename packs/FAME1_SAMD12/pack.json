@@ -92,6 +92,14 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NC_000008.10:g.119379055_119379157TGAAA[149]TAAAA[446]",
+   "variation_id": 872917
+  }
+ ],
  "count_convention": "total units of the reference tract (TAAAA and the truncated TAA unit); STRchive counts TAAAA only; allele classes replace ['body', 'body2'] with their own units",
  "diseases": [
   {
@@ -355,6 +363,15 @@
    {
     "note": "from chromosome chr8 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "SAMD12[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

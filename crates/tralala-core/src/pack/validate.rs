@@ -74,6 +74,7 @@ impl Pack {
                 pattern(&format!("diseases/{i}/omim"), o, ok, "^\\d{6}$", r);
             }
         }
+        self.check_clinvar(r);
         for b in self.builds.keys() {
             let ok = !b.is_empty() && b.bytes().all(name_byte);
             pattern("builds (key)", b, ok, "^[A-Za-z0-9_.-]+$", r);
@@ -94,6 +95,29 @@ impl Pack {
         }
         for k in self.provenance.keys() {
             pattern("provenance (key)", k, k.starts_with('/'), "^/", r);
+        }
+    }
+
+    /// `ClinVar` records: unique non-zero ids, a P/LP classification, a review status.
+    fn check_clinvar(&self, r: &mut Report) {
+        let mut seen = BTreeSet::new();
+        for (i, c) in self.clinvar.iter().enumerate() {
+            let at = format!("clinvar/{i}");
+            if c.variation_id == 0 || !seen.insert(c.variation_id) {
+                r.errors.push(format!(
+                    "{at}: variation_id {} is 0 or repeated",
+                    c.variation_id
+                ));
+            }
+            if !super::CLINVAR_CLASSIFICATIONS.contains(&c.classification.as_str()) {
+                r.errors.push(format!(
+                    "{at}: classification {:?} is not pathogenic / likely pathogenic",
+                    c.classification
+                ));
+            }
+            if c.review_status.is_empty() {
+                r.errors.push(format!("{at}: empty review_status"));
+            }
         }
     }
 
@@ -297,6 +321,7 @@ impl Pack {
             ("assays", !self.assays.amplicon.is_empty()),
             ("modules", !self.modules.is_empty()),
             ("paralogs", !self.paralogs.is_empty()),
+            ("clinvar", !self.clinvar.is_empty()),
         ];
         for (sec, here) in present {
             let (exact, prefix) = (format!("/{sec}"), format!("/{sec}/"));

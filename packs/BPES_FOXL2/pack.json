@@ -35,6 +35,14 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, multiple submitters, no conflicts",
+   "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)",
+   "variation_id": 4862
+  }
+ ],
  "count_convention": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene orientation, NGC in reference orientation)",
  "diseases": [
   {
@@ -292,6 +300,15 @@
    {
     "note": "from chromosome chr3 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
