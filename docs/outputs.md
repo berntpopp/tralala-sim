@@ -90,7 +90,7 @@ interval and motifs:
 
 | File | Caller | Line |
 |---|---|---|
-| `trgt.bed` | TRGT | `chrom start end ID=<id>;MOTIFS=<all>;STRUC=<TR>` |
+| `trgt.bed` | TRGT ≥ 0.7.0 (`STRUC=<TR>`) | `chrom start end ID=<id>;MOTIFS=<all>;STRUC=<TR>` |
 | `expansionhunter.json` | ExpansionHunter | `{"LocusId", "LocusStructure": "(<primary>)*", "ReferenceRegion": "chrom:start-end", "VariantType": "Repeat"}`, or per-segment regions (below) |
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
@@ -153,7 +153,8 @@ exactly, and `bcftools norm --check-ref e` accepts every `REF`. The pack-wide be
 (`tools/bench.py`, `make bench`) and its results are in [benchmark.md](benchmark.md).
 
 ExpansionHunter is PolyForm Strict 1.0.0 (noncommercial use permitted) and is installed, never
-shipped. TRGT's licence limits it to PacBio-instrument data, so it is not run here (issue #4).
+shipped. Current TRGT's licence limits it to PacBio-instrument data (issue #4); the benchmark runs only
+TRGT v0.5.0, the last BSD-style release (see [benchmark.md](benchmark.md)).
 
 ## Capture, GC and paralog reads (`wgs` libraries)
 

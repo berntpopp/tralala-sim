@@ -15,10 +15,10 @@ compared as unphased multisets: `exact` = sorted truth REPCN == sorted EH REPCN,
 |truth - call| over the sorted alleles. `al_units` is each allele's length in bp / primary motif length:
 what a pure `(motif)*` over the whole interval holds (tralala's EH structure when it cannot tile per segment).
 Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) are compared to truth.json segment units.
-`call --caller longtr|straglr|strkit` runs a long-read caller instead (`config --reads long`: PBSIM3 HiFi
+`call --caller longtr|straglr|strkit|trgt` runs a long-read caller instead (`config --reads long`: PBSIM3 HiFi
 and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers report allele lengths, turned
-into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC) and compared the same way;
-`al_units` is the matching truth.
+into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC, TRGT: AL) and compared the
+same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style release) runs on HiFi BAMs only.
 `summary` aggregates rows per locus: runs, exact-match rate, mean abs_err.
 """
 import argparse
@@ -126,7 +126,8 @@ def lr_records(text, caller, motifs=None):
     """A long-read caller's VCF text -> {locus id: (chrom, pos, {}, {"REPCN": "a/b"})}, units of the catalogue motif
     per GT allele; no genotype -> REPCN ".". `motifs`: id -> catalogue motif (LongTR: the first of its list; LongTR
     writes PERIOD=-1 for a motif list). LongTR: (END - START + 1 + GB) / motif length; straglr: RB (bp, ALT order;
-    the ref allele is END - POS) / motif length, id in INFO LOCUS; strkit: MC (copies per GT allele)."""
+    the ref allele is END - POS) / motif length, id in INFO LOCUS; strkit: MC (copies per GT allele); TRGT: AL (bp per
+    GT allele) / length of the first INFO MOTIFS entry, id in INFO TRID, ALLR kept as REPCI."""
     out = {}
     for line in text.splitlines():
         if line.startswith("#"):
@@ -145,11 +146,25 @@ def lr_records(text, caller, motifs=None):
             # straglr writes one GT allele when all reads fall in one cluster (seen: `0` for a 2-copy locus)
             # ponytail: a lone allele is taken as homozygous, right for the XX bench sample only; upgrade: ploidy per chrom.
             units = [sizes[int(g)] / len(motifs[key]) for g in (gt * 2 if len(gt) == 1 else gt)]
+        elif caller == "trgt":
+            key, m = info["TRID"], len(info["MOTIFS"].split(",")[0])
+            units = [int(x) / m for x in fmt.get("AL", ".").split(",") if x != "."]
         else:
             key, units = f[2], [int(x) for x in fmt.get("MC", ".").split(",") if x != "."]
         cn = "/".join(str(round(u)) for u in units) if gt and units else "."
-        out[key] = (f[0], f[1], {}, {"REPCN": cn})
+        out[key] = (f[0], f[1], {}, {"REPCN": cn, "REPCI": fmt.get("ALLR", ".")})
     return out
+
+
+def trgt05_bed(text):
+    """tralala's trgt.bed -> TRGT v0.5.0 syntax: STRUC=<TR> (TRGT >= 0.7.0) panics v0.5.0, so spell it (m1)n(m2)n...
+    ponytail: motifs in MOTIFS order, not segment order; only labels (MC/MS) depend on it, AL does not; upgrade: emit
+    the pack's segment structure."""
+    out = []
+    for ln in text.splitlines(keepends=True):
+        motifs = ln.split("MOTIFS=")[1].split(";")[0].split(",")
+        out.append(ln.replace("STRUC=<TR>", "STRUC=" + "".join(f"({m})n" for m in motifs)))
+    return "".join(out)
 
 
 def run_caller(a, bam, d, prefix):
@@ -158,13 +173,20 @@ def run_caller(a, bam, d, prefix):
     bed = cat / f"{a.caller}.bed"
     if a.caller != "expansionhunter" and not bed.read_text().strip():
         return {}  # every locus skipped (patched build): strkit divides by zero on an empty catalogue
-    if a.caller == "straglr":  # straglr 1.5.6 splits read names on ":" (rescue_missed_clipped); tralala's have three
+    # straglr 1.5.6 splits read names on ":" (rescue_missed_clipped); tralala's have three. TRGT drops every read
+    # without an `rq` tag (even with --min-read-quality 0); tralala's HiFi BAMs come from ccs FASTQ and have none.
+    # ponytail: rq = 0.99, the pbccs --min-rq every read passed; upgrade: carry ccs rq through the adapter.
+    fix = {"straglr": lambda ln: ln.partition("\t")[0].replace(":", "_") + "\t" + ln.partition("\t")[2],
+           "trgt": lambda ln: ln.rstrip("\n") + "\trq:f:0.99\n"}.get(a.caller)
+    if fix:
         sam = subprocess.run(["samtools", "view", "-h", str(bam)], capture_output=True, text=True, check=True).stdout
-        sam = [ln if ln[0] == "@" else ln.partition("\t")[0].replace(":", "_") + "\t" + ln.partition("\t")[2]
-               for ln in sam.splitlines(keepends=True)]
-        bam = f"{prefix}.straglr.bam"
+        sam = [ln if ln[0] == "@" else fix(ln) for ln in sam.splitlines(keepends=True)]
+        bam = f"{prefix}.{a.caller}.bam"
         subprocess.run(["samtools", "view", "-b", "-o", bam, "-"], input="".join(sam), text=True, check=True)
         subprocess.run(["samtools", "index", bam], check=True)
+    if a.caller == "trgt":
+        bed = Path(f"{prefix}.trgt.bed")
+        bed.write_text(trgt05_bed((cat / "trgt.bed").read_text()))
     argv, out = {
         "expansionhunter": ([a.expansionhunter, "--reads", bam, "--reference", a.reference,
                              "--variant-catalog", cat / "expansionhunter.json", "--output-prefix", prefix,
@@ -178,14 +200,18 @@ def run_caller(a, bam, d, prefix):
         "strkit": ([a.strkit, "call", bam, "--ref", a.reference, "--loci", cat / "strkit.bed", "--respect-ref",
                     "--sex-chr", "XX" if a.sex == "female" else "XY", "--seed", 1, "--processes", a.threads,
                     "--no-tsv", "--vcf", f"{prefix}.strkit.vcf"], f"{prefix}.strkit.vcf"),
+        "trgt": ([a.trgt, "--genome", a.reference, "--reads", bam, "--repeats", bed, "--output-prefix",
+                  f"{prefix}.trgt", "--karyotype", "XX" if a.sex == "female" else "XY", "--threads", a.threads],
+                 f"{prefix}.trgt.vcf.gz"),
     }[a.caller]
     r = subprocess.run([str(x) for x in argv], capture_output=True, text=True)
-    if r.returncode:
+    if r.returncode or "panicked" in r.stderr:  # a TRGT worker panic drops the locus but exits 0
         sys.exit(f"bench: {a.caller} failed on {bam}:\n{r.stderr.strip()[-1000:]}")
     if a.caller == "expansionhunter":
         return records(out)
     text = gzip.open(out, "rt").read() if out.endswith(".gz") else Path(out).read_text()
-    motifs = {ln.split("\t")[4]: ln.split("\t")[3] for ln in bed.read_text().splitlines()} if a.caller != "strkit" else None
+    motifs = ({ln.split("\t")[4]: ln.split("\t")[3] for ln in bed.read_text().splitlines()}
+              if a.caller in ("longtr", "straglr") else None)
     return lr_records(text, a.caller, motifs)
 
 
@@ -261,6 +287,8 @@ def call(a):
     rows = []
     for d in run_dirs(a.runs):
         bams = sorted((d / "reads").glob("*.bam"))
+        if a.caller == "trgt":  # a HiFi caller; the rq tag it needs is only meaningful for ccs reads
+            bams = [b for b in bams if "hifi" in b.name]
         if not bams:
             sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"bwa_mem\" }}`")
         truth = records(d / "truth.vcf")
@@ -309,11 +337,12 @@ def main():
     k.add_argument("runs", nargs="+")
     k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
     k.add_argument("--tsv", help="output TSV (default stdout)")
-    k.add_argument("--caller", default="expansionhunter", choices=["expansionhunter", "longtr", "straglr", "strkit"])
+    k.add_argument("--caller", default="expansionhunter", choices=["expansionhunter", "longtr", "straglr", "strkit", "trgt"])
     k.add_argument("--expansionhunter", default="ExpansionHunter")
     k.add_argument("--longtr", default="LongTR")
     k.add_argument("--straglr", default="straglr.py")
     k.add_argument("--strkit", default="strkit")
+    k.add_argument("--trgt", default="trgt")
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--threads", type=int, default=4)
     s = sub.add_parser("summary", help="per-locus exact-match rate and mean abs error over call TSVs")
