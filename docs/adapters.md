@@ -26,6 +26,10 @@ came from.
   tool, in order, with the same placeholders (e.g. `ccs` on PBSIM3 multi-pass output in
   `pbsim3_hifi`). A failing step stops the run and names the command. Provenance records them as
   `post_argv`; each step logs to `tralala.post<i>.std{out,err}.log`.
+- **Scratch:** every command (tool, post steps, aligner steps) runs with `TMPDIR` set to
+  `tralala.tmp/` inside its own job directory, so concurrent jobs (`threads > 1`) never share
+  temporary files: ccs names its scratch BAMs after the input (`thread.0_0.sim.hifi.bam`), the
+  same in every job.
 - **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
   an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
 

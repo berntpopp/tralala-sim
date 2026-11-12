@@ -269,8 +269,8 @@ Findings (tralala or its interfaces):
 1. **ccs temp-file collision with `threads > 1`.** With `[run] threads = 4`, the two `pbsim3_hifi`
    haplotype jobs of a locus run at once; both ccs processes use prefix `sim`, so they write
    `$TMPDIR/thread.0_0.sim.hifi.bam` and one fails (`BAM merge: Cannot open file
-   .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. Fix: a per-job `TMPDIR` (the
-   job directory) for `post` commands, or a unique ccs prefix per job.
+   .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. **Fixed:** every command
+   runs with `TMPDIR` = `tralala.tmp/` in its own job directory (docs/adapters.md).
 2. **strkit misses insertions at the catalogue start.** minimap2 left-aligns a CAG insertion onto
    or before the padding base, outside the BED interval (SCA7 12/60: 5 of 6 inspected 60-unit HiFi reads
    carry their 145–150 bp insertion just before 1-based 63912685, the padding base; the BED starts at
