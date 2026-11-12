@@ -129,4 +129,4 @@ ponytail: outputs are written uncompressed; gzipped adapter outputs (`.fq.gz`, `
 
 ## 9. What is deliberately not here
 
-See ponytail-ledger.md: capture model, molecule artefacts, methylation output, multi-locus haplotype regions, caller catalogues, gzip and BAM.
+See ponytail-ledger.md: molecule artefacts, methylation read tags, multi-locus haplotype regions and BAM input. Capture, GC and paralog reads are a WGS library stage in haplotype space (issue #34, config-schema.md §1).

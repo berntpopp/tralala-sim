@@ -29,7 +29,7 @@
 | `ranges` | no | `bands[]` (label, min, max, phenotype), `counted_segments`, `zygosity_rule`; band labels: normal, intermediate, premutation (unstable carrier range, e.g. FMR1 55-200), reduced_penetrance, uncertain, pathogenic, risk, contraction_pathogenic | truth labels only |
 | `variants` | no | catalogue: segment, allowed_units, optional allowed_indices, `edits[{start, del_len, ins}]`, class, citation, strict | variant placement |
 | `variant_rules[]` | no | class rules such as `net_len_mod3` and `allowed_indices` | truth labels |
-| `paralogs[]` | no | build, chrom, interval, note | v0.2 background reads |
+| `paralogs[]` | no | build, chrom, interval (`start0 < end`), note | background reads with library `paralogs = true` (issue #34) |
 | `assays.amplicon[]` | no | primers, optional PCR-bias parameters | amplicon library |
 | `modules` | no | `{module: "name/N", params}` for locus plugins (SNaPshot, protein score) | ignored by core in v0.1 |
 | `provenance` | yes | JSON pointer → [{source, id or url or file, commit, note}] | validation, provenance |

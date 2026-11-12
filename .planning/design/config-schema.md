@@ -54,6 +54,9 @@ kind     = "wgs"               # wgs | amplicon
 coverage = 30.0                # total over all copies; split by copy and fraction
 adapters = ["reseq2", "pbsim3_clr"]
 align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: adapter -> aligner (adapters/aligners/<id>.toml)
+capture  = { flank = 1.0, vntr = 0.3 }   # optional, wgs only: relative capture weight per segment id or `flank`; unlisted = 1
+gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear
+paralogs = false               # optional, wgs only: also simulate the packs' paralogs[] as background reads
 
 [[library]]
 kind     = "amplicon"
@@ -78,6 +81,28 @@ Validation, all errors:
 - Explicit lengths only need to be reachable by the chain (sampler table). The length model only governs *sampled* lengths, so benchmark expansions (e.g. HTT 45 CAG) stay possible.
 - Variant names exist, units are within range and allowed, and there are no duplicate targets.
 - Adapter ids resolve to files under `adapters/`. Amplicon primers are found exactly once on each haplotype; an assay that would fail is reported before any simulation runs.
+- `capture`, `gc` and `paralogs` exist on `wgs` libraries only (an amplicon library rejects them as unknown keys). Capture keys are `flank` or a segment id (base or allele-class segment) of one of the run's packs; weights are finite and ≥ 0; GC fractions lie in [0, 1] and strictly increase. A thinned library may not use an adapter with `origin.kind = "haplotype_only"`. `paralogs = true` together with `align` needs `[reference.<build>] align = "genome"`.
+
+**Thinning (capture + GC).** Weights are relative to a nominal 1.0, so a part of weight 1 keeps
+the library coverage. A template on `[s, e)` of a haplotype weighs
+`w = capture × gc`: `capture` is the bp-weighted mean of the weights of the coordinate-map records
+it overlaps (flank records, including `reference` segments, use `flank`; units use their segment
+id), `gc` is the curve at the template's GC fraction (soft-masked bases count; clamped to the end
+points outside them). With `M = max(1, max capture) × max gc weight` (1 without `gc`), each
+adapter job is asked for `coverage × M`, and each template is kept with probability `w / M`, one
+draw from the stream `thin/{lib}/{adapter}/{haplotype}`; mates share the decision. Templates with
+no origin (e.g. ReSeq2 adapter dimers) are always kept. Kept reads are renamed afterwards, so
+`n` in `tll:{run8}:{hap}:{n}` stays dense, and the manifest lists kept reads only. The settings are
+part of the config, so they are in the fingerprint; a library without them is byte-identical to
+before.
+
+**Paralog background.** With `paralogs = true` each pack `paralogs[]` entry of the sample build is
+extracted as `[start0 − flank_bp, end + flank_bp)` (the locus flank, clamped to the contig) and
+simulated as one extra haploid job at the library coverage, haplotype `{pack.id}.paralog{i}`
+(1-based, in pack order), after the locus's own haplotypes. A locus with no copy in the sample
+(chrY in XX) gets none. ponytail: the paralog takes the locus copy number; upgrade: a
+`chrom_class` per paralog. Each extraction's `{chrom, start0, end, sha256}` is a fingerprint input
+`paralog/{haplotype}` (in `provenance.json` `inputs`); thinning applies to it as one flank record.
 
 ## 2. Resolution of sampled fields
 
