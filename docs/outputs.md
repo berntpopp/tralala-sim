@@ -5,7 +5,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | File | Contents |
 |---|---|
 | `haplotypes.fa` | every assembled haplotype (flank + allele + flank, reference orientation) |
-| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation` and `somatic` only when set |
+| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin), and BAM + `.bai` when a library aligns |
