@@ -97,7 +97,7 @@ fn vcf_record_and_catalogs() {
     let cats = catalogs(&[l]).expect("catalogs");
     assert_eq!(
         cats["trgt.bed"],
-        "c\t10\t16\tID=T_G;MOTIFS=TTG,CTG;STRUC=<TR>\n"
+        "c\t10\t16\tID=T_G;MOTIFS=TTG,CTG;STRUC=(TTG)n(CTG)n\n"
     );
     assert_eq!(cats["longtr.bed"], "c\t11\t16\tTTG,CTG\tT_G\n");
     assert_eq!(cats["straglr.bed"], "c\t10\t16\tTTG\tT_G\tT_G\n");
@@ -225,6 +225,12 @@ fn somatic_copy_reports_median_and_meth_field() {
 
 /// The EH entry of one locus whose padded reference is `body` after a padding `A`.
 fn eh_entry(p: &Pack, build: &str, body: &str) -> serde_json::Value {
+    let eh = &cats_of(p, build, body)["expansionhunter.json"];
+    serde_json::from_str::<serde_json::Value>(eh).expect("json")[0].clone()
+}
+
+/// The catalogues of one locus whose padded reference is `body` after a padding `A`.
+fn cats_of(p: &Pack, build: &str, body: &str) -> BTreeMap<&'static str, String> {
     let padded = format!("A{body}");
     let l = LocusTruth {
         pack: p,
@@ -235,9 +241,7 @@ fn eh_entry(p: &Pack, build: &str, body: &str) -> serde_json::Value {
         haps: &[],
         snps: &[],
     };
-    let cats = catalogs(&[l]).expect("catalogs");
-    let eh: serde_json::Value = serde_json::from_str(&cats["expansionhunter.json"]).expect("json");
-    eh[0].clone()
+    catalogs(&[l]).expect("catalogs")
 }
 
 #[test]
@@ -250,6 +254,11 @@ fn eh_regions_per_segment() {
         json!({"LocusId":"HD_HTT","LocusStructure":"(CAG)*CAACAGCCGCCA(CCG)*",
             "ReferenceRegion":["chr:3074876-3074933","chr:3074945-3074966"],
             "VariantId":["HD_HTT_cag","HD_HTT_ccg"],"VariantType":["Repeat","Repeat"]})
+    );
+    // TRGT gets the same structure in v0.5.0 syntax (also accepted by current TRGT).
+    assert_eq!(
+        cats_of(&htt, "hg38", &ref38)["trgt.bed"],
+        "chr\t3074876\t3074966\tID=HD_HTT;MOTIFS=CAG,CCG;STRUC=(CAG)nCAACAGCCGCCA(CCG)n\n"
     );
     // A reversed build reads the other strand: segments flip, motifs and literals revcomp.
     let mut rev = htt.clone();
@@ -297,6 +306,12 @@ fn eh_regions_multi_state_chains() {
         json!({"LocusId":"CCD_RUNX2","LocusStructure":"(CAR)*GAG(GCD)*",
             "ReferenceRegion":["chr:45422678-45422747","chr:45422750-45422801"],
             "VariantId":["CCD_RUNX2_polyQ","CCD_RUNX2_polyA"],"VariantType":["Repeat","Repeat"]})
+    );
+    // TRGT: IUPAC motifs as in TRGT's own catalogue (RUNX2 `(GCN)n`), MOTIFS lists every STRUC
+    // motif with the primary (GCG, the counted polyA) one first.
+    assert_eq!(
+        cats_of(&runx2, "hg38", body)["trgt.bed"],
+        "chr\t45422678\t45422801\tID=CCD_RUNX2;MOTIFS=GCD,CAR;STRUC=(CAR)nGAG(GCD)n\n"
     );
     // Two tracts with the 84 bp reference gap as a literal between them.
     let arx = pack(include_str!("../../../../packs/REGION_ARX/pack.json"));

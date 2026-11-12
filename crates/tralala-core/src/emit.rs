@@ -596,6 +596,31 @@ fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a 
     Ok((pos == body.len()).then_some((text, regions)))
 }
 
+/// TRGT `(MOTIFS, STRUC)`: an explicit structure, since TRGT v0.5.0 panics on `STRUC=<TR>`
+/// (TRGT >= 0.7.0 syntax; current TRGT ignores STRUC). A tiled locus (`eh`, the EH structure)
+/// keeps its structure with `n` for `*`, and MOTIFS lists every motif in it (TRGT requires it),
+/// the one matching the primary motif first.
+///
+/// ponytail: an untiled locus gets `(m1)n(m2)n...` in `motifs` order, not reference order (labels
+/// MC/MS follow it, AL does not); upgrade: tile more packs in `eh_regions`.
+fn trgt_structure(eh: Option<&str>, motifs: &[String]) -> (String, String) {
+    let Some(st) = eh else {
+        let struc = motifs.iter().fold(String::new(), |mut s, m| {
+            let _ = write!(s, "({m})n");
+            s
+        });
+        return (motifs.join(","), struc);
+    };
+    let mut ms: Vec<&str> = Vec::new();
+    for (m, _) in st.split('(').filter_map(|x| x.split_once(')')) {
+        if !ms.contains(&m) {
+            ms.push(m);
+        }
+    }
+    ms.sort_by_key(|m| !covers(m.as_bytes(), motifs[0].as_bytes()));
+    (ms.join(","), st.replace(")*", ")n"))
+}
+
 /// Caller catalogues, file name → content, in (contig, start) order.
 pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str, String>> {
     let (mut trgt, mut longtr, mut straglr, mut strkit, mut eh) = (
@@ -621,7 +646,9 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
         let (c, id) = (l.chrom, &l.pack.id);
         let m = motifs(l.pack, l.build)?;
         let all = m.join(",");
-        let _ = writeln!(trgt, "{c}\t{s}\t{e}\tID={id};MOTIFS={all};STRUC=<TR>");
+        let tiled = eh_regions(l)?;
+        let (tm, struc) = trgt_structure(tiled.as_ref().map(|t| t.0.as_str()), &m);
+        let _ = writeln!(trgt, "{c}\t{s}\t{e}\tID={id};MOTIFS={tm};STRUC={struc}");
         let _ = writeln!(longtr, "{c}\t{}\t{e}\t{all}\t{id}", s + 1);
         let _ = writeln!(straglr, "{c}\t{s}\t{e}\t{}\t{id}\t{id}", m[0]);
         // strkit counts only what lies inside the BED interval, and minimap2 left-aligns an
@@ -631,7 +658,7 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
             .checked_sub(1)
             .ok_or_else(|| bad(l.pack, "no padding base at 0".into()))?;
         let _ = writeln!(strkit, "{c}\t{pad}\t{e}\tID={id};MOTIF={}", m[0]);
-        eh.push(match eh_regions(l)? {
+        eh.push(match tiled {
             Some((structure, regions)) => json!({
                 "LocusId": id, "LocusStructure": structure,
                 "ReferenceRegion": regions.iter().map(|r| format!("{c}:{}-{}", r.1, r.2)).collect::<Vec<_>>(),
