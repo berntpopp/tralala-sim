@@ -1,0 +1,161 @@
+{
+ "allele_classes": [
+  {
+   "duplicate": {
+    "copies": 2,
+    "end": 3,
+    "segment": "arr",
+    "start": 2
+   },
+   "id": "dup",
+   "label": "pathogenic",
+   "segments": [],
+   "weight": 0
+  },
+  {
+   "id": "hyb",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "builds": {
+      "toy": {
+       "end": 2060,
+       "start0": 2036
+      }
+     },
+     "id": "arr",
+     "kind": "reference"
+    }
+   ],
+   "weight": 0
+  }
+ ],
+ "attribution": [
+  "synthetic fixture; no external data"
+ ],
+ "builds": {
+  "toy": {
+   "chrom": "chrT",
+   "end": 2060,
+   "reference_allele": {
+    "copies": 5,
+    "normal": true,
+    "structure": "[ref 200 bp] U1 U2 U3 U4 U5 [ref GTACGT]",
+    "tiles_cleanly": false
+   },
+   "start0": 1800
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "units of the fixed array 'arr' (duplicated blocks included)",
+ "flank_bp": 500,
+ "id": "TOY_STRUCT",
+ "identity": {
+  "gene": "TOY",
+  "region_type": "synthetic",
+  "strand": "+"
+ },
+ "licence": "CC0-1.0",
+ "provenance": {
+  "/allele_classes": [
+   {
+    "note": "dup: units 2..=3 twice more (block duplication); hyb: arr replaced by the reference interval [2036, 2060) (hybrid allele)",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/builds/toy": [
+   {
+    "file": "fixtures/toy/make_toy_ref.py",
+    "note": "region [1800, 2060) of the LCG reference; locus inserted at [2000, 2060)",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/identity": [
+   {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/segments": [
+   {
+    "note": "a fixed 5-unit array between reference segments",
+    "source": "synthetic fixture"
+   }
+  ],
+  "/units": [
+   {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/variants": [
+   {
+    "source": "synthetic fixture"
+   }
+  ]
+ },
+ "repeat_class": "vntr",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "builds": {
+    "toy": {
+     "end": 2000,
+     "start0": 1800
+    }
+   },
+   "id": "lead",
+   "kind": "reference"
+  },
+  {
+   "id": "arr",
+   "kind": "array",
+   "units": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5"
+   ]
+  },
+  {
+   "builds": {
+    "toy": {
+     "end": 2036,
+     "start0": 2030
+    }
+   },
+   "id": "gap",
+   "kind": "reference"
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "U1": "ATGGCTGCA",
+  "U2": "GGTCCAGAT",
+  "U3": "TCAGGACTG",
+  "U4": "CTTACCGGA",
+  "U5": "GAACTTTGC"
+ },
+ "variants": {
+  "v1": {
+   "allowed_units": [
+    "U4"
+   ],
+   "edits": [
+    {
+     "del_len": 1,
+     "ins": "T",
+     "start": 1
+    }
+   ],
+   "kind": "synthetic",
+   "segment": "arr",
+   "strict": true
+  }
+ },
+ "version": "0.1.0"
+}

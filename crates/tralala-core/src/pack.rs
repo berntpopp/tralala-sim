@@ -175,6 +175,10 @@ pub enum Segment {
         chain: Chain,
         length: LengthModel,
     },
+    /// A fixed array of (mostly distinct) unit symbols, e.g. a VNTR whose reference units differ:
+    /// a counted repeat segment that is never sampled. An allele class `duplicate` can repeat a
+    /// block of it.
+    Array { id: String, units: Vec<String> },
     /// A reference-genome interval, copied verbatim from the reference at run time (per build,
     /// inside that build's `[start0, end)`). Never counted and never a unit: in the coordinate map
     /// it is a [`crate::allele::MapKind::Flank`] record, always in reference orientation.
@@ -200,6 +204,7 @@ impl Segment {
             Self::Fixed { id, .. }
             | Self::Choice { id, .. }
             | Self::Repeat { id, .. }
+            | Self::Array { id, .. }
             | Self::Reference { id, .. } => id,
         }
     }
@@ -259,6 +264,23 @@ pub struct AlleleClass {
     pub methylation: Option<f64>,
     /// Segments that replace the base segment with the same id.
     pub segments: Vec<Segment>,
+    /// A block duplication applied when the structure is resolved (before variants and SNPs).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duplicate: Option<Duplicate>,
+}
+
+/// `copies` extra copies of units `start..=end` (1-based, of the source array) of the `array`
+/// segment `segment`, inserted right after unit `end`.
+///
+/// ponytail: one block per class, `array` segments only; upgrade: a list of blocks, and sampled
+/// repeats with a run-time bounds check, when a locus needs them.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Duplicate {
+    pub segment: String,
+    pub start: u32,
+    pub end: u32,
+    pub copies: u32,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -386,4 +408,5 @@ pub struct Report {
 }
 
 mod reference;
+mod structure;
 mod validate;
