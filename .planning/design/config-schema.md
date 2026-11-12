@@ -130,7 +130,8 @@ format = "fastq"
 truth  = "{prefix}_0001.maf.gz"
 
 [origin]
-kind = "maf"                               # name_regex | maf | maf_zmw | sam | haplotype_only
+kind = "maf"                               # name_regex | maf | maf_zmw | sam | nanosim | haplotype_only
+# nanosim: NanoSim genome-mode read names; aligned/perfect reads get [pos, pos + middle), unaligned none.
 # sam (Mason, ART truth SAM in outputs.truth): primary records; a template spans its mates, strand of
 # read 1; read names match with a /1, /2 suffix dropped; an unmapped template has no origin. No BAM.
 # maf_zmw (PacBio ccs, pbsim3_hifi): read movie/zmw/ccs takes the span all MAF subreads

@@ -309,4 +309,28 @@ fn origin_kinds() {
     assert!(p[0].contains("unsupported"), "{p:?}");
     let p = problems(&FAKE.replace("haplotype_only", "sam"));
     assert_eq!(p, ["origin sam needs outputs.truth"]);
+    assert!(AdapterDef::from_toml(&FAKE.replace("haplotype_only", "nanosim")).is_ok());
+}
+
+#[test]
+fn nanosim_names() {
+    // The reference name may hold `_` and digits (`_12_`): the suffix is parsed from the right.
+    let ok = |n: &str| nanosim_origin(n, 1000).unwrap();
+    assert_eq!(
+        ok("HD_12_HTT_920_aligned_0_F_5_80_7"),
+        Some((920, 1000, '+'))
+    );
+    assert_eq!(ok("HD_12_HTT_20_aligned_0_F_5_300_7"), Some((20, 320, '+')));
+    assert_eq!(ok("HD_HTT_0_perfect_3_R_0_40_0"), Some((0, 40, '-')));
+    assert_eq!(ok("h_unaligned_x_17_unaligned_2_F_0_512_0"), None);
+    for bad in [
+        "h_1000_aligned_0_F_0_10_0",         // past the haplotype
+        "h_10_aligned_0_chimeric_F_0_5;6_0", // chimeric
+        "h_10_mapped_0_F_0_5_0",             // unknown kind
+        "h_x_aligned_0_F_0_5_0",             // position not a number
+        "h_10_aligned_0_+_0_5_0",            // strand
+        "aligned_0_F_0_5_0",                 // too few fields
+    ] {
+        assert!(nanosim_origin(bad, 1000).is_err(), "{bad}");
+    }
 }
