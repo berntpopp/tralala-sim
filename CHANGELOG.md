@@ -4,6 +4,29 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-12
+
+### Features
+
+- Amplicon molecule artefacts: PCR stutter (±1 unit, length-dependent, contraction-biased) and chimeras at shared 12-mers, library stage only; manifest column `molecule` (#34).
+- `tralala fit-transitions`: fit a repeat segment's chain from unit chains or raw sequences (#11).
+- ExpansionHunter per-segment regions for multi-unit chains with exact IUPAC motifs (RUNX2, ARX, CNBP, polyalanine).
+- `trgt.bed` carries explicit structures accepted by TRGT v0.5.0 and current TRGT; HiFi reads keep the ccs `rq` tag into BAMs.
+- Packs: gnomAD v3.1 STR length distributions for 41 loci (#10) and pathogenic/likely-pathogenic ClinVar records for 39 packs (#9).
+- MUC1: unit L per Wenzel 2018, bimodal length model by default with MucOneUp's as class `muconeup_parity`, Olinger 2020 PMID fixed (#1, #3, #19).
+- Benchmark harness: LongTR, straglr, strkit and TRGT v0.5.0; hg19, hg38 and T2T results in `docs/benchmark.md`.
+
+### Fixes
+
+- Every adapter command gets its own `TMPDIR` (parallel ccs jobs collided).
+- Reverse primer must be unique on the whole haplotype; PCR tie rule asserted (#36).
+- `strkit.bed` starts at the VCF padding base.
+
+### Changed
+
+- Read manifests have an 11th column, `molecule`.
+- Default MUC1 runs no longer match MucOneUp on unit L or length unless `muconeup_parity` is selected.
+
 ## [0.2.0] - 2026-11-12
 
 ### Features
