@@ -100,7 +100,12 @@ fn fastq(p: &Path) -> Vec<(String, Vec<u8>)> {
     let lines: Vec<&str> = text.lines().collect();
     lines
         .chunks(4)
-        .map(|c| (c[0][1..].to_string(), c[1].as_bytes().to_vec()))
+        .map(|c| {
+            (
+                c[0][1..].split('\t').next().unwrap().to_string(),
+                c[1].as_bytes().to_vec(),
+            )
+        })
         .collect()
 }
 
@@ -211,7 +216,7 @@ fn read_files(out: &Path) -> BTreeMap<String, Vec<u8>> {
     m
 }
 
-/// `(name, seq, qual)` of every record in a plain or gzipped FASTQ.
+/// `(header, seq, qual)` of every record in a plain or gzipped FASTQ (header: name and any tags).
 fn fastq_full(p: &Path) -> Vec<(String, String, String)> {
     let bytes = fs::read(p).unwrap();
     let mut text = String::new();
@@ -470,6 +475,14 @@ fn pbsim3_hifi_reads_trace_to_their_haplotype() {
     let (mut sum, mut n) = (0u64, 0u64);
     for (name, _, q) in &reads {
         assert!(q.bytes().any(|b| b != b'!'), "{name}: all-'!' qualities");
+        // ccs's read quality survives as a SAM tag (minimap2_hifi -y copies it; TRGT needs it).
+        let rq: f64 = name
+            .split_once("\trq:f:")
+            .expect("rq tag")
+            .1
+            .parse()
+            .unwrap();
+        assert!(rq >= 0.99, "{name}: rq under ccs --min-rq");
         sum += q.bytes().map(|b| u64::from(b - 33)).sum::<u64>();
         n += q.len() as u64;
     }

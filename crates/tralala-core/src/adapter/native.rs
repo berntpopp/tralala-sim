@@ -126,6 +126,7 @@ impl NativeBasic {
             name: format!("nb{n}"),
             seq: self.with_errors(bases, rng),
             qual: vec![self.qual + 33; bases.len()],
+            tags: String::new(),
         }
     }
 

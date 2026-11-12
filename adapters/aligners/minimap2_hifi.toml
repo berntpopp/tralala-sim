@@ -9,7 +9,9 @@ preset       = "map-hifi"
 determinism  = "exact"
 versions = [{ cmd = ["minimap2", "--version"] }, { cmd = ["samtools", "--version"] }]
 # Region mode: minimap2 indexes the small region FASTA in memory, so no index step.
-args = ["-a", "-x", "{preset}", "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}",
+# -y copies the FASTQ comment's SAM tags (pbsim3_hifi: ccs `rq`) into each record, as pbmm2 keeps
+# ccs tags; reads without a comment are unchanged.
+args = ["-a", "-y", "-x", "{preset}", "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}",
         "{reference}", "{r1}", "{r2}"]
 post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
         ["samtools", "index", "{output}"]]

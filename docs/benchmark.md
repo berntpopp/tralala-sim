@@ -321,11 +321,13 @@ MaxRSS 160 MB. Outputs in `tralala-bench/hg38-trgt/` (`agg.md`, `<pack>/calls.tr
 - **`STRUC=<TR>` needs TRGT ≥ 0.7.0** (changelog: "Users can now define complex repeats by specifying
   motif sequences in the MOTIFS field and setting STRUC to <`locus_name`>"). v0.5.0 panics on
   tralala's `trgt.bed` (`called Option::unwrap() on a None value, src/label/label_with_hmm.rs:8`), drops
-  the locus from the VCF and still exits 0. `bench.py` rewrites the structure to `(m1)n(m2)n...` in
-  `MOTIFS` order and fails the call on a worker panic.
+  the locus from the VCF and still exits 0. These results used a `bench.py` rewrite to `(m1)n(m2)n...`
+  in `MOTIFS` order; tralala now emits an explicit structure itself (finding 1). `bench.py` still
+  fails the call on a worker panic.
 - **No `rq` tag.** TRGT discards reads without a HiFi `rq` tag, even with `--min-read-quality 0`
   ("Quality filtered 28 out of 28 reads", SCA7). tralala's HiFi BAMs are minimap2 alignments of the
-  ccs FASTQ, so they carry none. `bench.py` adds `rq:f:0.99`, the pbccs `--min-rq` every read passed.
+  ccs FASTQ, so they carry none. For these results `bench.py` added `rq:f:0.99`, the pbccs `--min-rq`
+  every read passed; it still does for BAMs without `rq` (finding 2).
 
 TRGT reports allele length `AL` (bp over the catalogue interval), scored as `AL` / primary motif length
 against `al_units`, like LongTR. LongTR columns repeat the HiFi rows above.
@@ -352,13 +354,15 @@ Multi-segment loci (CCD_RUNX2, HD_HTT, DM2_CNBP ...) never match `REPCN` (counte
 every long-read caller; CCD_RUNX2 matches `al_units` 6/6.
 
 Findings (tralala or its interfaces):
-1. **`trgt.bed` is TRGT ≥ 0.7.0 syntax.** It is fine for current TRGT, but with v0.5.0, the only
-   release whose licence allows simulated data, it crashes per locus without failing the run. If
-   tralala wants a catalogue usable with the permissive TRGT, it should emit the explicit
-   `(motif)n...` structure from the pack segments (`bench.py` approximates it in `MOTIFS` order).
-2. **HiFi BAMs lack `rq` (and the other ccs tags).** Real HiFi BAMs (ccs BAM, pbmm2) carry `rq`;
-   TRGT and other PacBio tools filter on it. The `pbsim3_hifi` adapter goes through ccs FASTQ, so the
-   tag is lost. Carrying ccs's `rq` into the reads would make the BAMs closer to real data.
+1. **`trgt.bed` was TRGT ≥ 0.7.0 syntax.** With v0.5.0, the only release whose licence allows
+   simulated data, `STRUC=<TR>` crashed per locus without failing the run. Fixed: `trgt.bed` now
+   carries the explicit `(motif)n...` structure from the pack segments (docs/outputs.md), which
+   v0.5.0 parses and current TRGT ignores.
+2. **HiFi BAMs lacked `rq`.** Real HiFi BAMs (ccs BAM, pbmm2) carry `rq`; TRGT and other PacBio
+   tools filter on it. Fixed: `pbsim3_hifi` now has ccs write BAM and `samtools fastq -T rq` turn it
+   into FASTQ with `rq:f:<rq>` as a header comment, tralala keeps SAM-tag comments, and
+   `minimap2_hifi` copies them into the alignment (`-y`); see docs/adapters.md. The other ccs tags
+   (`np`, `ec`, ...) are still dropped.
 
 No truth or coordinate issue: for SCA7 23/33 TRGT's `AL` (69,99) equals truth `AL` exactly, so
 `trgt.bed` intervals and truth lengths agree; the misses are within `ALLR` and in one direction.
