@@ -13,7 +13,8 @@ native_basic paired 150 bp, reads aligned with bwa_mem (`--align genome` needs <
 the run's own catalogs/expansionhunter.json and writes one TSV row per locus and BAM. Repeat counts are
 compared as unphased multisets: `exact` = sorted truth REPCN == sorted EH REPCN, `abs_err` = sum of
 |truth - call| over the sorted alleles. `al_units` is each allele's length in bp / primary motif length:
-what a pure `(motif)*` over the whole interval holds, the ExpansionHunter structure tralala emits.
+what a pure `(motif)*` over the whole interval holds (tralala's EH structure when it cannot tile per segment).
+Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) are compared to truth.json segment units.
 `summary` aggregates rows per locus: runs, exact-match rate, mean abs_err.
 ponytail: ExpansionHunter only (short reads); upgrade: LongTR/straglr/strkit on pbsim3 + minimap2 BAMs.
 """

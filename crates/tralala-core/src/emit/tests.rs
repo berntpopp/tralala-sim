@@ -285,13 +285,53 @@ fn eh_regions_per_segment() {
 }
 
 #[test]
-fn eh_regions_skip_multi_state_chains() {
-    // DM2_CNBP has three repeat segments, one a multi-state chain: one (primary)* entry.
-    let dm2: Pack =
-        serde_json::from_str(include_str!("../../../../packs/DM2_CNBP/pack.json")).expect("pack");
-    let b = &dm2.builds["hg38"];
-    let body = "A".repeat(usize::try_from(b.end - b.start0).expect("len"));
-    assert!(eh_entry(&dm2, "hg38", &body)["VariantId"].is_null());
+fn eh_regions_multi_state_chains() {
+    // hg38 reference bodies (UCSC hg38, pack intervals). Multi-unit chains get IUPAC motifs.
+    let pack = |s: &str| -> Pack { serde_json::from_str(s).expect("pack") };
+    let runx2 = pack(include_str!("../../../../packs/CCD_RUNX2/pack.json"));
+    let body = "CAACAGCAGCAGCAACAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAG\
+                GAGGCGGCGGCGGCGGCTGCGGCGGCGGCGGCGGCTGCGGCGGCGGCAGCTGCA";
+    assert_eq!(
+        eh_entry(&runx2, "hg38", body),
+        json!({"LocusId":"CCD_RUNX2","LocusStructure":"(CAR)*GAG(GCD)*",
+            "ReferenceRegion":["chr:45422678-45422747","chr:45422750-45422801"],
+            "VariantId":["CCD_RUNX2_polyQ","CCD_RUNX2_polyA"],"VariantType":["Repeat","Repeat"]})
+    );
+    // Two tracts with the 84 bp reference gap as a literal between them.
+    let arx = pack(include_str!("../../../../packs/REGION_ARX/pack.json"));
+    let gap =
+        "CCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGT";
+    let body = format!(
+        "GGCCGCGGCGGCCGCGGCCGCGGCTGCCGCGGCGGC{gap}GGCGGCCGCTGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCTGCCGC"
+    );
+    assert_eq!(
+        eh_entry(&arx, "hg38", &body),
+        json!({"LocusId":"REGION_ARX","LocusStructure":format!("(BGC)*{gap}(BGC)*"),
+            "ReferenceRegion":["chr:25013529-25013565","chr:25013649-25013697"],
+            "VariantId":["REGION_ARX_prts","REGION_ARX_eiee1"],"VariantType":["Repeat","Repeat"]})
+    );
+    // CAGV would also match the next tract's CAGA: cctg keeps its top start unit, and its greedy
+    // run into the CAGA tract is cut back to its last end-state unit (CAGG).
+    let dm2 = pack(include_str!("../../../../packs/DM2_CNBP/pack.json"));
+    let body = format!(
+        "{}CAGACAGGCAGACAGGCAGC{}{}{}",
+        "CAGG".repeat(7),
+        "CAGG".repeat(8),
+        "CAGA".repeat(10),
+        "CA".repeat(18)
+    );
+    assert_eq!(
+        eh_entry(&dm2, "hg38", &body),
+        json!({"LocusId":"DM2_CNBP","LocusStructure":"(CAGG)*(CAGA)*(CA)*",
+            "ReferenceRegion":["chr:129172576-129172656","chr:129172656-129172696",
+                "chr:129172696-129172732"],
+            "VariantId":["DM2_CNBP_cctg","DM2_CNBP_tctg","DM2_CNBP_tg"],
+            "VariantType":["Repeat","Repeat","Repeat"]})
+    );
+    // A reference that does not tile keeps the single (primary)* entry.
+    assert!(eh_entry(&dm2, "hg38", &"A".repeat(156))["VariantId"].is_null());
+    let units = ["GCG", "GCA", "GCT", "GCC"].map(|u| u.as_bytes().to_vec());
+    assert_eq!(degenerate(&units), Some(b"GCN".to_vec()));
 }
 
 #[test]
