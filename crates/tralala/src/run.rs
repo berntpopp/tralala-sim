@@ -389,7 +389,7 @@ fn write_run(
         .unwrap_or("00000000");
     let mut infos = Vec::new();
     for (li, lib) in cfg.library.iter().enumerate() {
-        let jobs = library_jobs(lib, loci)?;
+        let jobs = library_jobs(lib, li, cfg.run.seed, loci)?;
         let ids = match lib {
             Library::Wgs { adapters, .. } | Library::Amplicon { adapters, .. } => adapters,
         };
