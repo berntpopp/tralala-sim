@@ -341,6 +341,7 @@ version = "0.2.0"
 dependencies = [
  "flate2",
  "lexopt",
+ "serde",
  "serde_json",
  "toml",
  "tralala-core",

@@ -1,8 +1,9 @@
-//! tralala CLI: `validate`, `simulate`, `assay`, `version`. File and process I/O live here, never in core.
+//! tralala CLI: `validate`, `simulate`, `assay`, `fit-transitions`, `version`. File and process I/O live here, never in core.
 
 mod align;
 mod assay;
 mod external;
+mod fit;
 mod io;
 mod run;
 
@@ -21,11 +22,19 @@ USAGE:
     tralala validate <pack.json | run.toml | adapter.toml>...
     tralala simulate <run.toml> [--adapters DIR] [--force]
     tralala assay <pack.json> <run_dir> [module]   run pack modules, write run_dir/assay/
+    tralala fit-transitions <pack.json> <chains.txt> [--sequences] [--unique]
+                    [--pseudocount X] [--segment ID] [--write-pack OUT.json]
+                                     fit a repeat chain from observed alleles, print it as JSON
     tralala version
 
 OPTIONS:
     --adapters DIR   adapter definitions (default: adapters)
     --force          write into a non-empty output directory
+    --sequences      fit-transitions: lines are repeat sequences, tiled into pack units
+    --unique         fit-transitions: drop duplicate chains first (MucOneUp vntr-stats)
+    --pseudocount X  fit-transitions: add X to every transition between observed units
+    --segment ID     fit-transitions: repeat segment to fit (needed if the pack has several)
+    --write-pack F   fit-transitions: also write the pack with that segment's chain replaced
     -h, --help       print this help
 ";
 
@@ -88,6 +97,7 @@ fn dispatch() -> Result<(), Failure> {
         }
         "simulate" => simulate(&mut parser),
         "assay" => run_assay(&mut parser),
+        "fit-transitions" => fit_transitions(&mut parser),
         other => Err(Failure::Usage(format!("unknown command {other:?}"))),
     }
 }
@@ -114,6 +124,39 @@ fn simulate(parser: &mut lexopt::Parser) -> Result<(), Failure> {
         say_err(&format!("warning: {w}"));
     }
     say(&format!("wrote {}", out.display()));
+    Ok(())
+}
+
+fn fit_transitions(parser: &mut lexopt::Parser) -> Result<(), Failure> {
+    use lexopt::prelude::*;
+    let (mut files, mut segment, mut write_pack) = (Vec::new(), None, None);
+    let (mut sequences, mut unique, mut pseudocount) = (false, false, 0.0);
+    while let Some(arg) = parser.next()? {
+        match arg {
+            Long("sequences") => sequences = true,
+            Long("unique") => unique = true,
+            Long("pseudocount") => pseudocount = parser.value()?.parse()?,
+            Long("segment") => segment = Some(parser.value()?.string()?),
+            Long("write-pack") => write_pack = Some(PathBuf::from(parser.value()?)),
+            Value(v) => files.push(PathBuf::from(v)),
+            other => return Err(other.unexpected().into()),
+        }
+    }
+    let [pack, input]: [PathBuf; 2] = files
+        .try_into()
+        .map_err(|_| Failure::Usage("fit-transitions needs <pack.json> <chains.txt>".into()))?;
+    let opts = fit::Opts {
+        pack,
+        input,
+        segment,
+        sequences,
+        unique,
+        pseudocount,
+        write_pack,
+    };
+    let (chain, summary) = fit::run(&opts).map_err(Failure::Run)?;
+    say(&chain);
+    say_err(&summary);
     Ok(())
 }
 
