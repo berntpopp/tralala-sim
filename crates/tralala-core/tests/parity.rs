@@ -104,8 +104,8 @@ fn g8_fixed_chains() {
     }
 }
 
-/// G9: the deterministic PCR split equals MucOneUp's for two alleles (largest remainder and
-/// Python `round` agree except on exact .5 ties, which are checked separately).
+/// G9: the deterministic PCR split equals MucOneUp's for two alleles. Largest remainder and
+/// Python `round` differ only on exact .5 ties; there tralala keeps its own rule (#36).
 #[test]
 fn g9_pcr_split() {
     let rows = tsv(include_str!("../../../fixtures/parity/g9_pcr.tsv"));
@@ -128,13 +128,54 @@ fn g9_pcr_split() {
         let mirror = pcr_counts(&[lens[1], lens[0]], &[0.5, 0.5], total, &params);
         let equal_weights = l1 == l2 || params.alpha == 0.0;
         if equal_weights && total % 2 == 1 {
-            // Exact .5 tie: Python rounds half to even (n1 = 50 of 101), tralala gives the
-            // extra read to the lower index. Both are valid; only the split shape is checked.
-            assert_eq!(got[0].abs_diff(got[1]), 1, "{r:?}");
+            // Exact .5 tie: tralala gives the extra read to the lower index (51/50 of 101, in
+            // either order); MucOneUp's Python `round` goes half to even (50/51).
+            let (n1, n2) = (int(7), int(8));
+            assert_eq!(
+                n2,
+                n1 + 1,
+                "MucOneUp gives the extra read to allele 2: {r:?}"
+            );
+            let tie = vec![n2, n1];
+            assert_eq!((&got, &mirror), (&tie, &tie), "{r:?}");
             continue;
         }
         assert_eq!(got, vec![int(7), int(8)], "{r:?}");
         assert_eq!(mirror, vec![got[1], got[0]], "mirror symmetry");
+    }
+}
+
+/// G9 beyond MucOneUp (two alleles only): for 3–6 alleles the split sums to the total, is
+/// deterministic, and never gives a shorter (more amplified) allele fewer reads.
+#[test]
+fn g9_pcr_split_many_alleles() {
+    let p = PcrParams {
+        e_max: 0.95,
+        alpha: 9.27e-5,
+        cycles: 25,
+    };
+    let mut x: u64 = 7;
+    let mut next = |m: u64| {
+        x = x.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+        (x >> 33) % m
+    };
+    for _ in 0..200 {
+        let n = usize::try_from(3 + next(4)).expect("n");
+        let lens: Vec<usize> = (0..n)
+            .map(|_| usize::try_from(1000 + next(6000)).expect("len"))
+            .collect();
+        let total = next(5000);
+        let fr = vec![1.0 / 3.0; n];
+        let got = pcr_counts(&lens, &fr, total, &p);
+        assert_eq!(got.iter().sum::<u64>(), total, "{lens:?}");
+        assert_eq!(got, pcr_counts(&lens, &fr, total, &p), "deterministic");
+        for i in 0..n {
+            for j in 0..n {
+                if lens[i] < lens[j] {
+                    assert!(got[i] >= got[j], "{lens:?} {total}: {got:?}");
+                }
+            }
+        }
     }
 }
 

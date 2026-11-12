@@ -378,3 +378,47 @@ fn gzip_output_decodes_to_the_plain_run() {
     );
     assert_eq!(got, content_hashes(&gz[0].1), "gzip rerun changed bytes");
 }
+
+/// Two haplotype jobs of one locus run concurrently (`threads = 2`); every command (simulator
+/// and post) gets its own existing TMPDIR inside its job directory, so tools that name scratch
+/// files after their input (ccs) cannot collide.
+#[test]
+fn concurrent_jobs_get_their_own_tmpdir() {
+    let (cfg, out) = toy_config("tmpdir", 2);
+    let adapters = cfg.with_file_name("adapters");
+    fs::create_dir_all(&adapters).expect("adapters dir");
+    let exe = root().join("fixtures/fake-sim.sh").display().to_string();
+    let post =
+        r#"post = [["sh", "-c", "test -d \"$TMPDIR\" && printf %s \"$TMPDIR\" > tmpdir.txt"]]"#;
+    let fake = fs::read_to_string(root().join("adapters/fake.toml"))
+        .expect("fake.toml")
+        .replace("\"../fixtures/fake-sim.sh\"", &format!("{exe:?}"))
+        .replace("quantity    =", &format!("{post}\nquantity ="));
+    assert!(fake.contains("post ="), "fake.toml layout changed");
+    fs::write(adapters.join("fake.toml"), fake).expect("write adapter");
+    let text = fs::read_to_string(&cfg)
+        .expect("cfg")
+        .replace("[\"native_basic\", \"fake\"]", "[\"fake\"]");
+    fs::write(&cfg, text).expect("write cfg");
+    let run = tralala(&[
+        "simulate",
+        cfg.to_str().expect("utf8"),
+        "--adapters",
+        adapters.to_str().expect("utf8"),
+    ]);
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let mut seen = Vec::new();
+    for job in fs::read_dir(out.join("work/fake")).expect("work dir") {
+        let job = job.expect("entry").path();
+        let tmp = fs::read_to_string(job.join("tmpdir.txt")).expect("tmpdir.txt");
+        assert_eq!(Path::new(&tmp), job.join("tralala.tmp"));
+        seen.push(tmp);
+    }
+    seen.sort();
+    seen.dedup();
+    assert_eq!(seen.len(), 2, "one TMPDIR per haplotype job: {seen:?}");
+}

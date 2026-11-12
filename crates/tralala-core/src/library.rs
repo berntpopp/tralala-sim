@@ -30,8 +30,8 @@ fn matches(hay: &[u8], needle: &[u8]) -> Vec<usize> {
         .collect()
 }
 
-/// Locate an amplicon: the unique forward-primer match and the unique reverse-complemented
-/// reverse-primer match downstream. Returns `[start, end)` including both primers.
+/// Locate an amplicon: the unique forward-primer match and the reverse-complemented
+/// reverse-primer match, unique on the whole sequence and downstream of the forward primer. Returns `[start, end)` including both primers.
 pub fn find_amplicon(
     sequence: &[u8],
     forward: &str,
@@ -50,17 +50,19 @@ pub fn find_amplicon(
         )));
     };
     let rc = crate::allele::revcomp(reverse.as_bytes()).map_err(|e| err(e.to_string()))?;
-    let after = start + forward.len();
-    let rev: Vec<usize> = matches(&sequence[after.min(sequence.len())..], &rc)
-        .into_iter()
-        .map(|i| i + after)
-        .collect();
+    // Unique on the whole sequence, as MucOneUp requires: a second site upstream would also prime.
+    let rev = matches(sequence, &rc);
     let [rstart] = rev[..] else {
         return Err(err(format!(
-            "reverse primer matches {} times downstream, need exactly 1",
+            "reverse primer matches {} times, need exactly 1",
             rev.len()
         )));
     };
+    if rstart < start + forward.len() {
+        return Err(err(format!(
+            "reverse primer at {rstart} is not downstream of the forward primer at {start}"
+        )));
+    }
     Ok((start, rstart + rc.len()))
 }
 
@@ -377,6 +379,9 @@ mod tests {
         assert!(find_amplicon(b"ACGTACACGTACTGAACC", "ACGTAC", "GGTTCA", "a").is_err());
         assert!(find_amplicon(b"TGAACCACGTAC", "ACGTAC", "GGTTCA", "a").is_err());
         assert!(find_amplicon(b"ACGTACTGAACCTGAACC", "ACGTAC", "GGTTCA", "a").is_err());
+        // A second reverse site upstream of the forward primer also counts (MucOneUp rule).
+        let e = find_amplicon(b"TGAACCttACGTACnnTGAACC", "ACGTAC", "GGTTCA", "a").unwrap_err();
+        assert!(e.to_string().contains("matches 2 times"), "{e}");
         assert!(find_amplicon(b"ACG", "ACGTAC", "GGTTCA", "a").is_err());
     }
 

@@ -269,20 +269,22 @@ Findings (tralala or its interfaces):
 1. **ccs temp-file collision with `threads > 1`.** With `[run] threads = 4`, the two `pbsim3_hifi`
    haplotype jobs of a locus run at once; both ccs processes use prefix `sim`, so they write
    `$TMPDIR/thread.0_0.sim.hifi.bam` and one fails (`BAM merge: Cannot open file
-   .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. Fix: a per-job `TMPDIR` (the
-   job directory) for `post` commands, or a unique ccs prefix per job.
+   .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. **Fixed:** every command
+   runs with `TMPDIR` = `tralala.tmp/` in its own job directory (docs/adapters.md).
 2. **strkit misses insertions at the catalogue start.** minimap2 left-aligns a CAG insertion onto
    or before the padding base, outside the BED interval (SCA7 12/60: 5 of 6 inspected 60-unit HiFi reads
    carry their 145–150 bp insertion just before 1-based 63912685, the padding base; the BED starts at
    0-based 63912685). With tralala's `strkit.bed`,
    strkit counts those reads as the 10-unit reference and calls 10/59; with the start moved 1 bp left
    it calls 12/59. LongTR and straglr add flanks themselves and are unaffected. The interval follows
-   STRchive, so this is a catalogue/caller interaction; a strkit catalogue that includes the padding
-   base (or a few flank bases) would fix it.
+   STRchive, so this is a catalogue/caller interaction. **Fixed:** `strkit.bed` now starts at the
+   padding base (start − 1), as STRchive's own strkit catalogue does for most loci; the
+   "BED start − 1" rows above are what that catalogue gives. Other catalogues and `truth.vcf`
+   are unchanged (docs/outputs.md).
 3. **straglr cannot parse tralala read names.** straglr 1.5.6 splits read names on `:`
    (`tre.py rescue_missed_clipped`), so `tll:<fp>:<hap>:<n>` crashes it on loci with clipped reads
    (FRA12A, FRA2A, FRAXE, C9orf72, FMR1). `bench.py` hands straglr a copy with `_` instead. Upstream
-   bug, but read names without `:` would avoid it.
+   bug; tralala keeps its read names (documented in docs/outputs.md).
 
 Caller limits (no tralala bug): straglr merges alleles closer than `--min_cluster_d` (10 bp) and
 reports one allele, and on mixed-motif loci it measures only the primary-motif run (0 on HD_HTT,
