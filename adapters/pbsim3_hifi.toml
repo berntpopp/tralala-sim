@@ -22,6 +22,8 @@ args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--genome", "{input}", "--depth", "{coverage}", "--pass-num", "{param.pass_num}",
         "--length-mean", "{param.length_mean}", "--length-sd", "{param.length_sd}",
         "--accuracy-mean", "{param.accuracy_mean}", "--seed", "{seed}", "--prefix", "{prefix}"]
+# ccs writes scratch BAMs named after its input to $TMPDIR; tralala sets TMPDIR per job, so
+# concurrent haplotype jobs do not collide.
 post = [["ccs", "{prefix}_0001.bam", "{prefix}.hifi.fastq", "--min-passes", "{param.min_passes}",
          "--min-rq", "{param.min_rq}", "-j", "{threads}"]]
 quantity    = ["coverage"]
