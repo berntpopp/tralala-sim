@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Benchmark harness: genotype tralala BAMs with ExpansionHunter and compare the calls to truth.vcf.
+
+    python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --out d/run.toml
+    tralala simulate d/run.toml --adapters adapters
+    python3 -I tools/bench.py call d/out --reference hg38.fa --tsv d/calls.tsv
+    python3 -I tools/bench.py summary d1/calls.tsv d2/calls.tsv... > summary.tsv
+
+`config` writes a run config for one pack: copy 1 sampled from the pack, copy 2 swept over the pack's
+length bands (each band's min and finite max, plus twice the last band's min), XX sample, WGS 30x
+native_basic paired 150 bp, reads aligned with bwa_mem (`--align genome` needs <fasta>.bwt etc.).
+`call` takes run dirs or sweep dirs (with sweep.tsv), runs ExpansionHunter on every reads/*.bam with
+the run's own catalogs/expansionhunter.json and writes one TSV row per locus and BAM. Repeat counts are
+compared as unphased multisets: `exact` = sorted truth REPCN == sorted EH REPCN, `abs_err` = sum of
+|truth - call| over the sorted alleles. `al_units` is each allele's length in bp / primary motif length:
+what a pure `(motif)*` over the whole interval holds, the ExpansionHunter structure tralala emits.
+`summary` aggregates rows per locus: runs, exact-match rate, mean abs_err.
+ponytail: ExpansionHunter only (short reads); upgrade: LongTR/straglr/strkit on pbsim3 + minimap2 BAMs.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+COLS = ["run", "bam", "locus", "chrom", "pos", "truth_repcn", "al_units", "truth_al_bp", "eh_repcn", "eh_repci",
+        "exact", "exact_al_units", "abs_err"]
+
+RUN = """[run]
+seed    = {seed}
+out_dir = "{out}"
+threads = {threads}
+
+[reference.{build}]
+fasta = "{fasta}"
+align = "{align}"
+
+[sample]
+build = "{build}"
+sex   = "XX"
+name  = "bench"
+
+[[locus]]
+pack     = "{pack}"
+flank_bp = {flank}
+
+  [[locus.haplotype]]
+  copy = 1
+
+  [[locus.haplotype]]
+  copy = 2
+
+[[library]]
+kind     = "wgs"
+coverage = {coverage}
+adapters = ["native_basic"]
+align    = {{ native_basic = "bwa_mem" }}
+
+[sweep]
+"locus.0.haplotype.1.lengths.{seg}" = [{values}]
+"""
+
+
+def sweep_values(pack):
+    """Copy-2 lengths: each band's min and finite max, plus 2 x the last band's min (a long expansion)."""
+    bands = (pack.get("ranges") or {}).get("bands") or []
+    vals = {v for b in bands for v in (b["min"], b["max"]) if v is not None}
+    if bands:
+        vals.add(2 * max(b["min"] for b in bands))
+    return sorted(v for v in vals if v > 0)
+
+
+def swept_segment(pack):
+    """The variable-length repeat segment with the largest max length, counted ones first (e.g. RUNX2 polyA, not
+    its fixed polyQ; SCA8 CTG, not CTA)."""
+    counted = (pack.get("ranges") or {}).get("counted_segments") or []
+    reps = [s for s in pack["segments"] if s["kind"] == "repeat" and s["length"]["kind"] != "fixed"]
+    best = sorted(reps, key=lambda s: (s["id"] not in counted, -(s["length"].get("max") or 0)))
+    return best[0]["id"] if best else None
+
+
+def config(a):
+    pack = json.loads(Path(a.pack).read_text())
+    vals, seg = sweep_values(pack), swept_segment(pack)
+    if a.build not in pack["builds"]:
+        sys.exit(f"bench: {pack['id']} has no {a.build} build")
+    if not vals or not seg:
+        sys.exit(f"bench: {pack['id']} has no length bands or repeat segment to sweep")
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(RUN.format(seed=a.seed, out=Path(a.out_dir or out.parent / "out").resolve(), threads=a.threads,
+                              build=a.build, fasta=os.path.abspath(a.fasta), align=a.align,
+                              pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage, seg=seg,
+                              values=", ".join(map(str, vals))))
+    print(f"{out}: {pack['id']} {seg} = {vals}")
+
+
+def records(vcf):
+    """VCF records with an ID-like key (INFO TRID or REPID) -> {id: (chrom, pos, info dict, format dict)}."""
+    out = {}
+    for line in Path(vcf).read_text().splitlines():
+        if line.startswith("#"):
+            continue
+        f = line.split("\t")
+        info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
+        key = info.get("TRID") or info.get("REPID")
+        if key:  # flank SNP records have none
+            out[key] = (f[0], f[1], info, dict(zip(f[8].split(":"), f[9].split(":"))))
+    return out
+
+
+def counts(text):
+    """'10/38' -> [10, 38]; '.' or missing -> None."""
+    return None if text in (None, "", ".") else sorted(int(x) for x in text.split("/"))
+
+
+def compare(truth, called):
+    """Rows for each truth locus (called may lack it: no call). Pure: no files or tools."""
+    rows = []
+    for key, (chrom, pos, info, fmt) in sorted(truth.items()):
+        motif = info["MOTIFS"].split(",")[0]
+        al = [int(x) for x in fmt["AL"].split(",")]
+        t = counts(fmt["REPCN"])
+        u = sorted(round(x / len(motif)) for x in al)
+        c = counts(called[key][3].get("REPCN")) if key in called else None
+        ok = c is not None and len(c) == len(t)
+        rows.append({"locus": key, "chrom": chrom, "pos": pos, "truth_repcn": fmt["REPCN"],
+                     "al_units": "/".join(map(str, u)), "truth_al_bp": fmt["AL"].replace(",", "/"),
+                     "eh_repcn": "/".join(map(str, c)) if c else ".",
+                     "eh_repci": called[key][3].get("REPCI", ".") if key in called else ".",
+                     "exact": int(ok and c == t), "exact_al_units": int(ok and c == u),
+                     "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA"})
+    return rows
+
+
+def run_dirs(paths):
+    """Run dirs, expanding a sweep dir (sweep.tsv) into its children in index order."""
+    for p in map(Path, paths):
+        if (p / "sweep.tsv").exists():
+            lines = (p / "sweep.tsv").read_text().splitlines()
+            col = lines[0].split("\t").index("out_dir")
+            yield from (p / ln.split("\t")[col] for ln in lines[1:])
+        elif (p / "truth.vcf").exists():
+            yield p
+        else:
+            sys.exit(f"bench: {p} is neither a run dir (truth.vcf) nor a sweep dir (sweep.tsv)")
+
+
+def call(a):
+    rows = []
+    for d in run_dirs(a.runs):
+        bams = sorted((d / "reads").glob("*.bam"))
+        if not bams:
+            sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"bwa_mem\" }}`")
+        truth = records(d / "truth.vcf")
+        for bam in bams:
+            prefix = d / "bench" / bam.stem
+            prefix.parent.mkdir(exist_ok=True)
+            r = subprocess.run([a.expansionhunter, "--reads", str(bam), "--reference", a.reference,
+                                "--variant-catalog", str(d / "catalogs" / "expansionhunter.json"),
+                                "--output-prefix", str(prefix), "--sex", a.sex, "--threads", str(a.threads)],
+                               capture_output=True, text=True)
+            if r.returncode:
+                sys.exit(f"bench: ExpansionHunter failed on {bam}:\n{r.stderr.strip()[-1000:]}")
+            for row in compare(truth, records(f"{prefix}.vcf")):
+                rows.append({"run": str(d), "bam": bam.name, **row})
+    text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
+    Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
+
+
+def summary(a):
+    per = {}
+    for t in a.tsvs:
+        lines = Path(t).read_text().splitlines()
+        hdr = lines[0].split("\t")
+        for ln in lines[1:]:
+            r = dict(zip(hdr, ln.split("\t")))
+            per.setdefault(r["locus"], []).append(r)
+    print("locus\truns\texact\texact_rate\texact_al_units_rate\tmean_abs_err\tno_call")
+    for k, rs in sorted(per.items()):
+        errs = [int(r["abs_err"]) for r in rs if r["abs_err"] != "NA"]
+        ex, exu = sum(int(r["exact"]) for r in rs), sum(int(r["exact_al_units"]) for r in rs)
+        print(f"{k}\t{len(rs)}\t{ex}\t{ex / len(rs):.2f}\t{exu / len(rs):.2f}\t"
+              f"{sum(errs) / len(errs) if errs else float('nan'):.1f}\t{len(rs) - len(errs)}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("config", help="write a swept run config for one pack")
+    c.add_argument("pack")
+    c.add_argument("--build", required=True)
+    c.add_argument("--fasta", required=True)
+    c.add_argument("--out", required=True, help="run.toml to write")
+    c.add_argument("--out-dir", help="the run's out_dir (default: out/ next to the config)")
+    c.add_argument("--align", choices=["region", "genome"], default="region")
+    c.add_argument("--coverage", type=float, default=30.0)
+    c.add_argument("--flank", type=int, default=2000)
+    c.add_argument("--seed", type=int, default=1)
+    c.add_argument("--threads", type=int, default=4)
+    k = sub.add_parser("call", help="run ExpansionHunter on run/sweep dirs and compare with truth.vcf")
+    k.add_argument("runs", nargs="+")
+    k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
+    k.add_argument("--tsv", help="output TSV (default stdout)")
+    k.add_argument("--expansionhunter", default="ExpansionHunter")
+    k.add_argument("--sex", default="female", choices=["female", "male"])
+    k.add_argument("--threads", type=int, default=4)
+    s = sub.add_parser("summary", help="per-locus exact-match rate and mean abs error over call TSVs")
+    s.add_argument("tsvs", nargs="+")
+    a = ap.parse_args()
+    {"config": config, "call": call, "summary": summary}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
