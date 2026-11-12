@@ -313,6 +313,70 @@
           "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16"
         }
       ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "GIPC1",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GIPC1?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "4": 0.000863,
+        "5": 0.005144,
+        "6": 0.001232,
+        "7": 0.004959,
+        "8": 0.014108,
+        "9": 0.005329,
+        "10": 0.266426,
+        "11": 0.362413,
+        "12": 0.190217,
+        "13": 0.065767,
+        "14": 0.019407,
+        "15": 0.012938,
+        "16": 0.007455,
+        "17": 0.008902,
+        "18": 0.006746,
+        "19": 0.006346,
+        "20": 0.005298,
+        "21": 0.00382,
+        "22": 0.002125,
+        "23": 0.002156,
+        "24": 0.001787,
+        "25": 0.001417,
+        "26": 0.001325,
+        "27": 0.000832,
+        "28": 0.000739,
+        "29": 0.000585,
+        "30": 0.000832,
+        "31": 0.000493,
+        "32": 0.000339
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "GIPC1",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GIPC1?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit CCG; counts shifted by +0 to segment 'body' units; cut to the pack normal band 1-32; bins with < 5 alleles dropped (32463/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
     }
   ],
   "conflicts": [

@@ -227,6 +227,89 @@
           "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
         }
       ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "GLS",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GLS?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "5": 0.000276,
+        "6": 0.003249,
+        "7": 0.001165,
+        "8": 0.296782,
+        "9": 0.011063,
+        "10": 0.053417,
+        "11": 0.022464,
+        "12": 0.016365,
+        "13": 0.039442,
+        "14": 0.162795,
+        "15": 0.189979,
+        "16": 0.086669,
+        "17": 0.035979,
+        "18": 0.034539,
+        "19": 0.01848,
+        "20": 0.011768,
+        "21": 0.004689,
+        "22": 0.0038,
+        "23": 0.002268,
+        "24": 0.001348,
+        "25": 0.000674,
+        "26": 0.000797,
+        "27": 0.000582,
+        "28": 0.000613,
+        "29": 0.000398,
+        "30": 0.000245,
+        "35": 0.000153
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "GLS",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GLS?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit GCA; counts shifted by +0 to segment 'body' units; cut to the pack normal band 5-38; bins with < 5 alleles dropped (32630/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 626335,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_014905.5(GLS):c.-212GCA[680]"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "GLS[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
     }
   ],
   "conflicts": [

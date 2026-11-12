@@ -717,6 +717,33 @@
           "note": "normal 2-3, uncertain 12-17, full penetrance >= 30"
         }
       ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 8398,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_000100.3(CSTB):c.-210CCCCGCCCCGCG[2_3]"
+        },
+        {
+          "variation_id": 55956,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NG_011545.1(CSTB):g.4900_4935CCCCGCCCCGCG[30_125]"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "CSTB[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
     }
   ],
   "conflicts": [

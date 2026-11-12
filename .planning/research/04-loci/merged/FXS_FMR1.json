@@ -5364,6 +5364,37 @@
     "moi": "XL"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "FMR1[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_002024.6(FMR1):c.-129CGG[201]",
+     "variation_id": 183387
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_002024.6(FMR1):c.-128GGC[55_200]",
+     "variation_id": 623467
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_002024.6(FMR1):c.-127CGG[3]",
+     "variation_id": 4953117
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

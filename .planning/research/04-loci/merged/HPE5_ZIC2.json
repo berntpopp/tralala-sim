@@ -472,6 +472,31 @@
     "note": "ZIC2 absent from ClinGen validity snapshot (0 assertions)"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "ZIC2[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_007129.5(ZIC2):c.1366GCN[45] (p.Ala456[15])",
+     "variation_id": 6639
+    },
+    {
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_007129.5(ZIC2):c.1388_1389insAGCGGCGGCGGCAGCGGCGGCGGCAGCGGCGGC (p.Ala470_Val471insAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)",
+     "variation_id": 2029095
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

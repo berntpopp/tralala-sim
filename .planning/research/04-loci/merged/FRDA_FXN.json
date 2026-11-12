@@ -2442,6 +2442,31 @@
     }
    ]
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "FXN[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NG_008845.2:g.6725GAA[(200_900)]",
+     "variation_id": 561195
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_000144.5(FXN):c.165+1338AAG[180]",
+     "variation_id": 1065563
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -2955,6 +2980,20 @@
    },
    "value": 34
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FXN",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FXN?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -2976,6 +3015,52 @@
     "url": "https://strchive.org/loci/FRDA_FXN"
    },
    "value": 56
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FXN",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GAA; counts shifted by +0 to segment 'body' units; cut to the pack normal band 5-33; bins with < 5 alleles dropped (32500/32652 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FXN?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "10": 0.008492,
+    "11": 0.001015,
+    "12": 0.003877,
+    "13": 0.010615,
+    "14": 0.010215,
+    "15": 0.004923,
+    "16": 0.013538,
+    "17": 0.016277,
+    "18": 0.021785,
+    "19": 0.020215,
+    "20": 0.011015,
+    "21": 0.008985,
+    "22": 0.0056,
+    "23": 0.005631,
+    "24": 0.006246,
+    "25": 0.003631,
+    "26": 0.0028,
+    "27": 0.0024,
+    "28": 0.001292,
+    "29": 0.000769,
+    "30": 0.000585,
+    "31": 0.000338,
+    "32": 0.000215,
+    "33": 0.000154,
+    "5": 0.021323,
+    "6": 0.023415,
+    "7": 0.008892,
+    "8": 0.337846,
+    "9": 0.447908
+   }
   }
  },
  "links": {

@@ -13,7 +13,7 @@ from pathlib import Path
 import jsonschema
 
 SECTIONS = ["identity", "diseases", "builds", "units", "segments", "allele_classes", "ranges",
-            "variants", "variant_rules", "assays", "modules", "paralogs"]
+            "variants", "variant_rules", "assays", "modules", "paralogs", "clinvar"]
 
 
 def reachable(chain):
@@ -175,6 +175,9 @@ def check(pack):
     for s in (pack.get("ranges") or {}).get("counted_segments", []):
         if s not in seg_ids:
             err.append(f"ranges.counted_segments: unknown segment {s}")
+    ids = [c["variation_id"] for c in pack.get("clinvar", [])]
+    if len(set(ids)) != len(ids):
+        err.append("clinvar: duplicate variation_id")
     prov = pack["provenance"]
     for sec in SECTIONS:
         if pack.get(sec) and not any(k == f"/{sec}" or k.startswith(f"/{sec}/") for k in prov):

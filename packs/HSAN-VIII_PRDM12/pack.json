@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus HSAN-VIII_PRDM12 at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus HSAN-VIII_PRDM12 at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg19": {
@@ -35,6 +36,20 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_021619.3(PRDM12):c.1041CGC[(15_?)]",
+   "variation_id": 253118
+  },
+  {
+   "classification": "Likely pathogenic",
+   "review_status": "criteria provided, multiple submitters, no conflicts",
+   "title": "NM_021619.3(PRDM12):c.1041CGC[18] (p.Ala354_Ala359dup)",
+   "variation_id": 848182
+  }
+ ],
  "count_convention": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene orientation, GCN in reference orientation)",
  "diseases": [
   {
@@ -277,6 +292,15 @@
    {
     "note": "from chromosome chr9 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "PRDM12[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
@@ -592,24 +616,24 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "PRDM12",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PRDM12?dataset=gnomad_r3"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "PRDM12",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +1 to segment 'body' units; cut to the pack normal band 7-14; bins with < 5 alleles dropped (32200/32652 alleles kept); renormalised, 6 dp",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PRDM12?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -685,9 +709,17 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 14,
-    "min": 7
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.001894,
+     "11": 0.000932,
+     "12": 0.465217,
+     "13": 0.425342,
+     "14": 0.050559,
+     "7": 0.016366,
+     "8": 0.000745,
+     "9": 0.038944
+    }
    }
   }
  ],

@@ -588,6 +588,27 @@
      "note": "structured from motifs.grammar; units in gene orientation as published"
     }
    ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 872917,
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NC_000008.10:g.119379055_119379157TGAAA[149]TAAAA[446]"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "SAMD12[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [

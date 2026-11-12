@@ -882,6 +882,67 @@
     "note": "PABPN1 not in ClinGen validity snapshot"
    }
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "PABPN1[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_004643.4(PABPN1):c.3_23= (p.Met1_Ala8=)",
+     "variation_id": 7367
+    },
+    {
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_004643.3(PABPN1):c.3GGC[10] (p.Ala9_Ala11dup)",
+     "variation_id": 279930
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_004643.4(PABPN1):c.3GGC[9] (p.Ala11_Gly12insAlaAla)",
+     "variation_id": 280233
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_004643.3(PABPN1):c.3GGC[11] (p.Ala11_Gly12insAlaAlaAlaAla)",
+     "variation_id": 503634
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004643.4(PABPN1):c.23_24insGGCGGCAGC (p.Ala11_Gly12insAlaAlaAla)",
+     "variation_id": 871965
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_004643.4(PABPN1):c.3GGC[12] (p.Ala11_Gly12insAlaAlaAlaAlaAla)",
+     "variation_id": 1323408
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004643.4(PABPN1):c.3GGC[13] (p.Ala11_Gly12insAlaAlaAlaAlaAlaAla)",
+     "variation_id": 3907692
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_004643.4(PABPN1):c.3GGC[14] (p.Ala11_Gly12insAlaAlaAlaAlaAlaAlaAla)",
+     "variation_id": 4879583
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

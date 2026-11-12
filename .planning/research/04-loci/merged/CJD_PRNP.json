@@ -711,6 +711,37 @@
    ],
    "value": null
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "PRNP[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_000311.5(PRNP):c.154_177[6_13]",
+     "variation_id": 13394
+    },
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_000311.5(PRNP):c.227_228insTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCCCATGGTGGTGGCTGGGGACAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCC (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGln)",
+     "variation_id": 689659
+    },
+    {
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_000311.5(PRNP):c.246ACAGCCTCATGGTGGTGGCTGGGG[3] (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGln)",
+     "variation_id": 4852186
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

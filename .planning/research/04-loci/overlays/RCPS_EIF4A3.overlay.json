@@ -755,6 +755,27 @@
           "note": "draft motifs.structure.pathogenic_pattern A C{12,13} A B (Favaro 2014 via STRipy); no frequency: weight 0"
         }
       ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 101500,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_014740.4(EIF4A3):c.-98_-81delinsTCGGCAGCGGCACAGCGAGG[13]"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "EIF4A3[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
     }
   ],
   "conflicts": [

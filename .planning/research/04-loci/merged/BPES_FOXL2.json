@@ -471,6 +471,25 @@
    ],
    "value": []
   },
+  "clinvar": {
+   "provenance": [
+    {
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+     "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
+     "retrieved": "2026-11-12",
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)"
+    }
+   ],
+   "value": [
+    {
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)",
+     "variation_id": 4862
+    }
+   ]
+  },
   "disease": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

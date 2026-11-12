@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus FRAXE_AFF2 at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus FRAXE_AFF2 at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg19": {
@@ -35,6 +36,14 @@
   }
  },
  "chrom_class": "X",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_001169122.2(AFF2):c.-460GCC[6_25]",
+   "variation_id": 10526
+  }
+ ],
  "count_convention": "all units of segment 'body' (CCG and interruptions; gene orientation CCG)",
  "diseases": [
   {
@@ -277,6 +286,15 @@
    {
     "note": "from chromosome chrX of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "AFF2[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
@@ -606,28 +624,24 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRAXE_AFF2"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "AFF2",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AFF2?dataset=gnomad_r3"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRAXE_AFF2"
-   },
-   {
-    "field": "benign_max",
-    "source": "STRchive seed"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "AFF2",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by -5 to segment 'body' units; cut to the pack normal band 4-39; bins with < 5 alleles dropped (22986/23149 alleles kept); renormalised, 6 dp",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AFF2?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -694,9 +708,45 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 39,
-    "min": 4
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.005003,
+     "11": 0.004568,
+     "12": 0.01192,
+     "13": 0.021578,
+     "14": 0.022318,
+     "15": 0.343209,
+     "16": 0.128948,
+     "17": 0.088358,
+     "18": 0.129557,
+     "19": 0.055817,
+     "20": 0.042678,
+     "21": 0.021491,
+     "22": 0.022753,
+     "23": 0.016967,
+     "24": 0.019838,
+     "25": 0.014009,
+     "26": 0.009789,
+     "27": 0.007744,
+     "28": 0.005047,
+     "29": 0.003306,
+     "30": 0.003263,
+     "31": 0.001479,
+     "32": 0.000914,
+     "33": 0.001218,
+     "34": 0.000957,
+     "35": 0.000566,
+     "36": 0.000827,
+     "37": 0.000827,
+     "38": 0.000566,
+     "39": 0.000696,
+     "4": 0.000261,
+     "5": 0.000348,
+     "6": 0.00074,
+     "7": 0.007657,
+     "8": 0.000435,
+     "9": 0.00435
+    }
    }
   }
  ],

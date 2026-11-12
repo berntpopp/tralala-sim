@@ -619,6 +619,20 @@
    },
    "value": 158
   },
+  "kind": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FAM193B",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FAM193B?dataset=gnomad_r3"
+    }
+   ],
+   "value": "categorical"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -640,6 +654,63 @@
     "url": "https://strchive.org/loci/OPDM_FAM193B"
    },
    "value": 194
+  },
+  "weights": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FAM193B",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CGC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 1-50; bins with < 5 alleles dropped (27958/28070 alleles kept); renormalised, 6 dp",
+     "retrieved": "2026-11-12",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FAM193B?dataset=gnomad_r3"
+    }
+   ],
+   "value": {
+    "10": 0.003291,
+    "11": 0.012483,
+    "12": 0.019279,
+    "13": 0.049896,
+    "14": 0.310323,
+    "15": 0.064275,
+    "16": 0.140747,
+    "17": 0.090064,
+    "18": 0.082874,
+    "19": 0.047249,
+    "20": 0.042027,
+    "21": 0.034123,
+    "22": 0.020388,
+    "23": 0.015595,
+    "24": 0.0142,
+    "25": 0.011303,
+    "26": 0.009085,
+    "27": 0.00583,
+    "28": 0.004113,
+    "29": 0.005079,
+    "30": 0.003541,
+    "31": 0.002325,
+    "32": 0.002361,
+    "33": 0.001574,
+    "34": 0.001502,
+    "35": 0.000894,
+    "36": 0.001109,
+    "37": 0.000358,
+    "38": 0.000644,
+    "39": 0.000322,
+    "40": 0.000286,
+    "44": 0.000215,
+    "45": 0.000215,
+    "46": 0.000215,
+    "47": 0.000179,
+    "49": 0.000179,
+    "50": 0.000358,
+    "7": 0.000393,
+    "8": 0.000393,
+    "9": 0.000715
+   }
   }
  },
  "links": {

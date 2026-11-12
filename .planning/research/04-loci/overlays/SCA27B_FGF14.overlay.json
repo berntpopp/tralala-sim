@@ -415,6 +415,33 @@
      "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, Méreaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)"
     }
    ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 1710296,
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_175929.3(FGF14):c.208+239747CTT[349]"
+    },
+    {
+     "variation_id": 2430157,
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter",
+     "title": "NM_175929.3(FGF14):c.208+239747CTT[250]"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "FGF14[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [

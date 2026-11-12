@@ -1048,6 +1048,39 @@
           "id": "PMID:31194863"
         }
       ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 183387,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_002024.6(FMR1):c.-129CGG[201]"
+        },
+        {
+          "variation_id": 623467,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, single submitter",
+          "title": "NM_002024.6(FMR1):c.-128GGC[55_200]"
+        },
+        {
+          "variation_id": 4953117,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, single submitter",
+          "title": "NM_002024.6(FMR1):c.-127CGG[3]"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "FMR1[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
     }
   ],
   "conflicts": [

@@ -311,6 +311,27 @@
      "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
     }
    ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "variation_id": 29955,
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided",
+     "title": "NM_003413.4(ZIC3):c.163GCC[3] (p.Ala54_Ala55dup)"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ZIC3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ]
   }
  ],
  "conflicts": [

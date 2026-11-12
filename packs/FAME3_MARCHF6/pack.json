@@ -88,6 +88,20 @@
   }
  },
  "chrom_class": "autosome",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NC_000005.10:g.10356407_10356411ATTTT[628]ATTTC[390]ATTTT[1]",
+   "variation_id": 635281
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NC_000005.10:g.10356348_10356407TTTTA[(9_?)]TTTCA[(791_1035)]",
+   "variation_id": 694446
+  }
+ ],
  "count_convention": "all units of segment 'body' (TTTAT and interruptions; gene orientation TTTAT); allele classes replace ['body', 'body2'] with their own units",
  "diseases": [
   {
@@ -336,6 +350,15 @@
    {
     "note": "from chromosome chr5 of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "MARCHF6[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

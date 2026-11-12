@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus SBMA_AR at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus SBMA_AR at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg19": {
@@ -35,6 +36,44 @@
   }
  },
  "chrom_class": "X",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_000044.6:c.171GCA[10_36]",
+   "variation_id": 9818
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_000044.4(AR):c.172_174CAG(38_68) (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+   "variation_id": 417977
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_000044.6(AR):c.239_240insGCAGCAGCAGTAGCAGCAGCAGCAGCA (p.Gln80_Glu81insGlnGlnGlnTer)",
+   "variation_id": 2951291
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_000044.6(AR):c.243_244del (p.Glu81fs)",
+   "variation_id": 3760122
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_000044.6(AR):c.171GCA[40] (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+   "variation_id": 4820621
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_000044.6(AR):c.171GCA[46] (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+   "variation_id": 4890749
+  }
+ ],
  "count_convention": "Pure CAG count of the main tract starting at codon 58 (GeneReviews NBK1333:0038/0040, HGVS c.172_174CAG(n) on NM_000044.3). Reference = 22",
  "diseases": [
   {
@@ -280,6 +319,15 @@
    {
     "note": "from chromosome chrX of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "AR[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [
@@ -601,54 +649,24 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SBMA_AR"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "AR",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AR?dataset=gnomad_r3"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "id": "NBK1333:diagnosis",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "source": "STRipy (cross-check only)",
-    "url": "https://api.stripy.org/locus/AR"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SBMA_AR"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "id": "NBK1333:diagnosis",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "source": "STRipy (cross-check only)",
-    "url": "https://api.stripy.org/locus/AR"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "AR",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit GCA; counts shifted by -1 to segment 'body' units; cut to the pack normal band 9-34; bins with < 5 alleles dropped (23115/23149 alleles kept); renormalised, 6 dp",
+    "retrieved": "2026-11-12",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AR?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -720,9 +738,34 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 34,
-    "min": 9
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.000476,
+     "11": 0.001947,
+     "12": 0.000995,
+     "13": 0.003937,
+     "14": 0.012546,
+     "15": 0.013022,
+     "16": 0.020896,
+     "17": 0.062124,
+     "18": 0.09682,
+     "19": 0.08886,
+     "20": 0.09881,
+     "21": 0.150595,
+     "22": 0.1069,
+     "23": 0.093705,
+     "24": 0.084404,
+     "25": 0.072421,
+     "26": 0.039585,
+     "27": 0.021977,
+     "28": 0.011637,
+     "29": 0.009518,
+     "30": 0.004456,
+     "31": 0.00199,
+     "32": 0.000952,
+     "33": 0.000433,
+     "9": 0.000995
+    }
    }
   }
  ],

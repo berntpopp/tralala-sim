@@ -18,7 +18,8 @@ import re
 from functools import lru_cache
 
 from pack_classes import bounds, class_length
-from pack_draft import CHAIN_NOTE, COMMIT, genome_cite, interval, note, overlay_prov, value
+from pack_draft import (CHAIN_NOTE, attribution, clinvar, genome_cite, interval, note, overlay_prov,
+                        population_length, value)
 from pack_seq import BuildError, fit_chain
 
 # model.engine_features of the batch-5 drafts -> pack field (build_pack.FEATURES), or None (no schema field yet).
@@ -215,8 +216,9 @@ def ref_alleles(d, oid, segs, parsed, normal_band, P):
         raise BuildError("\n  ".join(errs))
 
 
-def segments(segs, units, parsed, normal_band, ps, P, info):
-    """Pack segments: fixed as written, repeats with chains fitted from the reference parses."""
+def segments(segs, units, parsed, normal_band, ps, P, info, pop=None):
+    """Pack segments: fixed as written, repeats with chains fitted from the reference parses. pop =
+    (segment id, length) from population data (build_pack.population_length) replaces that segment's spec."""
     out, used, rest = [], set(), None
     cites = [c for _, _, c in parsed.values()]
     for i, s in enumerate(segs):
@@ -233,7 +235,9 @@ def segments(segs, units, parsed, normal_band, ps, P, info):
         fits = "; ".join(f"{b} {structure([s], [p[i]])}" for b, (_, p, _) in sorted(parsed.items()))
         P[f"/segments/{i}"] = ps + [note("tralala build_pack", CHAIN_NOTE), note("tralala build_pack", f"fitted from {fits}")] + cites
         spec = s["length"]
-        if spec == {"dist": "from_total_length"}:
+        if pop and pop[0] == s["id"]:
+            length = pop[1]  # provenance set by population_length
+        elif spec == {"dist": "from_total_length"}:
             if rest is not None:
                 raise BuildError("motifs.segments: one from_total_length segment at most")
             rest = i
@@ -309,7 +313,8 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
     segs, units, parsed, ps = region(d, oid, builds, genomes, P, info)
     check_motif(d, segs, units)
     ref_alleles(d, oid, segs, parsed, normal_band, P)
-    seg_out, used = segments(segs, units, parsed, normal_band, ps, P, info)
+    pop = population_length(d, P, [s["id"] if s["kind"] == "repeat" else None for s in segs])
+    seg_out, used = segments(segs, units, parsed, normal_band, ps, P, info, pop)
     acs, cused = classes(d, segs, units, P)
     P["/units"] = ps + [note("tralala build_pack", "reference orientation; the units of the reference parses"
                              + (" and of the allele classes" if cused else ""))]
@@ -330,10 +335,10 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
     P["/ranges/counted_segments"] = ps + [note("tralala build_pack", "segments the count convention counts")]
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
     P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
+    cv = clinvar(d, P)
     pack = {
         "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
-        "attribution": [f"STRchive (https://strchive.org), CC BY 4.0, locus {oid} at commit {COMMIT[:8]}; "
-                        "re-structured by tralala"],
+        "attribution": attribution(oid, P), **({"clinvar": cv} if cv else {}),
         "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
         "units": {u: units[u] for u in sorted(used | cused)}, "segments": seg_out,

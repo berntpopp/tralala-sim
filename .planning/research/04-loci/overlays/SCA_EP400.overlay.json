@@ -240,6 +240,59 @@
      "note": "generic (inferred)"
     }
    ]
+  },
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "EP400",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/EP400?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "22": 0.000285,
+    "23": 0.00025,
+    "24": 0.003533,
+    "25": 0.000571,
+    "26": 0.002284,
+    "27": 0.010991,
+    "28": 0.01456,
+    "29": 0.469238,
+    "30": 0.397616,
+    "31": 0.067233,
+    "32": 0.01431,
+    "33": 0.013347,
+    "34": 0.001356,
+    "35": 0.001178,
+    "36": 0.000714,
+    "37": 0.000785,
+    "38": 0.000428,
+    "39": 0.00132
+   },
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "EP400",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/EP400?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CAG; counts shifted by +8 to segment 'body' units; cut to the pack normal band 19-39; bins with < 5 alleles dropped (28022/28070 alleles kept); renormalised, 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
   }
  ],
  "conflicts": [

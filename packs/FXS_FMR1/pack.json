@@ -407,6 +407,26 @@
   }
  },
  "chrom_class": "X",
+ "clinvar": [
+  {
+   "classification": "Pathogenic",
+   "review_status": "no assertion criteria provided",
+   "title": "NM_002024.6(FMR1):c.-129CGG[201]",
+   "variation_id": 183387
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_002024.6(FMR1):c.-128GGC[55_200]",
+   "variation_id": 623467
+  },
+  {
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "title": "NM_002024.6(FMR1):c.-127CGG[3]",
+   "variation_id": 4953117
+  }
+ ],
  "count_convention": "total units CGG+AGG (clinical labs count all triplets incl. interruptions); allele classes replace ['body', 'body2', 'body3', 'body4', 'body5', 'body6', 'body7'] with their own units",
  "diseases": [
   {
@@ -864,6 +884,15 @@
    {
     "note": "from chromosome chrX of every build",
     "source": "tralala build_pack"
+   }
+  ],
+  "/clinvar": [
+   {
+    "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+    "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)",
+    "query": "FMR1[gene] AND \"microsatellite\"[Type of variation]",
+    "retrieved": "2026-11-12",
+    "source": "ClinVar (NCBI E-utilities esearch/esummary)"
    }
   ],
   "/count_convention": [

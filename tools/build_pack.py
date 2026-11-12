@@ -27,8 +27,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
 from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, expand, fit_chain,  # noqa: E402,F401
                       parse_body, parse_codons, revcomp, rotations, split_literals, structure, tokenize)
-from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, documented_units, genome_cite, interval, note,  # noqa: E402
-                        overlay_prov, prov, value)
+from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, attribution, clinvar, documented_units, genome_cite,  # noqa: E402,F401
+                        interval, note, overlay_prov, population_length, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
 from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
 import pack_segments  # noqa: E402
@@ -305,14 +305,9 @@ def check_ref_allele(d, oid, b, unit, n, toks, trimmed, strand, normal_band, gci
 
 
 def length_model(d, P):
-    lm = d["length_model"]
-    if ("kind" in lm and not str(lm["kind"]["value"]).startswith("per_class")) or "weights" in lm:
-        kind, pk = value(d, "length_model.kind")
-        weights, pw = value(d, "length_model.weights")
-        if kind != "categorical":
-            raise BuildError(f"length_model.kind {kind!r} not supported")
-        P["/segments/0/length"] = pk + pw
-        return {"kind": "empirical", "pmf": {str(int(c)): w for c, w in weights.items()}}
+    pop = population_length(d, P, ["body"])  # segment 0 is 'body' on this path
+    if pop:
+        return pop[1]
     lo, plo = value(d, "length_model.benign_min")
     hi, phi = value(d, "length_model.benign_max")
     P["/segments/0/length"] = plo + phi + [note("tralala design", PLACEHOLDER)]
@@ -496,10 +491,10 @@ def build_pack(oid, d, genomes, builds, lk):
         conv += f"; allele classes replace {ids} with their own units"
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
     P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
+    cv = clinvar(d, P)
     pack = {
         "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
-        "attribution": [f"STRchive (https://strchive.org), CC BY 4.0, locus {oid} at commit {COMMIT[:8]}; "
-                        "re-structured by tralala"],
+        "attribution": attribution(oid, P), **({"clinvar": cv} if cv else {}),
         "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
         "units": {u: u for u in sorted(used)}, "segments": segs, **({"allele_classes": classes} if classes else {}),
