@@ -94,7 +94,7 @@ interval and motifs:
 | `expansionhunter.json` | ExpansionHunter | `{"LocusId", "LocusStructure": "(<primary>)*", "ReferenceRegion": "chrom:start-end", "VariantType": "Repeat"}`, or per-segment regions (below) |
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
-| `strkit.bed` | strkit | `chrom start end ID=<id>;MOTIF=<primary>` |
+| `strkit.bed` | strkit | `chrom start-1 end ID=<id>;MOTIF=<primary>` (starts at the VCF padding base, below) |
 | `skipped.tsv` | — | `id reason`: loci left out of every catalogue; `patched_build` when the build has `patches` (it lacks sequence every allele carries, so a caller over the short interval reports nonsense); `truth.vcf` still has them |
 
 The primary motif is the most likely first unit of the first repeat segment of the first
@@ -132,6 +132,19 @@ segments share a motif). EH `REPCN` and `segments[].units` are the same count: a
 segment, so EH `REPCN` counts units as `truth.json` does; a segment that kept its top start unit
 (adjacent-repeat clash) is counted by EH with its other units as mismatches, same unit length,
 so the count still matches unless EH moves the boundary between the two tracts.
+
+All BEDs are 0-based half-open (strkit documents this; LongTR's is 1-based, hence `start+1`).
+`strkit.bed` alone starts one base early, at the VCF padding base: strkit counts only the bases
+inside its interval, and minimap2 left-aligns a repeat insertion onto or before the tract's first
+base, so with the pack start strkit read expanded alleles as the reference (SCA7 12/60 called
+10/59; `docs/benchmark.md`). STRchive's own strkit catalogue does the same for most loci (SCA7
+`chr3:63912684-63912715`, one base before the codon-aligned tract). LongTR, straglr and TRGT add
+flanks themselves and keep the pack interval; `truth.vcf` is unchanged (its `POS` already is the
+padding base).
+
+Read names (`tll:<fp>:<hap>:<n>`) contain `:`. straglr 1.5.6 splits read names on `:`
+(`tre.py rescue_missed_clipped`) and crashes on loci with clipped reads; `tools/bench.py` hands
+straglr a copy of the BAM with `:` replaced by `_`. Read names are unchanged.
 
 Limits (`ponytail`):
 - Intervals are the pack's `builds.<b>` interval, the region tralala varies. STRchive's own

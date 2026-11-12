@@ -277,12 +277,14 @@ Findings (tralala or its interfaces):
    0-based 63912685). With tralala's `strkit.bed`,
    strkit counts those reads as the 10-unit reference and calls 10/59; with the start moved 1 bp left
    it calls 12/59. LongTR and straglr add flanks themselves and are unaffected. The interval follows
-   STRchive, so this is a catalogue/caller interaction; a strkit catalogue that includes the padding
-   base (or a few flank bases) would fix it.
+   STRchive, so this is a catalogue/caller interaction. **Fixed:** `strkit.bed` now starts at the
+   padding base (start − 1), as STRchive's own strkit catalogue does for most loci; the
+   "BED start − 1" rows above are what that catalogue gives. Other catalogues and `truth.vcf`
+   are unchanged (docs/outputs.md).
 3. **straglr cannot parse tralala read names.** straglr 1.5.6 splits read names on `:`
    (`tre.py rescue_missed_clipped`), so `tll:<fp>:<hap>:<n>` crashes it on loci with clipped reads
    (FRA12A, FRA2A, FRAXE, C9orf72, FMR1). `bench.py` hands straglr a copy with `_` instead. Upstream
-   bug, but read names without `:` would avoid it.
+   bug; tralala keeps its read names (documented in docs/outputs.md).
 
 Caller limits (no tralala bug): straglr merges alleles closer than `--min_cluster_d` (10 bp) and
 reports one allele, and on mixed-motif loci it measures only the primary-motif run (0 on HD_HTT,
