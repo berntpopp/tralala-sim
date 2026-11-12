@@ -6,7 +6,7 @@ abstract: >-
   A config-driven, truth-tracked diploid tandem-repeat haplotype and read
   simulator. It generalises MucOneUp from the MUC1 VNTR to any tandem-repeat
   locus described by a data-only locus pack.
-version: 0.2.0
+version: 0.3.0
 date-released: "2026-11-12"
 repository-code: "https://github.com/berntpopp/tralala-sim"
 license: MIT
