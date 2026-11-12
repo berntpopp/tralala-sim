@@ -25,8 +25,18 @@ asserts that `muc_one_up` was imported from `--muconeup`. It also prints MucOneU
 madritsch2025_r10 slopes (ln(n_long/n_short) per 60 bp at 10⁶ reads): −0.05975, −0.05600 and
 −0.05203 for 2000–3000, 2700–4700 and 4000–6000 bp.
 
-Limits: G8 compares units only (no flanks, no variants); G9 covers two alleles (MucOneUp's
-model is two-allele only) and skips exact .5 ties, where Python rounds half to even.
+Limits: G8 compares units only (no flanks, no variants); G9 matches MucOneUp on two alleles only
+(MucOneUp's model is two-allele only; `g9_pcr_split_many_alleles` checks 3–6 alleles for sum,
+determinism and monotonicity instead).
+
+**Known difference (kept, #36): exact .5 ties.** tralala splits by largest remainder with ties to
+the lower index; MucOneUp uses Python `round`, which goes half to even. With equal weights and an
+odd total (`no_bias`, 101 reads) tralala gives 51/50 in either allele order, MucOneUp 50/51. G9
+asserts tralala's rule on those rows. Every other row matches exactly.
+
+Primer search matches MucOneUp: the forward primer and the reverse-complemented reverse primer
+must each match exactly once on the whole haplotype, and the reverse site must lie downstream
+(tralala also rejects a reverse site overlapping the forward primer, which MucOneUp allows).
 
 ## G13 (PBSIM3 passthrough): passes in `make test-external`
 

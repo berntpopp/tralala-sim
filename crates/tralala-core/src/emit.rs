@@ -2,7 +2,8 @@
 //! catalogues for ExpansionHunter, TRGT, `LongTR`, `straglr` and `strkit`. Formats follow
 //! `.planning/research/02-locus-sources.md` §3; column layouts mirror STRchive's catalogues.
 //!
-//! ponytail: every record uses the pack interval `[start0, end)` (the region tralala varies),
+//! ponytail: every record uses the pack interval `[start0, end)` (the region tralala varies; strkit
+//! from the padding base),
 //! not STRchive's own interval, which differs by a few bp for some loci; join on the STRchive id.
 //! upgrade: a structured STRchive interval per build, then pad REF/ALT out to it.
 //!
@@ -623,7 +624,13 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
         let _ = writeln!(trgt, "{c}\t{s}\t{e}\tID={id};MOTIFS={all};STRUC=<TR>");
         let _ = writeln!(longtr, "{c}\t{}\t{e}\t{all}\t{id}", s + 1);
         let _ = writeln!(straglr, "{c}\t{s}\t{e}\t{}\t{id}\t{id}", m[0]);
-        let _ = writeln!(strkit, "{c}\t{s}\t{e}\tID={id};MOTIF={}", m[0]);
+        // strkit counts only what lies inside the BED interval, and minimap2 left-aligns an
+        // insertion onto or before the tract's first base; starting at the VCF padding base
+        // (as STRchive's own strkit.bed does for most loci) keeps it in. The others add flanks.
+        let pad = s
+            .checked_sub(1)
+            .ok_or_else(|| bad(l.pack, "no padding base at 0".into()))?;
+        let _ = writeln!(strkit, "{c}\t{pad}\t{e}\tID={id};MOTIF={}", m[0]);
         eh.push(match eh_regions(l)? {
             Some((structure, regions)) => json!({
                 "LocusId": id, "LocusStructure": structure,

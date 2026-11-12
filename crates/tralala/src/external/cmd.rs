@@ -62,12 +62,17 @@ impl Cmd<'_> {
     }
 
     /// Run one command in `out_dir`; its output goes to `{log}.stdout.log` / `{log}.stderr.log`.
+    /// `TMPDIR` is `out_dir/tralala.tmp`, so concurrent jobs never share scratch files (ccs
+    /// names its temporary BAMs after the input, identical across jobs).
     pub(crate) fn run(&self, argv: &[String], out_dir: &Path, log: &str) -> Result<(), String> {
         let io = |e: std::io::Error| format!("{}: {e}", argv[0]);
         let stderr_path = out_dir.join(format!("{log}.stderr.log"));
+        let tmp = out_dir.join("tralala.tmp");
+        std::fs::create_dir_all(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?;
         let mut child = Command::new(&argv[0])
             .args(&argv[1..])
             .current_dir(out_dir)
+            .env("TMPDIR", &tmp)
             .stdin(Stdio::null())
             .stdout(File::create(out_dir.join(format!("{log}.stdout.log"))).map_err(io)?)
             .stderr(File::create(&stderr_path).map_err(io)?)

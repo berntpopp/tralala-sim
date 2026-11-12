@@ -101,7 +101,8 @@ fn vcf_record_and_catalogs() {
     );
     assert_eq!(cats["longtr.bed"], "c\t11\t16\tTTG,CTG\tT_G\n");
     assert_eq!(cats["straglr.bed"], "c\t10\t16\tTTG\tT_G\tT_G\n");
-    assert_eq!(cats["strkit.bed"], "c\t10\t16\tID=T_G;MOTIF=TTG\n");
+    // strkit starts at the padding base (9), so a left-aligned insertion stays inside.
+    assert_eq!(cats["strkit.bed"], "c\t9\t16\tID=T_G;MOTIF=TTG\n");
     let eh: serde_json::Value = serde_json::from_str(&cats["expansionhunter.json"]).expect("json");
     assert_eq!(
         eh,
