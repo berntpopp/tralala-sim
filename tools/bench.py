@@ -163,10 +163,10 @@ def run_caller(a, bam, d, prefix):
     if a.caller != "expansionhunter" and not bed.read_text().strip():
         return {}  # every locus skipped (patched build): strkit divides by zero on an empty catalogue
     # straglr 1.5.6 splits read names on ":" (rescue_missed_clipped); tralala's have three. TRGT drops every read
-    # without an `rq` tag (even with --min-read-quality 0); tralala's HiFi BAMs come from ccs FASTQ and have none.
-    # ponytail: rq = 0.99, the pbccs --min-rq every read passed; upgrade: carry ccs rq through the adapter.
+    # without an `rq` tag (even with --min-read-quality 0). tralala's HiFi BAMs carry ccs's rq (pbsim3_hifi +
+    # minimap2_hifi -y); BAMs from before that get rq = 0.99, the pbccs --min-rq every read passed.
     fix = {"straglr": lambda ln: ln.partition("\t")[0].replace(":", "_") + "\t" + ln.partition("\t")[2],
-           "trgt": lambda ln: ln.rstrip("\n") + "\trq:f:0.99\n"}.get(a.caller)
+           "trgt": lambda ln: ln if "\trq:f:" in ln else ln.rstrip("\n") + "\trq:f:0.99\n"}.get(a.caller)
     if fix:
         sam = subprocess.run(["samtools", "view", "-h", str(bam)], capture_output=True, text=True, check=True).stdout
         sam = [ln if ln[0] == "@" else fix(ln) for ln in sam.splitlines(keepends=True)]

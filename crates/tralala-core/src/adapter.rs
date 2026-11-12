@@ -44,6 +44,9 @@ pub struct FastqRecord {
     pub name: String,
     pub seq: Vec<u8>,
     pub qual: Vec<u8>,
+    /// SAM tags from the header comment, tab-joined (e.g. ccs `rq:f:0.998`), empty if none;
+    /// written back after the name, so `minimap2 -y` copies them into the alignment.
+    pub tags: String,
 }
 
 /// Simulator output for one haplotype. `origins[i]` belongs to `r1[i]` (and `r2[i]`).

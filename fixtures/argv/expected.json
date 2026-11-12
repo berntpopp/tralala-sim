@@ -145,13 +145,22 @@
       [
         "ccs",
         "/w/hap1/sim_0001.bam",
-        "/w/hap1/sim.hifi.fastq",
+        "/w/hap1/sim.hifi.bam",
         "--min-passes",
         "3",
         "--min-rq",
         "0.99",
         "-j",
         "2"
+      ],
+      [
+        "samtools",
+        "fastq",
+        "-T",
+        "rq",
+        "-0",
+        "/w/hap1/sim.hifi.fastq",
+        "/w/hap1/sim.hifi.bam"
       ]
     ],
     "reads": [

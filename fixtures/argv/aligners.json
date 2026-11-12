@@ -144,6 +144,7 @@
       "args": [
         "minimap2",
         "-a",
+        "-y",
         "-x",
         "map-hifi",
         "-t",
@@ -181,6 +182,7 @@
       "args": [
         "minimap2",
         "-a",
+        "-y",
         "-x",
         "map-hifi",
         "-t",

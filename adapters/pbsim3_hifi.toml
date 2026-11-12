@@ -4,7 +4,11 @@
 # the HiFi template coverage before ccs filtering.
 # PBSIM3 pipes multi-pass SAM through `samtools view -b -o <bam> -` itself, so it writes
 # {prefix}_0001.bam directly and needs samtools on PATH; without it it dies with SIGPIPE
-# ("samtools: not found"), a hard error here. ccs reads that BAM and writes plain FASTQ.
+# ("samtools: not found"), a hard error here. ccs reads that BAM and writes a HiFi BAM;
+# `samtools fastq -T rq` turns it into FASTQ with the read quality as a SAM-tag comment
+# (`@S1/<zmw>/ccs<TAB>rq:f:0.998`), which tralala keeps and minimap2_hifi (-y) copies into the
+# alignment: TRGT and other PacBio tools drop HiFi reads without `rq`. ccs's own FASTQ writes
+# `np=10 rq=0.998`, not a SAM tag, so it would be lost.
 # Defaults follow MucOneUp (accuracy 0.85, ccs --min-passes 3 --min-rq 0.99) except pass_num:
 # MucOneUp's 3 passes at 0.85 gave 0 of 21 ZMWs at rq >= 0.99 (5 passes: 6 of 24; 10: 18 of 18).
 # ponytail: ccs drops ZMWs below --min-rq, so delivered coverage is under {coverage} by that
@@ -24,8 +28,9 @@ args = ["--strategy", "wgs", "--method", "errhmm", "--errhmm", "{param.model}",
         "--accuracy-mean", "{param.accuracy_mean}", "--seed", "{seed}", "--prefix", "{prefix}"]
 # ccs writes scratch BAMs named after its input to $TMPDIR; tralala sets TMPDIR per job, so
 # concurrent haplotype jobs do not collide.
-post = [["ccs", "{prefix}_0001.bam", "{prefix}.hifi.fastq", "--min-passes", "{param.min_passes}",
-         "--min-rq", "{param.min_rq}", "-j", "{threads}"]]
+post = [["ccs", "{prefix}_0001.bam", "{prefix}.hifi.bam", "--min-passes", "{param.min_passes}",
+         "--min-rq", "{param.min_rq}", "-j", "{threads}"],
+        ["samtools", "fastq", "-T", "rq", "-0", "{prefix}.hifi.fastq", "{prefix}.hifi.bam"]]
 quantity    = ["coverage"]
 read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean template length
 # model: PBSIM3's own ERRHMM-SEQUEL.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
@@ -44,7 +49,7 @@ determinism = "exact"
 thread_sensitive = false
 
 [outputs]
-reads  = ["{prefix}.hifi.fastq"]   # ccs names: S1/<zmw>/ccs, header carries np= and rq=
+reads  = ["{prefix}.hifi.fastq"]   # ccs names: S1/<zmw>/ccs, header comment rq:f:<rq>
 format = "fastq"
 truth  = "{prefix}_0001.maf.gz"    # one block per subread S1/<zmw>/<pass>
 
