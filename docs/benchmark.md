@@ -16,6 +16,11 @@ python3 -I tools/bench.py summary */calls.tsv
 
 # SLURM: one array task per pack (tralala, ExpansionHunter, bwa, samtools on PATH)
 BENCH_SBATCH="-p short" scripts/bench-slurm.sh WORK hg38.fa hg38 packs/*/pack.json
+
+# long reads: PBSIM3 HiFi + ONT, minimap2 (adapters copy with the PBSIM3 model paths set)
+python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --reads long --threads 1 --out d/run.toml
+tralala simulate d/run.toml --adapters my-adapters
+python3 -I tools/bench.py call d/out --caller longtr --reference hg38.fa --tsv d/calls.longtr.tsv   # or straglr, strkit
 ```
 
 `config` writes an XX sample with copy 1 sampled from the pack and copy 2 swept over the pack's
@@ -180,5 +185,109 @@ per-run EH regions for multi-state chains.
 regions, CCD_RUNX2 `(CAR)*GAG(GCD)*`, REGION_ARX `(BGC)*<gap>(BGC)*`, DM2_CNBP
 `(CAGG)*(CAGA)*(CA)*` (see [outputs.md](outputs.md)).
 
-Not covered: hg19/T2T, ReSeq2 error profiles, long-read callers (LongTR, straglr, strkit need
-PBSIM3 + minimap2 BAMs), and the seven packs without length bands.
+
+## Run at 4d8f3a0: hg38 rerun, hg19, T2T (ExpansionHunter) and hg38 long reads
+
+Built on a compute node (`srun -p short`, tralala 0.2.0 at 4d8f3a0); same packs, seeds and
+settings as above. Outputs in `tralala-bench/{hg38,hg19,t2t}-4d8f3a0/` and `tralala-bench/hg38-lr/`.
+References: hg19 is the UCSC `hg19.fa` with its bwa 0.7.17 index from BIH CUBI static data
+(`<CLUSTER_PATH>`), T2T is UCSC `hs1.fa.gz`
+(T2T-CHM13v2.0, `chr*` names), indexed with `samtools faidx` and `bwa index` in a SLURM job.
+Every `truth.vcf` `REF` (62 loci per build, including the reversed ALS_NIPA1 on hg19 and the
+patched DBQD2_XYLT1) equals the build's FASTA (pysam fetch).
+
+### ExpansionHunter per build
+
+`Longer allele` groups locus rows by the longer truth allele; per-segment rows (`<locus>_<segment>`,
+now emitted for most packs) are counted on their own. DBQD2_XYLT1 (patched, no catalogue entry)
+is a no-call on hg19 and hg38.
+
+| Longer allele | hg38 | hg19 | T2T |
+|---|---|---|---|
+| ≤ 100 bp | 74/75 | 74/75 | 74/75 |
+| 101–140 bp | 32/34 | 32/34 | 32/34 |
+| 141–1000 bp | 5/96 | 5/96 | 5/90 |
+| > 1000 bp | 0/22 | 0/22 | 0/22 |
+| per-segment rows | 165/191 | 165/191 | 174/203 |
+| all (exact) | 276/418 | 276/418 | 285/424 |
+| all (every allele within max(1 unit, 2 %)) | 289/418 | 289/418 | 299/424 |
+
+T2T differs only at DBQD2_XYLT1, which is patched on hg19/hg38 but not on T2T: there it gets
+per-segment regions (`internal` 6/6, `body` 3/6, misses are alleles of 109–220 units).
+
+The three builds agree locus by locus (the same alleles, simulated against each build's flanks):
+every miss is an allele longer than ~140 bp (EH's read-length limit, as before), except RCPS_EIF4A3
+(20 bp VNTR units, 5/5 called 5/6 on all three builds). No coordinate, reversed-build (ALS_NIPA1 on
+hg19, 4/4) or patched-locus error on hg19 or T2T.
+
+4d8f3a0's per-segment IUPAC regions, measured on hg38 (before = the 8009c1c rerun):
+
+| Locus | Before | After (segment rows exact) |
+|---|---|---|
+| CCD_RUNX2 | 0/6 | polyA 6/6, polyQ 6/6 |
+| DM2_CNBP | 0/10 | cctg 5/10, tctg 10/10, tg 10/10 |
+| CJD_PRNP | 0/4 | body 3/4 (miss: 11 octarepeats = 264 bp, called 10) |
+| CCHS_PHOX2B, EIEE1_ARX, HFG_HOXA13-I/III | 5/6, 3/4, 4/5, 5/6 | all exact |
+| HD_HTT, SCA17_TBP, SCA8_ATXN8OS | 13/14, 8/12, 7/12 | unchanged |
+
+Every remaining per-segment miss (26 of 191 rows) is a tract of 45+ units, longer than a read.
+
+### Long reads (hg38): LongTR, straglr, strkit
+
+`config --reads long --threads 1`: PBSIM3 3.0.5 HiFi (10 passes + pbccs 6.4.0) and ONT (QSHMM-ONT-HQ),
+30x template coverage, `flank_bp = 2000`, minimap2 2.30 `map-hifi`/`map-ont` in region mode. Callers
+(bioconda env, not TRGT): LongTR 1.2 (`--min-mean-qual 0`), straglr 1.5.6 (`--genotype_in_size`),
+strkit 0.25.0 (pip; `--respect-ref`). SLURM array, 2 CPUs and 6 GB per pack; a pack took 2–5 min,
+MaxRSS 1.7 GB. Delivered depth is lower than 30x: reads are clipped to the ~4 kb haplotype and ccs
+drops ZMWs under rq 0.99 (SCA7: 27 HiFi and 35 ONT reads for two haplotypes).
+
+Long-read callers report allele length over the catalogue interval, so they are scored on
+`al_units` (allele bp / primary motif length), not `REPCN`. For multi-segment loci (HD_HTT,
+CCD_RUNX2, DM2_CNBP, CJD_PRNP ...) `REPCN` counts only `counted_segments` and is never matched (exact
+0 everywhere), while LongTR's calls equal `al_units` (CCD_RUNX2: truth `REPCN` 13/4, interval units
+28/37, LongTR 28/37). `±1u/2%`: every allele within max(1 unit, 2 %) of `al_units`.
+
+| Caller | Reads | ≤ 100 bp | 101–140 bp | 141–1000 bp | > 1000 bp | All (al_units) | All (±1u/2%) |
+|---|---|---|---|---|---|---|---|
+| LongTR | HiFi | 142/146 | 56/68 | 71/137 | 2/22 | 271/373 | **363/373** |
+| LongTR | ONT | 143/146 | 57/68 | 101/137 | 2/22 | 303/373 | 347/373 |
+| straglr | HiFi | 50/146 | 23/68 | 33/137 | 1/22 | 107/373 | 247/373 |
+| straglr | ONT | 34/146 | 20/68 | 35/137 | 1/22 | 90/373 | 227/373 |
+| strkit | HiFi | 109/145 | 15/68 | 25/132 | 0/22 | 149/367 | 249/367 |
+| strkit | ONT | 92/145 | 16/68 | 21/132 | 0/22 | 129/367 | 246/367 |
+| strkit, BED start − 1 | HiFi | 129/145 | 22/68 | 29/132 | 0/22 | 180/367 | 313/367 |
+| strkit, BED start − 1 | ONT | 113/145 | 27/68 | 22/132 | 0/22 | 162/367 | 301/367 |
+
+LongTR recovers short alleles almost exactly and every long one within 2 %; the haplotype
+lengths in `haplotypes.fa` equal 2 × flank + truth `AL` (checked on GDPAG_GLS 4080 bp, FRA2A_AFF3,
+SCA10_ATXN10 8000 bp), so the truth is consistent with the sequence the reads come from. Above 140 bp
+all callers mostly underestimate (LongTR HiFi: 58 under, 16 over; strkit: 105 under, 7 over), more on
+HiFi than ONT: a read-error bias of the simulated reads (deletion-heavy PBSIM3 models, ccs), not of
+the truth.
+
+Findings (tralala or its interfaces):
+1. **ccs temp-file collision with `threads > 1`.** With `[run] threads = 4`, the two `pbsim3_hifi`
+   haplotype jobs of a locus run at once; both ccs processes use prefix `sim`, so they write
+   `$TMPDIR/thread.0_0.sim.hifi.bam` and one fails (`BAM merge: Cannot open file
+   .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. Fix: a per-job `TMPDIR` (the
+   job directory) for `post` commands, or a unique ccs prefix per job.
+2. **strkit misses insertions at the catalogue start.** minimap2 left-aligns a CAG insertion onto
+   or before the padding base, outside the BED interval (SCA7 12/60: 5 of 6 inspected 60-unit HiFi reads
+   carry their 145–150 bp insertion just before 1-based 63912685, the padding base; the BED starts at
+   0-based 63912685). With tralala's `strkit.bed`,
+   strkit counts those reads as the 10-unit reference and calls 10/59; with the start moved 1 bp left
+   it calls 12/59. LongTR and straglr add flanks themselves and are unaffected. The interval follows
+   STRchive, so this is a catalogue/caller interaction; a strkit catalogue that includes the padding
+   base (or a few flank bases) would fix it.
+3. **straglr cannot parse tralala read names.** straglr 1.5.6 splits read names on `:`
+   (`tre.py rescue_missed_clipped`), so `tll:<fp>:<hap>:<n>` crashes it on loci with clipped reads
+   (FRA12A, FRA2A, FRAXE, C9orf72, FMR1). `bench.py` hands straglr a copy with `_` instead. Upstream
+   bug, but read names without `:` would avoid it.
+
+Caller limits (no tralala bug): straglr merges alleles closer than `--min_cluster_d` (10 bp) and
+reports one allele, and on mixed-motif loci it measures only the primary-motif run (0 on HD_HTT,
+CCD_RUNX2, DM2_CNBP). strkit crashes (`ZeroDivisionError`) when no locus has reads (SCA8_ATXN8OS
+sweep-0005 HiFi; the empty DBQD2 catalogue is skipped by `bench.py`).
+
+Not covered: ReSeq2 error profiles, long reads on hg19/T2T, genome-mode minimap2, and the seven
+packs without length bands.
