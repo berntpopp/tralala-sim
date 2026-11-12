@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark harness: genotype tralala BAMs with ExpansionHunter and compare the calls to truth.vcf.
+"""Benchmark harness: genotype tralala BAMs with a repeat caller and compare the calls to truth.vcf.
 
     python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --out d/run.toml
     tralala simulate d/run.toml --adapters adapters
@@ -15,10 +15,14 @@ compared as unphased multisets: `exact` = sorted truth REPCN == sorted EH REPCN,
 |truth - call| over the sorted alleles. `al_units` is each allele's length in bp / primary motif length:
 what a pure `(motif)*` over the whole interval holds (tralala's EH structure when it cannot tile per segment).
 Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) are compared to truth.json segment units.
+`call --caller longtr|straglr|strkit` runs a long-read caller instead (`config --reads long`: PBSIM3 HiFi
+and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers report allele lengths, turned
+into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC) and compared the same way;
+`al_units` is the matching truth.
 `summary` aggregates rows per locus: runs, exact-match rate, mean abs_err.
-ponytail: ExpansionHunter only (short reads); upgrade: LongTR/straglr/strkit on pbsim3 + minimap2 BAMs.
 """
 import argparse
+import gzip
 import json
 import os
 import subprocess
@@ -55,12 +59,18 @@ flank_bp = {flank}
 [[library]]
 kind     = "wgs"
 coverage = {coverage}
-adapters = ["native_basic"]
-align    = {{ native_basic = "bwa_mem" }}
+{library}
 
 [sweep]
 "locus.0.haplotype.1.lengths.{seg}" = [{values}]
 """
+
+
+# `config --reads`: short = native_basic paired 150 bp + bwa_mem; long = PBSIM3 HiFi and ONT + minimap2
+# (one BAM each). The PBSIM3 adapters need their model paths set (`--adapters` copy, docs/adapters.md).
+LIBRARY = {"short": 'adapters = ["native_basic"]\nalign    = { native_basic = "bwa_mem" }',
+           "long": 'adapters = ["pbsim3_hifi", "pbsim3_ont"]\n'
+                   'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }'}
 
 
 def sweep_values(pack):
@@ -92,7 +102,8 @@ def config(a):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(RUN.format(seed=a.seed, out=Path(a.out_dir or out.parent / "out").resolve(), threads=a.threads,
                               build=a.build, fasta=os.path.abspath(a.fasta), align=a.align,
-                              pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage, seg=seg,
+                              pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage,
+                              library=LIBRARY[a.reads], seg=seg,
                               values=", ".join(map(str, vals))))
     print(f"{out}: {pack['id']} {seg} = {vals}")
 
@@ -109,6 +120,73 @@ def records(vcf):
         if key:  # flank SNP records have none
             out[key] = (f[0], f[1], info, dict(zip(f[8].split(":"), f[9].split(":"))))
     return out
+
+
+def lr_records(text, caller, motifs=None):
+    """A long-read caller's VCF text -> {locus id: (chrom, pos, {}, {"REPCN": "a/b"})}, units of the catalogue motif
+    per GT allele; no genotype -> REPCN ".". `motifs`: id -> catalogue motif (LongTR: the first of its list; LongTR
+    writes PERIOD=-1 for a motif list). LongTR: (END - START + 1 + GB) / motif length; straglr: RB (bp, ALT order;
+    the ref allele is END - POS) / motif length, id in INFO LOCUS; strkit: MC (copies per GT allele)."""
+    out = {}
+    for line in text.splitlines():
+        if line.startswith("#"):
+            continue
+        f = line.split("\t")
+        info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
+        fmt = dict(zip(f[8].split(":"), f[9].split(":")))
+        gt = [g for g in fmt.get("GT", ".").replace("|", "/").split("/") if g != "."]
+        if caller == "longtr":
+            key, n = f[2], int(info["END"]) - int(info["START"]) + 1
+            m = len(motifs[key].split(",")[0])
+            units = [(n + int(b)) / m for b in fmt.get("GB", ".").split("|") if b != "."]
+        elif caller == "straglr":
+            key, rb = info["LOCUS"], [int(x) for x in info.get("RB", "").split(",") if x]
+            sizes = [int(info["END"]) - int(f[1])] + rb
+            # straglr writes one GT allele when all reads fall in one cluster (seen: `0` for a 2-copy locus)
+            # ponytail: a lone allele is taken as homozygous, right for the XX bench sample only; upgrade: ploidy per chrom.
+            units = [sizes[int(g)] / len(motifs[key]) for g in (gt * 2 if len(gt) == 1 else gt)]
+        else:
+            key, units = f[2], [int(x) for x in fmt.get("MC", ".").split(",") if x != "."]
+        cn = "/".join(str(round(u)) for u in units) if gt and units else "."
+        out[key] = (f[0], f[1], {}, {"REPCN": cn})
+    return out
+
+
+def run_caller(a, bam, d, prefix):
+    """Run a.caller on one BAM with the run's catalogue -> parsed calls (records shape)."""
+    cat = d / "catalogs"
+    bed = cat / f"{a.caller}.bed"
+    if a.caller != "expansionhunter" and not bed.read_text().strip():
+        return {}  # every locus skipped (patched build): strkit divides by zero on an empty catalogue
+    if a.caller == "straglr":  # straglr 1.5.6 splits read names on ":" (rescue_missed_clipped); tralala's have three
+        sam = subprocess.run(["samtools", "view", "-h", str(bam)], capture_output=True, text=True, check=True).stdout
+        sam = [ln if ln[0] == "@" else ln.partition("\t")[0].replace(":", "_") + "\t" + ln.partition("\t")[2]
+               for ln in sam.splitlines(keepends=True)]
+        bam = f"{prefix}.straglr.bam"
+        subprocess.run(["samtools", "view", "-b", "-o", bam, "-"], input="".join(sam), text=True, check=True)
+        subprocess.run(["samtools", "index", bam], check=True)
+    argv, out = {
+        "expansionhunter": ([a.expansionhunter, "--reads", bam, "--reference", a.reference,
+                             "--variant-catalog", cat / "expansionhunter.json", "--output-prefix", prefix,
+                             "--sex", a.sex, "--threads", a.threads], f"{prefix}.vcf"),
+        # --min-mean-qual 0: PBSIM3 ONT qualities sit under LongTR's default 30 (half the reads dropped).
+        "longtr": ([a.longtr, "--bams", bam, "--fasta", a.reference, "--regions", cat / "longtr.bed",
+                    "--tr-vcf", f"{prefix}.longtr.vcf.gz", "--lib-from-samp", "--min-mean-qual", 0],
+                   f"{prefix}.longtr.vcf.gz"),
+        "straglr": ([a.straglr, bam, a.reference, f"{prefix}.straglr", "--loci", cat / "straglr.bed",
+                     "--genotype_in_size", "--sex", a.sex[0], "--nprocs", a.threads], f"{prefix}.straglr.vcf"),
+        "strkit": ([a.strkit, "call", bam, "--ref", a.reference, "--loci", cat / "strkit.bed", "--respect-ref",
+                    "--sex-chr", "XX" if a.sex == "female" else "XY", "--seed", 1, "--processes", a.threads,
+                    "--no-tsv", "--vcf", f"{prefix}.strkit.vcf"], f"{prefix}.strkit.vcf"),
+    }[a.caller]
+    r = subprocess.run([str(x) for x in argv], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"bench: {a.caller} failed on {bam}:\n{r.stderr.strip()[-1000:]}")
+    if a.caller == "expansionhunter":
+        return records(out)
+    text = gzip.open(out, "rt").read() if out.endswith(".gz") else Path(out).read_text()
+    motifs = {ln.split("\t")[4]: ln.split("\t")[3] for ln in bed.read_text().splitlines()} if a.caller != "strkit" else None
+    return lr_records(text, a.caller, motifs)
 
 
 def counts(text):
@@ -190,13 +268,7 @@ def call(a):
         for bam in bams:
             prefix = d / "bench" / bam.stem
             prefix.parent.mkdir(exist_ok=True)
-            r = subprocess.run([a.expansionhunter, "--reads", str(bam), "--reference", a.reference,
-                                "--variant-catalog", str(d / "catalogs" / "expansionhunter.json"),
-                                "--output-prefix", str(prefix), "--sex", a.sex, "--threads", str(a.threads)],
-                               capture_output=True, text=True)
-            if r.returncode:
-                sys.exit(f"bench: ExpansionHunter failed on {bam}:\n{r.stderr.strip()[-1000:]}")
-            for row in compare(truth, records(f"{prefix}.vcf"), segments):
+            for row in compare(truth, run_caller(a, bam, d, prefix), segments):
                 rows.append({"run": str(d), "bam": bam.name, **row})
     text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
@@ -229,14 +301,19 @@ def main():
     c.add_argument("--out-dir", help="the run's out_dir (default: out/ next to the config)")
     c.add_argument("--align", choices=["region", "genome"], default="region")
     c.add_argument("--coverage", type=float, default=30.0)
+    c.add_argument("--reads", choices=sorted(LIBRARY), default="short")
     c.add_argument("--flank", type=int, default=2000)
     c.add_argument("--seed", type=int, default=1)
     c.add_argument("--threads", type=int, default=4)
-    k = sub.add_parser("call", help="run ExpansionHunter on run/sweep dirs and compare with truth.vcf")
+    k = sub.add_parser("call", help="run a caller on run/sweep dirs and compare with truth.vcf")
     k.add_argument("runs", nargs="+")
     k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
     k.add_argument("--tsv", help="output TSV (default stdout)")
+    k.add_argument("--caller", default="expansionhunter", choices=["expansionhunter", "longtr", "straglr", "strkit"])
     k.add_argument("--expansionhunter", default="ExpansionHunter")
+    k.add_argument("--longtr", default="LongTR")
+    k.add_argument("--straglr", default="straglr.py")
+    k.add_argument("--strkit", default="strkit")
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--threads", type=int, default=4)
     s = sub.add_parser("summary", help="per-locus exact-match rate and mean abs error over call TSVs")
