@@ -334,7 +334,8 @@ fn origin_problems(o: &OriginSpec, outputs: Option<&OutputSpec>, p: &mut Vec<Str
         // maf_zmw: PacBio consensus reads (`movie/zmw/ccs`) take the span their ZMW's subreads
         // (`movie/zmw/<pass>`) share in the MAF.
         // sam: a plain-text truth SAM (Mason, ART), read through gzip when `.gz`.
-        "haplotype_only" | "maf" | "maf_zmw" | "sam" => {}
+        // nanosim: positions from NanoSim genome-mode read names (`nanosim_origin`).
+        "haplotype_only" | "maf" | "maf_zmw" | "sam" | "nanosim" => {}
         "name_regex" => match o.regex.as_deref().map(parse_template) {
             None => p.push("origin name_regex needs regex (a name template)".into()),
             Some(Err(e)) => p.push(e),
@@ -347,7 +348,7 @@ fn origin_problems(o: &OriginSpec, outputs: Option<&OutputSpec>, p: &mut Vec<Str
         },
         // ponytail: no BAM truth (needs a BGZF/BAM reader); upgrade: noodles behind an ADR.
         k => p.push(format!(
-            "origin.kind {k:?} unsupported (name_regex, maf, maf_zmw, sam, haplotype_only)"
+            "origin.kind {k:?} unsupported (name_regex, maf, maf_zmw, sam, nanosim, haplotype_only)"
         )),
     }
 }
@@ -467,6 +468,50 @@ impl OriginSpec {
             return Err(format!("read name {name:?}: start {start} > end {end}"));
         }
         Ok(Some((start, end, strand)))
+    }
+}
+
+/// Origin of a NanoSim genome-mode read from its name
+/// `{ref}_{pos}_{aligned|perfect|unaligned}_{idx}_{F|R}_{head}_{middle}_{tail}` (`simulator.py`
+/// `simulation_aligned_genome`, `simulation_unaligned`). Parsed right to left from the fixed
+/// suffix, so `{ref}` may hold `_`. `pos` is 0-based on the forward strand and `middle` is the
+/// reference span (`middle_ref`, the bases cut from the reference), not the read length, so the
+/// template is `[pos, pos + middle)`, clamped to `hap_len`. `R` reads are reverse-complemented.
+/// Unaligned reads give `Ok(None)`: their position is not where their bases came from.
+pub fn nanosim_origin(name: &str, hap_len: u64) -> Result<Option<(u64, u64, char)>, String> {
+    let bad = |why: &str| format!("NanoSim read name {name:?}: {why}");
+    if name.contains("_chimeric_") {
+        // `;`-joined segments with several origins (`--chimeric`, not in the shipped adapter).
+        return Err(bad("chimeric reads are unsupported"));
+    }
+    let f: Vec<&str> = name.rsplitn(8, '_').collect();
+    let [_tail, middle, _head, strand, _idx, kind, pos, _reference] = f[..] else {
+        return Err(bad(
+            "expected {ref}_{pos}_{kind}_{idx}_{F|R}_{head}_{middle}_{tail}",
+        ));
+    };
+    let strand = match strand {
+        "F" => '+',
+        "R" => '-',
+        _ => return Err(bad("strand is not F or R")),
+    };
+    let num = |v: &str| {
+        v.parse::<u64>()
+            .map_err(|_| bad(&format!("{v:?} is not a number")))
+    };
+    match kind {
+        "unaligned" => Ok(None),
+        "aligned" | "perfect" => {
+            let start = num(pos)?;
+            if start >= hap_len {
+                return Err(bad(&format!(
+                    "position {start} is past the haplotype ({hap_len} bp)"
+                )));
+            }
+            let end = start.saturating_add(num(middle)?).min(hap_len);
+            Ok(Some((start, end, strand)))
+        }
+        k => Err(bad(&format!("unknown read kind {k:?}"))),
     }
 }
 

@@ -7,8 +7,10 @@
 //! upgrade: a structured STRchive interval per build, then pad REF/ALT out to it.
 //!
 //! ponytail: a region pack (several tracts with `reference` segments between them) is one record
-//! and one catalogue entry over its whole interval, with REPCN summed over the tracts.
-//! upgrade: one record per repeat segment, cut at the reference segments' coordinates.
+//! and one catalogue entry over its whole interval, with REPCN summed over the tracts; only the EH
+//! catalogue splits it into per-segment regions when `eh_regions` can (one `VariantId` per repeat
+//! segment, `<LocusId>_<segment id>`, joined to `truth.json` `segments[].units`).
+//! upgrade: one VCF record per repeat segment, cut at the reference segments' coordinates.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -84,8 +86,9 @@ fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
 /// single-motif catalogues): the top start state of the first repeat segment of the first
 /// `pathogenic`-labelled allele class, else of the base segments.
 ///
-/// ponytail: one primary motif; EH gets `(motif)*` over the whole interval, which is exact for
-/// pure STRs only. upgrade: per-segment EH regions from a parsed reference allele.
+/// ponytail: one primary motif; EH gets `(motif)*` over the whole interval (exact for pure STRs
+/// only) unless `eh_regions` tiles the reference. upgrade: per-run regions for multi-motif
+/// chains from a parsed reference allele.
 pub fn motifs(pack: &Pack, build: &str) -> crate::Result<Vec<String>> {
     let pathogenic = pack
         .allele_classes
@@ -357,6 +360,117 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     )))
 }
 
+/// The motif of a single-state repeat chain.
+fn one_motif(s: &Segment) -> Option<&str> {
+    match chain_symbols(s)[..] {
+        [m] => Some(m),
+        _ => None,
+    }
+}
+
+/// Base segments in reference order as `(repeat segment id, motif or literal)`, or `None` when a
+/// segment cannot be tiled (multi-state repeat, `choice`, empty `fixed` placeholder).
+#[expect(clippy::type_complexity, reason = "private (id, bytes) parts")]
+fn eh_parts<'a>(
+    l: &LocusTruth<'a>,
+    start0: u64,
+    body: &[u8],
+) -> crate::Result<Option<Vec<(Option<&'a str>, Vec<u8>)>>> {
+    let p = l.pack;
+    let b = p
+        .builds
+        .get(l.build)
+        .ok_or_else(|| bad(p, format!("no build {:?}", l.build)))?;
+    let flip = (p.unit_orientation == Orientation::Gene && p.identity.strand == Strand::Minus)
+        != b.reverse;
+    let mut parts = Vec::new();
+    for s in &p.segments {
+        parts.push(match s {
+            Segment::Repeat { id, .. } => match one_motif(s) {
+                Some(m) => (Some(id.as_str()), oriented(p, l.build, m)?.into_bytes()),
+                None => return Ok(None),
+            },
+            Segment::Fixed { sequence, .. } if !sequence.is_empty() => {
+                let seq = sequence.to_ascii_uppercase().into_bytes();
+                (None, if flip { revcomp(&seq)? } else { seq })
+            }
+            Segment::Reference { builds, .. } => {
+                let off = |x: u64| usize::try_from(x.checked_sub(start0)?).ok();
+                let cut = builds
+                    .get(l.build)
+                    .and_then(|sp| body.get(off(sp.start0)?..off(sp.end)?));
+                let why = || bad(p, format!("segment {}: no span in the interval", s.id()));
+                (None, cut.ok_or_else(why)?.to_vec())
+            }
+            Segment::Fixed { .. } | Segment::Choice { .. } => return Ok(None),
+        });
+    }
+    if flip {
+        parts.reverse();
+    }
+    Ok(Some(parts))
+}
+
+/// Per-segment ExpansionHunter regions: the reference body tiled left to right into the pack's
+/// base segments (reference orientation): `(structure, [(segment id, start0, end)])`. `None` (one
+/// `(primary)*` entry instead) unless the pack has two or more repeat segments, every repeat
+/// segment (also in allele classes) has one motif, no segment is a `choice` or an empty `fixed`
+/// placeholder, and the reference tiles exactly with at least one unit per repeat. Literals before
+/// the first and after the last repeat are left to EH's flanks.
+///
+/// ponytail: greedy tiling (each repeat takes every whole unit it can), so a repeat followed by a
+/// literal that starts with its motif falls back to `(primary)*`; upgrade: backtracking.
+#[expect(clippy::type_complexity, reason = "private (structure, regions) pair")]
+fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a str, u64, u64)>)>> {
+    let p = l.pack;
+    let (start0, end) = interval(l)?;
+    let reps = p
+        .segments
+        .iter()
+        .filter(|s| matches!(s, Segment::Repeat { .. }));
+    if reps.count() < 2 {
+        return Ok(None);
+    }
+    if l.ref_padded.len() as u64 != end - start0 + 1 {
+        return Err(bad(
+            p,
+            "reference slice does not cover the interval plus padding base".into(),
+        ));
+    }
+    for s in p.allele_classes.iter().flat_map(|c| &c.segments) {
+        let base = p.segments.iter().find(|b| b.id() == s.id());
+        if matches!(s, Segment::Repeat { .. })
+            && (one_motif(s).is_none() || base.and_then(one_motif) != one_motif(s))
+        {
+            return Ok(None);
+        }
+    }
+    let body = l.ref_padded[1..].to_ascii_uppercase();
+    let Some(parts) = eh_parts(l, start0, &body)? else {
+        return Ok(None);
+    };
+    let (mut pos, mut text, mut pending, mut regions) =
+        (0, String::new(), String::new(), Vec::new());
+    for (id, seq) in &parts {
+        let mut n = 0;
+        while body.get(pos + n..).is_some_and(|r| r.starts_with(seq)) && (id.is_some() || n == 0) {
+            n += seq.len();
+        }
+        if n == 0 {
+            return Ok(None);
+        }
+        if let Some(id) = id {
+            let _ = write!(text, "{pending}({})*", String::from_utf8_lossy(seq));
+            pending.clear();
+            regions.push((*id, start0 + pos as u64, start0 + (pos + n) as u64));
+        } else if !regions.is_empty() {
+            pending.push_str(&String::from_utf8_lossy(seq));
+        }
+        pos += n;
+    }
+    Ok((pos == body.len()).then_some((text, regions)))
+}
+
 /// Caller catalogues, file name → content, in (contig, start) order.
 pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str, String>> {
     let (mut trgt, mut longtr, mut straglr, mut strkit, mut eh) = (
@@ -375,10 +489,18 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
         let _ = writeln!(longtr, "{c}\t{}\t{e}\t{all}\t{id}", s + 1);
         let _ = writeln!(straglr, "{c}\t{s}\t{e}\t{}\t{id}\t{id}", m[0]);
         let _ = writeln!(strkit, "{c}\t{s}\t{e}\tID={id};MOTIF={}", m[0]);
-        eh.push(json!({
-            "LocusId": id, "LocusStructure": format!("({})*", m[0]),
-            "ReferenceRegion": format!("{c}:{s}-{e}"), "VariantType": "Repeat",
-        }));
+        eh.push(match eh_regions(l)? {
+            Some((structure, regions)) => json!({
+                "LocusId": id, "LocusStructure": structure,
+                "ReferenceRegion": regions.iter().map(|r| format!("{c}:{}-{}", r.1, r.2)).collect::<Vec<_>>(),
+                "VariantId": regions.iter().map(|r| format!("{id}_{}", r.0)).collect::<Vec<_>>(),
+                "VariantType": vec!["Repeat"; regions.len()],
+            }),
+            None => json!({
+                "LocusId": id, "LocusStructure": format!("({})*", m[0]),
+                "ReferenceRegion": format!("{c}:{s}-{e}"), "VariantType": "Repeat",
+            }),
+        });
     }
     let eh = serde_json::to_string_pretty(&eh)? + "\n";
     Ok(BTreeMap::from([

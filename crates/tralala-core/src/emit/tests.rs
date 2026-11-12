@@ -219,3 +219,75 @@ fn somatic_copy_reports_median_and_meth_field() {
     let vcf = truth_vcf(&[LocusTruth { haps: &haps, ..l }], "S", &[]).expect("vcf");
     assert!(!vcf.contains("METH"), "no METH without methylation");
 }
+
+/// The EH entry of one locus whose padded reference is `body` after a padding `A`.
+fn eh_entry(p: &Pack, build: &str, body: &str) -> serde_json::Value {
+    let padded = format!("A{body}");
+    let l = LocusTruth {
+        pack: p,
+        build,
+        chrom: "chr",
+        chrom_len: 1 << 30,
+        ref_padded: padded.as_bytes(),
+        haps: &[],
+        snps: &[],
+    };
+    let cats = catalogs(&[l]).expect("catalogs");
+    let eh: serde_json::Value = serde_json::from_str(&cats["expansionhunter.json"]).expect("json");
+    eh[0].clone()
+}
+
+#[test]
+fn eh_regions_per_segment() {
+    let htt: Pack =
+        serde_json::from_str(include_str!("../../../../packs/HD_HTT/pack.json")).expect("pack");
+    let ref38 = format!("{}CAACAGCCGCCA{}", "CAG".repeat(19), "CCG".repeat(7));
+    assert_eq!(
+        eh_entry(&htt, "hg38", &ref38),
+        json!({"LocusId":"HD_HTT","LocusStructure":"(CAG)*CAACAGCCGCCA(CCG)*",
+            "ReferenceRegion":["chr:3074876-3074933","chr:3074945-3074966"],
+            "VariantId":["HD_HTT_cag","HD_HTT_ccg"],"VariantType":["Repeat","Repeat"]})
+    );
+    // A reversed build reads the other strand: segments flip, motifs and literals revcomp.
+    let mut rev = htt.clone();
+    rev.builds.get_mut("hg38").expect("b").reverse = true;
+    let rc = format!("{}TGGCGGCTGTTG{}", "CGG".repeat(7), "CTG".repeat(19));
+    let e = eh_entry(&rev, "hg38", &rc);
+    assert_eq!(e["LocusStructure"], "(CGG)*TGGCGGCTGTTG(CTG)*");
+    assert_eq!(e["VariantId"], json!(["HD_HTT_ccg", "HD_HTT_cag"]));
+    // A reference that does not tile (a CCA in the CCG run) keeps the single entry.
+    let off = format!("{}CAACAGCCGCCA{}CCA", "CAG".repeat(19), "CCG".repeat(6));
+    let single = json!({"LocusId":"HD_HTT","LocusStructure":"(CAG)*",
+        "ReferenceRegion":"chr:3074876-3074966","VariantType":"Repeat"});
+    assert_eq!(eh_entry(&htt, "hg38", &off), single);
+    // An empty placeholder segment (motif-replacement loci) keeps the single entry.
+    let mut empty = htt.clone();
+    if let Segment::Fixed { sequence, .. } = &mut empty.segments[1] {
+        sequence.clear();
+    }
+    assert_eq!(eh_entry(&empty, "hg38", &ref38), single);
+    // Leading and trailing literals are left to EH's flanks.
+    let tbp: Pack =
+        serde_json::from_str(include_str!("../../../../packs/SCA17_TBP/pack.json")).expect("pack");
+    let body = format!(
+        "CAGCAGCAGCAACAACAA{}CAACAGCAA{}CAACAG",
+        "CAG".repeat(8),
+        "CAG".repeat(19)
+    );
+    let e = eh_entry(&tbp, "hg38", &body);
+    assert_eq!(e["LocusStructure"], "(CAG)*CAACAGCAA(CAG)*");
+    assert_eq!(
+        e["ReferenceRegion"],
+        json!(["chr:170561925-170561949", "chr:170561958-170562015"])
+    );
+}
+
+#[test]
+fn eh_regions_skip_multi_state_chains() {
+    // DM2_CNBP has three repeat segments, one a multi-state chain: one (primary)* entry.
+    let dm2: Pack =
+        serde_json::from_str(include_str!("../../../../packs/DM2_CNBP/pack.json")).expect("pack");
+    let b = &dm2.builds["hg38"];
+    let body = "A".repeat(usize::try_from(b.end - b.start0).expect("len"));
+    assert!(eh_entry(&dm2, "hg38", &body)["VariantId"].is_null());
+}

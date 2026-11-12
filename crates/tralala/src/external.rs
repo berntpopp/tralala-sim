@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 
 use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, Quantity, ReadSimulator,
-    SimReads,
+    SimReads, nanosim_origin,
 };
 use tralala_core::{Error, Result};
 
@@ -209,6 +209,7 @@ impl CommandAdapter {
         &self,
         r1: &[FastqRecord],
         values: &BTreeMap<String, String>,
+        hap_len: u64,
     ) -> Result<Vec<Origin>> {
         let spec = self
             .def
@@ -220,6 +221,10 @@ impl CommandAdapter {
             "name_regex" => r1
                 .iter()
                 .map(|r| spec.name_origin(&r.name).map_err(|e| self.err(e)))
+                .collect(),
+            "nanosim" => r1
+                .iter()
+                .map(|r| nanosim_origin(&r.name, hap_len).map_err(|e| self.err(e)))
                 .collect(),
             "maf" | "maf_zmw" | "sam" => {
                 let truth = self.def.outputs.as_ref().and_then(|o| o.truth.as_deref());
@@ -350,7 +355,7 @@ impl ReadSimulator for CommandAdapter {
         if let Some(r2) = &r2 {
             self.check_mates(&r1, r2)?;
         }
-        let mut origins = self.origins(&r1, &values)?;
+        let mut origins = self.origins(&r1, &values, job.sequence.len() as u64)?;
         let determinism = self
             .def
             .seed
