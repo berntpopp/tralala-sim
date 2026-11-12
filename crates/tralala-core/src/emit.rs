@@ -92,8 +92,8 @@ fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
 /// polyQ next to it).
 ///
 /// ponytail: one primary motif; EH gets `(motif)*` over the whole interval (exact for pure STRs
-/// only) unless `eh_regions` tiles the reference. upgrade: per-run regions for multi-motif
-/// chains from a parsed reference allele.
+/// only) unless `eh_regions` tiles the reference. upgrade: per-segment records in the other
+/// catalogues.
 pub fn motifs(pack: &Pack, build: &str) -> crate::Result<Vec<String>> {
     let counted = pack
         .ranges
@@ -375,22 +375,92 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     )))
 }
 
-/// The motif of a single-state repeat chain.
-fn one_motif(s: &Segment) -> Option<&str> {
-    match chain_symbols(s)[..] {
-        [m] => Some(m),
-        _ => None,
-    }
+/// IUPAC codes indexed by base bitmask (A = 1, C = 2, G = 4, T = 8).
+const IUPAC: &[u8; 16] = b"-ACMGRSVTWYHKDBN";
+
+/// Bitmask of an IUPAC code (0 for anything else).
+fn mask(b: u8) -> u8 {
+    IUPAC
+        .iter()
+        .position(|&c| c == b)
+        .map_or(0, |i| u8::try_from(i).unwrap_or(0))
 }
 
-/// Base segments in reference order as `(repeat segment id, motif or literal)`, or `None` when a
-/// segment cannot be tiled (multi-state repeat, `choice`, `array`, empty `fixed` placeholder).
-#[expect(clippy::type_complexity, reason = "private (id, bytes) parts")]
+/// The IUPAC motif matching exactly these same-length units, e.g. GCG, GCA, GCT -> GCD.
+fn degenerate(units: &[Vec<u8>]) -> Option<Vec<u8>> {
+    let k = units.first()?.len();
+    let mut out = vec![0u8; k];
+    for u in units {
+        if u.len() != k || u.iter().any(|&b| !matches!(mask(b), 1 | 2 | 4 | 8)) {
+            return None;
+        }
+        out.iter_mut().zip(u).for_each(|(m, &b)| *m |= mask(b));
+    }
+    Some(out.into_iter().map(|m| IUPAC[usize::from(m)]).collect())
+}
+
+/// Does the IUPAC `motif` match the plain `unit`?
+fn covers(motif: &[u8], unit: &[u8]) -> bool {
+    motif.len() == unit.len()
+        && motif
+            .iter()
+            .zip(unit)
+            .all(|(&m, &u)| mask(m) & mask(u) != 0)
+}
+
+/// One tiling part: a repeat segment (`id`, its units and end units in reference orientation,
+/// empty `ends` = any unit may end it, `primary` = its top start unit) or a literal (`units` = the
+/// one sequence).
+struct Part<'a> {
+    id: Option<&'a str>,
+    units: Vec<Vec<u8>>,
+    ends: Vec<Vec<u8>>,
+    primary: Vec<u8>,
+}
+
+/// Repeat part for segment `id`: the units of the base segment and of every allele-class segment
+/// with that id. `None` if one of them is not a repeat.
+fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str) -> crate::Result<Option<Part<'a>>> {
+    let p = l.pack;
+    let (mut units, mut ends, mut any_end) = (Vec::<Vec<u8>>::new(), Vec::new(), false);
+    let all = p
+        .segments
+        .iter()
+        .chain(p.allele_classes.iter().flat_map(|c| &c.segments));
+    for s in all.filter(|s| s.id() == id) {
+        let Segment::Repeat { chain, .. } = s else {
+            return Ok(None);
+        };
+        for u in chain_symbols(s) {
+            let m = oriented(p, l.build, u)?.into_bytes();
+            if !units.contains(&m) {
+                units.push(m);
+            }
+        }
+        any_end |= chain.end_states.is_empty();
+        for u in &chain.end_states {
+            ends.push(oriented(p, l.build, u)?.into_bytes());
+        }
+    }
+    if any_end {
+        ends.clear();
+    }
+    let primary = units.first().cloned().unwrap_or_default();
+    Ok(Some(Part {
+        id: Some(id),
+        units,
+        ends,
+        primary,
+    }))
+}
+
+/// Base segments in reference order as tiling parts, or `None` when a segment cannot be tiled
+/// (`choice`, `array`, empty `fixed` placeholder, a non-repeat class segment for a repeat id).
 fn eh_parts<'a>(
     l: &LocusTruth<'a>,
     start0: u64,
     body: &[u8],
-) -> crate::Result<Option<Vec<(Option<&'a str>, Vec<u8>)>>> {
+) -> crate::Result<Option<Vec<Part<'a>>>> {
     let p = l.pack;
     let b = p
         .builds
@@ -398,16 +468,22 @@ fn eh_parts<'a>(
         .ok_or_else(|| bad(p, format!("no build {:?}", l.build)))?;
     let flip = (p.unit_orientation == Orientation::Gene && p.identity.strand == Strand::Minus)
         != b.reverse;
+    let lit = |seq: Vec<u8>| Part {
+        id: None,
+        units: vec![seq],
+        ends: Vec::new(),
+        primary: Vec::new(),
+    };
     let mut parts = Vec::new();
     for s in &p.segments {
         parts.push(match s {
-            Segment::Repeat { id, .. } => match one_motif(s) {
-                Some(m) => (Some(id.as_str()), oriented(p, l.build, m)?.into_bytes()),
+            Segment::Repeat { id, .. } => match repeat_part(l, id)? {
+                Some(part) => part,
                 None => return Ok(None),
             },
             Segment::Fixed { sequence, .. } if !sequence.is_empty() => {
                 let seq = sequence.to_ascii_uppercase().into_bytes();
-                (None, if flip { revcomp(&seq)? } else { seq })
+                lit(if flip { revcomp(&seq)? } else { seq })
             }
             Segment::Reference { builds, .. } => {
                 let off = |x: u64| usize::try_from(x.checked_sub(start0)?).ok();
@@ -415,7 +491,7 @@ fn eh_parts<'a>(
                     .get(l.build)
                     .and_then(|sp| body.get(off(sp.start0)?..off(sp.end)?));
                 let why = || bad(p, format!("segment {}: no span in the interval", s.id()));
-                (None, cut.ok_or_else(why)?.to_vec())
+                lit(cut.ok_or_else(why)?.to_vec())
             }
             Segment::Fixed { .. } | Segment::Choice { .. } | Segment::Array { .. } => {
                 return Ok(None);
@@ -428,24 +504,53 @@ fn eh_parts<'a>(
     Ok(Some(parts))
 }
 
+/// Bases a part takes at `pos`: a literal its sequence; a repeat every unit of its chain it can,
+/// cut back to its last end-state unit. `None` if it takes nothing.
+fn take(part: &Part<'_>, body: &[u8], pos: usize) -> Option<usize> {
+    let rest = &body[pos..];
+    if part.id.is_none() {
+        return rest
+            .starts_with(&part.units[0])
+            .then_some(part.units[0].len());
+    }
+    let (k, mut cut) = (part.units[0].len(), None);
+    for (i, u) in rest.chunks_exact(k).enumerate() {
+        if !part.units.iter().any(|x| x == u) {
+            break;
+        }
+        if part.ends.is_empty() || part.ends.iter().any(|x| x == u) {
+            cut = Some((i + 1) * k);
+        }
+    }
+    cut
+}
+
 /// Per-segment ExpansionHunter regions: the reference body tiled left to right into the pack's
 /// base segments (reference orientation): `(structure, [(segment id, start0, end)])`. `None` (one
-/// `(primary)*` entry instead) unless the pack has two or more repeat segments, every repeat
-/// segment (also in allele classes) has one motif, no segment is a `choice` or an empty `fixed`
-/// placeholder, and the reference tiles exactly with at least one unit per repeat. Literals before
-/// the first and after the last repeat are left to EH's flanks.
+/// `(primary)*` entry instead) unless the pack has two or more repeat segments or a multi-unit
+/// one, every repeat segment's units (also in allele classes) have one length, no segment is a
+/// `choice` or an empty `fixed` placeholder, and the reference tiles exactly with at least one
+/// unit per repeat. A repeat's motif is the IUPAC code of its units (`(GCD)*` for GCG/GCA/GCT;
+/// ExpansionHunter matches IUPAC codes in the graph), so EH `REPCN` counts every unit as
+/// `truth.json` does. If that code also matches a unit of an adjacent repeat (`CAGV`
+/// next to `CAGA`), the segment gets its top start unit instead, which EH counts through
+/// interruptions as mismatches. Literals before the first and after the last repeat are left to
+/// EH's flanks.
 ///
-/// ponytail: greedy tiling (each repeat takes every whole unit it can), so a repeat followed by a
-/// literal that starts with its motif falls back to `(primary)*`; upgrade: backtracking.
+/// ponytail: greedy tiling, so a repeat followed by a literal or repeat that starts with one of
+/// its units may fall back to `(primary)*` or move a boundary; upgrade: backtracking.
 #[expect(clippy::type_complexity, reason = "private (structure, regions) pair")]
 fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a str, u64, u64)>)>> {
     let p = l.pack;
     let (start0, end) = interval(l)?;
-    let reps = p
-        .segments
+    let is_rep = |s: &&Segment| matches!(s, Segment::Repeat { .. });
+    let base_rep = |id: &str| p.segments.iter().filter(is_rep).any(|s| s.id() == id);
+    let mut class_reps = p
+        .allele_classes
         .iter()
-        .filter(|s| matches!(s, Segment::Repeat { .. }));
-    if reps.count() < 2 {
+        .flat_map(|c| &c.segments)
+        .filter(is_rep);
+    if class_reps.any(|s| !base_rep(s.id())) {
         return Ok(None);
     }
     if l.ref_padded.len() as u64 != end - start0 + 1 {
@@ -454,34 +559,36 @@ fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a 
             "reference slice does not cover the interval plus padding base".into(),
         ));
     }
-    for s in p.allele_classes.iter().flat_map(|c| &c.segments) {
-        let base = p.segments.iter().find(|b| b.id() == s.id());
-        if matches!(s, Segment::Repeat { .. })
-            && (one_motif(s).is_none() || base.and_then(one_motif) != one_motif(s))
-        {
-            return Ok(None);
-        }
-    }
     let body = l.ref_padded[1..].to_ascii_uppercase();
     let Some(parts) = eh_parts(l, start0, &body)? else {
         return Ok(None);
     };
+    let reps: Vec<&Part<'_>> = parts.iter().filter(|x| x.id.is_some()).collect();
+    if reps.len() < 2 && reps.iter().all(|x| x.units.len() < 2) {
+        return Ok(None);
+    }
     let (mut pos, mut text, mut pending, mut regions) =
         (0, String::new(), String::new(), Vec::new());
-    for (id, seq) in &parts {
-        let mut n = 0;
-        while body.get(pos + n..).is_some_and(|r| r.starts_with(seq)) && (id.is_some() || n == 0) {
-            n += seq.len();
-        }
-        if n == 0 {
+    for (i, part) in parts.iter().enumerate() {
+        let Some(n) = take(part, &body, pos) else {
             return Ok(None);
-        }
-        if let Some(id) = id {
-            let _ = write!(text, "{pending}({})*", String::from_utf8_lossy(seq));
+        };
+        if let Some(id) = part.id {
+            let Some(mut motif) = degenerate(&part.units) else {
+                return Ok(None);
+            };
+            let near = [i.checked_sub(1), Some(i + 1)].into_iter().flatten();
+            let clash = near
+                .filter_map(|j| parts.get(j).filter(|x| x.id.is_some()))
+                .any(|x| x.units.iter().any(|u| covers(&motif, u)));
+            if clash {
+                motif.clone_from(&part.primary);
+            }
+            let _ = write!(text, "{pending}({})*", String::from_utf8_lossy(&motif));
             pending.clear();
-            regions.push((*id, start0 + pos as u64, start0 + (pos + n) as u64));
+            regions.push((id, start0 + pos as u64, start0 + (pos + n) as u64));
         } else if !regions.is_empty() {
-            pending.push_str(&String::from_utf8_lossy(seq));
+            pending.push_str(&String::from_utf8_lossy(&part.units[0]));
         }
         pos += n;
     }

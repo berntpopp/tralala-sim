@@ -102,24 +102,36 @@ The primary motif is the most likely first unit of the first repeat segment of t
 `ranges.counted_segments` when the pack sets them.
 
 ExpansionHunter gets one entry per repeat segment when tralala can tile the build's reference
-bases into the pack's segments: the pack has two or more repeat segments, each a single-motif
-chain (also in allele classes), no `choice` segment or empty `fixed` placeholder, and the
-reference splits exactly (greedily, at least one unit per repeat). Fixed and `reference`
-segments between repeats become literals; those before the first or after the last repeat are
-left to EH's flanks. HD_HTT on hg38:
+bases into the pack's segments: the pack has two or more repeat segments or a repeat with more
+than one unit, every repeat's units (also in allele classes) have one length, no `choice`
+segment or empty `fixed` placeholder, and the reference splits exactly. A repeat takes every
+unit of its chain it can, cut back to its last end-state unit (at least one unit). Fixed and
+`reference` segments between repeats become literals; those before the first or after the last
+repeat are left to EH's flanks. A repeat's motif is the IUPAC code of its units (EH matches
+IUPAC codes in the reference graph; Illumina's own catalogue has PHOX2B `(GCN)*`): CAA/CAG gives
+`(CAR)*`, GCG/GCA/GCT `(GCD)*`, GGC/CGC/TGC `(BGC)*`. If that code also matches a unit of an
+adjacent repeat, the segment gets its top start unit instead (DM2_CNBP `(CAGG)*`, not `(CAGV)*`
+next to `(CAGA)*`). HD_HTT and CCD_RUNX2 on hg38:
 
 ```json
 {"LocusId": "HD_HTT", "LocusStructure": "(CAG)*CAACAGCCGCCA(CCG)*",
  "ReferenceRegion": ["chr4:3074876-3074933", "chr4:3074945-3074966"],
  "VariantId": ["HD_HTT_cag", "HD_HTT_ccg"], "VariantType": ["Repeat", "Repeat"]}
+{"LocusId": "CCD_RUNX2", "LocusStructure": "(CAR)*GAG(GCD)*",
+ "ReferenceRegion": ["chr6:45422678-45422747", "chr6:45422750-45422801"],
+ "VariantId": ["CCD_RUNX2_polyQ", "CCD_RUNX2_polyA"], "VariantType": ["Repeat", "Repeat"]}
 ```
 
-Every other locus (pure STRs, multi-state chains, replacement loci) keeps the single
-`(<primary>)*` entry. EH writes one VCF record per `VariantId` (`<LocusId>_<segment id>`); join
+Every other locus (single pure STRs, mixed unit lengths, replacement loci, references that do
+not tile) keeps the single `(<primary>)*` entry. EH writes one VCF record per `VariantId`
+(`<LocusId>_<segment id>`); join
 it to `truth.vcf` on the locus (`TRID`) and to the per-segment truth in `truth.json`: EH `REPCN`
 of `HD_HTT_ccg` is `segments[id = "ccg"].units` of each copy's haplotype. `truth.vcf` keeps one
 record per locus (its `MC` counts per motif, which equals the per-segment count only when no two
-segments share a motif).
+segments share a motif). EH `REPCN` and `segments[].units` are the same count: an IUPAC motif matches every unit of its
+segment, so EH `REPCN` counts units as `truth.json` does; a segment that kept its top start unit
+(adjacent-repeat clash) is counted by EH with its other units as mismatches, same unit length,
+so the count still matches unless EH moves the boundary between the two tracts.
 
 Limits (`ponytail`):
 - Intervals are the pack's `builds.<b>` interval, the region tralala varies. STRchive's own
@@ -127,8 +139,9 @@ Limits (`ponytail`):
   in the pack provenance). Join tralala truth to a STRchive-catalogue call on the id; compare bp
   lengths only on tralala's catalogues.
 - Other loci get a single ExpansionHunter `(primary)*` over the whole interval: exact for pure
-  STRs, approximate for interrupted (multi-state chain) and replacement loci. Tiling is greedy,
-  so a repeat followed by a literal that starts with its motif also falls back.
+  STRs, approximate for mixed-length and replacement loci. Tiling is greedy, so a repeat followed
+  by a literal that starts with one of its units falls back, and one followed by a repeat that
+  shares an end-state unit can move the boundary.
 
 ## Checked against a caller
 
