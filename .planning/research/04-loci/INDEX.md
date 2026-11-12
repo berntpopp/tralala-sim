@@ -59,7 +59,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | OPDM4_RILPL1 | RILPL1 | CGG | interrupted_str | AD | 120 | chr12:123533720-123533750 | 10/10/10 | [OPDM4_RILPL1.md](OPDM4_RILPL1.md) |
 | OPDM5_ABCD3 | ABCD3 | CCG | pure_str | AD | 118 | chr1:94418421-94418444 | 7.67/7.67/7.67 | [OPDM5_ABCD3.md](OPDM5_ABCD3.md) |
 | OPDM_FAM193B | FAM193B | CCG | pure_str | AD | 194 | chr5:177554489-177554531 | 14.0/14.0/14 | [OPDM_FAM193B.md](OPDM_FAM193B.md) |
-| OPDM_TBC1D7 | TBC1D7 | CCG | complex | AD | 83 | chr6:13328476-13328603 | 4.33/4.33/4.33 | [OPDM_TBC1D7.md](OPDM_TBC1D7.md) |
+| OPDM_TBC1D7 | TBC1D7 | CCG | complex | AD | 83 | chr6:13328503-13328533 | 4/4/4 | [OPDM_TBC1D7.md](OPDM_TBC1D7.md) |
 | OPMD_PABPN1 | PABPN1 | GCN | interrupted_str | AD | 11 | chr14:23321472-23321502 | 10/10/10 | [OPMD_PABPN1.md](OPMD_PABPN1.md) |
 | OPML1_NUTM2B-AS1 | NUTM2B-AS1 | CGG | pure_str | AD | 161 | chr10:79826383-79826404 | 7/7/10 | [OPML1_NUTM2B-AS1.md](OPML1_NUTM2B-AS1.md) |
 | PRTS_ARX | ARX | NGC | interrupted_str | XR | 20 | chrX:25013529-25013565 | 12/12/12 | [PRTS_ARX.md](PRTS_ARX.md) |

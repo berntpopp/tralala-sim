@@ -27,14 +27,17 @@
       "action": "add",
       "value": {
         "ensembl": "ENST00000650865.2",
-        "refseq": "NM_001364013.2",
-        "note": "ClinVar HGVS uses NM_001364012.2 (c.-164GGC)"
+        "refseq": "NM_001364013.2"
       },
       "provenance": [
         {
           "source": "GeneFoundry/hgnc",
           "tool": "hgnc_get_gene_cross_references",
           "id": "HGNC:53924"
+        },
+        {
+          "source": "tralala curation",
+          "note": "ClinVar HGVS uses NM_001364012.2 (c.-164GGC)"
         }
       ]
     },
@@ -262,18 +265,38 @@
       ]
     },
     {
-      "path": "disease.additional_mondo",
-      "action": "add",
-      "value": {
-        "OPDM3": {
-          "omim": "619473",
-          "mondo": "MONDO:0023671"
-        },
-        "ETM6": {
-          "omim": "618866",
-          "mondo": "MONDO:0030027"
+      "path": "disease.omim",
+      "action": "override",
+      "value": [
+        "603472"
+      ],
+      "reason": "STRchive lists OMIM 603472 and 619473 under one MONDO term; 619473 (OPDM3) moves to disease.additional with its own MONDO term",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "omim",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
         }
-      },
+      ]
+    },
+    {
+      "path": "disease.additional",
+      "action": "add",
+      "value": [
+        {
+          "mondo": "MONDO:0023671",
+          "omim": "619473",
+          "inheritance": "AD",
+          "association": "mendelian"
+        },
+        {
+          "mondo": "MONDO:0030027",
+          "omim": "618866",
+          "inheritance": "AD",
+          "association": "mendelian"
+        }
+      ],
       "provenance": [
         {
           "source": "GeneFoundry/mondo",
@@ -504,6 +527,20 @@
           "source": "GeneFoundry/panelapp",
           "tool": "panelapp_get_panel_genes",
           "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16"
+        }
+      ]
+    },
+    {
+      "path": "disease.disease",
+      "action": "override",
+      "value": "Neuronal intranuclear inclusion disease",
+      "reason": "STRchive's combined name also covers OPDM3 and ETM6, which are their own entries in disease.additional",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_get_disease",
+          "id": "MONDO:0011327",
+          "note": "neuronal intranuclear inclusion disease"
         }
       ]
     }

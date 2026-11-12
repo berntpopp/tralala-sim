@@ -3700,6 +3700,125 @@
     ]
    },
    "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "query": "NOTCH2NLC"
+   },
+   "date": "2026-11-12",
+   "request_id": "hgnc-53924-sym",
+   "result": {
+    "approved_symbol": "NOTCH2NLC",
+    "hgnc_id": "HGNC:53924",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:53924"
+   },
+   "date": "2026-11-12",
+   "request_id": "hgnc-53924-xref",
+   "result": {
+    "hgnc_id": "HGNC:53924",
+    "omim_id": [
+     "618025"
+    ],
+    "symbol": "NOTCH2NLC"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "query": "TBC1D7"
+   },
+   "date": "2026-11-12",
+   "request_id": "hgnc-21066-sym",
+   "result": {
+    "approved_symbol": "TBC1D7",
+    "hgnc_id": "HGNC:21066",
+    "match_type": "current"
+   },
+   "tool": "hgnc_resolve_symbol"
+  },
+  {
+   "arguments": {
+    "databases": [
+     "omim"
+    ],
+    "query": "HGNC:21066"
+   },
+   "date": "2026-11-12",
+   "request_id": "hgnc-21066-xref",
+   "result": {
+    "hgnc_id": "HGNC:21066",
+    "omim_id": [
+     "612655"
+    ],
+    "symbol": "TBC1D7"
+   },
+   "tool": "hgnc_get_gene_cross_references"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0011327"
+   },
+   "date": "2026-11-12",
+   "request_id": "ols4-mondo-0011327",
+   "result": {
+    "mondo_id": "MONDO:0011327",
+    "mondo_version": "releases/2026-10-06",
+    "name": "neuronal intranuclear inclusion disease",
+    "omim_exact_match": [
+     "603472"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0023671"
+   },
+   "date": "2026-11-12",
+   "request_id": "ols4-mondo-0023671",
+   "result": {
+    "mondo_id": "MONDO:0023671",
+    "mondo_version": "releases/2026-10-06",
+    "name": "oculopharyngodistal myopathy 3",
+    "omim_exact_match": [
+     "619473"
+    ]
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0030027"
+   },
+   "date": "2026-11-12",
+   "request_id": "ols4-mondo-0030027",
+   "result": {
+    "mondo_id": "MONDO:0030027",
+    "mondo_version": "releases/2026-10-06",
+    "name": "tremor, hereditary essential, 6",
+    "omim_exact_match": [
+     "618866"
+    ]
+   },
+   "tool": "mondo_get_disease"
   }
  ],
  "mondo_version": "releases/2026-10-06",

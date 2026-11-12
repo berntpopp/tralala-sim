@@ -55,11 +55,13 @@ PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF
 	HDL2_JPH3 HMNR7_VWA1 JBS_CBL NME_NAXE OPDM5_ABCD3 OPDM_FAM193B OPML1_NUTM2B-AS1 SBMA_AR \
 	SCA12_PPP2R2B SCA6_CACNA1A SCA7_ATXN7
 # Batch 2 (interrupted_str), plus FRAXE_AFF2, SCA10_ATXN10 and SCA2_ATXN2 after curation (#51, #52, #55).
-# Not built: NIID_NOTCH2NLC (hg19 paralog, #6), CPUM_TYMS (multi-segment, roadmap step 4),
+# NIID_NOTCH2NLC builds for hg38,t2t only (primary hg19 coordinate maps to paralog NOTCH2NLA, #6).
+# Not built: CPUM_TYMS (multi-segment, roadmap step 4),
 # CPEO_POLG (held back, #53) and FAME6_TNRC6A (no pathogenic block size, #30): build_pack.EXCLUDED.
 INTERRUPTED_STR := CHNG3_MIR7-2 DM1_DMPK DRPLA_ATN1 FRAXE_AFF2 FRAXG_BCLAF3 FRDA_FXN FXS_FMR1 OPDM1_LRP12 \
 	OPDM2_GIPC1 OPDM4_RILPL1 SCA10_ATXN10 SCA1_ATXN1 SCA2_ATXN2 SCA36_NOP56 SCA3_ATXN3 SCA4_ZFHX3 \
 	SCA51_THAP11 SCA_EP400
+HG38_T2T := NIID_NOTCH2NLC
 # Batch 3 (polyalanine, GCN codon alphabet); ALS_NIPA1 has a reverse hg19 build (inverted segment).
 POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II HFG_HOXA13-III HPE5_ZIC2 \
 	HSAN-VIII_PRDM12 OPMD_PABPN1 PRTS_ARX SPD1_HOXD13 TOF_TBX1 VACTERLX_ZIC3 XLID_SOX3
@@ -68,21 +70,24 @@ POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II
 # SCA31_BEAN1 (no buildable allele class: block sizes or insertion sequence unreported, #13).
 MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME3_MARCHF6 FAME8_RAI1 SCA27B_FGF14 SCA37_DAB1
 # Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
-# Not built: EPM_CSNK1E and OPDM_TBC1D7 (#14), XDP_TAF1 (#13), MODY8_CEL (#15), MRUPAV_PLIN4 (#16), CPUM_TYMS (no MONDO/OMIM).
-SEGMENTED := CCD_RUNX2 CJD_PRNP DBQD2_XYLT1 DM2_CNBP EPM1_CSTB RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
+# Not built: EPM_CSNK1E (#14), XDP_TAF1 (#13), MODY8_CEL (#15), MRUPAV_PLIN4 (#16), CPUM_TYMS (no MONDO/OMIM).
+SEGMENTED := CCD_RUNX2 CJD_PRNP DBQD2_XYLT1 DM2_CNBP EPM1_CSTB OPDM_TBC1D7 RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
 # Hand-made packs the smoke can parse (ADTKD_MUC1 and HD_HTT are covered by their own tests).
 HANDMADE_SMOKE := REGION_ARX
 GENERATED := $(PURE_STR) $(INTERRUPTED_STR) $(POLYALA) $(MOTIF_REPLACEMENT) $(SEGMENTED)
 GENOMES = --genome hg19=$(HG19) --genome hg38=$(HG38) --genome t2t=$(T2T)
+GENOMES_HG38_T2T = --genome hg38=$(HG38) --genome t2t=$(T2T)
 need-genomes = $(if $(and $(HG19),$(HG38),$(T2T)),,$(error set HG19=, HG38= and T2T= to indexed FASTAs))
 
 packs: ## Rebuild generated packs from the merged drafts (HG19= HG38= T2T= FASTAs with .fai)
 	$(need-genomes)
 	python3 -I tools/build_pack.py $(GENOMES) $(GENERATED)
+	python3 -I tools/build_pack.py --builds hg38,t2t $(GENOMES_HG38_T2T) $(HG38_T2T)
 
 packs-check: ## Rebuild generated packs in memory and compare byte for byte (HG19= HG38= T2T=)
 	$(need-genomes)
 	python3 -I tools/build_pack.py --check $(GENOMES) $(GENERATED)
+	python3 -I tools/build_pack.py --check --builds hg38,t2t $(GENOMES_HG38_T2T) $(HG38_T2T)
 
 # ponytail: pack smoke runs need local genomes; upgrade: cached genome download in CI
 smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with the reference (HG19= HG38= T2T=)
@@ -90,6 +95,8 @@ smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with 
 	cargo build --release --locked
 	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES) \
 		$(foreach id,$(GENERATED) $(HANDMADE_SMOKE),packs/$(id)/pack.json)
+	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES_HG38_T2T) \
+		$(foreach id,$(HG38_T2T),packs/$(id)/pack.json)
 
 # ponytail: ExpansionHunter only; upgrade: long-read callers (LongTR, straglr, strkit) on minimap2 BAMs
 bench: ## ExpansionHunter on run/sweep dirs vs truth.vcf -> TSV (RUNS= dirs, REF= genome FASTA; SLURM: scripts/bench-slurm.sh)
