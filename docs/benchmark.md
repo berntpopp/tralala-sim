@@ -159,8 +159,23 @@ Tralala defects found by this run (catalogue emission, not truth); status after 
    a real FASTA file next to the linked index files.
    **Fixed (e733165):** reference paths are made absolute without resolving symlinks.
 
-This run predates per-segment EH regions (#57, fbe7391), so HTT/TBP/ATXN8OS misses above use
-`(primary)*`; rerun to measure the change.
+## Rerun at 8009c1c + harness a600b42 (hg38, same packs and seeds)
+
+Built on a compute node (`srun -p short`), outputs in `tralala-bench/hg38-8009c1c/`. The harness
+now joins per-segment EH VariantIds (`<locus>_<segment>`) to `truth.json` segment units.
+
+| Locus | Before (locus rows exact) | After (segment rows exact) | Remaining misses |
+|---|---|---|---|
+| HD_HTT | 0/7 | 13/14 | CAG 80 (240 bp, longer than a read): 78 |
+| SCA17_TBP | 0/6 | 8/12 | alleles ≥ 45 units of the y tract; one run where the long y allele drags x to 120 |
+| SCA8_ATXN8OS | 1/6 | 7/12 | every `ctg` allele ≥ 48 units (≥ 144 bp) |
+| CCD_RUNX2 | 0/6 | 0/6 | see below |
+| DBQD2_XYLT1 | 0/6 | skipped (`catalogs/skipped.tsv`) | — |
+
+Every per-segment miss is an allele at or beyond the read length. CCD_RUNX2 still fails:
+its tracts are multi-state chains, so EH gets one `(GCG)*` over polyQ + spacer + polyA and its
+count is the whole interval (error ≈ polyQ length, 41–48). The fix is the ledger's upgrade path,
+per-run EH regions for multi-state chains.
 
 Not covered: hg19/T2T, ReSeq2 error profiles, long-read callers (LongTR, straglr, strkit need
 PBSIM3 + minimap2 BAMs), and the seven packs without length bands.
