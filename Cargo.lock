@@ -337,7 +337,7 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tralala"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "lexopt",
@@ -348,7 +348,7 @@ dependencies = [
 
 [[package]]
 name = "tralala-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rand_chacha",
  "serde",
