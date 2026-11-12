@@ -137,7 +137,13 @@ pub(crate) fn stage(cfg: &RunConfig, adapters_dir: &Path) -> Res<Option<Stage>> 
         .reference
         .get(build)
         .ok_or_else(|| format!("config: no [reference.{build}]"))?;
-    let abs = |p: &str| fs::canonicalize(p).map_err(|e| format!("{p}: {e}"));
+    // Absolute but not canonical: aligner indexes sit next to the path as given, which may be a
+    // symlink into a shared reference directory without them.
+    let abs = |p: &str| match std::path::absolute(p) {
+        Ok(a) if a.is_file() => Ok(a),
+        Ok(_) => Err(format!("{p}: not a file")),
+        Err(e) => Err(format!("{p}: {e}")),
+    };
     Ok(Some(Stage {
         defs,
         adapters_dir: adapters_dir.to_path_buf(),
