@@ -1,13 +1,15 @@
 # MucOneUp parity fixtures
 
 Written by `generate.py`, which runs MucOneUp (commit `e85ccdf`) as an oracle; no MucOneUp code
-is copied. Checked by `crates/tralala-core/tests/parity.rs`.
+is copied. Checked by `crates/tralala-core/tests/parity.rs` (G1–G9) and `parity_assay.rs` (G15/G16).
 
 | File | Gate | Content |
 |---|---|---|
 | `g1_variants.tsv` | G1 | every MucOneUp mutation × allowed unit → mutated unit (`apply_changes_to_repeat`) |
 | `g8_chains.json` | G8 | 3 fixed chains → `simulate_from_chains` sequence with the 10 kb flanks stripped |
 | `g9_pcr.tsv` | G9 | `PCRBiasModel.compute_coverage_split` for presets default, madritsch2025_r10, no_bias |
+| `g15_orf.json` | G15 | `detect_toxic_protein_in_sequence` on peptides after `tests/test_toxic_protein_detector.py`; orfipy ORF calls on 6 random sequences; `run_orf_analysis_standalone` (`analyze orfs`) on 4 haplotypes (2 chains × normal/dupC, 1 kb of the hg38 flank constants each side) |
+| `g16_snapshot.json` | G16 | `SnapshotValidator("dupC").validate_complete_workflow` on the same 4 haplotypes; Biopython MwoI site counts on 40 random sequences |
 
 Regenerate (from the tralala repo root):
 

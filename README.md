@@ -71,7 +71,9 @@ v0.1 definition of done (all in progress):
 | 10 | Packaging | static musl binary, container image, CITATION.cff, bioconda recipe draft |
 
 Every run also writes `truth.vcf` and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr,
-strkit); see [docs/outputs.md](docs/outputs.md).
+strkit); see [docs/outputs.md](docs/outputs.md). `tralala assay <pack.json> <run_dir> [module]`
+runs a pack's assay modules (ORF/toxic-protein score, PCR–digest–SNaPshot; parity G15/G16) on a
+finished run; see [docs/assays.md](docs/assays.md).
 
 Later: the rest of the 82 STRchive loci and region packs (v0.2);
 catalogue-scale runs and capture/GC realism (v0.3). Full roadmap:

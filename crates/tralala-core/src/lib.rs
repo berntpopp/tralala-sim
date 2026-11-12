@@ -12,6 +12,7 @@
 pub mod adapter;
 pub mod aligner;
 pub mod allele;
+pub mod assay;
 pub mod config;
 pub mod emit;
 pub mod error;
