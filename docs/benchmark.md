@@ -2,7 +2,8 @@
 
 `tools/bench.py` checks tralala end to end with a real STR caller. It runs ExpansionHunter on a run's
 aligned BAMs with the run's own `catalogs/expansionhunter.json`, joins the calls to `truth.vcf` on the
-locus id and compares repeat counts as unphased multisets. TRGT is not run (licence, issue #4).
+locus id and compares repeat counts as unphased multisets. TRGT runs only as v0.5.0, the last
+release under its BSD-style licence (issue #4, [below](#trgt-v050-hg38-hifi)).
 
 ```sh
 # local: run dirs or sweep dirs (sweep.tsv) whose library aligns (align = { native_basic = "bwa_mem" })
@@ -20,7 +21,7 @@ BENCH_SBATCH="-p short" scripts/bench-slurm.sh WORK hg38.fa hg38 packs/*/pack.js
 # long reads: PBSIM3 HiFi + ONT, minimap2 (adapters copy with the PBSIM3 model paths set)
 python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --reads long --threads 1 --out d/run.toml
 tralala simulate d/run.toml --adapters my-adapters
-python3 -I tools/bench.py call d/out --caller longtr --reference hg38.fa --tsv d/calls.longtr.tsv   # or straglr, strkit
+python3 -I tools/bench.py call d/out --caller longtr --reference hg38.fa --tsv d/calls.longtr.tsv   # or straglr, strkit, trgt (HiFi BAMs only)
 ```
 
 `config` writes an XX sample with copy 1 sampled from the pack and copy 2 swept over the pack's
@@ -293,3 +294,71 @@ sweep-0005 HiFi; the empty DBQD2 catalogue is skipped by `bench.py`).
 
 Not covered: ReSeq2 error profiles, long reads on hg19/T2T, genome-mode minimap2, and the seven
 packs without length bands.
+
+## TRGT v0.5.0 (hg38 HiFi)
+
+**Licence and version.** Only TRGT **v0.5.0** is run. It is the last release published under the
+repository's `LICENSE.txt`, a BSD-3-Clause-Clear-style licence ("Copyright (c) 2020-2021, Pacific
+Biosciences of California, Inc. ... Redistribution and use in source and binary forms, with or without
+modification, are permitted (subject to the limitations in the disclaimer below) ... NO EXPRESS OR
+IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE GRANTED BY THIS LICENSE"), with no restriction on
+the kind of input data. Checked on GitHub: tag `v0.5.0` (2023-09-18) is commit eb42ed26, which has
+`LICENSE.txt` (sha256 `49c67a3e...2899`). Commit 2b523103 ("Code release", 2023-11-02) replaced it with
+the Pacific Biosciences Software License Agreement (`LICENSE.md`), which limits use to data from a PacBio
+instrument; v0.7.0 (2023-12-11) and every later release come under that licence and are not run here
+(see `.planning/research/07-decisions/licensing-parity-release.md` #4). There is no v0.6.0 release.
+Installed from the GitHub release asset `trgt-v0.5.0-linux_x86_64.gz` (sha256 `d16deb99...923a`, a
+static binary reporting `trgt 0.5.0-a70fa16`) into its own directory on the cluster
+(`tralala-bench/env-trgt/`, with the `LICENSE.txt` from eb42ed26 next to it), not from bioconda and
+not into the long-read env. The binary's `--help` says "Research Use Only and not for use in
+diagnostic procedures"; v0.5.0's README calls it pre-release software for research use.
+
+**Setup.** `bench.py call --caller trgt` on the existing hg38 long-read runs (`hg38-lr`, same
+simulations as the LongTR/straglr/strkit table above; HiFi BAMs only, TRGT is a HiFi caller),
+`--karyotype XX`, defaults otherwise. SLURM array, 2 CPUs and 4 GB per pack; a pack took 6–31 s,
+MaxRSS 160 MB. Outputs in `tralala-bench/hg38-trgt/` (`agg.md`, `<pack>/calls.trgt.tsv`,
+`<pack>/sweep-*/bench/`). Two input adaptations are needed and done by `bench.py`:
+- **`STRUC=<TR>` needs TRGT ≥ 0.7.0** (changelog: "Users can now define complex repeats by specifying
+  motif sequences in the MOTIFS field and setting STRUC to <`locus_name`>"). v0.5.0 panics on
+  tralala's `trgt.bed` (`called Option::unwrap() on a None value, src/label/label_with_hmm.rs:8`), drops
+  the locus from the VCF and still exits 0. `bench.py` rewrites the structure to `(m1)n(m2)n...` in
+  `MOTIFS` order and fails the call on a worker panic.
+- **No `rq` tag.** TRGT discards reads without a HiFi `rq` tag, even with `--min-read-quality 0`
+  ("Quality filtered 28 out of 28 reads", SCA7). tralala's HiFi BAMs are minimap2 alignments of the
+  ccs FASTQ, so they carry none. `bench.py` adds `rq:f:0.99`, the pbccs `--min-rq` every read passed.
+
+TRGT reports allele length `AL` (bp over the catalogue interval), scored as `AL` / primary motif length
+against `al_units`, like LongTR. LongTR columns repeat the HiFi rows above.
+
+| Longer allele | LongTR al_units | LongTR ±1u/2% | TRGT al_units | TRGT ±1u/2% |
+|---|---|---|---|---|
+| ≤ 100 bp | 142/146 | 145/146 | 137/146 | 145/146 |
+| 101–140 bp | 56/68 | 67/68 | 48/68 | **68/68** |
+| 141–1000 bp | 71/137 | 129/137 | 50/137 | 125/137 |
+| > 1000 bp | 2/22 | 22/22 | 0/22 | 22/22 |
+| all | **271/373** | **363/373** | 235/373 | 360/373 |
+
+Both no-call the six DBQD2_XYLT1 genotypes (patched build, no catalogue entry). Every other genotype
+gets a call. TRGT is within 2 % as often as LongTR but exact less often: of its wrong alleles 142 are
+under the truth and 2 over (LongTR HiFi: 85 under, 19 over), mostly by one unit (all 9 TRGT misses at
+≤ 100 bp are a single allele 1–2 units short, e.g. SCA7 12/27 called 12/26). This is the same
+deletion bias of the simulated HiFi reads noted above, which TRGT's size genotyper follows more
+closely. Its `ALLR` interval holds both truth allele lengths in 362 of 367 called genotypes; the 5
+exceptions are close alleles split or merged (HD_HTT 37/37 called 36/37, SCA_EP400 39/39 called
+38/39, SCA8_ATXN8OS 28/29 called 27/28) and the two SCA10 4000/8000 bp alleles (called 0.5 % and 1.7 % short, `ALLR` ending below the truth).
+Per locus TRGT beats LongTR on FRA7A_ZNF713 (7/10 vs 5/10), NME_NAXE (5/6 vs 3/6) and DMD_DMD, and
+is behind on FRA12A_DIP2B (3/10 vs 9/10), SCA3_ATXN3 (1/6 vs 5/6), SCA12_PPP2R2B and SCA7_ATXN7.
+Multi-segment loci (CCD_RUNX2, HD_HTT, DM2_CNBP ...) never match `REPCN` (counted segments only), as for
+every long-read caller; CCD_RUNX2 matches `al_units` 6/6.
+
+Findings (tralala or its interfaces):
+1. **`trgt.bed` is TRGT ≥ 0.7.0 syntax.** It is fine for current TRGT, but with v0.5.0, the only
+   release whose licence allows simulated data, it crashes per locus without failing the run. If
+   tralala wants a catalogue usable with the permissive TRGT, it should emit the explicit
+   `(motif)n...` structure from the pack segments (`bench.py` approximates it in `MOTIFS` order).
+2. **HiFi BAMs lack `rq` (and the other ccs tags).** Real HiFi BAMs (ccs BAM, pbmm2) carry `rq`;
+   TRGT and other PacBio tools filter on it. The `pbsim3_hifi` adapter goes through ccs FASTQ, so the
+   tag is lost. Carrying ccs's `rq` into the reads would make the BAMs closer to real data.
+
+No truth or coordinate issue: for SCA7 23/33 TRGT's `AL` (69,99) equals truth `AL` exactly, so
+`trgt.bed` intervals and truth lengths agree; the misses are within `ALLR` and in one direction.
