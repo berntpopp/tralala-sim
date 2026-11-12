@@ -38,6 +38,23 @@ class Compare(unittest.TestCase):
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), (".", 0, "NA"))
 
 
+    def test_per_segment_join(self):
+        # HTT-style EH output: one record per VariantId, joined to truth.json segments.
+        truth = parse("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\ts\n"
+                      "chr4\t10\tHTT\tN\tN\t.\tPASS\tTRID=HTT;END=90;MOTIFS=CAG,CCG;STRUC=<TR>\tGT:AL:MC:REPCN\t1|2:60,90:x:19/26\n")
+        eh = parse("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tb\n"
+                   "chr4\t10\t.\tC\t.\t.\tPASS\tREPID=HTT_cag\tGT:REPCN\t0/1:19/26\n"
+                   "chr4\t80\t.\tC\t.\t.\tPASS\tREPID=HTT_ccg\tGT:REPCN\t0/0:7/8\n")
+        haps = [{"locus": "HTT", "copy": c, "fraction": 1.0, "segments": [
+            {"id": "cag", "repeat": True, "units": n}, {"id": "ccg", "repeat": True, "units": 7}]}
+            for c, n in [(1, 26), (2, 19)]]
+        haps.append({"locus": "HTT", "copy": 2, "fraction": 0.0, "segments": []})  # minor component
+        rows = {r["locus"]: r for r in bench.compare(truth, eh, bench.segment_truth(haps))}
+        self.assertEqual(set(rows), {"HTT_cag", "HTT_ccg"})
+        self.assertEqual((rows["HTT_cag"]["exact"], rows["HTT_cag"]["truth_repcn"]), (1, "19/26"))
+        self.assertEqual((rows["HTT_ccg"]["exact"], rows["HTT_ccg"]["abs_err"]), (0, 1))
+
+
 class Sweep(unittest.TestCase):
     def test_values_and_segment(self):
         pack = {"ranges": {"bands": [{"min": 4, "max": 27}, {"min": 28, "max": 33}, {"min": 37, "max": None}],
