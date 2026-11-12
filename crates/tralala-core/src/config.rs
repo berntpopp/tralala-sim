@@ -166,6 +166,16 @@ pub enum Library {
         /// Adapter id → aligner id (`adapters/aligners/<id>.toml`).
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
+        /// Relative capture weight per segment id, or `flank` (flanks and `reference` segments);
+        /// unlisted parts weigh 1. Reads are thinned by it (`library::Thinning`).
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        capture: BTreeMap<String, f64>,
+        /// GC curve `[[gc_fraction, weight], ...]`, piecewise linear, clamped at the ends.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        gc: Vec<[f64; 2]>,
+        /// Also simulate background reads from the packs' `paralogs[]` of the sample build.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        paralogs: bool,
     },
     Amplicon {
         assay: String,
@@ -227,6 +237,23 @@ impl Library {
                 adapters, align, ..
             } => (adapters, align),
         }
+    }
+
+    /// Capture/GC read thinning, when a WGS library sets `capture` or `gc`.
+    #[must_use]
+    pub fn thinning(&self) -> Option<crate::library::Thinning<'_>> {
+        match self {
+            Self::Wgs { capture, gc, .. } if !capture.is_empty() || !gc.is_empty() => {
+                Some(crate::library::Thinning { capture, gc })
+            }
+            _ => None,
+        }
+    }
+
+    /// Whether the library simulates paralog background reads.
+    #[must_use]
+    pub const fn paralogs(&self) -> bool {
+        matches!(self, Self::Wgs { paralogs: true, .. })
     }
 }
 

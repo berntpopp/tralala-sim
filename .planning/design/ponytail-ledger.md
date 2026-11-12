@@ -7,15 +7,15 @@
 ## Deferred features
 | Item | v0.1 instead | Upgrade trigger / path |
 |---|---|---|
-| Capture / target-enrichment model | `wgs` coverage over the extracted region only | first exome benchmark. Add a per-segment capture weight applied when fragments are sampled, in haplotype space (replaces MucOneUp's alignment-time penalty, which is dropped; see 01 §3) |
-| Molecule artefacts (smear, chimera, concatemer, off-target, stutter) | none; amplicon = clean template + PCR length bias | first ONT amplicon parity test. Port the MucOneUp molecule model spec (01 §2.8) as a core `library` stage |
+| Capture / target-enrichment model | done (issue #34): `wgs` `capture = { <segment or flank> = w }`, haplotype-space read thinning after simulation (oversimulate by the max weight, keep w/M; docs/outputs.md); one weight per segment id across packs, `reference` segments share `flank`; amplicon libraries have none; off-target capture outside the extracted region is not modelled | per-locus or per-unit weights; a bait-interval model; off-target reads from the genome |
+| Molecule artefacts (smear, chimera, concatemer, off-target, stutter) | none; amplicon = clean template + PCR length bias; deferred again in issue #34 (capture/GC/paralogs only) | first ONT amplicon parity test. Port the MucOneUp molecule model spec (01 §2.8) as a core `library` stage |
 | Empirical error channel (MucOneUp native) | `NativeBasic`: substitutions only, fixed Phred | when a native long-read simulator is needed without pbsim. Implement as a second native `ReadSimulator` |
 | Methylation output (MM/ML tags, bisulfite) | done (issue #33): config/class allele attribute in [0, 1], in `truth.json` and `truth.vcf` `METH`; no read tags (`ponytail:` in `sample.rs`); no shipped pack sets a class value | FMR1/C9orf72/FRA benchmarks. MM/ML need BAM/uBAM output |
 | Somatic mosaicism beyond fixed fractions (length distributions per tissue) | done (issue #33): `somatic = { segment, sd, components, shift }` expands one spec into equal-fraction components, lengths `max(1, round(normal(base + shift, sd)))`; one segment, one rounded normal, no per-tissue model; VCF reports the median draw | DMPK/HTT instability benchmarks needing skewed or empirical shapes: a length pmf per spec |
 | Region packs (`reference` segment kind) | done (issue #31): `reference` segments copy a reference interval per build; `packs/REGION_ARX` (PRTS + EIEE1 tracts). truth.vcf and catalogues give a region pack one record over the whole interval (EH `(primary)*` across the gap too); one `ranges` block per pack, so REGION_ARX has no bands and REPCN sums both tracts; allele classes cannot replace a reference segment; random SNPs in `region = "flanks"` include reference segments (no separate region) | per-tract VCF records and catalogue entries; per-segment bands; a `reference` SNP region; HOXA13 ×3 and RUNX2 region packs |
 | Structural variant kinds (CEL-HYB, PLIN4 block duplication) | unit edits only | CEL and PLIN4 packs (v0.2) |
-| Paralog background reads | `paralogs[]` stored, not simulated | NOTCH2NLC and GOLGA8A benchmarks (v0.3) |
-| GC-dependent coverage | uniform | GC-rich CGG loci (v0.3); per-base weight in the fragment sampler |
+| Paralog background reads | done (issue #34): `wgs` `paralogs = true` simulates each `paralogs[]` interval of the sample build ± `flank_bp` as `{pack}.paralog{i}` at the library coverage; the reference sequence only (no paralog-specific variants), the locus copy number (`ponytail:` in `run/libjobs.rs`), origins as offsets from the interval start recorded in provenance; with `align` only in genome mode; no shipped pack lists paralogs (the toy fixture does) | NOTCH2NLC and GOLGA8A packs; a `chrom_class` and copy number per paralog; paralog SNVs/PSVs |
+| GC-dependent coverage | done (issue #34): `wgs` `gc = [[gc, w], ...]`, piecewise linear over the template's GC fraction, applied by the same thinning as capture; one curve per library, not per platform | GC-rich CGG loci (v0.3): an empirical curve per adapter/platform; a per-base fragment-sampler weight |
 | Truth VCF + caller catalogues | done (v0.2, docs/outputs.md): pack interval, not STRchive's; EH `(primary)*` only; no MS/AP; mosaic minor components only in truth.json | structured STRchive interval per build; per-segment EH regions |
 | Region-mode alignment | BAM files aligned to the loci ± `align_pad_bp` and lifted to the genome; no read can land outside the region | paralog benchmarks (NOTCH2NLC, GOLGA8A): `[reference.<build>] align = "genome"` already exists; make it the default there |
 | SAM lift tag list | only `SA:Z` and `XA:Z` carry coordinates (bwa 0.7.18, minimap2 2.30); other tags copied | an aligner that writes another coordinate tag: a per-aligner tag list |
@@ -35,7 +35,7 @@
 | Silent random unit conversion | strict by default (A7) |
 | SNP back-translation heuristics | coordinate map (A6); SNPs done (v0.2, docs/outputs.md): no SNPs in variant-edited units; mosaic components draw independently | per-copy draw; SNPs inside edited units via edit-aware offsets |
 | Second truth system (source tracking from read names/BAMs) | single manifest from the coordinate map (A10) |
-| Capture penalty + ratio downsampling after alignment | haplotype-space capture model later (A12) |
+| Capture penalty + ratio downsampling after alignment | haplotype-space capture thinning (A12; issue #34) |
 | Seeds spread over about 8 keys, implicit 42 | one seed, derived streams (A8) |
 | Provenance error sentinels, env flags, ImportError fallbacks | fail loudly (A9) |
 | Config auto-migration, extra CLI entry points, numpy | no legacy users (A14, A15) |
