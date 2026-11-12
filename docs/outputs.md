@@ -195,6 +195,13 @@ stutter      = { per_unit = 0.005, expand_fraction = 0.1 }  # expand_fraction de
 chimera_rate = 0.01
 ```
 
+An amplicon library first locates the assay's primers on each haplotype: the forward primer and
+the reverse-complemented reverse primer must each match exactly once on the whole haplotype, with
+the reverse site downstream, or the run stops. Reads are split across haplotypes by PCR weight
+using largest remainder, ties to the lower index (MucOneUp rounds half to even, so an exact tie
+such as 101 reads over two equal alleles gives 51/50 here and 50/51 there; see
+`fixtures/parity/README.md`).
+
 Artefacts are library-stage molecules: they never enter `haplotypes.fa`, `truth.json`,
 `truth.vcf` or the catalogues, which stay byte-identical to a run without them (apart from the
 fingerprint header). Each parent haplotype's PCR read count is split by largest remainder into
