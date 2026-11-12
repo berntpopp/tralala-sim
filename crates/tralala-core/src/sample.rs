@@ -261,10 +261,8 @@ fn resolve_one(
 ) -> crate::Result<Haplotype> {
     let stream = |what: &str| Stream::new(master, &format!("hap/{copy}/{component}/{what}"));
     let (class, segs) = pick_class(pack, spec, || stream("class"))?;
-    let methylation = spec.methylation.or_else(|| {
-        let ac = pack.allele_classes.iter().find(|c| c.id == class);
-        ac.and_then(|c| c.methylation)
-    });
+    let ac = pack.allele_classes.iter().find(|c| c.id == class);
+    let methylation = spec.methylation.or_else(|| ac.and_then(|c| c.methylation));
 
     let repeat_ids: BTreeSet<&str> = segs
         .iter()
@@ -341,6 +339,20 @@ fn resolve_one(
                     units: one(&options[i].sequence),
                 }
             }
+            Segment::Array { units, .. } => SegmentInstance {
+                id: id.clone(),
+                repeat: true,
+                units: units
+                    .iter()
+                    .map(|s| {
+                        Ok(UnitInstance {
+                            sequence: unit_seq(pack, s)?.clone(),
+                            symbol: s.clone(),
+                            variant: None,
+                        })
+                    })
+                    .collect::<crate::Result<_>>()?,
+            },
             Segment::Repeat { chain, length, .. } => {
                 let symbols = if let Some(explicit) = spec.chain.get(&id) {
                     check_chain(pack, &id, chain, explicit, spec.lengths.get(&id))?;
@@ -375,6 +387,11 @@ fn resolve_one(
         segments.push(inst);
     }
 
+    // Structure, not a variant: before placement, so unit indices, SNP targets and the
+    // wildtype twin all see the duplicated array.
+    if let Some(d) = ac.and_then(|c| c.duplicate.as_ref()) {
+        duplicate(pack, d, &mut segments)?;
+    }
     place_variants(pack, spec, &mut segments, |name| {
         stream(&format!("var/{name}"))
     })?;
@@ -387,6 +404,35 @@ fn resolve_one(
         methylation,
         somatic: spec.somatic.clone(),
     })
+}
+
+/// Insert `d.copies` copies of units `d.start..=d.end` right after unit `d.end`.
+fn duplicate(
+    pack: &Pack,
+    d: &crate::pack::Duplicate,
+    segments: &mut [SegmentInstance],
+) -> crate::Result<()> {
+    let seg = segments.iter_mut().find(|s| s.id == d.segment);
+    let block = seg.and_then(|s| {
+        let b = s
+            .units
+            .get(d.start.checked_sub(1)? as usize..d.end as usize)?;
+        Some((b.to_vec(), s))
+    });
+    // validate() checks the block; a pack built in code may skip it.
+    let Some((block, seg)) = block.filter(|_| d.copies > 0) else {
+        return Err(Error::InvalidPack {
+            id: pack.id.clone(),
+            problems: vec![format!(
+                "duplicate: no units {}..={} x{} in segment {}",
+                d.start, d.end, d.copies, d.segment
+            )],
+        });
+    };
+    let at = d.end as usize;
+    let extra = block.iter().cycle().take(block.len() * d.copies as usize);
+    seg.units.splice(at..at, extra.cloned());
+    Ok(())
 }
 
 fn check_chain(

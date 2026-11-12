@@ -49,6 +49,9 @@ fn bad(pack: &Pack, problem: String) -> crate::Error {
 /// Repeat-unit symbols of a chain: start states by weight (highest first, ties by name), then
 /// every other state.
 fn chain_symbols(seg: &Segment) -> Vec<&str> {
+    if let Segment::Array { units, .. } = seg {
+        return units.iter().map(String::as_str).collect();
+    }
     let Segment::Repeat { chain, .. } = seg else {
         return Vec::new();
     };

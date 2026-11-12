@@ -105,6 +105,11 @@ pub(super) fn truth_json(l: &Locus, h: &Haplotype, a: &Assembled, snps: &[Snp]) 
     if let Some(s) = &h.somatic {
         row["somatic"] = json!(s);
     }
+    // The class's block duplication, in source-array unit indices (the map counts after it).
+    let class = l.pack.allele_classes.iter().find(|c| c.id == h.class);
+    if let Some(d) = class.and_then(|c| c.duplicate.as_ref()) {
+        row["duplicate"] = json!(d);
+    }
     if !snps.is_empty() {
         row["snps"] = snps
             .iter()
