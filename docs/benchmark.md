@@ -357,7 +357,9 @@ Findings (tralala or its interfaces):
 1. **`trgt.bed` was TRGT ≥ 0.7.0 syntax.** With v0.5.0, the only release whose licence allows
    simulated data, `STRUC=<TR>` crashed per locus without failing the run. Fixed: `trgt.bed` now
    carries the explicit `(motif)n...` structure from the pack segments (docs/outputs.md), which
-   v0.5.0 parses and current TRGT ignores.
+   v0.5.0 parses and current TRGT ignores. Checked at 5cfb408 (`trgt-check-5cfb408/`): v0.5.0
+   accepts the emitted lines for HD_HTT, CCD_RUNX2 (IUPAC `(CAR)nGAG(GCD)n`), DM2_CNBP and SCA7
+   with no crash or no-call, and their scores equal the earlier harness-rewrite run exactly.
 2. **HiFi BAMs lacked `rq`.** Real HiFi BAMs (ccs BAM, pbmm2) carry `rq`; TRGT and other PacBio
    tools filter on it. Fixed: `pbsim3_hifi` now has ccs write BAM and `samtools fastq -T rq` turn it
    into FASTQ with `rq:f:<rq>` as a header comment, tralala keeps SAM-tag comments, and
