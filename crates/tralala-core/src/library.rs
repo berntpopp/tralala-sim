@@ -76,17 +76,14 @@ pub fn pcr_counts(
 ) -> Vec<u64> {
     #[expect(
         clippy::cast_precision_loss,
-        reason = "amplicon lengths and read totals are far below 2^53"
+        reason = "amplicon lengths are far below 2^53"
     )]
-    let (log_growth, total_f): (Vec<f64>, f64) = (
-        lengths
-            .iter()
-            .map(|&l| {
-                f64::from(params.cycles) * (params.e_max * (-params.alpha * l as f64).exp()).ln_1p()
-            })
-            .collect(),
-        total as f64,
-    );
+    let log_growth: Vec<f64> = lengths
+        .iter()
+        .map(|&l| {
+            f64::from(params.cycles) * (params.e_max * (-params.alpha * l as f64).exp()).ln_1p()
+        })
+        .collect();
     // Work relative to the largest growth so many cycles cannot overflow.
     let top = log_growth.iter().copied().fold(f64::NEG_INFINITY, f64::max);
     let w: Vec<f64> = fractions
@@ -94,18 +91,26 @@ pub fn pcr_counts(
         .zip(&log_growth)
         .map(|(f, g)| f * (g - top).exp())
         .collect();
-    let sum: f64 = w.iter().sum();
+    largest_remainder(&w, total)
+}
+
+/// Split `total` proportionally to non-negative `weights`, by largest remainder so the counts
+/// sum to `total` exactly (ties to the lower index). All-zero or NaN weights give all zeros.
+#[must_use]
+pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
+    let sum: f64 = weights.iter().sum();
     if sum.is_nan() || sum <= 0.0 {
-        return vec![0; w.len()];
+        return vec![0; weights.len()];
     }
-    let exact: Vec<f64> = w.iter().map(|x| total_f * x / sum).collect();
+    #[expect(clippy::cast_precision_loss, reason = "read totals are far below 2^53")]
+    let exact: Vec<f64> = weights.iter().map(|x| total as f64 * x / sum).collect();
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "0 <= floor(x) <= total"
     )]
     let mut counts: Vec<u64> = exact.iter().map(|x| x.floor() as u64).collect();
-    let mut order: Vec<usize> = (0..w.len()).collect();
+    let mut order: Vec<usize> = (0..weights.len()).collect();
     // Largest remainder first; ties go to the lower index (stable sort).
     order.sort_by(|&a, &b| (exact[b] - exact[b].floor()).total_cmp(&(exact[a] - exact[a].floor())));
     let short = total.saturating_sub(counts.iter().sum());

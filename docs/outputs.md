@@ -8,7 +8,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
-| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin), and BAM + `.bai` when a library aligns |
+| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, below), and BAM + `.bai` when a library aligns |
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 | `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
@@ -169,6 +169,47 @@ paralogs = true                                 # background reads from the pack
   `inputs["paralog/{pack}.paralog{i}"].start0` in `provenance.json` plus `hap_start`, on that
   entry's `chrom`. With `align`, the build's reference must use `align = "genome"`, since region
   mode has no paralog sequence to align to.
+
+## Molecule artefacts (`amplicon` libraries)
+
+```toml
+[[library]]
+kind         = "amplicon"
+assay        = "wenzel2018_lr_pcr"
+reads        = 2000
+adapters     = ["pbsim3_clr"]
+stutter      = { per_unit = 0.005, expand_fraction = 0.1 }  # expand_fraction defaults to 0.1
+chimera_rate = 0.01
+```
+
+Artefacts are library-stage molecules: they never enter `haplotypes.fa`, `truth.json`,
+`truth.vcf` or the catalogues, which stay byte-identical to a run without them (apart from the
+fingerprint header). Each parent haplotype's PCR read count is split by largest remainder into
+clean, −1-unit, +1-unit and chimera products, so the library total is unchanged; each artefact
+with reads is one extra simulator job right after its parent's.
+
+- **Stutter.** Whole-unit PCR slippage. A parent with `n` units of `repeat` or `array` segments
+  inside its amplicon (fixed spacers never slip) puts `p = 1 − (1 − per_unit)^n` of its reads on
+  slipped products, so longer tracts stutter more (HipSTR, forensic STR stutter); a share
+  `expand_fraction` of them gains a unit and the rest lose one (contraction-biased: −1 dominates).
+  One unit per parent and direction is drawn uniformly (stream `artefact/{lib}/{hap}/stutter_minus`
+  or `stutter_plus`) and deleted or duplicated through the coordinate map. Molecules
+  `{hap}.stutter_minus` / `{hap}.stutter_plus`.
+- **Chimera.** A fraction `chimera_rate` of each parent's reads come from a template switch: the
+  parent's amplicon up to a junction, then a partner's from the matching position. The partner is
+  another template of the locus drawn by read count (the parent itself when it is the only one,
+  without the identity junction). The junction needs homology: the 12 bases before it occur in
+  both (case-insensitive), uniform over such parent positions, then over the partner's
+  occurrences; none is a hard error. Molecule `{hap}.chimera`, stream `artefact/{lib}/{hap}/chimera`.
+- **Manifest.** Reads are named `tll:{run8}:{molecule}:{n}`; `hap` is the parent haplotype and the
+  new last column `molecule` says what the template was (`.` for a clean template):
+  `stutter:-1:{segment}:{unit index}`, `stutter:+1:{segment}:{unit index}` or
+  `chimera:{partner}:{junction on parent}:{junction on partner}` (0-based haplotype positions).
+  For artefact reads `hap_start`/`hap_end` and the unit columns are on the molecule, which equals
+  the parent haplotype up to the junction (the slipped unit or the switch point).
+- Limits (`ponytail`): one slipped unit per parent and direction, one chimera junction per
+  parent, ±1-unit slips only, no per-cycle model; smear, concatemer and off-target products are
+  not modelled.
 
 ## Methylation and somatic distributions
 

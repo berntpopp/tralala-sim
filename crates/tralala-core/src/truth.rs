@@ -22,6 +22,9 @@ pub struct ManifestRow {
     pub variants: Vec<String>,
     /// The read covers every repeat unit of every repeat segment plus one flank base each side.
     pub spans_repeat: bool,
+    /// The artefact molecule the read came from (`artefact::Molecule::label`); `None` for a
+    /// clean template. `hap` is then the parent haplotype and the coordinates are on the molecule.
+    pub molecule: Option<String>,
 }
 
 /// Annotate one read interval against a haplotype's coordinate map.
@@ -58,6 +61,7 @@ pub fn annotate(
         last_unit: None,
         variants: Vec::new(),
         spans_repeat: false,
+        molecule: None,
     };
     let Some((start, end, _)) = span else {
         return row;
@@ -85,7 +89,7 @@ pub fn annotate(
 pub fn manifest_tsv(rows: &[ManifestRow]) -> String {
     let opt = |v: Option<String>| v.unwrap_or_else(|| ".".into());
     let mut out = String::from(
-        "read_id\thap\torig_name\thap_start\thap_end\tstrand\tfirst_unit\tlast_unit\tvariants\tspans_repeat\n",
+        "read_id\thap\torig_name\thap_start\thap_end\tstrand\tfirst_unit\tlast_unit\tvariants\tspans_repeat\tmolecule\n",
     );
     for r in rows {
         let variants = if r.variants.is_empty() {
@@ -96,7 +100,7 @@ pub fn manifest_tsv(rows: &[ManifestRow]) -> String {
         // Writing to a String cannot fail.
         let _ = writeln!(
             out,
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             r.read_id,
             r.hap,
             r.orig_name,
@@ -107,6 +111,7 @@ pub fn manifest_tsv(rows: &[ManifestRow]) -> String {
             opt(r.last_unit.clone()),
             variants,
             r.spans_repeat,
+            opt(r.molecule.clone()),
         );
     }
     out
@@ -185,11 +190,11 @@ mod tests {
         let tsv = manifest_tsv(&rows);
         let lines: Vec<&str> = tsv.lines().collect();
         assert_eq!(lines.len(), 3);
-        assert_eq!(lines[0].split('\t').count(), 10);
+        assert_eq!(lines[0].split('\t').count(), 11);
         assert_eq!(
             lines[1],
-            "r1\thap1\to1\t9\t20\t+\trep:1:CAG\trep:3:CAG\tv1\ttrue"
+            "r1\thap1\to1\t9\t20\t+\trep:1:CAG\trep:3:CAG\tv1\ttrue\t."
         );
-        assert_eq!(lines[2], "r2\thap1\to2\t.\t.\t.\t.\t.\t.\tfalse");
+        assert_eq!(lines[2], "r2\thap1\to2\t.\t.\t.\t.\t.\t.\tfalse\t.");
     }
 }
