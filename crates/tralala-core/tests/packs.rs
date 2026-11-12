@@ -106,6 +106,24 @@ fn bad_build_interval() {
 }
 
 #[test]
+fn clinvar_records_are_pathogenic_unique_and_sourced() {
+    rejects(
+        |v| v["clinvar"][0]["classification"] = json!("Benign"),
+        "clinvar/0: classification \"Benign\" is not pathogenic / likely pathogenic",
+    );
+    rejects(
+        |v| v["clinvar"][1]["variation_id"] = v["clinvar"][0]["variation_id"].clone(),
+        "clinvar/1: variation_id",
+    );
+    rejects(
+        |v| {
+            v["provenance"].as_object_mut().unwrap().remove("/clinvar");
+        },
+        "provenance: section /clinvar has no provenance entry",
+    );
+}
+
+#[test]
 fn bad_paralog_interval() {
     rejects(
         |v| {
