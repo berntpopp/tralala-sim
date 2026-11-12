@@ -138,21 +138,29 @@ in [outputs.md](outputs.md)). With mixed segments it cannot match truth `REPCN`.
 PRNP, `al_units` often matches and `REPCN` (counted segments only) does not. HTT 26/26 was called 28/37,
 because the CCG tail is read as impure CAG.
 
-Suspected tralala defects (catalogue emission, not truth):
+Tralala defects found by this run (catalogue emission, not truth); status after the run:
 1. **Primary motif ignores `counted_segments`.** `emit::motifs` takes the first repeat segment
    (or the first `pathogenic` class). CCD_RUNX2 counts `polyA` (GCN), but the catalogue says
    `(CAA)*`, the first unit of the fixed polyQ segment. EH calls are meaningless there, e.g. truth
    13/4, EH 1/28. RCPS_EIF4A3 takes its motif from the weight-0 pathogenic class (unit C), which no
    default allele contains. Fix: take the primary motif from the counted segments, or emit
    per-segment EH regions (the ponytail's upgrade path).
+   **Fixed (726ba1b):** the primary motif comes from `counted_segments` when set (CCD_RUNX2 →
+   `(GCG)*`). RCPS_EIF4A3 is unchanged: its 20 bp VNTR units fit a single-motif catalogue poorly.
 2. **Patched builds yield an unusable catalogue.** DBQD2_XYLT1 on hg38 patches a 15 bp reference
    interval with 256 bp from T2T, so every simulated allele is a 235–270 bp insertion. EH gets a 15 bp
    `(GCC)*` region and calls one allele as 1 unit. truth.vcf is correct (REF = hg38). The catalogue
    should flag or skip patched loci.
+   **Fixed (726ba1b):** patched loci are left out of every catalogue and listed in
+   `catalogs/skipped.tsv`.
 3. **Symlinked FASTA (usability).** tralala canonicalizes the FASTA path, so in genome mode it looks
    for the bwa index next to the symlink's target, not next to the link. A cluster symlink farm
    (`hg38.fa -> ...fna`, `hg38.fa.bwt -> ...fna.gz.bwt`) fails with "no bwa index". The workaround is
    a real FASTA file next to the linked index files.
+   **Fixed (e733165):** reference paths are made absolute without resolving symlinks.
+
+This run predates per-segment EH regions (#57, fbe7391), so HTT/TBP/ATXN8OS misses above use
+`(primary)*`; rerun to measure the change.
 
 Not covered: hg19/T2T, ReSeq2 error profiles, long-read callers (LongTR, straglr, strkit need
 PBSIM3 + minimap2 BAMs), and the seven packs without length bands.
