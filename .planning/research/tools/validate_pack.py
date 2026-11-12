@@ -41,26 +41,21 @@ def can_end(chain, lo, hi):
 
 
 def check_reference(pack, err):
-    """`reference` segments: base only, a non-empty span per build inside it, in reference order."""
+    """`reference` segments (base or allele class): a non-empty span per build inside it; base ones in
+    reference order, and no two overlapping on one class's haplotype; no count names a base one."""
     refs = [s for s in pack["segments"] if s["kind"] == "reference"]
     ref_ids = {s["id"] for s in refs}
-    for i, ac in enumerate(pack.get("allele_classes", [])):
-        for seg in ac["segments"]:
-            if seg["kind"] == "reference" or seg["id"] in ref_ids:
-                err.append(f"allele_classes/{i} ({ac['id']}): segment {seg['id']} is or replaces a reference segment")
+    classes = pack.get("allele_classes", [])
     named = [("variant", v["segment"]) for v in pack.get("variants", {}).values()]
     named += [("variant_rule", v["segment"]) for v in pack.get("variant_rules", [])]
     named += [("ranges.counted_segments", s) for s in (pack.get("ranges") or {}).get("counted_segments", [])]
     for what, s in named:
         if s in ref_ids:
             err.append(f"{what}: {s} is a reference segment (it has no units)")
-    for seg in refs:
+    for seg in refs + [s for ac in classes for s in ac["segments"] if s["kind"] == "reference"]:
         for b in sorted(set(seg["builds"]) - set(pack["builds"])):
             err.append(f"segment {seg['id']}: interval for unknown build {b}")
-    gene_minus = pack["unit_orientation"] == "gene" and pack["identity"]["strand"] == "-"
-    for b, c in sorted(pack["builds"].items()):
-        spans = []
-        for seg in refs:
+        for b, c in sorted(pack["builds"].items()):
             sp = seg["builds"].get(b)
             if sp is None:
                 err.append(f"segment {seg['id']}: no interval for build {b}")
@@ -68,14 +63,52 @@ def check_reference(pack, err):
                 err.append(f"segment {seg['id']}: builds.{b} [{sp['start0']}, {sp['end']}) is empty or outside "
                            f"the locus interval [{c['start0']}, {c['end']})")
             else:
-                spans.append(sp)
-        for p in c.get("patches", []):
-            if any(p["start0"] < s["end"] and s["start0"] < p["end"] for s in spans):
-                err.append(f"builds.{b}: patch [{p['start0']}, {p['end']}) overlaps a reference segment")
+                for p in c.get("patches", []):
+                    if p["start0"] < sp["end"] and sp["start0"] < p["end"]:
+                        err.append(f"builds.{b}: patch [{p['start0']}, {p['end']}) overlaps a reference segment")
+    gene_minus = pack["unit_orientation"] == "gene" and pack["identity"]["strand"] == "-"
+    for b, c in sorted(pack["builds"].items()):
+        spans = [seg["builds"][b] for seg in refs if b in seg["builds"]]
         if gene_minus != bool(c.get("reverse")):
             spans.reverse()  # assembly flips the segment order
         if any(x["end"] > y["start0"] for x, y in zip(spans, spans[1:])):
             err.append(f"builds.{b}: reference segments overlap or are not in reference order")
+    for i, ac in enumerate(classes):
+        if not any(s["kind"] == "reference" for s in ac["segments"]):
+            continue
+        repl = {s["id"]: s for s in ac["segments"]}
+        eff = [repl.get(s["id"], s) for s in pack["segments"]]
+        for b in sorted(pack["builds"]):
+            spans = sorted((s["builds"][b] for s in eff if s["kind"] == "reference" and b in s["builds"]),
+                           key=lambda x: x["start0"])
+            if any(x["end"] > y["start0"] for x, y in zip(spans, spans[1:])):
+                err.append(f"allele_classes/{i} ({ac['id']}): builds.{b}: reference segments overlap")
+
+
+def check_arrays(pack, err):
+    """`array` segments name known units; a class `duplicate` names an array block and >= 1 copy."""
+    classes = pack.get("allele_classes", [])
+    for seg in pack["segments"] + [s for ac in classes for s in ac["segments"]]:
+        if seg["kind"] == "array":
+            if not seg["units"]:
+                err.append(f"segment {seg['id']}: empty unit array")
+            for u in seg["units"]:
+                if u not in pack["units"]:
+                    err.append(f"segment {seg['id']}: unit {u!r} has no unit sequence")
+    for i, ac in enumerate(classes):
+        d = ac.get("duplicate")
+        if d is None:
+            continue
+        at = f"allele_classes/{i} ({ac['id']}): duplicate"
+        seg = next((s for s in ac["segments"] + pack["segments"] if s["id"] == d["segment"]), None)
+        if seg is None or seg["kind"] != "array":
+            err.append(f"{at}: segment {d['segment']} is not an array segment")
+            continue
+        n = len(seg["units"])
+        if not 1 <= d["start"] <= d["end"] <= n:
+            err.append(f"{at}: units {d['start']}..={d['end']} outside 1..={n} of {d['segment']}")
+        if d["copies"] < 1:
+            err.append(f"{at}: copies must be >= 1")
 
 
 def check(pack):
@@ -93,10 +126,13 @@ def check(pack):
             if not (c["start0"] <= p["start0"] <= p["end"] <= c["end"]):
                 err.append(f"builds.{b}: patch outside locus interval")
     check_reference(pack, err)
+    check_arrays(pack, err)
     reach_all = set()
     for seg in pack["segments"] + [s for ac in pack.get("allele_classes", []) for s in ac["segments"]]:
         if seg["kind"] == "fixed" and len(seg["sequence"]) % seg.get("unit_bp", 1):
             err.append(f"segment {seg['id']}: unit_bp {seg['unit_bp']} does not divide the sequence length")
+        if seg["kind"] == "array":
+            reach_all |= set(seg["units"])
         if seg["kind"] != "repeat":
             continue
         ch, ln = seg["chain"], seg["length"]

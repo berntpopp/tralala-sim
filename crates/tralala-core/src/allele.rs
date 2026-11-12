@@ -163,9 +163,13 @@ pub fn assemble(
     })?;
     // (sequence, map kind, genomic: copied from the reference, never reverse-complemented)
     let mut parts: Vec<(Vec<u8>, MapKind, bool)> = Vec::new();
+    let class = pack.allele_classes.iter().find(|c| c.id == haplotype.class);
     for seg in &haplotype.segments {
-        let base = pack.segments.iter().find(|s| s.id() == seg.id);
-        if let Some(Segment::Reference { builds, .. }) = base {
+        // The class's replacement, else the base segment (a class may copy a paralog interval).
+        let def = class
+            .and_then(|c| c.segments.iter().find(|s| s.id() == seg.id))
+            .or_else(|| pack.segments.iter().find(|s| s.id() == seg.id));
+        if let Some(Segment::Reference { builds, .. }) = def {
             let (bytes, kind) = reference_bytes(pack, build, &seg.id, builds, refs.body)?;
             parts.push((bytes, kind, true));
             continue;

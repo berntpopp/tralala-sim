@@ -25,7 +25,7 @@
 | `flank_bp` | no | default flank length (the run config overrides it) | assembly |
 | `units` | yes | symbol → DNA | alphabet |
 | `segments[]` | yes | ordered `fixed`, `choice`, `repeat` (chain + length) or `reference` (per-build interval) | structure sampling |
-| `allele_classes[]` | no | allele-level alternatives that replace segments by id, with a weight (0 = only when explicitly requested) and a label | motif replacement (RFC1, FAME, BEAN1), insertion alleles (TAF1 SVA), LOI (HTT) |
+| `allele_classes[]` | no | allele-level alternatives that replace segments by id (any kind, `reference` included), with a weight (0 = only when explicitly requested), a label and an optional `duplicate {segment, start, end, copies}` block duplication of an `array` segment | motif replacement (RFC1, FAME, BEAN1), insertion alleles (TAF1 SVA), LOI (HTT), block duplication (PLIN4-style), hybrid alleles (CEL-HYB-style) |
 | `ranges` | no | `bands[]` (label, min, max, phenotype), `counted_segments`, `zygosity_rule`; band labels: normal, intermediate, premutation (unstable carrier range, e.g. FMR1 55-200), reduced_penetrance, uncertain, pathogenic, risk, contraction_pathogenic | truth labels only |
 | `variants` | no | catalogue: segment, allowed_units, optional allowed_indices, `edits[{start, del_len, ins}]`, class, citation, strict | variant placement |
 | `variant_rules[]` | no | class rules such as `net_len_mod3` and `allowed_indices` | truth labels |
@@ -41,7 +41,8 @@
 | `fixed` | `sequence` | HTT `CAACAGCCGCCA` between the CAG and CCG tracts |
 | `choice` | `options[{sequence, weight}]` | PRNP R2 unit variants, MUC1 4/4p if written explicitly |
 | `repeat` | `chain{start, transitions, end_states}`, `length` (`fixed`, `uniform`, `truncated_normal`, `empirical` pmf) | HTT CAG self-loop; MUC1 36-unit chain ending in "9"; polyalanine GCN codon states |
-| `reference` | `builds{<build>: {start0, end}}` | REGION_ARX: the 84 bp between the PRTS_ARX and EIEE1_ARX tracts, copied from the reference FASTA per build; no units, never counted, never reverse-complemented; a `Flank`-kind map record with its reference start |
+| `array` | `units[]` (symbols) | a fixed reference unit array of mostly distinct units (PLIN4-style); a counted repeat segment that is never sampled; a class `duplicate` copies a block of it at structure resolution, before variants and SNPs |
+| `reference` | `builds{<build>: {start0, end}}` | REGION_ARX: the 84 bp between the PRTS_ARX and EIEE1_ARX tracts, copied from the reference FASTA per build; no units, never counted, never reverse-complemented; a `Flank`-kind map record with its reference start. In an allele class it replaces a segment with that interval (a paralog's sequence for a hybrid allele) |
 
 Length counts units of that segment. Classification bands count the units of `ranges.counted_segments`, so convention mismatches between sources (PRNP R1, PABPN1 GCG-only, HTT polyQ) are explicit.
 
@@ -57,9 +58,10 @@ These are errors unless marked as warnings:
 7. Segment ids are unique. Variant, rule and range segment references must exist.
 8. `start0 < end` for each build, and patches lie inside the interval (so they never touch the reference flanks; the segments supply the sequence).
 9. Every present data section has provenance, and every provenance pointer resolves.
-10. `reference` segments: base segments only (no allele class is or replaces one; no variant, rule or counted segment names one); every build has a non-empty interval for each, inside `[start0, end)`, not overlapping a patch; and in each build they follow reference order (reversed for gene-orientation minus-strand packs and `reverse` builds) without overlap.
+10. `reference` segments (base or allele class): no variant, rule or counted segment names a base one; every build has a non-empty interval for each, inside `[start0, end)`, not overlapping a patch; in each build the base ones follow reference order (reversed for gene-orientation minus-strand packs and `reverse` builds) without overlap; and on each class's haplotype (base segments with the class's replacements) no two overlap, in any order.
+11. `array` segments are non-empty and name known units. An allele class `duplicate` names an `array` segment of that class (its replacement, else the base one), with `1 <= start <= end <= len` and `copies >= 1`.
 
-Negative tests: six broken packs (unknown state, dead end, missing provenance, bad interval, non-ACGT unit, dangling pointer) are each rejected with the right error; `crates/tralala-core/tests/region.rs` breaks the region fixture once per rule 10 case.
+Negative tests: six broken packs (unknown state, dead end, missing provenance, bad interval, non-ACGT unit, dangling pointer) are each rejected with the right error; `crates/tralala-core/tests/region.rs` breaks the region fixture once per rule 10 case, `crates/tralala-core/tests/structure.rs` the structure fixture once per class reference and rule 11 case.
 
 ## 4. How packs are produced
 
@@ -79,4 +81,4 @@ MucOneUp config.json ─ tools/port_muconeup.py ───────► packs/A
 
 - **Methylation and mosaicism:** these are sample and allele attributes in the run config, not pack data. The pack only declares that they are meaningful (a future `attributes` section).
 - **Region packs** (done, issue #31): several repeat loci on one haplotype, such as ARX ×2 (`packs/REGION_ARX`), HOXA13 ×3 and RUNX2 polyQ+polyA, are one pack with several repeat segments separated by `fixed` sequence or `reference` segments (a reference interval copied per build). Open: per-tract truth VCF records and catalogue entries, and per-tract `ranges` bands (one `ranges` block per pack today).
-- **CEL-HYB / structural operations** (`duplicate_units`, `hybrid`): a variant kind beyond unit edits.
+- **Structural operations** (engine done, issues #15 and #16): block duplication is an allele class `duplicate` on an `array` segment, applied when the structure is resolved (not a post-hoc variant, which would shift unit indices under variants, SNP targets and the twin); a hybrid is an allele class with `reference` segments (no new segment kind). Open: the PLIN4 and CEL data (which units duplicate; CEL-HYB breakpoints and the CELP VNTR), several blocks per class, duplication of sampled repeats.

@@ -108,14 +108,13 @@ fn reference_segments_have_no_units() {
         |v| v["ranges"]["counted_segments"] = json!(["aag", "gap"]),
         "ranges.counted_segments: gap is a reference segment",
     );
-    rejects(
-        |v| {
-            v["allele_classes"] = json!([{"id": "x", "weight": 1.0,
-                "segments": [{"id": "gap", "kind": "fixed", "sequence": "GTACGT"}]}]);
-            v["provenance"]["/allele_classes"] = json!([{"source": "test"}]);
-        },
-        "allele_classes/0 (x): segment gap is or replaces a reference segment",
-    );
+    // An allele class may replace a reference segment (fixtures/toy/toy_struct.pack.json covers
+    // class reference segments).
+    let mut v = region();
+    v["allele_classes"] = json!([{"id": "x", "weight": 1.0,
+        "segments": [{"id": "gap", "kind": "fixed", "sequence": "GTACGT"}]}]);
+    v["provenance"]["/allele_classes"] = json!([{"source": "test"}]);
+    Pack::from_json(&v.to_string()).unwrap();
 }
 
 #[test]

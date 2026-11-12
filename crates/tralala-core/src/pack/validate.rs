@@ -33,6 +33,7 @@ impl Pack {
         self.check_segment_refs(&mut r);
         self.check_builds(&mut r);
         self.check_reference_segments(&mut r);
+        self.check_arrays(&mut r);
         self.check_sequences_and_weights(&mut r);
         let reach_all = self.check_repeats(&mut r);
         for u in self.units.keys().filter(|u| !reach_all.contains(*u)) {
@@ -194,6 +195,9 @@ impl Pack {
         let mut reach_all = BTreeSet::new();
         let class_segs = self.allele_classes.iter().flat_map(|ac| &ac.segments);
         for seg in self.segments.iter().chain(class_segs) {
+            if let Segment::Array { units, .. } = seg {
+                reach_all.extend(units.iter().cloned());
+            }
             let Segment::Repeat { id, chain, length } = seg else {
                 continue;
             };
@@ -451,7 +455,7 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
                 _ => {}
             }
         }
-        Segment::Reference { .. } => {}
+        Segment::Reference { .. } | Segment::Array { .. } => {}
     }
 }
 

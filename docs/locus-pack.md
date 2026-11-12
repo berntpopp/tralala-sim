@@ -5,11 +5,32 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
 
 - **Format:** `tralala-locus-pack/1`, JSON Schema 2020-12 in
   [`schemas/locus-pack.schema.json`](../schemas/locus-pack.schema.json).
-- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat` and `reference` segments. A repeat is a
+- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat`, `array` and `reference` segments. A repeat is a
   Markov chain over a unit alphabet; a pure STR is a one-state self-loop. Allele classes replace
   segments for motif-replacement and insertion alleles. A fixed segment with `unit_bp: k` is split
   into counted units of k bp (truth lists each with its sequence as symbol), for spacers the count
   convention includes (e.g. the ATXN3 CAG CAG CAA AAG CAG CAA prefix); without it, it is one unit.
+- **Unit arrays and block duplication:** an `array` segment, `{"id": "vntr", "kind": "array",
+  "units": ["U1", "U2", ...]}`, is a fixed list of unit symbols (for VNTRs whose reference units
+  are mostly distinct): a counted repeat segment that variants can target, but never sampled, so
+  run configs give it no `lengths` or `chain`. An allele class can duplicate a block of it:
+  `"duplicate": {"segment": "vntr", "start": 10, "end": 17, "copies": 1}` inserts `copies` extra
+  copies of units `start..=end` (1-based, of the source array) right after unit `end`; whole units
+  are copied, so the block stays in frame when the units are. The duplication is part of the
+  structure, applied before variants and SNPs: unit indices (`allowed_indices`, variant `unit`,
+  the coordinate map, SNP targets) count the duplicated array, and the wildtype twin keeps it.
+  `truth.json` gives each such haplotype a `duplicate` object in source indices. One block per
+  class, on `array` segments only (ponytail). No shipped pack uses this yet: which PLIN4 units
+  duplicate is not curated (issue #16); `fixtures/toy/toy_struct.pack.json` is synthetic.
+- **Hybrid alleles:** an allele class may hold `reference` segments, and may replace one. A class
+  `reference` segment replaces the base segment of that id with a copied reference interval, e.g.
+  a paralog's sequence; it must lie inside the pack interval like any reference segment (so the
+  pack interval has to cover the paralog), and on that class's haplotype no two reference segments
+  may overlap (a SNP's reference-position target must name one base), though they need not be in
+  reference order. Caveat for CEL-HYB1 (issue #15): it is an NAHR deletion whose 3' side is CELP,
+  so a pack would span CEL through CELP and the class would replace every segment from the
+  breakpoint through the 3' end of the region (CEL's 3' part and the intergenic sequence deleted,
+  CELP's kept). The breakpoints and the CELP VNTR are not curated, so the CEL pack is out of scope.
 - **Methylation:** an allele class may set `methylation` (in [0, 1], the fraction of CpG sites
   methylated) as the default for haplotypes of that class; the run config overrides it per
   haplotype. Set it only with a citation in `provenance`; no shipped pack sets it yet.
@@ -20,7 +41,7 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   kilobases long. Every build needs an interval for every reference segment; it must be non-empty,
   inside that build's `[start0, end)`, and the reference segments must follow reference order
   (after the gene-orientation/`reverse` flip) without overlapping each other or a patch. A
-  reference segment is never counted and has no units: allele classes, variants, variant rules and
+  reference segment is never counted and has no units: variants, variant rules and
   `ranges.counted_segments` may not name it. It is genome sequence, so it is never
   reverse-complemented. In `truth.json` it is a segment with 0 units and a map block with
   `flank_ref_start0` (like the flanks), so reads and SNPs in it map back to the genome; random
