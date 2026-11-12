@@ -1,4 +1,5 @@
 use super::*;
+use crate::pack::Patch;
 use crate::sample::{SegmentInstance, UnitInstance};
 
 /// Gene-minus pack in gene orientation: units CAG/CAA are emitted as CTG/TTG. Interval
@@ -106,6 +107,7 @@ fn vcf_record_and_catalogs() {
         eh,
         json!([{"LocusId":"T_G","LocusStructure":"(TTG)*","ReferenceRegion":"c:10-16","VariantType":"Repeat"}])
     );
+    assert_eq!(cats["skipped.tsv"], "id\treason\n");
 }
 
 #[test]
@@ -290,4 +292,44 @@ fn eh_regions_skip_multi_state_chains() {
     let b = &dm2.builds["hg38"];
     let body = "A".repeat(usize::try_from(b.end - b.start0).expect("len"));
     assert!(eh_entry(&dm2, "hg38", &body)["VariantId"].is_null());
+}
+
+#[test]
+fn primary_motif_comes_from_counted_segments() {
+    // The uncounted polyQ comes first; the counted polyA must still give the motif.
+    let p: Pack =
+        serde_json::from_str(include_str!("../../../../packs/CCD_RUNX2/pack.json")).expect("pack");
+    assert_eq!(motifs(&p, "hg38").expect("m")[0], "GCG");
+}
+
+#[test]
+fn patched_build_is_skipped_in_catalogs() {
+    // A patched build: no catalogue entries, the locus is listed as skipped; truth.vcf keeps it.
+    let mut p = pack(false);
+    p.builds.get_mut("b").expect("b").patches.push(Patch {
+        start0: 11,
+        end: 12,
+        sequence: "T".into(),
+        reason: "r".into(),
+    });
+    let h = hap(1, 1.0, &["CAG", "CAG"]);
+    let haps = [(&h, b"CTGCTG".as_slice())];
+    let l = LocusTruth {
+        pack: &p,
+        build: "b",
+        chrom: "c",
+        chrom_len: 100,
+        ref_padded: b"aCTGCTG",
+        haps: &haps,
+        snps: &[],
+    };
+    let cats = catalogs(&[l]).expect("catalogs");
+    assert_eq!(cats["skipped.tsv"], "id\treason\nT_G\tpatched_build\n");
+    assert_eq!(cats["trgt.bed"], "");
+    assert_eq!(cats["expansionhunter.json"], "[]\n");
+    assert!(
+        truth_vcf(&[l], "S1", &[])
+            .expect("vcf")
+            .contains("TRID=T_G")
+    );
 }
