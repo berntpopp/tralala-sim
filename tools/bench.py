@@ -115,10 +115,41 @@ def counts(text):
     return None if text in (None, "", ".") else sorted(int(x) for x in text.split("/"))
 
 
-def compare(truth, called):
-    """Rows for each truth locus (called may lack it: no call). Pure: no files or tools."""
+def segment_truth(haps):
+    """truth.json rows -> {"<locus>_<segment id>": sorted units}, the join for per-segment
+    ExpansionHunter VariantIds (docs/outputs.md). Per copy only the largest-fraction component,
+    as in truth.vcf."""
+    main = {}
+    for h in haps:
+        k = (h["locus"], h["copy"])
+        if k not in main or h["fraction"] > main[k]["fraction"]:
+            main[k] = h
+    out = {}
+    for h in main.values():
+        for seg in h["segments"]:
+            if seg["repeat"]:
+                out.setdefault(f"{h['locus']}_{seg['id']}", []).append(seg["units"])
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def compare(truth, called, segments=None):
+    """Rows for each truth locus (called may lack it: no call). A locus called per segment
+    (VariantIds `<locus>_<segment>` with truth in `segments`) gets one row per segment instead.
+    Pure: no files or tools."""
     rows = []
     for key, (chrom, pos, info, fmt) in sorted(truth.items()):
+        per_seg = sorted(k for k in called if k.startswith(key + "_") and k in (segments or {}))
+        if key not in called and per_seg:
+            for k in per_seg:
+                c, t = counts(called[k][3].get("REPCN")), segments[k]
+                ok = c is not None and len(c) == len(t)
+                rows.append({"locus": k, "chrom": called[k][0], "pos": called[k][1],
+                             "truth_repcn": "/".join(map(str, t)), "al_units": "/".join(map(str, t)),
+                             "truth_al_bp": ".", "eh_repcn": "/".join(map(str, c)) if c else ".",
+                             "eh_repci": called[k][3].get("REPCI", "."),
+                             "exact": int(ok and c == t), "exact_al_units": int(ok and c == t),
+                             "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA"})
+            continue
         motif = info["MOTIFS"].split(",")[0]
         al = [int(x) for x in fmt["AL"].split(",")]
         t = counts(fmt["REPCN"])
@@ -154,6 +185,7 @@ def call(a):
         if not bams:
             sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"bwa_mem\" }}`")
         truth = records(d / "truth.vcf")
+        segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
             prefix = d / "bench" / bam.stem
             prefix.parent.mkdir(exist_ok=True)
@@ -163,7 +195,7 @@ def call(a):
                                capture_output=True, text=True)
             if r.returncode:
                 sys.exit(f"bench: ExpansionHunter failed on {bam}:\n{r.stderr.strip()[-1000:]}")
-            for row in compare(truth, records(f"{prefix}.vcf")):
+            for row in compare(truth, records(f"{prefix}.vcf"), segments):
                 rows.append({"run": str(d), "bam": bam.name, **row})
     text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
