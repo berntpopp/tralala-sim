@@ -9,30 +9,31 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 use tralala_core::adapter::{
-    AdapterDef, AdapterKind, Determinism, FastqRecord, NativeBasic, Quantity, ReadSimulator,
-    SimReads,
+    AdapterDef, AdapterKind, Determinism, NativeBasic, Quantity, ReadSimulator,
 };
 use tralala_core::allele::{Assembled, RefSlices, assemble};
 use tralala_core::config::{Library, Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
-use tralala_core::library;
 use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::snp::{Snp, SnpSpec};
-use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
 use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
-use crate::io::{fetch, gzip, read_fai, write_fasta, write_fastq};
+use crate::io::{fetch, read_fai, write_fasta};
 
 mod fingerprint;
 mod jobs;
+mod libjobs;
+mod reads;
 mod snps;
 mod sweep;
 mod truth;
 use fingerprint::run_fingerprint;
 use jobs::simulate_jobs;
+use libjobs::{Job, library_jobs};
+use reads::{RunCtx, simulate_adapter};
 use truth::truth_json;
 
 /// Bin-level errors are messages with their context already attached.
@@ -418,199 +419,6 @@ fn write_run(
         }
     }
     Ok(infos)
-}
-
-/// One haplotype's input to a simulator: which assembled haplotype, the slice simulated
-/// (whole haplotype for WGS, the amplicon otherwise) and how much.
-struct Job<'a> {
-    asm: &'a Assembled,
-    offset: usize,
-    len: usize,
-    quantity: Quantity,
-}
-
-fn library_jobs<'a>(lib: &Library, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
-    let mut jobs = Vec::new();
-    match lib {
-        Library::Wgs { coverage, .. } => {
-            for l in loci {
-                let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
-                let cov = library::wgs_coverages(*coverage, l.copies, &fractions);
-                for (a, c) in l.asm.iter().zip(cov) {
-                    jobs.push(Job {
-                        asm: a,
-                        offset: 0,
-                        len: a.sequence.len(),
-                        quantity: Quantity::Coverage(c),
-                    });
-                }
-            }
-        }
-        Library::Amplicon {
-            assay, reads, pcr, ..
-        } => {
-            let l = loci
-                .iter()
-                .find(|l| l.pack.assays.amplicon.iter().any(|x| &x.name == assay))
-                .ok_or_else(|| format!("library: no pack defines amplicon assay {assay:?}"))?;
-            let def = l
-                .pack
-                .assays
-                .amplicon
-                .iter()
-                .find(|x| &x.name == assay)
-                .ok_or("unreachable")?;
-            let params = pcr
-                .or(def.pcr_bias)
-                .ok_or_else(|| format!("library {assay}: no pcr parameters in config or pack"))?;
-            let spans = l
-                .asm
-                .iter()
-                .map(|a| {
-                    library::find_amplicon(
-                        &a.sequence,
-                        &def.forward_primer,
-                        &def.reverse_primer,
-                        assay,
-                    )
-                })
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(ctx(&l.pack.id))?;
-            let lens: Vec<usize> = spans.iter().map(|(s, e)| e - s).collect();
-            let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
-            let counts = library::pcr_counts(&lens, &fractions, *reads, &params);
-            for ((a, (s, e)), n) in l.asm.iter().zip(spans).zip(counts) {
-                jobs.push(Job {
-                    asm: a,
-                    offset: s,
-                    len: e - s,
-                    quantity: Quantity::Reads(n),
-                });
-            }
-        }
-    }
-    Ok(jobs)
-}
-
-struct RunCtx<'a> {
-    cfg: &'a RunConfig,
-    run8: &'a str,
-    lib: usize,
-    adapter: &'a str,
-}
-
-fn simulate_adapter(
-    dir: &Path,
-    c: &RunCtx<'_>,
-    def: &AdapterDef,
-    sim: &dyn ReadSimulator,
-    jobs: &[Job<'_>],
-) -> Res<ReadsInfo> {
-    let (mut r1, mut r2, mut rows) = (Vec::new(), Vec::new(), Vec::<ManifestRow>::new());
-    let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
-    let mut post_argv = Vec::new();
-    let mut conversions = Vec::new();
-    let outs = simulate_jobs(c, def, sim, jobs);
-    for (job, out) in jobs.iter().zip(outs) {
-        conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
-        let mut out: SimReads = out.map_err(ctx(c.adapter))?;
-        if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
-            return Err(format!(
-                "{}: mixed single- and paired-end output",
-                c.adapter
-            ));
-        }
-        argv.push(std::mem::take(&mut out.argv));
-        post_argv.push(std::mem::take(&mut out.post_argv));
-        version = std::mem::take(&mut out.tool_version);
-        collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
-    }
-    let base = format!("L{}.{}", c.lib, c.adapter);
-    let fastq = write_lib_reads(dir, &base, [&r1, &r2], paired == Some(true), c.cfg.run.gzip)?;
-    fs::write(
-        dir.join("reads").join(format!("{base}.manifest.tsv")),
-        manifest_tsv(&rows),
-    )
-    .map_err(ctx(&base))?;
-    Ok(ReadsInfo {
-        file: base,
-        adapter: c.adapter.to_owned(),
-        determinism: adapter_determinism(def),
-        tool_version: version,
-        argv,
-        post_argv,
-        reads: rows.len(),
-        conversions,
-        fastq,
-        alignment: None,
-    })
-}
-
-fn adapter_determinism(def: &AdapterDef) -> Determinism {
-    match def.kind {
-        AdapterKind::Native => Determinism::Exact,
-        AdapterKind::Command => def
-            .seed
-            .as_ref()
-            .map_or(Determinism::None, |s| s.determinism),
-    }
-}
-
-type Sinks<'s> = (
-    &'s mut Vec<FastqRecord>,
-    &'s mut Vec<FastqRecord>,
-    &'s mut Vec<ManifestRow>,
-);
-
-/// Rename one haplotype's reads `tll:{run8}:{hap}:{n}` and annotate them against the map.
-fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
-    let mates = out.r2.unwrap_or_default();
-    for (i, rec) in out.r1.into_iter().enumerate() {
-        let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
-        let span = out
-            .origins
-            .get(i)
-            .copied()
-            .flatten()
-            .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
-        rows.push(annotate(job.asm, &name, &rec.name, span));
-        if let Some(m) = mates.get(i) {
-            r2.push(FastqRecord {
-                name: name.clone(),
-                ..m.clone()
-            });
-        }
-        r1.push(FastqRecord { name, ..rec });
-    }
-}
-
-/// Writes `name`, or `name.gz` when `gz`.
-/// Write R1 (and R2 when paired); returns the file names as written, for the aligner.
-fn write_lib_reads(
-    dir: &Path,
-    base: &str,
-    reads: [&[FastqRecord]; 2],
-    paired: bool,
-    gz: bool,
-) -> Res<Vec<String>> {
-    let ext = if gz { "fastq.gz" } else { "fastq" };
-    let mut names = Vec::new();
-    for (mate, recs) in ["R1", "R2"].iter().zip(reads).take(1 + usize::from(paired)) {
-        write_reads(dir, &format!("{base}.{mate}.fastq"), recs, gz)?;
-        names.push(format!("{base}.{mate}.{ext}"));
-    }
-    Ok(names)
-}
-
-fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()> {
-    let mut buf = Vec::new();
-    write_fastq(&mut buf, recs).map_err(ctx(name))?;
-    let (name, buf) = if gz {
-        (format!("{name}.gz"), gzip(&buf).map_err(ctx(name))?)
-    } else {
-        (name.to_owned(), buf)
-    };
-    fs::write(dir.join("reads").join(&name), buf).map_err(ctx(&name))
 }
 
 fn write_json(path: &Path, v: &Value) -> Res<()> {

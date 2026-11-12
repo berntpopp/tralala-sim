@@ -5,7 +5,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use tralala_core::adapter::{AdapterDef, HaploidJob, ReadSimulator, SimReads};
 use tralala_core::rng::derive_seed;
 
-use super::{Job, RunCtx};
+use super::libjobs::Job;
+use super::reads::RunCtx;
 
 /// Run `jobs` on up to `run.threads` workers; results come back in job order, so output bytes
 /// never depend on the thread count. `run.threads` is shared out: each job's tool gets
