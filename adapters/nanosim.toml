@@ -22,11 +22,13 @@ determinism = "none"
 thread_sensitive = true
 
 [outputs]
-# One glob matches {prefix}_aligned_reads.fastq and {prefix}_unaligned_reads.fastq (sorted, concatenated).
+# One glob matches {prefix}_aligned_reads.fastq and {prefix}_unaligned_reads.fastq (sorted,
+# concatenated), on purpose: both files are reads; the origin parser tells them apart by name.
 reads  = ["{prefix}_*aligned_reads.fastq"]
 format = "fastq"
 
 [origin]
-# Unaligned reads carry a meaningless position and the name embeds the record name (may contain
-# '_'), so v0.1 records the haplotype only. ponytail: upgrade to a name template for aligned reads.
-kind = "haplotype_only"
+# Names `{ref}_{pos}_{aligned|perfect|unaligned}_{idx}_{F|R}_{head}_{middle}_{tail}`, parsed
+# right to left: aligned/perfect reads get [pos, pos + middle) (middle = reference span), clamped
+# to the haplotype; unaligned reads (random sequence) stay origin-less. Chimeric reads are an error.
+kind = "nanosim"
