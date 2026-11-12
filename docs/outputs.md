@@ -112,7 +112,8 @@ Limits (`ponytail`):
 on `fixtures/sca7/` (20 kb of GRCh38 chr3), aligns with `bwa_mem`, runs ExpansionHunter 5.0.0 with
 `catalogs/expansionhunter.json` and requires its `REPCN` (`10/38`) and position to equal
 `truth.vcf`. On the full hg38, SCA6 13/25 and SCA7 10/38 with ReSeq2 reads were also recovered
-exactly, and `bcftools norm --check-ref e` accepts every `REF`.
+exactly, and `bcftools norm --check-ref e` accepts every `REF`. The pack-wide benchmark
+(`tools/bench.py`, `make bench`) and its results are in [benchmark.md](benchmark.md).
 
 ExpansionHunter is PolyForm Strict 1.0.0 (noncommercial use permitted) and is installed, never
 shipped. TRGT's licence limits it to PacBio-instrument data, so it is not run here (issue #4).
