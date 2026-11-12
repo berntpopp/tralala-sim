@@ -25,6 +25,15 @@
   "strand": "+"
  },
  "licence": "CC0-1.0",
+ "paralogs": [
+  {
+   "build": "toy",
+   "chrom": "chrT",
+   "end": 3800,
+   "note": "synthetic background interval for paralog tests",
+   "start0": 3500
+  }
+ ],
  "provenance": {
   "/builds/toy": [
    {
@@ -40,6 +49,12 @@
   ],
   "/identity": [
    {
+    "source": "synthetic fixture"
+   }
+  ],
+  "/paralogs": [
+   {
+    "note": "arbitrary LCG reference interval, not a real paralog",
     "source": "synthetic fixture"
    }
   ],

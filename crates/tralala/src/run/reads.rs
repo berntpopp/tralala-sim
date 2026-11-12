@@ -7,6 +7,7 @@ use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads,
 };
 use tralala_core::config::RunConfig;
+use tralala_core::rng::Stream;
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
 use super::libjobs::Job;
@@ -83,17 +84,24 @@ type Sinks<'s> = (
     &'s mut Vec<ManifestRow>,
 );
 
-/// Rename one haplotype's reads `tll:{run8}:{hap}:{n}` and annotate them against the map.
+/// Thin one haplotype's templates (capture/GC, stream `thin/{lib}/{adapter}/{hap}`; mates share
+/// the decision), then rename the kept ones `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
 fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
     let mates = out.r2.unwrap_or_default();
+    let thin = c.cfg.library[c.lib].thinning();
+    let path = format!("thin/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+    let mut rng = Stream::new(c.cfg.run.seed, &path);
     for (i, rec) in out.r1.into_iter().enumerate() {
-        let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
         let span = out
             .origins
             .get(i)
             .copied()
             .flatten()
             .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
+        if thin.is_some_and(|t| !t.keep(job.asm, span.map(|(s, e, _)| (s, e)), &mut rng)) {
+            continue;
+        }
+        let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
         rows.push(annotate(job.asm, &name, &rec.name, span));
         if let Some(m) = mates.get(i) {
             r2.push(FastqRecord {

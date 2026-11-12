@@ -60,6 +60,8 @@ struct Locus {
     snps: Vec<Vec<Snp>>,
     /// The locus ± `align_pad_bp` on the reference, aligned against in region mode.
     piece: Piece,
+    /// Paralog background haplotypes; loaded only when some library sets `paralogs = true`.
+    paralogs: Vec<Assembled>,
 }
 
 /// Options from the command line.
@@ -91,11 +93,8 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     let mut inputs = BTreeMap::new();
     let snp_specs = snps::read_file(cfg, &mut inputs)?;
     for (i, spec) in cfg.locus.iter().enumerate() {
-        let (locus, region_sha, warn) = load_locus(cfg, i, &snp_specs)?;
-        inputs.insert(
-            format!("region/{}", locus.pack.id),
-            Value::String(region_sha),
-        );
+        let (locus, locus_inputs, warn) = load_locus(cfg, i, &snp_specs)?;
+        inputs.extend(locus_inputs);
         warnings.extend(warn.into_iter().map(|w| format!("{}: {w}", spec.pack)));
         loci.push(locus);
     }
@@ -108,6 +107,7 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     let abs = |p: &Path| fs::canonicalize(p).map_err(ctx(p.display()));
     let work_root = abs(&out)?.join("work");
     let sims = load_adapters(cfg, &abs(&opts.adapters)?, &work_root)?;
+    libjobs::check_libraries(cfg, &loci, &sims)?;
     for (id, (def, _)) in &sims {
         for (k, v) in &def.params {
             if Path::new(v).is_file() {
@@ -176,8 +176,8 @@ fn contig(reference: &Reference, fai: &Path, chrom: &str) -> Res<(String, u64)> 
     Ok((chrom.to_string(), len))
 }
 
-/// A loaded locus, its region hash (an input) and the pack warnings.
-type Loaded = (Locus, String, Vec<String>);
+/// A loaded locus, its fingerprint inputs (region hash, paralogs) and the pack warnings.
+type Loaded = (Locus, libjobs::Inputs, Vec<String>);
 
 fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let spec = &cfg.locus[i];
@@ -224,6 +224,8 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     };
     let mut asm = assemble_all(&pack, &haps, build_name, &refs)?;
     let snps = snps::place(cfg, master, &mut asm, snp_specs).map_err(ctx(&pack.id))?;
+    let (paralogs, mut inputs) = libjobs::load_paralogs(cfg, &pack, reference, flank)?;
+    inputs.push((format!("region/{}", pack.id), json!(sha256_hex(&region))));
     let locus = Locus {
         pack,
         build: build_name.clone(),
@@ -237,8 +239,9 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
         asm,
         snps,
         piece,
+        paralogs,
     };
-    Ok((locus, sha256_hex(&region), report.warnings))
+    Ok((locus, inputs, report.warnings))
 }
 
 fn assemble_all(
@@ -275,6 +278,7 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         copies: l.copies,
         snps: l.snps.clone(),
         piece: l.piece.clone(),
+        paralogs: l.paralogs.clone(),
     })
 }
 
