@@ -55,6 +55,36 @@ class Compare(unittest.TestCase):
         self.assertEqual((rows["HTT_ccg"]["exact"], rows["HTT_ccg"]["abs_err"]), (0, 1))
 
 
+H = "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tbench\n"
+
+
+class LongRead(unittest.TestCase):
+    # Record lines from the SCA7 12/60 pilot (hg38, PBSIM3 HiFi), sequences shortened.
+    def test_callers_to_units(self):
+        longtr = H + ("chr3\t63912686\tSCA7\tCAG\tC,C\t.\t.\tSTART=63912686;END=63912715;MOTIF=CAG;PERIOD=3\t"
+                      "GT:GB:Q\t1|2:6|150:1.00\n")
+        straglr = H + ("chr3\t63912685\t.\tG\t<CNV:TR>,<CNV:TR>\t.\tPASS\tEND=63912715;LOCUS=SCA7;RUS_REF=CAG;"
+                       "RB=37,180\tGT:DP:AS\t1/2:30:15,15\n"
+                       "chr4\t100\t.\tG\t<CNV:TR>\t.\tPASS\tEND=130;LOCUS=HOM;RUS_REF=CAG;RB=36\tGT\t0/1\n")
+        strkit = H + "chr3\t63912685\tSCA7\tG\tG,G\t.\t.\tVT=str;MOTIF=CAG\tGT:DP:MC\t1/2:30:12,59\n"
+        nocall = H + "chr3\t63912686\tSCA7\tCAG\t.\t.\t.\tSTART=63912686;END=63912715;PERIOD=3\tGT:GB\t.:.\n"
+        rep = lambda t, c: {k: v[3]["REPCN"] for k, v in bench.lr_records(t, c).items()}
+        self.assertEqual(bench.lr_records(longtr, "longtr", {"SCA7": "CAG"})["SCA7"][3]["REPCN"], "12/60")
+        # FRDA pilot record: a motif list gives PERIOD=-1, so units use the catalogue's first motif (18 bp + GB)
+        frda = H + ("chr9\t69037286\tFRDA\tGAA\tG,G\t.\t.\tSTART=69037287;END=69037304;MOTIF=GAA,GAAGGA;PERIOD=-1\t"
+                    "GT:GB\t1|2:-3|44\n")
+        self.assertEqual(bench.lr_records(frda, "longtr", {"FRDA": "GAA,GAAGGA"})["FRDA"][3]["REPCN"], "5/21")
+        straglr += "chr3\t138946020\t.\tC\t\t.\tPASS\tEND=138946062;LOCUS=FOXL2;RUL_REF=12\tGT:DP:AS\t0:28:28\n"
+        motifs = {"SCA7": "CAG", "HOM": "CAG", "FOXL2": "CGC"}
+        self.assertEqual({k: v[3]["REPCN"] for k, v in bench.lr_records(straglr, "straglr", motifs).items()},
+                         {"SCA7": "12/60", "HOM": "10/12", "FOXL2": "14/14"})  # 0 = ref (30 bp); lone allele = hom
+        self.assertEqual(rep(strkit, "strkit"), {"SCA7": "12/59"})
+        self.assertEqual(bench.lr_records(nocall, "longtr", {"SCA7": "CAG"})["SCA7"][3]["REPCN"], ".")
+        truth = parse(TRUTH)  # SCA7 truth 38/10
+        (row,) = [r for r in bench.compare(truth, bench.lr_records(strkit, "strkit")) if r["locus"] == "SCA7"]
+        self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), ("12/59", 0, 23))
+
+
 class Sweep(unittest.TestCase):
     def test_values_and_segment(self):
         pack = {"ranges": {"bands": [{"min": 4, "max": 27}, {"min": 28, "max": 33}, {"min": 37, "max": None}],
