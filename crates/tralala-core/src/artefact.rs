@@ -1,0 +1,464 @@
+//! Amplicon molecule artefacts (issue #34): PCR stutter and chimeras as extra templates.
+//!
+//! Library stage only: each artefact is a molecule spliced from the assembled parent amplicons,
+//! simulated as its own job with reads carved from its parent's PCR count. Artefacts never
+//! enter the haplotypes or their truth.
+//!
+//! ponytail: smear, concatemer and off-target products are not modelled; upgrade: more
+//! molecule kinds here (MucOneUp's `MoleculeModel`, research 01 §2.8).
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::{Deserialize, Serialize};
+
+use crate::allele::{Assembled, MapKind, MapRecord};
+use crate::library::largest_remainder;
+use crate::rng::Stream;
+
+/// A chimera junction needs homology: the `K` bases before it occur in both parents.
+const K: usize = 12;
+
+/// `stutter = { per_unit, expand_fraction }`: whole-unit PCR slippage of a full product.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Stutter {
+    /// Slip probability per repeat unit per product, so longer tracts stutter more: a parent
+    /// with `n` units in its amplicon puts `1 - (1 - per_unit)^n` of its reads on ±1 products.
+    pub per_unit: f64,
+    /// Share of slipped products that gain a unit; the rest lose one (contraction-biased).
+    #[serde(default = "expand_default")]
+    pub expand_fraction: f64,
+}
+
+const fn expand_default() -> f64 {
+    0.1
+}
+
+/// The artefacts of one amplicon library.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Artefacts {
+    pub stutter: Option<Stutter>,
+    /// Fraction of each parent's reads on a chimera with a template of the same locus.
+    pub chimera_rate: f64,
+}
+
+/// One locus's PCR products: haplotypes, the amplicon `[start, end)` on each, read counts.
+#[derive(Debug, Clone, Copy)]
+pub struct Products<'a> {
+    pub haps: &'a [Assembled],
+    pub spans: &'a [(usize, usize)],
+    pub counts: &'a [u64],
+    /// Segment ids whose units can slip (tandem repeats, not fixed spacers).
+    pub repeats: &'a BTreeSet<&'a str>,
+}
+
+/// An artefact template, simulated as its own job.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Molecule {
+    /// Named `{parent}.stutter_minus`, `{parent}.stutter_plus` or `{parent}.chimera`; its map is
+    /// in molecule coordinates, equal to the parent's up to the junction.
+    pub asm: Assembled,
+    /// The haplotype whose reads it takes (a chimera's 5' parent).
+    pub parent: String,
+    /// `stutter:-1:{segment}:{index}`, `stutter:+1:{segment}:{index}` (the slipped unit) or
+    /// `chimera:{partner}:{junction on parent}:{junction on partner}`.
+    pub label: String,
+    /// The amplicon on `asm`: `[offset, offset + len)`.
+    pub offset: usize,
+    pub len: usize,
+    pub reads: u64,
+}
+
+impl Artefacts {
+    /// Config problems: every rate in [0, 1].
+    #[must_use]
+    pub fn check(&self) -> Vec<String> {
+        let mut rates = vec![("chimera_rate", self.chimera_rate)];
+        if let Some(s) = self.stutter {
+            rates.extend([
+                ("stutter.per_unit", s.per_unit),
+                ("stutter.expand_fraction", s.expand_fraction),
+            ]);
+        }
+        rates
+            .into_iter()
+            .filter(|(_, v)| !(0.0..=1.0).contains(v))
+            .map(|(k, v)| format!("{k} must be in [0, 1], got {v}"))
+            .collect()
+    }
+
+    /// Carve each parent's artefacts out of its PCR count. Per parent `i`, its `counts[i]`
+    /// reads split by largest remainder over clean, −1, +1 and chimera products with weights
+    /// `(1-p)(1-c)`, `p(1-x)(1-c)`, `p·x·(1-c)`, `c` (`p` the stutter fraction, `x` the
+    /// expand fraction, `c` the chimera rate). Returns per parent the clean count and its
+    /// artefacts with reads > 0, drawing from the streams `{path}/{parent}/{molecule kind}`.
+    ///
+    /// ponytail: one slipped unit per parent and direction, one chimera junction per parent,
+    /// one-unit slips only; upgrade: a molecule per drawn unit/junction, multi-unit slips.
+    pub fn carve(
+        &self,
+        prod: &Products<'_>,
+        seed: u64,
+        path: &str,
+    ) -> crate::Result<Vec<(u64, Vec<Molecule>)>> {
+        let mut out = Vec::new();
+        for (i, (hap, &span)) in prod.haps.iter().zip(prod.spans).enumerate() {
+            let units: Vec<Unit<'_>> = hap
+                .map
+                .iter()
+                .filter_map(|r| match &r.kind {
+                    MapKind::Unit { segment, index, .. }
+                        if prod.repeats.contains(segment.as_str()) =>
+                    {
+                        Some((r, segment.as_str(), *index))
+                    }
+                    MapKind::Unit { .. } | MapKind::Flank { .. } => None,
+                })
+                .filter(|(r, ..)| r.hap_start >= span.0 as u64 && r.hap_end <= span.1 as u64)
+                .collect();
+            let (slip, up) = self.stutter.map_or((0.0, 0.0), |t| {
+                let n = i32::try_from(units.len()).unwrap_or(i32::MAX);
+                (1.0 - (1.0 - t.per_unit).powi(n), t.expand_fraction)
+            });
+            let chim = self.chimera_rate;
+            let weights = [
+                (1.0 - slip) * (1.0 - chim),
+                slip * (1.0 - up) * (1.0 - chim),
+                slip * up * (1.0 - chim),
+                chim,
+            ];
+            let split = largest_remainder(&weights, prod.counts.get(i).copied().unwrap_or(0));
+            let rng = |kind: &str| Stream::new(seed, &format!("{path}/{}/{kind}", hap.name));
+            let mut mols = Vec::new();
+            for (kind, sign, reads) in [
+                ("stutter_minus", -1, split[1]),
+                ("stutter_plus", 1, split[2]),
+            ] {
+                if reads > 0 {
+                    let unit = units[pick(&mut rng(kind), units.len())];
+                    mols.push(slipped(hap, span, unit, sign, reads));
+                }
+            }
+            if split[3] > 0 {
+                mols.push(chimera(prod, i, split[3], &mut rng("chimera"))?);
+            }
+            out.push((split[0], mols));
+        }
+        Ok(out)
+    }
+}
+
+/// A unit's map record, segment and 1-based index.
+type Unit<'a> = (&'a MapRecord, &'a str, u32);
+
+/// `hap` with `unit` deleted (`sign` < 0) or duplicated, as the molecule `{hap}.stutter_*`.
+fn slipped(
+    hap: &Assembled,
+    (start, end): (usize, usize),
+    unit: Unit<'_>,
+    sign: i8,
+    reads: u64,
+) -> Molecule {
+    let (rec, segment, index) = unit;
+    let (from, to) = (rec.hap_start, rec.hap_end);
+    let ulen = usize::try_from(to - from).unwrap_or(0);
+    let (asm, len, kind) = if sign < 0 {
+        (
+            splice(hap, from, hap, to),
+            end - start - ulen,
+            "stutter_minus",
+        )
+    } else {
+        (
+            splice(hap, to, hap, from),
+            end - start + ulen,
+            "stutter_plus",
+        )
+    };
+    Molecule {
+        asm: Assembled {
+            name: format!("{}.{kind}", hap.name),
+            ..asm
+        },
+        parent: hap.name.clone(),
+        label: format!("stutter:{sign:+}:{segment}:{index}"),
+        offset: start,
+        len,
+        reads,
+    }
+}
+
+/// Uniform index in `[0, n)`, `n > 0`.
+fn pick(rng: &mut Stream, n: usize) -> usize {
+    usize::try_from(rng.below(n as u64)).unwrap_or(0)
+}
+
+/// Parent `i`'s chimera: its prefix up to a junction, then a partner's suffix from a position
+/// whose `K` preceding bases match the parent's (case-insensitive). The partner is another
+/// template of the locus drawn by read count, or the parent itself when it is the only one (then
+/// the identity junction is excluded, so the product changes length). The junction is uniform
+/// over the matching parent positions, then over the partner's occurrences; both sides keep at
+/// least `K` bases of their amplicon.
+fn chimera(prod: &Products<'_>, i: usize, reads: u64, rng: &mut Stream) -> crate::Result<Molecule> {
+    #[expect(clippy::cast_precision_loss, reason = "read counts are far below 2^53")]
+    let weights: Vec<f64> = (prod.counts.iter().enumerate())
+        .map(|(k, &n)| if k == i { 0.0 } else { n as f64 })
+        .collect();
+    let partner = rng.categorical(&weights).unwrap_or(i);
+    let (first, second) = (&prod.haps[i], &prod.haps[partner]);
+    let ((start1, end1), (start2, end2)) = (prod.spans[i], prod.spans[partner]);
+    let amp1 = first.sequence[start1..end1].to_ascii_uppercase();
+    let amp2 = second.sequence[start2..end2].to_ascii_uppercase();
+    let mut index: BTreeMap<&[u8], Vec<usize>> = BTreeMap::new();
+    for q in K..=amp2.len().saturating_sub(K) {
+        index.entry(&amp2[q - K..q]).or_default().push(q);
+    }
+    let hits_at = |q: usize| {
+        let all = index.get(&amp1[q - K..q]).map_or(&[][..], Vec::as_slice);
+        all.iter().copied().filter(move |&h| partner != i || h != q)
+    };
+    let cands: Vec<usize> = (K..=amp1.len().saturating_sub(K))
+        .filter(|&q| hits_at(q).next().is_some())
+        .collect();
+    if cands.is_empty() {
+        return Err(crate::Error::Amplicon {
+            assay: first.name.clone(),
+            reason: format!(
+                "chimera with {}: no shared {K}-mer for a junction",
+                second.name
+            ),
+        });
+    }
+    let q1 = cands[pick(rng, cands.len())];
+    let hits: Vec<usize> = hits_at(q1).collect();
+    let q2 = hits[pick(rng, hits.len())];
+    let (j1, j2) = (start1 + q1, start2 + q2);
+    Ok(Molecule {
+        asm: Assembled {
+            name: format!("{}.chimera", first.name),
+            ..splice(first, j1 as u64, second, j2 as u64)
+        },
+        parent: first.name.clone(),
+        label: format!("chimera:{}:{j1}:{j2}", second.name),
+        offset: start1,
+        len: q1 + (end2 - j2),
+        reads,
+    })
+}
+
+/// `a[..cut_a]` then `b[cut_b..]` (named as `a`), both maps clipped at the cut, `b`'s shifted on.
+fn splice(a: &Assembled, cut_a: u64, b: &Assembled, cut_b: u64) -> Assembled {
+    let mut map: Vec<MapRecord> = a
+        .map
+        .iter()
+        .take_while(|r| r.hap_start < cut_a)
+        .map(|r| MapRecord {
+            hap_end: r.hap_end.min(cut_a),
+            ..r.clone()
+        })
+        .collect();
+    let first = b.map.partition_point(|r| r.hap_end <= cut_b);
+    for r in &b.map[first..] {
+        let start = r.hap_start.max(cut_b);
+        let mut kind = r.kind.clone();
+        if let MapKind::Flank { ref_start0 } = &mut kind {
+            *ref_start0 += start - r.hap_start;
+        }
+        map.push(MapRecord {
+            hap_start: start - cut_b + cut_a,
+            hap_end: r.hap_end - cut_b + cut_a,
+            kind,
+        });
+    }
+    let at = |s: &[u8], v: u64| usize::try_from(v).map_or(s.len(), |v| v.min(s.len()));
+    let sequence = [
+        &a.sequence[..at(&a.sequence, cut_a)],
+        &b.sequence[at(&b.sequence, cut_b)..],
+    ]
+    .concat();
+    Assembled {
+        name: a.name.clone(),
+        sequence,
+        map,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// flank [0,20) + `n` units "CAG" of segment `rep` + flank [20,40) of reference sequence.
+    fn hap(name: &str, n: u64) -> Assembled {
+        let left = b"GATTACAGATTACATTGACC";
+        let right = b"TTGCAATCGGATCCAGTTAC";
+        let mut map = vec![MapRecord {
+            hap_start: 0,
+            hap_end: 20,
+            kind: MapKind::Flank { ref_start0: 100 },
+        }];
+        for k in 0..n {
+            map.push(MapRecord {
+                hap_start: 20 + 3 * k,
+                hap_end: 23 + 3 * k,
+                kind: MapKind::Unit {
+                    segment: "rep".into(),
+                    index: u32::try_from(k + 1).unwrap_or(0),
+                    symbol: "CAG".into(),
+                    variant: None,
+                },
+            });
+        }
+        let end = 20 + 3 * n;
+        map.push(MapRecord {
+            hap_start: end,
+            hap_end: end + 20,
+            kind: MapKind::Flank { ref_start0: 120 },
+        });
+        let units = b"CAG".repeat(usize::try_from(n).unwrap_or(0));
+        Assembled {
+            name: name.into(),
+            sequence: [&left[..], &units, &right[..]].concat(),
+            map,
+        }
+    }
+
+    fn gap_free(a: &Assembled) {
+        assert_eq!(a.map.first().map(|r| r.hap_start), Some(0));
+        assert!(a.map.windows(2).all(|w| w[0].hap_end == w[1].hap_start));
+        assert_eq!(
+            a.map.last().map(|r| r.hap_end),
+            Some(a.sequence.len() as u64)
+        );
+    }
+
+    #[test]
+    fn stutter_moves_exactly_one_unit_and_counts_sum() {
+        let haps = [hap("h1", 10), hap("h2", 20)];
+        let spans: Vec<(usize, usize)> = haps.iter().map(|h| (2, h.sequence.len() - 2)).collect();
+        let p = Products {
+            haps: &haps,
+            spans: &spans,
+            counts: &[1000, 999],
+            repeats: &BTreeSet::from(["rep"]),
+        };
+        let art = Artefacts {
+            stutter: Some(Stutter {
+                per_unit: 0.01,
+                expand_fraction: 0.2,
+            }),
+            chimera_rate: 0.0,
+        };
+        let out = art.carve(&p, 7, "artefact/0").unwrap();
+        assert_eq!(out, art.carve(&p, 7, "artefact/0").unwrap());
+        for ((clean, mols), (h, &total)) in out.iter().zip(haps.iter().zip(p.counts)) {
+            assert_eq!(clean + mols.iter().map(|m| m.reads).sum::<u64>(), total);
+            assert_eq!(mols.len(), 2, "{mols:?}");
+            let (minus, plus) = (&mols[0], &mols[1]);
+            // Contraction-biased: about 4x as many −1 as +1 reads.
+            assert!(
+                minus.reads > 3 * plus.reads,
+                "{} {}",
+                minus.reads,
+                plus.reads
+            );
+            let parent = &h.sequence[2..h.sequence.len() - 2];
+            for (m, d) in [(minus, -3_isize), (plus, 3)] {
+                gap_free(&m.asm);
+                assert_eq!(m.parent, h.name);
+                let amp = &m.asm.sequence[m.offset..m.offset + m.len];
+                assert_eq!(Some(amp.len()), parent.len().checked_add_signed(d));
+                assert!(
+                    amp.starts_with(&parent[..18]) && amp.ends_with(&parent[parent.len() - 18..])
+                );
+                assert!(m.label.starts_with(if d < 0 {
+                    "stutter:-1:rep:"
+                } else {
+                    "stutter:+1:rep:"
+                }));
+            }
+        }
+        // h2 has twice the units, so a larger stutter share: 1-(0.99)^20 vs 1-(0.99)^10.
+        let share = |k: usize| out[k].1.iter().map(|m| m.reads).sum::<u64>();
+        assert!(share(1) > share(0));
+    }
+
+    #[test]
+    fn chimera_joins_parents_at_shared_homology() {
+        let haps = [hap("h1", 4), hap("h2", 30)];
+        let spans: Vec<(usize, usize)> = haps.iter().map(|h| (0, h.sequence.len())).collect();
+        let p = Products {
+            haps: &haps,
+            spans: &spans,
+            counts: &[500, 500],
+            repeats: &BTreeSet::new(),
+        };
+        let art = Artefacts {
+            stutter: None,
+            chimera_rate: 0.1,
+        };
+        let out = art.carve(&p, 3, "a").unwrap();
+        for (i, (clean, mols)) in out.iter().enumerate() {
+            assert_eq!((*clean, mols.len(), mols[0].reads), (450, 1, 50));
+            let m = &mols[0];
+            gap_free(&m.asm);
+            let f: Vec<&str> = m.label.split(':').collect();
+            let (ja, jb): (usize, usize) = (f[2].parse().unwrap(), f[3].parse().unwrap());
+            let partner = haps.iter().find(|h| h.name == f[1]).unwrap();
+            let want = [&haps[i].sequence[..ja], &partner.sequence[jb..]].concat();
+            assert_eq!(m.asm.sequence, want);
+            assert_eq!(haps[i].sequence[ja - K..ja], partner.sequence[jb - K..jb]);
+            assert_eq!(m.len, m.asm.sequence.len());
+            // The right flank keeps its reference coordinate.
+            let last = m.asm.map.last().unwrap();
+            assert_eq!(
+                last.kind,
+                MapKind::Flank {
+                    ref_start0: 120 + 20 - (last.hap_end - last.hap_start)
+                }
+            );
+        }
+        let none = Artefacts {
+            stutter: None,
+            chimera_rate: 0.0,
+        };
+        let plain = none.carve(&p, 3, "a").unwrap();
+        assert!(plain.iter().all(|(c, m)| *c == 500 && m.is_empty()));
+        // The partner is the other template; a lone template switches within its own repeat.
+        assert!(out[0].1[0].label.starts_with("chimera:h2:"));
+        let lone = Products {
+            haps: &haps[1..],
+            spans: &spans[1..],
+            counts: &[100],
+            repeats: &BTreeSet::new(),
+        };
+        let m = &art.carve(&lone, 3, "a").unwrap()[0].1[0];
+        assert!(m.label.starts_with("chimera:h2:"));
+        assert_ne!(m.len, haps[1].sequence.len());
+        assert_eq!(
+            m.len.abs_diff(haps[1].sequence.len()) % 3,
+            0,
+            "whole units: {}",
+            m.label
+        );
+    }
+
+    #[test]
+    fn rates_are_checked() {
+        let bad = Artefacts {
+            stutter: Some(Stutter {
+                per_unit: -0.1,
+                expand_fraction: f64::NAN,
+            }),
+            chimera_rate: 1.5,
+        };
+        assert_eq!(bad.check().len(), 3, "{:?}", bad.check());
+        let ok = Artefacts {
+            stutter: Some(Stutter {
+                per_unit: 0.0,
+                expand_fraction: 1.0,
+            }),
+            chimera_rate: 0.0,
+        };
+        assert_eq!(ok.check(), Vec::<String>::new());
+    }
+}

@@ -98,11 +98,16 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             .copied()
             .flatten()
             .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
-        if thin.is_some_and(|t| !t.keep(job.asm, span.map(|(s, e, _)| (s, e)), &mut rng)) {
+        if thin.is_some_and(|t| !t.keep(&job.asm, span.map(|(s, e, _)| (s, e)), &mut rng)) {
             continue;
         }
         let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
-        rows.push(annotate(job.asm, &name, &rec.name, span));
+        let mut row = annotate(&job.asm, &name, &rec.name, span);
+        if let Some((parent, label)) = &job.artefact {
+            row.hap.clone_from(parent);
+            row.molecule = Some(label.clone());
+        }
+        rows.push(row);
         if let Some(m) = mates.get(i) {
             r2.push(FastqRecord {
                 name: name.clone(),

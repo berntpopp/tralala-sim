@@ -121,10 +121,11 @@ mod tests {
         let jobs: Vec<Job<'_>> = asm
             .iter()
             .map(|a| Job {
-                asm: a,
+                asm: std::borrow::Cow::Borrowed(a),
                 offset: 0,
                 len: 4,
                 quantity: Quantity::Reads(1),
+                artefact: None,
             })
             .collect();
         for (threads, want_peak, tool) in [(1, 1, 1), (4, 4, 1), (8, 4, 2)] {

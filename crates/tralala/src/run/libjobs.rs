@@ -1,11 +1,13 @@
 //! Library stage in the binary: which slice of which haplotype each simulator job gets.
 
+use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::path::Path;
 
 use serde_json::{Value, json};
 use tralala_core::adapter::Quantity;
 use tralala_core::allele::{Assembled, MapKind, MapRecord};
+use tralala_core::artefact::{Molecule, Products};
 use tralala_core::config::{AlignTo, Library, Reference, RunConfig};
 use tralala_core::fingerprint::sha256_hex;
 use tralala_core::library;
@@ -75,6 +77,10 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
             l.pack.segments.iter().chain(classes).map(Segment::id)
         })
         .collect();
+    let problems = cfg.artefact_problems();
+    if !problems.is_empty() {
+        return Err(format!("config: {}", problems.join("; ")));
+    }
     for (i, lib) in cfg.library.iter().enumerate() {
         let (adapters, align) = lib.adapters();
         if let Some(t) = lib.thinning() {
@@ -111,13 +117,15 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
     Ok(())
 }
 
-/// One haplotype's input to a simulator: which assembled haplotype, the slice simulated
-/// (whole haplotype for WGS, the amplicon otherwise) and how much.
+/// One haplotype's input to a simulator: which assembled haplotype (or artefact molecule), the
+/// slice simulated (whole haplotype for WGS, the amplicon otherwise) and how much.
 pub(super) struct Job<'a> {
-    pub(super) asm: &'a Assembled,
+    pub(super) asm: Cow<'a, Assembled>,
     pub(super) offset: usize,
     pub(super) len: usize,
     pub(super) quantity: Quantity,
+    /// An artefact molecule's (parent haplotype, manifest `molecule` label).
+    pub(super) artefact: Option<(String, String)>,
 }
 
 /// WGS: each component at its share of `coverage`, each paralog (when opted in) at `coverage`;
@@ -138,20 +146,26 @@ fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>>
             .chain(background.map(|p| (p, coverage)));
         for (a, c) in all {
             jobs.push(Job {
-                asm: a,
+                asm: Cow::Borrowed(a),
                 offset: 0,
                 len: a.sequence.len(),
                 quantity: Quantity::Coverage(c * m),
+                artefact: None,
             });
         }
     }
     jobs
 }
 
-pub(super) fn library_jobs<'a>(lib: &Library, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
-    let mut jobs = Vec::new();
+/// Library `li`'s jobs. Amplicon artefacts (streams `artefact/{li}/...`) follow their parent.
+pub(super) fn library_jobs<'a>(
+    lib: &Library,
+    li: usize,
+    seed: u64,
+    loci: &'a [Locus],
+) -> Res<Vec<Job<'a>>> {
     match lib {
-        Library::Wgs { coverage, .. } => jobs = wgs_jobs(lib, *coverage, loci),
+        Library::Wgs { coverage, .. } => Ok(wgs_jobs(lib, *coverage, loci)),
         Library::Amplicon {
             assay, reads, pcr, ..
         } => {
@@ -185,15 +199,49 @@ pub(super) fn library_jobs<'a>(lib: &Library, loci: &'a [Locus]) -> Res<Vec<Job<
             let lens: Vec<usize> = spans.iter().map(|(s, e)| e - s).collect();
             let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
             let counts = library::pcr_counts(&lens, &fractions, *reads, &params);
-            for ((a, (s, e)), n) in l.asm.iter().zip(spans).zip(counts) {
-                jobs.push(Job {
-                    asm: a,
-                    offset: s,
-                    len: e - s,
-                    quantity: Quantity::Reads(n),
-                });
-            }
+            let classes = l.pack.allele_classes.iter().flat_map(|c| &c.segments);
+            let repeats = l.pack.segments.iter().chain(classes);
+            let repeats =
+                repeats.filter(|s| matches!(s, Segment::Repeat { .. } | Segment::Array { .. }));
+            let products = Products {
+                haps: &l.asm,
+                spans: &spans,
+                counts: &counts,
+                repeats: &repeats.map(Segment::id).collect(),
+            };
+            let carved = match lib.artefacts() {
+                Some(a) => a
+                    .carve(&products, seed, &format!("artefact/{li}"))
+                    .map_err(ctx(&l.pack.id))?,
+                None => counts.iter().map(|&n| (n, Vec::new())).collect(),
+            };
+            Ok(amplicon_jobs(&l.asm, &spans, carved))
         }
     }
-    Ok(jobs)
+}
+
+/// Each haplotype's clean amplicon job, followed by its artefact molecules' jobs.
+fn amplicon_jobs<'a>(
+    haps: &'a [Assembled],
+    spans: &[(usize, usize)],
+    carved: Vec<(u64, Vec<Molecule>)>,
+) -> Vec<Job<'a>> {
+    let mut jobs = Vec::new();
+    for ((a, (s, e)), (n, mols)) in haps.iter().zip(spans).zip(carved) {
+        jobs.push(Job {
+            asm: Cow::Borrowed(a),
+            offset: *s,
+            len: e - s,
+            quantity: Quantity::Reads(n),
+            artefact: None,
+        });
+        jobs.extend(mols.into_iter().map(|m| Job {
+            asm: Cow::Owned(m.asm),
+            offset: m.offset,
+            len: m.len,
+            quantity: Quantity::Reads(m.reads),
+            artefact: Some((m.parent, m.label)),
+        }));
+    }
+    jobs
 }

@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::artefact::{Artefacts, Stutter};
 use crate::pack::PcrParams;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -185,6 +186,12 @@ pub enum Library {
         adapters: Vec<String>,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
+        /// PCR stutter products (`artefact::Stutter`); library stage only, never in the truth.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        stutter: Option<Stutter>,
+        /// Fraction of each parent's reads on a chimera with a template of the same locus.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        chimera_rate: Option<f64>,
     },
 }
 
@@ -250,6 +257,22 @@ impl Library {
         }
     }
 
+    /// Molecule artefacts, when an amplicon library sets `stutter` or `chimera_rate`.
+    #[must_use]
+    pub fn artefacts(&self) -> Option<Artefacts> {
+        match self {
+            Self::Amplicon {
+                stutter,
+                chimera_rate,
+                ..
+            } if stutter.is_some() || chimera_rate.is_some() => Some(Artefacts {
+                stutter: *stutter,
+                chimera_rate: chimera_rate.unwrap_or(0.0),
+            }),
+            _ => None,
+        }
+    }
+
     /// Whether the library simulates paralog background reads.
     #[must_use]
     pub const fn paralogs(&self) -> bool {
@@ -258,8 +281,25 @@ impl Library {
 }
 
 impl RunConfig {
-    /// Parse TOML; structural errors only. Cross-checks against packs live in [`crate::sample`].
+    /// Parse TOML; structural errors and artefact rates. Cross-checks against packs live in
+    /// [`crate::sample`].
     pub fn from_toml(text: &str) -> crate::Result<Self> {
-        Ok(toml::from_str(text)?)
+        let cfg: Self = toml::from_str(text)?;
+        let problems = cfg.artefact_problems();
+        if problems.is_empty() {
+            Ok(cfg)
+        } else {
+            Err(crate::Error::InvalidConfig(problems))
+        }
+    }
+
+    /// Molecule-artefact rates outside [0, 1], as `library {i}: ...`.
+    #[must_use]
+    pub fn artefact_problems(&self) -> Vec<String> {
+        let each = |(i, l): (usize, &Library)| {
+            let p = l.artefacts().map(|a| a.check()).unwrap_or_default();
+            p.into_iter().map(move |p| format!("library {i}: {p}"))
+        };
+        self.library.iter().enumerate().flat_map(each).collect()
     }
 }
