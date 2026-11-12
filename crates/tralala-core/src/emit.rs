@@ -372,7 +372,7 @@ fn one_motif(s: &Segment) -> Option<&str> {
 }
 
 /// Base segments in reference order as `(repeat segment id, motif or literal)`, or `None` when a
-/// segment cannot be tiled (multi-state repeat, `choice`, empty `fixed` placeholder).
+/// segment cannot be tiled (multi-state repeat, `choice`, `array`, empty `fixed` placeholder).
 #[expect(clippy::type_complexity, reason = "private (id, bytes) parts")]
 fn eh_parts<'a>(
     l: &LocusTruth<'a>,
@@ -405,7 +405,9 @@ fn eh_parts<'a>(
                 let why = || bad(p, format!("segment {}: no span in the interval", s.id()));
                 (None, cut.ok_or_else(why)?.to_vec())
             }
-            Segment::Fixed { .. } | Segment::Choice { .. } => return Ok(None),
+            Segment::Fixed { .. } | Segment::Choice { .. } | Segment::Array { .. } => {
+                return Ok(None);
+            }
         });
     }
     if flip {
