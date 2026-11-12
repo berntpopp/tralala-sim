@@ -129,7 +129,11 @@ pub(crate) fn write_fasta(w: &mut impl Write, name: &str, seq: &[u8]) -> io::Res
 /// Plain 4-line FASTQ records.
 pub(crate) fn write_fastq(w: &mut impl Write, records: &[FastqRecord]) -> io::Result<()> {
     for r in records {
-        writeln!(w, "@{}", r.name)?;
+        if r.tags.is_empty() {
+            writeln!(w, "@{}", r.name)?;
+        } else {
+            writeln!(w, "@{}\t{}", r.name, r.tags)?;
+        }
         w.write_all(&r.seq)?;
         w.write_all(b"\n+\n")?;
         w.write_all(&r.qual)?;
@@ -146,10 +150,11 @@ pub(crate) fn gzip(bytes: &[u8]) -> io::Result<Vec<u8>> {
     enc.finish()
 }
 
-/// Parse plain 4-line FASTQ. The name is the header up to the first whitespace.
+/// Parse plain 4-line FASTQ. The name is the header up to the first whitespace; of the comment
+/// only SAM-tag tokens (`XX:T:value`, e.g. `samtools fastq -T rq`) are kept, in order.
 ///
-/// ponytail: header comments are dropped and multi-line FASTQ is rejected; upgrade when a tool
-/// needs either.
+/// ponytail: other header comments are dropped and multi-line FASTQ is rejected; upgrade when a
+/// tool needs either.
 pub(crate) fn read_fastq(r: impl BufRead) -> io::Result<Vec<FastqRecord>> {
     let mut lines = r.lines();
     let mut out = Vec::new();
@@ -166,16 +171,17 @@ pub(crate) fn read_fastq(r: impl BufRead) -> io::Result<Vec<FastqRecord>> {
                 .unwrap_or_else(|| Err(invalid(format!("FASTQ record {n}: truncated"))))
         };
         let (seq, plus, qual) = (next()?, next()?, next()?);
-        let name = header
-            .strip_prefix('@')
-            .and_then(|h| h.split_whitespace().next());
+        let mut words = header.strip_prefix('@').unwrap_or("").split_whitespace();
+        let name = words.next();
         let Some(name) = name.filter(|_| plus.starts_with('+') && seq.len() == qual.len()) else {
             return Err(invalid(format!("FASTQ record {n} ({header:?}): malformed")));
         };
+        let is_tag = |w: &&str| w.len() > 5 && w.as_bytes()[2] == b':' && w.as_bytes()[4] == b':';
         out.push(FastqRecord {
             name: name.to_string(),
             seq: seq.into_bytes(),
             qual: qual.into_bytes(),
+            tags: words.filter(is_tag).collect::<Vec<_>>().join("\t"),
         });
     }
     Ok(out)
@@ -267,15 +273,18 @@ pub(crate) mod tests {
                 name: "r1".into(),
                 seq: b"ACGT".to_vec(),
                 qual: b"IIII".to_vec(),
+                tags: String::new(),
             },
             FastqRecord {
                 name: "r2".into(),
                 seq: b"GG".to_vec(),
                 qual: b"##".to_vec(),
+                tags: "rq:f:0.998\tnp:i:10".into(),
             },
         ];
         let mut buf = Vec::new();
         write_fastq(&mut buf, &recs).unwrap();
+        assert!(buf.starts_with(b"@r1\nACGT\n+\nIIII\n@r2\trq:f:0.998\tnp:i:10\n"));
         assert_eq!(read_fastq(buf.as_slice()).unwrap(), recs);
         let gz = gzip(&buf).unwrap();
         assert_eq!(&gz[4..8], &[0, 0, 0, 0], "gzip mtime is 0");
@@ -287,6 +296,10 @@ pub(crate) mod tests {
         assert_eq!(back, buf);
         let with_comment = b"@r1 cigar E0\nACGT\n+\nIIII\n";
         assert_eq!(read_fastq(&with_comment[..]).unwrap()[0].name, "r1");
+        // Only SAM-tag tokens survive (ccs's own FASTQ `np=10 rq=0.99` would not).
+        let ccs = b"@S1/1/ccs np=10 rq=0.99 rq:f:0.99\nA\n+\n~\n";
+        assert_eq!(read_fastq(&ccs[..]).unwrap()[0].tags, "rq:f:0.99");
+        assert_eq!(read_fastq(&with_comment[..]).unwrap()[0].tags, "");
         assert!(read_fastq(&b"@r1\nACGT\n+\nIII\n"[..]).is_err());
         assert!(read_fastq(&b"@r1\nACGT\n+\n"[..]).is_err());
         assert!(read_fastq(&b"r1\nACGT\n+\nIIII\n"[..]).is_err());
