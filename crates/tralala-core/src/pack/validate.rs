@@ -153,6 +153,11 @@ impl Pack {
                 );
             }
         }
+        for (i, p) in self.paralogs.iter().enumerate() {
+            if p.start0 >= p.end {
+                r.errors.push(format!("paralogs/{i}: start0 >= end"));
+            }
+        }
     }
 
     /// Checks serde cannot express: ACGT alphabet and weight ranges.

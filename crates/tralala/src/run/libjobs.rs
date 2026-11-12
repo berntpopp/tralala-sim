@@ -1,11 +1,115 @@
 //! Library stage in the binary: which slice of which haplotype each simulator job gets.
 
-use tralala_core::adapter::Quantity;
-use tralala_core::allele::Assembled;
-use tralala_core::config::Library;
-use tralala_core::library;
+use std::collections::BTreeSet;
+use std::path::Path;
 
-use super::{Locus, Res, ctx};
+use serde_json::{Value, json};
+use tralala_core::adapter::Quantity;
+use tralala_core::allele::{Assembled, MapKind, MapRecord};
+use tralala_core::config::{AlignTo, Library, Reference, RunConfig};
+use tralala_core::fingerprint::sha256_hex;
+use tralala_core::library;
+use tralala_core::pack::{Pack, Segment};
+
+use super::{Locus, Res, Sims, contig, ctx};
+use crate::io::fetch;
+
+/// Fingerprint inputs: name → value.
+pub(super) type Inputs = Vec<(String, Value)>;
+
+/// When some library sets `paralogs = true`: the pack's `paralogs[]` of the sample build, each
+/// ± `flank` bp (clamped to the contig), as background haplotypes `{pack}.paralog{i}` (1-based)
+/// whose single flank record maps them back to the reference. Each extraction is a fingerprint
+/// input (chrom, interval, SHA-256).
+pub(super) fn load_paralogs(
+    cfg: &RunConfig,
+    pack: &Pack,
+    reference: &Reference,
+    flank: u64,
+) -> Res<(Vec<Assembled>, Inputs)> {
+    let (mut haps, mut inputs) = (Vec::new(), Vec::new());
+    if !cfg.library.iter().any(Library::paralogs) {
+        return Ok((haps, inputs));
+    }
+    let fasta = Path::new(&reference.fasta);
+    let fai = format!("{}.fai", reference.fasta);
+    let build = &cfg.sample.build;
+    for (i, p) in pack
+        .paralogs
+        .iter()
+        .filter(|p| &p.build == build)
+        .enumerate()
+    {
+        let (chrom, len) = contig(reference, Path::new(&fai), &p.chrom)?;
+        let (a, b) = (
+            p.start0.saturating_sub(flank),
+            p.end.saturating_add(flank).min(len),
+        );
+        let name = format!("{}.paralog{}", pack.id, i + 1);
+        let sequence = fetch(fasta, Path::new(&fai), &chrom, a, b)
+            .map_err(ctx(format!("{name}: {}:{chrom}:{a}-{b}", fasta.display())))?;
+        inputs.push((
+            format!("paralog/{name}"),
+            json!({ "chrom": chrom, "start0": a, "end": b, "sha256": sha256_hex(&sequence) }),
+        ));
+        let map = vec![MapRecord {
+            hap_start: 0,
+            hap_end: b - a,
+            kind: MapKind::Flank { ref_start0: a },
+        }];
+        haps.push(Assembled {
+            name,
+            sequence,
+            map,
+        });
+    }
+    Ok((haps, inputs))
+}
+
+/// Library checks that need the packs and adapters (all hard errors).
+pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> Res<()> {
+    let segments: BTreeSet<&str> = loci
+        .iter()
+        .flat_map(|l| {
+            let classes = l.pack.allele_classes.iter().flat_map(|c| &c.segments);
+            l.pack.segments.iter().chain(classes).map(Segment::id)
+        })
+        .collect();
+    for (i, lib) in cfg.library.iter().enumerate() {
+        let (adapters, align) = lib.adapters();
+        if let Some(t) = lib.thinning() {
+            let problems = t.check(&segments);
+            if !problems.is_empty() {
+                return Err(format!("config: library {i}: {}", problems.join("; ")));
+            }
+            let blind = adapters.iter().find(|id| {
+                sims[*id]
+                    .0
+                    .origin
+                    .as_ref()
+                    .is_some_and(|o| o.kind == "haplotype_only")
+            });
+            if let Some(id) = blind {
+                return Err(format!(
+                    "config: library {i}: capture/gc thinning needs read origins, but adapter \
+                     {id} only knows the haplotype"
+                ));
+            }
+        }
+        let genome = cfg
+            .reference
+            .get(&cfg.sample.build)
+            .is_some_and(|r| r.align == AlignTo::Genome);
+        if lib.paralogs() && !align.is_empty() && !genome {
+            return Err(format!(
+                "config: library {i}: paralogs = true with align needs [reference.{}] \
+                 align = \"genome\" (region mode cannot place paralog reads)",
+                cfg.sample.build
+            ));
+        }
+    }
+    Ok(())
+}
 
 /// One haplotype's input to a simulator: which assembled haplotype, the slice simulated
 /// (whole haplotype for WGS, the amplicon otherwise) and how much.
@@ -16,23 +120,38 @@ pub(super) struct Job<'a> {
     pub(super) quantity: Quantity,
 }
 
+/// WGS: each component at its share of `coverage`, each paralog (when opted in) at `coverage`;
+/// with thinning, M times more, since a template is kept with probability weight / M.
+fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>> {
+    let m = lib.thinning().map_or(1.0, |t| t.max_weight());
+    let mut jobs = Vec::new();
+    for l in loci {
+        let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
+        let cov = library::wgs_coverages(coverage, l.copies, &fractions);
+        // ponytail: a paralog takes the locus copy number and is one haploid job at the library
+        // coverage (the total over all copies); upgrade: a chrom_class per paralog.
+        let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
+        let all = l
+            .asm
+            .iter()
+            .zip(cov)
+            .chain(background.map(|p| (p, coverage)));
+        for (a, c) in all {
+            jobs.push(Job {
+                asm: a,
+                offset: 0,
+                len: a.sequence.len(),
+                quantity: Quantity::Coverage(c * m),
+            });
+        }
+    }
+    jobs
+}
+
 pub(super) fn library_jobs<'a>(lib: &Library, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
     let mut jobs = Vec::new();
     match lib {
-        Library::Wgs { coverage, .. } => {
-            for l in loci {
-                let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
-                let cov = library::wgs_coverages(*coverage, l.copies, &fractions);
-                for (a, c) in l.asm.iter().zip(cov) {
-                    jobs.push(Job {
-                        asm: a,
-                        offset: 0,
-                        len: a.sequence.len(),
-                        quantity: Quantity::Coverage(c),
-                    });
-                }
-            }
-        }
+        Library::Wgs { coverage, .. } => jobs = wgs_jobs(lib, *coverage, loci),
         Library::Amplicon {
             assay, reads, pcr, ..
         } => {

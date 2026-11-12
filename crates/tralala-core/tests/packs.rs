@@ -106,6 +106,17 @@ fn bad_build_interval() {
 }
 
 #[test]
+fn bad_paralog_interval() {
+    rejects(
+        |v| {
+            v["paralogs"] = json!([{"build": "hg38", "chrom": "chr4", "start0": 5, "end": 5}]);
+            v["provenance"]["/paralogs"] = json!([{"source": "test"}]);
+        },
+        "paralogs/0: start0 >= end",
+    );
+}
+
+#[test]
 fn every_build_reverse() {
     rejects(
         |v| {
