@@ -90,7 +90,7 @@ interval and motifs:
 | File | Caller | Line |
 |---|---|---|
 | `trgt.bed` | TRGT | `chrom start end ID=<id>;MOTIFS=<all>;STRUC=<TR>` |
-| `expansionhunter.json` | ExpansionHunter | `{"LocusId", "LocusStructure": "(<primary>)*", "ReferenceRegion": "chrom:start-end", "VariantType": "Repeat"}` |
+| `expansionhunter.json` | ExpansionHunter | `{"LocusId", "LocusStructure": "(<primary>)*", "ReferenceRegion": "chrom:start-end", "VariantType": "Repeat"}`, or per-segment regions (below) |
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
 | `strkit.bed` | strkit | `chrom start end ID=<id>;MOTIF=<primary>` |
@@ -98,13 +98,34 @@ interval and motifs:
 The primary motif is the most likely first unit of the first repeat segment of the first
 `pathogenic` allele class, else of the base segments.
 
+ExpansionHunter gets one entry per repeat segment when tralala can tile the build's reference
+bases into the pack's segments: the pack has two or more repeat segments, each a single-motif
+chain (also in allele classes), no `choice` segment or empty `fixed` placeholder, and the
+reference splits exactly (greedily, at least one unit per repeat). Fixed and `reference`
+segments between repeats become literals; those before the first or after the last repeat are
+left to EH's flanks. HD_HTT on hg38:
+
+```json
+{"LocusId": "HD_HTT", "LocusStructure": "(CAG)*CAACAGCCGCCA(CCG)*",
+ "ReferenceRegion": ["chr4:3074876-3074933", "chr4:3074945-3074966"],
+ "VariantId": ["HD_HTT_cag", "HD_HTT_ccg"], "VariantType": ["Repeat", "Repeat"]}
+```
+
+Every other locus (pure STRs, multi-state chains, replacement loci) keeps the single
+`(<primary>)*` entry. EH writes one VCF record per `VariantId` (`<LocusId>_<segment id>`); join
+it to `truth.vcf` on the locus (`TRID`) and to the per-segment truth in `truth.json`: EH `REPCN`
+of `HD_HTT_ccg` is `segments[id = "ccg"].units` of each copy's haplotype. `truth.vcf` keeps one
+record per locus (its `MC` counts per motif, which equals the per-segment count only when no two
+segments share a motif).
+
 Limits (`ponytail`):
 - Intervals are the pack's `builds.<b>` interval, the region tralala varies. STRchive's own
   interval differs by a few bp for some loci (bodies are trimmed to whole units; the original is
   in the pack provenance). Join tralala truth to a STRchive-catalogue call on the id; compare bp
   lengths only on tralala's catalogues.
-- The ExpansionHunter structure is a single `(primary)*` over the whole interval: exact for pure
-  STRs, approximate for interrupted, multi-segment and replacement loci.
+- Other loci get a single ExpansionHunter `(primary)*` over the whole interval: exact for pure
+  STRs, approximate for interrupted (multi-state chain) and replacement loci. Tiling is greedy,
+  so a repeat followed by a literal that starts with its motif also falls back.
 
 ## Checked against a caller
 
