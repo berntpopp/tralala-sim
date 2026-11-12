@@ -31,7 +31,7 @@
 | `variant_rules[]` | no | class rules such as `net_len_mod3` and `allowed_indices` | truth labels |
 | `paralogs[]` | no | build, chrom, interval (`start0 < end`), note | background reads with library `paralogs = true` (issue #34) |
 | `assays.amplicon[]` | no | primers, optional PCR-bias parameters | amplicon library |
-| `modules` | no | `{module: "name/N", params}` for locus plugins (SNaPshot, protein score) | ignored by core in v0.1 |
+| `modules` | no | `{module: "name/N", params}`: `orf-motif-score/0`, `pcr-digest-snapshot/0` | params checked at load; run by `tralala assay` (docs/assays.md) |
 | `provenance` | yes | JSON pointer → [{source, id or url or file, commit, note}] | validation, provenance |
 
 ## 2. Segment kinds

@@ -11,6 +11,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin), and BAM + `.bai` when a library aligns |
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
+| `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
 
 ## Sweeps (`[sweep]`)
 

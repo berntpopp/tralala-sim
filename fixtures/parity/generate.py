@@ -75,3 +75,90 @@ mdl = PCRBiasModel.from_preset("madritsch2025_r10")
 for short, long in [(2000, 3000), (2700, 4700), (4000, 6000)]:
     ns, nl = mdl.compute_coverage_split(1_000_000, short, long)
     print(f"madritsch2025_r10 slope {short}-{long}: {math.log(nl / ns) / ((long - short) / 60):.5f}")
+
+# G15/G16: assay modules. Haplotypes in gene orientation = left flank tail + units + right flank
+# head (MucOneUp's hg38 constants, public reference), MucOneUp's dupC edit applied by unit index.
+import random  # noqa: E402
+import tempfile  # noqa: E402
+
+from Bio.Restriction import Restriction  # noqa: E402
+from Bio.Seq import Seq  # noqa: E402
+
+from muc_one_up.analysis.snapshot_validator import SnapshotValidator  # noqa: E402
+from muc_one_up.cli.analysis import run_orf_analysis_standalone  # noqa: E402
+from muc_one_up.toxic_protein_detector import detect_toxic_protein_in_sequence  # noqa: E402
+from muc_one_up.translate import find_orfs_in_memory  # noqa: E402
+
+FLANK = 1000
+left, right = const["left"][-FLANK:].upper(), const["right"][:FLANK].upper()
+dupc = cfg["mutations"]["dupC"]
+chain_a = ["1", "2", "3", "4", "5", "C"] + ["X"] * 14 + ["A", "X", "V", "6", "7", "8", "9"]
+haps = [("a_normal", chain_a, None), ("a_dupC20", chain_a, 20),
+        ("b_normal", chains[2], None), ("b_dupC7", chains[2], 7)]
+seqs = {}
+for name, c, at in haps:
+    assert all(trans.get(a, {}).get(b, 0) > 0 for a, b in zip(c, c[1:])), c
+    units = [repeats[u] for u in c]
+    if at is not None:
+        assert c[at - 1] in dupc["allowed_repeats"]
+        u = units[at - 1]
+        units[at - 1] = apply_changes_to_repeat(
+            u, [RepeatUnit(c[at - 1])], 0, dupc["changes"], cfg, "dupC", 0, len(u))[2]
+    seqs[name] = left + "".join(units) + right
+
+toxic = cfg["toxic_protein_detection"]
+kw = {"consensus": toxic["consensus_motif"], "identity_threshold": toxic["identity_threshold"],
+      "expected_repeat_count": toxic["expected_repeat_count"], "key_residues": toxic["key_residues"],
+      "w_repeat": toxic["weights"]["repeat"], "w_composition": toxic["weights"]["composition"],
+      "toxic_detection_cutoff": toxic["toxic_cutoff"]}
+motif = toxic["consensus_motif"]
+# (left, variable region, right) peptides after tests/test_toxic_protein_detector.py, scored with
+# the pack params: MucOneUp strips the flanks itself, tralala scores the region.
+cases = [("", motif * 12, ""), ("", motif * 3, ""), ("LLLLL", motif * 5, "RRRRR"),
+         ("", "XYZXYZXYZXYZ", ""), ("", "R" * 40, ""), ("", "RRRCCCHHHRRRCCCHHH", ""),
+         ("MTSSV", motif[:12] + "AA" + motif * 2 + "PDTRPAPGSTAPPAHGVTSA" * 3, ""), ("", "", "")]
+scores = [{"region": reg, **detect_toxic_protein_in_sequence(f"{lf}{reg}{rt}*", lf or None, rt or None, **kw)}
+          for lf, reg, rt in cases]
+
+with tempfile.TemporaryDirectory() as tmp:
+    fa = Path(tmp) / "haps.fa"
+    fa.write_text("".join(f">{n}\n{s}\n" for n, s in seqs.items()))
+    run_orf_analysis_standalone(str(fa), tmp, "g15", 100, None, left, right, toxic)
+    stats = json.loads((Path(tmp) / "g15.orf_stats.json").read_text())
+orfs = []
+for header, m in sorted(stats.items()):
+    name, rest = header.split("_ORF.")
+    span, strand = rest.split(" ")[1].split("(")
+    start, stop = map(int, span.strip("[]").split("-"))
+    orfs.append({"haplotype": name, "start": start, "stop": stop, "strand": strand[0], **m})
+
+rng = random.Random(15)
+rand = ["".join(rng.choice("ACGT") for _ in range(1200)) for _ in range(6)]
+calls = [[[s, e] for s, e, st, _ in find_orfs_in_memory(r, min_len=60) if st == "+"] for r in rand]
+(out / "g15_orf.json").write_text(json.dumps({
+    "left": left, "right": right, "min_orf_aa": 100,
+    "haplotypes": [{"name": n, "chain": c, "dupC": at} for n, c, at in haps],
+    "scores": scores, "orfs": orfs,
+    "random": [{"seq": r, "min_aa": 20, "orfs": o} for r, o in zip(rand, calls)],
+}, indent=1) + "\n")
+
+v = SnapshotValidator(cfg, "dupC")
+g16 = []
+for name, s in seqs.items():
+    res = v.validate_complete_workflow(s)
+    key = lambda p: (p["forward_pos"], p["reverse_pos"])  # noqa: E731
+    ext = {key(r["amplicon"]): r["extension"] for r in res["snapshot_results"]}
+    dig = res["digest_results"]
+    sites = {key(p): p["site_count"] for p in dig["survivors"] + dig["digested"]}
+    prods = [{"forward_pos": p["forward_pos"], "reverse_pos": p["reverse_pos"],
+              "length": p["length"], "mutation_type": p["mutation_type"], "site_count": sites[key(p)],
+              "next_base": ext.get(key(p), {}).get("next_base"),
+              "fluorophore": ext.get(key(p), {}).get("fluorophore")}
+             for p in res["pcr_results"]["products"]]
+    g16.append({"haplotype": name, "mutation_detected": res["mutation_detected"],
+                "survivors": dig["survivor_count"], "products": sorted(prods, key=key)})
+digest = ["".join(rng.choice("GGCCAT") for _ in range(80)) for _ in range(40)]
+(out / "g16_snapshot.json").write_text(json.dumps({
+    "haplotypes": g16,
+    "digest": [{"seq": d, "sites": len(Restriction.MwoI.search(Seq(d)))} for d in digest],
+}, indent=1) + "\n")
