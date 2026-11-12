@@ -1,0 +1,337 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FRDA_FXN",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FRDA_FXN.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FXN",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FXN?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "5": 0.021323,
+    "6": 0.023415,
+    "7": 0.008892,
+    "8": 0.337846,
+    "9": 0.447908,
+    "10": 0.008492,
+    "11": 0.001015,
+    "12": 0.003877,
+    "13": 0.010615,
+    "14": 0.010215,
+    "15": 0.004923,
+    "16": 0.013538,
+    "17": 0.016277,
+    "18": 0.021785,
+    "19": 0.020215,
+    "20": 0.011015,
+    "21": 0.008985,
+    "22": 0.0056,
+    "23": 0.005631,
+    "24": 0.006246,
+    "25": 0.003631,
+    "26": 0.0028,
+    "27": 0.0024,
+    "28": 0.001292,
+    "29": 0.000769,
+    "30": 0.000585,
+    "31": 0.000338,
+    "32": 0.000215,
+    "33": 0.000154
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "FXN",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/FXN?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GAA; counts shifted by +0 to segment units; truncated to the pack normal band 5-33 (32500/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "setII_517F_629R",
+     "forward_primer": "GGCTTGAACTTCCCACACGTGTT",
+     "reverse_primer": "AGGACCATCATGGCCACACTT"
+    },
+    {
+     "name": "setI_long",
+     "forward_primer": "GGAGGGAACCGTCTGGGCAAAGG",
+     "reverse_primer": "CAATCCAGGACAGTCAGGGCTTT"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:39574782"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:29529236"
+    },
+    {
+     "source": "literature",
+     "note": "517F/629R (Campuzano et al. 1996 lineage), as listed in PMC11581763 and PMC5934671"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr9:71651953-71652469 (516 bp at reference); hg38: chr9:69037037-69037553 (516 bp at reference); t2t: forward hits 0, reverse hits 1"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:39574782"
+    },
+    {
+     "source": "literature",
+     "note": "FXN_SetI in PMC11581763"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr9:71651811-71653199 (1388 bp at reference); hg38: chr9:69036895-69038283 (1388 bp at reference); t2t: chr9:81210441-81211840 (1399 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000561195",
+     "variation_id": 561195,
+     "title": "NG_008845.2:g.6725GAA[(200_900)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV001065563",
+     "variation_id": 1065563,
+     "title": "NM_000144.5(FXN):c.165+1338AAG[180]",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004084955",
+     "variation_id": 4084955,
+     "title": "NM_000144.5(FXN):c.165+1338AAG[10]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "FXN[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "pack has 1 segment(s) and allele classes: build_pack.length_model only fills segments/0 of single-body packs; target segment is body",
+  "amplicon setII_517F_629R: no unique exact match on ['t2t']"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "FXN"
+   ],
+   "gnomad_region": "chr9:69037286-69037304",
+   "gnomad_unit": "GAA",
+   "segment": "body",
+   "segment_ref_units": 6,
+   "gnomad_ref_units": 6,
+   "offset": 0,
+   "placeholder": {
+    "min": 5,
+    "max": 33,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32500,
+   "counts_all": {
+    "1": 2,
+    "3": 1,
+    "5": 693,
+    "6": 761,
+    "7": 289,
+    "8": 10980,
+    "9": 14557,
+    "10": 276,
+    "11": 33,
+    "12": 126,
+    "13": 345,
+    "14": 332,
+    "15": 160,
+    "16": 440,
+    "17": 529,
+    "18": 708,
+    "19": 657,
+    "20": 358,
+    "21": 292,
+    "22": 182,
+    "23": 183,
+    "24": 203,
+    "25": 118,
+    "26": 91,
+    "27": 78,
+    "28": 42,
+    "29": 25,
+    "30": 19,
+    "31": 11,
+    "32": 7,
+    "33": 5,
+    "34": 7,
+    "35": 4,
+    "36": 2,
+    "37": 4,
+    "38": 3,
+    "40": 1,
+    "41": 1,
+    "42": 3,
+    "43": 1,
+    "45": 1,
+    "46": 2,
+    "47": 1,
+    "48": 1,
+    "49": 2,
+    "50": 1,
+    "52": 1,
+    "53": 1,
+    "55": 2,
+    "57": 3,
+    "60": 4,
+    "61": 3,
+    "62": 2,
+    "64": 4,
+    "65": 1,
+    "66": 2,
+    "67": 1,
+    "68": 3,
+    "69": 2,
+    "70": 1,
+    "71": 2,
+    "72": 2,
+    "73": 3,
+    "74": 2,
+    "76": 5,
+    "77": 6,
+    "79": 2,
+    "80": 2,
+    "81": 3,
+    "82": 5,
+    "83": 3,
+    "84": 2,
+    "85": 3,
+    "86": 3,
+    "87": 4,
+    "88": 2,
+    "89": 1,
+    "90": 2,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "94": 1,
+    "95": 2,
+    "97": 3,
+    "99": 1,
+    "100": 6,
+    "101": 1,
+    "102": 2,
+    "105": 2,
+    "106": 2,
+    "108": 2,
+    "112": 1,
+    "114": 1,
+    "115": 1,
+    "122": 1,
+    "125": 1,
+    "127": 1,
+    "140": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 9.2e-05,
+   "frac_above_band": 0.004563,
+   "ingest": "needs_builder"
+  },
+  "amplicons": [
+   {
+    "value": {
+     "name": "setII_517F_629R",
+     "forward_primer": "GGCTTGAACTTCCCACACGTGTT",
+     "reverse_primer": "AGGACCATCATGGCCACACTT"
+    },
+    "status": "review",
+    "why": "no unique exact match on ['t2t']",
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:39574782"
+     },
+     {
+      "source": "PubMed",
+      "id": "PMID:29529236"
+     },
+     {
+      "source": "literature",
+      "note": "517F/629R (Campuzano et al. 1996 lineage), as listed in PMC11581763 and PMC5934671"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr9:71651953-71652469 (516 bp at reference); hg38: chr9:69037037-69037553 (516 bp at reference); t2t: forward hits 0, reverse hits 1"
+     }
+    ]
+   },
+   {
+    "value": {
+     "name": "setI_long",
+     "forward_primer": "GGAGGGAACCGTCTGGGCAAAGG",
+     "reverse_primer": "CAATCCAGGACAGTCAGGGCTTT"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:39574782"
+     },
+     {
+      "source": "literature",
+      "note": "FXN_SetI in PMC11581763"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr9:71651811-71653199 (1388 bp at reference); hg38: chr9:69036895-69038283 (1388 bp at reference); t2t: chr9:81210441-81211840 (1399 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

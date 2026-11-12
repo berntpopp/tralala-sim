@@ -1,0 +1,41 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FAME2_STARD7",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FAME2_STARD7.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000635132",
+     "variation_id": 635132,
+     "title": "NM_020151.3(STARD7):c.291-1572_291-1518ATTTT[376]ATTTC[274]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000694447",
+     "variation_id": 694447,
+     "title": "NC_000002.12:g.96197067AAAAT[(n)]/AAATG[(n)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "STARD7[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {}
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "EPM1_CSTB",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/EPM1_CSTB.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000008398",
+     "variation_id": 8398,
+     "title": "NM_000100.3(CSTB):c.-210CCCCGCCCCGCG[2_3]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000055956",
+     "variation_id": 55956,
+     "title": "NG_011545.1(CSTB):g.4900_4935CCCCGCCCCGCG[30_125]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV001245387",
+     "variation_id": 1245387,
+     "title": "NC_000021.9:g.43776444CGCGGGGCGGGG[2]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "CSTB[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "rejected": "already empirical",
+   "gnomad_ids": [
+    "CSTB"
+   ],
+   "gnomad_region": "chr21:43776443-43776479",
+   "offset": 0,
+   "counts_all": {
+    "1": 2,
+    "2": 11974,
+    "3": 20482,
+    "4": 66,
+    "5": 17,
+    "6": 5,
+    "7": 3,
+    "8": 2,
+    "9": 5,
+    "10": 1,
+    "11": 4,
+    "12": 2,
+    "13": 7,
+    "14": 4,
+    "15": 4,
+    "16": 3,
+    "17": 4,
+    "18": 3,
+    "19": 2,
+    "20": 5,
+    "21": 5,
+    "22": 6,
+    "23": 5,
+    "24": 6,
+    "25": 3,
+    "26": 6,
+    "27": 5,
+    "28": 7,
+    "29": 2,
+    "30": 3,
+    "31": 3,
+    "32": 1,
+    "33": 1,
+    "34": 2,
+    "37": 1,
+    "42": 1
+   }
+  }
+ }
+}

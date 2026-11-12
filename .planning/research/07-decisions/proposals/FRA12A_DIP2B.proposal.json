@@ -1,0 +1,195 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FRA12A_DIP2B",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FRA12A_DIP2B.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "DIP2B",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/DIP2B?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "6": 0.000282,
+    "7": 0.73708,
+    "8": 0.020365,
+    "9": 0.039443,
+    "10": 0.005177,
+    "11": 0.003169,
+    "12": 0.008504,
+    "13": 0.023659,
+    "14": 0.020176,
+    "15": 0.039913,
+    "16": 0.024067,
+    "17": 0.024789,
+    "18": 0.016505,
+    "19": 0.010104,
+    "20": 0.009476,
+    "21": 0.006621,
+    "22": 0.005931,
+    "23": 0.004738
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "DIP2B",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/DIP2B?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGC; counts shifted by +0 to segment units; truncated to the pack normal band 6-23 (31869/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV004820660",
+     "variation_id": 4820660,
+     "title": "NM_173602.3(DIP2B):c.-137CGG[10]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "DIP2B[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "DIP2B"
+   ],
+   "gnomad_region": "chr12:50505001-50505022",
+   "gnomad_unit": "GGC",
+   "segment": "body",
+   "segment_ref_units": 7,
+   "gnomad_ref_units": 7,
+   "offset": 0,
+   "placeholder": {
+    "min": 6,
+    "max": 23,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 31869,
+   "counts_all": {
+    "3": 1,
+    "4": 3,
+    "6": 9,
+    "7": 23490,
+    "8": 649,
+    "9": 1257,
+    "10": 165,
+    "11": 101,
+    "12": 271,
+    "13": 754,
+    "14": 643,
+    "15": 1272,
+    "16": 767,
+    "17": 790,
+    "18": 526,
+    "19": 322,
+    "20": 302,
+    "21": 211,
+    "22": 189,
+    "23": 151,
+    "24": 127,
+    "25": 93,
+    "26": 83,
+    "27": 50,
+    "28": 49,
+    "29": 55,
+    "30": 42,
+    "31": 30,
+    "32": 33,
+    "33": 23,
+    "34": 15,
+    "35": 21,
+    "36": 15,
+    "37": 12,
+    "38": 11,
+    "39": 16,
+    "40": 9,
+    "41": 9,
+    "42": 5,
+    "43": 9,
+    "44": 5,
+    "45": 5,
+    "46": 3,
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "54": 3,
+    "55": 1,
+    "56": 1,
+    "57": 3,
+    "58": 1,
+    "59": 2,
+    "60": 3,
+    "61": 2,
+    "62": 3,
+    "63": 3,
+    "65": 1,
+    "66": 2,
+    "67": 1,
+    "68": 1,
+    "69": 1,
+    "70": 1,
+    "71": 1,
+    "73": 1,
+    "77": 1,
+    "78": 2,
+    "79": 2,
+    "80": 1,
+    "82": 3,
+    "83": 2,
+    "85": 1,
+    "87": 1,
+    "90": 1,
+    "91": 1,
+    "93": 2,
+    "96": 1,
+    "98": 3,
+    "104": 1,
+    "113": 1,
+    "115": 1,
+    "121": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000123,
+   "frac_above_band": 0.023858,
+   "ingest": "now"
+  }
+ }
+}

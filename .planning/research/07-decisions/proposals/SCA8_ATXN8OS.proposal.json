@@ -1,0 +1,107 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SCA8_ATXN8OS",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SCA8_ATXN8OS.overlay.json",
+ "fields": [
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "chen2015",
+     "forward_primer": "GGTCCTTCATGTTAGAAAACCTGGCT",
+     "reverse_primer": "TTTGAGAAAGGCTTGTGAGGACTGAGAATG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:26112709"
+    },
+    {
+     "source": "literature",
+     "note": "Table in PMC4733707"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr13:70713456-70713765 (309 bp at reference); hg38: chr13:70139324-70139633 (309 bp at reference); t2t: chr13:69361187-69361475 (288 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000000192",
+     "variation_id": 192,
+     "title": "NR_002717.2(ATXN8OS):n.1103CTG[15_40]",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV004920165",
+     "variation_id": 4920165,
+     "title": "NR_002717.2(ATXN8OS):n.1102_1104GCT[4]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004920166",
+     "variation_id": 4920166,
+     "title": "NR_002717.2(ATXN8OS):n.1102_1104GCT[8]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004920167",
+     "variation_id": 4920167,
+     "title": "NR_002717.3(ATXN8OS):n.896TGC[13]",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ATXN8OS[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "amplicons": [
+   {
+    "value": {
+     "name": "chen2015",
+     "forward_primer": "GGTCCTTCATGTTAGAAAACCTGGCT",
+     "reverse_primer": "TTTGAGAAAGGCTTGTGAGGACTGAGAATG"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:26112709"
+     },
+     {
+      "source": "literature",
+      "note": "Table in PMC4733707"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr13:70713456-70713765 (309 bp at reference); hg38: chr13:70139324-70139633 (309 bp at reference); t2t: chr13:69361187-69361475 (288 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

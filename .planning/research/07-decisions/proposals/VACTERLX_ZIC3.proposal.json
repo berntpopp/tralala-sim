@@ -1,0 +1,112 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "VACTERLX_ZIC3",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/VACTERLX_ZIC3.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000029955",
+     "variation_id": 29955,
+     "title": "NM_003413.4(ZIC3):c.163GCC[3] (p.Ala54_Ala55dup)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000259047",
+     "variation_id": 259047,
+     "title": "NM_003413.4(ZIC3):c.135CGC[10] (p.Ala55dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000411872",
+     "variation_id": 411872,
+     "title": "NM_003413.4(ZIC3):c.135CGC[11] (p.Ala54_Ala55dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000464970",
+     "variation_id": 464970,
+     "title": "NM_003413.4(ZIC3):c.135CGC[6] (p.Ala53_Ala55del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000573248",
+     "variation_id": 573248,
+     "title": "NM_003413.4(ZIC3):c.135CGC[8] (p.Ala55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000664421",
+     "variation_id": 664421,
+     "title": "NM_003413.4(ZIC3):c.135CGC[7] (p.Ala54_Ala55del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003047546",
+     "variation_id": 3047546,
+     "title": "NM_003413.4(ZIC3):c.135CGC[12] (p.Ala55_Phe56insAlaAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ZIC3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 10: the band-truncated pmf is trivial; gnomAD shows 0.8% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "ZIC3"
+   ],
+   "gnomad_region": "chrX:137566826-137566856",
+   "gnomad_unit": "GCC",
+   "segment": "body",
+   "segment_ref_units": 10,
+   "gnomad_ref_units": 10,
+   "offset": 0,
+   "placeholder": {
+    "min": 10,
+    "max": 10,
+    "kind": "uniform"
+   },
+   "alleles_total": 23149,
+   "alleles_in_band": 22963,
+   "counts_all": {
+    "6": 2,
+    "7": 19,
+    "8": 2,
+    "9": 6,
+    "10": 22963,
+    "11": 46,
+    "12": 105,
+    "13": 4,
+    "14": 2
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.001253,
+   "frac_above_band": 0.006782,
+   "ingest": "now"
+  }
+ }
+}

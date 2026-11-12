@@ -1,0 +1,98 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "BPES_FOXL2",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/BPES_FOXL2.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000004862",
+     "variation_id": 4862,
+     "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 14: the band-truncated pmf is trivial; gnomAD shows 0.21% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "FOXL2"
+   ],
+   "gnomad_region": "chr3:138946020-138946062",
+   "gnomad_unit": "NGC",
+   "segment": "body",
+   "segment_ref_units": 14,
+   "gnomad_ref_units": 14,
+   "offset": 0,
+   "placeholder": {
+    "min": 14,
+    "max": 14,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32582,
+   "counts_all": {
+    "2": 1,
+    "4": 1,
+    "9": 1,
+    "10": 3,
+    "13": 18,
+    "14": 32582,
+    "15": 4,
+    "17": 1,
+    "19": 1,
+    "20": 1,
+    "22": 1,
+    "23": 3,
+    "24": 2,
+    "27": 1,
+    "32": 1,
+    "33": 1,
+    "34": 2,
+    "37": 2,
+    "41": 2,
+    "49": 1,
+    "52": 1,
+    "54": 2,
+    "55": 1,
+    "57": 2,
+    "58": 1,
+    "61": 3,
+    "63": 1,
+    "64": 2,
+    "65": 1,
+    "67": 1,
+    "68": 1,
+    "70": 1,
+    "71": 1,
+    "80": 1,
+    "89": 1,
+    "90": 2,
+    "103": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000735,
+   "frac_above_band": 0.001409,
+   "ingest": "now"
+  }
+ }
+}

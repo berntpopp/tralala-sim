@@ -1,0 +1,198 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SCA10_ATXN10",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SCA10_ATXN10.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN10",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "10": 0.004637,
+    "11": 0.023555,
+    "12": 0.151345,
+    "13": 0.25626,
+    "14": 0.316538,
+    "15": 0.124513,
+    "16": 0.069768,
+    "17": 0.028655,
+    "18": 0.012396,
+    "19": 0.00745,
+    "20": 0.003122,
+    "21": 0.001206,
+    "22": 0.000278,
+    "23": 0.000155,
+    "26": 3.1e-05,
+    "27": 3.1e-05,
+    "32": 6.2e-05
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN10",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit ATTCT; counts shifted by +0 to segment units; truncated to the pack normal band 10-32 (32350/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000000999",
+     "variation_id": 999,
+     "title": "NM_013236.5(ATXN10):c.1173+54822_1173ATTCT[10_32]",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000039003",
+     "variation_id": 39003,
+     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(360_370)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000039004",
+     "variation_id": 39004,
+     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(400_760)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000039005",
+     "variation_id": 39005,
+     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(800_4500)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000039006",
+     "variation_id": 39006,
+     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT[850]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000039007",
+     "variation_id": 39007,
+     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT[280]",
+     "classification": "not provided",
+     "review_status": "no classification provided"
+    },
+    {
+     "vcv": "VCV003779389",
+     "variation_id": 3779389,
+     "title": "NM_013236.4(ATXN10):c.1174-11604ATTCT[13]",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ATXN10[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "band upper end exceeds ~150 bp: gnomAD sizes there are short-read (ExpansionHunter) estimates"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "ATXN10"
+   ],
+   "gnomad_region": "chr22:45795354-45795424",
+   "gnomad_unit": "ATTCT",
+   "segment": "body",
+   "segment_ref_units": 14,
+   "gnomad_ref_units": 14,
+   "offset": 0,
+   "placeholder": {
+    "min": 10,
+    "max": 32,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32350,
+   "counts_all": {
+    "7": 201,
+    "8": 18,
+    "9": 54,
+    "10": 150,
+    "11": 762,
+    "12": 4896,
+    "13": 8290,
+    "14": 10240,
+    "15": 4028,
+    "16": 2257,
+    "17": 927,
+    "18": 401,
+    "19": 241,
+    "20": 101,
+    "21": 39,
+    "22": 9,
+    "23": 5,
+    "26": 1,
+    "27": 1,
+    "32": 2,
+    "33": 1,
+    "35": 1,
+    "37": 2,
+    "43": 1,
+    "45": 1,
+    "47": 2,
+    "48": 1,
+    "50": 2,
+    "52": 1,
+    "54": 1,
+    "56": 1,
+    "57": 1,
+    "58": 1,
+    "59": 1,
+    "60": 1,
+    "62": 1,
+    "65": 3,
+    "70": 1,
+    "73": 1,
+    "78": 1,
+    "80": 1,
+    "85": 1,
+    "92": 2
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.008361,
+   "frac_above_band": 0.000888,
+   "ingest": "now"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "RCPS_EIF4A3",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/RCPS_EIF4A3.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000101500",
+     "variation_id": 101500,
+     "title": "NM_014740.4(EIF4A3):c.-98_-81delinsTCGGCAGCGGCACAGCGAGG[13]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "EIF4A3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {}
+}

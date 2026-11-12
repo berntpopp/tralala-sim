@@ -1,0 +1,191 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SCA17_TBP",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SCA17_TBP.overlay.json",
+ "fields": [
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "chen2015",
+     "forward_primer": "CCTTATGGCACTGGACTGAC",
+     "reverse_primer": "GTTCCCTGTGTTGCCTGCTG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:26112709"
+    },
+    {
+     "source": "literature",
+     "note": "Table in PMC4733707"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr6:170870920-170871165 (245 bp at reference); hg38: chr6:170561832-170562077 (245 bp at reference); t2t: chr6:171935384-171935629 (245 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000445790",
+     "variation_id": 445790,
+     "title": "NM_003194.4(TBP):c.276_281dup (p.Gln95_Ala96insGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000562072",
+     "variation_id": 562072,
+     "title": "NG_008165.1:g.12526CAR[46_?]",
+     "classification": "Pathogenic; risk factor",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000599434",
+     "variation_id": 599434,
+     "title": "NM_003194.5(TBP):c.225GCA[16] (p.Gln93_Gln95del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000599435",
+     "variation_id": 599435,
+     "title": "NM_003194.5(TBP):c.225GCA[18] (p.Gln95del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001049045",
+     "variation_id": 1049045,
+     "title": "NM_003194.5(TBP):c.225GCA[10] (p.Gln87_Gln95del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001221615",
+     "variation_id": 1221615,
+     "title": "NM_003194.5(TBP):c.192GCA[9] (p.Gln95dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002576597",
+     "variation_id": 2576597,
+     "title": "NM_003194.5(TBP):c.225GCA[25] (p.Gln95_Ala96insGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002657159",
+     "variation_id": 2657159,
+     "title": "NM_003194.5(TBP):c.225GCA[11] (p.Gln88_Gln95del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002657160",
+     "variation_id": 2657160,
+     "title": "NM_003194.5(TBP):c.225GCA[7] (p.Gln84_Gln95del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003390327",
+     "variation_id": 3390327,
+     "title": "NM_003194.5(TBP):c.192GCA[11] (p.Gln95_Ala96insGlnGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003572894",
+     "variation_id": 3572894,
+     "title": "NM_003194.5(TBP):c.215_216insGCAACAACAACAGCAGCAGCAGCAGCAGCAGCAGCAGCA (p.Gln95_Ala96insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004683238",
+     "variation_id": 4683238,
+     "title": "NM_003194.5(TBP):c.225GCA[22] (p.Gln95_Ala96insGlnGlnGln)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004683239",
+     "variation_id": 4683239,
+     "title": "NM_003194.5(TBP):c.225GCA[17] (p.Gln94_Gln95del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004683240",
+     "variation_id": 4683240,
+     "title": "NM_003194.5(TBP):c.225GCA[20] (p.Gln95_Ala96insGln)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV004894883",
+     "variation_id": 4894883,
+     "title": "NM_003194.5(TBP):c.192GCA[7] (p.Gln95del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004894884",
+     "variation_id": 4894884,
+     "title": "NM_003194.5(TBP):c.225GCA[23] (p.Gln95_Ala96insGlnGlnGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "TBP[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "amplicons": [
+   {
+    "value": {
+     "name": "chen2015",
+     "forward_primer": "CCTTATGGCACTGGACTGAC",
+     "reverse_primer": "GTTCCCTGTGTTGCCTGCTG"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:26112709"
+     },
+     {
+      "source": "literature",
+      "note": "Table in PMC4733707"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr6:170870920-170871165 (245 bp at reference); hg38: chr6:170561832-170562077 (245 bp at reference); t2t: chr6:171935384-171935629 (245 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

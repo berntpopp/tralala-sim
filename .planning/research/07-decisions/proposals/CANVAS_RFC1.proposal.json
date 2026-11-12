@@ -1,0 +1,207 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "CANVAS_RFC1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/CANVAS_RFC1.overlay.json",
+ "fields": [
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "cortese2019_flanking",
+     "forward_primer": "GTGGGAGACAGGCCAATCACTTCAG",
+     "reverse_primer": "TCAAGTGATACTCCAGCTACACCGTTGC"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:32582864"
+    },
+    {
+     "source": "literature",
+     "note": "Cortese et al. 2019 Nat Genet (PMID:30926972), as cited (ref 9) in PMC7274910; paper names TCAAG... forward and GTGGG... reverse (gene orientation, RFC1 is on the minus strand); swapped here to reference orientation"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr4:39349803-39350151 (348 bp at reference); hg38: chr4:39348183-39348531 (348 bp at reference); t2t: chr4:39317836-39318184 (348 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000986302",
+     "variation_id": 986302,
+     "title": "NC_000004.12:g.39348425AAAGG[10_25]AAGGG[n]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000996307",
+     "variation_id": 996307,
+     "title": "NM_002913.5(RFC1):c.132+2923=",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV001333160",
+     "variation_id": 1333160,
+     "title": "(AAGGG)exp",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "RFC1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "rejected": "motif-class locus: AAAAG-only histogram is not a per-class length model",
+   "gnomad_ids": [
+    "RFC1"
+   ],
+   "gnomad_region": "chr4:39348424-39348479",
+   "offset": 0,
+   "counts_all": {
+    "1": 2,
+    "5": 2,
+    "6": 30,
+    "7": 69,
+    "8": 2366,
+    "9": 2034,
+    "10": 6879,
+    "11": 4220,
+    "12": 1140,
+    "13": 612,
+    "14": 446,
+    "15": 588,
+    "16": 410,
+    "17": 152,
+    "18": 177,
+    "19": 112,
+    "20": 143,
+    "21": 201,
+    "22": 170,
+    "23": 112,
+    "24": 77,
+    "25": 56,
+    "26": 68,
+    "27": 84,
+    "28": 72,
+    "29": 77,
+    "30": 79,
+    "31": 63,
+    "32": 75,
+    "33": 81,
+    "34": 84,
+    "35": 63,
+    "36": 89,
+    "37": 100,
+    "38": 106,
+    "39": 89,
+    "40": 149,
+    "41": 144,
+    "42": 181,
+    "43": 189,
+    "44": 199,
+    "45": 235,
+    "46": 245,
+    "47": 246,
+    "48": 295,
+    "49": 273,
+    "50": 327,
+    "51": 306,
+    "52": 323,
+    "53": 328,
+    "54": 355,
+    "55": 321,
+    "56": 305,
+    "57": 363,
+    "58": 293,
+    "59": 315,
+    "60": 322,
+    "61": 280,
+    "62": 279,
+    "63": 243,
+    "64": 227,
+    "65": 215,
+    "66": 172,
+    "67": 183,
+    "68": 175,
+    "69": 142,
+    "70": 136,
+    "71": 111,
+    "72": 96,
+    "73": 88,
+    "74": 58,
+    "75": 76,
+    "76": 67,
+    "77": 48,
+    "78": 53,
+    "79": 34,
+    "80": 43,
+    "81": 34,
+    "82": 16,
+    "83": 21,
+    "84": 18,
+    "85": 12,
+    "86": 15,
+    "87": 10,
+    "88": 8,
+    "89": 3,
+    "90": 17,
+    "91": 1,
+    "92": 5,
+    "93": 2,
+    "95": 1,
+    "96": 5,
+    "99": 2,
+    "100": 1,
+    "103": 1,
+    "105": 1,
+    "113": 1
+   }
+  },
+  "amplicons": [
+   {
+    "value": {
+     "name": "cortese2019_flanking",
+     "forward_primer": "GTGGGAGACAGGCCAATCACTTCAG",
+     "reverse_primer": "TCAAGTGATACTCCAGCTACACCGTTGC"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:32582864"
+     },
+     {
+      "source": "literature",
+      "note": "Cortese et al. 2019 Nat Genet (PMID:30926972), as cited (ref 9) in PMC7274910; paper names TCAAG... forward and GTGGG... reverse (gene orientation, RFC1 is on the minus strand); swapped here to reference orientation"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr4:39349803-39350151 (348 bp at reference); hg38: chr4:39348183-39348531 (348 bp at reference); t2t: chr4:39317836-39318184 (348 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

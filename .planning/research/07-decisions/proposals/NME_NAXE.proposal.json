@@ -1,0 +1,130 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "NME_NAXE",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/NME_NAXE.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NAXE",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NAXE?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "2": 0.005283,
+    "3": 0.017955,
+    "4": 0.03077,
+    "5": 0.860605,
+    "6": 0.076962,
+    "7": 0.008424
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NAXE",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NAXE?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGGCC; counts shifted by +0 to segment units; truncated to the pack normal band 2-7 (28014/28070 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV001239516",
+     "variation_id": 1239516,
+     "title": "NC_000001.11:g.156591769CCGGG[6]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001287984",
+     "variation_id": 1287984,
+     "title": "NC_000001.11:g.156591769CCGGG[5]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "NAXE[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "NAXE"
+   ],
+   "gnomad_region": "chr1:156591765-156591780",
+   "gnomad_unit": "GGGCC",
+   "segment": "body",
+   "segment_ref_units": 3,
+   "gnomad_ref_units": 3,
+   "offset": 0,
+   "placeholder": {
+    "min": 2,
+    "max": 7,
+    "kind": "uniform"
+   },
+   "alleles_total": 28070,
+   "alleles_in_band": 28014,
+   "counts_all": {
+    "1": 2,
+    "2": 148,
+    "3": 503,
+    "4": 862,
+    "5": 24109,
+    "6": 2156,
+    "7": 236,
+    "8": 15,
+    "9": 4,
+    "10": 5,
+    "11": 4,
+    "12": 1,
+    "13": 1,
+    "14": 4,
+    "15": 3,
+    "16": 5,
+    "18": 3,
+    "20": 1,
+    "22": 3,
+    "23": 2,
+    "24": 1,
+    "27": 1,
+    "28": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 7.1e-05,
+   "frac_above_band": 0.001924,
+   "ingest": "now"
+  }
+ }
+}

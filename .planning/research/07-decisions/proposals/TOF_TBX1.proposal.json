@@ -1,0 +1,187 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "TOF_TBX1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/TOF_TBX1.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV001059966",
+     "variation_id": 1059966,
+     "title": "NM_001379200.1(TBX1):c.1385ACC[4] (p.His466del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001505391",
+     "variation_id": 1505391,
+     "title": "NM_001379200.1(TBX1):c.1385ACC[3] (p.His465_His466del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001508995",
+     "variation_id": 1508995,
+     "title": "NM_001379200.1(TBX1):c.1422CGC[5] (p.Ala485dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001912406",
+     "variation_id": 1912406,
+     "title": "NM_001379200.1(TBX1):c.1385ACC[7] (p.His466_Pro467insHisHis)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002016762",
+     "variation_id": 2016762,
+     "title": "NM_001379200.1(TBX1):c.1385ACC[6] (p.His466_Pro467insHis)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002053592",
+     "variation_id": 2053592,
+     "title": "NM_001379200.1(TBX1):c.1422CGC[1] (p.Ala483_Ala485del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002146836",
+     "variation_id": 2146836,
+     "title": "NM_001379200.1(TBX1):c.1465TCG[1] (p.Ser490del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002891403",
+     "variation_id": 2891403,
+     "title": "NM_001379200.1(TBX1):c.1422CGC[6] (p.Ala485_Asn486insAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003656127",
+     "variation_id": 3656127,
+     "title": "NM_001379200.1(TBX1):c.1385ACC[2] (p.His464_His466del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003667831",
+     "variation_id": 3667831,
+     "title": "NM_001379200.1(TBX1):c.1422CGC[3] (p.Ala485del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004751675",
+     "variation_id": 4751675,
+     "title": "NM_001379200.1(TBX1):c.1450GCC[1] (p.Ala485del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "TBX1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 15: the band-truncated pmf is trivial; gnomAD shows 0.46% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "TBX1"
+   ],
+   "gnomad_region": "chr22:19766762-19766807",
+   "gnomad_unit": "GCN",
+   "segment": "body",
+   "segment_ref_units": 15,
+   "gnomad_ref_units": 15,
+   "offset": 0,
+   "placeholder": {
+    "min": 15,
+    "max": 15,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32503,
+   "counts_all": {
+    "2": 7,
+    "5": 25,
+    "9": 1,
+    "11": 1,
+    "12": 16,
+    "13": 2,
+    "14": 1,
+    "15": 32503,
+    "16": 22,
+    "17": 1,
+    "18": 4,
+    "19": 3,
+    "20": 3,
+    "21": 5,
+    "22": 1,
+    "23": 2,
+    "24": 4,
+    "26": 4,
+    "27": 1,
+    "31": 1,
+    "33": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "42": 2,
+    "44": 1,
+    "46": 1,
+    "47": 1,
+    "50": 1,
+    "53": 2,
+    "54": 2,
+    "55": 1,
+    "56": 2,
+    "57": 1,
+    "59": 2,
+    "63": 1,
+    "65": 1,
+    "66": 1,
+    "67": 2,
+    "70": 2,
+    "71": 1,
+    "75": 1,
+    "77": 1,
+    "79": 1,
+    "83": 1,
+    "84": 2,
+    "85": 1,
+    "89": 2,
+    "90": 1,
+    "97": 1,
+    "100": 1,
+    "109": 1,
+    "111": 1,
+    "114": 1,
+    "122": 1,
+    "139": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.001623,
+   "frac_above_band": 0.00294,
+   "ingest": "now"
+  }
+ }
+}

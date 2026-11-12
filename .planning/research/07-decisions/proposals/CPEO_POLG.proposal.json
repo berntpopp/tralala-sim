@@ -1,0 +1,265 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "CPEO_POLG",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/CPEO_POLG.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000167521",
+     "variation_id": 167521,
+     "title": "NM_002693.3(POLG):c.126GCA[10] (p.Gln55del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000167522",
+     "variation_id": 167522,
+     "title": "NM_002693.3(POLG):c.126GCA[12] (p.Gln55dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000167523",
+     "variation_id": 167523,
+     "title": "NM_002693.3(POLG):c.126GCA[9] (p.Gln54_Gln55del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000206478",
+     "variation_id": 206478,
+     "title": "NM_002693.3(POLG):c.126GCA[5] (p.Gln50_Gln55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000206479",
+     "variation_id": 206479,
+     "title": "NM_002693.3(POLG):c.126GCA[6] (p.Gln51_Gln55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000206480",
+     "variation_id": 206480,
+     "title": "NM_002693.3(POLG):c.126GCA[7] (p.Gln52_Gln55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000206481",
+     "variation_id": 206481,
+     "title": "NM_002693.3(POLG):c.126GCA[8] (p.Gln53_Gln55del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000206482",
+     "variation_id": 206482,
+     "title": "NM_002693.3(POLG):c.126GCA[14] (p.Gln53_Gln55dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000206484",
+     "variation_id": 206484,
+     "title": "NM_002693.3(POLG):c.126GCA[13] (p.Gln54_Gln55dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000289240",
+     "variation_id": 289240,
+     "title": "NM_002693.3(POLG):c.126GCA[4] (p.Gln49_Gln55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000418621",
+     "variation_id": 418621,
+     "title": "NM_002693.3(POLG):c.126GCA[16] (p.Gln51_Gln55dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000419072",
+     "variation_id": 419072,
+     "title": "NM_002693.3(POLG):c.119GGC[4] (p.Arg42dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000458688",
+     "variation_id": 458688,
+     "title": "NM_002693.3(POLG):c.126GCA[15] (p.Gln52_Gln55dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000507643",
+     "variation_id": 507643,
+     "title": "NM_002693.3(POLG):c.126GCA[17] (p.Gln50_Gln55dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000619491",
+     "variation_id": 619491,
+     "title": "NM_002693.3(POLG):c.126GCA[1] (p.Gln46_Gln55del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000852621",
+     "variation_id": 852621,
+     "title": "NM_002693.3(POLG):c.119GGC[5] (p.Arg41_Arg42dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000947620",
+     "variation_id": 947620,
+     "title": "NM_002693.3(POLG):c.136_137insGGCAGCAGCAGCAGC (p.Gln45_Gln46insArgGlnGlnGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001015026",
+     "variation_id": 1015026,
+     "title": "NM_002693.3(POLG):c.136_137insGGCAGCGGCGGCGGCAGCAGCAGCAGCAGC (p.Gln45_Gln46insArgGlnArgArgArgGlnGlnGlnGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001024521",
+     "variation_id": 1024521,
+     "title": "NM_002693.3(POLG):c.126GCA[20] (p.Gln47_Gln55dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001025609",
+     "variation_id": 1025609,
+     "title": "NM_002693.3(POLG):c.126GCA[18] (p.Gln49_Gln55dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001176638",
+     "variation_id": 1176638,
+     "title": "NM_002693.3(POLG):c.126GCA[3] (p.Gln48_Gln55del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001306135",
+     "variation_id": 1306135,
+     "title": "NM_002693.3(POLG):c.126GCA[2] (p.Gln47_Gln55del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001346841",
+     "variation_id": 1346841,
+     "title": "NM_002693.3(POLG):c.126GCA[21] (p.Gln46_Gln55dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001387393",
+     "variation_id": 1387393,
+     "title": "NM_002693.3(POLG):c.133_134insGGCAGCGGCGGCGGC (p.Gln44_Gln45insArgGlnArgArgArg)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001518884",
+     "variation_id": 1518884,
+     "title": "NM_002693.3(POLG):c.136_137insGGCGGCGGCAGCAGC (p.Gln45_Gln46insArgArgArgGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001744651",
+     "variation_id": 1744651,
+     "title": "NM_002693.3(POLG):c.119GGC[6] (p.Arg42_Gln43insArgArgArg)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002021706",
+     "variation_id": 2021706,
+     "title": "NM_002693.3(POLG):c.161AGC[4] (p.Gln55_Pro56insGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002156154",
+     "variation_id": 2156154,
+     "title": "NM_002693.3(POLG):c.119GGC[1] (p.Arg41_Arg42del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002416706",
+     "variation_id": 2416706,
+     "title": "NM_002693.3(POLG):c.161AGC[3] (p.Gln55_Pro56insGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002762392",
+     "variation_id": 2762392,
+     "title": "NM_002693.3(POLG):c.164_165insACAGCAGCA (p.Gln55_Pro56insGlnGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002907084",
+     "variation_id": 2907084,
+     "title": "NM_002693.3(POLG):c.161AGC[1] (p.Gln55del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003645685",
+     "variation_id": 3645685,
+     "title": "NM_002693.3(POLG):c.155_156insACAGCAGCAGCAGCAGCAGCA (p.Gln55_Pro56insGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003688528",
+     "variation_id": 3688528,
+     "title": "NM_002693.3(POLG):c.127_128insGGCAGCAGC (p.Arg42_Gln43insArgGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004525746",
+     "variation_id": 4525746,
+     "title": "NM_002693.3(POLG):c.132_133insTAGCAGCAG (p.Gln45Ter)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "POLG[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {}
+}

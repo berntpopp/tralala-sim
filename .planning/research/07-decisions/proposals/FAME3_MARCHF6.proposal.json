@@ -1,0 +1,51 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FAME3_MARCHF6",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FAME3_MARCHF6.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000635281",
+     "variation_id": 635281,
+     "title": "NC_000005.10:g.10356407_10356411ATTTT[628]ATTTC[390]ATTTT[1]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000694446",
+     "variation_id": 694446,
+     "title": "NC_000005.10:g.10356348_10356407TTTTA[(9_?)]TTTCA[(791_1035)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "MARCHF6[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "rejected": "pentanucleotide class pack; no gnomAD allele falls in the segment band",
+   "gnomad_ids": [
+    "MARCHF6"
+   ],
+   "gnomad_region": "chr5:10356346-10356411",
+   "offset": 0,
+   "counts_all": {}
+  }
+ }
+}

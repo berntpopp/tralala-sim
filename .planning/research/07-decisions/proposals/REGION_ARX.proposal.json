@@ -1,0 +1,160 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "REGION_ARX",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/REGION_ARX.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000011186",
+     "variation_id": 11186,
+     "title": "NM_139058.3(ARX):c.306GGC[17] (p.Ala109_Ala115dup)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000096456",
+     "variation_id": 96456,
+     "title": "NM_139058.3(ARX):c.447GGCCGC[3] (p.Ala154_Ala155dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000157754",
+     "variation_id": 157754,
+     "title": "NM_139058.3(ARX):c.306GGC[8] (p.Ala114_Ala115del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000157755",
+     "variation_id": 157755,
+     "title": "NM_139058.3(ARX):c.306GGC[11] (p.Ala115dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000195400",
+     "variation_id": 195400,
+     "title": "NM_139058.3(ARX):c.306GGC[6] (p.Ala112_Ala115del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000195401",
+     "variation_id": 195401,
+     "title": "NM_139058.3(ARX):c.306GGC[13] (p.Ala113_Ala115dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000210327",
+     "variation_id": 210327,
+     "title": "NM_139058.3(ARX):c.306GGC[18] (p.Ala108_Ala115dup)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000210334",
+     "variation_id": 210334,
+     "title": "NM_139058.3(ARX):c.448GCCGCGGCC[1] (p.Ala153_Ala155del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000416368",
+     "variation_id": 416368,
+     "title": "NM_139058.3(ARX):c.306GGC[9] (p.Ala115del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000420027",
+     "variation_id": 420027,
+     "title": "NM_139058.3(ARX):c.306GGC[12] (p.Ala114_Ala115dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000473008",
+     "variation_id": 473008,
+     "title": "NM_139058.3(ARX):c.306GGC[4] (p.Ala110_Ala115del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000473009",
+     "variation_id": 473009,
+     "title": "NM_139058.3(ARX):c.306GGC[7] (p.Ala113_Ala115del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000591328",
+     "variation_id": 591328,
+     "title": "NM_139058.3(ARX):c.306GGC[5] (p.Ala111_Ala115del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000933998",
+     "variation_id": 933998,
+     "title": "NM_139058.3(ARX):c.448GCCGCGGCC[3] (p.Ala153_Ala155dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001208549",
+     "variation_id": 1208549,
+     "title": "NM_139058.3(ARX):c.306GGC[15] (p.Ala111_Ala115dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001420061",
+     "variation_id": 1420061,
+     "title": "NM_139058.3(ARX):c.306GGC[3] (p.Ala109_Ala115del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001996210",
+     "variation_id": 1996210,
+     "title": "NM_139058.3(ARX):c.447GGCCGC[1] (p.Ala154_Ala155del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001998762",
+     "variation_id": 1998762,
+     "title": "NM_139058.3(ARX):c.345CACGGC[3] (p.Ala119_Gly120insThrAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003252464",
+     "variation_id": 3252464,
+     "title": "NM_139058.3(ARX):c.306GGC[16] (p.Ala115_Thr116insAlaAlaAlaAlaAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ARX[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {}
+}

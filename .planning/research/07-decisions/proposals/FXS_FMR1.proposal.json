@@ -1,0 +1,577 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FXS_FMR1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FXS_FMR1.overlay.json",
+ "fields": [
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "fu1991_c_f",
+     "forward_primer": "GCTCAGCTCCGTTTCGGTTTCACTTCCGGT",
+     "reverse_primer": "AGCCCCGCACTTCCACCACCAGCTCCTCCA"
+    },
+    {
+     "name": "psu_primer3",
+     "forward_primer": "CAGCGTTGATCACGTGACGTGGTTTCAGTG",
+     "reverse_primer": "GTGGGCTGCGGGCGCTCGAGG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:34966298"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41386846"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40806547"
+    },
+    {
+     "source": "literature",
+     "note": "Fu et al. 1991 Cell (PMID:1760838; primers c and f)"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chrX:146993447-146993728 (281 bp at reference); hg38: chrX:147911929-147912210 (281 bp at reference); t2t: chrX:146176557-146176868 (311 bp at reference)"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:40806547"
+    },
+    {
+     "source": "literature",
+     "note": "cited as ref 25 in PMC12347110 (FRAXA-PSU / Primer 3)"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chrX:146993376-146993654 (278 bp at reference); hg38: chrX:147911858-147912136 (278 bp at reference); t2t: chrX:146176486-146176794 (308 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000183387",
+     "variation_id": 183387,
+     "title": "NM_002024.6(FMR1):c.-129CGG[201]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000623467",
+     "variation_id": 623467,
+     "title": "NM_002024.6(FMR1):c.-128GGC[55_200]",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000752727",
+     "variation_id": 752727,
+     "title": "NM_002024.6(FMR1):c.-129CGG[11]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000760968",
+     "variation_id": 760968,
+     "title": "NM_002024.6(FMR1):c.-129CGG[31]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000760974",
+     "variation_id": 760974,
+     "title": "NM_002024.6(FMR1):c.-129CGG[23]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000761002",
+     "variation_id": 761002,
+     "title": "NM_002024.6(FMR1):c.-129CGG[29]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000761003",
+     "variation_id": 761003,
+     "title": "NM_002024.6(FMR1):c.-129CGG[30]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000761004",
+     "variation_id": 761004,
+     "title": "NM_002024.6(FMR1):c.-129CGG[37]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000761197",
+     "variation_id": 761197,
+     "title": "NM_002024.6(FMR1):c.-129CGG[20]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000761225",
+     "variation_id": 761225,
+     "title": "NM_002024.6(FMR1):c.-129CGG[42]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762341",
+     "variation_id": 762341,
+     "title": "NM_002024.6(FMR1):c.-129CGG[35]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762343",
+     "variation_id": 762343,
+     "title": "NM_002024.6(FMR1):c.-129CGG[33]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762358",
+     "variation_id": 762358,
+     "title": "NM_002024.6(FMR1):c.-129CGG[32]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762365",
+     "variation_id": 762365,
+     "title": "NM_002024.6(FMR1):c.-129CGG[40]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762367",
+     "variation_id": 762367,
+     "title": "NM_002024.6(FMR1):c.-129CGG[36]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762625",
+     "variation_id": 762625,
+     "title": "NM_002024.6(FMR1):c.-129CGG[38]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762626",
+     "variation_id": 762626,
+     "title": "NM_002024.6(FMR1):c.-129CGG[22]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762634",
+     "variation_id": 762634,
+     "title": "NM_002024.6(FMR1):c.-129CGG[41]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762636",
+     "variation_id": 762636,
+     "title": "NM_002024.6(FMR1):c.-129CGG[26]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762640",
+     "variation_id": 762640,
+     "title": "NM_002024.6(FMR1):c.-129CGG[27]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762764",
+     "variation_id": 762764,
+     "title": "NM_002024.6(FMR1):c.-129CGG[24]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762766",
+     "variation_id": 762766,
+     "title": "NM_002024.6(FMR1):c.-129CGG[44]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762791",
+     "variation_id": 762791,
+     "title": "NM_002024.6(FMR1):c.-129CGG[19]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762804",
+     "variation_id": 762804,
+     "title": "NM_002024.6(FMR1):c.-129CGG[14]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762827",
+     "variation_id": 762827,
+     "title": "NM_002024.6(FMR1):c.-129CGG[25]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762841",
+     "variation_id": 762841,
+     "title": "NM_002024.6(FMR1):c.-129CGG[34]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762842",
+     "variation_id": 762842,
+     "title": "NM_002024.6(FMR1):c.-129CGG[43]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762898",
+     "variation_id": 762898,
+     "title": "NM_002024.6(FMR1):c.-129CGG[21]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000762915",
+     "variation_id": 762915,
+     "title": "NM_002024.6(FMR1):c.-129CGG[39]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000763001",
+     "variation_id": 763001,
+     "title": "NM_002024.6(FMR1):c.-129CGG[18]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000763079",
+     "variation_id": 763079,
+     "title": "NM_002024.6(FMR1):c.-129CGG[28]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000763160",
+     "variation_id": 763160,
+     "title": "NM_002024.6(FMR1):c.-129CGG[16]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000763962",
+     "variation_id": 763962,
+     "title": "NM_002024.6(FMR1):c.-129CGG[13]",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000766072",
+     "variation_id": 766072,
+     "title": "NM_002024.6(FMR1):c.-129CGG[9]",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000766175",
+     "variation_id": 766175,
+     "title": "NM_002024.6(FMR1):c.-129_-100=",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000766615",
+     "variation_id": 766615,
+     "title": "NM_002024.6(FMR1):c.-129CGG[17]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000793052",
+     "variation_id": 793052,
+     "title": "NM_002024.6(FMR1):c.-129CGG[15]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000794273",
+     "variation_id": 794273,
+     "title": "NM_002024.6(FMR1):c.-129CGG[12]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000795779",
+     "variation_id": 795779,
+     "title": "NM_002024.6(FMR1):c.-129CGG[8]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001164648",
+     "variation_id": 1164648,
+     "title": "NM_002024.6(FMR1):c.-129CGG[6]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001166634",
+     "variation_id": 1166634,
+     "title": "NM_002024.6(FMR1):c.-129CGG[7]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001168103",
+     "variation_id": 1168103,
+     "title": "NM_002024.6(FMR1):c.-129CGG[5]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001272795",
+     "variation_id": 1272795,
+     "title": "NM_002024.6(FMR1):c.-98GGC[11]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002661588",
+     "variation_id": 2661588,
+     "title": "NM_002024.6(FMR1):c.-110_-103GGC[2]GGAGGCGGCGG[1]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002661591",
+     "variation_id": 2661591,
+     "title": "NM_002024.6(FMR1):c.-98GGC[9]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV004953117",
+     "variation_id": 4953117,
+     "title": "NM_002024.6(FMR1):c.-127CGG[3]",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004953119",
+     "variation_id": 4953119,
+     "title": "NM_002024.6(FMR1):c.-98GGC[13]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004953120",
+     "variation_id": 4953120,
+     "title": "NM_002024.6(FMR1):c.-98GGC[14]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004953121",
+     "variation_id": 4953121,
+     "title": "NM_002024.6(FMR1):c.-98GGC[15]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004953122",
+     "variation_id": 4953122,
+     "title": "NM_002024.6(FMR1):c.-98GGC[8]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004953123",
+     "variation_id": 4953123,
+     "title": "NM_002024.6(FMR1):c.-80_-70GGC[3]GGAGGCGGCGGCGG[1]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "FMR1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "rejected": "gnomAD counts total CGG (ref 20); the pack 'body' segment is only the pre-AGG block (ref 10); needs AGG-class weights",
+   "gnomad_ids": [
+    "FMR1"
+   ],
+   "gnomad_region": "chrX:147912050-147912110",
+   "offset": -10,
+   "counts_all": {
+    "-5": 2,
+    "-4": 4,
+    "-3": 3,
+    "-2": 2,
+    "-1": 5,
+    "0": 8,
+    "1": 6,
+    "2": 7,
+    "3": 10,
+    "4": 10,
+    "5": 19,
+    "6": 18,
+    "7": 36,
+    "8": 52,
+    "9": 64,
+    "10": 1065,
+    "11": 130,
+    "12": 412,
+    "13": 1178,
+    "14": 425,
+    "15": 246,
+    "16": 179,
+    "17": 107,
+    "18": 148,
+    "19": 4787,
+    "20": 7522,
+    "21": 2706,
+    "22": 1087,
+    "23": 500,
+    "24": 275,
+    "25": 182,
+    "26": 392,
+    "27": 193,
+    "28": 141,
+    "29": 281,
+    "30": 179,
+    "31": 183,
+    "32": 103,
+    "33": 69,
+    "34": 63,
+    "35": 42,
+    "36": 36,
+    "37": 23,
+    "38": 28,
+    "39": 25,
+    "40": 4,
+    "41": 6,
+    "42": 6,
+    "43": 16,
+    "44": 16,
+    "45": 18,
+    "46": 16,
+    "47": 12,
+    "48": 13,
+    "49": 7,
+    "50": 7,
+    "51": 7,
+    "52": 4,
+    "53": 8,
+    "54": 8,
+    "55": 10,
+    "56": 10,
+    "57": 6,
+    "58": 3,
+    "59": 5,
+    "60": 1,
+    "61": 1,
+    "62": 1,
+    "63": 3,
+    "64": 1,
+    "65": 2,
+    "66": 2,
+    "68": 1,
+    "71": 1,
+    "77": 1
+   }
+  },
+  "amplicons": [
+   {
+    "value": {
+     "name": "fu1991_c_f",
+     "forward_primer": "GCTCAGCTCCGTTTCGGTTTCACTTCCGGT",
+     "reverse_primer": "AGCCCCGCACTTCCACCACCAGCTCCTCCA"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:34966298"
+     },
+     {
+      "source": "PubMed",
+      "id": "PMID:41386846"
+     },
+     {
+      "source": "PubMed",
+      "id": "PMID:40806547"
+     },
+     {
+      "source": "literature",
+      "note": "Fu et al. 1991 Cell (PMID:1760838; primers c and f)"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chrX:146993447-146993728 (281 bp at reference); hg38: chrX:147911929-147912210 (281 bp at reference); t2t: chrX:146176557-146176868 (311 bp at reference)"
+     }
+    ]
+   },
+   {
+    "value": {
+     "name": "psu_primer3",
+     "forward_primer": "CAGCGTTGATCACGTGACGTGGTTTCAGTG",
+     "reverse_primer": "GTGGGCTGCGGGCGCTCGAGG"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:40806547"
+     },
+     {
+      "source": "literature",
+      "note": "cited as ref 25 in PMC12347110 (FRAXA-PSU / Primer 3)"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chrX:146993376-146993654 (278 bp at reference); hg38: chrX:147911858-147912136 (278 bp at reference); t2t: chrX:146176486-146176794 (308 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

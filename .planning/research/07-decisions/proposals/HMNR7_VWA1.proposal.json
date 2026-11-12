@@ -1,0 +1,62 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "HMNR7_VWA1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/HMNR7_VWA1.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000830324",
+     "variation_id": 830324,
+     "title": "NM_022834.5(VWA1):c.62_71del (p.Gly21fs)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000830327",
+     "variation_id": 830327,
+     "title": "NM_022834.5(VWA1):c.62_71dup (p.Gly25fs)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV003031419",
+     "variation_id": 3031419,
+     "title": "NM_022834.5(VWA1):c.52_71dup (p.Gly25fs)",
+     "classification": "Likely pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "VWA1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "rejected": "already empirical",
+   "gnomad_ids": [
+    "VWA1"
+   ],
+   "gnomad_region": "chr1:1435798-1435818",
+   "offset": 0,
+   "counts_all": {
+    "1": 1,
+    "2": 32637,
+    "3": 14
+   }
+  }
+ }
+}

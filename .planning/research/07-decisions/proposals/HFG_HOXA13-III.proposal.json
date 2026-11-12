@@ -1,0 +1,231 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "HFG_HOXA13-III",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/HFG_HOXA13-III.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "8": 0.001532,
+    "9": 9.6e-05,
+    "11": 6.4e-05,
+    "12": 0.000926,
+    "14": 3.2e-05,
+    "15": 9.6e-05,
+    "16": 6.4e-05,
+    "17": 0.00016,
+    "18": 0.997031
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units; truncated to the pack normal band 8-18 (31324/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV001685262",
+     "variation_id": 1685262,
+     "title": "NM_000522.5(HOXA13):c.381CGC[5] (p.Ala133del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002070288",
+     "variation_id": 2070288,
+     "title": "NM_000522.5(HOXA13):c.381CGC[3] (p.Ala131_Ala133del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002983467",
+     "variation_id": 2983467,
+     "title": "NM_000522.5(HOXA13):c.381CGC[9] (p.Ala133_Ser134insAlaAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003594513",
+     "variation_id": 3594513,
+     "title": "NM_000522.5(HOXA13):c.421CCGGCGGGC[1] (p.141PAG[1])",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004982836",
+     "variation_id": 4982836,
+     "title": "NM_000522.5(HOXA13):c.381CGC[7] (p.Ala133_Ser134insAla)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "HOXA13[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "HOXA13_3"
+   ],
+   "gnomad_region": "chr7:27199678-27199732",
+   "gnomad_unit": "NGC",
+   "segment": "body",
+   "segment_ref_units": 18,
+   "gnomad_ref_units": 18,
+   "offset": 0,
+   "placeholder": {
+    "min": 8,
+    "max": 18,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 31324,
+   "counts_all": {
+    "5": 13,
+    "6": 14,
+    "7": 4,
+    "8": 48,
+    "9": 3,
+    "11": 2,
+    "12": 29,
+    "14": 1,
+    "15": 3,
+    "16": 2,
+    "17": 5,
+    "18": 31231,
+    "19": 162,
+    "20": 74,
+    "21": 21,
+    "22": 24,
+    "23": 36,
+    "24": 17,
+    "25": 15,
+    "26": 6,
+    "27": 16,
+    "28": 13,
+    "29": 7,
+    "30": 7,
+    "31": 16,
+    "32": 10,
+    "33": 8,
+    "34": 10,
+    "35": 12,
+    "36": 8,
+    "37": 2,
+    "38": 1,
+    "39": 12,
+    "40": 2,
+    "41": 4,
+    "42": 4,
+    "43": 5,
+    "44": 4,
+    "45": 4,
+    "46": 5,
+    "47": 4,
+    "48": 8,
+    "49": 9,
+    "50": 7,
+    "51": 8,
+    "52": 22,
+    "53": 51,
+    "54": 33,
+    "55": 29,
+    "56": 34,
+    "57": 35,
+    "58": 41,
+    "59": 35,
+    "60": 45,
+    "61": 30,
+    "62": 40,
+    "63": 25,
+    "64": 28,
+    "65": 22,
+    "66": 21,
+    "67": 23,
+    "68": 17,
+    "69": 25,
+    "70": 20,
+    "71": 22,
+    "72": 11,
+    "73": 9,
+    "74": 15,
+    "75": 12,
+    "76": 15,
+    "77": 8,
+    "78": 4,
+    "79": 12,
+    "80": 6,
+    "81": 9,
+    "82": 5,
+    "83": 3,
+    "84": 2,
+    "85": 3,
+    "86": 7,
+    "87": 3,
+    "88": 5,
+    "89": 1,
+    "90": 5,
+    "92": 4,
+    "95": 2,
+    "97": 2,
+    "98": 1,
+    "100": 2,
+    "104": 2,
+    "105": 1,
+    "111": 1,
+    "113": 1,
+    "123": 1,
+    "125": 1,
+    "130": 1,
+    "141": 1,
+    "148": 1,
+    "158": 1,
+    "163": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000949,
+   "frac_above_band": 0.039722,
+   "ingest": "now"
+  }
+ }
+}

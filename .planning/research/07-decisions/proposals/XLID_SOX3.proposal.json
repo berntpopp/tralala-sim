@@ -1,0 +1,118 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "XLID_SOX3",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/XLID_SOX3.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV003042902",
+     "variation_id": 3042902,
+     "title": "NM_005634.3(SOX3):c.708CGC[3] (p.Ala248del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003357615",
+     "variation_id": 3357615,
+     "title": "NM_005634.3(SOX3):c.739GCC[4] (p.Ala248_Ser249insAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "SOX3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 15: the band-truncated pmf is trivial; gnomAD shows 0.76% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "SOX3"
+   ],
+   "gnomad_region": "chrX:140504316-140504361",
+   "gnomad_unit": "NGC",
+   "segment": "body",
+   "segment_ref_units": 15,
+   "gnomad_ref_units": 15,
+   "offset": 0,
+   "placeholder": {
+    "min": 15,
+    "max": 15,
+    "kind": "uniform"
+   },
+   "alleles_total": 23149,
+   "alleles_in_band": 22974,
+   "counts_all": {
+    "5": 1,
+    "6": 4,
+    "8": 27,
+    "9": 8,
+    "15": 22974,
+    "16": 12,
+    "17": 1,
+    "18": 1,
+    "20": 1,
+    "24": 1,
+    "25": 1,
+    "32": 1,
+    "33": 1,
+    "35": 1,
+    "37": 1,
+    "42": 1,
+    "44": 3,
+    "47": 2,
+    "49": 1,
+    "50": 2,
+    "51": 2,
+    "52": 1,
+    "53": 9,
+    "54": 10,
+    "55": 12,
+    "56": 9,
+    "57": 8,
+    "58": 6,
+    "59": 4,
+    "60": 4,
+    "61": 9,
+    "62": 4,
+    "63": 2,
+    "64": 3,
+    "65": 1,
+    "66": 1,
+    "67": 5,
+    "68": 1,
+    "69": 1,
+    "70": 1,
+    "72": 2,
+    "73": 1,
+    "74": 1,
+    "75": 1,
+    "78": 1,
+    "82": 1,
+    "83": 2,
+    "87": 1,
+    "103": 1,
+    "110": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.001728,
+   "frac_above_band": 0.005832,
+   "ingest": "now"
+  }
+ }
+}

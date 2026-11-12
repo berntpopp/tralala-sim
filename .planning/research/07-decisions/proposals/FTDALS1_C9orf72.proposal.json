@@ -1,0 +1,231 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FTDALS1_C9orf72",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FTDALS1_C9orf72.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "C9ORF72",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/C9ORF72?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "2": 0.50875,
+    "3": 0.018022,
+    "4": 0.043995,
+    "5": 0.104415,
+    "6": 0.088512,
+    "7": 0.050626,
+    "8": 0.094867,
+    "9": 0.016794,
+    "10": 0.034784,
+    "11": 0.011206,
+    "12": 0.008351,
+    "13": 0.005434,
+    "14": 0.003531,
+    "15": 0.002825,
+    "16": 0.002118,
+    "17": 0.001289,
+    "18": 0.001259,
+    "19": 0.000982,
+    "20": 0.000829,
+    "21": 0.000645,
+    "22": 0.000368,
+    "23": 0.000399
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "C9ORF72",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/C9ORF72?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGCCCC; counts shifted by +0 to segment units; truncated to the pack normal band 2-23 (32572/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "dejesus2011_flanking",
+     "forward_primer": "GCAGGCACCGCAACCGCAG",
+     "reverse_primer": "CAAGGAGGGAAACAACCGCAGCC"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:37138766"
+    },
+    {
+     "source": "literature",
+     "note": "DeJesus-Hernandez et al. 2011 Neuron (PMID:21944778) flanking PCR, as used in PMC10149854; paper calls CAAGG... forward (gene orientation, C9orf72 minus strand)"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr9:27573464-27573602 (138 bp at reference); hg38: chr9:27573466-27573604 (138 bp at reference); t2t: chr9:27584045-27584213 (168 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000031151",
+     "variation_id": 31151,
+     "title": "NM_001256054.1(C9orf72):c.-45+163GGGGCC[>24]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000183033",
+     "variation_id": 183033,
+     "title": "NM_001256054.2(C9orf72):c.-45+163_-45+180GGGGCC(2_25)",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV001343330",
+     "variation_id": 1343330,
+     "title": "NC_000009.12:g.27573529_27573534GGCCCC[60_?]",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001343331",
+     "variation_id": 1343331,
+     "title": "NC_000009.12:g.27573529_27573534GGCCCC[24_30]",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "C9orf72[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "C9ORF72"
+   ],
+   "gnomad_region": "chr9:27573528-27573546",
+   "gnomad_unit": "GGCCCC",
+   "segment": "body",
+   "segment_ref_units": 3,
+   "gnomad_ref_units": 3,
+   "offset": 0,
+   "placeholder": {
+    "min": 2,
+    "max": 23,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32572,
+   "counts_all": {
+    "1": 27,
+    "2": 16571,
+    "3": 587,
+    "4": 1433,
+    "5": 3401,
+    "6": 2883,
+    "7": 1649,
+    "8": 3090,
+    "9": 547,
+    "10": 1133,
+    "11": 365,
+    "12": 272,
+    "13": 177,
+    "14": 115,
+    "15": 92,
+    "16": 69,
+    "17": 42,
+    "18": 41,
+    "19": 32,
+    "20": 27,
+    "21": 21,
+    "22": 12,
+    "23": 13,
+    "24": 6,
+    "25": 7,
+    "26": 6,
+    "27": 4,
+    "29": 2,
+    "30": 5,
+    "31": 2,
+    "32": 4,
+    "33": 1,
+    "34": 4,
+    "35": 1,
+    "36": 2,
+    "37": 2,
+    "39": 1,
+    "40": 1,
+    "41": 1,
+    "45": 1,
+    "49": 1,
+    "50": 1,
+    "57": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000827,
+   "frac_above_band": 0.001623,
+   "ingest": "now"
+  },
+  "amplicons": [
+   {
+    "value": {
+     "name": "dejesus2011_flanking",
+     "forward_primer": "GCAGGCACCGCAACCGCAG",
+     "reverse_primer": "CAAGGAGGGAAACAACCGCAGCC"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:37138766"
+     },
+     {
+      "source": "literature",
+      "note": "DeJesus-Hernandez et al. 2011 Neuron (PMID:21944778) flanking PCR, as used in PMC10149854; paper calls CAAGG... forward (gene orientation, C9orf72 minus strand)"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr9:27573464-27573602 (138 bp at reference); hg38: chr9:27573466-27573604 (138 bp at reference); t2t: chr9:27584045-27584213 (168 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

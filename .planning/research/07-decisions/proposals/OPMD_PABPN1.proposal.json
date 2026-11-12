@@ -1,0 +1,148 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "OPMD_PABPN1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/OPMD_PABPN1.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000007367",
+     "variation_id": 7367,
+     "title": "NM_004643.4(PABPN1):c.3_23= (p.Met1_Ala8=)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000279930",
+     "variation_id": 279930,
+     "title": "NM_004643.3(PABPN1):c.3GGC[10] (p.Ala9_Ala11dup)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000280233",
+     "variation_id": 280233,
+     "title": "NM_004643.4(PABPN1):c.3GGC[9] (p.Ala11_Gly12insAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000503634",
+     "variation_id": 503634,
+     "title": "NM_004643.3(PABPN1):c.3GGC[11] (p.Ala11_Gly12insAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000871965",
+     "variation_id": 871965,
+     "title": "NM_004643.4(PABPN1):c.23_24insGGCGGCAGC (p.Ala11_Gly12insAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001323406",
+     "variation_id": 1323406,
+     "title": "NM_004643.4(PABPN1):c.24AGC[4] (p.Ala11_Gly12insAla)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001323407",
+     "variation_id": 1323407,
+     "title": "NM_004643.4(PABPN1):c.3GGC[8] (p.Ala11_Gly12insAla)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001323408",
+     "variation_id": 1323408,
+     "title": "NM_004643.4(PABPN1):c.3GGC[12] (p.Ala11_Gly12insAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002434548",
+     "variation_id": 2434548,
+     "title": "NM_004643.4(PABPN1):c.3GGC[6] (p.Ala11del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003907692",
+     "variation_id": 3907692,
+     "title": "NM_004643.4(PABPN1):c.3GGC[13] (p.Ala11_Gly12insAlaAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004879583",
+     "variation_id": 4879583,
+     "title": "NM_004643.4(PABPN1):c.3GGC[14] (p.Ala11_Gly12insAlaAlaAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "PABPN1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 10: the band-truncated pmf is trivial; gnomAD shows 0.25% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "PABPN1"
+   ],
+   "gnomad_region": "chr14:23321472-23321490",
+   "gnomad_unit": "GCG",
+   "segment": "body",
+   "segment_ref_units": 10,
+   "gnomad_ref_units": 6,
+   "offset": 4,
+   "placeholder": {
+    "min": 10,
+    "max": 10,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32569,
+   "counts_all": {
+    "8": 1,
+    "9": 13,
+    "10": 32569,
+    "11": 48,
+    "12": 3,
+    "13": 2,
+    "14": 2,
+    "15": 1,
+    "16": 2,
+    "17": 4,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "27": 1,
+    "34": 1,
+    "42": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000429,
+   "frac_above_band": 0.002113,
+   "ingest": "now"
+  }
+ }
+}

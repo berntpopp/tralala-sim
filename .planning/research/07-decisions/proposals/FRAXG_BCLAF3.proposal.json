@@ -1,0 +1,136 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "FRAXG_BCLAF3",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/FRAXG_BCLAF3.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "BCLAF3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/BCLAF3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "5": 0.000173,
+    "6": 0.00052,
+    "7": 0.000347,
+    "8": 0.00065,
+    "9": 0.004248,
+    "10": 0.005461,
+    "11": 0.008972,
+    "12": 0.045813,
+    "13": 0.070822,
+    "14": 0.041002,
+    "15": 0.445128,
+    "16": 0.143377,
+    "17": 0.17402,
+    "18": 0.025485,
+    "19": 0.021845,
+    "20": 0.003901,
+    "21": 0.004291,
+    "22": 0.002731,
+    "23": 0.001214
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "BCLAF3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/BCLAF3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CCG; counts shifted by +0 to segment units; truncated to the pack normal band 5-23 (23072/23149 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "BCLAF3"
+   ],
+   "gnomad_region": "chrX:19990922-19990973",
+   "gnomad_unit": "CCG",
+   "segment": "body",
+   "segment_ref_units": 17,
+   "gnomad_ref_units": 17,
+   "offset": 0,
+   "placeholder": {
+    "min": 5,
+    "max": 23,
+    "kind": "uniform"
+   },
+   "alleles_total": 23149,
+   "alleles_in_band": 23072,
+   "counts_all": {
+    "4": 7,
+    "5": 4,
+    "6": 12,
+    "7": 8,
+    "8": 15,
+    "9": 98,
+    "10": 126,
+    "11": 207,
+    "12": 1057,
+    "13": 1634,
+    "14": 946,
+    "15": 10270,
+    "16": 3308,
+    "17": 4015,
+    "18": 588,
+    "19": 504,
+    "20": 90,
+    "21": 99,
+    "22": 63,
+    "23": 28,
+    "24": 14,
+    "25": 4,
+    "26": 2,
+    "27": 1,
+    "28": 5,
+    "29": 5,
+    "30": 9,
+    "31": 3,
+    "32": 2,
+    "33": 1,
+    "34": 2,
+    "35": 2,
+    "37": 3,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "41": 3,
+    "43": 1,
+    "44": 1,
+    "48": 2,
+    "53": 2,
+    "55": 1,
+    "56": 1,
+    "59": 1,
+    "60": 1,
+    "65": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000302,
+   "frac_above_band": 0.003024,
+   "ingest": "now"
+  }
+ }
+}

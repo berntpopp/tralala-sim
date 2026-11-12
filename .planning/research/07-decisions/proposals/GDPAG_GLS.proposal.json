@@ -1,0 +1,270 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "GDPAG_GLS",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/GDPAG_GLS.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "GLS",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GLS?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "5": 0.000276,
+    "6": 0.003247,
+    "7": 0.001164,
+    "8": 0.296628,
+    "9": 0.011058,
+    "10": 0.053389,
+    "11": 0.022452,
+    "12": 0.016357,
+    "13": 0.039422,
+    "14": 0.16271,
+    "15": 0.18988,
+    "16": 0.086624,
+    "17": 0.03596,
+    "18": 0.034521,
+    "19": 0.01847,
+    "20": 0.011762,
+    "21": 0.004686,
+    "22": 0.003798,
+    "23": 0.002267,
+    "24": 0.001348,
+    "25": 0.000674,
+    "26": 0.000796,
+    "27": 0.000582,
+    "28": 0.000613,
+    "29": 0.000398,
+    "30": 0.000245,
+    "31": 9.2e-05,
+    "32": 0.000123,
+    "33": 9.2e-05,
+    "34": 9.2e-05,
+    "35": 0.000153,
+    "36": 6.1e-05,
+    "37": 6.1e-05
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "GLS",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/GLS?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCA; counts shifted by +0 to segment units; truncated to the pack normal band 5-38 (32647/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000626335",
+     "variation_id": 626335,
+     "title": "NM_014905.5(GLS):c.-212GCA[680]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV001879513",
+     "variation_id": 1879513,
+     "title": "NM_014905.5(GLS):c.-212GCA[21]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003030444",
+     "variation_id": 3030444,
+     "title": "NM_014905.5(GLS):c.-212GCA[26]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003031213",
+     "variation_id": 3031213,
+     "title": "NM_014905.5(GLS):c.-212GCA[6]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003032445",
+     "variation_id": 3032445,
+     "title": "NM_014905.5(GLS):c.-212GCA[9]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003047419",
+     "variation_id": 3047419,
+     "title": "NM_014905.5(GLS):c.-212GCA[19]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003047628",
+     "variation_id": 3047628,
+     "title": "NM_014905.5(GLS):c.-212GCA[13]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003047867",
+     "variation_id": 3047867,
+     "title": "NM_014905.5(GLS):c.-212GCA[12]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003054034",
+     "variation_id": 3054034,
+     "title": "NM_014905.5(GLS):c.-212GCA[23]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003054076",
+     "variation_id": 3054076,
+     "title": "NM_014905.5(GLS):c.-212GCA[24]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003054764",
+     "variation_id": 3054764,
+     "title": "NM_014905.5(GLS):c.-212GCA[11]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003352614",
+     "variation_id": 3352614,
+     "title": "NM_014905.5(GLS):c.-212GCA[22]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003353203",
+     "variation_id": 3353203,
+     "title": "NM_014905.5(GLS):c.-212GCA[20]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003357124",
+     "variation_id": 3357124,
+     "title": "NM_014905.5(GLS):c.-212GCA[29]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003358513",
+     "variation_id": 3358513,
+     "title": "NM_014905.5(GLS):c.-212GCA[7]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV004990189",
+     "variation_id": 4990189,
+     "title": "NM_014905.5(GLS):c.-212GCA[32]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "GLS[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "GLS"
+   ],
+   "gnomad_region": "chr2:190880872-190880920",
+   "gnomad_unit": "GCA",
+   "segment": "body",
+   "segment_ref_units": 16,
+   "gnomad_ref_units": 16,
+   "offset": 0,
+   "placeholder": {
+    "min": 5,
+    "max": 38,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32647,
+   "counts_all": {
+    "5": 9,
+    "6": 106,
+    "7": 38,
+    "8": 9684,
+    "9": 361,
+    "10": 1743,
+    "11": 733,
+    "12": 534,
+    "13": 1287,
+    "14": 5312,
+    "15": 6199,
+    "16": 2828,
+    "17": 1174,
+    "18": 1127,
+    "19": 603,
+    "20": 384,
+    "21": 153,
+    "22": 124,
+    "23": 74,
+    "24": 44,
+    "25": 22,
+    "26": 26,
+    "27": 19,
+    "28": 20,
+    "29": 13,
+    "30": 8,
+    "31": 3,
+    "32": 4,
+    "33": 3,
+    "34": 3,
+    "35": 5,
+    "36": 2,
+    "37": 2,
+    "54": 1,
+    "92": 1,
+    "103": 1,
+    "105": 1,
+    "146": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.0,
+   "frac_above_band": 0.000153,
+   "ingest": "now"
+  }
+ }
+}

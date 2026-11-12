@@ -1,0 +1,92 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "EDM1-PSACH_COMP",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/EDM1-PSACH_COMP.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000009192",
+     "variation_id": 9192,
+     "title": "NM_000095.3(COMP):c.1405GAC[7] (p.Asp472_Asp473dup)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000009193",
+     "variation_id": 9193,
+     "title": "NM_000095.3(COMP):c.1405GAC[6] (p.Asp473dup)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000040988",
+     "variation_id": 40988,
+     "title": "NM_000095.3(COMP):c.1405GAC[4] (p.Asp473del)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000807399",
+     "variation_id": 807399,
+     "title": "NM_000095.3(COMP):c.1368GGA[1] (p.Glu457del)",
+     "classification": "Pathogenic/Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV004277992",
+     "variation_id": 4277992,
+     "title": "NM_000095.3(COMP):c.1405GAC[2] (p.Asp471_Asp473del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "COMP[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 5: the band-truncated pmf is trivial; gnomAD shows 0.01% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "COMP"
+   ],
+   "gnomad_region": "chr19:18786034-18786049",
+   "gnomad_unit": "GTC",
+   "segment": "body",
+   "segment_ref_units": 5,
+   "gnomad_ref_units": 5,
+   "offset": 0,
+   "placeholder": {
+    "min": 5,
+    "max": 5,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32649,
+   "counts_all": {
+    "4": 1,
+    "5": 32649,
+    "6": 2
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 3.1e-05,
+   "frac_above_band": 6.1e-05,
+   "ingest": "now"
+  }
+ }
+}

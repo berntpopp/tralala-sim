@@ -1,0 +1,110 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "OPML1_NUTM2B-AS1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/OPML1_NUTM2B-AS1.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NUTM2B-AS1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NUTM2B-AS1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "3": 0.006018,
+    "4": 0.000124,
+    "5": 0.040702,
+    "6": 0.000558,
+    "7": 0.194515,
+    "8": 0.001551,
+    "9": 0.028572,
+    "10": 0.587299,
+    "11": 0.032512,
+    "12": 0.002048,
+    "13": 0.026277,
+    "14": 0.05972,
+    "15": 0.016566,
+    "16": 0.003537
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NUTM2B-AS1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NUTM2B-AS1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGC; counts shifted by +0 to segment units; truncated to the pack normal band 3-16 (32234/32624 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "NUTM2B-AS1"
+   ],
+   "gnomad_region": "chr10:79826383-79826404",
+   "gnomad_unit": "GGC",
+   "segment": "body",
+   "segment_ref_units": 7,
+   "gnomad_ref_units": 7,
+   "offset": 0,
+   "placeholder": {
+    "min": 3,
+    "max": 16,
+    "kind": "uniform"
+   },
+   "alleles_total": 32624,
+   "alleles_in_band": 32234,
+   "counts_all": {
+    "3": 194,
+    "4": 4,
+    "5": 1312,
+    "6": 18,
+    "7": 6270,
+    "8": 50,
+    "9": 921,
+    "10": 18931,
+    "11": 1048,
+    "12": 66,
+    "13": 847,
+    "14": 1925,
+    "15": 534,
+    "16": 114,
+    "17": 249,
+    "18": 102,
+    "19": 19,
+    "20": 7,
+    "21": 4,
+    "22": 3,
+    "23": 1,
+    "26": 1,
+    "39": 1,
+    "48": 1,
+    "54": 2
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.0,
+   "frac_above_band": 0.011954,
+   "ingest": "now"
+  }
+ }
+}

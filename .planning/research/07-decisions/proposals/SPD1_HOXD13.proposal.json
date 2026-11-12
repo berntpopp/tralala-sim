@@ -1,0 +1,117 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SPD1_HOXD13",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SPD1_HOXD13.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000591237",
+     "variation_id": 591237,
+     "title": "NM_000523.4(HOXD13):c.168GGC[8] (p.Ala69_Ala71dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001338819",
+     "variation_id": 1338819,
+     "title": "NM_000523.4(HOXD13):c.168GGC[6] (p.Ala71dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001403115",
+     "variation_id": 1403115,
+     "title": "NM_000523.4(HOXD13):c.168GGC[1] (p.Ala68_Ala71del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002884654",
+     "variation_id": 2884654,
+     "title": "NM_000523.4(HOXD13):c.195GGC[8] (p.Ala71_Ser72insAlaAlaAla)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV003056619",
+     "variation_id": 3056619,
+     "title": "NM_000523.4(HOXD13):c.168GGC[4] (p.Ala71del)",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV004698130",
+     "variation_id": 4698130,
+     "title": "NM_000523.4(HOXD13):c.168GGC[7] (p.Ala71_Ser72insAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004740951",
+     "variation_id": 4740951,
+     "title": "NM_000523.4(HOXD13):c.195GGC[2] (p.Ala69_Ala71del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "HOXD13[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "normal band is the single value 15: the band-truncated pmf is trivial; gnomAD shows 0.48% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "HOXD13"
+   ],
+   "gnomad_region": "chr2:176093058-176093103",
+   "gnomad_unit": "GCG",
+   "segment": "body",
+   "segment_ref_units": 15,
+   "gnomad_ref_units": 15,
+   "offset": 0,
+   "placeholder": {
+    "min": 15,
+    "max": 15,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32496,
+   "counts_all": {
+    "6": 6,
+    "8": 9,
+    "10": 1,
+    "11": 11,
+    "12": 95,
+    "13": 2,
+    "14": 2,
+    "15": 32496,
+    "16": 12,
+    "17": 6,
+    "18": 8,
+    "19": 2,
+    "52": 1,
+    "53": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.003859,
+   "frac_above_band": 0.000919,
+   "ingest": "now"
+  }
+ }
+}

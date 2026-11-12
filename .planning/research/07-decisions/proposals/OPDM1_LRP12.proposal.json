@@ -1,0 +1,159 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "OPDM1_LRP12",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/OPDM1_LRP12.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "LRP12",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/LRP12?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "2": 0.000123,
+    "3": 0.048761,
+    "4": 0.004901,
+    "5": 0.012803,
+    "6": 0.063953,
+    "7": 0.04285,
+    "8": 0.217495,
+    "9": 0.187387,
+    "10": 0.077797,
+    "11": 0.043769,
+    "12": 0.2031,
+    "13": 0.041686,
+    "14": 0.038562,
+    "15": 0.009097,
+    "16": 0.002267,
+    "17": 0.001593,
+    "18": 0.000674,
+    "19": 0.000429,
+    "20": 0.000551,
+    "21": 0.000827,
+    "22": 0.000429,
+    "23": 0.000368,
+    "24": 0.000184,
+    "25": 0.000153,
+    "26": 3.1e-05,
+    "27": 6.1e-05,
+    "29": 6.1e-05,
+    "30": 3.1e-05,
+    "31": 3.1e-05,
+    "33": 3.1e-05
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "LRP12",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/LRP12?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CGC; counts shifted by +0 to segment units; truncated to the pack normal band 2-45 (32649/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000692233",
+     "variation_id": 692233,
+     "title": "NM_013437.5:c.-102CGG[(90_?)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "LRP12[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "LRP12"
+   ],
+   "gnomad_region": "chr8:104588970-104588997",
+   "gnomad_unit": "CGC",
+   "segment": "body",
+   "segment_ref_units": 9,
+   "gnomad_ref_units": 9,
+   "offset": 0,
+   "placeholder": {
+    "min": 2,
+    "max": 45,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32649,
+   "counts_all": {
+    "1": 1,
+    "2": 4,
+    "3": 1592,
+    "4": 160,
+    "5": 418,
+    "6": 2088,
+    "7": 1399,
+    "8": 7101,
+    "9": 6118,
+    "10": 2540,
+    "11": 1429,
+    "12": 6631,
+    "13": 1361,
+    "14": 1259,
+    "15": 297,
+    "16": 74,
+    "17": 52,
+    "18": 22,
+    "19": 14,
+    "20": 18,
+    "21": 27,
+    "22": 14,
+    "23": 12,
+    "24": 6,
+    "25": 5,
+    "26": 1,
+    "27": 2,
+    "29": 2,
+    "30": 1,
+    "31": 1,
+    "33": 1,
+    "54": 1,
+    "82": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 3.1e-05,
+   "frac_above_band": 6.1e-05,
+   "ingest": "now"
+  }
+ }
+}

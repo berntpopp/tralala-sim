@@ -1,0 +1,255 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "JBS_CBL",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/JBS_CBL.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "CBL",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/CBL?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "5": 0.000552,
+    "6": 0.00049,
+    "7": 0.001869,
+    "8": 0.061464,
+    "9": 0.000674,
+    "10": 0.02488,
+    "11": 0.661917,
+    "12": 0.11202,
+    "13": 0.053835,
+    "14": 0.041916,
+    "15": 0.008763,
+    "16": 0.004443,
+    "17": 0.010448,
+    "18": 0.003003,
+    "19": 0.001746,
+    "20": 0.00193,
+    "21": 0.001379,
+    "22": 0.001563,
+    "23": 0.001379,
+    "24": 0.001134,
+    "25": 0.000858,
+    "26": 0.000643,
+    "27": 0.000643,
+    "28": 0.000429,
+    "29": 0.00046,
+    "30": 0.000276,
+    "31": 0.000123,
+    "32": 0.000123,
+    "33": 0.000214,
+    "34": 6.1e-05,
+    "35": 0.000184,
+    "36": 9.2e-05,
+    "38": 3.1e-05,
+    "40": 6.1e-05,
+    "41": 6.1e-05,
+    "43": 6.1e-05,
+    "47": 3.1e-05,
+    "48": 3.1e-05,
+    "49": 3.1e-05,
+    "51": 3.1e-05,
+    "53": 3.1e-05,
+    "61": 3.1e-05,
+    "74": 6.1e-05,
+    "76": 3.1e-05
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "CBL",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/CBL?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CGG; counts shifted by +0 to segment units; truncated to the pack normal band 5-79 (32637/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000302758",
+     "variation_id": 302758,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[12]",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000302759",
+     "variation_id": 302759,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[13]",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000302760",
+     "variation_id": 302760,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[14]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000302761",
+     "variation_id": 302761,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[15]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000302764",
+     "variation_id": 302764,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[8]",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001262807",
+     "variation_id": 1262807,
+     "title": "NC_000011.10:g.119206291GGC[10]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001291108",
+     "variation_id": 1291108,
+     "title": "NM_005188.4(CBL):c.-44AGCCG[3]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003770962",
+     "variation_id": 3770962,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[7]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003905702",
+     "variation_id": 3905702,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[5]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004822643",
+     "variation_id": 4822643,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[6]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004822645",
+     "variation_id": 4822645,
+     "title": "NM_005188.3(CBL):c.-127_-125GGC[16]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "CBL[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "band upper end exceeds ~150 bp: gnomAD sizes there are short-read (ExpansionHunter) estimates"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "CBL"
+   ],
+   "gnomad_region": "chr11:119206289-119206322",
+   "gnomad_unit": "CGG",
+   "segment": "body",
+   "segment_ref_units": 11,
+   "gnomad_ref_units": 11,
+   "offset": 0,
+   "placeholder": {
+    "min": 5,
+    "max": 79,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32637,
+   "counts_all": {
+    "4": 15,
+    "5": 18,
+    "6": 16,
+    "7": 61,
+    "8": 2006,
+    "9": 22,
+    "10": 812,
+    "11": 21603,
+    "12": 3656,
+    "13": 1757,
+    "14": 1368,
+    "15": 286,
+    "16": 145,
+    "17": 341,
+    "18": 98,
+    "19": 57,
+    "20": 63,
+    "21": 45,
+    "22": 51,
+    "23": 45,
+    "24": 37,
+    "25": 28,
+    "26": 21,
+    "27": 21,
+    "28": 14,
+    "29": 15,
+    "30": 9,
+    "31": 4,
+    "32": 4,
+    "33": 7,
+    "34": 2,
+    "35": 6,
+    "36": 3,
+    "38": 1,
+    "40": 2,
+    "41": 2,
+    "43": 2,
+    "47": 1,
+    "48": 1,
+    "49": 1,
+    "51": 1,
+    "53": 1,
+    "61": 1,
+    "74": 2,
+    "76": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000459,
+   "frac_above_band": 0.0,
+   "ingest": "now"
+  }
+ }
+}

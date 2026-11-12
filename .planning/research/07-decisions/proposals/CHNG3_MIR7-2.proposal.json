@@ -1,0 +1,40 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "CHNG3_MIR7-2",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/CHNG3_MIR7-2.overlay.json",
+ "fields": [],
+ "review": [
+  "normal band is the single value 4: the band-truncated pmf is trivial; gnomAD shows 0.13% of alleles at other lengths (see evidence.length.counts_all)"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "PRE-MIR7-2"
+   ],
+   "gnomad_region": "chr15:88569433-88569449",
+   "gnomad_unit": "TTTG",
+   "segment": "body",
+   "segment_ref_units": 4,
+   "gnomad_ref_units": 4,
+   "offset": 0,
+   "placeholder": {
+    "min": 4,
+    "max": 4,
+    "kind": "uniform"
+   },
+   "alleles_total": 28070,
+   "alleles_in_band": 28034,
+   "counts_all": {
+    "3": 33,
+    "4": 28034,
+    "5": 3
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.001176,
+   "frac_above_band": 0.000107,
+   "ingest": "now"
+  }
+ }
+}

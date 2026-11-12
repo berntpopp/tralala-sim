@@ -1,0 +1,69 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "CJD_PRNP",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/CJD_PRNP.overlay.json",
+ "fields": [
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000013394",
+     "variation_id": 13394,
+     "title": "NM_000311.5(PRNP):c.154_177[6_13]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000065494",
+     "variation_id": 65494,
+     "title": "NM_000311.3(PRNP):c.204_227del24 (p.Pro84_Gln91del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000689659",
+     "variation_id": 689659,
+     "title": "NM_000311.5(PRNP):c.227_228insTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCCCATGGTGGTGGCTGGGGACAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCC (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002021683",
+     "variation_id": 2021683,
+     "title": "NM_000311.5(PRNP):c.227_228insTCATGGTGGTGGCTGGGGGCAGCCCCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCCTCATGGTGGTGGCTGGGGGCAGCC (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002683528",
+     "variation_id": 2683528,
+     "title": "NM_000311.5(PRNP):c.180TCATGGTGGTGGCTGGGGGCAGCC[3] (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGln)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV004852186",
+     "variation_id": 4852186,
+     "title": "NM_000311.5(PRNP):c.246ACAGCCTCATGGTGGTGGCTGGGG[3] (p.Gln91_Gly92insProHisGlyGlyGlyTrpGlyGlnProHisGlyGlyGlyTrpGlyGln)",
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "PRNP[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {}
+}

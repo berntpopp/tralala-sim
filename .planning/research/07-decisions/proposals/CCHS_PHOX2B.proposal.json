@@ -1,0 +1,225 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "CCHS_PHOX2B",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/CCHS_PHOX2B.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "PHOX2B",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "7": 0.000615,
+    "9": 0.000123,
+    "11": 3.1e-05,
+    "13": 0.001753,
+    "14": 0.000923,
+    "15": 0.005598,
+    "17": 3.1e-05,
+    "18": 3.1e-05,
+    "19": 3.1e-05,
+    "20": 0.990864
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "PHOX2B",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCN; counts shifted by +0 to segment units; truncated to the pack normal band 7-20 (32509/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000467745",
+     "variation_id": 467745,
+     "title": "NM_003924.4(PHOX2B):c.771GGC[3] (p.Ala260dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000573076",
+     "variation_id": 573076,
+     "title": "NM_003924.4(PHOX2B):c.762AGCGGC[3] (p.Ala259_Ala260dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000796109",
+     "variation_id": 796109,
+     "title": "NM_003924.4(PHOX2B):c.750GGC[3] (p.Ala260del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000857993",
+     "variation_id": 857993,
+     "title": "NM_003924.4(PHOX2B):c.750GGC[5] (p.Ala260dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001072410",
+     "variation_id": 1072410,
+     "title": "NM_003924.4(PHOX2B):c.691_698dup (p.Gly234fs)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001333573",
+     "variation_id": 1333573,
+     "title": "NM_003924.4(PHOX2B):c.691_698del (p.Gly231fs)",
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001760500",
+     "variation_id": 1760500,
+     "title": "NM_003924.4(PHOX2B):c.776_777insGGCGGCCGCGGCAGCGGCGGC (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001810551",
+     "variation_id": 1810551,
+     "title": "NM_003924.4(PHOX2B):c.750GGC[7] (p.Ala260_Gly261insAlaAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003348471",
+     "variation_id": 3348471,
+     "title": "NM_003924.4(PHOX2B):c.741CGCGGCAGCGGCGGCGGCGGC[3] (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV004884000",
+     "variation_id": 4884000,
+     "title": "NM_003924.4(PHOX2B):c.732GGC[4] (p.Ala260_Gly261insAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "PHOX2B[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "PHOX2B"
+   ],
+   "gnomad_region": "chr4:41745972-41746032",
+   "gnomad_unit": "GCN",
+   "segment": "body",
+   "segment_ref_units": 20,
+   "gnomad_ref_units": 20,
+   "offset": 0,
+   "placeholder": {
+    "min": 7,
+    "max": 20,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32509,
+   "counts_all": {
+    "1": 1,
+    "7": 20,
+    "9": 4,
+    "11": 1,
+    "13": 57,
+    "14": 30,
+    "15": 182,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 32212,
+    "21": 15,
+    "22": 6,
+    "23": 2,
+    "24": 6,
+    "25": 9,
+    "26": 14,
+    "27": 10,
+    "28": 5,
+    "29": 5,
+    "30": 4,
+    "31": 2,
+    "32": 3,
+    "33": 1,
+    "36": 1,
+    "37": 1,
+    "38": 4,
+    "41": 1,
+    "43": 1,
+    "44": 1,
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "52": 1,
+    "53": 3,
+    "54": 5,
+    "55": 3,
+    "56": 3,
+    "58": 4,
+    "59": 6,
+    "60": 1,
+    "61": 1,
+    "64": 3,
+    "65": 1,
+    "66": 1,
+    "67": 2,
+    "68": 4,
+    "69": 1,
+    "70": 1,
+    "73": 1,
+    "74": 2,
+    "76": 1,
+    "79": 1,
+    "81": 1,
+    "87": 1,
+    "109": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 3.1e-05,
+   "frac_above_band": 0.004349,
+   "ingest": "now"
+  }
+ }
+}

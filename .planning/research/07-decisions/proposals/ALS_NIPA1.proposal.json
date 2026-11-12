@@ -1,0 +1,202 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "ALS_NIPA1",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/ALS_NIPA1.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NIPA1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NIPA1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "6": 0.005563,
+    "7": 0.277667,
+    "8": 0.694889,
+    "9": 0.006362,
+    "10": 0.01552
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NIPA1",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NIPA1?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCG; counts shifted by +0 to segment units; truncated to the pack normal band 6-10 (32539/32650 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000193495",
+     "variation_id": 193495,
+     "title": "NM_144599.5(NIPA1):c.24GGC[7] (p.Ala16del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000193496",
+     "variation_id": 193496,
+     "title": "NM_144599.5(NIPA1):c.24GGC[10] (p.Ala15_Ala16dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000241881",
+     "variation_id": 241881,
+     "title": "NM_144599.5(NIPA1):c.24GGC[5] (p.Ala14_Ala16del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000241882",
+     "variation_id": 241882,
+     "title": "NM_144599.5(NIPA1):c.24GGC[9] (p.Ala16dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000412532",
+     "variation_id": 412532,
+     "title": "NM_144599.5(NIPA1):c.24GGC[6] (p.Ala15_Ala16del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000533362",
+     "variation_id": 533362,
+     "title": "NM_144599.5(NIPA1):c.24GGC[11] (p.Ala14_Ala16dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000569841",
+     "variation_id": 569841,
+     "title": "NM_144599.5(NIPA1):c.24GGC[12] (p.Ala13_Ala16dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000642752",
+     "variation_id": 642752,
+     "title": "NM_144599.5(NIPA1):c.24GGC[3] (p.Ala12_Ala16del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000872110",
+     "variation_id": 872110,
+     "title": "NM_144599.5(NIPA1):c.24GGC[4] (p.Ala13_Ala16del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000976650",
+     "variation_id": 976650,
+     "title": "NM_144599.5(NIPA1):c.24GGC[21] (p.Ala4_Ala16dup)",
+     "classification": "risk factor",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003632912",
+     "variation_id": 3632912,
+     "title": "NM_144599.5(NIPA1):c.24GGC[2] (p.Ala11_Ala16del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003703034",
+     "variation_id": 3703034,
+     "title": "NM_144599.5(NIPA1):c.24GGC[1] (p.Ala10_Ala16del)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "NIPA1[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "NIPA1"
+   ],
+   "gnomad_region": "chr15:22786677-22786701",
+   "gnomad_unit": "GCG",
+   "segment": "body",
+   "segment_ref_units": 8,
+   "gnomad_ref_units": 8,
+   "offset": 0,
+   "placeholder": {
+    "min": 6,
+    "max": 10,
+    "kind": "uniform"
+   },
+   "alleles_total": 32650,
+   "alleles_in_band": 32539,
+   "counts_all": {
+    "2": 5,
+    "3": 2,
+    "4": 7,
+    "5": 52,
+    "6": 181,
+    "7": 9035,
+    "8": 22611,
+    "9": 207,
+    "10": 505,
+    "11": 23,
+    "12": 5,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 2,
+    "17": 1,
+    "18": 2,
+    "19": 1,
+    "21": 1,
+    "25": 1,
+    "26": 1,
+    "28": 1,
+    "30": 1,
+    "45": 1,
+    "52": 1,
+    "56": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.002021,
+   "frac_above_band": 0.001378,
+   "ingest": "now"
+  }
+ }
+}

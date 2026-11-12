@@ -1,0 +1,446 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SBMA_AR",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SBMA_AR.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "AR",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AR?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "9": 0.000995,
+    "10": 0.000476,
+    "11": 0.001946,
+    "12": 0.000995,
+    "13": 0.003936,
+    "14": 0.012544,
+    "15": 0.01302,
+    "16": 0.020892,
+    "17": 0.062113,
+    "18": 0.096803,
+    "19": 0.088845,
+    "20": 0.098793,
+    "21": 0.150569,
+    "22": 0.106882,
+    "23": 0.093689,
+    "24": 0.084389,
+    "25": 0.072408,
+    "26": 0.039578,
+    "27": 0.021973,
+    "28": 0.011635,
+    "29": 0.009516,
+    "30": 0.004455,
+    "31": 0.00199,
+    "32": 0.000952,
+    "33": 0.000433,
+    "34": 0.000173
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "AR",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AR?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCA; counts shifted by -1 to segment units; truncated to the pack normal band 9-34 (23119/23149 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000009818",
+     "variation_id": 9818,
+     "title": "NM_000044.6:c.171GCA[10_36]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000210223",
+     "variation_id": 210223,
+     "title": "NM_000044.6(AR):c.171GCA[20] (p.Gln78_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000290422",
+     "variation_id": 290422,
+     "title": "NM_000044.6(AR):c.171GCA[25] (p.Gln79_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000417974",
+     "variation_id": 417974,
+     "title": "NM_000044.4(AR):c.172_174CAG(7_34) (p.Gln66_Gln80del)",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000417975",
+     "variation_id": 417975,
+     "title": "NM_000044.6(AR):c.171GCA[36] (p.Gln68_Gln80dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000417976",
+     "variation_id": 417976,
+     "title": "NM_000044.4(AR):c.172_174CAG(36_37) (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "risk factor",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000417977",
+     "variation_id": 417977,
+     "title": "NM_000044.4(AR):c.172_174CAG(38_68) (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000418806",
+     "variation_id": 418806,
+     "title": "NM_000044.6(AR):c.171GCA[17] (p.Gln75_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000420189",
+     "variation_id": 420189,
+     "title": "NM_000044.6(AR):c.171GCA[33] (p.Gln71_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000422605",
+     "variation_id": 422605,
+     "title": "NM_000044.6(AR):c.171GCA[32] (p.Gln72_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000434254",
+     "variation_id": 434254,
+     "title": "NM_000044.6(AR):c.171GCA[18] (p.Gln76_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000434257",
+     "variation_id": 434257,
+     "title": "NM_000044.6(AR):c.171GCA[24] (p.Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000434262",
+     "variation_id": 434262,
+     "title": "NM_000044.6(AR):c.171GCA[16] (p.Gln74_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000464794",
+     "variation_id": 464794,
+     "title": "NM_000044.6(AR):c.171GCA[31] (p.Gln73_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000464795",
+     "variation_id": 464795,
+     "title": "NM_000044.6(AR):c.171GCA[28] (p.Gln76_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000464796",
+     "variation_id": 464796,
+     "title": "NM_000044.6(AR):c.171GCA[19] (p.Gln77_Gln80del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000464797",
+     "variation_id": 464797,
+     "title": "NM_000044.6(AR):c.171GCA[26] (p.Gln78_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000464798",
+     "variation_id": 464798,
+     "title": "NM_000044.6(AR):c.171GCA[22] (p.Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000507868",
+     "variation_id": 507868,
+     "title": "NM_000044.6(AR):c.171GCA[30] (p.Gln74_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000509114",
+     "variation_id": 509114,
+     "title": "NM_000044.6(AR):c.171GCA[12] (p.Gln70_Gln80del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000516217",
+     "variation_id": 516217,
+     "title": "NM_000044.6(AR):c.171GCA[14] (p.Gln72_Gln80del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000533380",
+     "variation_id": 533380,
+     "title": "NM_000044.6(AR):c.171GCA[15] (p.Gln73_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000807734",
+     "variation_id": 807734,
+     "title": "NM_000044.6(AR):c.161TGC[3] (p.Leu57del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000958035",
+     "variation_id": 958035,
+     "title": "NM_000044.6(AR):c.161TGC[5] (p.Leu57dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV001166167",
+     "variation_id": 1166167,
+     "title": "NM_000044.6(AR):c.171GCA[13] (p.Gln71_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001168151",
+     "variation_id": 1168151,
+     "title": "NM_000044.6(AR):c.171GCA[27] (p.Gln77_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001189467",
+     "variation_id": 1189467,
+     "title": "NM_000044.6(AR):c.171GCA[35] (p.Gln69_Gln80dup)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001200448",
+     "variation_id": 1200448,
+     "title": "NM_000044.6(AR):c.171GCA[34] (p.Gln70_Gln80dup)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001276845",
+     "variation_id": 1276845,
+     "title": "NM_000044.6(AR):c.171GCA[21] (p.Gln79_Gln80del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001285161",
+     "variation_id": 1285161,
+     "title": "NM_000044.6(AR):c.171GCA[29] (p.Gln75_Gln80dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001428356",
+     "variation_id": 1428356,
+     "title": "NM_000044.6(AR):c.170AGC[8] (p.Leu56_Leu57insGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV001556388",
+     "variation_id": 1556388,
+     "title": "NM_000044.6(AR):c.171GCA[11] (p.Gln69_Gln80del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV001629823",
+     "variation_id": 1629823,
+     "title": "NM_000044.6(AR):c.256CAG[7] (p.Gln91dup)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002946727",
+     "variation_id": 2946727,
+     "title": "NM_000044.6(AR):c.170AGC[7] (p.Leu56_Leu57insGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002951291",
+     "variation_id": 2951291,
+     "title": "NM_000044.6(AR):c.239_240insGCAGCAGCAGTAGCAGCAGCAGCAGCA (p.Gln80_Glu81insGlnGlnGlnTer)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003047828",
+     "variation_id": 3047828,
+     "title": "NM_000044.6(AR):c.171GCA[8] (p.Gln66_Gln80del)",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003053691",
+     "variation_id": 3053691,
+     "title": "NM_000044.6(AR):c.171GCA[9] (p.Gln67_Gln80del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003355844",
+     "variation_id": 3355844,
+     "title": "NM_000044.6(AR):c.171GCA[44] (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003760122",
+     "variation_id": 3760122,
+     "title": "NM_000044.6(AR):c.243_244del (p.Glu81fs)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004820621",
+     "variation_id": 4820621,
+     "title": "NM_000044.6(AR):c.171GCA[40] (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004890749",
+     "variation_id": 4890749,
+     "title": "NM_000044.6(AR):c.171GCA[46] (p.Gln80_Glu81insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004951186",
+     "variation_id": 4951186,
+     "title": "NM_000044.6(AR):c.170AGC[3] (p.Leu56_Leu57insGlnGlnGln)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "AR[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "count offset -1: gnomAD counts 23 units at the reference over chrX:67545316-67545385, the pack segment 'body' 22",
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "AR"
+   ],
+   "gnomad_region": "chrX:67545316-67545385",
+   "gnomad_unit": "GCA",
+   "segment": "body",
+   "segment_ref_units": 22,
+   "gnomad_ref_units": 23,
+   "offset": -1,
+   "placeholder": {
+    "min": 9,
+    "max": 34,
+    "kind": "uniform"
+   },
+   "alleles_total": 23149,
+   "alleles_in_band": 23119,
+   "counts_all": {
+    "3": 1,
+    "5": 2,
+    "6": 2,
+    "7": 5,
+    "8": 6,
+    "9": 23,
+    "10": 11,
+    "11": 45,
+    "12": 23,
+    "13": 91,
+    "14": 290,
+    "15": 301,
+    "16": 483,
+    "17": 1436,
+    "18": 2238,
+    "19": 2054,
+    "20": 2284,
+    "21": 3481,
+    "22": 2471,
+    "23": 2166,
+    "24": 1951,
+    "25": 1674,
+    "26": 915,
+    "27": 508,
+    "28": 269,
+    "29": 220,
+    "30": 103,
+    "31": 46,
+    "32": 22,
+    "33": 10,
+    "34": 4,
+    "35": 5,
+    "36": 2,
+    "37": 3,
+    "38": 3,
+    "40": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000691,
+   "frac_above_band": 0.000605,
+   "ingest": "now"
+  }
+ }
+}

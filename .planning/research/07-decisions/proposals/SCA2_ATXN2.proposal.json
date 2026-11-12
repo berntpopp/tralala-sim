@@ -1,0 +1,248 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SCA2_ATXN2",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SCA2_ATXN2.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "14": 0.000245,
+    "15": 0.002239,
+    "16": 0.00046,
+    "17": 0.004017,
+    "18": 0.000675,
+    "19": 0.003281,
+    "20": 0.003005,
+    "21": 0.004048,
+    "22": 0.774701,
+    "23": 0.170807,
+    "24": 0.010978,
+    "25": 0.006317,
+    "26": 0.001411,
+    "27": 0.010978,
+    "28": 0.00046,
+    "29": 0.004538,
+    "30": 0.001319,
+    "31": 0.000521
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "ATXN2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCT; counts shifted by +0 to segment units; truncated to the pack normal band 14-31 (32610/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "chen2015",
+     "forward_primer": "CGGGCTTGCGGACATTGG",
+     "reverse_primer": "GGGCCCCTCACCATGTCG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:26112709"
+    },
+    {
+     "source": "literature",
+     "note": "Table in PMC4733707"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr12:112036720-112036850 (130 bp at reference); hg38: chr12:111598916-111599046 (130 bp at reference); t2t: chr12:111575840-111575967 (127 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000522368",
+     "variation_id": 522368,
+     "title": "NM_001372574.1(ATXN2):c.59AGC[8] (p.Gln28del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000929858",
+     "variation_id": 929858,
+     "title": "NM_002973.4(ATXN2):c.16CAG[33_?] (p.6Gln[33_?])",
+     "classification": "Pathogenic; risk factor",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000976652",
+     "variation_id": 976652,
+     "title": "NM_001372574.1(ATXN2):c.18GCA[28] (p.Gln14_Gln28dup)",
+     "classification": "Likely pathogenic; risk factor",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002643321",
+     "variation_id": 2643321,
+     "title": "NM_001372574.1(ATXN2):c.84GCC[4] (p.Pro31_Ala32insPro)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV002643323",
+     "variation_id": 2643323,
+     "title": "NM_001372574.1(ATXN2):c.71_72insACAGCAGCAGCA (p.Gln28_Pro29insGlnGlnGlnGln)",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003238749",
+     "variation_id": 3238749,
+     "title": "NM_001372574.1(ATXN2):c.18GCA[43] (p.Gln28_Pro29insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003775376",
+     "variation_id": 3775376,
+     "title": "NM_001372574.1(ATXN2):c.18GCA[33] (p.Gln28_Pro29insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003775779",
+     "variation_id": 3775779,
+     "title": "NM_001372574.1(ATXN2):c.18GCA[38] (p.Gln28_Pro29insGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGlnGln)",
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV004918585",
+     "variation_id": 4918585,
+     "title": "NM_001372574.1(ATXN2):c.59AGC[7] (p.Gln27_Gln28del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "ATXN2[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "ATXN2"
+   ],
+   "gnomad_region": "chr12:111598949-111599018",
+   "gnomad_unit": "GCT",
+   "segment": "body",
+   "segment_ref_units": 23,
+   "gnomad_ref_units": 23,
+   "offset": 0,
+   "placeholder": {
+    "min": 14,
+    "max": 31,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32610,
+   "counts_all": {
+    "9": 1,
+    "10": 1,
+    "11": 4,
+    "12": 4,
+    "13": 11,
+    "14": 8,
+    "15": 73,
+    "16": 15,
+    "17": 131,
+    "18": 22,
+    "19": 107,
+    "20": 98,
+    "21": 132,
+    "22": 25263,
+    "23": 5570,
+    "24": 358,
+    "25": 206,
+    "26": 46,
+    "27": 358,
+    "28": 15,
+    "29": 148,
+    "30": 43,
+    "31": 17,
+    "32": 12,
+    "33": 6,
+    "34": 1,
+    "38": 2
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000643,
+   "frac_above_band": 0.000643,
+   "ingest": "now"
+  },
+  "amplicons": [
+   {
+    "value": {
+     "name": "chen2015",
+     "forward_primer": "CGGGCTTGCGGACATTGG",
+     "reverse_primer": "GGGCCCCTCACCATGTCG"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:26112709"
+     },
+     {
+      "source": "literature",
+      "note": "Table in PMC4733707"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr12:112036720-112036850 (130 bp at reference); hg38: chr12:111598916-111599046 (130 bp at reference); t2t: chr12:111575840-111575967 (127 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

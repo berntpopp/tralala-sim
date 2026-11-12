@@ -1,0 +1,100 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "DM2_CNBP",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/DM2_CNBP.overlay.json",
+ "fields": [
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "emqn_nijmegen_lr_pcr",
+     "forward_primer": "AGCCTAGGGGACAAAGTGAG",
+     "reverse_primer": "TTGGACTTGGAATGAGTGAATG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:22643181"
+    },
+    {
+     "source": "literature",
+     "note": "EMQN DM best practice Table 2, Nijmegen (PMID:22643181); table labels agcctagg... 'Reverse LR-PCR/QP-PCR' and ttggactt... 'Forward PCR' (gene orientation, CNBP minus strand)"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr3:128891394-128891611 (217 bp at reference); hg38: chr3:129172551-129172768 (217 bp at reference); t2t: chr3:131917457-131917660 (203 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the + strand (left) primer, reverse_primer as written (- strand, right): the orientation library::find_amplicon expects; pcr_bias not proposed (config)"
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000017564",
+     "variation_id": 17564,
+     "title": "NM_003418.5(CNBP):c.-14-833_-14-806CCTG[(75_11000)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003030761",
+     "variation_id": 3030761,
+     "title": "NM_003418.5(CNBP):c.-14-962GT[18]",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003042006",
+     "variation_id": 3042006,
+     "title": "NM_003418.5(CNBP):c.-14-837_-14-830del",
+     "classification": "Likely benign",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "CNBP[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "amplicons": [
+   {
+    "value": {
+     "name": "emqn_nijmegen_lr_pcr",
+     "forward_primer": "AGCCTAGGGGACAAAGTGAG",
+     "reverse_primer": "TTGGACTTGGAATGAGTGAATG"
+    },
+    "status": "ok",
+    "why": null,
+    "provenance": [
+     {
+      "source": "PubMed",
+      "id": "PMID:22643181"
+     },
+     {
+      "source": "literature",
+      "note": "EMQN DM best practice Table 2, Nijmegen (PMID:22643181); table labels agcctagg... 'Reverse LR-PCR/QP-PCR' and ttggactt... 'Forward PCR' (gene orientation, CNBP minus strand)"
+     },
+     {
+      "source": "UCSC sequence (in-silico check)",
+      "note": "hg19: chr3:128891394-128891611 (217 bp at reference); hg38: chr3:129172551-129172768 (217 bp at reference); t2t: chr3:131917457-131917660 (203 bp at reference)"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "SCA36_NOP56",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/SCA36_NOP56.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NOP56",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOP56?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "3": 0.001899,
+    "4": 0.311604,
+    "5": 0.107432,
+    "6": 0.077013,
+    "7": 0.372565,
+    "8": 0.042335,
+    "9": 0.072693,
+    "10": 0.007597,
+    "11": 0.005055,
+    "12": 0.001317,
+    "13": 0.000368,
+    "14": 0.000123
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "NOP56",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOP56?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GGCCTG; counts shifted by +0 to segment units; truncated to the pack normal band 3-14 (32644/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000031106",
+     "variation_id": 31106,
+     "title": "NM_006392.4(NOP56):c.3+71_3GGCCTG[16_?]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000126457",
+     "variation_id": 126457,
+     "title": "NM_006392.4(NOP56):c.3+71GGCCTG[(650_?)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000126458",
+     "variation_id": 126458,
+     "title": "NM_006392.3(NOP56):c.3+71_3+76GGCCTG(3_14)",
+     "classification": "Benign",
+     "review_status": "no assertion criteria provided"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "NOP56[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "NOP56"
+   ],
+   "gnomad_region": "chr20:2652733-2652757",
+   "gnomad_unit": "GGCCTG",
+   "segment": "body",
+   "segment_ref_units": 4,
+   "gnomad_ref_units": 4,
+   "offset": 0,
+   "placeholder": {
+    "min": 3,
+    "max": 14,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32644,
+   "counts_all": {
+    "2": 5,
+    "3": 62,
+    "4": 10172,
+    "5": 3507,
+    "6": 2514,
+    "7": 12162,
+    "8": 1382,
+    "9": 2373,
+    "10": 248,
+    "11": 165,
+    "12": 43,
+    "13": 12,
+    "14": 4,
+    "15": 1,
+    "18": 1,
+    "21": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000153,
+   "frac_above_band": 9.2e-05,
+   "ingest": "now"
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "HSAN-VIII_PRDM12",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/HSAN-VIII_PRDM12.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "PRDM12",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PRDM12?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "7": 0.016366,
+    "8": 0.000745,
+    "9": 0.038944,
+    "10": 0.001894,
+    "11": 0.000932,
+    "12": 0.465217,
+    "13": 0.425342,
+    "14": 0.050559
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "PRDM12",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PRDM12?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +1 to segment units; truncated to the pack normal band 7-14 (32200/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000253118",
+     "variation_id": 253118,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[(15_?)]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV000475805",
+     "variation_id": 475805,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[5] (p.Ala353_Ala359del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000475806",
+     "variation_id": 475806,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[19] (p.Ala353_Ala359dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV000475807",
+     "variation_id": 475807,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[6] (p.Ala354_Ala359del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000475808",
+     "variation_id": 475808,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[7] (p.Ala355_Ala359del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000475809",
+     "variation_id": 475809,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[9] (p.Ala357_Ala359del)",
+     "classification": "Benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000475810",
+     "variation_id": 475810,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[15] (p.Ala357_Ala359dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000475811",
+     "variation_id": 475811,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[10] (p.Ala358_Ala359del)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000475812",
+     "variation_id": 475812,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[14] (p.Ala358_Ala359dup)",
+     "classification": "Benign/Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000475813",
+     "variation_id": 475813,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[13] (p.Ala359dup)",
+     "classification": "Benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000542462",
+     "variation_id": 542462,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[8] (p.Ala356_Ala359del)",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000542463",
+     "variation_id": 542463,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[16] (p.Ala356_Ala359dup)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000571070",
+     "variation_id": 571070,
+     "title": "NM_021619.3(PRDM12):c.1022ACGCGC[3] (p.341HA[3])",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000648392",
+     "variation_id": 648392,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[11] (p.Ala359del)",
+     "classification": "Conflicting classifications of pathogenicity",
+     "review_status": "criteria provided, conflicting classifications"
+    },
+    {
+     "vcv": "VCV000848087",
+     "variation_id": 848087,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[17] (p.Ala355_Ala359dup)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV000848182",
+     "variation_id": 848182,
+     "title": "NM_021619.3(PRDM12):c.1041CGC[18] (p.Ala354_Ala359dup)",
+     "classification": "Likely pathogenic",
+     "review_status": "criteria provided, multiple submitters, no conflicts"
+    },
+    {
+     "vcv": "VCV002004644",
+     "variation_id": 2004644,
+     "title": "NM_021619.3(PRDM12):c.1048_1049insACGCCGCCG (p.Ala349_Ala350insAspAlaAla)",
+     "classification": "Uncertain significance",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "PRDM12[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [
+  "count offset +1: gnomAD counts 11 units at the reference over chr9:130681606-130681639, the pack segment 'body' 12",
+  "gnomAD region differs from the pack body interval; mapping by unit offset"
+ ],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "PRDM12"
+   ],
+   "gnomad_region": "chr9:130681606-130681639",
+   "gnomad_unit": "GCC",
+   "segment": "body",
+   "segment_ref_units": 12,
+   "gnomad_ref_units": 11,
+   "offset": 1,
+   "placeholder": {
+    "min": 7,
+    "max": 14,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32200,
+   "counts_all": {
+    "4": 5,
+    "5": 12,
+    "6": 198,
+    "7": 527,
+    "8": 24,
+    "9": 1254,
+    "10": 61,
+    "11": 30,
+    "12": 14980,
+    "13": 13696,
+    "14": 1628,
+    "15": 170,
+    "16": 32,
+    "17": 16,
+    "18": 14,
+    "19": 2,
+    "22": 1,
+    "23": 1,
+    "44": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.006585,
+   "frac_above_band": 0.007258,
+   "ingest": "now"
+  }
+ }
+}

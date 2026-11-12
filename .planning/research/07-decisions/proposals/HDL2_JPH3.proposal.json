@@ -1,0 +1,179 @@
+{
+ "schema": "tralala-locus-overlay-proposal/1",
+ "strchive_id": "HDL2_JPH3",
+ "proposed_by": "research-agent",
+ "proposed_on": "2026-11-12",
+ "applies_to": "04-loci/overlays/HDL2_JPH3.overlay.json",
+ "fields": [
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "JPH3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/JPH3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "6": 6.1e-05,
+    "7": 0.000491,
+    "8": 0.008652,
+    "9": 0.000675,
+    "10": 0.000951,
+    "11": 0.019175,
+    "12": 0.009603,
+    "13": 0.04642,
+    "14": 0.439099,
+    "15": 0.099896,
+    "16": 0.244984,
+    "17": 0.075842,
+    "18": 0.021538,
+    "19": 0.017242,
+    "20": 0.002148,
+    "21": 0.000736,
+    "22": 0.000583,
+    "23": 0.000368,
+    "24": 0.000951,
+    "25": 0.001166,
+    "26": 0.004234,
+    "27": 0.004019,
+    "28": 0.001166
+   },
+   "target_segment": "body",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Weisburd et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "JPH3",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/JPH3?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-12",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit CTG; counts shifted by +0 to segment units; truncated to the pack normal band 6-28 (32594/32652 alleles); probabilities rounded to 6 dp"
+    }
+   ]
+  },
+  {
+   "path": "disease.clinvar",
+   "action": "add",
+   "value": [
+    {
+     "vcv": "VCV000005119",
+     "variation_id": 5119,
+     "title": "NM_001271604.4(JPH3):c.431CWG[41_?]",
+     "classification": "Pathogenic",
+     "review_status": "no assertion criteria provided"
+    },
+    {
+     "vcv": "VCV003911193",
+     "variation_id": 3911193,
+     "title": "NM_020655.4(JPH3):c.382+760CTG[17]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003911194",
+     "variation_id": 3911194,
+     "title": "NM_020655.4(JPH3):c.382+760CTG[15]",
+     "classification": "Likely benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003911195",
+     "variation_id": 3911195,
+     "title": "NM_020655.4(JPH3):c.382+760CTG[13]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    },
+    {
+     "vcv": "VCV003911196",
+     "variation_id": 3911196,
+     "title": "NM_020655.4(JPH3):c.382+760CTG[16]",
+     "classification": "Benign",
+     "review_status": "criteria provided, single submitter"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+     "query": "JPH3[gene] AND \"microsatellite\"[Type of variation]",
+     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp",
+     "retrieved": "2026-11-12",
+     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+    }
+   ],
+   "note": "new key: overlay disease.variant_catalog already holds tralala's synthetic benchmark genotypes"
+  }
+ ],
+ "review": [],
+ "evidence": {
+  "length": {
+   "gnomad_ids": [
+    "JPH3"
+   ],
+   "gnomad_region": "chr16:87604287-87604329",
+   "gnomad_unit": "CTG",
+   "segment": "body",
+   "segment_ref_units": 14,
+   "gnomad_ref_units": 14,
+   "offset": 0,
+   "placeholder": {
+    "min": 6,
+    "max": 28,
+    "kind": "uniform"
+   },
+   "alleles_total": 32652,
+   "alleles_in_band": 32594,
+   "counts_all": {
+    "5": 25,
+    "6": 2,
+    "7": 16,
+    "8": 282,
+    "9": 22,
+    "10": 31,
+    "11": 625,
+    "12": 313,
+    "13": 1513,
+    "14": 14312,
+    "15": 3256,
+    "16": 7985,
+    "17": 2472,
+    "18": 702,
+    "19": 562,
+    "20": 70,
+    "21": 24,
+    "22": 19,
+    "23": 12,
+    "24": 31,
+    "25": 38,
+    "26": 138,
+    "27": 131,
+    "28": 38,
+    "29": 15,
+    "30": 3,
+    "31": 4,
+    "32": 1,
+    "33": 5,
+    "34": 1,
+    "35": 1,
+    "38": 1,
+    "40": 1,
+    "41": 1
+   },
+   "other_repunits_dropped": [],
+   "frac_below_band": 0.000766,
+   "frac_above_band": 0.001011,
+   "ingest": "now"
+  }
+ }
+}
