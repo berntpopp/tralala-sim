@@ -95,9 +95,11 @@ interval and motifs:
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
 | `strkit.bed` | strkit | `chrom start end ID=<id>;MOTIF=<primary>` |
+| `skipped.tsv` | — | `id reason`: loci left out of every catalogue; `patched_build` when the build has `patches` (it lacks sequence every allele carries, so a caller over the short interval reports nonsense); `truth.vcf` still has them |
 
 The primary motif is the most likely first unit of the first repeat segment of the first
-`pathogenic` allele class, else of the base segments.
+`pathogenic` allele class, else of the base segments; both restricted to
+`ranges.counted_segments` when the pack sets them.
 
 ExpansionHunter gets one entry per repeat segment when tralala can tile the build's reference
 bases into the pack's segments: the pack has two or more repeat segments, each a single-motif

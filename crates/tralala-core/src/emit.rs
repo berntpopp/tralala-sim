@@ -87,26 +87,38 @@ fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
 
 /// Locus motifs in reference orientation, deduplicated. The first is the primary motif (for
 /// single-motif catalogues): the top start state of the first repeat segment of the first
-/// `pathogenic`-labelled allele class, else of the base segments.
+/// `pathogenic`-labelled allele class, else of the base segments; both restricted to
+/// `ranges.counted_segments` when set (a counted polyA must not get the motif of an uncounted
+/// polyQ next to it).
 ///
 /// ponytail: one primary motif; EH gets `(motif)*` over the whole interval (exact for pure STRs
 /// only) unless `eh_regions` tiles the reference. upgrade: per-run regions for multi-motif
 /// chains from a parsed reference allele.
 pub fn motifs(pack: &Pack, build: &str) -> crate::Result<Vec<String>> {
+    let counted = pack
+        .ranges
+        .as_ref()
+        .map(|r| &r.counted_segments)
+        .filter(|c| !c.is_empty());
+    let is_counted = |s: &&Segment| counted.is_none_or(|c| c.iter().any(|id| id == s.id()));
     let pathogenic = pack
         .allele_classes
         .iter()
         .filter(|c| c.label.as_deref() == Some("pathogenic"))
-        .flat_map(|c| &c.segments)
-        .flat_map(chain_symbols)
-        .take(1);
-    let rest = pack
+        .flat_map(|c| &c.segments);
+    let all = pack
         .segments
         .iter()
-        .chain(pack.allele_classes.iter().flat_map(|c| &c.segments))
-        .flat_map(chain_symbols);
+        .chain(pack.allele_classes.iter().flat_map(|c| &c.segments));
+    let primary = pathogenic
+        .clone()
+        .filter(is_counted)
+        .chain(all.clone().filter(is_counted))
+        .chain(pathogenic)
+        .flat_map(chain_symbols)
+        .take(1);
     let mut out: Vec<String> = Vec::new();
-    for s in pathogenic.chain(rest) {
+    for s in primary.chain(all.flat_map(chain_symbols)) {
         let m = oriented(pack, build, s)?;
         if !out.contains(&m) {
             out.push(m);
@@ -485,7 +497,18 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
         String::new(),
         Vec::new(),
     );
+    let mut skipped = String::from("id\treason\n");
     for l in sorted(loci) {
+        // A patched build lacks sequence every allele carries: a catalogue over its short
+        // interval makes callers report nonsense, so the locus is listed as skipped instead.
+        if l.pack
+            .builds
+            .get(l.build)
+            .is_some_and(|b| !b.patches.is_empty())
+        {
+            let _ = writeln!(skipped, "{}\tpatched_build", l.pack.id);
+            continue;
+        }
         let (s, e) = interval(l)?;
         let (c, id) = (l.chrom, &l.pack.id);
         let m = motifs(l.pack, l.build)?;
@@ -511,6 +534,7 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
     Ok(BTreeMap::from([
         ("expansionhunter.json", eh),
         ("longtr.bed", longtr),
+        ("skipped.tsv", skipped),
         ("straglr.bed", straglr),
         ("strkit.bed", strkit),
         ("trgt.bed", trgt),
