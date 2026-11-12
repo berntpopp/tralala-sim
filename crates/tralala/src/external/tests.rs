@@ -547,6 +547,7 @@ fn mates_pair_by_name() {
         name: n.into(),
         seq: b"A".to_vec(),
         qual: b"I".to_vec(),
+        tags: String::new(),
     };
     let r1 = [rec("x/1"), rec("y")];
     assert!(a.check_mates(&r1, &[rec("x/2"), rec("y")]).is_ok());

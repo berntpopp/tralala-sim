@@ -90,7 +90,7 @@ interval and motifs:
 
 | File | Caller | Line |
 |---|---|---|
-| `trgt.bed` | TRGT ≥ 0.7.0 (`STRUC=<TR>`) | `chrom start end ID=<id>;MOTIFS=<all>;STRUC=<TR>` |
+| `trgt.bed` | TRGT (v0.5.0 and current) | `chrom start end ID=<id>;MOTIFS=<motifs>;STRUC=<structure>` (below) |
 | `expansionhunter.json` | ExpansionHunter | `{"LocusId", "LocusStructure": "(<primary>)*", "ReferenceRegion": "chrom:start-end", "VariantType": "Repeat"}`, or per-segment regions (below) |
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
@@ -132,6 +132,19 @@ segments share a motif). EH `REPCN` and `segments[].units` are the same count: a
 segment, so EH `REPCN` counts units as `truth.json` does; a segment that kept its top start unit
 (adjacent-repeat clash) is counted by EH with its other units as mismatches, same unit length,
 so the count still matches unless EH moves the boundary between the two tracts.
+
+`trgt.bed` spells the structure out (TRGT v0.5.0 syntax, `(<motif>)n` with literals between
+repeats): v0.5.0 panics on `STRUC=<TR>`, current TRGT ignores `STRUC`. A locus that tiles for
+ExpansionHunter gets the same structure, IUPAC motifs included (TRGT's own catalogues use
+`(GCN)n` for RUNX2), and `MOTIFS` lists every motif in it (the primary-matching one first, as
+TRGT requires each `STRUC` motif in `MOTIFS`). Every other locus gets `MOTIFS=<all>` and
+`(m1)n(m2)n...` in that order (`ponytail`: not reference order, which only `MC`/`MS` labels
+follow). On hg38:
+
+```
+chr4  3074876   3074966   ID=HD_HTT;MOTIFS=CAG,CCG;STRUC=(CAG)nCAACAGCCGCCA(CCG)n
+chr6  45422678  45422801  ID=CCD_RUNX2;MOTIFS=GCD,CAR;STRUC=(CAR)nGAG(GCD)n
+```
 
 All BEDs are 0-based half-open (strkit documents this; LongTR's is 1-based, hence `start+1`).
 `strkit.bed` alone starts one base early, at the VCF padding base: strkit counts only the bases

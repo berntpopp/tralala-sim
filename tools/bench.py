@@ -156,17 +156,6 @@ def lr_records(text, caller, motifs=None):
     return out
 
 
-def trgt05_bed(text):
-    """tralala's trgt.bed -> TRGT v0.5.0 syntax: STRUC=<TR> (TRGT >= 0.7.0) panics v0.5.0, so spell it (m1)n(m2)n...
-    ponytail: motifs in MOTIFS order, not segment order; only labels (MC/MS) depend on it, AL does not; upgrade: emit
-    the pack's segment structure."""
-    out = []
-    for ln in text.splitlines(keepends=True):
-        motifs = ln.split("MOTIFS=")[1].split(";")[0].split(",")
-        out.append(ln.replace("STRUC=<TR>", "STRUC=" + "".join(f"({m})n" for m in motifs)))
-    return "".join(out)
-
-
 def run_caller(a, bam, d, prefix):
     """Run a.caller on one BAM with the run's catalogue -> parsed calls (records shape)."""
     cat = d / "catalogs"
@@ -174,19 +163,16 @@ def run_caller(a, bam, d, prefix):
     if a.caller != "expansionhunter" and not bed.read_text().strip():
         return {}  # every locus skipped (patched build): strkit divides by zero on an empty catalogue
     # straglr 1.5.6 splits read names on ":" (rescue_missed_clipped); tralala's have three. TRGT drops every read
-    # without an `rq` tag (even with --min-read-quality 0); tralala's HiFi BAMs come from ccs FASTQ and have none.
-    # ponytail: rq = 0.99, the pbccs --min-rq every read passed; upgrade: carry ccs rq through the adapter.
+    # without an `rq` tag (even with --min-read-quality 0). tralala's HiFi BAMs carry ccs's rq (pbsim3_hifi +
+    # minimap2_hifi -y); BAMs from before that get rq = 0.99, the pbccs --min-rq every read passed.
     fix = {"straglr": lambda ln: ln.partition("\t")[0].replace(":", "_") + "\t" + ln.partition("\t")[2],
-           "trgt": lambda ln: ln.rstrip("\n") + "\trq:f:0.99\n"}.get(a.caller)
+           "trgt": lambda ln: ln if "\trq:f:" in ln else ln.rstrip("\n") + "\trq:f:0.99\n"}.get(a.caller)
     if fix:
         sam = subprocess.run(["samtools", "view", "-h", str(bam)], capture_output=True, text=True, check=True).stdout
         sam = [ln if ln[0] == "@" else fix(ln) for ln in sam.splitlines(keepends=True)]
         bam = f"{prefix}.{a.caller}.bam"
         subprocess.run(["samtools", "view", "-b", "-o", bam, "-"], input="".join(sam), text=True, check=True)
         subprocess.run(["samtools", "index", bam], check=True)
-    if a.caller == "trgt":
-        bed = Path(f"{prefix}.trgt.bed")
-        bed.write_text(trgt05_bed((cat / "trgt.bed").read_text()))
     argv, out = {
         "expansionhunter": ([a.expansionhunter, "--reads", bam, "--reference", a.reference,
                              "--variant-catalog", cat / "expansionhunter.json", "--output-prefix", prefix,

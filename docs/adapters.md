@@ -30,6 +30,11 @@ came from.
   `tralala.tmp/` inside its own job directory, so concurrent jobs (`threads > 1`) never share
   temporary files: ccs names its scratch BAMs after the input (`thread.0_0.sim.hifi.bam`), the
   same in every job.
+- **Header comments:** tralala renames reads but keeps SAM-tag tokens (`XX:T:value`) from a
+  FASTQ header comment, tab-separated after the new name; other comment text is dropped. This
+  carries ccs's `rq` (read quality) from `pbsim3_hifi`: TRGT and other PacBio tools drop HiFi
+  reads without it. `minimap2_hifi` runs with `-y`, which copies the tags into every alignment
+  record, as pbmm2 does for ccs BAMs; the other aligners ignore comments.
 - **Version probe:** `version_cmd`'s first output line goes into provenance. A probe that fails is
   an error; a tool with no version flag declares `version_cmd = []` and is recorded as "unknown".
 
@@ -43,7 +48,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 |---|---|---|---|---|
 | `pbsim3_clr` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
 | `pbsim3_ont` | PBSIM3 3.0.5 QSHMM, single pass | `QSHMM-ONT-HQ.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `8300ad…2c7f`) | `exact`: two runs give identical bytes | real Phred qualities; accuracy 0.95 and length model follow MucOneUp, difference ratio 39:24:36 (PBSIM3's ONT recommendation); reads are clipped to the haplotype; no version flag |
-| `pbsim3_hifi` | PBSIM3 3.0.5 multi-pass (10 passes) + ccs 6.4.0 (`post`) | same `ERRHMM-SEQUEL.model` | `exact`: PBSIM3 is seeded; ccs has no seed but two runs and `-j 1/2/4` gave identical bytes | HiFi FASTQ with real qualities; origins via `maf_zmw` (ccs `S1/<zmw>/ccs` takes its subreads' MAF span); PBSIM3 needs `samtools` on PATH (it pipes multi-pass SAM to BAM itself); coverage counts templates, so ccs's `--min-rq 0.99` filter delivers less; ccs's version is not recorded |
+| `pbsim3_hifi` | PBSIM3 3.0.5 multi-pass (10 passes) + ccs 6.4.0 (`post`) | same `ERRHMM-SEQUEL.model` | `exact`: PBSIM3 is seeded; ccs has no seed but two runs and `-j 1/2/4` gave identical bytes | HiFi FASTQ with real qualities and ccs's read quality as `rq:f:<rq>` (ccs writes BAM, `samtools fastq -T rq` converts it); origins via `maf_zmw` (ccs `S1/<zmw>/ccs` takes its subreads' MAF span); PBSIM3 needs `samtools` on PATH (it pipes multi-pass SAM to BAM itself); coverage counts templates, so ccs's `--min-rq 0.99` filter delivers less; ccs's version is not recorded |
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI; origins via `nanosim`: aligned and perfect reads take `[pos, pos + middle)` from their name (`middle` is the reference span; parsed right to left, so the record name may hold `_`; clamped to the haplotype), unaligned reads have no origin; chimeric reads (`--chimeric`) are an error |
 
