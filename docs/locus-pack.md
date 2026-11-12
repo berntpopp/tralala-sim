@@ -58,6 +58,16 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   the other strand (e.g. NIPA1, on a segment inverted between hg19 and hg38): the sampled body is
   inserted reverse-complemented between the reference flanks, and that build's
   `reference_allele.structure` is written in unit orientation.
+- **Population lengths:** where gnomAD v3.1 short-read STR calls exist, a repeat segment's `length`
+  is `empirical` (pooled across ancestries and sexes, cut to the normal band, bins under 5 alleles
+  dropped); the builder takes it from overlay `length_model.kind`/`weights`, for the segment named by
+  `length_model.target_segment` (default `body`). Such packs carry a gnomAD `attribution` line.
+  Elsewhere the length is still a uniform placeholder over the normal band (issue #10).
+- **ClinVar:** `clinvar` lists real ClinVar records at the locus, pathogenic or likely pathogenic
+  only: `{"variation_id": 409, "classification": "Pathogenic", "review_status": "practice
+  guideline", "title": "..."}` (ids unique; classification one of the schema enum). It is metadata:
+  the engine never reads it. Synthetic benchmark alleles live in `variants`, never here. Overlay
+  path: `disease.clinvar`.
 - **Provenance and licence:** every data section carries provenance; `licence` and `attribution`
   are copied into each run's provenance. STRchive-derived packs are CC BY 4.0 (see
   [`LICENSE-DATA`](../LICENSE-DATA)).

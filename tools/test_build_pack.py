@@ -274,6 +274,24 @@ class Builder(Genome):
             with self.assertRaisesRegex(bp.BuildError, msg):
                 self.build(d)
 
+    def test_population_pmf_attribution_and_clinvar(self):
+        d = copy.deepcopy(DRAFT)
+        gn = {"source": "gnomAD", "attribution": "gnomAD toy line, CC0-1.0"}
+        d["length_model"]["kind"] = {"value": "categorical", "provenance": [gn]}
+        d["length_model"]["weights"] = {"value": {"10": 0.75, "6": 0.25}, "provenance": [gn]}
+        rec = {"variation_id": 9, "classification": "Pathogenic", "review_status": "practice guideline", "title": "t"}
+        d["disease"]["clinvar"] = {"value": [rec], "provenance": [{"source": "ClinVar"}]}
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["segments"][0]["length"], {"kind": "empirical", "pmf": {"6": 0.25, "10": 0.75}})
+        self.assertEqual(pack["attribution"][1:], ["gnomAD toy line, CC0-1.0"])
+        self.assertEqual((pack["clinvar"], pack["provenance"]["/clinvar"]), ([rec], [{"source": "ClinVar"}]))
+        for bad, msg in ((("length_model", "target_segment", "polyA"), "not one of the repeat segments"),
+                         (("disease", "clinvar", [dict(rec, classification="Benign")]), "P/LP classification")):
+            e = copy.deepcopy(d)
+            e[bad[0]][bad[1]] = {"value": bad[2], "provenance": [gn]}
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                self.build(e)
+
     def test_excluded_locus(self):
         d = copy.deepcopy(DRAFT)
         d["strchive_id"] = "CPEO_POLG"

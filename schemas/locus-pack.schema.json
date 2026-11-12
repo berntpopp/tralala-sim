@@ -40,6 +40,22 @@
         }
       }
     },
+    "clinvar": {
+      "type": "array",
+      "description": "Real ClinVar pathogenic / likely pathogenic records at the locus (metadata only; the engine never reads it). Synthetic alleles live in variants.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variation_id", "classification", "review_status"],
+        "properties": {
+          "variation_id": {"type": "integer", "minimum": 1, "description": "ClinVar VariationID (VCV accession number)"},
+          "classification": {"enum": ["Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic",
+                                      "Pathogenic; risk factor", "Likely pathogenic; risk factor"]},
+          "review_status": {"type": "string", "minLength": 1},
+          "title": {"type": "string"}
+        }
+      }
+    },
     "chrom_class": {"enum": ["autosome", "X", "Y", "MT"], "description": "With sample sex this sets the copy number"},
     "count_convention": {"type": "string", "description": "What one counted unit is, and which segments are counted"},
     "unit_orientation": {"enum": ["reference", "gene"], "description": "Orientation of unit sequences; gene on a minus-strand locus means the engine reverse-complements"},

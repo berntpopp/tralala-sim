@@ -24,6 +24,9 @@ pub struct Pack {
     pub identity: Identity,
     #[serde(default)]
     pub diseases: Vec<Disease>,
+    /// Real `ClinVar` pathogenic / likely pathogenic records: metadata, never read by the engine.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub clinvar: Vec<ClinvarRecord>,
     pub chrom_class: ChromClass,
     pub count_convention: String,
     pub unit_orientation: Orientation,
@@ -93,6 +96,26 @@ pub struct Disease {
     pub inheritance: String,
     pub association: String,
 }
+
+/// One `ClinVar` record (pathogenic or likely pathogenic only; see [`CLINVAR_CLASSIFICATIONS`]).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClinvarRecord {
+    pub variation_id: u64,
+    pub classification: String,
+    pub review_status: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+/// The `ClinVar` classifications a pack may carry (the schema's enum).
+pub const CLINVAR_CLASSIFICATIONS: [&str; 5] = [
+    "Pathogenic",
+    "Likely pathogenic",
+    "Pathogenic/Likely pathogenic",
+    "Pathogenic; risk factor",
+    "Likely pathogenic; risk factor",
+];
 
 /// Chromosome class; with the sample's sex chromosomes it sets the copy number.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
