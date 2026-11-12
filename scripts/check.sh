@@ -22,7 +22,12 @@ step_docs() { RUSTDOCFLAGS="-D warnings" cargo docs; }
 step_doctest() { cargo test --workspace --all-features --locked --doc; }
 step_test() { need cargo-nextest cargo-nextest; cargo t; }
 # Real PBSIM3, ReSeq2, bwa, minimap2, samtools (the #[ignore]d tests); a missing tool or model fails. See docs/adapters.md.
-step_external() { need cargo-nextest cargo-nextest; cargo t --run-ignored only; }
+# Excluded: the MucOneUp refit needs a local MucOneUp checkout with real-individual structures
+# (never in CI, AGENTS.md rule 5); run it by hand, see crates/tralala/tests/fit.rs.
+step_external() {
+  need cargo-nextest cargo-nextest
+  cargo t --run-ignored only -E 'not test(=refit_reproduces_muconeup_table)'
+}
 step_shear() { need cargo-shear cargo-shear; cargo shear; }
 step_typos() { need typos typos-cli; typos; }
 step_deny() { need cargo-deny cargo-deny; cargo deny check; }
