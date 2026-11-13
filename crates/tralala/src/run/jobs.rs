@@ -131,6 +131,7 @@ mod tests {
                 artefact: None,
                 key: None,
                 target: None,
+                probes: Vec::new(),
             })
             .collect();
         for (threads, want_peak, tool) in [(1, 1, 1), (4, 4, 1), (8, 4, 2)] {

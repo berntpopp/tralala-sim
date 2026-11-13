@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use tralala_core::adapter::Quantity;
 use tralala_core::allele::{Assembled, MapKind, MapRecord};
 use tralala_core::artefact::{Molecule, Products};
+use tralala_core::capture::{Bed, hap_spans};
 use tralala_core::config::{AlignTo, Library, Reference, RunConfig};
 use tralala_core::fingerprint::sha256_hex;
 use tralala_core::pack::{Pack, Segment};
@@ -22,14 +23,14 @@ pub(super) type Inputs = Vec<(String, Value)>;
 
 /// When some library sets `paralogs = true`: the pack's `paralogs[]` of the sample build, each
 /// ± `flank` bp (clamped to the contig), as background haplotypes `{pack}.paralog{i}` (1-based)
-/// whose single flank record maps them back to the reference. Each extraction is a fingerprint
-/// input (chrom, interval, SHA-256).
+/// whose single flank record maps them back to the reference, each with its contig. Each
+/// extraction is a fingerprint input (chrom, interval, SHA-256).
 pub(super) fn load_paralogs(
     cfg: &RunConfig,
     pack: &Pack,
     reference: &Reference,
     flank: u64,
-) -> Res<(Vec<Assembled>, Inputs)> {
+) -> Res<(Vec<(String, Assembled)>, Inputs)> {
     let (mut haps, mut inputs) = (Vec::new(), Vec::new());
     if !cfg.library.iter().any(Library::paralogs) {
         return Ok((haps, inputs));
@@ -60,11 +61,12 @@ pub(super) fn load_paralogs(
             hap_end: b - a,
             kind: MapKind::Flank { ref_start0: a },
         }];
-        haps.push(Assembled {
+        let hap = Assembled {
             name,
             sequence,
             map,
-        });
+        };
+        haps.push((chrom, hap));
     }
     Ok((haps, inputs))
 }
@@ -134,6 +136,8 @@ pub(super) struct Job<'a> {
     /// The locus interval on `asm` (between the flanks) for adaptive sampling; `None` for
     /// background haplotypes (paralogs) and non-WGS jobs.
     pub(super) target: Option<(u64, u64)>,
+    /// Probe spans on `asm` (`capture::hap_spans`); empty without `probes`.
+    pub(super) probes: Vec<(u64, u64)>,
 }
 
 /// Stutter splits a WGS coverage by carving this many shares (parts per million) per haplotype.
@@ -143,7 +147,17 @@ const SHARES: u64 = 1_000_000;
 /// with thinning, M times more, since a template is kept with probability weight / M. With
 /// `stutter`, a component's coverage splits over it and its ±1-unit variants (streams
 /// `artefact/{li}/...`), each variant a job right after its parent; paralogs never stutter.
-fn wgs_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
+#[expect(
+    clippy::too_many_lines,
+    reason = "one pass builds the clean, stutter and paralog jobs of each locus"
+)]
+fn wgs_jobs<'a>(
+    lib: &Library,
+    li: usize,
+    seed: u64,
+    loci: &'a [Locus],
+    bed: Option<&Bed>,
+) -> Res<Vec<Job<'a>>> {
     let Library::Wgs { coverage, .. } = lib else {
         return Err("unreachable: not a wgs library".into());
     };
@@ -154,6 +168,11 @@ fn wgs_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<V
         let cov = library::wgs_coverages(*coverage, l.copies, &fractions);
         let flanks = (l.flank5.len() as u64, l.flank3.len() as u64);
         let target = |a: &Assembled| Some((flanks.0, a.sequence.len() as u64 - flanks.1));
+        let probes = |a: &Assembled, chrom: &str, repeat| {
+            bed.map(|b| hap_spans(&a.map, b.get(chrom).map_or(&[], Vec::as_slice), repeat))
+                .unwrap_or_default()
+        };
+        let repeat = l.pack.builds.get(&l.build).map(|b| (b.start0, b.end));
         let carved = match lib.artefacts() {
             Some(a) => {
                 let spans: Vec<(usize, usize)> =
@@ -180,9 +199,11 @@ fn wgs_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<V
                 artefact: None,
                 key: None,
                 target: target(a),
+                probes: probes(a, &l.chrom, repeat),
             });
             jobs.extend(mols.into_iter().map(|mol| Job {
                 target: target(&mol.asm),
+                probes: probes(&mol.asm, &l.chrom, repeat),
                 offset: mol.offset,
                 len: mol.len,
                 quantity: Quantity::Coverage(c * share(mol.reads) * m),
@@ -194,7 +215,8 @@ fn wgs_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<V
         // ponytail: a paralog takes the locus copy number and is one haploid job at the library
         // coverage (the total over all copies); upgrade: a chrom_class per paralog.
         let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
-        jobs.extend(background.map(|p| Job {
+        jobs.extend(background.map(|(chrom, p)| Job {
+            probes: probes(p, chrom, None),
             asm: Cow::Borrowed(p),
             offset: 0,
             len: p.sequence.len(),
@@ -224,9 +246,10 @@ pub(super) fn library_jobs<'a>(
     li: usize,
     seed: u64,
     loci: &'a [Locus],
+    bed: Option<&Bed>,
 ) -> Res<Vec<Job<'a>>> {
     match lib {
-        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci),
+        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, bed),
         Library::Amplicon {
             assay, reads, pcr, ..
         } => {
@@ -334,6 +357,7 @@ fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<
                     p.end
                 )),
                 target: None,
+                probes: Vec::new(),
             }
         }));
     }
@@ -356,6 +380,7 @@ fn amplicon_jobs<'a>(
             artefact: None,
             key: None,
             target: None,
+            probes: Vec::new(),
         });
         jobs.extend(mols.into_iter().map(|m| Job {
             asm: Cow::Owned(m.asm),
@@ -365,6 +390,7 @@ fn amplicon_jobs<'a>(
             artefact: Some((m.parent, m.label)),
             key: None,
             target: None,
+            probes: Vec::new(),
         }));
     }
     jobs

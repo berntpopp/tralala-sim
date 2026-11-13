@@ -14,6 +14,7 @@ pub mod aligner;
 pub mod allele;
 pub mod artefact;
 pub mod assay;
+pub mod capture;
 pub mod cas9;
 pub mod config;
 pub mod emit;

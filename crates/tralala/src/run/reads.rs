@@ -90,7 +90,7 @@ type Sinks<'s> = (
     &'s mut Vec<ManifestRow>,
 );
 
-/// Thin one haplotype's templates (capture/GC, stream `thin/{lib}/{adapter}/{hap}`; mates share
+/// Thin one haplotype's templates (capture/GC/probes, stream `thin/{lib}/{adapter}/{hap}`; mates share
 /// the decision), cut adaptive-sampling rejects (stream `adaptive/{lib}/{adapter}/{hap}`), then
 /// rename the kept reads `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
 fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
@@ -108,7 +108,14 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             .copied()
             .flatten()
             .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
-        if thin.is_some_and(|t| !t.keep(&job.asm, span.map(|(s, e, _)| (s, e)), &mut rng)) {
+        if thin.is_some_and(|t| {
+            !t.keep(
+                &job.asm,
+                &job.probes,
+                span.map(|(s, e, _)| (s, e)),
+                &mut rng,
+            )
+        }) {
             continue;
         }
         let mut rejected = false;
