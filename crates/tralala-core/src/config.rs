@@ -383,16 +383,53 @@ impl Library {
 }
 
 impl RunConfig {
-    /// Parse TOML; structural errors and artefact rates. Cross-checks against packs live in
-    /// [`crate::sample`].
+    /// Parse TOML; structural errors and [`RunConfig::problems`]. Cross-checks against packs
+    /// live in [`crate::sample`].
     pub fn from_toml(text: &str) -> crate::Result<Self> {
         let cfg: Self = toml::from_str(text)?;
-        let problems = cfg.artefact_problems();
+        let problems = cfg.problems();
         if problems.is_empty() {
             Ok(cfg)
         } else {
             Err(crate::Error::InvalidConfig(problems))
         }
+    }
+
+    /// Pack-independent value checks: [`RunConfig::artefact_problems`], `run.threads` >= 1,
+    /// `sample.sex`, WGS coverage, PCR parameters and `emit.snps.random_per_kb`.
+    #[must_use]
+    pub fn problems(&self) -> Vec<String> {
+        let mut p = self.artefact_problems();
+        if self.run.threads == 0 {
+            p.push("run.threads: must be >= 1".into());
+        }
+        if !crate::sample::sex_ok(&self.sample.sex) {
+            p.push(format!(
+                "sample.sex {:?}: use X, Y and 0 only",
+                self.sample.sex
+            ));
+        }
+        for (i, l) in self.library.iter().enumerate() {
+            match l {
+                Library::Wgs { coverage, .. } if !(coverage.is_finite() && *coverage > 0.0) => {
+                    p.push(format!(
+                        "library {i}: coverage {coverage} must be finite and > 0"
+                    ));
+                }
+                Library::Amplicon { pcr: Some(pcr), .. } => {
+                    p.extend(pcr.check().into_iter().map(|e| format!("library {i}: {e}")));
+                }
+                _ => {}
+            }
+        }
+        if let Some(r) = self.emit.snps.as_ref().map(|s| s.random_per_kb)
+            && !(r.is_finite() && r >= 0.0)
+        {
+            p.push(format!(
+                "emit.snps.random_per_kb {r} must be finite and >= 0"
+            ));
+        }
+        p
     }
 
     /// Molecule-artefact rates outside [0, 1] and bad cas9 settings, as `library {i}: ...`.
@@ -419,5 +456,42 @@ impl RunConfig {
             p.into_iter().map(move |p| format!("library {i}: {p}"))
         };
         self.library.iter().enumerate().flat_map(each).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bad_values_are_config_errors() {
+        let base = "[run]\nseed = 1\nout_dir = \"o\"\nTHREADS\n[reference.b]\nfasta = \"f\"\n\
+            [sample]\nbuild = \"b\"\nsex = \"SEX\"\n[[locus]]\npack = \"p\"\n";
+        let wgs = "[[library]]\nkind = \"wgs\"\nadapters = [\"a\"]\ncoverage = ";
+        let amp = "[[library]]\nkind = \"amplicon\"\nassay = \"x\"\nreads = 9\n\
+            adapters = [\"a\"]\npcr = { cycles = 30, alpha = 0.001, e_max = ";
+        let cfg = |threads: &str, sex: &str, extra: &str| {
+            RunConfig::from_toml(&format!(
+                "{}{extra}",
+                base.replace("THREADS", threads).replace("SEX", sex)
+            ))
+        };
+        cfg("", "X0", &format!("{wgs}30.0\n{amp}0.9 }}\n")).expect("valid");
+        for (threads, sex, extra, needle) in [
+            ("threads = 0", "XY", String::new(), "run.threads"),
+            ("", "male", String::new(), "sample.sex"),
+            ("", "XX", format!("{wgs}-1.0\n"), "coverage -1"),
+            ("", "XX", format!("{wgs}nan\n"), "coverage NaN"),
+            ("", "XX", format!("{amp}1.5 }}\n"), "pcr: need e_max"),
+            (
+                "",
+                "XX",
+                "[emit.snps]\nrandom_per_kb = -0.5\n".into(),
+                "random_per_kb",
+            ),
+        ] {
+            let e = cfg(threads, sex, &extra).expect_err(needle).to_string();
+            assert!(e.contains(needle), "{needle:?} not in {e}");
+        }
     }
 }

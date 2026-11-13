@@ -62,9 +62,14 @@ fn variant_err(name: &str, reason: String) -> Error {
     }
 }
 
+/// A sex-chromosome complement spelled with `X`, `Y` and `0` only (`XX`, `XY`, `X0`, `XXY`, ...).
+pub(crate) fn sex_ok(sex: &str) -> bool {
+    !sex.is_empty() && sex.chars().all(|c| matches!(c, 'X' | 'Y' | '0'))
+}
+
 /// Number of copies of this locus in the sample.
 pub fn copy_number(pack: &Pack, sample: &Sample) -> crate::Result<u32> {
-    if sample.sex.is_empty() || !sample.sex.chars().all(|c| matches!(c, 'X' | 'Y' | '0')) {
+    if !sex_ok(&sample.sex) {
         return Err(config_err(format!(
             "sample.sex {:?}: use X, Y and 0 only",
             sample.sex
