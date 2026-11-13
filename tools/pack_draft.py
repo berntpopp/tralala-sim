@@ -143,3 +143,30 @@ def clinvar(d, P):
         raise BuildError("disease.clinvar: empty, or duplicate variation ids")
     P["/clinvar"] = p
     return sorted(recs, key=lambda r: r["variation_id"])
+
+
+def assays(d, P, genomes, blocks, flank_bp):
+    """Overlay assays.amplicon -> pack `assays` {amplicon: [{name, forward_primer, reverse_primer}]}. The forward primer
+    is the plus-strand left primer, the reverse primer is written minus-strand (what library::find_amplicon expects).
+    Hard error unless, on every build, each primer has exactly one site in the body +- flank_bp window, outside the body."""
+    if "amplicon" not in d.get("assays", {}):
+        return None
+    pairs, p = value(d, "assays.amplicon")
+    keys = {"name", "forward_primer", "reverse_primer"}
+    names = [a.get("name") for a in pairs] if isinstance(pairs, list) else []
+    if not names or len(set(names)) != len(names):
+        raise BuildError("assays.amplicon: empty, or duplicate names")
+    for a in pairs:
+        if set(a) != keys or not a["name"] or not all(re.fullmatch("[ACGT]+", a[k]) for k in keys - {"name"}):
+            raise BuildError(f"assays.amplicon {a!r}: needs exactly {sorted(keys)} with ACGT primers")
+        for b, blk in sorted(blocks.items()):
+            fa, s, e = genomes[b], blk["start0"], blk["end"]
+            w0 = max(0, s - flank_bp)
+            win = fa.fetch(blk["chrom"], w0, min(fa.index[blk["chrom"]][0], e + flank_bp))
+            hits = [[w0 + m.start() for m in re.finditer(f"(?={q})", win)]
+                    for q in (a["forward_primer"], revcomp(a["reverse_primer"]))]
+            if [len(h) for h in hits] != [1, 1] or hits[0][0] + len(a["forward_primer"]) > s or hits[1][0] < e:
+                raise BuildError(f"assays.amplicon {a['name']} on {b}: forward/reverse sites {hits}; need exactly one "
+                                 f"each, the forward before and the reverse after the body {s}-{e}")
+    P["/assays/amplicon"] = p
+    return {"amplicon": pairs}

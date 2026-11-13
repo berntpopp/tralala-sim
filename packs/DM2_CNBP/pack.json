@@ -1,4 +1,13 @@
 {
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "AGCCTAGGGGACAAAGTGAG",
+    "name": "emqn_nijmegen_lr_pcr",
+    "reverse_primer": "TTGGACTTGGAATGAGTGAATG"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus DM2_CNBP at commit 84a798a3; re-structured by tralala"
  ],
@@ -65,6 +74,20 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/assays/amplicon": [
+   {
+    "id": "PMID:22643181",
+    "source": "PubMed"
+   },
+   {
+    "note": "EMQN DM best practice Table 2, Nijmegen (PMID:22643181); table labels agcctagg... 'Reverse LR-PCR/QP-PCR' and ttggactt... 'Forward PCR' (gene orientation, CNBP minus strand)",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr3:128891394-128891611 (217 bp at reference); hg38: chr3:129172551-129172768 (217 bp at reference); t2t: chr3:131917457-131917660 (203 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
+   }
+  ],
   "/builds/hg19": [
    {
     "note": "CCTG | TCTG | TG tracts (reference CAGG | CAGA | CA)",

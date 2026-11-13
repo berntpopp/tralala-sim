@@ -371,6 +371,15 @@
    "weight": 0
   }
  ],
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "GCTCAGCTCCGTTTCGGTTTCACTTCCGGT",
+    "name": "fu1991_c_f",
+    "reverse_primer": "AGCCCCGCACTTCCACCACCAGCTCCTCCA"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus FXS_FMR1 at commit 84a798a3; re-structured by tralala"
  ],
@@ -657,6 +666,24 @@
    {
     "id": "PMID:7987398",
     "source": "PubMed"
+   }
+  ],
+  "/assays/amplicon": [
+   {
+    "id": "PMID:34966298",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:41386846",
+    "source": "PubMed"
+   },
+   {
+    "note": "Fu et al. 1991 Cell (PMID:1760838; primers c and f)",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chrX:146993447-146993728 (281 bp at reference); hg38: chrX:147911929-147912210 (281 bp at reference); t2t: chrX:146176557-146176868 (311 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
    }
   ],
   "/builds/hg19": [

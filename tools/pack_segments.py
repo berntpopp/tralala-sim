@@ -18,7 +18,7 @@ import re
 from functools import lru_cache
 
 from pack_classes import bounds, class_length
-from pack_draft import (CHAIN_NOTE, attribution, clinvar, genome_cite, interval, note, overlay_prov,
+from pack_draft import (CHAIN_NOTE, assays, attribution, clinvar, genome_cite, interval, note, overlay_prov,
                         population_length, value)
 from pack_seq import BuildError, fit_chain
 
@@ -333,7 +333,7 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
     P["/ranges/counted_segments"] = ps + [note("tralala build_pack", "segments the count convention counts")]
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
     P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
-    cv = clinvar(d, P)
+    cv, am = clinvar(d, P), assays(d, P, genomes, blocks, 1000)
     pack = {
         "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
         "attribution": attribution(oid, P), **({"clinvar": cv} if cv else {}),
@@ -341,6 +341,7 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
         "units": {u: units[u] for u in sorted(used | cused)}, "segments": seg_out,
         **({"allele_classes": acs} if acs else {}),
-        "ranges": {"bands": bands, "counted_segments": counted, "zygosity_rule": zyg}, "provenance": P,
+        "ranges": {"bands": bands, "counted_segments": counted, "zygosity_rule": zyg},
+        **({"assays": am} if am else {}), "provenance": P,
     }
     return pack

@@ -299,6 +299,20 @@ class Builder(Genome):
             with self.assertRaisesRegex(bp.BuildError, msg):
                 self.build(e)
 
+    def test_amplicon_assay(self):  # forward plus-strand left of the body, reverse written minus-strand right of it
+        d, src = copy.deepcopy(DRAFT), [{"source": "PubMed", "id": "PMID:1"}]
+        amp = {"name": "toy", "forward_primer": "ACGTAG", "reverse_primer": "ATTGTG"}
+        d["assays"] = {"amplicon": {"value": [amp], "provenance": src}}
+        pack, _, _ = self.build(d)
+        self.assertEqual((pack["assays"], pack["provenance"]["/assays/amplicon"]), ({"amplicon": [amp]}, src))
+        for bad, msg in (({"reverse_primer": "CACAAT"}, "need exactly one"),  # plus strand as written: no site
+                         ({"forward_primer": "ACGTA"}, "need exactly one"),  # 8 sites
+                         ({"forward_primer": "GCTGCT"}, "need exactly one"),  # inside the body
+                         ({"pcr_bias": {}}, "needs exactly")):
+            d["assays"]["amplicon"]["value"] = [dict(amp, **bad)]
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                self.build(d)
+
     def test_excluded_locus(self):
         d = copy.deepcopy(DRAFT)
         d["strchive_id"] = "CPEO_POLG"

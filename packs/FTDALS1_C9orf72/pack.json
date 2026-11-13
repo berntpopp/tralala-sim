@@ -1,4 +1,13 @@
 {
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "GCAGGCACCGCAACCGCAG",
+    "name": "dejesus2011_flanking",
+    "reverse_primer": "CAAGGAGGGAAACAACCGCAGCC"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus FTDALS1_C9orf72 at commit 84a798a3; re-structured by tralala",
   "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
@@ -77,6 +86,20 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/assays/amplicon": [
+   {
+    "id": "PMID:37138766",
+    "source": "PubMed"
+   },
+   {
+    "note": "DeJesus-Hernandez et al. 2011 Neuron (PMID:21944778) flanking PCR, as used in PMC10149854; paper calls CAAGG... forward (gene orientation, C9orf72 minus strand)",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr9:27573464-27573602 (138 bp at reference); hg38: chr9:27573466-27573604 (138 bp at reference); t2t: chr9:27584045-27584213 (168 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
+   }
+  ],
   "/builds/hg19": [
    {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
