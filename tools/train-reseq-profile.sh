@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Train a ReSeq2 profile (P.reseq + P.reseq.ipf) on a real paired-end BAM, for `bench.py config
 # --reads short-reseq --reseq-profile P.reseq`. Needs samtools and reseq2 (2.0.3) on PATH.
-#   tools/train-reseq-profile.sh BAM REF.fa OUT_DIR NAME [CONTIG...]   (default contigs: chr20 chr21)
-# HG002 NovaSeq PCR-free 30x, chr20+chr21 (27.4 M reads), 16 threads: ~3.7 h, mostly the bias fits.
+#   tools/train-reseq-profile.sh BAM REF.fa OUT_DIR NAME [CONTIG...]   (default contigs: chr19-chr22)
+# HG002 NovaSeq PCR-free 30x, chr19-chr22 (51.5 M reads), 16 threads: ~2.9 h, mostly the bias fits.
 # The profile is learned from a real sample's reads: keep it next to the data, never commit it.
-# ponytail: two contigs only (the HG002 profile's GC-depth fits worse than the stock one); upgrade: more contigs.
+# ponytail: four contigs (GC 0.45-0.65 and >= 0.65 depth still off vs real, docs/benchmark.md); upgrade: more contigs.
 set -euo pipefail
 [ $# -ge 4 ] || { echo "usage: $0 BAM REF.fa OUT_DIR NAME [CONTIG...]" >&2; exit 2; }
 bam=$(realpath "$1") ref=$(realpath "$2") out=$3 name=$4; shift 4
-contigs=("$@"); [ $# -gt 0 ] || contigs=(chr20 chr21)
+contigs=("$@"); [ $# -gt 0 ] || contigs=(chr19 chr20 chr21 chr22)
 threads=${THREADS:-16}
 for t in samtools reseq2; do command -v "$t" >/dev/null || { echo "$t not on PATH" >&2; exit 1; }; done
 mkdir -p "$out" && cd "$out"

@@ -75,8 +75,13 @@ results move toward real.
 flank mismatch rate passes (W1/IQR 0.12 → 0.075), soft-clipped flank reads 2.4 → 3.6 % (real 4.6 %),
 repeat/flank depth ratio 0.82 → 0.90 (real 0.96); pooled gates 16 → 17 of 26. Worse: GC-depth (two more
 bins fail; under-coverage below GC 0.55, +8 % at ≥ 0.65, likely too little extreme-GC sequence on two
-contigs). EH accuracy unchanged within noise. It is now the documented short-read benchmark profile
-(`docs/benchmark.md`); the next short-read gap is GC (train on more contigs, or S4 presets) and S2/S5.
+contigs). EH accuracy unchanged within noise.
+Retrained on chr19–chr22 (4c, 51.5 M reads, ~2.9 h): insert size kept (median 377, KS 0.013 vs floor
+0.012), soft clips 4.0 %, spanning reads off the modal length 2.8 % (real 2.0 %), pooled gates 18 of 26.
+GC improves only at the AT end: < 0.35 and 0.35–0.45 now pass with real-like depth, 0.45–0.65 still
+sags (0.95–0.98 vs 0.99–1.01) and ≥ 0.65 is +7 % (summed bin KS stock .38, 2c .57, 4c .48). EH
+unchanged. The 4c profile is the documented short-read benchmark profile and the script's default
+(`docs/benchmark.md`); the next short-read gap is mid/high-GC depth (more contigs or S4 presets) and S2/S5.
 
 ### 3.2 Long reads
 
