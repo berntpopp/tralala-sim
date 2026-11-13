@@ -330,7 +330,8 @@ with reads is one extra simulator job right after its parent's.
   `expand_fraction` of them gains a unit and the rest lose one (contraction-biased: −1 dominates).
   One unit per parent and direction is drawn uniformly (stream `artefact/{lib}/{hap}/stutter_minus`
   or `stutter_plus`) and deleted or duplicated through the coordinate map. Molecules
-  `{hap}.stutter_minus` / `{hap}.stutter_plus`.
+  `{hap}.stutter_minus` / `{hap}.stutter_plus`. A −1 slip that would leave an empty molecule (a
+  one-unit haplotype with no flanks) is not made; its reads stay on the clean template.
 - **Chimera.** A fraction `chimera_rate` of each parent's reads come from a template switch: the
   parent's amplicon up to a junction, then a partner's from the matching position. The partner is
   another template of the locus drawn by read count (the parent itself when it is the only one).
