@@ -181,6 +181,41 @@ fn flank_snps_are_phased_snv_records() {
 }
 
 #[test]
+fn padding_base_snp_is_in_the_repeat_record() {
+    use crate::snp::{Source, Target};
+    // Issue #76: a SNP on the padding base (1-based POS 10 = start0) of copy 1 only.
+    let pk = pack(false);
+    let (h1, h2) = (hap(1, 1.0, &["CAG", "CAG"]), hap(2, 1.0, &["CAG"]));
+    let haps = [(&h1, b"CTGCTG".as_slice()), (&h2, b"CTG".as_slice())];
+    let snp = Snp {
+        target: Target::Flank { ref_pos: 10 },
+        ref_base: b'A',
+        alt: b'G',
+        source: Source::Random,
+    };
+    let snps = [(h1.name.as_str(), &snp)];
+    let l = LocusTruth {
+        pack: &pk,
+        build: "b",
+        chrom: "c",
+        chrom_len: 100,
+        ref_padded: b"ACTGCTG",
+        haps: &haps,
+        snps: &snps,
+    };
+    let vcf = truth_vcf(&[l], "S", &[]).expect("vcf");
+    let recs: Vec<&str> = vcf.lines().filter(|r| !r.starts_with('#')).collect();
+    assert_eq!(recs.len(), 1, "{recs:?}");
+    let f: Vec<&str> = recs[0].split('\t').collect();
+    assert_eq!(&f[1..5], ["10", "T_G", "ACTGCTG", "GCTGCTG,ACTG"]);
+    assert!(f[9].starts_with("1|2:6,3:"), "{}", f[9]);
+    // Applying each GT allele at POS gives that copy's padding base plus its allele.
+    let alleles: Vec<&str> = [f[3]].into_iter().chain(f[4].split(',')).collect();
+    let gt: Vec<usize> = f[9][..3].split('|').map(|g| g.parse().unwrap()).collect();
+    assert_eq!([alleles[gt[0]], alleles[gt[1]]], ["GCTGCTG", "ACTG"]);
+}
+
+#[test]
 fn somatic_copy_reports_median_and_meth_field() {
     let p = pack(false);
     let so = crate::config::Somatic {
