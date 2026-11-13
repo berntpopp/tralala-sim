@@ -24,15 +24,14 @@ fn invalid(msg: String) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg)
 }
 
-/// Parse a samtools `.fai` index.
-pub(crate) fn read_fai(fai: &Path) -> io::Result<BTreeMap<String, FaiEntry>> {
+fn read_fai_vec(fai: &Path) -> io::Result<Vec<(String, FaiEntry)>> {
     let text = std::fs::read_to_string(fai).map_err(|e| {
         io::Error::new(
             e.kind(),
             format!("{}: {e} (.fai index required)", fai.display()),
         )
     })?;
-    let mut out = BTreeMap::new();
+    let mut out = Vec::new();
     for (i, line) in text.lines().enumerate().filter(|(_, l)| !l.is_empty()) {
         let f: Vec<&str> = line.split('\t').collect();
         let num = |k: usize| f.get(k).and_then(|v| v.parse::<u64>().ok());
@@ -52,7 +51,7 @@ pub(crate) fn read_fai(fai: &Path) -> io::Result<BTreeMap<String, FaiEntry>> {
                 i + 1
             )));
         }
-        out.insert(
+        out.push((
             f[0].to_string(),
             FaiEntry {
                 len,
@@ -60,19 +59,21 @@ pub(crate) fn read_fai(fai: &Path) -> io::Result<BTreeMap<String, FaiEntry>> {
                 line_bases,
                 line_bytes,
             },
-        );
+        ));
     }
     Ok(out)
 }
 
+/// Parse a samtools `.fai` index.
+pub(crate) fn read_fai(fai: &Path) -> io::Result<BTreeMap<String, FaiEntry>> {
+    Ok(read_fai_vec(fai)?.into_iter().collect())
+}
+
 /// `(name, length)` of every `.fai` contig in file order (a BAM header lists them so).
 pub(crate) fn fai_contigs(fai: &Path) -> io::Result<Vec<(String, u64)>> {
-    let index = read_fai(fai)?;
-    let text = std::fs::read_to_string(fai)?;
-    Ok(text
-        .lines()
-        .filter_map(|l| l.split('\t').next())
-        .filter_map(|n| index.get(n).map(|e| (n.to_string(), e.len)))
+    Ok(read_fai_vec(fai)?
+        .into_iter()
+        .map(|(n, e)| (n, e.len))
         .collect())
 }
 
@@ -255,6 +256,23 @@ pub(crate) mod tests {
         // A stale index pointing at the wrong bytes is an error, not wrong sequence.
         std::fs::write(&fai, "chrA\t200\t6\t60\t61\n").unwrap();
         assert!(fetch(&fa, &fai, "chrA", 100, 200).is_err());
+    }
+
+    #[test]
+    fn fai_contigs_keeps_file_order_and_validates() {
+        let dir = TempDir::new("contigs");
+        let fai = dir.0.join("x.fa.fai");
+        std::fs::write(
+            &fai,
+            "chrZ\t10\t0\t60\t61\nchrA\t20\t20\t60\t61\n\nchrM\t5\t50\t60\t61\n",
+        )
+        .unwrap();
+        assert_eq!(
+            fai_contigs(&fai).unwrap(),
+            vec![("chrZ".into(), 10), ("chrA".into(), 20), ("chrM".into(), 5),]
+        );
+        std::fs::write(&fai, "chrZ\tx\t0\t60\t61\n").unwrap();
+        assert!(fai_contigs(&fai).is_err());
     }
 
     #[test]

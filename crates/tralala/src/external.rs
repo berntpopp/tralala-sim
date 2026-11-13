@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use flate2::read::MultiGzDecoder;
 use tralala_core::adapter::{
@@ -34,6 +35,7 @@ pub(crate) struct CommandAdapter {
     adapter_dir: PathBuf,
     /// Each job runs in `work_dir/{record}`, which must not exist or be empty.
     work_dir: PathBuf,
+    version: OnceLock<std::result::Result<String, String>>,
 }
 
 impl CommandAdapter {
@@ -48,6 +50,7 @@ impl CommandAdapter {
             def,
             adapter_dir: adapter_dir.to_path_buf(),
             work_dir: work_dir.to_path_buf(),
+            version: OnceLock::new(),
         })
     }
 
@@ -180,17 +183,21 @@ impl CommandAdapter {
         self.cmd().run(argv, out_dir, log).map_err(|e| self.err(e))
     }
 
-    /// First non-empty output line of `version_cmd`. An empty `version_cmd` declares that the
-    /// tool has no version flag (recorded as "unknown"); a probe that fails is a hard error.
+    /// First non-empty output line of `version_cmd`, cached across jobs. An empty `version_cmd`
+    /// declares that the tool has no version flag (recorded as "unknown"); a probe that fails is a
+    /// hard error.
     fn version(&self) -> Result<String> {
         if self.def.version_cmd.is_empty() {
             return Ok("unknown".into());
         }
-        Cmd::version(&self.executable(), &self.def.version_cmd, None).map_err(|e| {
-            self.err(format!(
-                "{e}; set version_cmd = [] if the tool has no version flag"
-            ))
-        })
+        self.version
+            .get_or_init(|| {
+                Cmd::version(&self.executable(), &self.def.version_cmd, None).map_err(|e| {
+                    format!("{e}; set version_cmd = [] if the tool has no version flag")
+                })
+            })
+            .clone()
+            .map_err(|e| self.err(e))
     }
 
     /// Files matching a rendered output pattern, sorted.
