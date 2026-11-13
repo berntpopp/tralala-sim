@@ -22,6 +22,8 @@ same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style rel
 Tolerant columns: `within1` (every sorted allele within 1 unit of truth REPCN), `within5pct`/`within10pct`
 (within max(1 unit, 5 %/10 % of truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter: every
 truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
+`call --caller gangstr|hipstr|strling|ehdn|scattr|advntr` runs a short-read caller (tools/callers_short.py has
+the catalogue conversions; tools/diverse.py the `diverse` set).
 `config --reads short-reseq --reseq-profile P.reseq` simulates with ReSeq2 (P.reseq + P.reseq.ipf) and writes an
 adapters copy next to the run config; `--snps-per-kb X` adds random flank SNPs (`[emit] snps`).
 `call --background BG.bam` spikes each BAM into a real background first (tools/spike.py: BG reads in the
@@ -39,6 +41,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+import callers_short  # noqa: E402
 import spike  # noqa: E402
 
 COLS = ["run", "bam", "locus", "chrom", "pos", "truth_repcn", "al_units", "truth_al_bp", "eh_repcn", "eh_repci",
@@ -201,6 +204,8 @@ def lr_records(text, caller, motifs=None):
 
 def run_caller(a, bam, d, prefix):
     """Run a.caller on one BAM with the run's catalogue -> parsed calls (records shape)."""
+    if a.caller in callers_short.EXES:  # short-read callers (GangSTR, HipSTR, STRling, EHdn, ScatTR, adVNTR)
+        return callers_short.run(a, bam, d, prefix)
     cat = d / "catalogs"
     bed = cat / f"{a.caller}.bed"
     if a.caller != "expansionhunter" and not bed.read_text().strip():
@@ -359,7 +364,8 @@ def call(a):
             prefix = d / "bench" / (bam.stem + (".spike" if a.background else ""))  # keeps plain outputs
             prefix.parent.mkdir(exist_ok=True)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
-            for row in compare(truth, run_caller(a, reads, d, prefix), segments, ci=a.caller == "expansionhunter"):
+            for row in compare(truth, run_caller(a, reads, d, prefix), segments,
+                               ci=a.caller in {"expansionhunter", *callers_short.CI}):
                 rows.append({"run": str(d), "bam": bam.name, **row})
     text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
@@ -412,12 +418,15 @@ def main():
     k.add_argument("runs", nargs="+")
     k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
     k.add_argument("--tsv", help="output TSV (default stdout)")
-    k.add_argument("--caller", default="expansionhunter", choices=["expansionhunter", "longtr", "straglr", "strkit", "trgt"])
+    k.add_argument("--caller", default="expansionhunter",
+                   choices=["expansionhunter", "longtr", "straglr", "strkit", "trgt", *callers_short.EXES])
     k.add_argument("--expansionhunter", default="ExpansionHunter")
     k.add_argument("--longtr", default="LongTR")
     k.add_argument("--straglr", default="straglr.py")
     k.add_argument("--strkit", default="strkit")
     k.add_argument("--trgt", default="trgt")
+    for name, exe in callers_short.EXES.items():
+        k.add_argument(f"--{name}", default=exe)
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
     k.add_argument("--threads", type=int, default=4)
