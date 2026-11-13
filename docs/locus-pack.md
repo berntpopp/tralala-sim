@@ -94,7 +94,9 @@ weights, transitions, `end_states`) by maximum likelihood and prints it as JSON;
   a line is the repeat sequence in the units' orientation, tiled exactly into the pack's units.
   An unknown symbol, a sequence with no tiling or with two tilings is an error naming the line.
 - **Fit:** start and transition weights are normalised counts; `end_states` are the observed last
-  units. `--pseudocount X` adds `X` to every transition between observed units (not to `start`).
+  units. `--pseudocount X` adds `X` to every transition between observed units out of a unit
+  that has an observed successor (not to `start`); a unit only ever seen last (a 3' cap) keeps
+  no row, so it still only ends a chain.
   `--unique` drops repeated chains first. Every observed length must be reachable under the
   conditioned sampler, or the command fails.
 - **Output:** `--write-pack OUT.json` also writes the pack with that segment's chain replaced (in
