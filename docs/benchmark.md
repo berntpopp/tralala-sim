@@ -527,3 +527,9 @@ Caveats: HG002 is XY, the simulated sample XX, so flank depth at chrX loci diffe
 and the two ARX packs share a locus, so their simulated depths add up (2–3x). Genotypes differ (sweep alleles vs
 HG002), so `*_in_repeat`, the repeat/flank depth ratio and spanning-read metrics are not like-for-like.
 Outputs: `tralala-bench/realism/` (`hg002_illumina_vs_r58_{reseq,native}.tsv`).
+
+Targeted reference for the `cas9` library (PacBio PureTarget repeat expansion panel, public HG002 Revio 48-plex,
+20 targets, all reads aligned with minimap2 map-hifi; barcode bc2001 vs bc2002, floor bc2003): 19 % of mapped
+reads on target (± 5 kb), 99 % of target reads start and end within 50 bp of the per-target modal cut site,
+read length median 4.07 kb, 13 % of spanning HiFi reads off the modal repeat length (stutter plus error). All
+replicate distances sit at the replicate floor, so the tool's own noise is small at ~5,000 reads.
