@@ -593,8 +593,10 @@ pub(crate) fn tool_quantity(
     {
         return Ok((q, None));
     }
-    // ponytail: uses the declared mean read length, so reads clipped at haplotype ends (long
-    // reads on short amplicons) undershoot; upgrade: min(read_len, len) or a per-tool model.
+    // A read cannot be longer than its haplotype: long reads on a short amplicon are clipped to it,
+    // so converting with the declared mean alone overshoots the read count by mean/len.
+    // ponytail: reads that start near a haplotype end are clipped too (len a few times the read
+    // length still overshoots a little); upgrade: the expected clipped length under the length model.
     let not_accepted = format!("quantity {q:?} not accepted (accepts {:?})", def.quantity);
     let read_len = def
         .read_len_param
@@ -607,13 +609,13 @@ pub(crate) fn tool_quantity(
                  mean read length in bases"
             )
         })?;
-    let paired = def.outputs.as_ref().is_some_and(|o| o.reads.len() == 2);
-    let bases = read_len * if paired { 2 } else { 1 };
     if len == 0 {
         return Err(format!(
             "{not_accepted}; cannot convert for an empty haplotype"
         ));
     }
+    let paired = def.outputs.as_ref().is_some_and(|o| o.reads.len() == 2);
+    let bases = read_len.min(len as u64) * if paired { 2 } else { 1 };
     let passed = match q {
         Quantity::Reads(n) => Quantity::Coverage(n as f64 * bases as f64 / len as f64),
         Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
