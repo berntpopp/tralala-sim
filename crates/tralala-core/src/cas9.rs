@@ -6,6 +6,8 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::allele::{MapKind, MapRecord};
+use crate::capture::{Bed, parse_bed_raw};
 use crate::library::{largest_remainder, matches};
 use crate::rng::Stream;
 
@@ -59,16 +61,25 @@ pub struct Design {
     pub off_target_fraction: f64,
 }
 
-/// Config problems of a cas9 library (`guides`, `mode`/`length`, `off_target_fraction`).
+/// Config problems of a cas9 library (`guides`/`cuts`, `mode`/`length`, `off_target_fraction`).
 #[must_use]
-pub fn check(guides: &[String; 2], d: &Design) -> Vec<String> {
+pub fn check(guides: Option<&[String; 2]>, cuts: Option<&str>, d: &Design) -> Vec<String> {
     let mut p = Vec::new();
-    for g in guides {
-        if g.len() != GUIDE_LEN || !g.bytes().all(|b| b"ACGTacgt".contains(&b)) {
-            p.push(format!(
-                "guide {g:?}: need a {GUIDE_LEN}-nt protospacer of A/C/G/T (PAM not included)"
-            ));
+    match (guides, cuts) {
+        (Some(gs), None) => {
+            for g in gs {
+                if g.len() != GUIDE_LEN || !g.bytes().all(|b| b"ACGTacgt".contains(&b)) {
+                    p.push(format!(
+                        "guide {g:?}: need a {GUIDE_LEN}-nt protospacer of A/C/G/T (PAM not included)"
+                    ));
+                }
+            }
         }
+        (None, Some(path)) if path.trim().is_empty() => {
+            p.push("cuts: BED path must not be empty".into());
+        }
+        (None, Some(_)) => {}
+        _ => p.push("set exactly one of guides or cuts".into()),
     }
     match (d.mode, d.length) {
         (Cas9Mode::OneEnd, None) => p.push("mode one_end needs length = { mean, sd }".into()),
@@ -86,6 +97,105 @@ pub fn check(guides: &[String; 2], d: &Design) -> Vec<String> {
         p.push("off_target_fraction must be in [0, 1]".into());
     }
     p
+}
+
+/// Parse a `cuts` BED (`chrom start end [name]`, 0-based half-open) without merging intervals, so
+/// duplicate or overlapping target intervals over one locus stay visible and error in [`locus_cuts`].
+pub fn parse_cuts(text: &str) -> crate::Result<Bed> {
+    parse_bed_raw(text, "cuts")
+}
+
+/// The single `[start, end)` cut pair in `bed` overlapping `repeat` (`[start0, end)`) on `chrom`.
+pub fn locus_cuts(
+    bed: &Bed,
+    chrom: &str,
+    repeat: (u64, u64),
+    pack_id: &str,
+) -> crate::Result<(u64, u64)> {
+    let (r0, r1) = repeat;
+    let hits: Vec<(u64, u64)> = bed
+        .get(chrom)
+        .map(Vec::as_slice)
+        .unwrap_or_default()
+        .iter()
+        .copied()
+        .filter(|&(s, e)| {
+            if r0 < r1 {
+                s < r1 && e > r0
+            } else {
+                s <= r1 && e >= r0
+            }
+        })
+        .collect();
+    let [pair] = hits[..] else {
+        return Err(crate::Error::InvalidConfig(vec![format!(
+            "cuts: {} intervals overlap {pack_id} ({chrom}:{r0}-{r1}), need exactly 1",
+            hits.len()
+        )]));
+    };
+    Ok(pair)
+}
+
+/// Map a locus's reference `[lo, hi)` cut pair onto one haplotype through `map`. Both cuts must
+/// lie in flanking `MapKind::Flank` records outside `repeat`; cutting inside the repeat or past
+/// the assembled flanks is a hard error.
+pub fn map_cuts(
+    map: &[MapRecord],
+    (lo, hi): (u64, u64),
+    repeat: (u64, u64),
+    hap: &str,
+) -> crate::Result<[Cut; 2]> {
+    let (r0, r1) = repeat;
+    if lo >= r0 {
+        let what = if lo < r1 || r0 == r1 {
+            format!("left cut {lo} lies inside the repeat [{r0}, {r1}) on {hap}")
+        } else {
+            format!("cuts [{lo}, {hi}) do not span the repeat [{r0}, {r1}) on {hap}")
+        };
+        return Err(err("cuts", what));
+    }
+    if hi <= r1 {
+        let what = if hi > r0 {
+            format!("right cut {hi} lies inside the repeat [{r0}, {r1}) on {hap}")
+        } else {
+            format!("cuts [{lo}, {hi}) do not span the repeat [{r0}, {r1}) on {hap}")
+        };
+        return Err(err("cuts", what));
+    }
+    let left = map.iter().find_map(|r| match r.kind {
+        MapKind::Flank { ref_start0: rs } if rs <= lo && lo < rs + (r.hap_end - r.hap_start) => {
+            usize::try_from(r.hap_start + (lo - rs)).ok()
+        }
+        _ => None,
+    });
+    let right = map.iter().find_map(|r| match r.kind {
+        MapKind::Flank { ref_start0: rs } if rs < hi && hi <= rs + (r.hap_end - r.hap_start) => {
+            usize::try_from(r.hap_start + (hi - rs)).ok()
+        }
+        _ => None,
+    });
+    let left = left.ok_or_else(|| {
+        err(
+            "cuts",
+            format!("left cut {lo} lies outside {hap}'s 5' flank (increase flank_bp)"),
+        )
+    })?;
+    let right = right.ok_or_else(|| {
+        err(
+            "cuts",
+            format!("right cut {hi} lies outside {hap}'s 3' flank (increase flank_bp)"),
+        )
+    })?;
+    Ok([
+        Cut {
+            pos: left,
+            forward: true,
+        },
+        Cut {
+            pos: right,
+            forward: false,
+        },
+    ])
 }
 
 /// Locate `guide` on `seq`: exactly one protospacer followed by NGG on either strand
@@ -402,16 +512,109 @@ mod tests {
     fn config_checks() {
         let ok = [G1.to_string(), G2.to_string()];
         assert_eq!(
-            check(&ok, &d(Cas9Mode::BothEnds, None, 0.1)),
+            check(Some(&ok), None, &d(Cas9Mode::BothEnds, None, 0.1)),
             Vec::<String>::new()
+        );
+        assert_eq!(
+            check(None, Some("cuts.bed"), &d(Cas9Mode::BothEnds, None, 0.1)),
+            Vec::<String>::new()
+        );
+        assert_eq!(
+            check(None, None, &d(Cas9Mode::BothEnds, None, 0.0)).len(),
+            1
+        );
+        assert_eq!(
+            check(
+                Some(&ok),
+                Some("cuts.bed"),
+                &d(Cas9Mode::BothEnds, None, 0.0)
+            )
+            .len(),
+            1
+        );
+        assert_eq!(
+            check(None, Some(" "), &d(Cas9Mode::BothEnds, None, 0.0)).len(),
+            1
         );
         let bad = ["ACGT".to_string(), "NNNNNNNNNNNNNNNNNNNN".to_string()];
         let l = Some(MoleculeLength {
             mean: 0.0,
             sd: -1.0,
         });
-        assert_eq!(check(&bad, &d(Cas9Mode::OneEnd, l, 2.0)).len(), 4);
-        assert_eq!(check(&ok, &d(Cas9Mode::OneEnd, None, 0.0)).len(), 1);
-        assert_eq!(check(&ok, &d(Cas9Mode::BothEnds, l, 0.0)).len(), 1);
+        assert_eq!(
+            check(Some(&bad), None, &d(Cas9Mode::OneEnd, l, 2.0)).len(),
+            4
+        );
+        assert_eq!(
+            check(Some(&ok), None, &d(Cas9Mode::OneEnd, None, 0.0)).len(),
+            1
+        );
+        assert_eq!(
+            check(Some(&ok), None, &d(Cas9Mode::BothEnds, l, 0.0)).len(),
+            1
+        );
+    }
+
+    #[test]
+    fn cuts_bed_and_coordinate_map() {
+        let bed = parse_cuts("c1\t1020\t1220\ttarget1\nc1\t5000\t5200\n").expect("bed");
+        assert_eq!(
+            locus_cuts(&bed, "c1", (1100, 1150), "P").expect("hit"),
+            (1020, 1220)
+        );
+        assert!(locus_cuts(&bed, "c1", (3000, 3050), "P").is_err());
+        let dup = parse_cuts("c1\t1020\t1220\nc1\t1050\t1200\n").expect("dup");
+        assert!(locus_cuts(&dup, "c1", (1100, 1150), "P").is_err());
+
+        // Flank5 ref [1000, 1100) -> hap [0, 100); 300 bp repeat -> hap [100, 400);
+        // flank3 ref [1150, 1250) -> hap [400, 500).
+        let map = vec![
+            MapRecord {
+                hap_start: 0,
+                hap_end: 100,
+                kind: MapKind::Flank { ref_start0: 1000 },
+            },
+            MapRecord {
+                hap_start: 100,
+                hap_end: 400,
+                kind: MapKind::Unit {
+                    segment: "r".into(),
+                    index: 1,
+                    symbol: "A".into(),
+                    variant: None,
+                },
+            },
+            MapRecord {
+                hap_start: 400,
+                hap_end: 500,
+                kind: MapKind::Flank { ref_start0: 1150 },
+            },
+        ];
+        let mapped = map_cuts(&map, (1020, 1220), (1100, 1150), "h1").expect("map");
+        assert_eq!(
+            mapped,
+            [
+                Cut {
+                    pos: 20,
+                    forward: true
+                },
+                Cut {
+                    pos: 470,
+                    forward: false
+                }
+            ]
+        );
+        // Boundary edges of the flanks work; 1 bp inside repeat or past flank fails.
+        assert!(map_cuts(&map, (1000, 1250), (1100, 1150), "h1").is_ok());
+        for bad in [
+            (1100, 1220),
+            (1110, 1220),
+            (1020, 1150),
+            (1020, 1140),
+            (999, 1220),
+            (1020, 1251),
+        ] {
+            assert!(map_cuts(&map, bad, (1100, 1150), "h1").is_err(), "{bad:?}");
+        }
     }
 }

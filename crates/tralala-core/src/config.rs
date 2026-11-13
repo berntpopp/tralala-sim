@@ -221,7 +221,11 @@ pub enum Library {
     /// Cas9-targeted, no PCR (`crate::cas9`): `PureTarget` / No-Amp or nCATS molecules.
     Cas9 {
         /// Two 20-nt protospacers, each 5'->3' on either strand, NGG following on that strand.
-        guides: [String; 2],
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        guides: Option<[String; 2]>,
+        /// BED of per-locus cut coordinates (`chrom start end [name]`) in the sample build.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        cuts: Option<String>,
         mode: crate::cas9::Cas9Mode,
         /// Molecule length of `one_end` (from the cut into the target); not for `both_ends`.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -440,6 +444,7 @@ impl RunConfig {
             p.extend(l.adaptive().map(|a| a.check()).unwrap_or_default());
             if let Library::Cas9 {
                 guides,
+                cuts,
                 mode,
                 length,
                 off_target_fraction,
@@ -451,7 +456,7 @@ impl RunConfig {
                     length: *length,
                     off_target_fraction: *off_target_fraction,
                 };
-                p.extend(crate::cas9::check(guides, &d));
+                p.extend(crate::cas9::check(guides.as_ref(), cuts.as_deref(), &d));
             }
             p.into_iter().map(move |p| format!("library {i}: {p}"))
         };

@@ -71,11 +71,10 @@ impl Probes {
 /// Probe intervals per contig, sorted and merged (touching intervals join).
 pub type Bed = BTreeMap<String, Vec<(u64, u64)>>;
 
-/// Parse a BED: `chrom start end [...]`, tab-separated; blank, `#`, `track` and `browser` lines
-/// are skipped. Malformed lines and `start >= end` are errors naming the line.
-pub fn parse_bed(text: &str) -> crate::Result<Bed> {
+/// Parse a BED into sorted, unmerged intervals per contig; errors start with `{what}: line {n}:`.
+pub(crate) fn parse_bed_raw(text: &str, what: &str) -> crate::Result<Bed> {
     let err =
-        |n: usize, m: String| crate::Error::InvalidConfig(vec![format!("probes: line {n}: {m}")]);
+        |n: usize, m: String| crate::Error::InvalidConfig(vec![format!("{what}: line {n}: {m}")]);
     let mut bed = Bed::new();
     for (i, line) in text.lines().enumerate() {
         let n = i + 1;
@@ -107,6 +106,15 @@ pub fn parse_bed(text: &str) -> crate::Result<Bed> {
     }
     for v in bed.values_mut() {
         v.sort_unstable();
+    }
+    Ok(bed)
+}
+
+/// Parse a BED: `chrom start end [...]`, tab-separated; blank, `#`, `track` and `browser` lines
+/// are skipped. Malformed lines and `start >= end` are errors naming the line.
+pub fn parse_bed(text: &str) -> crate::Result<Bed> {
+    let mut bed = parse_bed_raw(text, "probes")?;
+    for v in bed.values_mut() {
         let mut merged: Vec<(u64, u64)> = Vec::with_capacity(v.len());
         for &(s, e) in v.iter() {
             match merged.last_mut() {
