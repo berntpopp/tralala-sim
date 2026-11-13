@@ -1,0 +1,108 @@
+{
+ "locus": "SCA2_ATXN2",
+ "haplotypes": 462,
+ "samples": 231,
+ "status": {
+  "ok": 461,
+  "unknown_units": 1
+ },
+ "bp_hist_not_ok": {
+  "unknown_units": {
+   "69": 1
+  }
+ },
+ "length_units_hist": {
+  "15": 1,
+  "19": 3,
+  "20": 2,
+  "22": 382,
+  "23": 62,
+  "24": 6,
+  "27": 1,
+  "29": 3,
+  "30": 1
+ },
+ "unit_counts": {
+  "CTG": 9448,
+  "TTG": 782
+ },
+ "start_counts": {
+  "CTG": 461
+ },
+ "end_counts": {
+  "CTG": 461
+ },
+ "transition_counts": {
+  "CTG": {
+   "CTG": 8205,
+   "TTG": 782
+  },
+  "TTG": {
+   "CTG": 782
+  }
+ },
+ "unknown_units": [],
+ "unknown_units_rare": {
+  "distinct": 1,
+  "haplotypes": 1
+ },
+ "interruptions_hist": {
+  "0": 4,
+  "1": 134,
+  "2": 321,
+  "3": 2
+ },
+ "structures": {
+  "CTG8 TTG CTG4 TTG CTG8": 276,
+  "CTG8 TTG CTG13": 103,
+  "CTG8 TTG CTG5 TTG CTG8": 42,
+  "CTG14 TTG CTG8": 8,
+  "CTG8 TTG CTG14": 7,
+  "CTG15 TTG CTG8": 3,
+  "CTG9 TTG CTG13": 3
+ },
+ "structures_rare": {
+  "distinct": 16,
+  "haplotypes": 19
+ },
+ "fits": {
+  "exact": {
+   "alleles": 461,
+   "stderr": "segment body: 461 alleles, 15-30 units, 2 states, log-likelihood -2656.338631",
+   "chain": {
+    "end_states": [
+     "CTG"
+    ],
+    "start": {
+     "CTG": 1.0
+    },
+    "transitions": {
+     "CTG": {
+      "CTG": 0.9129854233893402,
+      "TTG": 0.08701457661065984
+     },
+     "TTG": {
+      "CTG": 1.0
+     }
+    }
+   }
+  }
+ },
+ "pack_chain": {
+  "end_states": [
+   "CTG"
+  ],
+  "start": {
+   "CTG": 1.0
+  },
+  "transitions": {
+   "CTG": {
+    "CTG": 0.9344262295081968,
+    "TTG": 0.06557377049180328
+   },
+   "TTG": {
+    "CTG": 1.0
+   }
+  }
+ }
+}

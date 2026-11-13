@@ -27,3 +27,7 @@ python3 -I tools/pack_merge.py                 # write merged draft packs
 - STRipy data is used for cross-checks only, never bundled (it has no data licence).
 - Coordinates are 0-based half-open (BED).
 - `override` requires a `reason`, and the replaced STRchive value is kept in the merged pack.
+
+**HPRC structures.** `hprc_loci.py` + `hprc_r2.sbatch` decode pack repeat arrays from HPRC release 2
+assemblies on the cluster (chain liftover, remote `samtools faidx`, minimap2 flank placement) and write
+aggregate-only tables; see `07-decisions/hprc/README.md`.

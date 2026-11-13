@@ -1,0 +1,130 @@
+{
+ "locus": "SCA1_ATXN1",
+ "haplotypes": 462,
+ "samples": 231,
+ "status": {
+  "ok": 462
+ },
+ "bp_hist_not_ok": {},
+ "length_units_hist": {
+  "19": 2,
+  "20": 1,
+  "21": 1,
+  "22": 2,
+  "23": 2,
+  "24": 3,
+  "26": 54,
+  "27": 23,
+  "28": 74,
+  "29": 81,
+  "30": 117,
+  "31": 36,
+  "32": 37,
+  "33": 12,
+  "34": 10,
+  "35": 3,
+  "36": 4
+ },
+ "unit_counts": {
+  "ATG": 795,
+  "CTG": 12687
+ },
+ "start_counts": {
+  "CTG": 462
+ },
+ "end_counts": {
+  "CTG": 462
+ },
+ "transition_counts": {
+  "ATG": {
+   "CTG": 795
+  },
+  "CTG": {
+   "ATG": 795,
+   "CTG": 11430
+  }
+ },
+ "unknown_units": [],
+ "unknown_units_rare": {
+  "distinct": 0,
+  "haplotypes": 0
+ },
+ "interruptions_hist": {
+  "0": 7,
+  "1": 126,
+  "2": 318,
+  "3": 11
+ },
+ "structures": {
+  "CTG15 ATG CTG ATG CTG12": 80,
+  "CTG16 ATG CTG11": 66,
+  "CTG14 ATG CTG ATG CTG12": 53,
+  "CTG10 ATG CTG ATG CTG13": 30,
+  "CTG15 ATG CTG ATG CTG14": 27,
+  "CTG14 ATG CTG ATG CTG13": 22,
+  "CTG14 ATG CTG11": 21,
+  "CTG15 ATG CTG ATG CTG13": 17,
+  "CTG14 ATG CTG12": 12,
+  "CTG13 ATG CTG ATG CTG13": 9,
+  "CTG16 ATG CTG ATG CTG14": 9,
+  "CTG10 ATG CTG ATG CTG16": 7,
+  "CTG14 ATG CTG ATG CTG14": 6,
+  "CTG16 ATG CTG ATG CTG12": 6,
+  "CTG17 ATG CTG11": 6,
+  "CTG17 ATG CTG ATG CTG14": 5,
+  "CTG12 ATG CTG ATG CTG12": 4,
+  "CTG13 ATG CTG ATG CTG14": 4,
+  "CTG10 ATG CTG ATG CTG14": 3,
+  "CTG10 ATG CTG ATG CTG17": 3,
+  "CTG13 ATG CTG ATG CTG ATG CTG13": 3,
+  "CTG13 ATG CTG ATG CTG12": 3,
+  "CTG13 ATG CTG ATG CTG15": 3,
+  "CTG13 ATG CTG ATG CTG16": 3,
+  "CTG14 ATG CTG ATG CTG15": 3,
+  "CTG15 ATG CTG14": 3
+ },
+ "structures_rare": {
+  "distinct": 41,
+  "haplotypes": 54
+ },
+ "fits": {
+  "exact": {
+   "alleles": 462,
+   "stderr": "segment body: 462 alleles, 19-36 units, 2 states, log-likelihood -2941.223482",
+   "chain": {
+    "end_states": [
+     "CTG"
+    ],
+    "start": {
+     "CTG": 1.0
+    },
+    "transitions": {
+     "ATG": {
+      "CTG": 1.0
+     },
+     "CTG": {
+      "ATG": 0.06503067484662577,
+      "CTG": 0.9349693251533743
+     }
+    }
+   }
+  }
+ },
+ "pack_chain": {
+  "end_states": [
+   "CTG"
+  ],
+  "start": {
+   "CTG": 1.0
+  },
+  "transitions": {
+   "ATG": {
+    "CTG": 1.0
+   },
+   "CTG": {
+    "ATG": 0.0759493670886076,
+    "CTG": 0.9240506329113924
+   }
+  }
+ }
+}

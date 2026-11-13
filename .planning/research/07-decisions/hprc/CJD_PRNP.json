@@ -1,0 +1,106 @@
+{
+ "locus": "CJD_PRNP",
+ "haplotypes": 462,
+ "samples": 231,
+ "status": {
+  "fixed_mismatch": 41,
+  "ok": 421
+ },
+ "bp_hist_not_ok": {
+  "fixed_mismatch": {
+   "99": 41
+  }
+ },
+ "length_units_hist": {
+  "2": 4,
+  "3": 417
+ },
+ "unit_counts": {
+  "R2": 839,
+  "R3": 420
+ },
+ "start_counts": {
+  "R2": 421
+ },
+ "end_counts": {
+  "R2": 1,
+  "R3": 420
+ },
+ "transition_counts": {
+  "R2": {
+   "R2": 418,
+   "R3": 420
+  }
+ },
+ "unknown_units": [],
+ "unknown_units_rare": {
+  "distinct": 0,
+  "haplotypes": 0
+ },
+ "interruptions_hist": {
+  "0": 1,
+  "1": 420
+ },
+ "structures": {
+  "R22 R3": 417,
+  "R2 R3": 3
+ },
+ "structures_rare": {
+  "distinct": 1,
+  "haplotypes": 1
+ },
+ "fits": {
+  "exact": {
+   "alleles": 421,
+   "stderr": "segment body: 421 alleles, 2-3 units, 1 states, log-likelihood -580.854951",
+   "chain": {
+    "end_states": [
+     "R2",
+     "R3"
+    ],
+    "start": {
+     "R2": 1.0
+    },
+    "transitions": {
+     "R2": {
+      "R2": 0.4988066825775656,
+      "R3": 0.5011933174224343
+     }
+    }
+   }
+  },
+  "nearest": {
+   "alleles": 421,
+   "stderr": "segment body: 421 alleles, 2-3 units, 1 states, log-likelihood -580.854951",
+   "chain": {
+    "end_states": [
+     "R2",
+     "R3"
+    ],
+    "start": {
+     "R2": 1.0
+    },
+    "transitions": {
+     "R2": {
+      "R2": 0.4988066825775656,
+      "R3": 0.5011933174224343
+     }
+    }
+   }
+  }
+ },
+ "pack_chain": {
+  "end_states": [
+   "R3"
+  ],
+  "start": {
+   "R2": 1.0
+  },
+  "transitions": {
+   "R2": {
+    "R2": 0.4,
+    "R3": 0.6
+   }
+  }
+ }
+}

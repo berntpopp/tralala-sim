@@ -1,0 +1,132 @@
+{
+ "locus": "FXS_FMR1",
+ "haplotypes": 462,
+ "samples": 231,
+ "status": {
+  "absent": 116,
+  "ok": 346
+ },
+ "bp_hist_not_ok": {
+  "absent": {}
+ },
+ "length_units_hist": {
+  "16": 1,
+  "20": 10,
+  "22": 7,
+  "23": 9,
+  "24": 8,
+  "25": 5,
+  "26": 1,
+  "27": 1,
+  "28": 3,
+  "29": 122,
+  "30": 102,
+  "31": 28,
+  "32": 12,
+  "33": 4,
+  "34": 2,
+  "35": 5,
+  "36": 13,
+  "37": 4,
+  "39": 3,
+  "40": 1,
+  "41": 1,
+  "45": 1,
+  "52": 1,
+  "58": 1,
+  "59": 1
+ },
+ "unit_counts": {
+  "AGG": 609,
+  "CGG": 9675
+ },
+ "start_counts": {
+  "CGG": 346
+ },
+ "end_counts": {
+  "CGG": 346
+ },
+ "transition_counts": {
+  "AGG": {
+   "CGG": 609
+  },
+  "CGG": {
+   "AGG": 609,
+   "CGG": 8720
+  }
+ },
+ "unknown_units": [],
+ "unknown_units_rare": {
+  "distinct": 0,
+  "haplotypes": 0
+ },
+ "interruptions_hist": {
+  "0": 11,
+  "1": 74,
+  "2": 249,
+  "3": 11,
+  "4": 1
+ },
+ "structures": {
+  "CGG9 AGG CGG9 AGG CGG9": 106,
+  "CGG10 AGG CGG9 AGG CGG9": 88,
+  "CGG10 AGG CGG9 AGG CGG10": 12,
+  "CGG10 AGG CGG10 AGG CGG9": 11,
+  "CGG10 AGG CGG9": 9,
+  "CGG9 AGG CGG19": 7,
+  "CGG9 AGG CGG9 AGG CGG6 AGG CGG9": 7,
+  "CGG19 AGG CGG9": 6,
+  "CGG9 AGG CGG9 AGG CGG10": 5,
+  "CGG10 AGG CGG19": 4,
+  "CGG13 AGG CGG9": 4,
+  "CGG14 AGG CGG9": 4,
+  "CGG12 AGG CGG9": 3,
+  "CGG9 AGG CGG12": 3,
+  "CGG9 AGG CGG12 AGG CGG9": 3,
+  "CGG9 AGG CGG9 AGG CGG12": 3
+ },
+ "structures_rare": {
+  "distinct": 58,
+  "haplotypes": 71
+ },
+ "fits": {
+  "exact": {
+   "alleles": 346,
+   "stderr": "segment body: 346 alleles, 16-59 units, 2 states, log-likelihood -2250.675392",
+   "chain": {
+    "end_states": [
+     "CGG"
+    ],
+    "start": {
+     "CGG": 1.0
+    },
+    "transitions": {
+     "AGG": {
+      "CGG": 1.0
+     },
+     "CGG": {
+      "AGG": 0.06528030871476043,
+      "CGG": 0.9347196912852396
+     }
+    }
+   }
+  }
+ },
+ "pack_chain": {
+  "end_states": [
+   "CGG"
+  ],
+  "start": {
+   "CGG": 1.0
+  },
+  "transitions": {
+   "AGG": {
+    "CGG": 1.0
+   },
+   "CGG": {
+    "AGG": 0.06349206349206349,
+    "CGG": 0.9365079365079365
+   }
+  }
+ }
+}

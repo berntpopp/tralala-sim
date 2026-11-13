@@ -1,0 +1,94 @@
+{
+ "locus": "EPM1_CSTB",
+ "haplotypes": 462,
+ "samples": 231,
+ "status": {
+  "ok": 462
+ },
+ "bp_hist_not_ok": {},
+ "length_units_hist": {
+  "2": 212,
+  "3": 248,
+  "5": 1,
+  "47": 1
+ },
+ "unit_counts": {
+  "CGCGGGGCGGGG": 1220
+ },
+ "start_counts": {
+  "CGCGGGGCGGGG": 462
+ },
+ "end_counts": {
+  "CGCGGGGCGGGG": 462
+ },
+ "transition_counts": {
+  "CGCGGGGCGGGG": {
+   "CGCGGGGCGGGG": 758
+  }
+ },
+ "unknown_units": [],
+ "unknown_units_rare": {
+  "distinct": 0,
+  "haplotypes": 0
+ },
+ "interruptions_hist": {
+  "0": 462
+ },
+ "structures": {
+  "CGCGGGGCGGGG3": 248,
+  "CGCGGGGCGGGG2": 212
+ },
+ "structures_rare": {
+  "distinct": 2,
+  "haplotypes": 2
+ },
+ "fits": {
+  "exact": {
+   "alleles": 462,
+   "stderr": "segment body: 462 alleles, 2-47 units, 1 states, log-likelihood 0.000000",
+   "chain": {
+    "end_states": [
+     "CGCGGGGCGGGG"
+    ],
+    "start": {
+     "CGCGGGGCGGGG": 1.0
+    },
+    "transitions": {
+     "CGCGGGGCGGGG": {
+      "CGCGGGGCGGGG": 1.0
+     }
+    }
+   }
+  },
+  "nearest": {
+   "alleles": 462,
+   "stderr": "segment body: 462 alleles, 2-47 units, 1 states, log-likelihood 0.000000",
+   "chain": {
+    "end_states": [
+     "CGCGGGGCGGGG"
+    ],
+    "start": {
+     "CGCGGGGCGGGG": 1.0
+    },
+    "transitions": {
+     "CGCGGGGCGGGG": {
+      "CGCGGGGCGGGG": 1.0
+     }
+    }
+   }
+  }
+ },
+ "pack_chain": {
+  "end_states": [
+   "CGCGGGGCGGGG"
+  ],
+  "start": {
+   "CGCGGGGCGGGG": 1.0
+  },
+  "transitions": {
+   "CGCGGGGCGGGG": {
+    "CGCGGGGCGGGG": 1.0
+   }
+  }
+ }
+}
