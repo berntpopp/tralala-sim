@@ -285,20 +285,24 @@ gc       = "pcr"                       # optional
 kind     = "wgs"
 coverage = 30.0
 adapters = ["pbsim3_ont"]
-adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }
+adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 }, enrichment = 4.0 }
 ```
 
-ONT adaptive sampling (read-until). A read whose origin `[hap_start, hap_end)` does not overlap
+ONT adaptive sampling (read-until). When `enrichment` > 1 (optional, default `1.0`, must be ≥ 1),
+haplotypes are simulated at `coverage × enrichment` and off-target reads are kept with probability
+`1 / enrichment` before ejection, so on-target windows receive `coverage × enrichment` while
+off-target pore initiations remain at `coverage` (omitting `enrichment` or setting `1.0` leaves the
+fingerprint and reads unchanged). A kept read whose origin `[hap_start, hap_end)` does not overlap
 the locus interval of its haplotype (between the flanks) ± `buffer_bp` is ejected: it keeps only
 its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal, rounded, at
-least 1; stream `adaptive/{lib}/{adapter}/{hap}`, one draw per off-target read), and its origin
+least 1; stream `adaptive/{lib}/{adapter}/{hap}`), and its origin
 is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
 have `molecule` = `adaptive_reject`; on-target reads, off-target reads no longer than `k` and
 reads without an origin are kept whole. Paralog background reads are always off-target. Needs
 read origins (an adapter with `origin.kind = "haplotype_only"` is an error) and single-end reads
 (paired output is an error). Runs after capture/GC thinning.
 
-- Limits (`ponytail`): no enrichment factor or decay (ejection does not add on-target yield), and
+- Limits (`ponytail`): constant `enrichment` multiplier without time-dependent pore decay, and
   the read is cut by bases while its origin is cut by bp, ignoring simulated indels.
 
 ## Molecule artefacts (`amplicon` libraries)

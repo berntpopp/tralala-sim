@@ -269,50 +269,69 @@ impl Thinning<'_> {
     }
 }
 
-/// `adaptive = { buffer_bp, reject_len = { mean, sd } }` on a `wgs` library: ONT adaptive
-/// sampling (read-until). A read whose origin misses the locus interval ± `buffer_bp` of its
-/// haplotype is ejected after a drawn number of bases, counted from its start in sequencing
-/// direction; on-target reads are kept whole.
+const fn one_f64() -> f64 {
+    1.0
+}
+
+#[expect(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "serde skip_serializing_if signature"
+)]
+fn is_one(v: &f64) -> bool {
+    (*v - 1.0).abs() == 0.0
+}
+
+/// `adaptive = { buffer_bp, reject_len = { mean, sd }, enrichment = 1.0 }` on a `wgs` library:
+/// ONT adaptive sampling (read-until). Haplotypes are simulated at `coverage * enrichment`; an
+/// off-target read (missing `target` ± `buffer_bp`) is kept with probability `1 / enrichment`
+/// and then ejected after a drawn number of bases, while on-target reads are kept whole.
 ///
-/// ponytail: no enrichment factor or decay (pores freed by ejection are not re-filled with more
-/// on-target reads); the read is cut by bases and its origin by bp alike, ignoring indels;
-/// upgrade: an `enrichment` key oversimulating on-target coverage.
+/// ponytail: no time-dependent pore decay; the read is cut by bases and its origin by bp alike,
+/// ignoring indels; upgrade: model pore-occupancy decay over run time.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Adaptive {
     pub buffer_bp: u64,
     pub reject_len: MoleculeLength,
+    #[serde(default = "one_f64", skip_serializing_if = "is_one")]
+    pub enrichment: f64,
 }
 
 impl Adaptive {
-    /// Config problems: `reject_len` mean >= 1 and sd >= 0.
+    /// Config problems: `reject_len` mean >= 1 and sd >= 0; `enrichment` finite and >= 1.
     #[must_use]
     pub fn check(&self) -> Vec<String> {
+        let mut p = Vec::new();
         let l = self.reject_len;
-        if l.mean.is_finite() && l.mean >= 1.0 && l.sd.is_finite() && l.sd >= 0.0 {
-            Vec::new()
-        } else {
-            vec!["adaptive.reject_len: mean must be >= 1 and sd >= 0".into()]
+        if !(l.mean.is_finite() && l.mean >= 1.0 && l.sd.is_finite() && l.sd >= 0.0) {
+            p.push("adaptive.reject_len: mean must be >= 1 and sd >= 0".into());
         }
+        if !(self.enrichment.is_finite() && self.enrichment >= 1.0) {
+            p.push("adaptive.enrichment: must be finite and >= 1".into());
+        }
+        p
     }
 
     /// Bases kept of a read of `read_len` bases with origin `span` on a haplotype whose locus
-    /// interval is `target` (`None` for a background haplotype, always off-target). Reads
-    /// without an origin and on-target reads are kept whole with no draw; an off-target read
-    /// draws its rejection length (at least 1) from `rng`.
+    /// interval is `target` (`None` for a background haplotype, always off-target), or `None`
+    /// when thinned out by `1 / enrichment`. Reads without an origin and on-target reads are kept
+    /// whole with no draw; when `enrichment == 1`, no thinning draw is taken.
     pub fn keep_len(
         &self,
         target: Option<(u64, u64)>,
         span: Option<(u64, u64)>,
         read_len: usize,
         rng: &mut Stream,
-    ) -> usize {
+    ) -> Option<usize> {
         let Some((s, e)) = span else {
-            return read_len;
+            return Some(read_len);
         };
         let b = self.buffer_bp;
         if target.is_some_and(|(t0, t1)| s < t1.saturating_add(b) && e > t0.saturating_sub(b)) {
-            return read_len;
+            return Some(read_len);
+        }
+        if self.enrichment > 1.0 && rng.unit_f64() * self.enrichment >= 1.0 {
+            return None;
         }
         #[expect(
             clippy::cast_possible_truncation,
@@ -324,7 +343,7 @@ impl Adaptive {
             .normal(self.reject_len.mean, self.reject_len.sd)
             .round()
             .clamp(1.0, read_len.max(1) as f64) as usize;
-        k
+        Some(k)
     }
 }
 
@@ -467,21 +486,43 @@ mod tests {
                 mean: 400.0,
                 sd: 0.0,
             },
+            enrichment: 1.0,
         };
         let mut rng = Stream::new(1, "adaptive");
         let t = Some((1000, 2000));
-        assert_eq!(a.keep_len(t, Some((2049, 9000)), 8000, &mut rng), 8000);
-        assert_eq!(a.keep_len(t, Some((0, 951)), 951, &mut rng), 951);
-        assert_eq!(a.keep_len(t, Some((2050, 9000)), 7000, &mut rng), 400);
-        assert_eq!(a.keep_len(t, Some((0, 950)), 300, &mut rng), 300);
-        assert_eq!(a.keep_len(None, Some((1500, 1600)), 900, &mut rng), 400);
-        assert_eq!(a.keep_len(t, None, 900, &mut rng), 900);
+        assert_eq!(
+            a.keep_len(t, Some((2049, 9000)), 8000, &mut rng),
+            Some(8000)
+        );
+        assert_eq!(a.keep_len(t, Some((0, 951)), 951, &mut rng), Some(951));
+        assert_eq!(a.keep_len(t, Some((2050, 9000)), 7000, &mut rng), Some(400));
+        assert_eq!(a.keep_len(t, Some((0, 950)), 300, &mut rng), Some(300));
+        assert_eq!(
+            a.keep_len(None, Some((1500, 1600)), 900, &mut rng),
+            Some(400)
+        );
+        assert_eq!(a.keep_len(t, None, 900, &mut rng), Some(900));
         assert_eq!(a.check(), Vec::<String>::new());
+
+        let enr = Adaptive {
+            enrichment: 4.0,
+            ..a
+        };
+        let kept_off = (0..2000)
+            .filter(|_| enr.keep_len(t, Some((2050, 9000)), 7000, &mut rng) == Some(400))
+            .count();
+        assert!((420..580).contains(&kept_off), "{kept_off}");
+        assert_eq!(
+            enr.keep_len(t, Some((1200, 1800)), 600, &mut rng),
+            Some(600)
+        );
+
         let bad = Adaptive {
             buffer_bp: 0,
             reject_len: MoleculeLength { mean: 0.0, sd: 1.0 },
+            enrichment: 0.5,
         };
-        assert_eq!(bad.check().len(), 1);
+        assert_eq!(bad.check().len(), 2);
     }
 
     #[test]

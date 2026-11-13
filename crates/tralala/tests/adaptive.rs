@@ -154,4 +154,41 @@ fn adaptive_errors() {
     let bad = "adaptive = { buffer_bp = 0, reject_len = { mean = 0, sd = 0 } }\n";
     let e = err("len", "native_se", bad);
     assert!(e.contains("adaptive.reject_len"), "{e}");
+    let bad_enr =
+        "adaptive = { buffer_bp = 0, reject_len = { mean = 50, sd = 0 }, enrichment = 0.5 }\n";
+    let e = err("enr", "native_se", bad_enr);
+    assert!(e.contains("adaptive.enrichment"), "{e}");
+}
+
+#[test]
+fn adaptive_enrichment_boosts_on_target_and_keeps_off_target_baseline() {
+    let base = ok("enr1", ADAPTIVE, 1);
+    let enr_cfg =
+        "adaptive = { buffer_bp = 20, reject_len = { mean = 50, sd = 0 }, enrichment = 4.0 }\n";
+    let (enr1, enr4) = (ok("enr4-t1", enr_cfg, 1), ok("enr4-t4", enr_cfg, 4));
+    assert_eq!(
+        fs::read(enr1.join("reads/L0.native_se.R1.fastq")).unwrap(),
+        fs::read(enr4.join("reads/L0.native_se.R1.fastq")).unwrap(),
+    );
+    let count_classes = |out: &Path| -> (usize, usize) {
+        let tsv = fs::read_to_string(out.join("reads/L0.native_se.manifest.tsv")).unwrap();
+        let (mut on_clean, mut rejected) = (0, 0);
+        for l in tsv.lines().skip(1) {
+            let r: Vec<&str> = l.split('\t').collect();
+            if r[10] == "adaptive_reject" {
+                rejected += 1;
+            } else {
+                on_clean += 1;
+            }
+        }
+        (on_clean, rejected)
+    };
+    let (on1, rej1) = count_classes(&base);
+    let (on4, rej4) = count_classes(&enr1);
+    // On-target reads scale ~4x, while rejected off-target reads stay near the 1x baseline.
+    assert!(on4 > on1 * 3 && on4 < on1 * 5, "on1={on1}, on4={on4}");
+    assert!(
+        rej4 * 2 > rej1 && rej4 < rej1 * 2,
+        "rej1={rej1}, rej4={rej4}"
+    );
 }
