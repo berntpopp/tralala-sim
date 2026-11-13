@@ -174,7 +174,7 @@
       "--genome",
       "/w/hap1/hap1.fa",
       "--depth",
-      "600",
+      "668",
       "--pass-num",
       "20",
       "--length-mean",
