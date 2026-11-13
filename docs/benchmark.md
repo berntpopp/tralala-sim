@@ -31,6 +31,40 @@ python3 -I tools/bench.py call d/out --reference hg38.fa --tsv d/calls.tsv
 python3 -I tools/bench.py summary --by stratum */calls.tsv   # or --by locus (default)
 ```
 
+### Spike-in into a real background (`call --background`)
+
+```sh
+python3 -I tools/bench.py config ... --reads short-reseq --coverage 30 --out d/run.toml   # coverage = BG depth
+python3 -I tools/bench.py call d/out --reference hg38.fa --background HG002.30x.bam --tsv d/calls.spike.tsv
+```
+
+The method of ExpansionHunter Denovo (Dolzhenko et al. 2020, Methods): simulate around the repeat,
+drop the real reads there, merge. `tools/spike.py` takes as windows each truth locus's simulated
+span (`truth.json` flank records, i.e. locus ± `flank_bp`) and each paralog interval
+(`provenance.json`), removes every background read overlapping a window *by name* (both mates and
+supplementary pieces, no orphans), adds the simulated BAM whole, gives every read one read group
+(`ID:spike`, `SM` = the `truth.vcf` sample) and writes `bench/<bam>.spike.bam` (sorted, indexed);
+plain `call` outputs are kept. The background can be BAM or CRAM (`--reference` decodes it).
+Contigs present in both headers must have equal lengths and every window contig must be in both,
+otherwise the run stops; extra contigs are fine (an hs38DH background with alts, HLA and decoys
+against a no-alt simulation). If the background depth in 5 kb next to a window differs by more than
+20 % from the simulated flank depth, a warning names the coverage to pass to `config --coverage`.
+
+Only the background within 10 kb of each window is copied (with mates elsewhere, `samtools view
+-P`), not the whole 40 GB genome. That is equivalent for ExpansionHunter 5 in its default seeking
+mode: it reads the catalogue region ± `--region-extension-length` (1000 bp) and the catalogue's
+`OfftargetRegions` (used only by `RareRepeat` entries), plus mates. tralala's catalogues hold `Repeat`
+entries without off-target regions, so EH sees the same reads as on a full merge; a catalogue with
+`OfftargetRegions` is a hard error. It stops being equivalent for streaming mode, genome-wide tools
+(ExpansionHunter Denovo, which collects IRRs anywhere) or a region extension beyond 10 kb; those
+need the full merge (the ponytail in `spike.py`).
+
+A consequence: with `flank_bp` (2000) larger than EH's extension plus a read, every read EH looks at
+comes from the simulation, so EH calls cannot change. Real reads only reach EH when the flank is
+shorter than ~1.2 kb or a caller looks further. The real-background effects that remain are reads
+from elsewhere mis-mapped into the window, which the method removes along with the window's own
+reads (an EHdn-style limit), and a coverage step at the window edges.
+
 `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem" }`). It needs
 `--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
 `<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
@@ -411,3 +445,31 @@ only), changed nothing for EH, which does not phase. Outputs: `tralala-bench/r58
   for FMR1 in real PCR WGS. Use ReSeq2 (`--reads short-reseq`) for short-read benchmarks.
 - Not modelled yet: genome-wide background reads (#60) and PCR/PCR-free stutter presets (#61); the
   sim-vs-real twin comparison (#59) will say how much of the real gap remains.
+
+## Spike-in smoke into HG002 (2026-11-13, issue #60)
+
+`call --background` on the seed-1 ReSeq2 runs of three packs (`r58-reseq`, 30x, `flank_bp` 2000),
+background HG002 NovaSeq PCR-free 30x (Google DeepVariant case study, bwa 0.7.17 on hs38DH, 3,366
+contigs; md5 checked). ExpansionHunter 5.0.0, samtools 1.23. Outputs: `tralala-bench/spike60/`.
+Spiking took 7–9 s per pack of 6–8 BAMs (MaxRSS 32 MB); per window 566–1,251 background records
+were removed and 761–1,021 simulated ones added.
+
+| Pack | Genotypes | Plain = spiked (REPCN, REPCI) | `--region-extension-length 3000`: REPCN plain = spiked |
+|---|---|---|---|
+| SCA7_ATXN7 | 8 | 8/8 | 8/8 (REPCI narrower by 2 units at 12/74) |
+| FXS_FMR1 | 8 | 8/8 | 8/8 (REPCI narrower by 1–4 units for alleles ≥ 45) |
+| FTDALS1_C9orf72 | 6 | 6/6 | 6/6 (REPCI narrower by 2–4 units at 6/31, 2/62) |
+
+- With the default extension every EH output is identical, as the read-selection argument above
+  predicts. With a 3 kb extension EH reaches past the 2 kb window: its `LC` (locus coverage) goes
+  from about 20x (plain: no reads outside the window) to 28–32x (spiked), and the CIs of long alleles
+  narrow slightly; no repeat count changes.
+- Coverage warnings: FXS_FMR1 on chrX, HG002 is XY (14.6x background) while the bench sample is XX at
+  30x; SCA7 sweep-0000 had a 40.6x simulated flank against 29.8x. Simulate X loci at the background's
+  X depth (or an XY sample) for a matched spike-in.
+- Orphans: 3–9 background names per spiked BAM keep one primary mate, all far from the loci (a
+  supplementary piece in the padded region pulls its primary's mate in, but not the other primary).
+  EH never looks there.
+
+Spike-in is therefore a no-op for EH at the bench defaults; it matters for callers or settings that read
+outside the simulated window, and is the base for the genome-wide variant (streaming EH, EHdn).
