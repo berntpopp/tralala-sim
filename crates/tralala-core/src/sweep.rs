@@ -5,6 +5,8 @@
 //! `run.out_dir = {out_dir}/sweep-{i:04}`. Each child goes back through the config parser, so a
 //! swept value of the wrong type or an unknown key is an error.
 
+use std::collections::BTreeMap;
+
 use serde_json::Value;
 
 use crate::config::RunConfig;
@@ -14,7 +16,8 @@ fn err(msg: impl std::fmt::Display) -> crate::Error {
     crate::Error::InvalidConfig(vec![format!("sweep: {msg}")])
 }
 
-/// Most child runs one `[sweep]` may expand to.
+/// Most child runs one `[sweep]` may expand to (the product is also overflow-checked: 64
+/// two-value axes would wrap to 0, which reads as "no sweep").
 pub const MAX_SWEEP: usize = 10_000;
 
 /// One child run: its index, the swept `(path, value)` pairs, and its config (no `[sweep]`).
@@ -53,6 +56,22 @@ fn set(root: &mut Value, path: &str, value: Value) -> crate::Result<()> {
     Ok(())
 }
 
+/// The swept `(path, value)` pairs of child `index`: mixed radix, last key fastest.
+fn point(sweep: &BTreeMap<String, Vec<Value>>, index: usize) -> Vec<(String, Value)> {
+    let mut rest = index;
+    let mut point: Vec<(String, Value)> = sweep
+        .iter()
+        .rev()
+        .map(|(k, vals)| {
+            let v = vals[rest % vals.len()].clone();
+            rest /= vals.len();
+            (k.clone(), v)
+        })
+        .collect();
+    point.reverse();
+    point
+}
+
 /// The child runs of `cfg`; empty when it has no `[sweep]`.
 pub fn expand(cfg: &RunConfig) -> crate::Result<Vec<Child>> {
     if cfg.sweep.is_empty() {
@@ -66,7 +85,6 @@ pub fn expand(cfg: &RunConfig) -> crate::Result<Vec<Child>> {
             return Err(err(format!("{k} cannot be swept")));
         }
     }
-    // Checked: a wrapped product (64 two-value axes -> 0) would look like "no sweep".
     let total = cfg
         .sweep
         .values()
@@ -79,19 +97,7 @@ pub fn expand(cfg: &RunConfig) -> crate::Result<Vec<Child>> {
     }
     (0..total)
         .map(|index| {
-            // Mixed radix, last key fastest.
-            let mut rest = index;
-            let mut point: Vec<(String, Value)> = cfg
-                .sweep
-                .iter()
-                .rev()
-                .map(|(k, vals)| {
-                    let v = vals[rest % vals.len()].clone();
-                    rest /= vals.len();
-                    (k.clone(), v)
-                })
-                .collect();
-            point.reverse();
+            let point = point(&cfg.sweep, index);
             let mut v = base.clone();
             set(
                 &mut v,
@@ -108,6 +114,9 @@ pub fn expand(cfg: &RunConfig) -> crate::Result<Vec<Child>> {
             }
             let config: RunConfig =
                 serde_json::from_value(v).map_err(|e| err(format!("child {index}: {e}")))?;
+            if let Some(p) = config.problems().first() {
+                return Err(err(format!("child {index}: {p}")));
+            }
             Ok(Child {
                 index,
                 point,
@@ -187,6 +196,7 @@ pack = "p"
             "\"locus.0.flank_bp\" = [\"long\"]",
             "\"locus.0.nope\" = [1]",
             "\"run.seed.x\" = [1]",
+            "\"run.threads\" = [0]",
         ] {
             assert!(expand(&cfg(bad)).is_err(), "{bad}");
         }
@@ -194,7 +204,10 @@ pack = "p"
 
     #[test]
     fn huge_sweeps_fail_instead_of_wrapping() {
-        let axes: String = (0..64).map(|i| format!("\"x.k{i}\" = [1, 2]\n")).collect();
+        let axes = (0..64)
+            .map(|i| format!("\"x.k{i}\" = [1, 2]"))
+            .collect::<Vec<_>>()
+            .join("\n");
         let e = expand(&cfg(&axes)).expect_err("2^64 runs");
         assert!(e.to_string().contains("more than"), "{e}");
     }

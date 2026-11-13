@@ -407,6 +407,21 @@ pub struct PcrParams {
     pub cycles: u32,
 }
 
+impl PcrParams {
+    /// Problems: `e_max` in [0, 1] and `alpha` >= 0, both finite (else `E(L)` is NaN or grows).
+    #[must_use]
+    pub fn check(&self) -> Vec<String> {
+        let ok = (0.0..=1.0).contains(&self.e_max) && self.alpha.is_finite() && self.alpha >= 0.0;
+        if ok {
+            Vec::new()
+        } else {
+            vec![format!(
+                "pcr: need e_max in [0, 1] and finite alpha >= 0, got {self:?}"
+            )]
+        }
+    }
+}
+
 /// Optional locus plugin; the core never reads `params`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
