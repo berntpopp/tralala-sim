@@ -52,12 +52,12 @@ is `dupC`), each:
 |---|---|
 | `pcr` | `forward_primer`, `reverse_primer` (IUPAC; the reverse primer is searched as written unless `reverse_needs_rc`), `size_range {min, max}`, `max_products` |
 | `digest` | `recognition_site` (IUPAC, both strands); `enzyme` and `expected_survivors` are labels |
-| `snapshot` | `primers`, `primary_primer` (the one extended), `fluorophore_map` (base → `{color, dye}`) |
+| `snapshot` | `primers` (IUPAC), `primary_primer` (the one extended), `fluorophore_map` (base → `{color, dye}`) |
 | `validation` | `mutant_pattern`, `normal_pattern` (classify products), `expected_mutant_fluorescence` (the color that means detected) |
 
 Every forward site before every reverse site gives a product when its length (forward start to
 reverse end) is in the size range. A product with a recognition site is digested; a survivor gets
-single-base extension: the first exact match of the primary primer and the base after it.
+single-base extension: the first (IUPAC) match of the primary primer and the base after it.
 `detected` = some survivor's extension gives the expected color. Per haplotype and assay:
 `forward_sites`, `reverse_sites`, `non_specific`, `products_total`, `truncated`, `survivors`,
 `digested`, `detected`, and `products` (`hap_start`, `hap_end`, `length`, `kind`
