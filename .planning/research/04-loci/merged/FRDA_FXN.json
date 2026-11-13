@@ -2958,6 +2958,39 @@
    },
    "value": 5
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1281",
+     "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    }
+   ],
+   "value": {
+    "intermediate": [
+     34,
+     43
+    ],
+    "normal": [
+     5,
+     33
+    ],
+    "pathogenic": [
+     66,
+     1700
+    ],
+    "reduced_penetrance": [
+     44,
+     65
+    ]
+   }
+  },
   "intermediate_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -3006,15 +3039,32 @@
    "value": 1700
   },
   "pathogenic_min": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRDA_FXN"
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1281",
+     "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    }
+   ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/FRDA_FXN"
+    },
+    "value": 56
    },
-   "value": 56
+   "value": 66
   },
   "weights": {
    "provenance": [

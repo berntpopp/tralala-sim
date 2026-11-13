@@ -418,9 +418,56 @@
     {
       "path": "length_model.pathogenic_min",
       "action": "override",
-      "value": 5,
-      "reason": "GeneReviews is the authority for bands: 5-16 octarepeats; Brennecke 2021 (>= 8) kept in provenance only (earlier curation: Brennecke 2021 is the most recent population-calibrated evidence (>=4 extra); STRchive 5-16 kept as alt threshold)",
+      "value": 9,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
       "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1229",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1229/bookXML",
+          "note": "Normal PRNP alleles have one nonapeptide followed by four octapeptide tandem repeat sequences, each of which comprises the following amino acids: Pro-(His/Gln)-Gly-Gly-Gly-(-/Trp)-Gly-Gln."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:11468331",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11468331&rettype=abstract&retmode=text",
+          "note": "Conversely, deletions of a single octapeptide repeat are found as normal polymorphisms in many populations and do not predispose individuals to prion disease. The authors report a two-octapeptide repeat deletion in an elderly woman with a rapidly progressive dementia consistent with Creutzfeldt-Jako"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9579322",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9579322&retmode=xml",
+          "note": "1- and 2-octapeptide repeat deletions (OPRD) have also been described in the literature. 1-OPRD is considered a benign polymorphism, whereas 2-OPRD is considered a pathogenic variant. Because no reported cases of 2-OPRD had a family history of prion disease and only five cases have been detected thr"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8473248",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8473248/fullTextXML",
+          "note": "While OPRI mutations comprised of four or more repeats are clearly pathogenic in that the majority of mutation carriers develop prion disease in their lifetimes, the pathogenicity of smaller repeats has thus far remained unclear [2]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:21616973",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21616973&rettype=abstract&retmode=text",
+          "note": "Here we report our investigation of patients from the UK with four extra octapeptide repeats, which suggest that the risk of clinical disease is increased by a combination of the mutation and a susceptibility haplotype on the wild-type chromosome."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:37689591",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37689591&rettype=abstract&retmode=text",
+          "note": "This study describes a family with two new cases with a 4-OPRI mutation and two asymptomatic mutation carriers."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17709704",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17709704&rettype=abstract&retmode=text",
+          "note": "We report clinical and pathologic data from three families with different 5-octapeptide repeat insertion (5-OPRI) mutations of the prion protein gene (PRNP), extending the reported phenotypic range of this mutation."
+        },
         {
           "source": "PubMed",
           "id": "PMID:34578375"
@@ -864,6 +911,77 @@
           "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
           "retrieved": "2026-11-12",
           "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "contraction_pathogenic": [
+          2,
+          2
+        ],
+        "normal": [
+          3,
+          4
+        ],
+        "reduced_penetrance": [
+          8,
+          8
+        ],
+        "pathogenic": [
+          9,
+          16
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1229",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1229/bookXML",
+          "note": "Normal PRNP alleles have one nonapeptide followed by four octapeptide tandem repeat sequences, each of which comprises the following amino acids: Pro-(His/Gln)-Gly-Gly-Gly-(-/Trp)-Gly-Gln."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:11468331",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11468331&rettype=abstract&retmode=text",
+          "note": "Conversely, deletions of a single octapeptide repeat are found as normal polymorphisms in many populations and do not predispose individuals to prion disease. The authors report a two-octapeptide repeat deletion in an elderly woman with a rapidly progressive dementia consistent with Creutzfeldt-Jako"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9579322",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9579322&retmode=xml",
+          "note": "1- and 2-octapeptide repeat deletions (OPRD) have also been described in the literature. 1-OPRD is considered a benign polymorphism, whereas 2-OPRD is considered a pathogenic variant. Because no reported cases of 2-OPRD had a family history of prion disease and only five cases have been detected thr"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8473248",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8473248/fullTextXML",
+          "note": "While OPRI mutations comprised of four or more repeats are clearly pathogenic in that the majority of mutation carriers develop prion disease in their lifetimes, the pathogenicity of smaller repeats has thus far remained unclear [2]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:21616973",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21616973&rettype=abstract&retmode=text",
+          "note": "Here we report our investigation of patients from the UK with four extra octapeptide repeats, which suggest that the risk of clinical disease is increased by a combination of the mutation and a susceptibility haplotype on the wild-type chromosome."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:37689591",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37689591&rettype=abstract&retmode=text",
+          "note": "This study describes a family with two new cases with a 4-OPRI mutation and two asymptomatic mutation carriers."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17709704",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17709704&rettype=abstract&retmode=text",
+          "note": "We report clinical and pathologic data from three families with different 5-octapeptide repeat insertion (5-OPRI) mutations of the prion protein gene (PRNP), extending the reported phenotypic range of this mutation."
         }
       ]
     }

@@ -937,6 +937,37 @@
    },
    "value": 8
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1423",
+     "note": "Tract III. p.Ala116[8], p.Ala116[12], or p.Ala116[18] residues",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1423/bookXML"
+    },
+    {
+     "id": "PMID:12073020",
+     "note": "Genetic analysis revealed that the condition is caused by an 18-bp in-frame duplication within a cryptic trinucleotide repeat sequence encoding an 18-residue polyalanine tract in the homeoboxgene ( HOX) A13. This mutation expands the stretch with six extra alanine residues.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12073020&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     8,
+     18
+    ],
+    "pathogenic": [
+     24,
+     32
+    ]
+   }
+  },
   "kind": {
    "provenance": [
     {
@@ -963,22 +994,43 @@
    "value": 32
   },
   "pathogenic_min": {
-   "confirmed_by": [
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1423",
+     "note": "Tract III. p.Ala116[8], p.Ala116[12], or p.Ala116[18] residues",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1423/bookXML"
+    },
+    {
+     "id": "PMID:12073020",
+     "note": "Genetic analysis revealed that the condition is caused by an 18-bp in-frame duplication within a cryptic trinucleotide repeat sequence encoding an 18-residue polyalanine tract in the homeoboxgene ( HOX) A13. This mutation expands the stretch with six extra alanine residues.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12073020&rettype=abstract&retmode=text"
+    },
     {
      "note": "cross-check only",
      "source": "STRipy",
      "url": "https://api.stripy.org/locus/HOXA13_3"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/HFG_HOXA13-III"
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/HFG_HOXA13-III"
+    },
+    "value": 22
    },
-   "value": 22
+   "value": 24
   },
   "weights": {
    "provenance": [

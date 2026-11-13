@@ -7,12 +7,12 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | ADTKD_MUC1 | MUC1 | GGCTNNGGGNGCGGTGGAGCCCGGGGCNGGNCTGNTNTCCGGGGCCGAGGTGACANCNTG | vntr | AD | None | chr1:155188486-155192239 | None/None/45 | [MUC1.md](MUC1.md) |
 | aFTLD-U_GOLGA8A | GOLGA8A | TTTC | motif_replacement |  | 190 | chr15:34419425-34419451 | 6/6/6 | [aFTLD-U_GOLGA8A.md](aFTLD-U_GOLGA8A.md) |
 | ALS_NIPA1 | NIPA1 | CGG | interrupted_str | AD | 11 | chr15:22786677-22786701 | 8/8/8 | [ALS_NIPA1.md](ALS_NIPA1.md) |
-| BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 15 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
+| BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 24 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
 | CANVAS_RFC1 | RFC1 | AAAAG | motif_replacement | AR | 250 | chr4:39348424-39348479 | 11/11/11 | [RFC1.md](RFC1.md) |
 | CCD_RUNX2 | RUNX2 | GCN | complex | AD | 20 | chr6:45422678-45422801 | 17/17/17 | [CCD_RUNX2.md](CCD_RUNX2.md) |
-| CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 24 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
+| CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 26 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
 | CHNG3_MIR7-2 | MIR7-2 | TTTG | interrupted_str | AD | 3 | chr15:88569433-88569452 | 4/4/4 | [CHNG3_MIR7-2.md](CHNG3_MIR7-2.md) |
-| CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 5 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
+| CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 9 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
 | CPEO_POLG | POLG | CTG | interrupted_str |  |  | chr15:89333589-89333628 | 10/10/10 | [CPEO_POLG.md](CPEO_POLG.md) |
 | CPUM_TYMS | TYMS | GATGGT | interrupted_str | AR | 210 | chr18:666891-667632 | 123.5/123.5/111.7 | [CPUM_TYMS.md](CPUM_TYMS.md) |
 | DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 110 | chr16:17470907-17470922 | 16/16/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
@@ -37,15 +37,15 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | FRA7A_ZNF713 | ZNF713 | CGG | pure_str | AD | 450 | chr7:55887600-55887639 | 13/13/15 | [FRA7A_ZNF713.md](FRA7A_ZNF713.md) |
 | FRAXE_AFF2 | AFF2 | CCG | interrupted_str | XR | 201 | chrX:148500638-148500683 | 15/15/16 | [FRAXE_AFF2.md](FRAXE_AFF2.md) |
 | FRAXG_BCLAF3 | BCLAF3 | CCG | interrupted_str | XR | 482 | chrX:19990922-19990973 | 17/17/16 | [FRAXG_BCLAF3.md](FRAXG_BCLAF3.md) |
-| FRDA_FXN | FXN | GAA | interrupted_str | AR | 56 | chr9:69037286-69037304 | 6/6/9 | [FRDA_FXN.md](FRDA_FXN.md) |
-| FTDALS1_C9orf72 | C9orf72 | GGCCCC | pure_str | AD | 31 | chr9:27573528-27573546 | 3/3/8 | [FTDALS1_C9orf72.md](FTDALS1_C9orf72.md) |
+| FRDA_FXN | FXN | GAA | interrupted_str | AR | 66 | chr9:69037286-69037304 | 6/6/9 | [FRDA_FXN.md](FRDA_FXN.md) |
+| FTDALS1_C9orf72 | C9orf72 | GGCCCC | pure_str | AD | 61 | chr9:27573528-27573546 | 3/3/8 | [FTDALS1_C9orf72.md](FTDALS1_C9orf72.md) |
 | FXS_FMR1 | FMR1 | CGG | interrupted_str | XD | 201 | chrX:147912050-147912110 | 20/20/30 | [FMR1.md](FMR1.md) |
 | GDPAG_GLS | GLS | CAG | pure_str | AR | 680 | chr2:190880872-190880920 | 16/16/14 | [GDPAG_GLS.md](GDPAG_GLS.md) |
 | HD_HTT | HTT | CAG | complex | AD | 36 | chr4:3074876-3074966 | 19/19/28 | [HTT.md](HTT.md) |
 | HDL2_JPH3 | JPH3 | CTG | pure_str | AD | 40 | chr16:87604287-87604329 | 14/14/16 | [HDL2_JPH3.md](HDL2_JPH3.md) |
 | HFG_HOXA13-I | HOXA13 | NGC | interrupted_str | AD | 22 | chr7:27199924-27199966 | 14/14/14 | [HFG_HOXA13-I.md](HFG_HOXA13-I.md) |
 | HFG_HOXA13-II | HOXA13 | NGC | interrupted_str | AD | 18 | chr7:27199825-27199861 | 12/12/12 | [HFG_HOXA13-II.md](HFG_HOXA13-II.md) |
-| HFG_HOXA13-III | HOXA13 | NGC | interrupted_str | AD | 22 | chr7:27199678-27199732 | 18/18/12 | [HFG_HOXA13-III.md](HFG_HOXA13-III.md) |
+| HFG_HOXA13-III | HOXA13 | NGC | interrupted_str | AD | 24 | chr7:27199678-27199732 | 18/18/12 | [HFG_HOXA13-III.md](HFG_HOXA13-III.md) |
 | HMNR7_VWA1 | VWA1 | GGCGCGGAGC | pure_str | AR |  | chr1:1435798-1435818 | 2/2/2 | [VWA1.md](VWA1.md) |
 | HPE5_ZIC2 | ZIC2 | GCN | interrupted_str | AD | 25 | chr13:99985448-99985493 | 15/15/15 | [HPE5_ZIC2.md](HPE5_ZIC2.md) |
 | HSAN-VIII_PRDM12 | PRDM12 | CCG | interrupted_str | AR | 18 | chr9:130681606-130681642 | 12/12/9 | [HSAN-VIII_PRDM12.md](HSAN-VIII_PRDM12.md) |
@@ -60,7 +60,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | OPDM5_ABCD3 | ABCD3 | CCG | pure_str | AD | 118 | chr1:94418421-94418444 | 7.67/7.67/7.67 | [OPDM5_ABCD3.md](OPDM5_ABCD3.md) |
 | OPDM_FAM193B | FAM193B | CCG | pure_str | AD | 194 | chr5:177554489-177554531 | 14.0/14.0/14 | [OPDM_FAM193B.md](OPDM_FAM193B.md) |
 | OPDM_TBC1D7 | TBC1D7 | CCG | complex | AD | 83 | chr6:13328503-13328533 | 4/4/4 | [OPDM_TBC1D7.md](OPDM_TBC1D7.md) |
-| OPMD_PABPN1 | PABPN1 | GCN | interrupted_str | AD | 11 | chr14:23321472-23321502 | 10/10/10 | [OPMD_PABPN1.md](OPMD_PABPN1.md) |
+| OPMD_PABPN1 | PABPN1 | GCN | interrupted_str | AD | 12 | chr14:23321472-23321502 | 10/10/10 | [OPMD_PABPN1.md](OPMD_PABPN1.md) |
 | OPML1_NUTM2B-AS1 | NUTM2B-AS1 | CGG | pure_str | AD | 161 | chr10:79826383-79826404 | 7/7/10 | [OPML1_NUTM2B-AS1.md](OPML1_NUTM2B-AS1.md) |
 | PRTS_ARX | ARX | NGC | interrupted_str | XR | 20 | chrX:25013529-25013565 | 12/12/12 | [PRTS_ARX.md](PRTS_ARX.md) |
 | RCPS_EIF4A3 | EIF4A3 | CCTCGCTGTGCCGCTGCCGA | vntr | AR | 14 | chr17:80147003-80147139 | 7/7/7 | [EIF4A3.md](EIF4A3.md) |

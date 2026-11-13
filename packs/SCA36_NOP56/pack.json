@@ -494,84 +494,94 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
+    "id": "PMC3338928",
+    "note": "The number of hexanucleotide repeats in normal alleles varied from 3 to 14, with the nine-repeat allele being the most frequent.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3338928/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC10558097",
+    "note": "By contrast, no expanded alleles (>30 GGCCTG repeats) were detected in the control group. The distribution of the non-expanded alleles ranged from 3 to 14 repeats, with the most common allele being 9 repeats (n = 5040; Fig. 1).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10558097/fullTextXML"
    },
    {
-    "note": "normal 3-14",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/NOP56"
+    "id": "PMID:25101480",
+    "note": "Confirmation of the diagnosis relies on detection of an abnormal hexanucleotide GGCCTG repeat expansion in NOP56. Affected individuals typically have alleles with 650 or more repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25101480&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC13046802",
+    "note": "However, for certain specific SCAs such as SCA10 and SCA36, a saw-tooth pattern in RP-PCR cannot be interpreted as a full mutation due to the broad range of alleles of uncertain significance between normal and full mutations.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13046802/fullTextXML"
+   },
+   {
+    "id": "PMID:25476002",
+    "note": "While 27 individuals had typically long expansions, three affected individuals harboured small hexanucleotide expansions of 25, 30 and 31 hexanucleotide repeat-units, demonstrating that such a small expansion could cause the disease.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25476002&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12047270",
+    "note": "The pathogenic repeat threshold of NOP56 is generally regarded to be 650 hexanucleotide repeats; however, shorter repeats are also known to be causative (Obayashi et al. 2015).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047270/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC3338928",
+    "note": "The number of hexanucleotide repeats in normal alleles varied from 3 to 14, with the nine-repeat allele being the most frequent.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3338928/fullTextXML"
    },
    {
-    "note": ">=650",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/NOP56"
+    "id": "PMC10558097",
+    "note": "By contrast, no expanded alleles (>30 GGCCTG repeats) were detected in the control group. The distribution of the non-expanded alleles ranged from 3 to 14 repeats, with the most common allele being 9 repeats (n = 5040; Fig. 1).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10558097/fullTextXML"
    },
    {
-    "id": "PMID:40898875",
-    "note": ">650 RU",
-    "source": "GeneFoundry/pubtator",
-    "tool": "pubtator_search_literature"
+    "id": "PMID:25101480",
+    "note": "Confirmation of the diagnosis relies on detection of an abnormal hexanucleotide GGCCTG repeat expansion in NOP56. Affected individuals typically have alleles with 650 or more repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25101480&rettype=abstract&retmode=text"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA36_NOP56"
+    "id": "PMC13046802",
+    "note": "However, for certain specific SCAs such as SCA10 and SCA36, a saw-tooth pattern in RP-PCR cannot be interpreted as a full mutation due to the broad range of alleles of uncertain significance between normal and full mutations.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13046802/fullTextXML"
+   },
+   {
+    "id": "PMID:25476002",
+    "note": "While 27 individuals had typically long expansions, three affected individuals harboured small hexanucleotide expansions of 25, 30 and 31 hexanucleotide repeat-units, demonstrating that such a small expansion could cause the disease.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25476002&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12047270",
+    "note": "The pathogenic repeat threshold of NOP56 is generally regarded to be 650 hexanucleotide repeats; however, shorter repeats are also known to be causative (Obayashi et al. 2015).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047270/fullTextXML"
    },
    {
     "note": "open-ended; reported pathogenic_max 2500",
@@ -696,7 +706,7 @@
     "min": 3
    },
    {
-    "label": "intermediate",
+    "label": "uncertain",
     "max": 649,
     "min": 15
    },

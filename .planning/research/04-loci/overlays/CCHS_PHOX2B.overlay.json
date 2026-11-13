@@ -1,770 +1,824 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "CCHS_PHOX2B",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/CCHS_PHOX2B.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:9143",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "CCHS_PHOX2B",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/CCHS_PHOX2B.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:9143"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000226382.4",
-    "refseq": "NM_003924.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:9143",
-     "note": "via call_tool"
-    }
-   ]
-  },
-  {
-   "path": "identity.gene_strand",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "gene_strand",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:9143",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:9143"
+        }
+      ]
     },
     {
-     "source": "inferred",
-     "note": "Ala run found only in this strand's frame"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "override",
-   "value": {
-    "chrom": "chr4",
-    "start0": 41747988,
-    "end": 41748048,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg19",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=41747988;end=41748048",
-     "note": "20 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/PHOX2B"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "override",
-   "value": {
-    "chrom": "chr4",
-    "start0": 41745971,
-    "end": 41746031,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg38",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031",
-     "note": "20 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/PHOX2B"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "override",
-   "value": {
-    "chrom": "chr4",
-    "start0": 41719744,
-    "end": 41719804,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_t2t",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=41719744;end=41719804",
-     "note": "20 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/PHOX2B"
-    }
-   ]
-  },
-  {
-   "path": "motifs.ref_copies",
-   "action": "override",
-   "value": 20,
-   "reason": "STRchive 15.7 is not the codon count; hg38 sequence has 20 contiguous Ala (GCN) codons",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": {
-    "orientation": "gene (coding strand)",
-    "units": {
-     "GCA": "Ala",
-     "GCC": "Ala",
-     "GCG": "Ala",
-     "GCT": "Ala"
-    },
-    "reference_codons_hg38": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT",
-    "composition_hg38": {
-     "GCA": 7,
-     "GCG": 11,
-     "GCC": 1,
-     "GCT": 1
-    },
-    "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0044",
-     "note": "GCN = GCA/GCT/GCC/GCG all observed"
-    }
-   ]
-  },
-  {
-   "path": "motifs.transitions",
-   "action": "add",
-   "value": {
-    "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
-    "counts": {
-     "GCA": {
-      "GCA": 2,
-      "GCG": 4,
-      "GCT": 1
-     },
-     "GCC": {
-      "GCG": 1
-     },
-     "GCG": {
-      "GCG": 6,
-      "GCC": 1,
-      "GCA": 4
-     }
-    }
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "computed from UCSC hg38 tract sequence"
-    }
-   ]
-  },
-  {
-   "path": "motifs.grammar",
-   "action": "add",
-   "value": {
-    "segments": [
-     {
-      "name": "left_flank",
-      "kind": "fixed"
-     },
-     {
-      "name": "polyA",
-      "kind": "variable_body",
-      "alphabet": "GCN codons",
-      "ref_units": 20
-     },
-     {
-      "name": "right_flank",
-      "kind": "fixed"
-     }
-    ],
-    "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "PARMs are in-frame GCN insertions; NPARMs include out-of-frame indels inside the tract (GeneReviews NBK1427:0005), so the engine must allow indels that are not a whole number of units and report a frameshift protein consequence. Low-level parental mosaicism for PARMs and NPARMs is reported (GeneReviews NBK1427:0044). A first 9-Ala tract is also in exon 3 but is not a STRchive locus."
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "name": "PARM +5 (20/25)",
-     "hgvs": "NM_003924.4:c.779_780insGGCGGCGGCGGCAGC p.Ala256_Ala260dup",
-     "type": "in_frame_insertion",
-     "delta_units": 5,
-     "clinvar": "VCV000988333 (P, 1 star)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV000988333"
-      }
-     ]
-    },
-    {
-     "name": "PARM +6 (20/26)",
-     "hgvs": "NM_003924.4:c.726_743dup p.Ala255_Ala260dup",
-     "type": "in_frame_dup_of_ref_window",
-     "delta_units": 6,
-     "clinvar": "VCV001323446 (P, 2 stars)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV001323446"
-      }
-     ]
-    },
-    {
-     "name": "PARM +7 (20/27)",
-     "hgvs": "NM_003924.4:c.776_777insGGCGGCCGCGGCAGCGGCGGC",
-     "type": "in_frame_insertion",
-     "delta_units": 7,
-     "clinvar": "VCV001760500 (P, 1 star)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV001760500"
-      }
-     ]
-    },
-    {
-     "name": "PARM +10 (20/30)",
-     "hgvs": "NM_003924.4:c.750_779dup p.Ala251_Ala260dup",
-     "type": "in_frame_dup_of_ref_window",
-     "delta_units": 10,
-     "clinvar": "VCV001323445 (P, 1 star)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV001323445"
-      }
-     ]
-    },
-    {
-     "name": "PARM +12 (20/32)",
-     "hgvs": "NM_003924.4:c.732_767dup",
-     "type": "in_frame_dup_of_ref_window",
-     "delta_units": 12,
-     "clinvar": "VCV003345118 (P, 0 stars)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV003345118"
-      }
-     ]
-    },
-    {
-     "name": "NPARM 38-bp deletion in tract (frameshift)",
-     "hgvs": "NM_003924.4:c.722_759del p.Ala241fs",
-     "type": "frameshift_deletion",
-     "delta_bp": -38,
-     "clinvar": "VCV000006010 (P, 2 stars)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV000006010"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000226382.4",
+        "refseq": "NM_003924.4"
       },
-      {
-       "source": "GeneFoundry/genereviews",
-       "tool": "genereviews_search_passages",
-       "id": "NBK1427:0005"
-      }
-     ]
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:9143",
+          "note": "via call_tool"
+        }
+      ]
     },
     {
-     "name": "NPARM 1-bp dup upstream of tract (frameshift)",
-     "hgvs": "NM_003924.4:c.618dup p.Ser207fs",
-     "type": "frameshift_insertion",
-     "delta_bp": 1,
-     "clinvar": "VCV000006009 (P, 2 stars)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV000006009"
-      }
-     ]
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV000988333"
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "inferred",
+          "note": "Ala run found only in this strand's frame"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV001323446"
+      "path": "coordinates.hg19",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 41747988,
+        "end": 41748048,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=41747988;end=41748048",
+          "note": "20 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/PHOX2B"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV001760500"
+      "path": "coordinates.hg38",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 41745971,
+        "end": 41746031,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031",
+          "note": "20 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/PHOX2B"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV001323445"
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr4",
+        "start0": 41719744,
+        "end": 41719804,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is shifted 1 bp toward higher coordinates: it starts inside the first codon and includes 1 bp of the next codon. Shift -1 gives exactly 20 GCN codons; STRipy uses chr4:41745971-41746031.",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=41719744;end=41719804",
+          "note": "20 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/PHOX2B"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV003345118"
+      "path": "motifs.ref_copies",
+      "action": "override",
+      "value": 20,
+      "reason": "STRchive 15.7 is not the codon count; hg38 sequence has 20 contiguous Ala (GCN) codons",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV000006010"
-    }
-   ]
-  },
-  {
-   "path": "disease.protein_consequence",
-   "action": "add",
-   "value": {
-    "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
-    "frameshift": "sub-unit indels change the reading frame",
-    "transcript": "NM_003924.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:9143"
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "orientation": "gene (coding strand)",
+        "units": {
+          "GCA": "Ala",
+          "GCC": "Ala",
+          "GCG": "Ala",
+          "GCT": "Ala"
+        },
+        "reference_codons_hg38": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT",
+        "composition_hg38": {
+          "GCA": 7,
+          "GCG": 11,
+          "GCC": 1,
+          "GCT": 1
+        },
+        "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0044",
+          "note": "GCN = GCA/GCT/GCC/GCG all observed"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0005"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": [
-    {
-     "mondo": "MONDO:0800026",
-     "moi": "AD",
-     "classification": "Definitive",
-     "panel": "Hereditary Cancer GCEP",
-     "id": "CGGV:assertion_5ed68efa-cafc-4e28-ab56-ab9b65666c15-2022-12-30T180000.000Z"
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
+        "counts": {
+          "GCA": {
+            "GCA": 2,
+            "GCG": 4,
+            "GCT": 1
+          },
+          "GCC": {
+            "GCG": 1
+          },
+          "GCG": {
+            "GCG": 6,
+            "GCC": 1,
+            "GCA": 4
+          }
+        }
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "computed from UCSC hg38 tract sequence"
+        }
+      ]
     },
     {
-     "mondo": "MONDO:0020493",
-     "moi": "AD",
-     "classification": "Definitive",
-     "panel": "Hereditary Cancer GCEP",
-     "id": "CGGV:assertion_07133a39-00fb-43c4-a7e2-a465c3c0c4ca-2021-06-15T152906.892Z"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "CGGV:assertion_5ed68efa-cafc-4e28-ab56-ab9b65666c15-2022-12-30T180000.000Z"
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": {
+        "segments": [
+          {
+            "name": "left_flank",
+            "kind": "fixed"
+          },
+          {
+            "name": "polyA",
+            "kind": "variable_body",
+            "alphabet": "GCN codons",
+            "ref_units": 20
+          },
+          {
+            "name": "right_flank",
+            "kind": "fixed"
+          }
+        ],
+        "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "PARMs are in-frame GCN insertions; NPARMs include out-of-frame indels inside the tract (GeneReviews NBK1427:0005), so the engine must allow indels that are not a whole number of units and report a frameshift protein consequence. Low-level parental mosaicism for PARMs and NPARMs is reported (GeneReviews NBK1427:0044). A first 9-Ala tract is also in exon 3 but is not a STRchive locus."
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "CGGV:assertion_07133a39-00fb-43c4-a7e2-a465c3c0c4ca-2021-06-15T152906.892Z"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0800026 CCHS1": "Definitive (5)",
-    "MONDO:0020493 Haddad syndrome": "Definitive (2)",
-    "MONDO:0700041 neuroblastoma susceptibility 2": "Definitive (2)"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "HGNC:9143",
-     "note": "release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.mondo",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease",
-     "id": "OMIM xref",
-     "note": "releases/2026-10-06"
-    }
-   ]
-  },
-  {
-   "path": "disease.orphanet",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/orphanet",
-     "tool": "orphanet_resolve_disease",
-     "id": "ORPHA:661"
-    }
-   ]
-  },
-  {
-   "path": "disease.hpo_terms",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/hpo",
-     "tool": "hpo_get_phenotypes_for_gene",
-     "id": "PHOX2B",
-     "note": "hpo 2026-09-01; seed list not compared term by term"
-    }
-   ]
-  },
-  {
-   "path": "identity.panelapp",
-   "action": "add",
-   "value": {
-    "green_panels": 18
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/panelapp",
-     "tool": "panelapp_get_panels_for_genes",
-     "id": "PHOX2B",
-     "note": "min_confidence=green, uk+australia"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "override",
-   "value": 24,
-   "reason": "GeneReviews: 24 (and most 25) fully penetrant, later onset; STRipy >=24",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0004"
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "name": "PARM +5 (20/25)",
+          "hgvs": "NM_003924.4:c.779_780insGGCGGCGGCGGCAGC p.Ala256_Ala260dup",
+          "type": "in_frame_insertion",
+          "delta_units": 5,
+          "clinvar": "VCV000988333 (P, 1 star)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV000988333"
+            }
+          ]
+        },
+        {
+          "name": "PARM +6 (20/26)",
+          "hgvs": "NM_003924.4:c.726_743dup p.Ala255_Ala260dup",
+          "type": "in_frame_dup_of_ref_window",
+          "delta_units": 6,
+          "clinvar": "VCV001323446 (P, 2 stars)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV001323446"
+            }
+          ]
+        },
+        {
+          "name": "PARM +7 (20/27)",
+          "hgvs": "NM_003924.4:c.776_777insGGCGGCCGCGGCAGCGGCGGC",
+          "type": "in_frame_insertion",
+          "delta_units": 7,
+          "clinvar": "VCV001760500 (P, 1 star)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV001760500"
+            }
+          ]
+        },
+        {
+          "name": "PARM +10 (20/30)",
+          "hgvs": "NM_003924.4:c.750_779dup p.Ala251_Ala260dup",
+          "type": "in_frame_dup_of_ref_window",
+          "delta_units": 10,
+          "clinvar": "VCV001323445 (P, 1 star)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV001323445"
+            }
+          ]
+        },
+        {
+          "name": "PARM +12 (20/32)",
+          "hgvs": "NM_003924.4:c.732_767dup",
+          "type": "in_frame_dup_of_ref_window",
+          "delta_units": 12,
+          "clinvar": "VCV003345118 (P, 0 stars)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV003345118"
+            }
+          ]
+        },
+        {
+          "name": "NPARM 38-bp deletion in tract (frameshift)",
+          "hgvs": "NM_003924.4:c.722_759del p.Ala241fs",
+          "type": "frameshift_deletion",
+          "delta_bp": -38,
+          "clinvar": "VCV000006010 (P, 2 stars)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV000006010"
+            },
+            {
+              "source": "GeneFoundry/genereviews",
+              "tool": "genereviews_search_passages",
+              "id": "NBK1427:0005"
+            }
+          ]
+        },
+        {
+          "name": "NPARM 1-bp dup upstream of tract (frameshift)",
+          "hgvs": "NM_003924.4:c.618dup p.Ser207fs",
+          "type": "frameshift_insertion",
+          "delta_bp": 1,
+          "clinvar": "VCV000006009 (P, 2 stars)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV000006009"
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV000988333"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV001323446"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV001760500"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV001323445"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV003345118"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV000006010"
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/PHOX2B"
-    }
-   ]
-  },
-  {
-   "path": "length_model.intermediate_max",
-   "action": "override",
-   "value": 23,
-   "reason": "GeneReviews VUS range is 21-23",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0004"
-    }
-   ]
-  },
-  {
-   "path": "length_model.benign_min",
-   "action": "override",
-   "value": 7,
-   "reason": "GeneReviews lists a 7-repeat normal allele",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0044"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0004",
-     "note": "largest known 33"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
-    "Sanger sequencing of the PCR product for exact codon count",
-    "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
-    "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "notes.detection",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
+        "frameshift": "sub-unit indels change the reading frame",
+        "transcript": "NM_003924.4"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:9143"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0005"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1423:0036"
+      "path": "disease.clingen",
+      "action": "add",
+      "value": [
+        {
+          "mondo": "MONDO:0800026",
+          "moi": "AD",
+          "classification": "Definitive",
+          "panel": "Hereditary Cancer GCEP",
+          "id": "CGGV:assertion_5ed68efa-cafc-4e28-ab56-ab9b65666c15-2022-12-30T180000.000Z"
+        },
+        {
+          "mondo": "MONDO:0020493",
+          "moi": "AD",
+          "classification": "Definitive",
+          "panel": "Hereditary Cancer GCEP",
+          "id": "CGGV:assertion_07133a39-00fb-43c4-a7e2-a465c3c0c4ca-2021-06-15T152906.892Z"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "CGGV:assertion_5ed68efa-cafc-4e28-ab56-ab9b65666c15-2022-12-30T180000.000Z"
+        },
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "CGGV:assertion_07133a39-00fb-43c4-a7e2-a465c3c0c4ca-2021-06-15T152906.892Z"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/pubtator",
-     "tool": "pubtator_search_literature",
-     "id": "PMID:39900460"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
-    "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "per-locus catalog membership unverified"
-    }
-   ]
-  },
-  {
-   "path": "motifs.reference_motif_reference_orientation",
-   "action": "override",
-   "value": [
-    "NGC"
-   ],
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031",
-     "note": "the + strand reads NGC codons (CGC/GGC/TGC/AGC); the gene is on the minus strand, so GCN is the gene orientation"
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0800026 CCHS1": "Definitive (5)",
+        "MONDO:0020493 Haddad syndrome": "Definitive (2)",
+        "MONDO:0700041 neuroblastoma susceptibility 2": "Definitive (2)"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:9143",
+          "note": "release 2026-11-08"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "pathogenic_motif_reference_orientation",
-     "note": "STRchive gives NGC in reference orientation"
-    }
-   ],
-   "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC; the draft value GCN is the gene orientation."
-  },
-  {
-   "path": "length_model.kind",
-   "action": "add",
-   "value": "categorical",
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "PHOX2B",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12"
-    }
-   ]
-  },
-  {
-   "path": "length_model.weights",
-   "action": "add",
-   "value": {
-    "7": 0.000615,
-    "13": 0.001754,
-    "14": 0.000923,
-    "15": 0.0056,
-    "20": 0.991108
-   },
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "PHOX2B",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12",
-     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCN; counts shifted by +0 to segment 'body' units; cut to the pack normal band 7-20; bins with < 5 alleles dropped (32501/32652 alleles kept); renormalised, 6 dp",
-     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
-    }
-   ]
-  },
-  {
-   "path": "disease.clinvar",
-   "action": "add",
-   "value": [
-    {
-     "variation_id": 1072410,
-     "classification": "Pathogenic",
-     "review_status": "criteria provided, multiple submitters, no conflicts",
-     "title": "NM_003924.4(PHOX2B):c.691_698dup (p.Gly234fs)"
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "OMIM xref",
+          "note": "releases/2026-10-06"
+        }
+      ]
     },
     {
-     "variation_id": 1333573,
-     "classification": "Likely pathogenic",
-     "review_status": "criteria provided, single submitter",
-     "title": "NM_003924.4(PHOX2B):c.691_698del (p.Gly231fs)"
+      "path": "disease.orphanet",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/orphanet",
+          "tool": "orphanet_resolve_disease",
+          "id": "ORPHA:661"
+        }
+      ]
     },
     {
-     "variation_id": 1760500,
-     "classification": "Pathogenic",
-     "review_status": "criteria provided, single submitter",
-     "title": "NM_003924.4(PHOX2B):c.776_777insGGCGGCCGCGGCAGCGGCGGC (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAla)"
+      "path": "disease.hpo_terms",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hpo",
+          "tool": "hpo_get_phenotypes_for_gene",
+          "id": "PHOX2B",
+          "note": "hpo 2026-09-01; seed list not compared term by term"
+        }
+      ]
     },
     {
-     "variation_id": 3348471,
-     "classification": "Pathogenic",
-     "review_status": "no assertion criteria provided",
-     "title": "NM_003924.4(PHOX2B):c.741CGCGGCAGCGGCGGCGGCGGC[3] (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)"
+      "path": "identity.panelapp",
+      "action": "add",
+      "value": {
+        "green_panels": 18
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/panelapp",
+          "tool": "panelapp_get_panels_for_genes",
+          "id": "PHOX2B",
+          "note": "min_confidence=green, uk+australia"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 26,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1427",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+          "note": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC7503443",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML",
+          "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0004"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/PHOX2B"
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_max",
+      "action": "override",
+      "value": 23,
+      "reason": "GeneReviews VUS range is 21-23",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0004"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 7,
+      "reason": "GeneReviews lists a 7-repeat normal allele",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0044"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0004",
+          "note": "largest known 33"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
+        "Sanger sequencing of the PCR product for exact codon count",
+        "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
+        "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "notes.detection",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1423:0036"
+        },
+        {
+          "source": "GeneFoundry/pubtator",
+          "tool": "pubtator_search_literature",
+          "id": "PMID:39900460"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
+        "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "per-locus catalog membership unverified"
+        }
+      ]
+    },
+    {
+      "path": "motifs.reference_motif_reference_orientation",
+      "action": "override",
+      "value": [
+        "NGC"
+      ],
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=41745971;end=41746031",
+          "note": "the + strand reads NGC codons (CGC/GGC/TGC/AGC); the gene is on the minus strand, so GCN is the gene orientation"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "field": "pathogenic_motif_reference_orientation",
+          "note": "STRchive gives NGC in reference orientation"
+        }
+      ],
+      "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC; the draft value GCN is the gene orientation."
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "PHOX2B",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "7": 0.000615,
+        "13": 0.001754,
+        "14": 0.000923,
+        "15": 0.0056,
+        "20": 0.991108
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "PHOX2B",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/PHOX2B?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit GCN; counts shifted by +0 to segment 'body' units; cut to the pack normal band 7-20; bins with < 5 alleles dropped (32501/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 1072410,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, multiple submitters, no conflicts",
+          "title": "NM_003924.4(PHOX2B):c.691_698dup (p.Gly234fs)"
+        },
+        {
+          "variation_id": 1333573,
+          "classification": "Likely pathogenic",
+          "review_status": "criteria provided, single submitter",
+          "title": "NM_003924.4(PHOX2B):c.691_698del (p.Gly231fs)"
+        },
+        {
+          "variation_id": 1760500,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, single submitter",
+          "title": "NM_003924.4(PHOX2B):c.776_777insGGCGGCCGCGGCAGCGGCGGC (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAla)"
+        },
+        {
+          "variation_id": 3348471,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_003924.4(PHOX2B):c.741CGCGGCAGCGGCGGCGGCGGC[3] (p.Ala260_Gly261insAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "PHOX2B[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          7,
+          20
+        ],
+        "reduced_penetrance": [
+          24,
+          25
+        ],
+        "pathogenic": [
+          26,
+          33
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1427",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+          "note": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC7503443",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML",
+          "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr"
+        }
+      ]
     }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
-     "query": "PHOX2B[gene] AND \"microsatellite\"[Type of variation]",
-     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
-     "retrieved": "2026-11-12",
-     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 26
-    },
-    {
-     "source": "GeneReviews",
-     "value": 24
-    },
-    {
-     "source": "STRipy",
-     "value": 24
-    }
-   ],
-   "chosen": 24,
-   "reason": "GeneReviews NBK1427:0004: 24 and some 25 repeats are fully penetrant with later onset."
-  },
-  {
-   "path": "length_model.benign_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 9
-    },
-    {
-     "source": "GeneReviews NBK1427:0044",
-     "value": 7
-    }
-   ],
-   "chosen": 7,
-   "reason": "GeneReviews molecular section lists a 7-repeat normal allele."
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "codon_alphabet",
-   "in_frame_dup_of_ref_window",
-   "sub_unit_frameshift_indels",
-   "mosaicism",
-   "protein_consequence"
   ],
-  "note": "PARMs are in-frame GCN insertions; NPARMs include out-of-frame indels inside the tract (GeneReviews NBK1427:0005), so the engine must allow indels that are not a whole number of units and report a frameshift protein consequence. Low-level parental mosaicism for PARMs and NPARMs is reported (GeneReviews NBK1427:0044). A first 9-Ala tract is also in exon 3 but is not a STRchive locus."
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 20,
-   "normal": true,
-   "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 26
+        },
+        {
+          "source": "GeneReviews",
+          "value": 24
+        },
+        {
+          "source": "STRipy",
+          "value": 24
+        }
+      ],
+      "chosen": 24,
+      "reason": "GeneReviews NBK1427:0004: 24 and some 25 repeats are fully penetrant with later onset."
+    },
+    {
+      "path": "length_model.benign_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 9
+        },
+        {
+          "source": "GeneReviews NBK1427:0044",
+          "value": 7
+        }
+      ],
+      "chosen": 7,
+      "reason": "GeneReviews molecular section lists a 7-repeat normal allele."
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "codon_alphabet",
+      "in_frame_dup_of_ref_window",
+      "sub_unit_frameshift_indels",
+      "mosaicism",
+      "protein_consequence"
+    ],
+    "note": "PARMs are in-frame GCN insertions; NPARMs include out-of-frame indels inside the tract (GeneReviews NBK1427:0005), so the engine must allow indels that are not a whole number of units and report a frameshift protein consequence. Low-level parental mosaicism for PARMs and NPARMs is reported (GeneReviews NBK1427:0044). A first 9-Ala tract is also in exon 3 but is not a STRchive locus."
   },
-  "hg38": {
-   "copies": 20,
-   "normal": true,
-   "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 20,
+      "normal": true,
+      "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
+    },
+    "hg38": {
+      "copies": 20,
+      "normal": true,
+      "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
+    },
+    "t2t": {
+      "copies": 20,
+      "normal": true,
+      "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
+    }
   },
-  "t2t": {
-   "copies": 20,
-   "normal": true,
-   "codons": "GCAGCAGCAGCGGCGGCGGCCGCGGCAGCGGCGGCGGCGGCAGCGGCAGCGGCGGCAGCT"
-  }
- },
- "gaps": [
-  "9-Ala tract 1 coordinates not recorded",
-  "Whole-gene / exon 3 deletions (NPARM subset) out of scope for a TR simulator"
- ],
- "unverified": [
-  "ClinVar VCV003348471 (c.741...[3], +14 Ala would be 34 > documented max 33); 0 stars, not used"
- ]
+  "gaps": [
+    "9-Ala tract 1 coordinates not recorded",
+    "Whole-gene / exon 3 deletions (NPARM subset) out of scope for a TR simulator"
+  ],
+  "unverified": [
+    "ClinVar VCV003348471 (c.741...[3], +14 Ala would be 34 > documented max 33); 0 stars, not used"
+  ]
 }

@@ -437,18 +437,6 @@
           11,
           26
         ],
-        "uncertain": [
-          27,
-          29
-        ],
-        "premutation": [
-          30,
-          54
-        ],
-        "questionable": [
-          55,
-          74
-        ],
         "pathogenic": [
           75,
           11000
@@ -456,13 +444,36 @@
       },
       "provenance": [
         {
-          "source": "GeneFoundry/genereviews",
-          "tool": "genereviews_search_passages",
-          "id": "NBK1466:0003",
-          "note": "normal 11-26 with interruptions (<=30 uninterrupted, not expressible as one band); unknown 27-29; mutable normal (premutation) ~30-54; unknown ~55-74; pathogenic ~75-11000"
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1466",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1466/bookXML",
+          "note": "11-26 CCTG repeats with any GCTC or TCTG interruptions"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3499739",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML",
+          "note": "However, as repeats to 26 CCTG units are considered to be nonpathogenic, whereas disease-associated alleles contain 75 units and more, exact repeat sizing is not routinely performed."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:19020295",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19020295&rettype=abstract&retmode=text",
+          "note": "We identified three classes of large non-DM2 repeat alleles: 1) up to (CCTG)(24) with two interruptions, 2) up to (CCTG)(32) with up to four interruptions, and 3) uninterrupted (CCTG)(22-33)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC6020772",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6020772/fullTextXML",
+          "note": "However, the clinical significance of the presumed premutation repeat range between 25 and 75 CCTGs is still unclear and subject of discussion."
         }
       ],
-      "reason": "GeneReviews is the authority for bands; the STRchive intermediate 27-74 merges three GeneReviews classes"
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
     },
     {
       "path": "length_model.count_convention",

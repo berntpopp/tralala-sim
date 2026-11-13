@@ -1029,6 +1029,69 @@
    },
    "value": 14
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC13147215",
+     "note": "The WT polyalanine tract is located between position p.221 and p.234, consists of 14 alanine residues and is strictly conserved amongst mammals [124, 126].",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml"
+    },
+    {
+     "id": "NBK1441",
+     "note": "FOXL2 contains a polyalanine tract of 14 residues. Expansions from 14 to 24 alanine residues in this region represent about 24% of all intragenic pathogenic variants [De Baere et al 2003, Matton et al 2026].",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML"
+    },
+    {
+     "id": "PMID:17089161",
+     "note": "Heterozygous polyalanine expansions of +10 residues (FOXL2-Ala24) account for 30% of FOXL2 mutations and are fully penetrant for the eyelid phenotype. Here we describe the first homozygous FOXL2 mutation leading to a polyalanine expansion of +5 residues (FOXL2-Ala19).",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17089161&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:16131596",
+     "note": "Because of clinical aspects of BPES and abnormal ovarian function we suspected a mutation of her FOXL2 gene and found a new in-frame mutation (904_939dup36) on one allele, leading to a 12 alanine expansion within the polyalanine domain.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16131596&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:12149404",
+     "note": "In a Slovenian POF patient, a novel 30 bp deletion was identified that was predicted to remove 10 out of 14 alanines (A221_A230del), from the polyalanine tract downstream of the winged helix/forkhead domain of the FOXL2 protein.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12149404&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC4593235",
+     "note": "Affected individuals in family A showed an indel mutation c.675_690delinsT, consisting of a 16-bp deletion and 1-bp (T) insertion, which is predicted to remove 5 out of 14 alanine residues (p.Ala226_Ala230del) from the poly-Ala tract located downstream of the winged helix/forkhead domain of the FOXL",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4593235&retmode=xml"
+    }
+   ],
+   "value": {
+    "normal": [
+     14,
+     14
+    ],
+    "pathogenic": [
+     24,
+     24
+    ],
+    "reduced_penetrance": [
+     19,
+     19
+    ],
+    "uncertain": [
+     4,
+     13
+    ]
+   }
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1041,22 +1104,67 @@
    "value": 24
   },
   "pathogenic_min": {
-   "confirmed_by": [
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC13147215",
+     "note": "The WT polyalanine tract is located between position p.221 and p.234, consists of 14 alanine residues and is strictly conserved amongst mammals [124, 126].",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml"
+    },
+    {
+     "id": "NBK1441",
+     "note": "FOXL2 contains a polyalanine tract of 14 residues. Expansions from 14 to 24 alanine residues in this region represent about 24% of all intragenic pathogenic variants [De Baere et al 2003, Matton et al 2026].",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML"
+    },
+    {
+     "id": "PMID:17089161",
+     "note": "Heterozygous polyalanine expansions of +10 residues (FOXL2-Ala24) account for 30% of FOXL2 mutations and are fully penetrant for the eyelid phenotype. Here we describe the first homozygous FOXL2 mutation leading to a polyalanine expansion of +5 residues (FOXL2-Ala19).",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17089161&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:16131596",
+     "note": "Because of clinical aspects of BPES and abnormal ovarian function we suspected a mutation of her FOXL2 gene and found a new in-frame mutation (904_939dup36) on one allele, leading to a 12 alanine expansion within the polyalanine domain.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16131596&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:12149404",
+     "note": "In a Slovenian POF patient, a novel 30 bp deletion was identified that was predicted to remove 10 out of 14 alanines (A221_A230del), from the polyalanine tract downstream of the winged helix/forkhead domain of the FOXL2 protein.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12149404&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC4593235",
+     "note": "Affected individuals in family A showed an indel mutation c.675_690delinsT, consisting of a 16-bp deletion and 1-bp (T) insertion, which is predicted to remove 5 out of 14 alanine residues (p.Ala226_Ala230del) from the poly-Ala tract located downstream of the winged helix/forkhead domain of the FOXL",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4593235&retmode=xml"
+    },
     {
      "note": "cross-check only",
      "source": "STRipy",
      "url": "https://api.stripy.org/locus/FOXL2"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/BPES_FOXL2"
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/BPES_FOXL2"
+    },
+    "value": 15
    },
-   "value": 15
+   "value": 24
   }
  },
  "links": {

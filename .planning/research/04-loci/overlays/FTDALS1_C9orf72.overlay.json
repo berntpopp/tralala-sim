@@ -372,6 +372,107 @@
           "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
         }
       ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "override",
+      "value": 24,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK268647",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+          "note": "Normal. Range from 2 to 24 G4C2 repeats"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:30979436",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text",
+          "note": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3200438",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML",
+          "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique."
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 61,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK268647",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+          "note": "Normal. Range from 2 to 24 G4C2 repeats"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:30979436",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text",
+          "note": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3200438",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML",
+          "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique."
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          2,
+          24
+        ],
+        "pathogenic": [
+          61,
+          4088
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK268647",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+          "note": "Normal. Range from 2 to 24 G4C2 repeats"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:30979436",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text",
+          "note": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3200438",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML",
+          "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique."
+        }
+      ]
     }
   ],
   "conflicts": [

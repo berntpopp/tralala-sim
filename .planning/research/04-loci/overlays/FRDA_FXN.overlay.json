@@ -406,6 +406,60 @@
           "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
         }
       ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 66,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1281",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+          "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare."
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          5,
+          33
+        ],
+        "intermediate": [
+          34,
+          43
+        ],
+        "reduced_penetrance": [
+          44,
+          65
+        ],
+        "pathogenic": [
+          66,
+          1700
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1281",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+          "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare."
+        }
+      ]
     }
   ],
   "conflicts": [

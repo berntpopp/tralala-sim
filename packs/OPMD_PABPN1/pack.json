@@ -640,38 +640,95 @@
   ],
   "/ranges/bands/0": [
    {
-    "id": "NBK1126:0001",
-    "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "id": "NBK1126:0033",
-    "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
+    "id": "NBK1126",
+    "note": "Normal alleles have ten GCN repeats: GCN[10]. Expanded alleles have 11 to 18 GCN repeats: GCN[11_18].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/"
    },
    {
-    "note": "bands per GeneReviews NBK1126:0001: normal 10, pathogenic 11+ (open)",
-    "source": "tralala maintainer decision"
+    "id": "PMID:9462747",
+    "note": "A (GCG)6 repeat encoding a polyalanine tract located at the N terminus of the protein was expanded to (GCG)8-13 in the 144 OPMD families screened. More severe phenotypes were observed in compound heterozygotes for the (GCG)9 mutation and a (GCG)7 allele that is found in 2% of the population, whereas",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9462747&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC5272966",
+    "note": "These patients confirmed that the (GCN)11 allele, formerly considered as a recessive allele, had in fact a dominant expression with a low penetrance.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5272966/fullTextXML"
+   },
+   {
+    "id": "PMC5271460",
+    "note": "The genetic cause is a short expansion of a (GCN)10 repeat encoding for polyalanine in the poly(A) binding protein nuclear 1 (PABPN1) gene to (GCN)12\u201317 repeats. The (GCN)11/Ala11 allele has so far been described to be either a polymorphism or a recessive allele with no effect on the phenotype in th",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5271460/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "id": "NBK1126:0001",
-    "note": "Heterozygous GCN expansion of 11 to 18 repeats (~90% of affected individuals); biallelic expansions, compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], GCN[13]+[13]) (~10%). Penetrance of an expanded allele depends on size and zygosity. Normal GCN[10]; expanded GCN[11_18]",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "id": "NBK1126:0033",
-    "note": "A parent heterozygous for GCN[11] may present only mild OPMD; age of onset and severity correlate with repeat length and zygosity",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
+    "id": "NBK1126",
+    "note": "Normal alleles have ten GCN repeats: GCN[10]. Expanded alleles have 11 to 18 GCN repeats: GCN[11_18].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/"
    },
    {
-    "note": "bands per GeneReviews NBK1126:0001: normal 10, pathogenic 11+ (open)",
-    "source": "tralala maintainer decision"
+    "id": "PMID:9462747",
+    "note": "A (GCG)6 repeat encoding a polyalanine tract located at the N terminus of the protein was expanded to (GCG)8-13 in the 144 OPMD families screened. More severe phenotypes were observed in compound heterozygotes for the (GCG)9 mutation and a (GCG)7 allele that is found in 2% of the population, whereas",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9462747&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC5272966",
+    "note": "These patients confirmed that the (GCN)11 allele, formerly considered as a recessive allele, had in fact a dominant expression with a low penetrance.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5272966/fullTextXML"
+   },
+   {
+    "id": "PMC5271460",
+    "note": "The genetic cause is a short expansion of a (GCN)10 repeat encoding for polyalanine in the poly(A) binding protein nuclear 1 (PABPN1) gene to (GCN)12\u201317 repeats. The (GCN)11/Ala11 allele has so far been described to be either a polymorphism or a recessive allele with no effect on the phenotype in th",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5271460/fullTextXML"
+   }
+  ],
+  "/ranges/bands/2": [
+   {
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1126",
+    "note": "Normal alleles have ten GCN repeats: GCN[10]. Expanded alleles have 11 to 18 GCN repeats: GCN[11_18].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/"
+   },
+   {
+    "id": "PMID:9462747",
+    "note": "A (GCG)6 repeat encoding a polyalanine tract located at the N terminus of the protein was expanded to (GCG)8-13 in the 144 OPMD families screened. More severe phenotypes were observed in compound heterozygotes for the (GCG)9 mutation and a (GCG)7 allele that is found in 2% of the population, whereas",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9462747&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC5272966",
+    "note": "These patients confirmed that the (GCN)11 allele, formerly considered as a recessive allele, had in fact a dominant expression with a low penetrance.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5272966/fullTextXML"
+   },
+   {
+    "id": "PMC5271460",
+    "note": "The genetic cause is a short expansion of a (GCN)10 repeat encoding for polyalanine in the poly(A) binding protein nuclear 1 (PABPN1) gene to (GCN)12\u201317 repeats. The (GCN)11/Ala11 allele has so far been described to be either a polymorphism or a recessive allele with no effect on the phenotype in th",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5271460/fullTextXML"
    },
    {
     "note": "open-ended; reported pathogenic_max 18",
@@ -818,9 +875,14 @@
     "min": 10
    },
    {
+    "label": "reduced_penetrance",
+    "max": 11,
+    "min": 11
+   },
+   {
     "label": "pathogenic",
     "max": null,
-    "min": 11
+    "min": 12
    }
   ],
   "counted_segments": [

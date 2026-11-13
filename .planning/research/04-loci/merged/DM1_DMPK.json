@@ -4332,6 +4332,47 @@
    },
    "value": 5
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1165",
+     "note": "Normal alleles. 5-34 CTG repeats",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1165/bookXML"
+    },
+    {
+     "id": "PMC11298302",
+     "note": "The number of CTG repeats varies in the normal population from 5 to 34, and within this range the alleles are stably transmitted. Individuals with 35 to 49 repeats (variable alleles) do not have symptoms but their children are at an increased risk of inheriting larger repeats and having symptoms.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11298302"
+    },
+    {
+     "id": "PMC3499739",
+     "note": "The number of CTG-repeat units in stable nonpathogenic DMPK alleles ranges from 5 to 35.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML"
+    }
+   ],
+   "value": {
+    "normal": [
+     5,
+     34
+    ],
+    "pathogenic": [
+     50,
+     4000
+    ],
+    "premutation": [
+     35,
+     49
+    ]
+   }
+  },
   "intermediate_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

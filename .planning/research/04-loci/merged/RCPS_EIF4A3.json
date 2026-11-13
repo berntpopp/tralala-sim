@@ -1038,6 +1038,49 @@
    },
    "value": 2
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMID:24360810",
+     "note": "Sequencing strategies identified an expansion of a region with several repeats of 18- or 20-nucleotide motifs in the 5' untranslated region (5' UTR) of EIF4A3, which contained from 14 to 16 repeats in the affected individuals and from 3 to 12 repeats in 520 healthy individuals.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24360810&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC5996909",
+     "note": "Sanger sequencing of EIF4A3 5\u2032UTR in 380 unaffected individuals revealed 43 different alleles (Figure 1) in heterozygosis in 85% of individuals. The total number of repeats per allele varied from 2 to 17, and the most common alleles contained 7 (25.46%) or 8 (23.21%) repeats (Supplementary Figure S1",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5996909/fullTextXML"
+    },
+    {
+     "id": "PMID:29922329",
+     "note": "In conclusion, this study has shown that the large number of repeats in EIF4A3 does not represent a dynamic mutation and RCPS can arise in any population harboring alleles with the CGCA-20nt motif.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29922329&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:29112243",
+     "note": "Although the most frequent mutation in this study was the recurrent 16-repeat expansion in EIF4A3, there was an overrepresentation of the 14-repeat expansion, with mild phenotypic expression, thus suggesting that the number of these motifs could play a role in phenotypic delineation.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29112243&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     2,
+     12
+    ],
+    "pathogenic": [
+     14,
+     16
+    ]
+   }
+  },
   "composition_classifier": {
    "provenance": [
     {

@@ -567,56 +567,58 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
+    "id": "NBK268647",
+    "note": "Normal. Range from 2 to 24 G4C2 repeats",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML"
+   },
+   {
+    "id": "PMID:30979436",
+    "note": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-4",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC3200438",
+    "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FTDALS1_C9orf72"
+    "id": "NBK268647",
+    "note": "Normal. Range from 2 to 24 G4C2 repeats",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML"
+   },
+   {
+    "id": "PMID:30979436",
+    "note": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-4",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC3200438",
+    "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML"
    },
    {
     "note": "open-ended; reported pathogenic_max 4088",
@@ -715,18 +717,18 @@
   "bands": [
    {
     "label": "normal",
-    "max": 23,
+    "max": 24,
     "min": 2
    },
    {
-    "label": "intermediate",
-    "max": 30,
-    "min": 24
+    "label": "uncertain",
+    "max": 60,
+    "min": 25
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 31
+    "min": 61
    }
   ],
   "counted_segments": [

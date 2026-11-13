@@ -1,579 +1,687 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "BPES_FOXL2",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/BPES_FOXL2.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:1092",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "BPES_FOXL2",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/BPES_FOXL2.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:1092"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000648323.1",
-    "refseq": "NM_023067.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:1092",
-     "note": "via call_tool"
-    }
-   ]
-  },
-  {
-   "path": "identity.gene_strand",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "gene_strand",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:1092",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:1092"
+        }
+      ]
     },
     {
-     "source": "inferred",
-     "note": "Ala run found only in this strand's frame"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "override",
-   "value": {
-    "chrom": "chr3",
-    "start0": 138664862,
-    "end": 138664904,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg19",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr3;start=138664862;end=138664904",
-     "note": "14 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/FOXL2"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "override",
-   "value": {
-    "chrom": "chr3",
-    "start0": 138946020,
-    "end": 138946062,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg38",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062",
-     "note": "14 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/FOXL2"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "override",
-   "value": {
-    "chrom": "chr3",
-    "start0": 141687012,
-    "end": 141687054,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_t2t",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr3;start=141687012;end=141687054",
-     "note": "14 GCN codons"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/FOXL2"
-    }
-   ]
-  },
-  {
-   "path": "motifs.ref_copies",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "note": "14 codons"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": {
-    "orientation": "gene (coding strand)",
-    "units": {
-     "GCA": "Ala",
-     "GCC": "Ala",
-     "GCG": "Ala",
-     "GCT": "Ala"
-    },
-    "reference_codons_hg38": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG",
-    "composition_hg38": {
-     "GCG": 4,
-     "GCA": 5,
-     "GCC": 2,
-     "GCT": 3
-    },
-    "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0044",
-     "note": "GCN = GCA/GCT/GCC/GCG all observed"
-    }
-   ]
-  },
-  {
-   "path": "motifs.transitions",
-   "action": "add",
-   "value": {
-    "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
-    "counts": {
-     "GCA": {
-      "GCC": 2,
-      "GCG": 1,
-      "GCA": 1,
-      "GCT": 1
-     },
-     "GCC": {
-      "GCA": 1,
-      "GCG": 1
-     },
-     "GCG": {
-      "GCA": 1,
-      "GCT": 2
-     },
-     "GCT": {
-      "GCA": 2,
-      "GCG": 1
-     }
-    }
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "computed from UCSC hg38 tract sequence"
-    }
-   ]
-  },
-  {
-   "path": "motifs.grammar",
-   "action": "add",
-   "value": {
-    "segments": [
-     {
-      "name": "left_flank",
-      "kind": "fixed"
-     },
-     {
-      "name": "polyA",
-      "kind": "variable_body",
-      "alphabet": "GCN codons",
-      "ref_units": 14
-     },
-     {
-      "name": "right_flank",
-      "kind": "fixed"
-     }
-    ],
-    "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "One tract. The common allele is a duplication of the 30-bp 3' window of the tract. Pathogenicity depends on zygosity for the 19-Ala allele, so the variant catalog needs a per-allele inheritance tag."
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "name": "+10 Ala 30-bp dup (14->24)",
-     "hgvs": "NM_023067.4:c.672_701dup p.Ala225_Ala234dup",
-     "type": "in_frame_dup_of_ref_window",
-     "delta_units": 10,
-     "inheritance": "AD",
-     "clinvar": "VCV000004854 (pathogenic, 2 stars)",
-     "provenance": [
-      {
-       "source": "GeneFoundry/genereviews",
-       "tool": "genereviews_search_passages",
-       "id": "NBK1441:0036"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000648323.1",
+        "refseq": "NM_023067.4"
       },
-      {
-       "source": "GeneFoundry/clinvar",
-       "tool": "clinvar_search_variants",
-       "id": "VCV000004854"
-      }
-     ]
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:1092",
+          "note": "via call_tool"
+        }
+      ]
     },
     {
-     "name": "+5 Ala (14->19), homozygous",
-     "type": "in_frame_insertion",
-     "delta_units": 5,
-     "inheritance": "AR",
-     "provenance": [
-      {
-       "source": "STRchive",
-       "file": "data/STRchive-loci.json",
-       "field": "notes.details",
-       "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-      }
-     ]
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1441:0036"
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "inferred",
+          "note": "Ala run found only in this strand's frame"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clinvar",
-     "tool": "clinvar_search_variants",
-     "id": "VCV000004854"
+      "path": "coordinates.hg19",
+      "action": "override",
+      "value": {
+        "chrom": "chr3",
+        "start0": 138664862,
+        "end": 138664904,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr3;start=138664862;end=138664904",
+          "note": "14 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/FOXL2"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "notes.details",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "disease.protein_consequence",
-   "action": "add",
-   "value": {
-    "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
-    "frameshift": "not reported at this locus",
-    "transcript": "NM_023067.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:1092"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": [],
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "FOXL2",
-     "note": "0 assertions"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0007201 BPES": "Definitive (4)",
-    "MONDO:0012169 POF3": "Limited (1)"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "HGNC:1092",
-     "note": "release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.mondo",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease",
-     "id": "OMIM xref",
-     "note": "releases/2026-10-06"
-    }
-   ]
-  },
-  {
-   "path": "disease.orphanet",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/orphanet",
-     "tool": "orphanet_resolve_disease",
-     "id": "ORPHA:126"
-    }
-   ]
-  },
-  {
-   "path": "disease.hpo_terms",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/hpo",
-     "tool": "hpo_get_phenotypes_for_gene",
-     "id": "FOXL2",
-     "note": "hpo 2026-09-01; seed list not compared term by term"
-    }
-   ]
-  },
-  {
-   "path": "identity.panelapp",
-   "action": "add",
-   "value": {
-    "green_panels": 8
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/panelapp",
-     "tool": "panelapp_get_panels_for_genes",
-     "id": "FOXL2",
-     "note": "min_confidence=green, uk+australia"
-    }
-   ]
-  },
-  {
-   "path": "length_model.benign_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/FOXL2",
-     "note": "cross-check only"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/FOXL2",
-     "note": "cross-check only"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
-    "Sanger sequencing of the PCR product for exact codon count",
-    "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
-    "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "notes.detection",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "coordinates.hg38",
+      "action": "override",
+      "value": {
+        "chrom": "chr3",
+        "start0": 138946020,
+        "end": 138946062,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062",
+          "note": "14 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/FOXL2"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1423:0036"
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr3",
+        "start0": 141687012,
+        "end": 141687054,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval is 43 bp (not a codon multiple). The extra base at the genomic start lies outside the Ala run (gene-orientation 3' side). Start +1 gives 42 bp = 14 GCN codons; STRipy uses the same start (chr3:138946020).",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr3;start=141687012;end=141687054",
+          "note": "14 GCN codons"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/FOXL2"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/pubtator",
-     "tool": "pubtator_search_literature",
-     "id": "PMID:39900460"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
-    "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "per-locus catalog membership unverified"
-    }
-   ]
-  },
-  {
-   "path": "disease.inheritance",
-   "action": "override",
-   "value": [
-    "AD"
-   ],
-   "provenance": [
-    {
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1441:0026",
-     "note": "BPES is inherited in an autosomal dominant manner. Biallelic BPES reported once: consanguineous family, heterozygotes for a short polyalanine expansion unaffected, homozygotes typical BPES [Nallathambi et al 2007] (kept as this note only)"
+      "path": "motifs.ref_copies",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "note": "14 codons"
+        }
+      ]
     },
     {
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1441:0010",
-     "note": "the one exception: a 19-alanine expansion asymptomatic on one allele, BPES on both"
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "orientation": "gene (coding strand)",
+        "units": {
+          "GCA": "Ala",
+          "GCC": "Ala",
+          "GCG": "Ala",
+          "GCT": "Ala"
+        },
+        "reference_codons_hg38": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG",
+        "composition_hg38": {
+          "GCG": 4,
+          "GCA": 5,
+          "GCC": 2,
+          "GCT": 3
+        },
+        "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0044",
+          "note": "GCN = GCA/GCT/GCC/GCG all observed"
+        }
+      ]
     },
     {
-     "source": "tralala maintainer decision",
-     "note": "AD only, as SCA2 (#51)"
-    }
-   ],
-   "reason": "One inheritance per disease entry; AD only, the single biallelic family is a provenance note."
-  },
-  {
-   "path": "motifs.reference_motif_reference_orientation",
-   "action": "override",
-   "value": [
-    "NGC"
-   ],
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062",
-     "note": "the + strand reads NGC codons; the gene is on the minus strand, so GCN is the gene orientation"
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
+        "counts": {
+          "GCA": {
+            "GCC": 2,
+            "GCG": 1,
+            "GCA": 1,
+            "GCT": 1
+          },
+          "GCC": {
+            "GCA": 1,
+            "GCG": 1
+          },
+          "GCG": {
+            "GCA": 1,
+            "GCT": 2
+          },
+          "GCT": {
+            "GCA": 2,
+            "GCG": 1
+          }
+        }
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "computed from UCSC hg38 tract sequence"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "pathogenic_motif_reference_orientation",
-     "note": "STRchive gives NGC in reference orientation"
-    }
-   ],
-   "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC."
-  },
-  {
-   "path": "disease.clinvar",
-   "action": "add",
-   "value": [
-    {
-     "variation_id": 4862,
-     "classification": "Pathogenic",
-     "review_status": "criteria provided, multiple submitters, no conflicts",
-     "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
-     "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
-     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
-     "retrieved": "2026-11-12",
-     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 15
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": {
+        "segments": [
+          {
+            "name": "left_flank",
+            "kind": "fixed"
+          },
+          {
+            "name": "polyA",
+            "kind": "variable_body",
+            "alphabet": "GCN codons",
+            "ref_units": 14
+          },
+          {
+            "name": "right_flank",
+            "kind": "fixed"
+          }
+        ],
+        "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "One tract. The common allele is a duplication of the 30-bp 3' window of the tract. Pathogenicity depends on zygosity for the 19-Ala allele, so the variant catalog needs a per-allele inheritance tag."
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "value": 19
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "name": "+10 Ala 30-bp dup (14->24)",
+          "hgvs": "NM_023067.4:c.672_701dup p.Ala225_Ala234dup",
+          "type": "in_frame_dup_of_ref_window",
+          "delta_units": 10,
+          "inheritance": "AD",
+          "clinvar": "VCV000004854 (pathogenic, 2 stars)",
+          "provenance": [
+            {
+              "source": "GeneFoundry/genereviews",
+              "tool": "genereviews_search_passages",
+              "id": "NBK1441:0036"
+            },
+            {
+              "source": "GeneFoundry/clinvar",
+              "tool": "clinvar_search_variants",
+              "id": "VCV000004854"
+            }
+          ]
+        },
+        {
+          "name": "+5 Ala (14->19), homozygous",
+          "type": "in_frame_insertion",
+          "delta_units": 5,
+          "inheritance": "AR",
+          "provenance": [
+            {
+              "source": "STRchive",
+              "file": "data/STRchive-loci.json",
+              "field": "notes.details",
+              "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1441:0036"
+        },
+        {
+          "source": "GeneFoundry/clinvar",
+          "tool": "clinvar_search_variants",
+          "id": "VCV000004854"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "notes.details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
+        "frameshift": "not reported at this locus",
+        "transcript": "NM_023067.4"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:1092"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen",
+      "action": "add",
+      "value": [],
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "FOXL2",
+          "note": "0 assertions"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0007201 BPES": "Definitive (4)",
+        "MONDO:0012169 POF3": "Limited (1)"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:1092",
+          "note": "release 2026-11-08"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "OMIM xref",
+          "note": "releases/2026-10-06"
+        }
+      ]
+    },
+    {
+      "path": "disease.orphanet",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/orphanet",
+          "tool": "orphanet_resolve_disease",
+          "id": "ORPHA:126"
+        }
+      ]
+    },
+    {
+      "path": "disease.hpo_terms",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hpo",
+          "tool": "hpo_get_phenotypes_for_gene",
+          "id": "FOXL2",
+          "note": "hpo 2026-09-01; seed list not compared term by term"
+        }
+      ]
+    },
+    {
+      "path": "identity.panelapp",
+      "action": "add",
+      "value": {
+        "green_panels": 8
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/panelapp",
+          "tool": "panelapp_get_panels_for_genes",
+          "id": "FOXL2",
+          "note": "min_confidence=green, uk+australia"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/FOXL2",
+          "note": "cross-check only"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13147215",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml",
+          "note": "The WT polyalanine tract is located between position p.221 and p.234, consists of 14 alanine residues and is strictly conserved amongst mammals [124, 126]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1441",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML",
+          "note": "FOXL2 contains a polyalanine tract of 14 residues. Expansions from 14 to 24 alanine residues in this region represent about 24% of all intragenic pathogenic variants [De Baere et al 2003, Matton et al 2026]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17089161",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17089161&rettype=abstract&retmode=text",
+          "note": "Heterozygous polyalanine expansions of +10 residues (FOXL2-Ala24) account for 30% of FOXL2 mutations and are fully penetrant for the eyelid phenotype. Here we describe the first homozygous FOXL2 mutation leading to a polyalanine expansion of +5 residues (FOXL2-Ala19)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:16131596",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16131596&rettype=abstract&retmode=text",
+          "note": "Because of clinical aspects of BPES and abnormal ovarian function we suspected a mutation of her FOXL2 gene and found a new in-frame mutation (904_939dup36) on one allele, leading to a 12 alanine expansion within the polyalanine domain."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:12149404",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12149404&rettype=abstract&retmode=text",
+          "note": "In a Slovenian POF patient, a novel 30 bp deletion was identified that was predicted to remove 10 out of 14 alanines (A221_A230del), from the polyalanine tract downstream of the winged helix/forkhead domain of the FOXL2 protein."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC4593235",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4593235&retmode=xml",
+          "note": "Affected individuals in family A showed an indel mutation c.675_690delinsT, consisting of a 16-bp deletion and 1-bp (T) insertion, which is predicted to remove 5 out of 14 alanine residues (p.Ala226_Ala230del) from the poly-Ala tract located downstream of the winged helix/forkhead domain of the FOXL"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/FOXL2",
+          "note": "cross-check only"
+        }
+      ],
+      "value": 24,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
+        "Sanger sequencing of the PCR product for exact codon count",
+        "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
+        "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "notes.detection",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1423:0036"
+        },
+        {
+          "source": "GeneFoundry/pubtator",
+          "tool": "pubtator_search_literature",
+          "id": "PMID:39900460"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
+        "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "per-locus catalog membership unverified"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "override",
+      "value": [
+        "AD"
+      ],
+      "provenance": [
+        {
+          "source": "GeneReviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1441:0026",
+          "note": "BPES is inherited in an autosomal dominant manner. Biallelic BPES reported once: consanguineous family, heterozygotes for a short polyalanine expansion unaffected, homozygotes typical BPES [Nallathambi et al 2007] (kept as this note only)"
+        },
+        {
+          "source": "GeneReviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1441:0010",
+          "note": "the one exception: a 19-alanine expansion asymptomatic on one allele, BPES on both"
+        },
+        {
+          "source": "tralala maintainer decision",
+          "note": "AD only, as SCA2 (#51)"
+        }
+      ],
+      "reason": "One inheritance per disease entry; AD only, the single biallelic family is a provenance note."
+    },
+    {
+      "path": "motifs.reference_motif_reference_orientation",
+      "action": "override",
+      "value": [
+        "NGC"
+      ],
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=138946020;end=138946062",
+          "note": "the + strand reads NGC codons; the gene is on the minus strand, so GCN is the gene orientation"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "field": "pathogenic_motif_reference_orientation",
+          "note": "STRchive gives NGC in reference orientation"
+        }
+      ],
+      "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC."
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 4862,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, multiple submitters, no conflicts",
+          "title": "NM_023067.3(FOXL2):c.684684AGCTGCGGCTGCAGC[3] (p.Ala234_Gly235insAlaAlaAlaAlaAlaAlaAlaAlaAlaAla)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "FOXL2[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "uncertain": [
+          4,
+          13
+        ],
+        "normal": [
+          14,
+          14
+        ],
+        "reduced_penetrance": [
+          19,
+          19
+        ],
+        "pathogenic": [
+          24,
+          24
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13147215",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml",
+          "note": "The WT polyalanine tract is located between position p.221 and p.234, consists of 14 alanine residues and is strictly conserved amongst mammals [124, 126]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "NBK1441",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML",
+          "note": "FOXL2 contains a polyalanine tract of 14 residues. Expansions from 14 to 24 alanine residues in this region represent about 24% of all intragenic pathogenic variants [De Baere et al 2003, Matton et al 2026]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17089161",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17089161&rettype=abstract&retmode=text",
+          "note": "Heterozygous polyalanine expansions of +10 residues (FOXL2-Ala24) account for 30% of FOXL2 mutations and are fully penetrant for the eyelid phenotype. Here we describe the first homozygous FOXL2 mutation leading to a polyalanine expansion of +5 residues (FOXL2-Ala19)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:16131596",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16131596&rettype=abstract&retmode=text",
+          "note": "Because of clinical aspects of BPES and abnormal ovarian function we suspected a mutation of her FOXL2 gene and found a new in-frame mutation (904_939dup36) on one allele, leading to a 12 alanine expansion within the polyalanine domain."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:12149404",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12149404&rettype=abstract&retmode=text",
+          "note": "In a Slovenian POF patient, a novel 30 bp deletion was identified that was predicted to remove 10 out of 14 alanines (A221_A230del), from the polyalanine tract downstream of the winged helix/forkhead domain of the FOXL2 protein."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC4593235",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4593235&retmode=xml",
+          "note": "Affected individuals in family A showed an indel mutation c.675_690delinsT, consisting of a 16-bp deletion and 1-bp (T) insertion, which is predicted to remove 5 out of 14 alanine residues (p.Ala226_Ala230del) from the poly-Ala tract located downstream of the winged helix/forkhead domain of the FOXL"
+        }
+      ]
     }
-   ],
-   "chosen": 15,
-   "reason": "No source I checked reports 15-18; kept STRchive as the 'any expansion' floor and recorded STRipy. Allele-specific inheritance lives in the variant catalog."
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "codon_alphabet",
-   "in_frame_dup_of_ref_window",
-   "zygosity_dependent_pathogenicity",
-   "protein_consequence"
   ],
-  "note": "One tract. The common allele is a duplication of the 30-bp 3' window of the tract. Pathogenicity depends on zygosity for the 19-Ala allele, so the variant catalog needs a per-allele inheritance tag."
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 14,
-   "normal": true,
-   "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 15
+        },
+        {
+          "source": "STRipy",
+          "value": 19
+        }
+      ],
+      "chosen": 15,
+      "reason": "No source I checked reports 15-18; kept STRchive as the 'any expansion' floor and recorded STRipy. Allele-specific inheritance lives in the variant catalog."
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "codon_alphabet",
+      "in_frame_dup_of_ref_window",
+      "zygosity_dependent_pathogenicity",
+      "protein_consequence"
+    ],
+    "note": "One tract. The common allele is a duplication of the 30-bp 3' window of the tract. Pathogenicity depends on zygosity for the 19-Ala allele, so the variant catalog needs a per-allele inheritance tag."
   },
-  "hg38": {
-   "copies": 14,
-   "normal": true,
-   "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 14,
+      "normal": true,
+      "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
+    },
+    "hg38": {
+      "copies": 14,
+      "normal": true,
+      "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
+    },
+    "t2t": {
+      "copies": 14,
+      "normal": true,
+      "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
+    }
   },
-  "t2t": {
-   "copies": 14,
-   "normal": true,
-   "codons": "GCGGCAGCCGCAGCGGCTGCAGCAGCTGCGGCTGCAGCCGCG"
-  }
- },
- "gaps": [
-  "Exact codon window of the 19-Ala allele not checked"
- ],
- "unverified": [
-  "Seed notes say allelic dropout in short reads (PMID 42100494); not read"
- ]
+  "gaps": [
+    "Exact codon window of the 19-Ala allele not checked"
+  ],
+  "unverified": [
+    "Seed notes say allelic dropout in short reads (PMID 42100494); not read"
+  ]
 }

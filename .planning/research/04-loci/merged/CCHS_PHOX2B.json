@@ -1391,6 +1391,41 @@
    },
    "value": 7
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1427",
+     "note": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004].",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML"
+    },
+    {
+     "id": "PMC7503443",
+     "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+    }
+   ],
+   "value": {
+    "normal": [
+     7,
+     20
+    ],
+    "pathogenic": [
+     26,
+     33
+    ],
+    "reduced_penetrance": [
+     24,
+     25
+    ]
+   }
+  },
   "intermediate_max": {
    "provenance": [
     {
@@ -1460,6 +1495,23 @@
   "pathogenic_min": {
    "provenance": [
     {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1427",
+     "note": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004].",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML"
+    },
+    {
+     "id": "PMC7503443",
+     "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+    },
+    {
      "id": "NBK1427:0004",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
@@ -1469,7 +1521,7 @@
      "url": "https://api.stripy.org/locus/PHOX2B"
     }
    ],
-   "reason": "GeneReviews: 24 (and most 25) fully penetrant, later onset; STRipy >=24",
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1481,7 +1533,7 @@
     },
     "value": 26
    },
-   "value": 24
+   "value": 26
   },
   "weights": {
    "provenance": [
