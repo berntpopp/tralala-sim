@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:26112709",
+     "source": "PubMed"
+    },
+    {
+     "note": "Table in PMC4733707",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr5:146258249-146258401 (152 bp at reference); hg38: chr5:146878686-146878838 (152 bp at reference); t2t: chr5:147414692-147414859 (167 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "GCCAGCGCACTCACCCTC",
+     "name": "chen2015",
+     "reverse_primer": "TGCTGGGAAAGAGTCGTG"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

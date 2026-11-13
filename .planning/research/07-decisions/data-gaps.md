@@ -127,7 +127,7 @@ has exactly one exact match per build on the expected strand, and the outer ends
 
 **Still missing:** HTT (flanking pair), CEL, PLIN4, VWA1, MUC1 extras, and all polyalanine and FAME loci.
 
-**Ingested (2026-11-13, top 10 loci).** `tools/build_pack.py` now reads overlay `assays.amplicon` (shared helper
+**Ingested (2026-11-13, 15 loci: the top 10, then the 5 further chen2015 loci).** `tools/build_pack.py` now reads overlay `assays.amplicon` (shared helper
 `pack_draft.assays`, used by the STR and segmented builders) and writes pack `assays.amplicon` with provenance at
 `/assays/amplicon`. The build stops unless, on every build, each primer has exactly one site in the body +- `flank_bp`
 window (forward as written, reverse reverse-complemented) and the product holds the whole body. One pair per locus:
@@ -139,15 +139,13 @@ window (forward as written, reverse reverse-complemented) and the product holds 
 | FTDALS1_C9orf72 | dejesus2011_flanking | verbatim in PMID:37138766 |
 | DM1_DMPK | emqn_copenhagen_pcr | verbatim in PMID:22643181 (Brook 101/102) |
 | DM2_CNBP | emqn_nijmegen_lr_pcr | verbatim in PMID:22643181 |
-| SCA1_ATXN1, SCA2_ATXN2, SCA3_ATXN3 | chen2015 | verbatim in PMID:26112709 table (first author Chen) |
+| SCA1_ATXN1, SCA2_ATXN2, SCA3_ATXN3, SCA7_ATXN7, SCA8_ATXN8OS, SCA12_PPP2R2B, SCA17_TBP, DRPLA_ATN1 | chen2015 | verbatim in PMID:26112709 table (first author Chen) |
 | FRDA_FXN | setI_long | verbatim in PMID:39574782 |
 | SCA27B_FGF14 | fgf14_F1_R1 | verbatim in PMID:39574782 |
 
 Not ingested: FXS_FMR1 psu_primer3 (same CGG product as Fu c/f, so not a distinct assay); DM1_DMPK
 emqn_nijmegen_lr_pcr (one lab's variant of the same product); FRDA_FXN setII_517F_629R (517F has no exact T2T match, Q8);
-HTT HD1/HD3 and Hu4/Hu5 (rejected above); SCA6 (no exact hg38 match). The chen2015 pairs for SCA7, SCA8, SCA12, SCA17 and
-DRPLA pass the same text and in-silico checks but are outside the approved top 10; they can be added with the same
-overlay entry.
+HTT HD1/HD3 and Hu4/Hu5 (rejected above); SCA6 (no exact hg38 match).
 
 **Licence.** Oligo sequences are facts, cited by PMID. No article text is copied.
 
@@ -169,7 +167,7 @@ overlay entry.
 
 1. Ingest the 34 `ingest: now` pmfs whose `review[]` is empty or offset-free, after deciding Q1-Q3. Then
    `build_pack.py --check` and `make schemas`. This removes the issue #10 placeholder from about half the packs.
-2. ~~Add a small builder path for `assays.amplicon` from overlays, and ingest the primer pairs (#12).~~ Done for 10 loci
+2. ~~Add a small builder path for `assays.amplicon` from overlays, and ingest the primer pairs (#12).~~ Done for 15 loci
    (see "#12 PCR primers").
 3. Decide Q5 (ClinVar field) and ingest `disease.clinvar` (#9).
 4. Builder support for segment-targeted pmfs (7 loci, including HTT and ATXN3), and AGG-class weights for FMR1.

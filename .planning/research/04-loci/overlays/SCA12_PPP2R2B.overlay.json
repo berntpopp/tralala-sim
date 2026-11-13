@@ -443,6 +443,32 @@
           "note": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined."
         }
       ]
+    },
+    {
+      "path": "assays.amplicon",
+      "action": "add",
+      "value": [
+        {
+          "name": "chen2015",
+          "forward_primer": "GCCAGCGCACTCACCCTC",
+          "reverse_primer": "TGCTGGGAAAGAGTCGTG"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:26112709"
+        },
+        {
+          "source": "literature",
+          "note": "Table in PMC4733707"
+        },
+        {
+          "source": "UCSC sequence (in-silico check)",
+          "note": "hg19: chr5:146258249-146258401 (152 bp at reference); hg38: chr5:146878686-146878838 (152 bp at reference); t2t: chr5:147414692-147414859 (167 bp at reference)"
+        }
+      ],
+      "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
     }
   ],
   "conflicts": [
