@@ -19,7 +19,7 @@ pub fn wgs_coverages(total_coverage: f64, copies: u32, fractions: &[f64]) -> Vec
 }
 
 /// Start positions of `needle` in `hay`, ignoring ASCII case (reference FASTA may be soft-masked).
-fn matches(hay: &[u8], needle: &[u8]) -> Vec<usize> {
+pub(crate) fn matches(hay: &[u8], needle: &[u8]) -> Vec<usize> {
     if needle.is_empty() || needle.len() > hay.len() {
         return Vec::new();
     }
