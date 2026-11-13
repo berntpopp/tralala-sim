@@ -422,3 +422,49 @@ fn concurrent_jobs_get_their_own_tmpdir() {
     seen.dedup();
     assert_eq!(seen.len(), 2, "one TMPDIR per haplotype job: {seen:?}");
 }
+
+#[test]
+fn two_wgs_libraries_sharing_fake_adapter_succeed_with_unique_read_names() {
+    let run_two = |tag: &str, threads: u32| -> PathBuf {
+        let (cfg, out) = toy_config(tag, threads);
+        let text = fs::read_to_string(&cfg)
+            .expect("cfg")
+            .replace(
+                "coverage = 10.0\nadapters = [\"native_basic\", \"fake\"]",
+                "coverage = 3.0\nadapters = [\"fake\"]\n\n[[library]]\nkind = \"wgs\"\ncoverage = 5.0\nadapters = [\"fake\"]",
+            );
+        assert_eq!(
+            text.matches("[[library]]").count(),
+            2,
+            "expected 2 libraries"
+        );
+        fs::write(&cfg, text).expect("write cfg");
+        let r = tralala(&["simulate", cfg.to_str().expect("utf8")]);
+        assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+        out
+    };
+    let (o1, o4) = (run_two("two-lib1", 1), run_two("two-lib4", 4));
+    assert_eq!(content_hashes(&o1), content_hashes(&o4));
+    let haps = read_fasta(&o1.join("haplotypes.fa"));
+    let mut all_ids = std::collections::BTreeSet::new();
+    for li in [0, 1] {
+        let reads = read_fastq(&o1.join(format!("reads/L{li}.fake.R1.fastq")));
+        assert!(!reads.is_empty(), "L{li} has no reads");
+        for id in reads.keys() {
+            assert!(all_ids.insert(id.clone()), "duplicate read id {id}");
+        }
+        let manifest =
+            fs::read_to_string(o1.join(format!("reads/L{li}.fake.manifest.tsv"))).expect("tsv");
+        for line in manifest.lines().skip(1) {
+            let r: Vec<&str> = line.split('\t').collect();
+            let (s, e): (usize, usize) = (r[3].parse().expect("s"), r[4].parse().expect("e"));
+            let src = &haps[r[1]][s..e];
+            let want = if r[5] == "+" {
+                src.to_owned()
+            } else {
+                revcomp(src)
+            };
+            assert_eq!(&reads[r[0]], &want, "L{li} {}", r[0]);
+        }
+    }
+}
