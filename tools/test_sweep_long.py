@@ -1,0 +1,68 @@
+"""Unit tests for tools/sweep_long.py (strata rules, TOML writer, the shipped spec), no tools needed.
+
+    python3 -I -m unittest discover -s tools
+"""
+import json
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+import sweep_long
+
+RULES = {"very_long_bp": 3000, "very_long_min_bp": 300, "very_long_packs": [], "skip": []}
+
+
+def pack(bands, unit="CAG", pid="P"):
+    seg = {"id": "body", "kind": "repeat", "length": {"kind": "uniform", "min": 1, "max": 50},
+           "chain": {"start": {"U": 1.0}, "transitions": {"U": {"U": 1.0}}, "end_states": ["U"]}}
+    return {"id": pid, "segments": [seg], "units": {"U": unit},
+            "ranges": {"bands": [dict(zip(("label", "min", "max"), b)) for b in bands]}}
+
+
+class Strata(unittest.TestCase):
+    def test_sca7_like(self):
+        p = pack([("normal", 4, 27), ("intermediate", 28, 33), ("reduced_penetrance", 34, 36), ("pathogenic", 37, None)])
+        # 1.5 x 37 = 56 CAG = 168 bp, under very_long_min_bp: no very_long
+        self.assertEqual(sweep_long.strata(p, RULES), {"normal": 27, "intermediate": 30, "expanded": 56})
+
+    def test_very_long_and_no_pathogenic_band(self):
+        p = pack([("normal", 5, 44), ("premutation", 55, 200), ("pathogenic", 201, None)], unit="CGG")
+        self.assertEqual(sweep_long.strata(p, RULES)["very_long"], 1000)  # 3000 bp / 3
+        q = pack([("normal", 5, 8), ("uncertain", 9, None)])  # last band stands in for pathogenic
+        self.assertEqual(sweep_long.strata(q, RULES), {"normal": 8, "expanded": 14})
+        self.assertIn("very_long", sweep_long.strata(q, {**RULES, "very_long_packs": ["P"]}))
+
+    def test_no_bands(self):
+        self.assertEqual(sweep_long.strata(pack([]), RULES), {})
+
+
+class Writer(unittest.TestCase):
+    def test_inline_round_trips(self):
+        v = {"copy": 2, "class": "x", "lengths": {"body": 10}, "fraction": 0.5, "on": True, "l": ["a", 1]}
+        self.assertEqual(tomllib.loads(f"v = {sweep_long.inline(v)}")["v"], v)
+
+    def test_seed_is_per_name(self):
+        self.assertEqual(sweep_long.case_seed(1, "a"), sweep_long.case_seed(1, "a"))
+        self.assertNotEqual(sweep_long.case_seed(1, "a"), sweep_long.case_seed(1, "b"))
+        self.assertLess(sweep_long.case_seed(1, "a"), 2 ** 31)
+
+    def test_shipped_spec_writes_valid_toml(self):
+        spec = Path(__file__).resolve().parent / "sweeps" / "lr-diverse.toml"
+        with tempfile.TemporaryDirectory() as d:
+            args = type("A", (), {"spec": spec, "fasta": "/x/hg38.fa", "out": d, "packs": str(sweep_long.ROOT / "packs")})
+            sweep_long.write(args)
+            rows = (Path(d) / "cases.tsv").read_text().splitlines()[1:]
+            kinds = {r.split("\t")[1] for r in rows}
+            self.assertEqual(kinds, {"wgs", "cas9", "amplicon"})
+            for r in rows:
+                cfg = tomllib.loads((Path(d) / r.split("\t")[0] / "run.toml").read_text())
+                self.assertEqual(cfg["reference"]["hg38"]["align"], "genome")
+                for loc in cfg["locus"]:
+                    p = json.loads(Path(loc["pack"]).read_text())
+                    if p["chrom_class"] == "X" and cfg["sample"]["sex"] == "XY":
+                        self.assertTrue(all(h["copy"] == 1 for h in loc.get("haplotype", [])), r)
+
+
+if __name__ == "__main__":
+    unittest.main()

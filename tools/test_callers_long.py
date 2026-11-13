@@ -1,0 +1,52 @@
+"""Unit tests for tools/callers_long.py (composition scoring, truth units, oracle phase tag), no tools needed.
+
+    python3 -I -m unittest discover -s tools
+"""
+import unittest
+
+import callers_long as cl
+
+# CJD_PRNP-like copy: fixed r1 (5 bp), body R2 R2 R3 (4 bp units), fixed r4, in 3 bp flanks.
+SEQ = "fffAAAAACCCCCCCCGGGGTTTTTfff"
+HAP = {"locus": "L", "copy": 1, "fraction": 1.0, "haplotype": "L.c1.1",
+       "map": [{"flank_ref_start0": 0, "hap": [0, 3]}, {"hap": [3, 8], "segment": "r1"},
+               {"hap": [8, 12], "segment": "body"}, {"hap": [12, 16], "segment": "body"},
+               {"hap": [16, 20], "segment": "body"}, {"hap": [20, 25], "segment": "r4"},
+               {"flank_ref_start0": 9, "hap": [25, 28]}],
+       "segments": [{"id": "r1", "repeat": False}, {"id": "body", "repeat": True}, {"id": "r4", "repeat": False}]}
+
+
+class Units(unittest.TestCase):
+    def test_truth_and_fixed_units(self):
+        seqs = {"L.c1.1": SEQ}
+        self.assertEqual(cl.truth_units([HAP], seqs), {"L": [["AAAAA", "CCCC", "CCCC", "GGGG", "TTTTT"]]})
+        self.assertEqual(cl.fixed_units([HAP], seqs), {"L": ["AAAAA", "TTTTT"]})
+
+    def test_largest_component_wins(self):
+        minor = {**HAP, "fraction": 0.3, "haplotype": "L.c1.2"}
+        major = {**HAP, "fraction": 0.7}
+        self.assertIs(cl.main_components([minor, major])[("L", 1)], major)
+
+
+class Composition(unittest.TestCase):
+    def test_edit(self):
+        self.assertEqual(cl.edit(list("AAB"), list("AB")), 1)
+        self.assertEqual(cl.edit([], list("AB")), 2)
+
+    def test_comp_acc_pairs_alleles(self):
+        t = [list("AAB"), list("AAAAB")]
+        self.assertEqual(cl.comp_acc(t, [list("AAAAB"), list("AAB")]), 1.0)  # order-free
+        self.assertAlmostEqual(cl.comp_acc(t, [list("AAB"), list("AAAB")]), 1 - 1 / 8)
+        self.assertIsNone(cl.comp_acc(t, [list("AAB")]))  # a lost allele is no composition call
+        self.assertEqual(cl.comp_acc([list("AB")], [list("CDEFG")]), 0.0)  # floored
+
+
+class Phase(unittest.TestCase):
+    def test_hp_tag(self):
+        self.assertTrue(cl.hp_tag("tll:20dc781a:SCA7_ATXN7.c2.1:67\t0\tchr3").endswith("\tHP:i:2"))
+        self.assertEqual(cl.hp_tag("@HD\tVN:1.6"), "@HD\tVN:1.6")
+        self.assertEqual(cl.hp_tag("other_read\t0\tchr3"), "other_read\t0\tchr3")
+
+
+if __name__ == "__main__":
+    unittest.main()

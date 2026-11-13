@@ -1,0 +1,272 @@
+"""More long-read callers for tools/bench.py (`call --caller vamos|treat|nanorepeat|tandem_genotypes|strdust`).
+
+Each writes its own catalogue from the run's catalogs/ (pack interval and motifs as tralala emits them, no
+truth) into <run>/bench/, runs on one BAM and returns calls in bench.records shape, `REPCN` in units of the
+primary motif over the whole interval (compared with truth `al_units` by bench.compare). Conversions:
+- vamos 3.1.1: BED `chrom start0 end m1,m2,...` (-Z: 0-based) with every motif of catalogs/longtr.bed plus
+  the sequences of the pack's fixed segments inside the interval (constant bases, cut from haplotypes.fa;
+  without them vamos must spell e.g. PRNP's R1 out of octarepeat motifs). vamos phases on the HP tag or on
+  flank SNVs, and tralala's flanks have none by default, so unphased it reports one allele. The BAM gets an
+  oracle HP:i:<copy> from the read name (tll:<fp>:<locus>.c<copy>.<n>:<i>): vamos is scored as on perfectly
+  phased reads. Allele = sum of its ALTANNO_H<n> motif lengths (bp) / primary motif length. `comp_acc`:
+  per-unit composition accuracy against truth units (comp_acc below).
+- TREAT (assembly mode, otter local assembly): BED `chrom start0 end id`; FORMAT GT_LEN is the allele bp + 1
+  (TREAT counts the BED start base); units = (GT_LEN - 1) / primary motif length. TREAT runs its steps through
+  os.system and exits 0 on failure, so a missing sample.vcf.gz is a hard error.
+- NanoRepeat 1.8.3: BED `chrom start0 end primary` (one motif per locus; it sizes the whole interval in that
+  motif); output columns 5-7 = allele count and sizes in motif units. -d hifi or ont_q20 by BAM name.
+- tandem-genotypes 1.9.2: needs LAST alignments (MAF), not minimap2: per locus, a reference window of the
+  interval +- --tg-margin, the BAM's reads in it (samtools fastq), lastdb -uNEAR, last-train, lastal |
+  last-split, then tandem-genotypes -o2 on `win start-off end-off primary`. Columns 7-8 are copy-number changes
+  against the reference interval: units = (end - start) / motif length + change.
+- STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
+  --haploid chrX,chrY for --sex male; FORMAT FRB = full repeat length (bp) per allele.
+"""
+import gzip
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust")
+EXTRA_COLS = {"vamos": ["comp_acc"]}
+
+
+def add_args(k):
+    k.add_argument("--vamos", default="vamos")
+    k.add_argument("--treat", default="TREAT.py", help="TREAT.py; run with python3 from PATH (needs python3.6 there)")
+    k.add_argument("--nanorepeat", default="nanoRepeat.py")
+    k.add_argument("--tandem-genotypes", default="tandem-genotypes")
+    k.add_argument("--strdust", default="STRdust")
+    k.add_argument("--tool-path", default="", help="dirs prepended to PATH for these callers (LAST, otter, ...)")
+    k.add_argument("--tg-margin", type=int, default=26000, help="tandem-genotypes window: interval +- this many bp")
+
+
+def extra(caller, called, row):
+    """Extra TSV columns for one compared row."""
+    if caller != "vamos":
+        return {}
+    return {"comp_acc": called.get(row["locus"], (None, None, {}, {}))[3].get("COMP_ACC", "NA")}
+
+
+def loci(d):
+    """[(id, chrom, start0, end, primary motif, [all motifs])] from the run's straglr.bed and longtr.bed."""
+    cat = Path(d) / "catalogs"
+    allm = {f[4]: f[3].split(",") for f in (ln.split("\t") for ln in (cat / "longtr.bed").read_text().splitlines())}
+    return [(f[4], f[0], int(f[1]), int(f[2]), f[3], allm[f[4]])
+            for f in (ln.split("\t") for ln in (cat / "straglr.bed").read_text().splitlines())]
+
+
+def rec(chrom, start0, units):
+    return (chrom, str(start0), {}, {"REPCN": "/".join(str(round(u)) for u in units) if units else ".", "REPCI": "."})
+
+
+def sh(argv, a, **kw):
+    """Run a tool; non-zero exit is a hard error with its stderr tail."""
+    env = dict(os.environ, PATH=":".join(p for p in (a.tool_path, os.environ.get("PATH", "")) if p))
+    r = subprocess.run([str(x) for x in argv], capture_output=True, text=True, env=env, **kw)
+    if r.returncode:
+        sys.exit(f"bench: {argv[0]} failed:\n{r.stderr.strip()[-1500:]}")
+    return r.stdout
+
+
+def haploid(a, chrom):
+    return a.sex == "male" and chrom in ("chrX", "chrY", "X", "Y")
+
+
+def run(a, bam, d, prefix):
+    out = Path(f"{prefix}.{a.caller}")
+    out.mkdir(parents=True, exist_ok=True)
+    ls = loci(d)
+    if not ls:
+        return {}  # every locus skipped (patched build)
+    return {"vamos": vamos, "treat": treat, "nanorepeat": nanorepeat, "tandem_genotypes": tandem_genotypes,
+            "strdust": strdust}[a.caller](a, bam, Path(d), out, ls)
+
+
+def vcf_rows(text):
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            f = line.split("\t")
+            yield f, dict(kv.partition("=")[::2] for kv in f[7].split(";")), dict(zip(f[8].split(":"), f[9].split(":")))
+
+
+def hp_tag(line):
+    """A SAM line with HP:i:<copy> added from its tralala read name (tll:<fp>:<locus>.c<copy>.<n>:<i>)."""
+    m = None if line[0] == "@" else re.search(r":[^:]*\.c(\d+)\.\d+:", line.split("\t", 1)[0] + ":")
+    return line + f"\tHP:i:{m.group(1)}" if m else line
+
+
+def vamos(a, bam, d, out, ls):
+    haps = json.loads((d / "truth.json").read_text())
+    seqs = fasta(d / "haplotypes.fa")
+    fixed, truth = fixed_units(haps, seqs), truth_units(haps, seqs)
+    bed = "".join(f"{c}\t{s}\t{e}\t{','.join(dict.fromkeys(m + fixed.get(i, [])))}\n" for i, c, s, e, _, m in ls)
+    (out / "vamos.bed").write_text(bed)
+    # oracle phase: HP = the copy in the read name
+    sam = sh(["samtools", "view", "-h", bam], a)
+    sh(["samtools", "view", "-b", "-o", out / "hp.bam", "-"], a, input="\n".join(map(hp_tag, sam.splitlines())) + "\n")
+    sh(["samtools", "index", out / "hp.bam"], a)
+    sh([a.vamos, "--read", "-b", out / "hp.bam", "-r", out / "vamos.bed", "-Z", "-U", "-L", 100000, "-s", "bench",
+        "-o", out / "vamos.vcf", "-t", a.threads], a)
+    by_pos = {(c, s + 1, e): (i, p) for i, c, s, e, p, _ in ls}
+    calls = {}
+    for f, info, fmt in vcf_rows((out / "vamos.vcf").read_text()):
+        i, p = by_pos[(f[0], int(f[1]), int(info["END"]))]
+        ru = info["RU"].split(",")
+        gt = [g for g in re.split("[/|]", fmt.get("GT", ".")) if g != "."]
+        alleles = []
+        for h in ("H1", "H2")[:len(gt)]:
+            ann = info.get(f"ALTANNO_{h}", info.get("ALTANNO_H1"))  # 1/1: H1 only
+            alleles.append([ru[int(x)] for x in re.split("[-,]", ann) if x != ""] if ann not in (None, ".") else [])
+        calls[i] = rec(f[0], f[1], [sum(map(len, al)) / len(p) for al in alleles])
+        acc = comp_acc(truth.get(i, []), alleles)
+        calls[i][3]["COMP_ACC"] = "NA" if acc is None else f"{acc:.4f}"
+    return calls
+
+
+def treat(a, bam, d, out, ls):
+    (out / "treat.bed").write_text("".join(f"{c}\t{s}\t{e}\t{i}\n" for i, c, s, e, _, _ in ls))
+    res = out / "asm"
+    argv = ["python3", a.treat, "assembly", "-b", out / "treat.bed", "-i", bam, "-o", res, "-r", a.reference,
+            "-t", a.threads]
+    if all(haploid(a, c) for _, c, *_ in ls):
+        argv += ["-p", 1]
+    if res.exists():
+        subprocess.run(["rm", "-rf", str(res)], check=True)  # TREAT refuses an existing output dir
+    sh(argv, a)
+    vcf = res / "sample.vcf.gz"
+    if not vcf.exists():
+        sys.exit(f"bench: TREAT wrote no {vcf} (see {res}/treat_run.log)")
+    by_id = {f"{c}:{s}-{e}": (i, p) for i, c, s, e, p, _ in ls}
+    calls = {}
+    for f, _, fmt in vcf_rows(gzip.open(vcf, "rt").read()):
+        fmt = dict(zip(f[8].split(";"), f[9].split(";")))  # TREAT separates FORMAT fields with ';'
+        i, p = by_id[f[2]]
+        bp = [int(x) - 1 for x in fmt.get("GT_LEN", ".").split("|") if x not in (".", "")]
+        calls[i] = rec(f[0], f[1], [x / len(p) for x in bp])
+    return calls
+
+
+def nanorepeat(a, bam, d, out, ls):
+    (out / "nr.bed").write_text("".join(f"{c}\t{s}\t{e}\t{p}\n" for _, c, s, e, p, _ in ls))
+    kind = "hifi" if "hifi" in Path(bam).name else "ont_q20"
+    sh([a.nanorepeat, "-i", bam, "-t", "bam", "-d", kind, "-r", a.reference, "-b", out / "nr.bed", "-c", a.threads,
+        "-o", out / "s"], a)
+    by_pos = {(c, s, e): (i, p) for i, c, s, e, p, _ in ls}
+    calls = {}
+    for ln in (out / "s.NanoRepeat_output.tsv").read_text().splitlines():
+        f = ln.split("\t")
+        i, _ = by_pos[(f[0], int(f[1]), int(f[2]))]
+        n = int(f[4]) if f[4].isdigit() else 0
+        calls[i] = rec(f[0], f[1], [float(x) for x in f[5:5 + n]])
+    return calls
+
+
+def tandem_genotypes(a, bam, d, out, ls):
+    calls = {}
+    for i, c, s, e, p, _ in ls:
+        w = out / i
+        w.mkdir(exist_ok=True)
+        off = max(0, s - a.tg_margin)
+        region = f"{c}:{off + 1}-{e + a.tg_margin}"
+        seq = sh(["samtools", "faidx", a.reference, region], a).split("\n", 1)[1]
+        (w / "win.fa").write_text(">win\n" + seq)
+        sh(["samtools", "view", "-b", "-F", "0x900", "-o", w / "r.bam", bam, region], a)  # fastq takes no region
+        sh(["samtools", "fastq", "-0", w / "r.fq", w / "r.bam"], a)  # -0: single-end reads (-o takes READ1/2 only)
+        if not (w / "r.fq").read_text().strip():
+            calls[i] = rec(c, s, [])
+            continue
+        sh(["lastdb", "-P", a.threads, "-uNEAR", w / "win", w / "win.fa"], a)
+        (w / "par").write_text(sh(["last-train", "-P", a.threads, "-Q0", w / "win", w / "r.fq"], a))
+        aln = sh(["lastal", "-P", a.threads, "-p", w / "par", w / "win", w / "r.fq"], a)
+        (w / "aln.maf").write_text(sh(["last-split"], a, input=aln))
+        (w / "cat.txt").write_text(f"win\t{s - off}\t{e - off}\t{p}\n")
+        rows = [ln.split("\t") for ln in sh([a.tandem_genotypes, "-o2", w / "cat.txt", w / "aln.maf"], a).splitlines()
+                if ln and not ln.startswith("#")]
+        ch = [float(x) for x in rows[0][6:8] if x not in (".", "")] if rows else []
+        calls[i] = rec(c, s, [(e - s) / len(p) + x for x in ch])
+    return calls
+
+
+def strdust(a, bam, d, out, ls):
+    argv = [a.strdust, "-R", d / "catalogs" / "trgt.bed", "--unphased", "ward", "-t", a.threads]
+    if a.sex == "male":
+        argv += ["--haploid", "chrX,chrY"]
+    text = sh(argv + [a.reference, bam], a)
+    (out / "strdust.vcf").write_text(text)
+    prim = {i: (c, s, p) for i, c, s, e, p, _ in ls}
+    calls = {}
+    for f, _, fmt in vcf_rows(text):
+        if f[2] in prim:
+            c, s, p = prim[f[2]]
+            bp = [int(x) for x in fmt.get("FRB", ".").split(",") if x not in (".", "")]
+            calls[f[2]] = rec(c, s, [x / len(p) for x in bp])
+    return calls
+
+
+def fasta(path):
+    """{name: sequence} of a FASTA file."""
+    out, name = {}, None
+    for line in Path(path).read_text().splitlines():
+        if line.startswith(">"):
+            name = line[1:].split()[0]
+            out[name] = []
+        elif name is not None:
+            out[name].append(line.strip())
+    return {k: "".join(v) for k, v in out.items()}
+
+
+def main_components(haps):
+    """truth.json rows -> the largest-fraction component per (locus, copy), as truth.vcf reports."""
+    main = {}
+    for h in haps:
+        k = (h["locus"], h["copy"])
+        if k not in main or h["fraction"] > main[k]["fraction"]:
+            main[k] = h
+    return main
+
+
+def truth_units(haps, seqs):
+    """{locus: [unit sequences per copy]}: every unit of the locus interval (repeat and fixed segments) in
+    haplotype order, cut from haplotypes.fa through the truth.json coordinate map."""
+    out = {}
+    for (locus, _), h in sorted(main_components(haps).items()):
+        s = seqs[h["haplotype"]]
+        out.setdefault(locus, []).append([s[a:b] for a, b in (m["hap"] for m in h["map"] if "segment" in m)])
+    return out
+
+
+def fixed_units(haps, seqs):
+    """{locus: sorted sequences of non-repeat segments inside the interval} (constant across copies)."""
+    out = {}
+    for h in main_components(haps).values():
+        rep = {sg["id"] for sg in h["segments"] if sg["repeat"]}
+        s = seqs[h["haplotype"]]
+        out.setdefault(h["locus"], set()).update(s[a:b] for a, b in
+                                                 (m["hap"] for m in h["map"] if m.get("segment") not in (None, *rep)))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def edit(a, b):
+    """Levenshtein distance between two sequences (lists of unit strings)."""
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i]
+        for j, y in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
+        prev = cur
+    return prev[-1]
+
+
+def comp_acc(truth, called):
+    """Per-unit composition accuracy of called alleles (lists of unit sequences) against truth alleles:
+    1 - unit edit distance / truth units, over the better pairing of alleles, floored at 0. None when the
+    allele counts differ (no call or a lost allele)."""
+    if len(called) != len(truth) or not truth:
+        return None
+    pairs = [list(zip(truth, called))] + ([list(zip(truth, called[::-1]))] if len(truth) == 2 else [])
+    best = min(sum(edit(t, c) for t, c in p) for p in pairs)
+    return max(0.0, 1 - best / sum(len(t) for t in truth))
