@@ -181,4 +181,135 @@ fn guide_and_config_errors() {
         &lib("both_ends", "").replace("guides = [\"", "guides = [\"A"),
     );
     assert!(e.contains("20-nt protospacer"), "{e}");
+    let e = err(
+        "neither",
+        "kind = \"cas9\"\nmode = \"both_ends\"\nreads = 10\n",
+    );
+    assert!(e.contains("exactly one of guides or cuts"), "{e}");
+    let e = err("both", &lib("both_ends", "cuts = \"x.bed\"\n"));
+    assert!(e.contains("exactly one of guides or cuts"), "{e}");
+}
+
+fn dir(tag: &str) -> PathBuf {
+    let d = std::env::temp_dir().join(format!("tralala-cas9-{tag}-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&d);
+    fs::create_dir_all(&d).unwrap();
+    d
+}
+
+#[test]
+fn cuts_bed_matches_guides_and_hashes_bed() {
+    let (_, c) = guides();
+    let d = dir("cuts-ok");
+    let bed = d.join("cuts.bed");
+    fs::write(
+        &bed,
+        format!("# panel cuts\nchrT\t{}\t{}\tTOY_STR\n", c[0], c[1]),
+    )
+    .unwrap();
+
+    let via_guides = ok("via-guides", &lib("both_ends", ""), 1);
+    let cut_lib = format!(
+        "kind = \"cas9\"\ncuts = {:?}\nmode = \"both_ends\"\nreads = 400\n",
+        bed.display().to_string()
+    );
+    let via_cuts = ok("via-cuts", &cut_lib, 1);
+    let strip_id =
+        |p: &Path| -> Vec<Vec<String>> { rows(p).into_iter().map(|r| r[1..].to_vec()).collect() };
+    assert_eq!(strip_id(&via_guides), strip_id(&via_cuts));
+    let bases = |p: &Path| -> Vec<String> {
+        fs::read_to_string(p.join("reads/L0.native_basic.R1.fastq"))
+            .unwrap()
+            .lines()
+            .enumerate()
+            .filter(|(i, _)| i % 4 != 0)
+            .map(|(_, l)| l.to_string())
+            .collect()
+    };
+    assert_eq!(bases(&via_guides), bases(&via_cuts));
+
+    let prov = |p: &Path| -> serde_json::Value {
+        serde_json::from_slice(&fs::read(p.join("provenance.json")).unwrap()).unwrap()
+    };
+    let p1 = prov(&via_cuts);
+    assert!(p1["inputs"]["cuts/0"].as_str().is_some(), "{p1}");
+    fs::write(&bed, format!("# edited\nchrT\t{}\t{}\n", c[0], c[1])).unwrap();
+    let p2 = prov(&ok("via-cuts2", &cut_lib, 1));
+    assert_ne!(p1["fingerprint"], p2["fingerprint"]);
+}
+
+#[test]
+fn cuts_bed_gives_each_locus_its_own_pair() {
+    let d = dir("cuts-two");
+    let pack1 = fs::read_to_string(root().join("fixtures/toy/toy.pack.json")).unwrap();
+    let pack2 = pack1
+        .replace("\"TOY_STR\"", "\"TOY_STR2\"")
+        .replace("2000", "4000")
+        .replace("2060", "4060");
+    let pack2_path = d.join("toy2.pack.json");
+    fs::write(&pack2_path, pack2).unwrap();
+    let bed = d.join("two.bed");
+    fs::write(&bed, "chrT\t1800\t2200\tl1\nchrT\t3850\t4210\tl2\n").unwrap();
+    let out = d.join("out");
+    let cfg = format!(
+        "[run]\nseed = 5\nout_dir = {:?}\n[reference.toy]\nfasta = \"fixtures/toy/toy.fa\"\n\
+         [sample]\nbuild = \"toy\"\nsex = \"XX\"\n\
+         [[locus]]\npack = \"fixtures/toy/toy.pack.json\"\nflank_bp = 300\n\
+         [[locus.haplotype]]\ncopy = 1\nlengths = {{ aag = 8 }}\n\
+         [[locus.haplotype]]\ncopy = 2\nlengths = {{ aag = 8 }}\n\
+         [[locus]]\npack = {:?}\nflank_bp = 300\n\
+         [[locus.haplotype]]\ncopy = 1\nlengths = {{ aag = 10 }}\n\
+         [[locus.haplotype]]\ncopy = 2\nlengths = {{ aag = 10 }}\n\
+         [[library]]\nkind = \"cas9\"\ncuts = {:?}\nmode = \"both_ends\"\nreads = 200\n\
+         adapters = [\"native_basic\"]\n",
+        out.display().to_string(),
+        pack2_path.display().to_string(),
+        bed.display().to_string(),
+    );
+    fs::write(d.join("two.toml"), cfg).unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        .args(["simulate", d.join("two.toml").to_str().unwrap()])
+        .current_dir(root())
+        .output()
+        .unwrap();
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let r = rows(&out);
+    assert_eq!(r.len(), 200);
+    for row in &r {
+        let min_start = if row[1].starts_with("TOY_STR.") {
+            100
+        } else {
+            150
+        };
+        assert!(row[3].parse::<u64>().unwrap() >= min_start, "{row:?}");
+    }
+}
+
+#[test]
+fn cuts_bed_hard_errors() {
+    let d = dir("cuts-err");
+    let cases = [
+        ("malformed", "chrT\t1800\n", "line 1"),
+        ("order", "chrT\t2200\t1800\n", "start < end"),
+        ("contig", "chrNoSuch\t1800\t2200\n", "chrNoSuch"),
+        ("none", "chrT\t100\t200\n", "0 intervals overlap"),
+        (
+            "several",
+            "chrT\t1800\t2200\nchrT\t1850\t2250\n",
+            "2 intervals overlap",
+        ),
+        ("in-left", "chrT\t2010\t2200\n", "inside the repeat"),
+        ("in-right", "chrT\t1800\t2050\n", "inside the repeat"),
+        ("outside", "chrT\t1650\t2200\n", "flank_bp"),
+    ];
+    for (name, body, needle) in cases {
+        let bed = d.join(format!("{name}.bed"));
+        fs::write(&bed, body).unwrap();
+        let l = format!(
+            "kind = \"cas9\"\ncuts = {:?}\nmode = \"both_ends\"\nreads = 10\n",
+            bed.display().to_string()
+        );
+        let e = err(name, &l);
+        assert!(e.contains(needle), "{name}: expected {needle:?} in {e}");
+    }
 }

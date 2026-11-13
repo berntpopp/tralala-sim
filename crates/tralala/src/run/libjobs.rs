@@ -246,10 +246,10 @@ pub(super) fn library_jobs<'a>(
     li: usize,
     seed: u64,
     loci: &'a [Locus],
-    bed: Option<&Bed>,
+    beds: &super::probes::Beds,
 ) -> Res<Vec<Job<'a>>> {
     match lib {
-        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, bed),
+        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, beds.probes.get(&li)),
         Library::Amplicon {
             assay, reads, pcr, ..
         } => {
@@ -297,16 +297,44 @@ pub(super) fn library_jobs<'a>(
             };
             Ok(amplicon_jobs(&l.asm, &spans, carved))
         }
-        Library::Cas9 { .. } => cas9_jobs(lib, li, seed, loci),
+        Library::Cas9 { .. } => {
+            cas9_jobs(lib, li, seed, loci, beds.cuts.get(&li).map(Vec::as_slice))
+        }
+    }
+}
+
+fn hap_cuts(
+    guides: Option<&[String; 2]>,
+    cut_beds: Option<&[(u64, u64)]>,
+    idx: usize,
+    l: &Locus,
+    a: &Assembled,
+) -> Res<[cas9::Cut; 2]> {
+    match (guides, cut_beds) {
+        (Some(gs), None) => {
+            let cut = |g: &str| cas9::find_cut(&a.sequence, g, &a.name).map_err(ctx(&l.pack.id));
+            Ok([cut(&gs[0])?, cut(&gs[1])?])
+        }
+        (None, Some(pairs)) => {
+            let b = &l.pack.builds[&l.build];
+            cas9::map_cuts(&a.map, pairs[idx], (b.start0, b.end), &a.name).map_err(ctx(&l.pack.id))
+        }
+        _ => Err("unreachable: cas9 needs guides or cuts".into()),
     }
 }
 
 /// Cas9: reads split over every haplotype of every locus by fraction (largest remainder), then
 /// one job per distinct molecule (stream `cas9/{li}/{hap}`); off-target molecules are labelled.
 ///
-/// ponytail: one guide pair for all loci of the run, so each must hold both guides; upgrade:
-/// guide pairs per pack.
-fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
+/// ponytail: `guides` gives one guide pair for all loci of the run (use `cuts` for multi-locus
+/// panels); upgrade: guide pairs per pack.
+fn cas9_jobs<'a>(
+    lib: &Library,
+    li: usize,
+    seed: u64,
+    loci: &'a [Locus],
+    cut_beds: Option<&[(u64, u64)]>,
+) -> Res<Vec<Job<'a>>> {
     let Library::Cas9 {
         guides,
         mode,
@@ -318,13 +346,14 @@ fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<
     else {
         return Err("unreachable: not a cas9 library".into());
     };
-    let haps: Vec<(&Locus, &Assembled, f64)> = loci
+    let haps: Vec<(usize, &Locus, &Assembled, f64)> = loci
         .iter()
-        .flat_map(|l| {
+        .enumerate()
+        .flat_map(|(idx, l)| {
             l.asm
                 .iter()
                 .zip(&l.haps)
-                .map(move |(a, h)| (l, a, h.fraction))
+                .map(move |(a, h)| (idx, l, a, h.fraction))
         })
         .collect();
     let design = cas9::Design {
@@ -332,12 +361,11 @@ fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<
         length: *length,
         off_target_fraction: *off_target_fraction,
     };
-    let weights: Vec<f64> = haps.iter().map(|h| h.2).collect();
+    let weights: Vec<f64> = haps.iter().map(|h| h.3).collect();
     let counts = library::largest_remainder(&weights, *reads);
     let mut jobs = Vec::new();
-    for ((l, a, _), n) in haps.into_iter().zip(counts) {
-        let cut = |g: &String| cas9::find_cut(&a.sequence, g, &a.name).map_err(ctx(&l.pack.id));
-        let cuts = [cut(&guides[0])?, cut(&guides[1])?];
+    for ((idx, l, a, _), n) in haps.into_iter().zip(counts) {
+        let cuts = hap_cuts(guides.as_ref(), cut_beds, idx, l, a)?;
         let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", a.name));
         let pieces =
             cas9::molecules(a.sequence.len(), cuts, &design, n, &mut rng).map_err(ctx(&a.name))?;

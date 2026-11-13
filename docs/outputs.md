@@ -357,7 +357,7 @@ with reads is one extra simulator job right after its parent's.
 ```toml
 [[library]]
 kind     = "cas9"                 # PacBio PureTarget / No-Amp, ONT nCATS; no PCR
-guides   = ["GATTACAGATTACAGATTAC", "TTTTCCCCGGGGAAAATTCC"]  # 20-nt protospacers, 5'->3', either strand
+cuts     = "panel_cuts.bed"       # or: guides = ["GATTACAGATTACAGATTAC", "TTTTCCCCGGGGAAAATTCC"]
 mode     = "both_ends"            # both_ends | one_end
 reads    = 2000
 adapters = ["pbsim3_hifi"]
@@ -366,10 +366,20 @@ adapters = ["pbsim3_hifi"]
 off_target_fraction = 0.05        # optional, default 0
 ```
 
-Each guide is a 20-nt protospacer given 5'->3' on either strand; on that strand `NGG` must follow
-it. Each guide must match exactly once, PAM included, on every haplotype of every locus of the
-run (case-insensitive, like amplicon primers), or the run stops naming the guide and haplotype.
-Cas9 cuts 3 bp before the PAM (between protospacer positions 17 and 18).
+Set either `cuts` or `guides` (setting both or neither is an error):
+
+- **`cuts = "<path>.bed"`**: 0-based half-open `chrom start end [name]` in the sample build's
+  reference coordinates (`start` = left cut, `end` = right cut; `#`, `track` and `browser` lines
+  skipped). Malformed lines, `start >= end`, unknown contigs (not in `.fai`), or a locus overlapped
+  by zero or several intervals stop the run; the BED's SHA-256 is `inputs["cuts/{library}"]` in
+  `provenance.json` and the fingerprint. Each locus gets its own cut pair, mapped onto each
+  haplotype through its coordinate map (1:1 in flanks; a cut inside the repeat or past `flank_bp`
+  is an error).
+- **`guides = ["<20-nt>", "<20-nt>"]`**: two 20-nt protospacers given 5'->3' on either strand; on
+  that strand `NGG` must follow it. Each guide must match exactly once, PAM included, on every
+  haplotype of every locus of the run (case-insensitive, like amplicon primers), or the run stops
+  naming the guide and haplotype. Cas9 cuts 3 bp before the PAM (between protospacer positions 17
+  and 18).
 
 - **`both_ends`** (PureTarget, No-Amp): one molecule per haplotype, the haplotype between the two
   cuts.

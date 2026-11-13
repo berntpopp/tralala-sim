@@ -109,7 +109,7 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     let work_root = abs(&out)?.join("work");
     let sims = load_adapters(cfg, &abs(&opts.adapters)?, &work_root)?;
     libjobs::check_libraries(cfg, &loci, &sims)?;
-    let beds = probes::load(cfg, &mut inputs)?;
+    let beds = probes::load(cfg, &loci, &mut inputs)?;
     for (id, (def, _)) in &sims {
         for (k, v) in &def.params {
             if Path::new(v).is_file() {
@@ -389,7 +389,7 @@ fn write_run(
         .unwrap_or("00000000");
     let mut infos = Vec::new();
     for (li, lib) in cfg.library.iter().enumerate() {
-        let jobs = library_jobs(lib, li, cfg.run.seed, loci, beds.get(&li))?;
+        let jobs = library_jobs(lib, li, cfg.run.seed, loci, beds)?;
         for id in lib.adapters().0 {
             let (def, sim) = &sims[id];
             let ctx_info = RunCtx {
