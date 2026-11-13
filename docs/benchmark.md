@@ -474,3 +474,56 @@ were removed and 761–1,021 simulated ones added.
 
 Spike-in is therefore a no-op for EH at the bench defaults; it matters for callers or settings that read
 outside the simulated window, and is the base for the genome-wide variant (streaming EH, EHdn).
+
+## Sim-vs-real read realism (`tools/realism.py`, 2026-11-13, issue #59)
+
+`tools/realism.py` compares a real and a simulated BAM/CRAM over the repeat loci of a BED (chrom, start0,
+end, name), per locus and pooled. It needs only `samtools` on PATH (text output, no pysam):
+
+```bash
+python3 -I tools/realism.py --bed loci.bed --real real.bam --sim run1.bam --sim run2.bam \
+    [--real2 other_real.bam] [--reference hg38.fa] [--window 1500] --tsv realism.tsv
+```
+
+Each locus is read as repeat ± `--window`, primary alignments only (no duplicates). Several `--sim` files form
+one sample and should cover different loci (one run per pack): depths add up. Metrics: read length, insert
+size, MAPQ, soft clips, mismatch and indel rate per read on `flank` reads (none within 50 bp of the repeat,
+genotype-independent) and inside the repeat (genotype-dependent), a stutter proxy (spanning reads' repeat
+length vs the nearer of the locus's two commonest lengths), flank depth, repeat/flank depth ratio, normalized
+depth per reference-GC bin (`--reference`), and for targeted data the on-target fraction and the share of reads
+starting or ending within 50 bp of the commonest start or end (Cas9 cut sites give fixed ends). Distances
+follow pulsar-sim's gates: KS and W1/IQR (≤ 0.10 each) for continuous, JSD (≤ 0.02 bits) for categorical. The
+`floor` column is the same distance between two real runs (`--real2`) or two read-name halves of the real data.
+
+HG002 NovaSeq PCR-free 30x (bwa on hs38DH) against the seed-1 `sweep-0000` run of each of the 64 hg38 packs
+(`r58-reseq`, 30x XX, `flank_bp` 2000; 45,449 real and 51,272 simulated reads, window 1500 bp), pooled:
+
+| Metric | Real | ReSeq2 | native_basic | ReSeq2 distance (floor) |
+|---|---|---|---|---|
+| insert size, median | 377 | 514 | 401 | KS 0.42, W1/IQR 0.51 (0.012) |
+| flank reads with 0 / 1 / 2 / ≥3 mismatches | .74/.15/.05/.07 | .80/.11/.03/.06 | .86/.13/.01/.00 | KS 0.056 on rate (0.005) |
+| flank reads soft-clipped | 4.6 % | 2.4 % | 0.1 % | JSD 0.0026 (0.0000) |
+| flank MAPQ 0 / 60 | 1.2 % / 96.0 % | 0.6 % / 97.7 % | 0.5 % / 97.8 % | JSD 0.0044 (0.0001) |
+| norm. depth, GC < 0.35 / ≥ 0.65 | 0.97 / 1.01 | 0.99 / 1.01 | 1.00 / 1.00 | KS 0.08 / 0.07 (0.06–0.10 / 0.04–0.05) |
+| read length | 151 | 151 | 150 | 0 |
+| spanning-read length off the mode | 2.0 % | 3.9 % | – | JSD 0.007 (0.0006) |
+| repeat/flank depth ratio, median over loci | 0.96 | 0.82 | 0.82 | genotype-dependent |
+| mismatch rate inside the repeat | | | | KS 0.23 (0.014), genotype-dependent |
+
+Ranked genotype-independent gaps (ReSeq2 arm):
+
+1. **Insert size.** The `Hs-Nova-TruSeq` profile gives fragments ~135 bp longer than this NovaSeq PCR-free
+   library (median 514 vs 377); per locus the same. This is the largest gap by far and matters for EH (more
+   spanning pairs and IRR mates); fit a fragment-length profile to the target library or expose a
+   fragment-length override for ReSeq2.
+2. **Missing germline variation in the flanks.** Real flank reads carry more single mismatches (15 % vs 11 %):
+   HG002's SNPs (~1 per kb) are absent from the simulated haplotypes. The `r58-reseq-snp` arm adds them.
+3. **Soft clips and MAPQ 0.** Real data have twice the soft-clipped and MAPQ-0 reads: genome-wide reads
+   (paralogs, adapters, chimeras) that a window-only simulation cannot produce; spike-in (#60) carries them.
+4. **GC-depth** is near the split-half floor; native_basic is flat (1.00 in every bin), ReSeq2 is closer to real.
+
+ReSeq2 fixes native_basic's error profile (mismatches per read JSD 0.0037 vs 0.042, soft clips, read length).
+Caveats: HG002 is XY, the simulated sample XX, so flank depth at chrX loci differs 2x; the three HOXA13 packs
+and the two ARX packs share a locus, so their simulated depths add up (2–3x). Genotypes differ (sweep alleles vs
+HG002), so `*_in_repeat`, the repeat/flank depth ratio and spanning-read metrics are not like-for-like.
+Outputs: `tralala-bench/realism/` (`hg002_illumina_vs_r58_{reseq,native}.tsv`).
