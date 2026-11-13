@@ -1441,12 +1441,47 @@
   "benign_max": {
    "provenance": [
     {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC12128761",
+     "note": "Spinocerebellar ataxia 27B FGF14 GAA 6\u2013249 >300 Intron AD Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, neuropathy",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12128761/fullTextXML"
+    },
+    {
+     "id": "PMC12450228",
+     "note": "We found a significant enrichment of (GAA\u2022TTC)\u2265200 alleles in the ataxia cohort compared to controls (53.0%, 71/134, vs 3.6%, 30/822, p < 0.0001), including for (GAA\u2022TTC)200\u2013249 alleles (8.2% vs 2.6%, p = 0.0026).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML"
+    },
+    {
+     "id": "PMC12404725",
+     "note": "Repeat expansions of \u2265250 GAA\u2022TTC repeats (GAA\u2265250) are considered pathogenic, albeit with incomplete penetrance for expansions of 250\u2013299 repeat units.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12404725/fullTextXML"
+    },
+    {
+     "id": "PMC11372089",
+     "note": "Repeat expansions in FGF14 cause autosomal dominant late-onset cerebellar ataxia (SCA27B) with estimated pathogenic thresholds of 250 (incomplete penetrance) and 300 AAG repeats (full penetrance),",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372089/fullTextXML"
+    },
+    {
+     "id": "PMID:38271551",
+     "note": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text"
+    },
+    {
      "id": "NBK599589:0001",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
     }
    ],
-   "reason": "GeneReviews NBK599589 normal 6-249; STRchive 179 follows Mohren 2024 risk zone",
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1458,7 +1493,7 @@
     },
     "value": 179
    },
-   "value": 249
+   "value": 199
   },
   "benign_min": {
    "provenance": [
@@ -1486,24 +1521,53 @@
   "categories": {
    "provenance": [
     {
-     "id": "NBK599589:0001",
-     "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
-     "source": "GeneReviews",
-     "tool": "genereviews_get_passages_batch"
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC12128761",
+     "note": "Spinocerebellar ataxia 27B FGF14 GAA 6\u2013249 >300 Intron AD Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, neuropathy",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12128761/fullTextXML"
+    },
+    {
+     "id": "PMC12450228",
+     "note": "We found a significant enrichment of (GAA\u2022TTC)\u2265200 alleles in the ataxia cohort compared to controls (53.0%, 71/134, vs 3.6%, 30/822, p < 0.0001), including for (GAA\u2022TTC)200\u2013249 alleles (8.2% vs 2.6%, p = 0.0026).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML"
+    },
+    {
+     "id": "PMC12404725",
+     "note": "Repeat expansions of \u2265250 GAA\u2022TTC repeats (GAA\u2265250) are considered pathogenic, albeit with incomplete penetrance for expansions of 250\u2013299 repeat units.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12404725/fullTextXML"
+    },
+    {
+     "id": "PMC11372089",
+     "note": "Repeat expansions in FGF14 cause autosomal dominant late-onset cerebellar ataxia (SCA27B) with estimated pathogenic thresholds of 250 (incomplete penetrance) and 300 AAG repeats (full penetrance),",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372089/fullTextXML"
+    },
+    {
+     "id": "PMID:38271551",
+     "note": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text"
     }
    ],
    "value": {
-    "full_penetrance": [
-     301,
-     937
-    ],
     "normal": [
      6,
-     249
+     199
+    ],
+    "pathogenic": [
+     300,
+     937
     ],
     "reduced_penetrance": [
      250,
-     300
+     299
     ]
    }
   },
@@ -1579,6 +1643,41 @@
   "pathogenic_min": {
    "provenance": [
     {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC12128761",
+     "note": "Spinocerebellar ataxia 27B FGF14 GAA 6\u2013249 >300 Intron AD Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, neuropathy",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12128761/fullTextXML"
+    },
+    {
+     "id": "PMC12450228",
+     "note": "We found a significant enrichment of (GAA\u2022TTC)\u2265200 alleles in the ataxia cohort compared to controls (53.0%, 71/134, vs 3.6%, 30/822, p < 0.0001), including for (GAA\u2022TTC)200\u2013249 alleles (8.2% vs 2.6%, p = 0.0026).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML"
+    },
+    {
+     "id": "PMC12404725",
+     "note": "Repeat expansions of \u2265250 GAA\u2022TTC repeats (GAA\u2265250) are considered pathogenic, albeit with incomplete penetrance for expansions of 250\u2013299 repeat units.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12404725/fullTextXML"
+    },
+    {
+     "id": "PMC11372089",
+     "note": "Repeat expansions in FGF14 cause autosomal dominant late-onset cerebellar ataxia (SCA27B) with estimated pathogenic thresholds of 250 (incomplete penetrance) and 300 AAG repeats (full penetrance),",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372089/fullTextXML"
+    },
+    {
+     "id": "PMID:38271551",
+     "note": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text"
+    },
+    {
      "id": "NBK599589:0001",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
@@ -1588,7 +1687,7 @@
      "source": "PubMed"
     }
    ],
-   "reason": "GeneReviews: pathogenic >300 GAA-pure; STRchive 320 is not supported by the Mohren abstract, which points lower (180-200)",
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1600,7 +1699,7 @@
     },
     "value": 320
    },
-   "value": 301
+   "value": 300
   },
   "risk_zone": {
    "provenance": [

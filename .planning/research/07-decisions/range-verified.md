@@ -45,3 +45,15 @@ Mark each row accept / reject / edit; accepted rows become `length_model.categor
 | VACTERLX_ZIC3 | partly | 7/1/0/0 | normal 10–10; intermediate 11–11; pathogenic 12–∞ | normal 10–10; uncertain 11–∞ | Total exon 1 N-terminal polyalanine GCN codons in segment 'body' (1 unit = 1 ala |
 
 Evidence (verbatim quotes, URLs, notes): `range-verify/B1.json` … `B6.json`.
+
+## Decisions (maintainer, 2026-11-13)
+
+- **Applied, round 1 (7525ed9):** BPES_FOXL2, CCHS_PHOX2B, CJD_PRNP, DM2_CNBP, FRDA_FXN, HFG_HOXA13-III,
+  OPMD_PABPN1, FTDALS1_C9orf72, DM1_DMPK, RCPS_EIF4A3, SCA36_NOP56.
+- **Applied, round 2 (verified bands as listed):** ALS_NIPA1, DMD_DMD, EIEE1_ARX, FECD3_TCF4, FRA12A_DIP2B,
+  JBS_CBL, CCD_RUNX2, NIID_NOTCH2NLC, OPDM1_LRP12, OPDM_FAM193B, SCA12_PPP2R2B, SCA27B_FGF14, SCA4_ZFHX3,
+  SCA6_CACNA1A, SCA8_ATXN8OS, and the four label changes VACTERLX_ZIC3 (no pathogenic band, ≥11 uncertain),
+  XLID_SOX3 (no contraction_pathogenic band), FRA2A_AFF3 (≥157 reduced penetrance; single-trio boundary) and
+  SCA10_ATXN10 (pathogenic from 851).
+- **No change:** EPM1_CSTB, OPDM4_RILPL1, OPML1_NUTM2B-AS1 (verification kept the current bands, proposal rejected);
+  CANVAS_RFC1 (motif-gated; the pack has no length bands per allele class, so AAAGG stays `uncertain`).

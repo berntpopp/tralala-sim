@@ -1,407 +1,557 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "SCA4_ZFHX3",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/SCA4_ZFHX3.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:777",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "SCA4_ZFHX3",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/SCA4_ZFHX3.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:777"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000268489.10",
-    "refseq": "NM_006885.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references (call_tool)",
-     "id": "HGNC:777",
-     "note": "mane_select"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "override",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg19",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:777",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:777"
+        }
+      ]
     },
     {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=72821593;end=72821656",
-     "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)8 = 21 units"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000268489.10",
+        "refseq": "NM_006885.4"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references (call_tool)",
+          "id": "HGNC:777",
+          "note": "mane_select"
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ZFHX3",
-     "note": "hg19 72821593-72821656"
-    }
-   ],
-   "value": {
-    "chrom": "chr16",
-    "start0": 72821593,
-    "end": 72821656,
-    "convention": "0-based half-open",
-    "length_bp": 63
-   },
-   "reason": "Seed end includes 1-bp partial unit (G); unit-aligned 63 bp. Matches STRipy."
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "override",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg38",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "coordinates.hg19",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=72821593;end=72821656",
+          "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)8 = 21 units"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ZFHX3",
+          "note": "hg19 72821593-72821656"
+        }
+      ],
+      "value": {
+        "chrom": "chr16",
+        "start0": 72821593,
+        "end": 72821656,
+        "convention": "0-based half-open",
+        "length_bp": 63
+      },
+      "reason": "Seed end includes 1-bp partial unit (G); unit-aligned 63 bp. Matches STRipy."
     },
     {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=72787694;end=72787757",
-     "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)8 = 21 units"
+      "path": "coordinates.hg38",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=72787694;end=72787757",
+          "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)8 = 21 units"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ZFHX3",
+          "note": "hg38 72787694-72787757"
+        }
+      ],
+      "value": {
+        "chrom": "chr16",
+        "start0": 72787694,
+        "end": 72787757,
+        "convention": "0-based half-open",
+        "length_bp": 63
+      },
+      "reason": "Seed end includes 1-bp partial unit (G); unit-aligned 63 bp. Matches STRipy."
     },
     {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ZFHX3",
-     "note": "hg38 72787694-72787757"
-    }
-   ],
-   "value": {
-    "chrom": "chr16",
-    "start0": 72787694,
-    "end": 72787757,
-    "convention": "0-based half-open",
-    "length_bp": 63
-   },
-   "reason": "Seed end includes 1-bp partial unit (G); unit-aligned 63 bp. Matches STRipy."
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "override",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_t2t",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "coordinates.t2t",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=78605502;end=78605568",
+          "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)9 = 22 units"
+        }
+      ],
+      "value": {
+        "chrom": "chr16",
+        "start0": 78605502,
+        "end": 78605568,
+        "convention": "0-based half-open",
+        "length_bp": 66
+      },
+      "reason": "Same 1-bp trim as hg38."
     },
     {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=78605502;end=78605568",
-     "note": "gene (GGC)4GGTGGCAGT(GGC)5GGT(GGC)9 = 22 units"
-    }
-   ],
-   "value": {
-    "chrom": "chr16",
-    "start0": 78605502,
-    "end": 78605568,
-    "convention": "0-based half-open",
-    "length_bp": 66
-   },
-   "reason": "Same 1-bp trim as hg38."
-  },
-  {
-   "path": "length_model.benign_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "benign_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "length_model.benign_max",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10806739",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+          "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11957069",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+          "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13602291",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML",
+          "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11377680",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+          "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9)."
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:38035881"
+        }
+      ],
+      "value": 31,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
     },
     {
-     "source": "PubMed",
-     "id": "PMID:38035881"
-    }
-   ]
-  },
-  {
-   "path": "length_model.counting_convention",
-   "action": "add",
-   "value": "total codons in the polyGly tract incl. GGT/AGT interruptions (inferred from 21-unit reference = 'most unaffected had 21')",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "details",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": [
-    "GGC",
-    "GGT",
-    "AGT"
-   ],
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "note": "gene orientation"
-    }
-   ]
-  },
-  {
-   "path": "motifs.allele_classes",
-   "action": "add",
-   "value": [
-    {
-     "class": "normal",
-     "structure": "GGC with GGT/AGT interruptions (14-26 units)"
+      "path": "length_model.counting_convention",
+      "action": "add",
+      "value": "total codons in the polyGly tract incl. GGT/AGT interruptions (inferred from 21-unit reference = 'most unaffected had 21')",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
     },
     {
-     "class": "expanded",
-     "structure": "pure or near-pure (GGC)>=46",
-     "note": "non-expanded alleles carry interruptions (Wallenius 2024)"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "PubMed",
-     "id": "PMID:38035881"
-    }
-   ]
-  },
-  {
-   "path": "disease.protein_consequence",
-   "action": "add",
-   "value": {
-    "type": "polyglycine tract length",
-    "frame": "in-frame coding, last exon"
-   },
-   "provenance": [
-    {
-     "source": "PubMed",
-     "id": "PMID:38035881"
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": [
+        "GGC",
+        "GGT",
+        "AGT"
+      ],
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "note": "gene orientation"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "mechanism_detail",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0010847": {
-     "classification": "Strong (PanelApp AU); Moderate (Ambry)",
-     "moi": "Autosomal dominant"
-    }
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "GenCC release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": {
-    "status": "no ClinGen gene-disease validity assertion"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "ZFHX3",
-     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "id": "VCV002671874",
-     "name": "NM_006885.4:c.10519GGC[42-74]",
-     "classification": "Pathogenic"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
-     "id": "VCV002671874",
-     "note": "esummary"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "long-read sequencing (targeted)",
-    "short-read WGS screening"
-   ],
-   "provenance": [
-    {
-     "source": "PubMed",
-     "id": "PMID:38035881"
+      "path": "motifs.allele_classes",
+      "action": "add",
+      "value": [
+        {
+          "class": "normal",
+          "structure": "GGC with GGT/AGT interruptions (14-26 units)"
+        },
+        {
+          "class": "expanded",
+          "structure": "pure or near-pure (GGC)>=46",
+          "note": "non-expanded alleles carry interruptions (Wallenius 2024)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:38035881"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/pubtator",
-     "tool": "pubtator_search_literature",
-     "id": "PMID:40026258",
-     "note": "targeted LRS 48-57"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "TRGT",
-    "LongTR",
-    "ExpansionHunter"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "GC-rich (inferred)"
-    }
-   ]
-  },
-  {
-   "path": "length_model.kind",
-   "action": "add",
-   "value": "categorical",
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ZFHX3",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ZFHX3?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12"
-    }
-   ]
-  },
-  {
-   "path": "length_model.weights",
-   "action": "add",
-   "value": {
-    "14": 0.000707,
-    "15": 0.000892,
-    "16": 0.001907,
-    "17": 0.001015,
-    "18": 0.018792,
-    "19": 0.005813,
-    "20": 0.043583,
-    "21": 0.854797,
-    "22": 0.047427,
-    "23": 0.023037,
-    "24": 0.001753,
-    "25": 0.000277
-   },
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ZFHX3",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ZFHX3?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12",
-     "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 14-26; bins with < 5 alleles dropped (32513/32652 alleles kept); renormalised, 6 dp",
-     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 46
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "type": "polyglycine tract length",
+        "frame": "in-frame coding, last exon"
+      },
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:38035881"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "mechanism_detail",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "value": 42
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0010847": {
+          "classification": "Strong (PanelApp AU); Moderate (Ambry)",
+          "moi": "Autosomal dominant"
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "GenCC release 2026-11-08"
+        }
+      ]
     },
     {
-     "source": "ClinVar VCV002671874",
-     "value": 42
+      "path": "disease.clingen",
+      "action": "add",
+      "value": {
+        "status": "no ClinGen gene-disease validity assertion"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "ZFHX3",
+          "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "VCV002671874",
+          "name": "NM_006885.4:c.10519GGC[42-74]",
+          "classification": "Pathogenic"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+          "id": "VCV002671874",
+          "note": "esummary"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "long-read sequencing (targeted)",
+        "short-read WGS screening"
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:38035881"
+        },
+        {
+          "source": "GeneFoundry/pubtator",
+          "tool": "pubtator_search_literature",
+          "id": "PMID:40026258",
+          "note": "targeted LRS 48-57"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "TRGT",
+        "LongTR",
+        "ExpansionHunter"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "GC-rich (inferred)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ZFHX3",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ZFHX3?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "14": 0.000707,
+        "15": 0.000892,
+        "16": 0.001907,
+        "17": 0.001015,
+        "18": 0.018792,
+        "19": 0.005813,
+        "20": 0.043583,
+        "21": 0.854797,
+        "22": 0.047427,
+        "23": 0.023037,
+        "24": 0.001753,
+        "25": 0.000277
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ZFHX3",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ZFHX3?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 14-26; bins with < 5 alleles dropped (32513/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 11,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10806739",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+          "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11957069",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+          "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13602291",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML",
+          "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11377680",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+          "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9)."
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 44,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10806739",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+          "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11957069",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+          "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13602291",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML",
+          "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11377680",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+          "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9)."
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          11,
+          31
+        ],
+        "pathogenic": [
+          44,
+          74
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10806739",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+          "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11957069",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+          "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13602291",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML",
+          "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11377680",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+          "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9)."
+        }
+      ]
     }
-   ],
-   "chosen": 46,
-   "reason": "STRchive cites PMID:38973251 (smallest observed disease allele); 42-45 kept inside intermediate"
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 46
+        },
+        {
+          "source": "STRipy",
+          "value": 42
+        },
+        {
+          "source": "ClinVar VCV002671874",
+          "value": 42
+        }
+      ],
+      "chosen": 46,
+      "reason": "STRchive cites PMID:38973251 (smallest observed disease allele); 42-45 kept inside intermediate"
+    },
+    {
+      "path": "length_model.benign_max",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 26
+        },
+        {
+          "source": "STRipy",
+          "value": 30
+        }
+      ],
+      "chosen": 26,
+      "reason": "STRchive cites discovery paper"
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "allele_motif_class (interruption loss)",
+      "protein_consequence (polyGly)",
+      "gc_bias_in_amplicon_model",
+      "anticipation"
+    ]
   },
-  {
-   "path": "length_model.benign_max",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 26
+  "reference_alleles": {
+    "hg19": {
+      "copies": 21,
+      "normal": true
     },
-    {
-     "source": "STRipy",
-     "value": 30
+    "hg38": {
+      "copies": 21,
+      "normal": true
+    },
+    "t2t": {
+      "copies": 22,
+      "normal": true
     }
-   ],
-   "chosen": 26,
-   "reason": "STRchive cites discovery paper"
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "allele_motif_class (interruption loss)",
-   "protein_consequence (polyGly)",
-   "gc_bias_in_amplicon_model",
-   "anticipation"
+  },
+  "gaps": [
+    "GeneReviews: only Hereditary Ataxia Overview NBK1138 table entry; no SCA4 chapter in corpus",
+    "Codon frame vs MANE CDS not checked"
+  ],
+  "unverified": [
+    "Counting convention (total incl. interruptions) is inferred",
+    "pathogenic_max 74 from seed only"
   ]
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 21,
-   "normal": true
-  },
-  "hg38": {
-   "copies": 21,
-   "normal": true
-  },
-  "t2t": {
-   "copies": 22,
-   "normal": true
-  }
- },
- "gaps": [
-  "GeneReviews: only Hereditary Ataxia Overview NBK1138 table entry; no SCA4 chapter in corpus",
-  "Codon frame vs MANE CDS not checked"
- ],
- "unverified": [
-  "Counting convention (total incl. interruptions) is inferred",
-  "pathogenic_max 74 from seed only"
- ]
 }

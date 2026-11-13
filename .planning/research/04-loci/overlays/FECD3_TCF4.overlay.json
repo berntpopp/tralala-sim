@@ -324,6 +324,100 @@
           "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
         }
       ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 11,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3504061",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML",
+          "note": "This version of the sequence contains 25 tandem complete copies of a TGC repeat (shown in red), lying between a TCA trinucleotide on the 5\u2032 extremity and a series of TCC repeats on the 3\u2032 end."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC5568371",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML",
+          "note": "In cases, median repeat length was 53 and ranged from 11 to 115 whereas in controls it was 18 and ranged from 11 to 83 (Fig 2)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:9302263",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9302263&rettype=abstract&retmode=text",
+          "note": "PCR and Southern blot analysis in pedigrees ascertained for a Johns Hopkins University bipolar disorder linkage study and in CEPH reference pedigrees revealed a tripartite distribution of CTG18.1 alleles with stable alleles (CTG10-CTG37), moderately enlarged and unstable alleles (CTG53-CTG250), and "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC5985359",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML",
+          "note": "A highly significant association between expansion of the CTG18.1 trinucleotide repeat (conservatively defined as \u226550 repeats) and FECD was identified (OR = 76.47; 95% CI: 47.45\u2013123.2; p = 5.69 \u00d7 10\u221271) in the white European-only portion of the cohort (n = 392; Table 1)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC7988464",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML",
+          "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          11,
+          39
+        ],
+        "reduced_penetrance": [
+          50,
+          2600
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC3504061",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML",
+          "note": "This version of the sequence contains 25 tandem complete copies of a TGC repeat (shown in red), lying between a TCA trinucleotide on the 5\u2032 extremity and a series of TCC repeats on the 3\u2032 end."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC5568371",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML",
+          "note": "In cases, median repeat length was 53 and ranged from 11 to 115 whereas in controls it was 18 and ranged from 11 to 83 (Fig 2)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:9302263",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9302263&rettype=abstract&retmode=text",
+          "note": "PCR and Southern blot analysis in pedigrees ascertained for a Johns Hopkins University bipolar disorder linkage study and in CEPH reference pedigrees revealed a tripartite distribution of CTG18.1 alleles with stable alleles (CTG10-CTG37), moderately enlarged and unstable alleles (CTG53-CTG250), and "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC5985359",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML",
+          "note": "A highly significant association between expansion of the CTG18.1 trinucleotide repeat (conservatively defined as \u226550 repeats) and FECD was identified (OR = 76.47; 95% CI: 47.45\u2013123.2; p = 5.69 \u00d7 10\u221271) in the white European-only portion of the cohort (n = 392; Table 1)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC7988464",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML",
+          "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)"
+        }
+      ]
     }
   ],
   "conflicts": [

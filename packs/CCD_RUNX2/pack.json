@@ -490,25 +490,39 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CCD_RUNX2"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CCD_RUNX2"
+    "id": "PMC11547237",
+    "note": "Uniquely amongst the RUNT\u2010related family, vertebrate RUNX2 encodes a polyglutamine/polyalanine repeat (Gln23\u2010Glu\u2010Ala17 in humans), with the length of the polyalanine component completely conserved in great apes. Surprisingly, a frequent 6\u2010amino acid deletion polymorphism, p.(Ala84_Ala89)del, occurs ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11547237/fullTextXML"
    },
    {
-    "note": "cross-check only",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/RUNX2"
+    "id": "PMID:38760592",
+    "note": "Observed AFs (and 95% CI) were 0.076 (0.053-0.104) in nsSag and 0.082 (0.055-0.118) in nsMet, compared with 0.062 (0.042-0.089) in non-transmitted parental alleles and 0.065 (0.063-0.067) in gnomAD v.4.0.0 non-Finnish European control genomes.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38760592&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:26220009",
+    "note": "To date, a RUNX2 variant with alanine decapeptide expansion (+10Ala) is the only example of a causative variant of RUNX2 with polyalanine tract expansion to be reported, whilst RUNX2 (+1Ala) has been isolated from the healthy population.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12202017",
+    "note": "One study reported a family with 16 affected individuals exhibiting mild CCD features who carried 27 (+10Ala) GCN repeats30 while another article reported a case of 1 proband with 20 GCN repeat expansions (+3Ala) who manifested a severe CCD phenotype.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML"
+   },
+   {
+    "id": "PMID:9182765",
+    "note": "In-frame expansion of a polyalanine stretch segregates in an affected family with brachydactyly and minor clinical findings of CCD.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9182765&rettype=abstract&retmode=text"
    }
   ],
   "/ranges/bands/1": [
@@ -519,25 +533,76 @@
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CCD_RUNX2"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "note": "cross-check only",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/RUNX2"
+    "id": "PMC11547237",
+    "note": "Uniquely amongst the RUNT\u2010related family, vertebrate RUNX2 encodes a polyglutamine/polyalanine repeat (Gln23\u2010Glu\u2010Ala17 in humans), with the length of the polyalanine component completely conserved in great apes. Surprisingly, a frequent 6\u2010amino acid deletion polymorphism, p.(Ala84_Ala89)del, occurs ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11547237/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CCD_RUNX2"
+    "id": "PMID:38760592",
+    "note": "Observed AFs (and 95% CI) were 0.076 (0.053-0.104) in nsSag and 0.082 (0.055-0.118) in nsMet, compared with 0.062 (0.042-0.089) in non-transmitted parental alleles and 0.065 (0.063-0.067) in gnomAD v.4.0.0 non-Finnish European control genomes.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38760592&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:26220009",
+    "note": "To date, a RUNX2 variant with alanine decapeptide expansion (+10Ala) is the only example of a causative variant of RUNX2 with polyalanine tract expansion to be reported, whilst RUNX2 (+1Ala) has been isolated from the healthy population.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12202017",
+    "note": "One study reported a family with 16 affected individuals exhibiting mild CCD features who carried 27 (+10Ala) GCN repeats30 while another article reported a case of 1 proband with 20 GCN repeat expansions (+3Ala) who manifested a severe CCD phenotype.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML"
+   },
+   {
+    "id": "PMID:9182765",
+    "note": "In-frame expansion of a polyalanine stretch segregates in an affected family with brachydactyly and minor clinical findings of CCD.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9182765&rettype=abstract&retmode=text"
+   }
+  ],
+  "/ranges/bands/3": [
+   {
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMC11547237",
+    "note": "Uniquely amongst the RUNT\u2010related family, vertebrate RUNX2 encodes a polyglutamine/polyalanine repeat (Gln23\u2010Glu\u2010Ala17 in humans), with the length of the polyalanine component completely conserved in great apes. Surprisingly, a frequent 6\u2010amino acid deletion polymorphism, p.(Ala84_Ala89)del, occurs ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11547237/fullTextXML"
+   },
+   {
+    "id": "PMID:38760592",
+    "note": "Observed AFs (and 95% CI) were 0.076 (0.053-0.104) in nsSag and 0.082 (0.055-0.118) in nsMet, compared with 0.062 (0.042-0.089) in non-transmitted parental alleles and 0.065 (0.063-0.067) in gnomAD v.4.0.0 non-Finnish European control genomes.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38760592&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:26220009",
+    "note": "To date, a RUNX2 variant with alanine decapeptide expansion (+10Ala) is the only example of a causative variant of RUNX2 with polyalanine tract expansion to be reported, whilst RUNX2 (+1Ala) has been isolated from the healthy population.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12202017",
+    "note": "One study reported a family with 16 affected individuals exhibiting mild CCD features who carried 27 (+10Ala) GCN repeats30 while another article reported a case of 1 proband with 20 GCN repeat expansions (+3Ala) who manifested a severe CCD phenotype.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML"
+   },
+   {
+    "id": "PMID:9182765",
+    "note": "In-frame expansion of a polyalanine stretch segregates in an affected family with brachydactyly and minor clinical findings of CCD.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9182765&rettype=abstract&retmode=text"
    },
    {
     "note": "open-ended; reported pathogenic_max 27",
@@ -800,18 +865,23 @@
   "bands": [
    {
     "label": "normal",
-    "max": 17,
-    "min": 4
+    "max": 18,
+    "min": 11
    },
    {
     "label": "uncertain",
     "max": 19,
-    "min": 18
+    "min": 19
+   },
+   {
+    "label": "reduced_penetrance",
+    "max": 26,
+    "min": 20
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 20
+    "min": 27
    }
   ],
   "counted_segments": [

@@ -1,599 +1,680 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "EIEE1_ARX",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/EIEE1_ARX.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:18060",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "EIEE1_ARX",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/EIEE1_ARX.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:18060"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000379044.5",
-    "refseq": "NM_139058.3"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:18060",
-     "note": "via call_tool"
-    }
-   ]
-  },
-  {
-   "path": "identity.gene_strand",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "gene_strand",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:18060",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:18060"
+        }
+      ]
     },
     {
-     "source": "inferred",
-     "note": "Ala run found only in this strand's frame"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=25031766;end=25031814",
-     "note": "16 GCN codons, exact boundaries"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697",
-     "note": "16 GCN codons, exact boundaries"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=24597886;end=24597934",
-     "note": "16 GCN codons, exact boundaries"
-    }
-   ]
-  },
-  {
-   "path": "motifs.ref_copies",
-   "action": "override",
-   "value": 16,
-   "reason": "STRchive 14.7 is not the codon count; hg38 sequence has 16 contiguous Ala (GCN) codons",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": {
-    "orientation": "gene (coding strand)",
-    "units": {
-     "GCA": "Ala",
-     "GCC": "Ala",
-     "GCG": "Ala",
-     "GCT": "Ala"
-    },
-    "reference_codons_hg38": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC",
-    "composition_hg38": {
-     "GCG": 12,
-     "GCA": 2,
-     "GCC": 2
-    },
-    "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1427:0044",
-     "note": "GCN = GCA/GCT/GCC/GCG all observed"
-    }
-   ]
-  },
-  {
-   "path": "motifs.transitions",
-   "action": "add",
-   "value": {
-    "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
-    "counts": {
-     "GCA": {
-      "GCG": 2
-     },
-     "GCC": {
-      "GCC": 1
-     },
-     "GCG": {
-      "GCA": 2,
-      "GCG": 9,
-      "GCC": 1
-     }
-    }
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "computed from UCSC hg38 tract sequence"
-    }
-   ]
-  },
-  {
-   "path": "motifs.grammar",
-   "action": "add",
-   "value": {
-    "segments": [
-     {
-      "name": "left_flank",
-      "kind": "fixed"
-     },
-     {
-      "name": "polyA",
-      "kind": "variable_body",
-      "alphabet": "GCN codons",
-      "ref_units": 16
-     },
-     {
-      "name": "right_flank",
-      "kind": "fixed"
-     }
-    ],
-    "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
-   },
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "X-linked (XR): one copy in 46,XY, two in 46,XX; heterozygous females usually mild/unaffected (seed disease.age_onset for PRTS). pA2 (PRTS_ARX) lies 84 bp away (hg38 25013529-25013565) on the same haplotype, so both tracts must be simulated in one segment grammar: [flank][pA2 body][84 bp fixed][pA1 body][flank] in reference orientation."
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "name": "pA1 +7 Ala (16->23)",
-     "hgvs": "NM_139058.3:c.333_334ins(GCG)7 (legacy c.304ins(GCG)7)",
-     "type": "in_frame_insertion",
-     "delta_units": 7,
-     "provenance": [
-      {
-       "source": "STRchive",
-       "file": "data/STRchive-loci.json",
-       "field": "critria_curation",
-       "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000379044.5",
+        "refseq": "NM_139058.3"
       },
-      {
-       "source": "GeneFoundry/pubtator",
-       "tool": "pubtator_search_literature",
-       "id": "PMID:17331656"
-      }
-     ]
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:18060",
+          "note": "via call_tool"
+        }
+      ]
     },
     {
-     "name": "pA1 longer expansion (Ohtahara)",
-     "type": "in_frame_insertion",
-     "delta_units": null,
-     "note": "size unverified; PMID 17668384",
-     "provenance": [
-      {
-       "source": "STRchive",
-       "file": "data/STRchive-loci.json",
-       "field": "references",
-       "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-      }
-     ]
-    }
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "critria_curation",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.gene_strand",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "gene_strand",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "inferred",
+          "note": "Ala run found only in this strand's frame"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/pubtator",
-     "tool": "pubtator_search_literature",
-     "id": "PMID:17331656"
+      "path": "coordinates.hg19",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=25031766;end=25031814",
+          "note": "16 GCN codons, exact boundaries"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "references",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "disease.protein_consequence",
-   "action": "add",
-   "value": {
-    "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
-    "frameshift": "not reported at this locus",
-    "transcript": "NM_139058.3"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:18060"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": [
-    {
-     "mondo": "MONDO:0100062",
-     "moi": "XL",
-     "classification": "Definitive",
-     "panel": "Epilepsy GCEP",
-     "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+      "path": "coordinates.hg38",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697",
+          "note": "16 GCN codons, exact boundaries"
+        }
+      ]
     },
     {
-     "mondo": "MONDO:0100148",
-     "moi": "XL",
-     "classification": "Definitive",
-     "panel": "ID/Autism GCEP",
-     "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=24597886;end=24597934",
+          "note": "16 GCN codons, exact boundaries"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0010632 DEE1": "Strong (1 submitter)",
-    "MONDO:0010654 Partington syndrome": "Supportive (1)",
-    "MONDO:0100062 genetic DEE": "Definitive (2)",
-    "MONDO:0100148 XL complex NDD": "Definitive (2)",
-    "MONDO:0010317 XLID with/without seizures, ARX-related": "Moderate (1)"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "HGNC:18060",
-     "note": "release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.mondo",
-   "action": "override",
-   "value": [
-    "0010632",
-    "0010317"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "mondo",
-     "note": "STRchive MONDO:0010632 (OMIM 308350)"
+      "path": "motifs.ref_copies",
+      "action": "override",
+      "value": 16,
+      "reason": "STRchive 14.7 is not the codon count; hg38 sequence has 16 contiguous Ala (GCN) codons",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease",
-     "id": "MONDO:0010317",
-     "request_id": "41edbe36c2cd",
-     "note": "STRchive OMIM 300419 resolves to MONDO:0010317 (exactMatch, mondo_get_disease request cb6bb8cf68ba)"
-    }
-   ],
-   "reason": "STRchive lists OMIM 308350 and 300419 but only the MONDO term of 308350; 300419 (X-linked intellectual developmental disorder 29, ARX-related) has its own exactMatch term MONDO:0010317 (also in GenCC for ARX)."
-  },
-  {
-   "path": "disease.orphanet",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/orphanet",
-     "tool": "orphanet_resolve_disease",
-     "id": "ORPHA:1934 / ORPHA:182079"
-    }
-   ]
-  },
-  {
-   "path": "disease.hpo_terms",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/hpo",
-     "tool": "hpo_get_phenotypes_for_gene",
-     "id": "ARX",
-     "note": "hpo 2026-09-01; seed list not compared term by term"
-    }
-   ]
-  },
-  {
-   "path": "identity.panelapp",
-   "action": "add",
-   "value": {
-    "green_panels": 22
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/panelapp",
-     "tool": "panelapp_get_panels_for_genes",
-     "id": "ARX",
-     "note": "min_confidence=green, uk+australia"
-    }
-   ]
-  },
-  {
-   "path": "length_model.benign_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ARX_1",
-     "note": "cross-check only"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ARX_1",
-     "note": "cross-check only"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
-    "Sanger sequencing of the PCR product for exact codon count",
-    "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
-    "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "notes.detection",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "orientation": "gene (coding strand)",
+        "units": {
+          "GCA": "Ala",
+          "GCC": "Ala",
+          "GCG": "Ala",
+          "GCT": "Ala"
+        },
+        "reference_codons_hg38": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC",
+        "composition_hg38": {
+          "GCG": 12,
+          "GCA": 2,
+          "GCC": 2
+        },
+        "note": "codon-degenerate polyalanine: all states synonymous; reference orientation for '-' strand genes is the reverse complement (NGC)"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1427:0044",
+          "note": "GCN = GCA/GCT/GCC/GCG all observed"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1423:0036"
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "kind": "first-order codon bigram counts from the hg38 reference tract (inferred; a single haplotype, not a population fit)",
+        "counts": {
+          "GCA": {
+            "GCG": 2
+          },
+          "GCC": {
+            "GCC": 1
+          },
+          "GCG": {
+            "GCA": 2,
+            "GCG": 9,
+            "GCC": 1
+          }
+        }
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "computed from UCSC hg38 tract sequence"
+        }
+      ]
     },
     {
-     "source": "GeneFoundry/pubtator",
-     "tool": "pubtator_search_literature",
-     "id": "PMID:39900460"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
-    "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "per-locus catalog membership unverified"
-    }
-   ]
-  },
-  {
-   "path": "disease.inheritance",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "ARX",
-     "note": "XL"
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": {
+        "segments": [
+          {
+            "name": "left_flank",
+            "kind": "fixed"
+          },
+          {
+            "name": "polyA",
+            "kind": "variable_body",
+            "alphabet": "GCN codons",
+            "ref_units": 16
+          },
+          {
+            "name": "right_flank",
+            "kind": "fixed"
+          }
+        ],
+        "expansion_mode": "in-frame duplication of a contiguous reference codon window (catalog) or codon insertion sampled from transitions"
+      },
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "X-linked (XR): one copy in 46,XY, two in 46,XX; heterozygous females usually mild/unaffected (seed disease.age_onset for PRTS). pA2 (PRTS_ARX) lies 84 bp away (hg38 25013529-25013565) on the same haplotype, so both tracts must be simulated in one segment grammar: [flank][pA2 body][84 bp fixed][pA1 body][flank] in reference orientation."
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "note": "X-linked recessive"
-    }
-   ]
-  },
-  {
-   "path": "motifs.reference_motif_reference_orientation",
-   "action": "override",
-   "value": [
-    "NGC"
-   ],
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697",
-     "note": "the + strand reads NGC codons (CGC/GGC/TGC/AGC); the gene is on the minus strand, so GCN is the gene orientation"
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "name": "pA1 +7 Ala (16->23)",
+          "hgvs": "NM_139058.3:c.333_334ins(GCG)7 (legacy c.304ins(GCG)7)",
+          "type": "in_frame_insertion",
+          "delta_units": 7,
+          "provenance": [
+            {
+              "source": "STRchive",
+              "file": "data/STRchive-loci.json",
+              "field": "critria_curation",
+              "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+            },
+            {
+              "source": "GeneFoundry/pubtator",
+              "tool": "pubtator_search_literature",
+              "id": "PMID:17331656"
+            }
+          ]
+        },
+        {
+          "name": "pA1 longer expansion (Ohtahara)",
+          "type": "in_frame_insertion",
+          "delta_units": null,
+          "note": "size unverified; PMID 17668384",
+          "provenance": [
+            {
+              "source": "STRchive",
+              "file": "data/STRchive-loci.json",
+              "field": "references",
+              "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "critria_curation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/pubtator",
+          "tool": "pubtator_search_literature",
+          "id": "PMID:17331656"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "references",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
     },
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "pathogenic_motif_reference_orientation",
-     "note": "STRchive gives NGC in reference orientation"
-    }
-   ],
-   "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC; the draft value GCN is the gene orientation."
-  },
-  {
-   "path": "length_model.kind",
-   "action": "add",
-   "value": "categorical",
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ARX_1",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_1?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12"
-    }
-   ]
-  },
-  {
-   "path": "length_model.weights",
-   "action": "add",
-   "value": {
-    "13": 0.000347,
-    "15": 0.00052,
-    "16": 0.999133
-   },
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ARX_1",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_1?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12",
-     "note": "all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 10-16; bins with < 5 alleles dropped (23073/23149 alleles kept); renormalised, 6 dp",
-     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
-    }
-   ]
-  },
-  {
-   "path": "disease.clinvar",
-   "action": "add",
-   "value": [
-    {
-     "variation_id": 11186,
-     "classification": "Pathogenic/Likely pathogenic",
-     "review_status": "criteria provided, multiple submitters, no conflicts",
-     "title": "NM_139058.3(ARX):c.306GGC[17] (p.Ala109_Ala115dup)"
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "in_frame": "each unit = +/-1 Ala in the polyalanine tract",
+        "frameshift": "not reported at this locus",
+        "transcript": "NM_139058.3"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:18060"
+        }
+      ]
     },
     {
-     "variation_id": 210327,
-     "classification": "Pathogenic",
-     "review_status": "criteria provided, multiple submitters, no conflicts",
-     "title": "NM_139058.3(ARX):c.306GGC[18] (p.Ala108_Ala115dup)"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
-     "query": "ARX[gene] AND \"microsatellite\"[Type of variation]",
-     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
-     "retrieved": "2026-11-12",
-     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 17
+      "path": "disease.clingen",
+      "action": "add",
+      "value": [
+        {
+          "mondo": "MONDO:0100062",
+          "moi": "XL",
+          "classification": "Definitive",
+          "panel": "Epilepsy GCEP",
+          "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+        },
+        {
+          "mondo": "MONDO:0100148",
+          "moi": "XL",
+          "classification": "Definitive",
+          "panel": "ID/Autism GCEP",
+          "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "CGGV:assertion_3a5357ce-2161-4a7f-a8e1-a1dba4550e57-2019-06-04T040000.000Z"
+        },
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "CGGV:assertion_ccf3ab49-ee8f-4980-aa04-ca13c21c124a-2020-12-01T170000.000Z"
+        }
+      ]
     },
     {
-     "source": "STRipy ARX_1 DEE1",
-     "value": 23
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0010632 DEE1": "Strong (1 submitter)",
+        "MONDO:0010654 Partington syndrome": "Supportive (1)",
+        "MONDO:0100062 genetic DEE": "Definitive (2)",
+        "MONDO:0100148 XL complex NDD": "Definitive (2)",
+        "MONDO:0010317 XLID with/without seizures, ARX-related": "Moderate (1)"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "HGNC:18060",
+          "note": "release 2026-11-08"
+        }
+      ]
     },
     {
-     "source": "STRipy ARX_1 MRXARX",
-     "value": 18
+      "path": "disease.mondo",
+      "action": "override",
+      "value": [
+        "0010632",
+        "0010317"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "field": "mondo",
+          "note": "STRchive MONDO:0010632 (OMIM 308350)"
+        },
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0010317",
+          "request_id": "41edbe36c2cd",
+          "note": "STRchive OMIM 300419 resolves to MONDO:0010317 (exactMatch, mondo_get_disease request cb6bb8cf68ba)"
+        }
+      ],
+      "reason": "STRchive lists OMIM 308350 and 300419 but only the MONDO term of 308350; 300419 (X-linked intellectual developmental disorder 29, ARX-related) has its own exactMatch term MONDO:0010317 (also in GenCC for ARX)."
+    },
+    {
+      "path": "disease.orphanet",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/orphanet",
+          "tool": "orphanet_resolve_disease",
+          "id": "ORPHA:1934 / ORPHA:182079"
+        }
+      ]
+    },
+    {
+      "path": "disease.hpo_terms",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hpo",
+          "tool": "hpo_get_phenotypes_for_gene",
+          "id": "ARX",
+          "note": "hpo 2026-09-01; seed list not compared term by term"
+        }
+      ]
+    },
+    {
+      "path": "identity.panelapp",
+      "action": "add",
+      "value": {
+        "green_panels": 22
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/panelapp",
+          "tool": "panelapp_get_panels_for_genes",
+          "id": "ARX",
+          "note": "min_confidence=green, uk+australia"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ARX_1",
+          "note": "cross-check only"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC4444162",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+          "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17668384",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text",
+          "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ARX_1",
+          "note": "cross-check only"
+        }
+      ],
+      "value": 23,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "PCR across the coding exon + capillary fragment analysis (GC-rich; GC-enhancing co-solvents needed, PMID 31077882)",
+        "Sanger sequencing of the PCR product for exact codon count",
+        "Short-read WES/WGS: tract fits in a 150 bp read but GC-rich coverage dropout and allelic dropout are reported (seed notes.detection; GeneReviews NBK1423:0036)",
+        "Long-read sequencing (PacBio HiFi / ONT) spans the tract (inferred; PMID 39900460 reports a HOXD13 27-bp dup found by LRS)"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "notes.detection",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1423:0036"
+        },
+        {
+          "source": "GeneFoundry/pubtator",
+          "tool": "pubtator_search_literature",
+          "id": "PMID:39900460"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter / GangSTR / HipSTR on short reads (catalog inclusion per locus unverified)",
+        "TRGT / LongTR on HiFi (catalog inclusion per locus unverified)"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "per-locus catalog membership unverified"
+        }
+      ]
+    },
+    {
+      "path": "disease.inheritance",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "ARX",
+          "note": "XL"
+        },
+        {
+          "source": "STRipy",
+          "note": "X-linked recessive"
+        }
+      ]
+    },
+    {
+      "path": "motifs.reference_motif_reference_orientation",
+      "action": "override",
+      "value": [
+        "NGC"
+      ],
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=25013649;end=25013697",
+          "note": "the + strand reads NGC codons (CGC/GGC/TGC/AGC); the gene is on the minus strand, so GCN is the gene orientation"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "field": "pathogenic_motif_reference_orientation",
+          "note": "STRchive gives NGC in reference orientation"
+        }
+      ],
+      "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC; the draft value GCN is the gene orientation."
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ARX_1",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_1?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "13": 0.000347,
+        "15": 0.00052,
+        "16": 0.999133
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ARX_1",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_1?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 10-16; bins with < 5 alleles dropped (23073/23149 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 11186,
+          "classification": "Pathogenic/Likely pathogenic",
+          "review_status": "criteria provided, multiple submitters, no conflicts",
+          "title": "NM_139058.3(ARX):c.306GGC[17] (p.Ala109_Ala115dup)"
+        },
+        {
+          "variation_id": 210327,
+          "classification": "Pathogenic",
+          "review_status": "criteria provided, multiple submitters, no conflicts",
+          "title": "NM_139058.3(ARX):c.306GGC[18] (p.Ala108_Ala115dup)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "ARX[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 16,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC4444162",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+          "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17668384",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text",
+          "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "uncertain": [
+          12,
+          15
+        ],
+        "normal": [
+          16,
+          16
+        ],
+        "pathogenic": [
+          23,
+          27
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC4444162",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+          "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17668384",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text",
+          "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly"
+        }
+      ]
     }
-   ],
-   "chosen": 17,
-   "reason": "STRchive locus spans the ARX phenotypic spectrum; STRipy splits by disease. Simulator labels 17-22 'expanded, spectrum-dependent'."
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "codon_alphabet",
-   "in_frame_dup_of_ref_window",
-   "sex_dependent_copy_number",
-   "multi_tract_locus",
-   "protein_consequence"
   ],
-  "note": "X-linked (XR): one copy in 46,XY, two in 46,XX; heterozygous females usually mild/unaffected (seed disease.age_onset for PRTS). pA2 (PRTS_ARX) lies 84 bp away (hg38 25013529-25013565) on the same haplotype, so both tracts must be simulated in one segment grammar: [flank][pA2 body][84 bp fixed][pA1 body][flank] in reference orientation."
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 16,
-   "normal": true,
-   "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 17
+        },
+        {
+          "source": "STRipy ARX_1 DEE1",
+          "value": 23
+        },
+        {
+          "source": "STRipy ARX_1 MRXARX",
+          "value": 18
+        }
+      ],
+      "chosen": 17,
+      "reason": "STRchive locus spans the ARX phenotypic spectrum; STRipy splits by disease. Simulator labels 17-22 'expanded, spectrum-dependent'."
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "codon_alphabet",
+      "in_frame_dup_of_ref_window",
+      "sex_dependent_copy_number",
+      "multi_tract_locus",
+      "protein_consequence"
+    ],
+    "note": "X-linked (XR): one copy in 46,XY, two in 46,XX; heterozygous females usually mild/unaffected (seed disease.age_onset for PRTS). pA2 (PRTS_ARX) lies 84 bp away (hg38 25013529-25013565) on the same haplotype, so both tracts must be simulated in one segment grammar: [flank][pA2 body][84 bp fixed][pA1 body][flank] in reference orientation."
   },
-  "hg38": {
-   "copies": 16,
-   "normal": true,
-   "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 16,
+      "normal": true,
+      "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
+    },
+    "hg38": {
+      "copies": 16,
+      "normal": true,
+      "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
+    },
+    "t2t": {
+      "copies": 16,
+      "normal": true,
+      "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
+    }
   },
-  "t2t": {
-   "copies": 16,
-   "normal": true,
-   "codons": "GCGGCAGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCAGCGGCCGCC"
-  }
- },
- "gaps": [
-  "ARX pA3/pA4 polyalanine tracts are not STRchive loci; not modelled",
-  "No population allele-length distribution recorded (gnomAD ARX_1 link in seed not fetched)"
- ],
- "unverified": [
-  "Exact Ohtahara expansion size in PMID 17668384",
-  "STRchive pathogenic_min 17 has no primary source I could check",
-  "ClinVar record for pA1 +7 (search timed out)"
- ]
+  "gaps": [
+    "ARX pA3/pA4 polyalanine tracts are not STRchive loci; not modelled",
+    "No population allele-length distribution recorded (gnomAD ARX_1 link in seed not fetched)"
+  ],
+  "unverified": [
+    "Exact Ohtahara expansion size in PMID 17668384",
+    "STRchive pathogenic_min 17 has no primary source I could check",
+    "ClinVar record for pA1 +7 (search timed out)"
+  ]
 }

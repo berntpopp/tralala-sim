@@ -461,93 +461,97 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    "id": "PMC9606279",
+    "note": "Reduced penetrance occurs in SCA8, and a possible modifier of its penetrance is repeat interruption by CCG\u00b7CGG29. Normal alleles usually have 15\u201350 repeats consisting of CTA-CTG\u00b7TAG-CAG (preceding polymorphic CTA and subsequent pathogenic CTG) while pathogenic alleles have 71\u20131300 repeats30.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606279/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC13389315",
+    "note": "The normal CTA/CTG repeat length ranges from 15 to 50 repeats (rp), whereas expansions of 71\u20131300 repeats are considered pathogenic [3, 32].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13389315/fullTextXML"
    },
    {
-    "id": "NBK1268:0037",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "id": "PMID:20301445",
+    "note": "SCA8 is inherited in an autosomal dominant manner with reduced penetrance.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301445&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC8573593",
+    "note": "Spinocerebellar ataxia type 8 (SCA8), a dominantly inherited neurodegenerative disorder caused by a CTG\u2022CAG expansion, is unusual because most individuals that carry the mutation do not develop ataxia.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8573593/fullTextXML"
+   },
+   {
+    "id": "PMC7008061",
+    "note": "While normal alleles contain 15 to 50 repeats, expanded alleles contain 71-1,300 repeats or more (1, 4-6). The ATXN8OS CTG expansion appears to be toxic; however, not all subjects with the CTG expansion develop cerebellar ataxia.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7008061/fullTextXML"
+   },
+   {
+    "id": "PMC13560312",
+    "note": "While SCA8 is inherited in an autosomal dominant fashion, it is common for the disease to present sporadically, due to its incomplete penetrance, and asymptomatic carriers harboring 70 to 1300 repeat expansions have been reported [5].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13560312/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "id": "NBK1268:0037",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC9606279",
+    "note": "Reduced penetrance occurs in SCA8, and a possible modifier of its penetrance is repeat interruption by CCG\u00b7CGG29. Normal alleles usually have 15\u201350 repeats consisting of CTA-CTG\u00b7TAG-CAG (preceding polymorphic CTA and subsequent pathogenic CTG) while pathogenic alleles have 71\u20131300 repeats30.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606279/fullTextXML"
    },
    {
-    "id": "NBK1268:0037",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "id": "PMC13389315",
+    "note": "The normal CTA/CTG repeat length ranges from 15 to 50 repeats (rp), whereas expansions of 71\u20131300 repeats are considered pathogenic [3, 32].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13389315/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA8_ATXN8OS"
+    "id": "PMID:20301445",
+    "note": "SCA8 is inherited in an autosomal dominant manner with reduced penetrance.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301445&rettype=abstract&retmode=text"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC8573593",
+    "note": "Spinocerebellar ataxia type 8 (SCA8), a dominantly inherited neurodegenerative disorder caused by a CTG\u2022CAG expansion, is unusual because most individuals that carry the mutation do not develop ataxia.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8573593/fullTextXML"
    },
    {
-    "id": "NBK1268:0037",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "id": "PMC7008061",
+    "note": "While normal alleles contain 15 to 50 repeats, expanded alleles contain 71-1,300 repeats or more (1, 4-6). The ATXN8OS CTG expansion appears to be toxic; however, not all subjects with the CTG expansion develop cerebellar ataxia.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7008061/fullTextXML"
    },
    {
-    "note": "open-ended; reported pathogenic_max 1300",
-    "source": "tralala build_pack"
+    "id": "PMC13560312",
+    "note": "While SCA8 is inherited in an autosomal dominant fashion, it is common for the disease to present sporadically, due to its incomplete penetrance, and asymptomatic carriers harboring 70 to 1300 repeat expansions have been reported [5].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13560312/fullTextXML"
    },
    {
-    "note": "STRchive evidence level Definitive",
+    "note": "open-ended top band; categories end at 1300",
     "source": "tralala build_pack"
    }
   ],
@@ -723,12 +727,12 @@
     "min": 15
    },
    {
-    "label": "intermediate",
+    "label": "uncertain",
     "max": 70,
     "min": 51
    },
    {
-    "label": "pathogenic",
+    "label": "reduced_penetrance",
     "max": null,
     "min": 71
    }

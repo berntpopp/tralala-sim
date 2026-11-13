@@ -1,454 +1,503 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "XLID_SOX3",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:11199",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "XLID_SOX3",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:11199"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000370536.5",
-    "refseq": "NM_005634.3"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references",
-     "id": "HGNC:11199"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": {
-    "classification": "Moderate",
-    "moi": "XL",
-    "mondo": "MONDO:0800474",
-    "scope": "gene-level, not repeat-specific"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "snapshot": "2026-10-19",
-     "id": "CGGV:assertion_796f4ae7-c817-44d4-935b-babf74a0ce47-2026-06-15T160000.000Z"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": [
-    {
-     "mondo": "MONDO:0010252",
-     "title": "ID, X-linked, with panhypopituitarism",
-     "strongest": "Definitive"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:11199",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:11199"
+        }
+      ]
     },
     {
-     "mondo": "MONDO:0010712",
-     "title": "panhypopituitarism, X-linked",
-     "strongest": "Strong"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000370536.5",
+        "refseq": "NM_005634.3"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references",
+          "id": "HGNC:11199"
+        }
+      ]
     },
     {
-     "mondo": "MONDO:0800474",
-     "strongest": "Moderate"
+      "path": "disease.clingen",
+      "action": "add",
+      "value": {
+        "classification": "Moderate",
+        "moi": "XL",
+        "mondo": "MONDO:0800474",
+        "scope": "gene-level, not repeat-specific"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "snapshot": "2026-10-19",
+          "id": "CGGV:assertion_796f4ae7-c817-44d4-935b-babf74a0ce47-2026-06-15T160000.000Z"
+        }
+      ]
     },
     {
-     "mondo": "MONDO:0019032",
-     "title": "XLID with isolated GH deficiency",
-     "strongest": "Supportive"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "release": "2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.panelapp",
-   "action": "add",
-   "value": {
-    "panel_count": 22,
-    "max_confidence": "green",
-    "level": "gene"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/panelapp",
-     "tool": "panelapp_resolve_gene"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=139586451;end=139586556",
-     "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391",
-     "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC t2t sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=138816173;end=138816278",
-     "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-    }
-   ]
-  },
-  {
-   "path": "motifs.reference_motif_reference_orientation",
-   "action": "override",
-   "value": [
-    "NGC"
-   ],
-   "reason": "gene is on minus strand; reference (+) strand reads GGC/NGC, as seed's own pathogenic_motif_reference_orientation states",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
-    }
-   ]
-  },
-  {
-   "path": "motifs.ref_copies",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391",
-     "note": "45 bp / 3 = 15"
-    }
-   ]
-  },
-  {
-   "path": "length_model.contraction_pathogenic_max",
-   "action": "add",
-   "value": 8,
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_fulltext",
-     "id": "NBK535148"
+      "path": "disease.gencc",
+      "action": "add",
+      "value": [
+        {
+          "mondo": "MONDO:0010252",
+          "title": "ID, X-linked, with panhypopituitarism",
+          "strongest": "Definitive"
+        },
+        {
+          "mondo": "MONDO:0010712",
+          "title": "panhypopituitarism, X-linked",
+          "strongest": "Strong"
+        },
+        {
+          "mondo": "MONDO:0800474",
+          "strongest": "Moderate"
+        },
+        {
+          "mondo": "MONDO:0019032",
+          "title": "XLID with isolated GH deficiency",
+          "strongest": "Supportive"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "release": "2026-11-08"
+        }
+      ]
     },
     {
-     "source": "PubMed",
-     "id": "PMID:21289259"
+      "path": "disease.panelapp",
+      "action": "add",
+      "value": {
+        "panel_count": 22,
+        "max_confidence": "green",
+        "level": "gene"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/panelapp",
+          "tool": "panelapp_resolve_gene"
+        }
+      ]
     },
     {
-     "source": "STRchive seed",
-     "field": "notes.details",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "url": "https://strchive.org/loci/XLID_SOX3/"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_fulltext",
-     "id": "NBK535148"
+      "path": "coordinates.hg19",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chrX;start=139586451;end=139586556",
+          "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
+        }
+      ]
     },
     {
-     "source": "STRipy API",
-     "url": "https://api.stripy.org/locus/SOX3",
-     "note": "cross-check only"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_max",
-   "action": "confirm",
-   "provenance": [
+      "path": "coordinates.hg38",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391",
+          "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
+        }
+      ]
+    },
     {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_fulltext",
-     "id": "NBK535148"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": {
-    "type": "codon",
-    "units": [
-     "GCA",
-     "GCC",
-     "GCG",
-     "GCT"
-    ],
-    "amino_acid": "Ala",
-    "dominant": "GCC"
-   },
-   "provenance": [
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC t2t sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chrX;start=138816173;end=138816278",
+          "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
+        }
+      ]
+    },
     {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+      "path": "motifs.reference_motif_reference_orientation",
+      "action": "override",
+      "value": [
+        "NGC"
+      ],
+      "reason": "gene is on minus strand; reference (+) strand reads GGC/NGC, as seed's own pathogenic_motif_reference_orientation states",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+        }
+      ]
+    },
+    {
+      "path": "motifs.ref_copies",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391",
+          "note": "45 bp / 3 = 15"
+        }
+      ]
+    },
+    {
+      "path": "length_model.contraction_pathogenic_max",
+      "action": "add",
+      "value": 8,
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_get_fulltext",
+          "id": "NBK535148"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:21289259"
+        },
+        {
+          "source": "STRchive seed",
+          "field": "notes.details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "url": "https://strchive.org/loci/XLID_SOX3/"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_get_fulltext",
+          "id": "NBK535148"
+        },
+        {
+          "source": "STRipy API",
+          "url": "https://api.stripy.org/locus/SOX3",
+          "note": "cross-check only"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_get_fulltext",
+          "id": "NBK535148"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": {
+        "type": "codon",
+        "units": [
+          "GCA",
+          "GCC",
+          "GCG",
+          "GCT"
+        ],
+        "amino_acid": "Ala",
+        "dominant": "GCC"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+        }
+      ]
+    },
+    {
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": {
+        "segments": [
+          {
+            "name": "polyAla",
+            "kind": "body",
+            "reference_codons": "GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC",
+            "orientation": "gene"
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+        }
+      ]
+    },
+    {
+      "path": "motifs.transitions",
+      "action": "add",
+      "value": {
+        "note": "reference codon string replayed; expansion = in-frame duplication of a codon block (inferred)",
+        "self": {
+          "GCC": 0.6
+        }
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+        },
+        {
+          "source": "inferred",
+          "note": "derived from reference codon string; no population allele-sequence data used"
+        }
+      ]
+    },
+    {
+      "path": "disease.protein_consequence",
+      "action": "add",
+      "value": {
+        "type": "in_frame_polyAla",
+        "reference_aa": 15,
+        "frame_preserving": true
+      },
+      "provenance": [
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "name": "Ala expansion +7",
+          "aa": 22,
+          "class": "pathogenic (PHPX)"
+        },
+        {
+          "name": "Ala expansion +11",
+          "aa": 26,
+          "class": "pathogenic (XLID+GHD)"
+        },
+        {
+          "name": "Ala deletion -7",
+          "aa": 8,
+          "class": "pathogenic (hypopituitarism)"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_get_fulltext",
+          "id": "NBK535148"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:12428212"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:15800844"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:21289259"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "PCR + capillary sizing",
+        "Sanger",
+        "short-read WGS (spanning)"
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_get_fulltext",
+          "id": "NBK535148"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter (spanning reads)",
+        "TRGT (HiFi)",
+        "GangSTR"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
+        }
+      ]
+    },
+    {
+      "path": "disease.mondo",
+      "action": "override",
+      "value": [
+        "0010252",
+        "0010712"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "field": "mondo",
+          "note": "STRchive MONDO:0010252 and MONDO:0800474"
+        },
+        {
+          "source": "GeneFoundry/mondo",
+          "tool": "mondo_resolve_disease",
+          "id": "MONDO:0010712",
+          "request_id": "7bd7337aeacb",
+          "note": "STRchive OMIM 312000 (PHPX) resolves to MONDO:0010712 (exactMatch, mondo_get_disease request 6473ab0419b8); MONDO:0800474 (ClinGen's gene-level SOX3 umbrella term, Moderate) has no OMIM xref (request 770ef9cbb713)"
+        }
+      ],
+      "reason": "Each STRchive OMIM phenotype gets its exactMatch MONDO term: 300123 -> MONDO:0010252, 312000 -> MONDO:0010712. The umbrella MONDO:0800474 (ClinGen gene-level curation) is replaced; manual review."
+    },
+    {
+      "path": "length_model.contraction_pathogenic_min",
+      "action": "add",
+      "value": 8,
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:21289259",
+          "note": "7-Ala deletion: 15 -> 8 Ala (hypopituitarism); the only contraction allele reported, so the band is 8-8"
+        },
+        {
+          "source": "STRchive seed",
+          "field": "notes.details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+          "url": "https://strchive.org/loci/XLID_SOX3/"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "uncertain": [
+          6,
+          14
+        ],
+        "normal": [
+          15,
+          15
+        ],
+        "pathogenic": [
+          22,
+          26
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13368379",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML",
+          "note": "A distinct subset of SOX3 variants involves in-frame insertions or deletions within the 15-residue polyA tract located in the SOXp domain."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:15800844",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15800844&rettype=abstract&retmode=text",
+          "note": "Next, we identified a novel seven-alanine expansion within a polyalanine tract in SOX3 in a family with panhypopituitarism in three male siblings with an absent infundibulum, severe APH, and EPP. This mutation led to reduced transcriptional activity, with impaired nuclear localization of the mutant "
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:12428212",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12428212&rettype=abstract&retmode=text",
+          "note": "We show here that the SOX3 gene is involved in a large family in which affected individuals have mental retardation and growth hormone deficiency. The mutation results in an in-frame duplication of 33 bp encoding for 11 alanines in a polyalanine tract of the SOX3 gene."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:21289259",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21289259&rettype=abstract&retmode=text",
+          "note": "We report a novel 18-base pair deletion (p.A243_A248del6, del6PA) in a female patient with hypopituitarism resulting in a 2-fold increase in transcriptional activation in vitro, compared with wild-type SOX3. We also identified a previously reported seven-alanine expansion (p.A240_A241ins7, +7PA) in "
+        }
+      ]
     }
-   ]
-  },
-  {
-   "path": "motifs.grammar",
-   "action": "add",
-   "value": {
-    "segments": [
-     {
-      "name": "polyAla",
-      "kind": "body",
-      "reference_codons": "GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC",
-      "orientation": "gene"
-     }
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 22
+        },
+        {
+          "source": "STRipy XLMR",
+          "value": 26
+        },
+        {
+          "source": "STRipy PHPX",
+          "value": 22
+        }
+      ],
+      "chosen": 22,
+      "reason": "single locus pack covers both phenotypes; 22 is lowest reported pathogenic size"
+    }
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "sex_dependent_copy_number",
+      "protein_consequence",
+      "bidirectional_length_model (contraction)",
+      "segment_grammar"
     ]
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
-    }
-   ]
   },
-  {
-   "path": "motifs.transitions",
-   "action": "add",
-   "value": {
-    "note": "reference codon string replayed; expansion = in-frame duplication of a codon block (inferred)",
-    "self": {
-     "GCC": 0.6
-    }
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 15,
+      "normal": true,
+      "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
     },
-    {
-     "source": "inferred",
-     "note": "derived from reference codon string; no population allele-sequence data used"
+    "hg38": {
+      "copies": 15,
+      "normal": true,
+      "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
+    },
+    "t2t": {
+      "copies": 15,
+      "normal": true,
+      "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
     }
-   ]
   },
-  {
-   "path": "disease.protein_consequence",
-   "action": "add",
-   "value": {
-    "type": "in_frame_polyAla",
-    "reference_aa": 15,
-    "frame_preserving": true
-   },
-   "provenance": [
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chrX;start=140504286;end=140504391"
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "name": "Ala expansion +7",
-     "aa": 22,
-     "class": "pathogenic (PHPX)"
-    },
-    {
-     "name": "Ala expansion +11",
-     "aa": 26,
-     "class": "pathogenic (XLID+GHD)"
-    },
-    {
-     "name": "Ala deletion -7",
-     "aa": 8,
-     "class": "pathogenic (hypopituitarism)"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_fulltext",
-     "id": "NBK535148"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:12428212"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:15800844"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:21289259"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "PCR + capillary sizing",
-    "Sanger",
-    "short-read WGS (spanning)"
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_get_fulltext",
-     "id": "NBK535148"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter (spanning reads)",
-    "TRGT (HiFi)",
-    "GangSTR"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "short GC-rich coding tract spanned by short reads; caller catalogue membership not verified"
-    }
-   ]
-  },
-  {
-   "path": "disease.mondo",
-   "action": "override",
-   "value": [
-    "0010252",
-    "0010712"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "mondo",
-     "note": "STRchive MONDO:0010252 and MONDO:0800474"
-    },
-    {
-     "source": "GeneFoundry/mondo",
-     "tool": "mondo_resolve_disease",
-     "id": "MONDO:0010712",
-     "request_id": "7bd7337aeacb",
-     "note": "STRchive OMIM 312000 (PHPX) resolves to MONDO:0010712 (exactMatch, mondo_get_disease request 6473ab0419b8); MONDO:0800474 (ClinGen's gene-level SOX3 umbrella term, Moderate) has no OMIM xref (request 770ef9cbb713)"
-    }
-   ],
-   "reason": "Each STRchive OMIM phenotype gets its exactMatch MONDO term: 300123 -> MONDO:0010252, 312000 -> MONDO:0010712. The umbrella MONDO:0800474 (ClinGen gene-level curation) is replaced; manual review."
-  },
-  {
-   "path": "length_model.contraction_pathogenic_min",
-   "action": "add",
-   "value": 8,
-   "provenance": [
-    {
-     "source": "PubMed",
-     "id": "PMID:21289259",
-     "note": "7-Ala deletion: 15 -> 8 Ala (hypopituitarism); the only contraction allele reported, so the band is 8-8"
-    },
-    {
-     "source": "STRchive seed",
-     "field": "notes.details",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "url": "https://strchive.org/loci/XLID_SOX3/"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 22
-    },
-    {
-     "source": "STRipy XLMR",
-     "value": 26
-    },
-    {
-     "source": "STRipy PHPX",
-     "value": 22
-    }
-   ],
-   "chosen": 22,
-   "reason": "single locus pack covers both phenotypes; 22 is lowest reported pathogenic size"
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "sex_dependent_copy_number",
-   "protein_consequence",
-   "bidirectional_length_model (contraction)",
-   "segment_grammar"
+  "gaps": [
+    "No population allele distribution checked (gnomAD/TR atlas not queried).",
+    "ClinVar repeat variants not retrieved (GeneFoundry clinvar_search_variants timed out).",
+    "Second SOX3 polyAla tract not modelled."
+  ],
+  "unverified": [
+    "Exact codon composition of expanded alleles (block duplication assumed).",
+    "Whether 16-21 Ala alleles are benign."
   ]
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 15,
-   "normal": true,
-   "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-  },
-  "hg38": {
-   "copies": 15,
-   "normal": true,
-   "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-  },
-  "t2t": {
-   "copies": 15,
-   "normal": true,
-   "note": "15 GCN (gene orient: GCC GCG GCC GCC GCC GCC GCT GCC GCG GCC GCA GCC GCT GCC GCC)"
-  }
- },
- "gaps": [
-  "No population allele distribution checked (gnomAD/TR atlas not queried).",
-  "ClinVar repeat variants not retrieved (GeneFoundry clinvar_search_variants timed out).",
-  "Second SOX3 polyAla tract not modelled."
- ],
- "unverified": [
-  "Exact codon composition of expanded alleles (block duplication assumed).",
-  "Whether 16-21 Ala alleles are benign."
- ]
 }

@@ -1257,15 +1257,73 @@
    "value": 16
   },
   "benign_min": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/EIEE1_ARX"
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC4444162",
+     "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML"
+    },
+    {
+     "id": "PMID:17668384",
+     "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text"
+    }
+   ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    "value": 10
    },
-   "value": 10
+   "value": 16
+  },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC4444162",
+     "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML"
+    },
+    {
+     "id": "PMID:17668384",
+     "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     16,
+     16
+    ],
+    "pathogenic": [
+     23,
+     27
+    ],
+    "uncertain": [
+     12,
+     15
+    ]
+   }
   },
   "kind": {
    "provenance": [
@@ -1293,22 +1351,43 @@
    "value": 27
   },
   "pathogenic_min": {
-   "confirmed_by": [
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC4444162",
+     "note": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML"
+    },
+    {
+     "id": "PMID:17668384",
+     "note": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first poly",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text"
+    },
     {
      "note": "cross-check only",
      "source": "STRipy",
      "url": "https://api.stripy.org/locus/ARX_1"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/EIEE1_ARX"
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/EIEE1_ARX"
+    },
+    "value": 17
    },
-   "value": 17
+   "value": 23
   },
   "weights": {
    "provenance": [

@@ -1,535 +1,652 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "SCA10_ATXN10",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/SCA10_ATXN10.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:10549",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "SCA10_ATXN10",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/SCA10_ATXN10.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:10549"
-    }
-   ]
-  },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000252934.10",
-    "refseq": "NM_013236.4"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references (call_tool)",
-     "id": "HGNC:10549",
-     "note": "mane_select"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.hg19",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg19",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:10549",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:10549"
+        }
+      ]
     },
     {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=46191234;end=46191304",
-     "note": "(ATTCT)14 pure"
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000252934.10",
+        "refseq": "NM_013236.4"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references (call_tool)",
+          "id": "HGNC:10549",
+          "note": "mane_select"
+        }
+      ]
     },
     {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ATXN10",
-     "note": "same interval"
+      "path": "coordinates.hg19",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr22;start=46191234;end=46191304",
+          "note": "(ATTCT)14 pure"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ATXN10",
+          "note": "same interval"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=45795354;end=45795424",
+          "note": "(ATTCT)14 pure"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ATXN10",
+          "note": "same interval"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=46280059;end=46280134",
+          "note": "(ATTCT)15 pure"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1175:0001"
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "intermediate_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1175:0001"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20931525",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text",
+          "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9528567",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML",
+          "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:39918768",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text",
+          "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20301354",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text",
+          "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17420323",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text",
+          "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9460507",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML",
+          "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions."
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1175:0002"
+        }
+      ],
+      "value": 851,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1175:0002"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": [
+        "ATTCT",
+        "ATTCC",
+        "ATCCT",
+        "ATCCC",
+        "ATTTCT",
+        "ATATTCT",
+        "ATTCTTCT",
+        "ATGCT"
+      ],
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "interruption_reference_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:36092952"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:24318420"
+        }
+      ]
+    },
+    {
+      "path": "motifs.allele_classes",
+      "action": "add",
+      "value": [
+        {
+          "class": "normal",
+          "structure": "(ATTCT)10-32 pure"
+        },
+        {
+          "class": "pure_expansion",
+          "structure": "(ATTCT)n",
+          "note": "reduced/no penetrance (Morato Torres 2022: PD or unaffected)"
+        },
+        {
+          "class": "mixed_ATTCC",
+          "structure": "(ATTCT)n-(ATTCC)n",
+          "note": "ATTCC block 3' of ATTCT (order inferred from notation)"
+        },
+        {
+          "class": "ATCCT_interrupted",
+          "structure": "(ATTCT)n with ATCCT/ATCCC blocks",
+          "note": "associated with seizures"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:36092952"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:24318420"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "details",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0011330": {
+          "classification": "Strong (Labcorp); Supportive (Orphanet)",
+          "moi": "Autosomal dominant"
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "GenCC release 2026-11-08"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen",
+      "action": "add",
+      "value": {
+        "status": "no ClinGen gene-disease validity assertion"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "ATXN10",
+          "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "VCV000000999",
+          "name": "NM_013236.5(ATXN10):c.1173+54822_1173ATTCT[10_32]",
+          "classification": "Benign"
+        },
+        {
+          "id": "VCV003779389",
+          "name": "NM_013236.4(ATXN10):c.1174-11604ATTCT[13]",
+          "classification": "Uncertain significance"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+          "id": "VCV000000999",
+          "note": "esummary"
+        },
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+          "id": "VCV003779389",
+          "note": "esummary"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "flanking PCR",
+        "ATTCT RP-PCR",
+        "Southern blot",
+        "long-range PCR",
+        "amplification-free targeted long reads (PacBio No-Amp)",
+        "optical genome mapping"
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1175:0002"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:36092952"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter",
+        "TRGT",
+        "LongTR"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "generic STR callers (inferred)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          9,
+          32
+        ],
+        "reduced_penetrance": [
+          280,
+          850
+        ],
+        "pathogenic": [
+          851,
+          4500
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20931525",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text",
+          "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9528567",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML",
+          "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:39918768",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text",
+          "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20301354",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text",
+          "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17420323",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text",
+          "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9460507",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML",
+          "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions."
+        }
+      ]
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ATXN10",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "10": 0.004637,
+        "11": 0.023558,
+        "12": 0.151363,
+        "13": 0.256291,
+        "14": 0.316577,
+        "15": 0.124529,
+        "16": 0.069777,
+        "17": 0.028659,
+        "18": 0.012397,
+        "19": 0.007451,
+        "20": 0.003122,
+        "21": 0.001206,
+        "22": 0.000278,
+        "23": 0.000155
+      },
+      "provenance": [
+        {
+          "source": "gnomAD",
+          "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+          "id": "ATXN10",
+          "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
+          "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+          "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+          "retrieved": "2026-11-12",
+          "note": "all ancestries and both sexes pooled, all quality bins, repunit ATTCT; counts shifted by +0 to segment 'body' units; cut to the pack normal band 10-32; bins with < 5 alleles dropped (32346/32652 alleles kept); renormalised, 6 dp",
+          "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+        }
+      ]
+    },
+    {
+      "path": "disease.clinvar",
+      "action": "add",
+      "value": [
+        {
+          "variation_id": 39003,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(360_370)"
+        },
+        {
+          "variation_id": 39004,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(400_760)"
+        },
+        {
+          "variation_id": 39005,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(800_4500)"
+        },
+        {
+          "variation_id": 39006,
+          "classification": "Pathogenic",
+          "review_status": "no assertion criteria provided",
+          "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT[850]"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary)",
+          "query": "ATXN10[gene] AND \"microsatellite\"[Type of variation]",
+          "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
+          "retrieved": "2026-11-12",
+          "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_min",
+      "action": "override",
+      "value": 9,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20931525",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text",
+          "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9528567",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML",
+          "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006)."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:39918768",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text",
+          "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20301354",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text",
+          "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:17420323",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text",
+          "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9460507",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML",
+          "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "confirm",
-   "provenance": [
+  ],
+  "conflicts": [
     {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg38",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+      "path": "length_model.benign_max",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 32
+        },
+        {
+          "source": "GeneReviews NBK1175",
+          "value": 32
+        },
+        {
+          "source": "STRipy",
+          "value": 29
+        }
+      ],
+      "chosen": 32,
+      "reason": "GeneReviews (Matsuura 2000, Wang 2010)"
     },
     {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr22;start=45795354;end=45795424",
-     "note": "(ATTCT)14 pure"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ATXN10",
-     "note": "same interval"
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 800
+        },
+        {
+          "source": "GeneReviews",
+          "value": 800
+        },
+        {
+          "source": "STRipy",
+          "value": 800
+        },
+        {
+          "source": "Morato Torres 2022 PMID:36092952",
+          "value": 850
+        }
+      ],
+      "chosen": 800,
+      "reason": "consensus; overlap 800-850 with reduced-penetrance range is acknowledged by GeneReviews"
     }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_t2t",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr22;start=46280059;end=46280134",
-     "note": "(ATTCT)15 pure"
-    }
-   ]
-  },
-  {
-   "path": "length_model.benign_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "benign_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0001"
-    }
-   ]
-  },
-  {
-   "path": "length_model.intermediate_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "intermediate_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0001"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "pathogenic_min",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0002"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "pathogenic_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0002"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": [
-    "ATTCT",
-    "ATTCC",
-    "ATCCT",
-    "ATCCC",
-    "ATTTCT",
-    "ATATTCT",
-    "ATTCTTCT",
-    "ATGCT"
-   ],
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "interruption_reference_orientation",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:36092952"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:24318420"
-    }
-   ]
-  },
-  {
-   "path": "motifs.allele_classes",
-   "action": "add",
-   "value": [
-    {
-     "class": "normal",
-     "structure": "(ATTCT)10-32 pure"
-    },
-    {
-     "class": "pure_expansion",
-     "structure": "(ATTCT)n",
-     "note": "reduced/no penetrance (Morato Torres 2022: PD or unaffected)"
-    },
-    {
-     "class": "mixed_ATTCC",
-     "structure": "(ATTCT)n-(ATTCC)n",
-     "note": "ATTCC block 3' of ATTCT (order inferred from notation)"
-    },
-    {
-     "class": "ATCCT_interrupted",
-     "structure": "(ATTCT)n with ATCCT/ATCCC blocks",
-     "note": "associated with seizures"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "PubMed",
-     "id": "PMID:36092952"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:24318420"
-    },
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "details",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0011330": {
-     "classification": "Strong (Labcorp); Supportive (Orphanet)",
-     "moi": "Autosomal dominant"
-    }
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "GenCC release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": {
-    "status": "no ClinGen gene-disease validity assertion"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "ATXN10",
-     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "id": "VCV000000999",
-     "name": "NM_013236.5(ATXN10):c.1173+54822_1173ATTCT[10_32]",
-     "classification": "Benign"
-    },
-    {
-     "id": "VCV003779389",
-     "name": "NM_013236.4(ATXN10):c.1174-11604ATTCT[13]",
-     "classification": "Uncertain significance"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
-     "id": "VCV000000999",
-     "note": "esummary"
-    },
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
-     "id": "VCV003779389",
-     "note": "esummary"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "flanking PCR",
-    "ATTCT RP-PCR",
-    "Southern blot",
-    "long-range PCR",
-    "amplification-free targeted long reads (PacBio No-Amp)",
-    "optical genome mapping"
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0002"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:36092952"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter",
-    "TRGT",
-    "LongTR"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "generic STR callers (inferred)"
-    }
-   ]
-  },
-  {
-   "path": "length_model.categories",
-   "action": "add",
-   "value": {
-    "normal": [
-     10,
-     32
-    ],
-    "reduced_penetrance": [
-     33,
-     799
-    ],
-    "full_penetrance": [
-     800,
-     4500
+  ],
+  "model": {
+    "class": "interrupted_str",
+    "engine_features": [
+      "allele_motif_class",
+      "segment_grammar (ATTCT then ATTCC blocks)",
+      "somatic_mosaicism",
+      "penetrance_depends_on_motif"
     ]
-   },
-   "provenance": [
-    {
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0001",
-     "note": "Normal alleles 10-32 ATTCT repeats; reduced-penetrance alleles between 33 and 850; overlap of full- and reduced-penetrance alleles in the 800-850 range needs to be clarified"
-    },
-    {
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1175:0002",
-     "note": "Full-penetrance alleles 800 to 4,500 ATTCT repeats; the lower end of 800 is not well defined; overlap with reduced-penetrance alleles exists"
-    },
-    {
-     "source": "tralala maintainer decision",
-     "note": "issue #52: split at the full-penetrance threshold 800 (reduced_penetrance 33-799, pathogenic >=800); 800-850 is the overlap GeneReviews itself reports"
-    }
-   ]
   },
-  {
-   "path": "length_model.kind",
-   "action": "add",
-   "value": "categorical",
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ATXN10",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 14,
+      "normal": true
+    },
+    "hg38": {
+      "copies": 14,
+      "normal": true
+    },
+    "t2t": {
+      "copies": 15,
+      "normal": true
     }
-   ]
   },
-  {
-   "path": "length_model.weights",
-   "action": "add",
-   "value": {
-    "10": 0.004637,
-    "11": 0.023558,
-    "12": 0.151363,
-    "13": 0.256291,
-    "14": 0.316577,
-    "15": 0.124529,
-    "16": 0.069777,
-    "17": 0.028659,
-    "18": 0.012397,
-    "19": 0.007451,
-    "20": 0.003122,
-    "21": 0.001206,
-    "22": 0.000278,
-    "23": 0.000155
-   },
-   "provenance": [
-    {
-     "source": "gnomAD",
-     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
-     "id": "ATXN10",
-     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN10?dataset=gnomad_r3",
-     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
-     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
-     "retrieved": "2026-11-12",
-     "note": "all ancestries and both sexes pooled, all quality bins, repunit ATTCT; counts shifted by +0 to segment 'body' units; cut to the pack normal band 10-32; bins with < 5 alleles dropped (32346/32652 alleles kept); renormalised, 6 dp",
-     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
-    }
-   ]
-  },
-  {
-   "path": "disease.clinvar",
-   "action": "add",
-   "value": [
-    {
-     "variation_id": 39003,
-     "classification": "Pathogenic",
-     "review_status": "no assertion criteria provided",
-     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(360_370)"
-    },
-    {
-     "variation_id": 39004,
-     "classification": "Pathogenic",
-     "review_status": "no assertion criteria provided",
-     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(400_760)"
-    },
-    {
-     "variation_id": 39005,
-     "classification": "Pathogenic",
-     "review_status": "no assertion criteria provided",
-     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT(800_4500)"
-    },
-    {
-     "variation_id": 39006,
-     "classification": "Pathogenic",
-     "review_status": "no assertion criteria provided",
-     "title": "NM_013236.3(ATXN10):c.1173+54822_1173+54826ATTCT[850]"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary)",
-     "query": "ATXN10[gene] AND \"microsatellite\"[Type of variation]",
-     "filter": "GRCh38 location overlaps the pack hg38 body +/- 50 bp; classification pathogenic or likely pathogenic only (maintainer decision, issue #9)",
-     "retrieved": "2026-11-12",
-     "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.benign_max",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 32
-    },
-    {
-     "source": "GeneReviews NBK1175",
-     "value": 32
-    },
-    {
-     "source": "STRipy",
-     "value": 29
-    }
-   ],
-   "chosen": 32,
-   "reason": "GeneReviews (Matsuura 2000, Wang 2010)"
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 800
-    },
-    {
-     "source": "GeneReviews",
-     "value": 800
-    },
-    {
-     "source": "STRipy",
-     "value": 800
-    },
-    {
-     "source": "Morato Torres 2022 PMID:36092952",
-     "value": 850
-    }
-   ],
-   "chosen": 800,
-   "reason": "consensus; overlap 800-850 with reduced-penetrance range is acknowledged by GeneReviews"
-  }
- ],
- "model": {
-  "class": "interrupted_str",
-  "engine_features": [
-   "allele_motif_class",
-   "segment_grammar (ATTCT then ATTCC blocks)",
-   "somatic_mosaicism",
-   "penetrance_depends_on_motif"
+  "gaps": [
+    "Block lengths and ordering of ATTCC/ATCCT within expansions not quantified per population",
+    "PanelApp gene-level max is red; STR-entity listing not checked"
+  ],
+  "unverified": [
+    "ATTCC-block-at-3'-end position rule (inferred from (ATTCT)n-(ATTCC)n notation, full text not read)",
+    "Caller list generic (inferred)"
   ]
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 14,
-   "normal": true
-  },
-  "hg38": {
-   "copies": 14,
-   "normal": true
-  },
-  "t2t": {
-   "copies": 15,
-   "normal": true
-  }
- },
- "gaps": [
-  "Block lengths and ordering of ATTCC/ATCCT within expansions not quantified per population",
-  "PanelApp gene-level max is red; STR-entity listing not checked"
- ],
- "unverified": [
-  "ATTCC-block-at-3'-end position rule (inferred from (ATTCT)n-(ATTCC)n notation, full text not read)",
-  "Caller list generic (inferred)"
- ]
 }

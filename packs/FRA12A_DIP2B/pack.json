@@ -439,79 +439,79 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    "id": "PMC8491034",
+    "note": "We found that a second LGS patient, patient 4, harboured 12 and 128 CGG repeat units in DIP2B, compared to 6\u201323 units found in controls.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8491034/fullTextXML"
+   },
+   {
+    "id": "PMC13602277",
+    "note": "This was based on two affected probands carrying ~270 to 300 CGG repeats and unaffected familial carriers with intermediate alleles of ~130 to 200 repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML"
+   },
+   {
+    "id": "PMID:17236128",
+    "note": "DIP2B mRNA levels were halved in two subjects with FRA12A with mental retardation in whom the repeat expansion was methylated. In two individuals without mental retardation but with an expanded and methylated repeat, DIP2B expression was reduced to approximately two-thirds of the values observed in ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17236128&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC13538368",
+    "note": "Because several loci have questionable or incompletely established relationships with disease (ZIC3, PABPN1, RUNX2, DIP2B, NIPA1, PRDM12), these were examined separately.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML"
+   },
+   {
+    "id": "PMC11560504",
+    "note": "Similarly, a GGC TRE in the 5\u2019UTR of DIP2B (estimated frequency ~1 per 1,000), which is known to cause silencing of DIP2B and the FRA12A folate-sensitive fragile site and was previously identified in several individuals with neurocognitive problems25, was associated with significantly reduced height",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
    }
   ],
   "/ranges/bands/1": [
    {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/2": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
-   }
-  ],
-  "/ranges/bands/3": [
-   {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/4": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    "id": "PMC8491034",
+    "note": "We found that a second LGS patient, patient 4, harboured 12 and 128 CGG repeat units in DIP2B, compared to 6\u201323 units found in controls.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8491034/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA12A_DIP2B"
+    "id": "PMC13602277",
+    "note": "This was based on two affected probands carrying ~270 to 300 CGG repeats and unaffected familial carriers with intermediate alleles of ~130 to 200 repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML"
    },
    {
-    "note": "open-ended; reported pathogenic_max 306",
-    "source": "tralala build_pack"
+    "id": "PMID:17236128",
+    "note": "DIP2B mRNA levels were halved in two subjects with FRA12A with mental retardation in whom the repeat expansion was methylated. In two individuals without mental retardation but with an expanded and methylated repeat, DIP2B expression was reduced to approximately two-thirds of the values observed in ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17236128&rettype=abstract&retmode=text"
    },
    {
-    "note": "STRchive evidence level Disputed",
-    "source": "tralala build_pack"
+    "id": "PMC13538368",
+    "note": "Because several loci have questionable or incompletely established relationships with disease (ZIC3, PABPN1, RUNX2, DIP2B, NIPA1, PRDM12), these were examined separately.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML"
    },
    {
-    "note": "reported label pathogenic; evidence Disputed, so not emitted",
+    "id": "PMC11560504",
+    "note": "Similarly, a GGC TRE in the 5\u2019UTR of DIP2B (estimated frequency ~1 per 1,000), which is known to cause silencing of DIP2B and the FRA12A folate-sensitive fragile site and was previously identified in several individuals with neurocognitive problems25, was associated with significantly reduced height",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
+   },
+   {
+    "note": "open-ended top band; categories end at 306",
     "source": "tralala build_pack"
    }
   ],
@@ -608,23 +608,8 @@
    },
    {
     "label": "uncertain",
-    "max": 138,
-    "min": 24
-   },
-   {
-    "label": "intermediate",
-    "max": 206,
-    "min": 139
-   },
-   {
-    "label": "uncertain",
-    "max": 272,
-    "min": 207
-   },
-   {
-    "label": "uncertain",
     "max": null,
-    "min": 273
+    "min": 24
    }
   ],
   "counted_segments": [

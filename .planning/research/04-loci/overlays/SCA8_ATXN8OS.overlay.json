@@ -1,531 +1,588 @@
 {
- "schema": "tralala-locus-overlay/1",
- "strchive_id": "SCA8_ATXN8OS",
- "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
- "curated_by": "research-agent",
- "curated_on": "2026-11-10",
- "derived_from": "04-loci/SCA8_ATXN8OS.md",
- "fields": [
-  {
-   "path": "identity.hgnc_id",
-   "action": "add",
-   "value": "HGNC:10561",
-   "provenance": [
+  "schema": "tralala-locus-overlay/1",
+  "strchive_id": "SCA8_ATXN8OS",
+  "seed_commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+  "curated_by": "research-agent",
+  "curated_on": "2026-11-10",
+  "derived_from": "04-loci/SCA8_ATXN8OS.md",
+  "fields": [
     {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_resolve_symbol",
-     "id": "HGNC:10561"
+      "path": "identity.hgnc_id",
+      "action": "add",
+      "value": "HGNC:10561",
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_resolve_symbol",
+          "id": "HGNC:10561"
+        }
+      ]
+    },
+    {
+      "path": "identity.mane_select",
+      "action": "add",
+      "value": {
+        "ensembl": "ENST00000424524.3",
+        "refseq": "NR_185841.1"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/hgnc",
+          "tool": "hgnc_get_gene_cross_references (call_tool)",
+          "id": "HGNC:10561",
+          "note": "mane_select"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.hg19",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg19",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713515;end=70713560",
+          "note": "(CTG)15; seed end included 1 bp (C) of the 3' flank"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ATXN8OS",
+          "note": "hg19 chr13:70713515-70713560"
+        },
+        {
+          "source": "UCSC hg19 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560",
+          "note": "(CTA)n (CTG)n"
+        }
+      ],
+      "value": {
+        "chrom": "chr13",
+        "start0": 70713485,
+        "end": 70713560,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg19 end 70713560.)"
+    },
+    {
+      "path": "coordinates.hg38",
+      "action": "override",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_hg38",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139383;end=70139428",
+          "note": "(CTG)15, preceded by (CTA)10 outside interval"
+        },
+        {
+          "source": "STRipy",
+          "url": "https://api.stripy.org/locus/ATXN8OS",
+          "note": "hg38 chr13:70139383-70139428"
+        },
+        {
+          "source": "UCSC hg38 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428",
+          "note": "(CTA)n (CTG)n"
+        }
+      ],
+      "value": {
+        "chrom": "chr13",
+        "start0": 70139353,
+        "end": 70139428,
+        "convention": "0-based half-open"
+      },
+      "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg38 end 70139428.)"
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "start_t2t",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361243;end=69361270",
+          "note": "(CTG)9, preceded by (CTA)9; already unit-aligned"
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_min",
+      "action": "override",
+      "value": 51,
+      "reason": "STRchive intermediate_min 50 equals benign_max 50 (overlap); GeneReviews NBK1268 Table 9 footnote 8 gives 51-70.",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0037"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "benign_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0037"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_min",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0037"
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_max",
+      "action": "confirm",
+      "provenance": [
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "pathogenic_max",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0037"
+        }
+      ]
+    },
+    {
+      "path": "length_model.counting_convention",
+      "action": "add",
+      "value": "combined (CTA)n + (CTG)n repeat count (GeneReviews NBK1268); STRchive interval spans the CTG tract only",
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0036"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0035"
+        }
+      ]
+    },
+    {
+      "path": "motifs.unit_alphabet",
+      "action": "add",
+      "value": [
+        "CTA",
+        "CTG",
+        "CCG",
+        "CTC",
+        "CCA",
+        "CTT"
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0035"
+        },
+        {
+          "source": "STRchive",
+          "file": "data/STRchive-loci.json",
+          "field": "interruption_reference_orientation",
+          "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
+        }
+      ]
+    },
+    {
+      "path": "motifs.grammar",
+      "action": "add",
+      "value": [
+        {
+          "segment": "prefix",
+          "states": {
+            "CTA": "self-loop"
+          },
+          "count_range": [
+            1,
+            21
+          ],
+          "note": "adjacent (CTA)n, 1-21 units; reference (CTA)10 hg38, (CTA)9 CHM13"
+        },
+        {
+          "segment": "body",
+          "states": {
+            "CTG": "self-loop",
+            "CCG|CTA|CTC|CCA|CTT": "rare interruption"
+          },
+          "note": "interruptions seen in full-penetrance expansions; most normal alleles pure"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0035"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:16804541"
+        },
+        {
+          "source": "PubMed",
+          "id": "PMID:34632710",
+          "note": "CCG/CGG interruptions raise RAN translation (seed note)"
+        }
+      ]
+    },
+    {
+      "path": "disease.gencc",
+      "action": "add",
+      "value": {
+        "MONDO:0012116": {
+          "classification": "Moderate",
+          "moi": "Autosomal dominant",
+          "submitters": [
+            "Ambry Genetics"
+          ]
+        }
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/gencc",
+          "tool": "gencc_get_genes_curations",
+          "id": "GenCC release 2026-11-08"
+        }
+      ]
+    },
+    {
+      "path": "disease.clingen",
+      "action": "add",
+      "value": {
+        "status": "no ClinGen gene-disease validity assertion"
+      },
+      "provenance": [
+        {
+          "source": "GeneFoundry/clingen",
+          "tool": "clingen_get_gene_validity",
+          "id": "ATXN8OS",
+          "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
+        }
+      ]
+    },
+    {
+      "path": "disease.variant_catalog",
+      "action": "add",
+      "value": [
+        {
+          "id": "VCV000000192",
+          "name": "NR_002717.2(ATXN8OS):n.1103CTG[15_40]",
+          "classification": "Benign"
+        },
+        {
+          "id": "VCV000562101",
+          "name": "NR_002717.2(ATXN8OS):n.1103CTG[(107_127)]",
+          "classification": "Pathogenic; risk factor"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+          "id": "VCV000000192",
+          "note": "esummary"
+        },
+        {
+          "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
+          "id": "VCV000562101",
+          "note": "esummary"
+        }
+      ]
+    },
+    {
+      "path": "notes.assays",
+      "action": "add",
+      "value": [
+        "conventional PCR (normal sizing)",
+        "RP-PCR / TP-PCR",
+        "long-range PCR",
+        "Southern blot",
+        "long-read sequencing"
+      ],
+      "provenance": [
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268:0037"
+        }
+      ]
+    },
+    {
+      "path": "notes.callers",
+      "action": "add",
+      "value": [
+        "ExpansionHunter",
+        "TRGT",
+        "LongTR"
+      ],
+      "provenance": [
+        {
+          "source": "inferred",
+          "note": "generic STR callers (inferred)"
+        }
+      ]
+    },
+    {
+      "path": "coordinates.t2t",
+      "action": "override",
+      "value": {
+        "chrom": "chr13",
+        "start0": 69361216,
+        "end": 69361270,
+        "convention": "0-based half-open"
+      },
+      "provenance": [
+        {
+          "source": "UCSC hs1 sequence",
+          "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270",
+          "note": "(CTA)n (CTG)n"
+        }
+      ],
+      "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build)"
+    },
+    {
+      "path": "motifs.segments",
+      "action": "add",
+      "value": [
+        {
+          "id": "cta",
+          "kind": "repeat",
+          "units": [
+            "CTA"
+          ],
+          "length": {
+            "dist": "uniform",
+            "min": 1,
+            "max": 21
+          }
+        },
+        {
+          "id": "ctg",
+          "kind": "repeat",
+          "units": [
+            "CCA",
+            "CCG",
+            "CTA",
+            "CTC",
+            "CTG",
+            "CTT"
+          ],
+          "edge": [
+            "CTG"
+          ],
+          "length": {
+            "dist": "from_total_length"
+          }
+        }
+      ],
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1268",
+          "note": "combined CTA + CTG count"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          15,
+          50
+        ],
+        "reduced_penetrance": [
+          71,
+          1300
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC9606279",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606279/fullTextXML",
+          "note": "Reduced penetrance occurs in SCA8, and a possible modifier of its penetrance is repeat interruption by CCG\u00b7CGG29. Normal alleles usually have 15\u201350 repeats consisting of CTA-CTG\u00b7TAG-CAG (preceding polymorphic CTA and subsequent pathogenic CTG) while pathogenic alleles have 71\u20131300 repeats30."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13389315",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13389315/fullTextXML",
+          "note": "The normal CTA/CTG repeat length ranges from 15 to 50 repeats (rp), whereas expansions of 71\u20131300 repeats are considered pathogenic [3, 32]."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMID:20301445",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301445&rettype=abstract&retmode=text",
+          "note": "SCA8 is inherited in an autosomal dominant manner with reduced penetrance."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8573593",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8573593/fullTextXML",
+          "note": "Spinocerebellar ataxia type 8 (SCA8), a dominantly inherited neurodegenerative disorder caused by a CTG\u2022CAG expansion, is unusual because most individuals that carry the mutation do not develop ataxia."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC7008061",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7008061/fullTextXML",
+          "note": "While normal alleles contain 15 to 50 repeats, expanded alleles contain 71-1,300 repeats or more (1, 4-6). The ATXN8OS CTG expansion appears to be toxic; however, not all subjects with the CTG expansion develop cerebellar ataxia."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC13560312",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13560312/fullTextXML",
+          "note": "While SCA8 is inherited in an autosomal dominant fashion, it is common for the disease to present sporadically, due to its incomplete penetrance, and asymptomatic carriers harboring 70 to 1300 repeat expansions have been reported [5]."
+        }
+      ]
     }
-   ]
+  ],
+  "conflicts": [
+    {
+      "path": "length_model.benign_max",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 50
+        },
+        {
+          "source": "GeneReviews NBK1268",
+          "value": 50
+        },
+        {
+          "source": "STRipy",
+          "value": 37
+        }
+      ],
+      "chosen": 50,
+      "reason": "GeneReviews = STRchive (combined CTA+CTG); STRipy counts CTG only (normal 2-37, intermediate 38-79, pathogenic >=80)"
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 71
+        },
+        {
+          "source": "GeneReviews NBK1268",
+          "value": 71
+        },
+        {
+          "source": "STRipy",
+          "value": 80
+        }
+      ],
+      "chosen": 71,
+      "reason": "GeneReviews; note reduced penetrance at all sizes"
+    },
+    {
+      "path": "motifs.ref_copies",
+      "values": [
+        {
+          "source": "STRchive",
+          "value": 15.3
+        },
+        {
+          "source": "UCSC hg38 CTG only",
+          "value": 15
+        },
+        {
+          "source": "UCSC hg38 CTA+CTG",
+          "value": 25
+        }
+      ],
+      "chosen": 25,
+      "reason": "GeneReviews counting convention is combined; CTG-only count is 15"
+    }
+  ],
+  "model": {
+    "class": "complex",
+    "engine_features": [
+      "segment_grammar",
+      "rare_interruption_states",
+      "parent_of_origin_instability (maternal expansion)",
+      "reduced_penetrance_labels"
+    ]
   },
-  {
-   "path": "identity.mane_select",
-   "action": "add",
-   "value": {
-    "ensembl": "ENST00000424524.3",
-    "refseq": "NR_185841.1"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/hgnc",
-     "tool": "hgnc_get_gene_cross_references (call_tool)",
-     "id": "HGNC:10561",
-     "note": "mane_select"
+  "reference_alleles": {
+    "hg19": {
+      "copies": 25,
+      "combined_cta_ctg": 25,
+      "structure": "(CTA)10(CTG)15",
+      "normal": true,
+      "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 15"
+    },
+    "hg38": {
+      "copies": 25,
+      "combined_cta_ctg": 25,
+      "structure": "(CTA)10(CTG)15",
+      "normal": true,
+      "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 15"
+    },
+    "t2t": {
+      "copies": 18,
+      "combined_cta_ctg": 18,
+      "structure": "(CTA)9(CTG)9",
+      "normal": true,
+      "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 9"
     }
-   ]
   },
-  {
-   "path": "coordinates.hg19",
-   "action": "override",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg19",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713515;end=70713560",
-     "note": "(CTG)15; seed end included 1 bp (C) of the 3' flank"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ATXN8OS",
-     "note": "hg19 chr13:70713515-70713560"
-    },
-    {
-     "source": "UCSC hg19 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr13;start=70713485;end=70713560",
-     "note": "(CTA)n (CTG)n"
-    }
-   ],
-   "value": {
-    "chrom": "chr13",
-    "start0": 70713485,
-    "end": 70713560,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg19 end 70713560.)"
-  },
-  {
-   "path": "coordinates.hg38",
-   "action": "override",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_hg38",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139383;end=70139428",
-     "note": "(CTG)15, preceded by (CTA)10 outside interval"
-    },
-    {
-     "source": "STRipy",
-     "url": "https://api.stripy.org/locus/ATXN8OS",
-     "note": "hg38 chr13:70139383-70139428"
-    },
-    {
-     "source": "UCSC hg38 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr13;start=70139353;end=70139428",
-     "note": "(CTA)n (CTG)n"
-    }
-   ],
-   "value": {
-    "chrom": "chr13",
-    "start0": 70139353,
-    "end": 70139428,
-    "convention": "0-based half-open"
-   },
-   "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build) (earlier curation: Unit-aligned (CTG)15; drop trailing partial unit C. Matches STRipy hg38 end 70139428.)"
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "start_t2t",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361243;end=69361270",
-     "note": "(CTG)9, preceded by (CTA)9; already unit-aligned"
-    }
-   ]
-  },
-  {
-   "path": "length_model.intermediate_min",
-   "action": "override",
-   "value": 51,
-   "reason": "STRchive intermediate_min 50 equals benign_max 50 (overlap); GeneReviews NBK1268 Table 9 footnote 8 gives 51-70.",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0037"
-    }
-   ]
-  },
-  {
-   "path": "length_model.benign_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "benign_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0037"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "pathogenic_min",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0037"
-    }
-   ]
-  },
-  {
-   "path": "length_model.pathogenic_max",
-   "action": "confirm",
-   "provenance": [
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "pathogenic_max",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0037"
-    }
-   ]
-  },
-  {
-   "path": "length_model.counting_convention",
-   "action": "add",
-   "value": "combined (CTA)n + (CTG)n repeat count (GeneReviews NBK1268); STRchive interval spans the CTG tract only",
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0036"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0035"
-    }
-   ]
-  },
-  {
-   "path": "motifs.unit_alphabet",
-   "action": "add",
-   "value": [
-    "CTA",
-    "CTG",
-    "CCG",
-    "CTC",
-    "CCA",
-    "CTT"
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0035"
-    },
-    {
-     "source": "STRchive",
-     "file": "data/STRchive-loci.json",
-     "field": "interruption_reference_orientation",
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85"
-    }
-   ]
-  },
-  {
-   "path": "motifs.grammar",
-   "action": "add",
-   "value": [
-    {
-     "segment": "prefix",
-     "states": {
-      "CTA": "self-loop"
-     },
-     "count_range": [
-      1,
-      21
-     ],
-     "note": "adjacent (CTA)n, 1-21 units; reference (CTA)10 hg38, (CTA)9 CHM13"
-    },
-    {
-     "segment": "body",
-     "states": {
-      "CTG": "self-loop",
-      "CCG|CTA|CTC|CCA|CTT": "rare interruption"
-     },
-     "note": "interruptions seen in full-penetrance expansions; most normal alleles pure"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0035"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:16804541"
-    },
-    {
-     "source": "PubMed",
-     "id": "PMID:34632710",
-     "note": "CCG/CGG interruptions raise RAN translation (seed note)"
-    }
-   ]
-  },
-  {
-   "path": "disease.gencc",
-   "action": "add",
-   "value": {
-    "MONDO:0012116": {
-     "classification": "Moderate",
-     "moi": "Autosomal dominant",
-     "submitters": [
-      "Ambry Genetics"
-     ]
-    }
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/gencc",
-     "tool": "gencc_get_genes_curations",
-     "id": "GenCC release 2026-11-08"
-    }
-   ]
-  },
-  {
-   "path": "disease.clingen",
-   "action": "add",
-   "value": {
-    "status": "no ClinGen gene-disease validity assertion"
-   },
-   "provenance": [
-    {
-     "source": "GeneFoundry/clingen",
-     "tool": "clingen_get_gene_validity",
-     "id": "ATXN8OS",
-     "note": "not in ClinGen validity snapshot 2026-10-19 (not_found)"
-    }
-   ]
-  },
-  {
-   "path": "disease.variant_catalog",
-   "action": "add",
-   "value": [
-    {
-     "id": "VCV000000192",
-     "name": "NR_002717.2(ATXN8OS):n.1103CTG[15_40]",
-     "classification": "Benign"
-    },
-    {
-     "id": "VCV000562101",
-     "name": "NR_002717.2(ATXN8OS):n.1103CTG[(107_127)]",
-     "classification": "Pathogenic; risk factor"
-    }
-   ],
-   "provenance": [
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
-     "id": "VCV000000192",
-     "note": "esummary"
-    },
-    {
-     "source": "ClinVar (NCBI E-utilities esearch/esummary, 2026-11-10)",
-     "id": "VCV000562101",
-     "note": "esummary"
-    }
-   ]
-  },
-  {
-   "path": "notes.assays",
-   "action": "add",
-   "value": [
-    "conventional PCR (normal sizing)",
-    "RP-PCR / TP-PCR",
-    "long-range PCR",
-    "Southern blot",
-    "long-read sequencing"
-   ],
-   "provenance": [
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268:0037"
-    }
-   ]
-  },
-  {
-   "path": "notes.callers",
-   "action": "add",
-   "value": [
-    "ExpansionHunter",
-    "TRGT",
-    "LongTR"
-   ],
-   "provenance": [
-    {
-     "source": "inferred",
-     "note": "generic STR callers (inferred)"
-    }
-   ]
-  },
-  {
-   "path": "coordinates.t2t",
-   "action": "override",
-   "value": {
-    "chrom": "chr13",
-    "start0": 69361216,
-    "end": 69361270,
-    "convention": "0-based half-open"
-   },
-   "provenance": [
-    {
-     "source": "UCSC hs1 sequence",
-     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr13;start=69361216;end=69361270",
-     "note": "(CTA)n (CTG)n"
-    }
-   ],
-   "reason": "STRchive interval spans the CTG tract only; the count convention is combined (CTA)n + (CTG)n (GeneReviews NBK1268), so the interval starts at the first CTA (run measured on each build)"
-  },
-  {
-   "path": "motifs.segments",
-   "action": "add",
-   "value": [
-    {
-     "id": "cta",
-     "kind": "repeat",
-     "units": [
-      "CTA"
-     ],
-     "length": {
-      "dist": "uniform",
-      "min": 1,
-      "max": 21
-     }
-    },
-    {
-     "id": "ctg",
-     "kind": "repeat",
-     "units": [
-      "CCA",
-      "CCG",
-      "CTA",
-      "CTC",
-      "CTG",
-      "CTT"
-     ],
-     "edge": [
-      "CTG"
-     ],
-     "length": {
-      "dist": "from_total_length"
-     }
-    }
-   ],
-   "provenance": [
-    {
-     "source": "tralala curation",
-     "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)"
-    },
-    {
-     "source": "GeneFoundry/genereviews",
-     "tool": "genereviews_search_passages",
-     "id": "NBK1268",
-     "note": "combined CTA + CTG count"
-    }
-   ]
-  }
- ],
- "conflicts": [
-  {
-   "path": "length_model.benign_max",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 50
-    },
-    {
-     "source": "GeneReviews NBK1268",
-     "value": 50
-    },
-    {
-     "source": "STRipy",
-     "value": 37
-    }
-   ],
-   "chosen": 50,
-   "reason": "GeneReviews = STRchive (combined CTA+CTG); STRipy counts CTG only (normal 2-37, intermediate 38-79, pathogenic >=80)"
-  },
-  {
-   "path": "length_model.pathogenic_min",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 71
-    },
-    {
-     "source": "GeneReviews NBK1268",
-     "value": 71
-    },
-    {
-     "source": "STRipy",
-     "value": 80
-    }
-   ],
-   "chosen": 71,
-   "reason": "GeneReviews; note reduced penetrance at all sizes"
-  },
-  {
-   "path": "motifs.ref_copies",
-   "values": [
-    {
-     "source": "STRchive",
-     "value": 15.3
-    },
-    {
-     "source": "UCSC hg38 CTG only",
-     "value": 15
-    },
-    {
-     "source": "UCSC hg38 CTA+CTG",
-     "value": 25
-    }
-   ],
-   "chosen": 25,
-   "reason": "GeneReviews counting convention is combined; CTG-only count is 15"
-  }
- ],
- "model": {
-  "class": "complex",
-  "engine_features": [
-   "segment_grammar",
-   "rare_interruption_states",
-   "parent_of_origin_instability (maternal expansion)",
-   "reduced_penetrance_labels"
+  "gaps": [
+    "PanelApp has no gene-level ATXN8OS record; STR-entity panels not checked",
+    "No per-ancestry allele frequency used; interruption positions in expanded alleles not quantified"
+  ],
+  "unverified": [
+    "(CTA)n range 1-21 taken from GeneReviews citing Koob 1999 / Moseley 2000 (primary not read)",
+    "Caller list is generic (inferred)"
   ]
- },
- "reference_alleles": {
-  "hg19": {
-   "copies": 25,
-   "combined_cta_ctg": 25,
-   "structure": "(CTA)10(CTG)15",
-   "normal": true,
-   "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 15"
-  },
-  "hg38": {
-   "copies": 25,
-   "combined_cta_ctg": 25,
-   "structure": "(CTA)10(CTG)15",
-   "normal": true,
-   "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 15"
-  },
-  "t2t": {
-   "copies": 18,
-   "combined_cta_ctg": 18,
-   "structure": "(CTA)9(CTG)9",
-   "normal": true,
-   "note": "copies = combined (CTA)n + (CTG)n (count convention); CTG only 9"
-  }
- },
- "gaps": [
-  "PanelApp has no gene-level ATXN8OS record; STR-entity panels not checked",
-  "No per-ancestry allele frequency used; interruption positions in expanded alleles not quantified"
- ],
- "unverified": [
-  "(CTA)n range 1-21 taken from GeneReviews citing Koob 1999 / Moseley 2000 (primary not read)",
-  "Caller list is generic (inferred)"
- ]
 }

@@ -379,13 +379,62 @@
     },
     {
       "path": "length_model.benign_min",
-      "action": "confirm",
+      "action": "override",
       "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC6612530",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML",
+          "note": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10997217",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML",
+          "note": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4\u201341 in China."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8293674",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML",
+          "note": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): \u2265 60 repeats as pathogenic expansion, \u2264 40 as normal repeat numbers, and 4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC12623824",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML",
+          "note": "Intermediate NOTCH2NLC GGC repeat size is defined as 41\u201359 repeats according to previous studies"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11235938",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML",
+          "note": "The role of intermediate\u2010length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11110025",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML",
+          "note": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6\u201360, with a median of 20 repeats."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8590777",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML",
+          "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330"
+        },
         {
           "source": "STRipy API (cross-check only)",
           "url": "https://api.stripy.org/locus/NOTCH2NLC"
         }
-      ]
+      ],
+      "value": 4,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer"
     },
     {
       "path": "length_model.pathogenic_min",
@@ -541,6 +590,128 @@
           "tool": "mondo_get_disease",
           "id": "MONDO:0011327",
           "note": "neuronal intranuclear inclusion disease"
+        }
+      ]
+    },
+    {
+      "path": "length_model.benign_max",
+      "action": "override",
+      "value": 40,
+      "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC6612530",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML",
+          "note": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10997217",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML",
+          "note": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4\u201341 in China."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8293674",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML",
+          "note": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): \u2265 60 repeats as pathogenic expansion, \u2264 40 as normal repeat numbers, and 4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC12623824",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML",
+          "note": "Intermediate NOTCH2NLC GGC repeat size is defined as 41\u201359 repeats according to previous studies"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11235938",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML",
+          "note": "The role of intermediate\u2010length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11110025",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML",
+          "note": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6\u201360, with a median of 20 repeats."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8590777",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML",
+          "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330"
+        }
+      ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "add",
+      "value": {
+        "normal": [
+          4,
+          40
+        ],
+        "reduced_penetrance": [
+          60,
+          65
+        ],
+        "pathogenic": [
+          66,
+          517
+        ]
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "file": ".planning/research/07-decisions/range-verified.md",
+          "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC6612530",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML",
+          "note": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC10997217",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML",
+          "note": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4\u201341 in China."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8293674",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML",
+          "note": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): \u2265 60 repeats as pathogenic expansion, \u2264 40 as normal repeat numbers, and 4"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC12623824",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML",
+          "note": "Intermediate NOTCH2NLC GGC repeat size is defined as 41\u201359 repeats according to previous studies"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11235938",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML",
+          "note": "The role of intermediate\u2010length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain"
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC11110025",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML",
+          "note": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6\u201360, with a median of 20 repeats."
+        },
+        {
+          "source": "primary source (verified quote)",
+          "id": "PMC8590777",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML",
+          "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330"
         }
       ]
     }

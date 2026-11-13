@@ -960,26 +960,157 @@
  },
  "length_model": {
   "benign_max": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/ALS_NIPA1"
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC7893598",
+     "note": "In most people (98%), the 5\u2032-end of NIPA1 (NCBI: NM_144599.4) encodes for a stretch of 12 or 13 alanine residues of which 7 or 8 are encoded by a (GCG)n trinucleotide repeat (TNR), although both shorter and longer GCG stretches have been reported in nonaffected individuals (Chai et al., 2003).",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml"
+    },
+    {
+     "id": "PMC12715773",
+     "note": "Contrary to earlier studies, we did not observe an association of NIPA1 with ALS susceptibility or age at onset.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12715773/fullTextXML"
+    },
+    {
+     "id": "PMC11049433",
+     "note": "Our study revealed that the frequency of NIPA1 long alleles (\u2265GCG9 repeats) in ALS patients was not higher than that in healthy controls (4.4% vs. 3%).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11049433/fullTextXML"
+    },
+    {
+     "id": "PMC8115635",
+     "note": "In controls and in the remaining ALS cases, repeat length was variable ranging from 5 to 13. Similar to previous findings [38, 40], the most frequent alleles consisted of either 7 or 8 repeats",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8115635&retmode=xml"
+    },
+    {
+     "id": "PMID:17285536",
+     "note": "Analysis of the SPG3A coding sequence, being sequence variations in SPG4/spastin (S44L and P45Q) and SPG6/nipa1([GCG]5-11) genes were performed for the proband, his affected son, his unaffected parents and unaffected brother. One hundred normal individuals were selected as controls.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17285536&rettype=abstract&retmode=text"
+    }
+   ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    "value": 10
    },
-   "value": 10
+   "value": 8
   },
   "benign_min": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/ALS_NIPA1"
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC7893598",
+     "note": "In most people (98%), the 5\u2032-end of NIPA1 (NCBI: NM_144599.4) encodes for a stretch of 12 or 13 alanine residues of which 7 or 8 are encoded by a (GCG)n trinucleotide repeat (TNR), although both shorter and longer GCG stretches have been reported in nonaffected individuals (Chai et al., 2003).",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml"
+    },
+    {
+     "id": "PMC12715773",
+     "note": "Contrary to earlier studies, we did not observe an association of NIPA1 with ALS susceptibility or age at onset.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12715773/fullTextXML"
+    },
+    {
+     "id": "PMC11049433",
+     "note": "Our study revealed that the frequency of NIPA1 long alleles (\u2265GCG9 repeats) in ALS patients was not higher than that in healthy controls (4.4% vs. 3%).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11049433/fullTextXML"
+    },
+    {
+     "id": "PMC8115635",
+     "note": "In controls and in the remaining ALS cases, repeat length was variable ranging from 5 to 13. Similar to previous findings [38, 40], the most frequent alleles consisted of either 7 or 8 repeats",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8115635&retmode=xml"
+    },
+    {
+     "id": "PMID:17285536",
+     "note": "Analysis of the SPG3A coding sequence, being sequence variations in SPG4/spastin (S44L and P45Q) and SPG6/nipa1([GCG]5-11) genes were performed for the proband, his affected son, his unaffected parents and unaffected brother. One hundred normal individuals were selected as controls.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17285536&rettype=abstract&retmode=text"
+    }
+   ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/ALS_NIPA1"
+    },
+    "value": 6
    },
-   "value": 6
+   "value": 5
+  },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC7893598",
+     "note": "In most people (98%), the 5\u2032-end of NIPA1 (NCBI: NM_144599.4) encodes for a stretch of 12 or 13 alanine residues of which 7 or 8 are encoded by a (GCG)n trinucleotide repeat (TNR), although both shorter and longer GCG stretches have been reported in nonaffected individuals (Chai et al., 2003).",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml"
+    },
+    {
+     "id": "PMC12715773",
+     "note": "Contrary to earlier studies, we did not observe an association of NIPA1 with ALS susceptibility or age at onset.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12715773/fullTextXML"
+    },
+    {
+     "id": "PMC11049433",
+     "note": "Our study revealed that the frequency of NIPA1 long alleles (\u2265GCG9 repeats) in ALS patients was not higher than that in healthy controls (4.4% vs. 3%).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11049433/fullTextXML"
+    },
+    {
+     "id": "PMC8115635",
+     "note": "In controls and in the remaining ALS cases, repeat length was variable ranging from 5 to 13. Similar to previous findings [38, 40], the most frequent alleles consisted of either 7 or 8 repeats",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8115635&retmode=xml"
+    },
+    {
+     "id": "PMID:17285536",
+     "note": "Analysis of the SPG3A coding sequence, being sequence variations in SPG4/spastin (S44L and P45Q) and SPG6/nipa1([GCG]5-11) genes were performed for the proband, his affected son, his unaffected parents and unaffected brother. One hundred normal individuals were selected as controls.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17285536&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     5,
+     8
+    ],
+    "uncertain": [
+     9,
+     56
+    ]
+   }
   },
   "kind": {
    "provenance": [

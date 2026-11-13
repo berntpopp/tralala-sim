@@ -42,7 +42,7 @@ CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogeni
                   "full_penetrance": "pathogenic", "intermediate_reduced_penetrance": "reduced_penetrance",
                   "intermediate_incomplete_penetrance": "reduced_penetrance", "full_penetrance_pure": "pathogenic",
                   "intermediate_pure": "intermediate", "premutation": "premutation",
-                  "contraction_pathogenic": "contraction_pathogenic"}
+                  "contraction_pathogenic": "contraction_pathogenic", "risk": "risk"}
 # Conditional or overlapping categories a band list cannot express; left out and reported.
 CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
 # Loci held back by maintainer decision: no pack until the reason is resolved.
@@ -383,9 +383,14 @@ def build_bands(d, k, refuted, level, P, info):
     if not any(b[0] == "normal" and (b[1], b[2]) == normal[:2] for b in bands):
         raise BuildError(f"no normal band equal to benign_min/max {normal[:2]}")
     pb = [b for b in bands if b[0] == "pathogenic"]
-    if not pb or (path and pb[0][1] != path[0]):
+    if not pb and "categories" in lm and bands[-1][1] > normal[1]:
+        # Explicit categories without a pathogenic band (e.g. risk or reduced penetrance at the top): the highest
+        # band is open-ended, as a pathogenic one would be.
+        bands[-1][4] = bands[-1][4] + [note("tralala build_pack", f"open-ended top band; categories end at {bands[-1][2]}")]
+        bands[-1][2] = None
+    elif not pb or (path and pb[0][1] != path[0]):
         raise BuildError(f"lowest pathogenic band {pb[0][1] if pb else None} != pathogenic_min {path and path[0]}")
-    if path and pb[-1][1] > normal[1]:  # STRchive pathogenic_max is the largest reported allele, not a limit
+    if path and pb and pb[-1][1] > normal[1]:  # STRchive pathogenic_max is the largest reported allele, not a limit
         pb[-1][4] = pb[-1][4] + [note("tralala build_pack", f"open-ended; reported pathogenic_max {pb[-1][2]}")]
         pb[-1][2] = None
     for b in pb:

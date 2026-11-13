@@ -758,6 +758,55 @@
    },
    "value": 6
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC8491034",
+     "note": "We found that a second LGS patient, patient 4, harboured 12 and 128 CGG repeat units in DIP2B, compared to 6\u201323 units found in controls.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8491034/fullTextXML"
+    },
+    {
+     "id": "PMC13602277",
+     "note": "This was based on two affected probands carrying ~270 to 300 CGG repeats and unaffected familial carriers with intermediate alleles of ~130 to 200 repeats.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML"
+    },
+    {
+     "id": "PMID:17236128",
+     "note": "DIP2B mRNA levels were halved in two subjects with FRA12A with mental retardation in whom the repeat expansion was methylated. In two individuals without mental retardation but with an expanded and methylated repeat, DIP2B expression was reduced to approximately two-thirds of the values observed in ",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17236128&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC13538368",
+     "note": "Because several loci have questionable or incompletely established relationships with disease (ZIC3, PABPN1, RUNX2, DIP2B, NIPA1, PRDM12), these were examined separately.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML"
+    },
+    {
+     "id": "PMC11560504",
+     "note": "Similarly, a GGC TRE in the 5\u2019UTR of DIP2B (estimated frequency ~1 per 1,000), which is known to cause silencing of DIP2B and the FRA12A folate-sensitive fragile site and was previously identified in several individuals with neurocognitive problems25, was associated with significantly reduced height",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
+    }
+   ],
+   "value": {
+    "normal": [
+     6,
+     23
+    ],
+    "uncertain": [
+     24,
+     306
+    ]
+   }
+  },
   "intermediate_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

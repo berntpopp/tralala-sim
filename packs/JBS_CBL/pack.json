@@ -432,63 +432,104 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
+    "id": "PMC7844047",
+    "note": "PCR-free WGS data was obtained from a control cohort of 544 unrelated adult individuals from the Next Generation Children project (NGC)22.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7844047/fullTextXML"
+   },
+   {
+    "id": "PMC2670819",
+    "note": "In more than 70% of normal individuals this repeat is present in 11 copies, while in individuals with cytogenetic expression of the FRA11B the repeat is expanded to several hundred copies. The CCG repeats can expand to 80\u2013100 copies as a premutation, without cytogenetic expression of the fragile sit",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2670819/fullTextXML"
+   },
+   {
+    "id": "PMC9714581",
+    "note": "\u2022 FS typically observed in unaffected parents of non-FS-expressing Jacobsen syndrome children (11q deletion)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9714581/fullTextXML"
+   },
+   {
+    "id": "PMC11560504",
+    "note": "Other notable signals we identified (Figure 3, Supplementary Figure 7) include expansions of a CGG repeat in the 5\u2019UTR of CBL (estimated frequency ~1 per 6,000) associated with increased blood platelet levels (p=1.1\u00d710\u221214).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11560504/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/JBS_CBL"
+    "id": "PMC7844047",
+    "note": "PCR-free WGS data was obtained from a control cohort of 544 unrelated adult individuals from the Next Generation Children project (NGC)22.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7844047/fullTextXML"
    },
    {
-    "note": "open-ended; reported pathogenic_max 300",
-    "source": "tralala build_pack"
+    "id": "PMC2670819",
+    "note": "In more than 70% of normal individuals this repeat is present in 11 copies, while in individuals with cytogenetic expression of the FRA11B the repeat is expanded to several hundred copies. The CCG repeats can expand to 80\u2013100 copies as a premutation, without cytogenetic expression of the fragile sit",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2670819/fullTextXML"
    },
    {
-    "note": "STRchive evidence level Definitive",
+    "id": "PMC9714581",
+    "note": "\u2022 FS typically observed in unaffected parents of non-FS-expressing Jacobsen syndrome children (11q deletion)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9714581/fullTextXML"
+   },
+   {
+    "id": "PMC11560504",
+    "note": "Other notable signals we identified (Figure 3, Supplementary Figure 7) include expansions of a CGG repeat in the 5\u2019UTR of CBL (estimated frequency ~1 per 6,000) associated with increased blood platelet levels (p=1.1\u00d710\u221214).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11560504/fullTextXML"
+   }
+  ],
+  "/ranges/bands/3": [
+   {
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMC7844047",
+    "note": "PCR-free WGS data was obtained from a control cohort of 544 unrelated adult individuals from the Next Generation Children project (NGC)22.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7844047/fullTextXML"
+   },
+   {
+    "id": "PMC2670819",
+    "note": "In more than 70% of normal individuals this repeat is present in 11 copies, while in individuals with cytogenetic expression of the FRA11B the repeat is expanded to several hundred copies. The CCG repeats can expand to 80\u2013100 copies as a premutation, without cytogenetic expression of the fragile sit",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2670819/fullTextXML"
+   },
+   {
+    "id": "PMC9714581",
+    "note": "\u2022 FS typically observed in unaffected parents of non-FS-expressing Jacobsen syndrome children (11q deletion)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9714581/fullTextXML"
+   },
+   {
+    "id": "PMC11560504",
+    "note": "Other notable signals we identified (Figure 3, Supplementary Figure 7) include expansions of a CGG repeat in the 5\u2019UTR of CBL (estimated frequency ~1 per 6,000) associated with increased blood platelet levels (p=1.1\u00d710\u221214).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11560504/fullTextXML"
+   },
+   {
+    "note": "open-ended top band; categories end at 300",
     "source": "tralala build_pack"
    }
   ],
@@ -580,16 +621,21 @@
   "bands": [
    {
     "label": "normal",
-    "max": 79,
-    "min": 5
+    "max": 52,
+    "min": 6
    },
    {
-    "label": "intermediate",
+    "label": "uncertain",
+    "max": 79,
+    "min": 53
+   },
+   {
+    "label": "premutation",
     "max": 100,
     "min": 80
    },
    {
-    "label": "pathogenic",
+    "label": "risk",
     "max": null,
     "min": 101
    }

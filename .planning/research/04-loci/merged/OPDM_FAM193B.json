@@ -576,15 +576,50 @@
  },
  "length_model": {
   "benign_max": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC11760257",
+     "note": "ONT sequencing revealed pure CGG repeats of 198 and 194 copies in the two affected siblings with a shorter tract of 158 pure CGG repeats in the unaffected mother.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML"
+    },
+    {
+     "id": "PMC12047269",
+     "note": "We observed similar tandem repeat numbers (RN A = 198, RN B = 194) for the two siblings and a smaller yet still expanded number in their unaffected parent (RN = 158), which could be consistent with a premutation allele that was expanded beyond a pathogenic threshold in both siblings ( Fig. 5 D).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047269/fullTextXML"
+    },
+    {
+     "id": "PMC10832122",
+     "note": "The heterozygous expansion was confirmed in the affected siblings using Oxford Nanopore long-read sequencing, but we are lacking confirmation in additional families.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10832122/fullTextXML"
+    },
+    {
+     "id": "PMC13278280",
+     "note": "In contrast, the substantially larger 675-copy CGG repeat identified here in an unaffected GREGoR participant was associated with strong transcriptional silencing, including a hypermethylation outlier, reduced chromatin accessibility by ATAC-seq, and underexpression by RNA-seq.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13278280/fullTextXML"
+    }
+   ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM_FAM193B"
+    },
+    "value": 50
    },
-   "value": 50
+   "value": 49
   },
   "benign_min": {
    "provenance": {
@@ -596,6 +631,49 @@
     "url": "https://strchive.org/loci/OPDM_FAM193B"
    },
    "value": 0
+  },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC11760257",
+     "note": "ONT sequencing revealed pure CGG repeats of 198 and 194 copies in the two affected siblings with a shorter tract of 158 pure CGG repeats in the unaffected mother.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML"
+    },
+    {
+     "id": "PMC12047269",
+     "note": "We observed similar tandem repeat numbers (RN A = 198, RN B = 194) for the two siblings and a smaller yet still expanded number in their unaffected parent (RN = 158), which could be consistent with a premutation allele that was expanded beyond a pathogenic threshold in both siblings ( Fig. 5 D).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047269/fullTextXML"
+    },
+    {
+     "id": "PMC10832122",
+     "note": "The heterozygous expansion was confirmed in the affected siblings using Oxford Nanopore long-read sequencing, but we are lacking confirmation in additional families.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10832122/fullTextXML"
+    },
+    {
+     "id": "PMC13278280",
+     "note": "In contrast, the substantially larger 675-copy CGG repeat identified here in an unaffected GREGoR participant was associated with strong transcriptional silencing, including a hypermethylation outlier, reduced chromatin accessibility by ATAC-seq, and underexpression by RNA-seq.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13278280/fullTextXML"
+    }
+   ],
+   "value": {
+    "normal": [
+     0,
+     49
+    ],
+    "pathogenic": [
+     194,
+     198
+    ]
+   }
   },
   "intermediate_max": {
    "provenance": {

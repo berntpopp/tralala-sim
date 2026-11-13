@@ -1057,7 +1057,54 @@
  },
  "length_model": {
   "benign_max": {
-   "confirmed_by": [
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC13349461",
+     "note": "Heterozygote pathogenic CGG repeat expansion (9/203 repeats) in LRP12 was detected.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13349461/fullTextXML"
+    },
+    {
+     "id": "PMC13023157",
+     "note": "In LRP12 , non-expanded alleles in affected individuals harbored alternative flanking sequences at both sides of repeats, regardless of haplotype, whereas expanded alleles lacked these sequences",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13023157/fullTextXML"
+    },
+    {
+     "id": "PMC11877035",
+     "note": "In contrast, among 208 control samples, the range of CGG repeats numbers in LRP12 varied from 2 to 28",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11877035/fullTextXML"
+    },
+    {
+     "id": "PMC13609829",
+     "note": "Colored bars show the reported LRP12 CGG repeat-size ranges for controls (9\u201341), 10 patients with CMT disease/HMN (IPN; 50\u2013152), 14 those with ALS/PMA (61\u2013100), 13 and those with OPDM (93\u2013630).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13609829/fullTextXML"
+    },
+    {
+     "id": "PMC13078011",
+     "note": "In the case of LRP12 , the CGG repeat within the 5\u2019UTR expands from a normal repeat range of 13\u201345 to a range of 85\u2013289 repeats with most patients having a repeat size between 125 and 150",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13078011/fullTextXML"
+    },
+    {
+     "id": "PMID:37339631",
+     "note": "These ALS individuals (LRP12-ALS) have 61-100 repeats, which contrasts with most OPDM individuals with repeat expansion in LRP12 (LRP12-OPDM), who have 100-200 repeats.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37339631&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:34047774",
+     "note": "Sixty-five Japanese patients with OPDM (40 men [62%]; mean [SD] age at onset, 41.0 [10.1] years) from 59 families with CGG repeat expansions in LRP12 were identified. This represents the most common OPDM subtype among all patients in Japan with genetically diagnosed OPDM. The expansions ranged from ",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34047774&rettype=abstract&retmode=text"
+    },
     {
      "id": "PMID:31332380",
      "note": "13-45 in 998/1000 controls",
@@ -1069,15 +1116,19 @@
      "tool": "panelapp_get_panel_genes"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM1_LRP12"
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_max",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/OPDM1_LRP12"
+    },
+    "value": 45
    },
-   "value": 45
+   "value": 41
   },
   "benign_min": {
    "provenance": [
@@ -1103,6 +1154,71 @@
     "value": 13
    },
    "value": 2
+  },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC13349461",
+     "note": "Heterozygote pathogenic CGG repeat expansion (9/203 repeats) in LRP12 was detected.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13349461/fullTextXML"
+    },
+    {
+     "id": "PMC13023157",
+     "note": "In LRP12 , non-expanded alleles in affected individuals harbored alternative flanking sequences at both sides of repeats, regardless of haplotype, whereas expanded alleles lacked these sequences",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13023157/fullTextXML"
+    },
+    {
+     "id": "PMC11877035",
+     "note": "In contrast, among 208 control samples, the range of CGG repeats numbers in LRP12 varied from 2 to 28",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11877035/fullTextXML"
+    },
+    {
+     "id": "PMC13609829",
+     "note": "Colored bars show the reported LRP12 CGG repeat-size ranges for controls (9\u201341), 10 patients with CMT disease/HMN (IPN; 50\u2013152), 14 those with ALS/PMA (61\u2013100), 13 and those with OPDM (93\u2013630).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13609829/fullTextXML"
+    },
+    {
+     "id": "PMC13078011",
+     "note": "In the case of LRP12 , the CGG repeat within the 5\u2019UTR expands from a normal repeat range of 13\u201345 to a range of 85\u2013289 repeats with most patients having a repeat size between 125 and 150",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13078011/fullTextXML"
+    },
+    {
+     "id": "PMID:37339631",
+     "note": "These ALS individuals (LRP12-ALS) have 61-100 repeats, which contrasts with most OPDM individuals with repeat expansion in LRP12 (LRP12-OPDM), who have 100-200 repeats.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37339631&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:34047774",
+     "note": "Sixty-five Japanese patients with OPDM (40 men [62%]; mean [SD] age at onset, 41.0 [10.1] years) from 59 families with CGG repeat expansions in LRP12 were identified. This represents the most common OPDM subtype among all patients in Japan with genetically diagnosed OPDM. The expansions ranged from ",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34047774&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     2,
+     41
+    ],
+    "pathogenic": [
+     85,
+     289
+    ],
+    "reduced_penetrance": [
+     50,
+     84
+    ]
+   }
   },
   "intermediate_max": {
    "provenance": [

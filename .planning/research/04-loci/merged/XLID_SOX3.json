@@ -812,6 +812,53 @@
    },
    "value": 15
   },
+  "categories": {
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC13368379",
+     "note": "A distinct subset of SOX3 variants involves in-frame insertions or deletions within the 15-residue polyA tract located in the SOXp domain.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML"
+    },
+    {
+     "id": "PMID:15800844",
+     "note": "Next, we identified a novel seven-alanine expansion within a polyalanine tract in SOX3 in a family with panhypopituitarism in three male siblings with an absent infundibulum, severe APH, and EPP. This mutation led to reduced transcriptional activity, with impaired nuclear localization of the mutant ",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15800844&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:12428212",
+     "note": "We show here that the SOX3 gene is involved in a large family in which affected individuals have mental retardation and growth hormone deficiency. The mutation results in an in-frame duplication of 33 bp encoding for 11 alanines in a polyalanine tract of the SOX3 gene.",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12428212&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMID:21289259",
+     "note": "We report a novel 18-base pair deletion (p.A243_A248del6, del6PA) in a female patient with hypopituitarism resulting in a 2-fold increase in transcriptional activation in vitro, compared with wild-type SOX3. We also identified a previously reported seven-alanine expansion (p.A240_A241ins7, +7PA) in ",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21289259&rettype=abstract&retmode=text"
+    }
+   ],
+   "value": {
+    "normal": [
+     15,
+     15
+    ],
+    "pathogenic": [
+     22,
+     26
+    ],
+    "uncertain": [
+     6,
+     14
+    ]
+   }
+  },
   "contraction_pathogenic_max": {
    "provenance": [
     {
