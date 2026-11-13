@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::{Chain, Edit, LengthModel, Pack, Report, Segment};
+use crate::grammar::length_support;
 
 impl Pack {
     /// Parse a pack from JSON and run [`Pack::validate`]; any error becomes [`crate::Error::InvalidPack`].
@@ -271,17 +272,22 @@ impl Pack {
                     "segment {id}: reachable state '{s}' has no outgoing row and is not an end state"
                 ));
             }
-            match length_bounds(length) {
+            match length_support(length) {
                 Err(e) => r.errors.push(format!("segment {id}: {e}")),
-                Ok((lo, hi)) if lo > hi => r.errors.push(format!("segment {id}: length min > max")),
+                Ok(rs) if rs.iter().any(|(lo, hi)| lo > hi) => {
+                    r.errors.push(format!("segment {id}: length min > max"));
+                }
                 // The sampler emits at least one unit; a 0 would fail mid-run, not here.
-                Ok((0, _)) => r.errors.push(format!(
+                Ok(rs) if rs.iter().any(|(lo, _)| *lo == 0) => r.errors.push(format!(
                     "segment {id}: length model allows 0 units (a repeat has at least 1)"
                 )),
-                Ok((lo, hi)) if !can_end(chain, lo, hi) => r.errors.push(format!(
-                    "segment {id}: no chain of allowed length reaches an end state"
-                )),
-                Ok(_) => {}
+                Ok(rs) => {
+                    if let Some(n) = unendable(chain, &rs) {
+                        r.errors.push(format!(
+                            "segment {id}: no chain of length {n} (allowed by the length model) reaches an end state"
+                        ));
+                    }
+                }
             }
             reach_all.extend(reach);
         }
@@ -529,56 +535,53 @@ fn reachable(chain: &Chain) -> BTreeSet<String> {
     seen
 }
 
-/// Unit-count support `[lo, hi]` of a length model.
-fn length_bounds(length: &LengthModel) -> Result<(u32, u32), String> {
-    match length {
-        LengthModel::Fixed { value } => Ok((*value, *value)),
-        LengthModel::Uniform { min, max } | LengthModel::TruncatedNormal { min, max, .. } => {
-            Ok((*min, *max))
+/// Whether a chain of `n` units can end, for `n` in `1..=hi`: `ok[n - 1]` up to `ok.len()`,
+/// then repeating the last `period` entries (`period` 0: no chain is longer than `ok.len()`).
+/// The set of states reachable in exactly `n` steps is eventually periodic, so this stops at the
+/// first repeated set long before `hi` = `u32::MAX`.
+fn end_lengths<'a>(chain: &'a Chain, hi: u32) -> (Vec<bool>, usize) {
+    let mut frontier: BTreeSet<&'a String> = chain.start.keys().collect();
+    let mut seen: BTreeMap<BTreeSet<&'a String>, usize> = BTreeMap::new();
+    let mut ok = Vec::new();
+    while ok.len() < hi as usize && !frontier.is_empty() {
+        if let Some(m) = seen.insert(frontier.clone(), ok.len()) {
+            let period = ok.len() - m;
+            return (ok, period);
         }
-        LengthModel::Empirical { pmf } => {
-            let ks = pmf
-                .keys()
-                .map(|k| {
-                    k.parse::<u32>()
-                        .map_err(|_| format!("length pmf key {k:?} is not a unit count"))
-                })
-                .collect::<Result<Vec<u32>, String>>()?;
-            match (ks.iter().min(), ks.iter().max()) {
-                (Some(lo), Some(hi)) => Ok((*lo, *hi)),
-                _ => Err("length pmf is empty".into()),
-            }
-        }
-    }
-}
-
-/// Is some chain of length L in `[lo, hi]` units ending in an end state possible?
-fn can_end(chain: &Chain, lo: u32, hi: u32) -> bool {
-    if chain.end_states.is_empty() {
-        return true;
-    }
-    let mut frontier: BTreeSet<&String> = chain.start.keys().collect();
-    // Frontiers seen once n >= lo: a repeat means the walk cycles without ever ending.
-    let mut seen = BTreeSet::new();
-    for n in 1..=hi {
-        if n >= lo {
-            if frontier.iter().any(|s| chain.end_states.contains(s)) {
-                return true;
-            }
-            if !seen.insert(frontier.clone()) {
-                return false;
-            }
-        }
+        ok.push(frontier.iter().any(|s| chain.end_states.contains(*s)));
         frontier = frontier
             .iter()
             .filter_map(|s| chain.transitions.get(*s))
             .flat_map(BTreeMap::keys)
             .collect();
-        if frontier.is_empty() {
-            return false;
-        }
     }
-    false
+    (ok, 0)
+}
+
+/// The first length of positive probability (`support` from [`length_support`]) at which no
+/// chain ends in an end state; the runtime sampler would fail on it.
+fn unendable(chain: &Chain, support: &[(u32, u32)]) -> Option<u32> {
+    if chain.end_states.is_empty() {
+        return None;
+    }
+    let (ok, period) = end_lengths(chain, support.iter().map(|r| r.1).max()?);
+    let at = |n: u32| {
+        let j = n as usize - 1;
+        match (ok.get(j), period) {
+            (Some(b), _) => *b,
+            (None, 0) => false,
+            (None, p) => ok[ok.len() - p + (j - ok.len()) % p],
+        }
+    };
+    // Past `ok.len()` one full period decides every remaining length of a range.
+    let (len, step) = (
+        u32::try_from(ok.len()).unwrap_or(u32::MAX),
+        u32::try_from(period.max(1)).unwrap_or(u32::MAX),
+    );
+    support
+        .iter()
+        .flat_map(|&(lo, hi)| lo..=hi.min(lo.max(len).saturating_add(step)))
+        .find(|&n| !at(n))
 }
 
 #[cfg(test)]
@@ -605,33 +608,28 @@ mod tests {
     }
 
     #[test]
-    fn can_end_respects_bounds_and_cycles() {
-        assert!(can_end(&chain(&[]), 1, 1));
-        assert!(can_end(&chain(&["B"]), 2, 2));
-        assert!(!can_end(&chain(&["B"]), 1, 1));
+    fn every_allowed_length_must_end() {
+        assert_eq!(unendable(&chain(&[]), &[(1, 1)]), None);
+        assert_eq!(unendable(&chain(&["B"]), &[(2, 2)]), None);
+        assert_eq!(unendable(&chain(&["B"]), &[(1, 1)]), Some(1));
+        assert_eq!(unendable(&chain(&["B"]), &[(2, u32::MAX)]), None);
         // C is never reachable; the cycle check must stop long before u32::MAX.
-        assert!(!can_end(&chain(&["C"]), 1, u32::MAX));
+        assert_eq!(unendable(&chain(&["C"]), &[(1, u32::MAX)]), Some(1));
+        // A <-> B from A ends in B only at even lengths.
+        let mut alt = chain(&["B"]);
+        alt.transitions = [("A", "B"), ("B", "A")]
+            .map(|(f, t)| (f.to_string(), [(t.to_string(), 1.0)].into()))
+            .into();
+        assert_eq!(unendable(&alt, &[(2, 10)]), Some(3));
+        assert_eq!(unendable(&alt, &[(2, 2), (8, 8), (1000, 1000)]), None);
+        assert_eq!(unendable(&alt, &[(2, 2), (1001, 1001)]), Some(1001));
+        assert_eq!(unendable(&alt, &[(1000, u32::MAX)]), Some(1001));
     }
 
     #[test]
     fn reachable_follows_transitions() {
         let r = reachable(&chain(&[]));
         assert_eq!(r.into_iter().collect::<Vec<_>>(), ["A", "B"]);
-    }
-
-    #[test]
-    fn length_bounds_of_each_model() {
-        assert_eq!(length_bounds(&LengthModel::Fixed { value: 3 }), Ok((3, 3)));
-        let pmf = [("7".to_string(), 0.5), ("12".to_string(), 0.5)].into();
-        assert_eq!(length_bounds(&LengthModel::Empirical { pmf }), Ok((7, 12)));
-        let bad = [("x".to_string(), 1.0)].into();
-        assert!(length_bounds(&LengthModel::Empirical { pmf: bad }).is_err());
-        assert!(
-            length_bounds(&LengthModel::Empirical {
-                pmf: BTreeMap::new()
-            })
-            .is_err()
-        );
     }
 
     #[test]

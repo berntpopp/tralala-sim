@@ -83,7 +83,7 @@ fn zero_unit_length() {
 fn dead_end_end_states() {
     rejects(
         |v| v["segments"][0]["chain"]["end_states"] = json!(["CCG"]),
-        "segment cag: no chain of allowed length reaches an end state",
+        "segment cag: no chain of length",
     );
 }
 
