@@ -639,3 +639,32 @@ fn multi_record_templates_map_back_even_when_zmw_is_filtered() {
             .contains("unknown template record \"t2\"")
     );
 }
+
+#[test]
+fn version_probe_is_cached_across_jobs() {
+    let w = TempDir::new("vercache");
+    let hits = w.0.join("hits");
+    let sim = adapters_dir().join("../fixtures/fake-sim.sh");
+    let a = fake(
+        |d| {
+            d.executable = Some("sh".into());
+            d.version_cmd = vec![
+                "-c".into(),
+                format!("echo x >> {} && echo v1.2", hits.display()),
+            ];
+            d.args.insert(0, sim.to_str().unwrap().into());
+        },
+        &w,
+    );
+    let s = seq();
+    for r in ["hap1", "hap2"] {
+        let out = a
+            .simulate(&HaploidJob {
+                record: r,
+                ..job(&s, Quantity::Reads(1))
+            })
+            .unwrap();
+        assert_eq!(out.tool_version, "v1.2");
+    }
+    assert_eq!(fs::read_to_string(hits).unwrap().lines().count(), 1);
+}
