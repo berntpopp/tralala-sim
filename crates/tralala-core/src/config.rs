@@ -177,6 +177,9 @@ pub enum Library {
         /// Also simulate background reads from the packs' `paralogs[]` of the sample build.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         paralogs: bool,
+        /// ONT adaptive sampling: off-target reads ejected early (`library::Adaptive`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        adaptive: Option<crate::library::Adaptive>,
     },
     Amplicon {
         assay: String,
@@ -193,6 +196,30 @@ pub enum Library {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         chimera_rate: Option<f64>,
     },
+    /// Cas9-targeted, no PCR (`crate::cas9`): `PureTarget` / No-Amp or nCATS molecules.
+    Cas9 {
+        /// Two 20-nt protospacers, each 5'->3' on either strand, NGG following on that strand.
+        guides: [String; 2],
+        mode: crate::cas9::Cas9Mode,
+        /// Molecule length of `one_end` (from the cut into the target); not for `both_ends`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        length: Option<crate::cas9::MoleculeLength>,
+        reads: u64,
+        /// Share of reads from random fragments of the haplotype window.
+        #[serde(default, skip_serializing_if = "is_zero")]
+        off_target_fraction: f64,
+        adapters: Vec<String>,
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        align: BTreeMap<String, String>,
+    },
+}
+
+#[expect(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "serde's skip_serializing_if signature"
+)]
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -242,6 +269,9 @@ impl Library {
             }
             | Self::Amplicon {
                 adapters, align, ..
+            }
+            | Self::Cas9 {
+                adapters, align, ..
             } => (adapters, align),
         }
     }
@@ -273,6 +303,15 @@ impl Library {
         }
     }
 
+    /// Adaptive sampling, when a WGS library sets `adaptive`.
+    #[must_use]
+    pub const fn adaptive(&self) -> Option<crate::library::Adaptive> {
+        match self {
+            Self::Wgs { adaptive, .. } => *adaptive,
+            _ => None,
+        }
+    }
+
     /// Whether the library simulates paralog background reads.
     #[must_use]
     pub const fn paralogs(&self) -> bool {
@@ -293,11 +332,27 @@ impl RunConfig {
         }
     }
 
-    /// Molecule-artefact rates outside [0, 1], as `library {i}: ...`.
+    /// Molecule-artefact rates outside [0, 1] and bad cas9 settings, as `library {i}: ...`.
     #[must_use]
     pub fn artefact_problems(&self) -> Vec<String> {
         let each = |(i, l): (usize, &Library)| {
-            let p = l.artefacts().map(|a| a.check()).unwrap_or_default();
+            let mut p = l.artefacts().map(|a| a.check()).unwrap_or_default();
+            p.extend(l.adaptive().map(|a| a.check()).unwrap_or_default());
+            if let Library::Cas9 {
+                guides,
+                mode,
+                length,
+                off_target_fraction,
+                ..
+            } = l
+            {
+                let d = crate::cas9::Design {
+                    mode: *mode,
+                    length: *length,
+                    off_target_fraction: *off_target_fraction,
+                };
+                p.extend(crate::cas9::check(guides, &d));
+            }
             p.into_iter().map(move |p| format!("library {i}: {p}"))
         };
         self.library.iter().enumerate().flat_map(each).collect()
