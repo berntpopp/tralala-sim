@@ -1,0 +1,656 @@
+[
+  {
+    "locus": "ALS_NIPA1",
+    "pack_counts": "Pure (GCG)n codon units of exon 1 segment body (hg19/hg38/t2t ref = 8), excluding 4 upstream Ala codons (GCAGCTGCGGCA) and 1 downstream Ala codon (GCC); total polyalanine length = GCG_count + 5.",
+    "current_bands": [
+      [
+        "normal",
+        6,
+        10
+      ],
+      [
+        "uncertain",
+        11,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        6,
+        8
+      ],
+      [
+        "uncertain",
+        9,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        5,
+        8
+      ],
+      [
+        "uncertain",
+        9,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC7893598",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml",
+        "quote": "In most people (98%), the 5′-end of NIPA1 (NCBI: NM_144599.4) encodes for a stretch of 12 or 13 alanine residues of which 7 or 8 are encoded by a (GCG)n trinucleotide repeat (TNR), although both shorter and longer GCG stretches have been reported in nonaffected individuals (Chai et al., 2003).",
+        "supports": "counting convention (pure GCG = total Ala - 5; no conversion needed) and modal normal alleles 7–8 with shorter nonaffected alleles"
+      },
+      {
+        "source": "PMC7893598",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml",
+        "quote": "Meta-analysis on a total of 6245 patients with ALS and 5051 controls showed an overall increased risk of ALS in those with expanded (>8) GCG repeat length (odds ratio = 1.50, p = 3.8×10−5).",
+        "supports": "normal upper bound 8 and nonexpanded vs expanded (>8) split"
+      },
+      {
+        "source": "PMC7893598",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7893598&retmode=xml",
+        "quote": "Our analysis showed a similar allele frequency difference of expanded or “long” alleles (repeat length of 9 or longer) between patients with ALS (n = 85, 2.80%) and controls (n = 51, 1.86%).",
+        "supports": "uncertain lower bound 9 (pure GCG)"
+      },
+      {
+        "source": "PMC12715773",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12715773/fullTextXML",
+        "quote": "Contrary to earlier studies, we did not observe an association of NIPA1 with ALS susceptibility or age at onset.",
+        "supports": "uncertain [9, null] label rather than pathogenic or risk (null ALS susceptibility at ≥9, P = 1.00)"
+      },
+      {
+        "source": "PMC12715773",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12715773/fullTextXML",
+        "quote": "No other STRs or HTT thresholds were significantly associated with survival (Table S22), though NIPA1 expansions (≥9 repeat units) showed a nominal association (P = 0.005), linked to an average of 7.1-month shorter survival (median = 3.2 months).",
+        "supports": "uncertain [9, null] threshold ≥9 pure GCG units"
+      },
+      {
+        "source": "PMC11049433",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11049433/fullTextXML",
+        "quote": "Our study revealed that the frequency of NIPA1 long alleles (≥GCG9 repeats) in ALS patients was not higher than that in healthy controls (4.4% vs. 3%).",
+        "supports": "normal upper bound 8 and uncertain [9, null]"
+      },
+      {
+        "source": "PMC8115635",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8115635&retmode=xml",
+        "quote": "In controls and in the remaining ALS cases, repeat length was variable ranging from 5 to 13. Similar to previous findings [38, 40], the most frequent alleles consisted of either 7 or 8 repeats",
+        "supports": "normal lower bound 5 (pure GCG)"
+      },
+      {
+        "source": "PMID:17285536",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17285536&rettype=abstract&retmode=text",
+        "quote": "Analysis of the SPG3A coding sequence, being sequence variations in SPG4/spastin (S44L and P45Q) and SPG6/nipa1([GCG]5-11) genes were performed for the proband, his affected son, his unaffected parents and unaffected brother. One hundred normal individuals were selected as controls.",
+        "supports": "normal lower bound 5 (pure GCG)"
+      }
+    ],
+    "notes": "All retrieved sources count pure (GCG)n units, matching pack_counts (1:1, no conversion; GCG7/GCG8 = 12/13 total Ala). The proposed upper normal cutoff of 8 and open-ended uncertain band ≥9 (no pathogenic band) are confirmed across large cohorts: Tazelaar et al. 2019 (PMID:30342764 / PMC7893598) defined expanded alleles as >8 (≥9 GCG), while Corrado et al. 2019 (PMID:31286297), Nel et al. 2021 (PMC8211917), Ruffo et al. 2024 (PMC11049433), and van Vugt et al. 2025 (PMID:41426430 / PMC12715773; 4.6% cases vs 4.6% controls vs 4.9% gnomAD at ≥9, P = 1.00) did not replicate ALS susceptibility. Verdict is 'partly' because normal.min = 6 is not stated verbatim in retrieved open-access text (Blauw et al. 2012 PMID:22378146 full text is paywalled and PMC7893598 displays 6 only graphically in Fig. 1); retrieved texts instead document 5 as the lowest pure GCG count in controls/cases (Borg et al. 2021 PMC8115635, a small Maltese WGS cohort of 46 ALS cases and 26 controls, and Ming 2007 PMID:17285536, 100 controls). Note: curation.md mis-cited van Vugt et al. 2025 (PMID:41426430) as PMC12718940 (an unrelated aortic paper); the correct PMCID is PMC12715773."
+  },
+  {
+    "locus": "BPES_FOXL2",
+    "pack_counts": "Total alanine codons (GCN in gene - orientation, NGC in + reference orientation) of exon 1 polyalanine segment body (p.Ala221_Ala234; hg19/hg38/t2t ref = 14).",
+    "current_bands": [
+      [
+        "normal",
+        14,
+        14
+      ],
+      [
+        "pathogenic",
+        15,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "uncertain",
+        7,
+        13
+      ],
+      [
+        "normal",
+        14,
+        14
+      ],
+      [
+        "uncertain",
+        15,
+        18
+      ],
+      [
+        "reduced_penetrance",
+        19,
+        23
+      ],
+      [
+        "pathogenic",
+        24,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "uncertain",
+        4,
+        13
+      ],
+      [
+        "normal",
+        14,
+        14
+      ],
+      [
+        "uncertain",
+        15,
+        18
+      ],
+      [
+        "reduced_penetrance",
+        19,
+        19
+      ],
+      [
+        "uncertain",
+        20,
+        23
+      ],
+      [
+        "pathogenic",
+        24,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC13147215",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml",
+        "quote": "The WT polyalanine tract is located between position p.221 and p.234, consists of 14 alanine residues and is strictly conserved amongst mammals [124, 126].",
+        "supports": "normal [14, 14] (invariant 14-Ala wild-type tract; 1:1 with pack_counts)"
+      },
+      {
+        "source": "NBK1441",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML",
+        "quote": "FOXL2 contains a polyalanine tract of 14 residues. Expansions from 14 to 24 alanine residues in this region represent about 24% of all intragenic pathogenic variants [De Baere et al 2003, Matton et al 2026].",
+        "supports": "normal [14, 14] and pathogenic lower bound 24"
+      },
+      {
+        "source": "NBK1441",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1441/bookXML",
+        "quote": "Note: The one exception was reported in a consanguineous family in which a 19-alanine polyalanine expansion was clinically asymptomatic when present on one allele but resulted in typical BPES when present on both alleles (with documented POI in one female) [Nallathambi et al 2007].",
+        "supports": "reduced_penetrance restricted to [19, 19] (not 19–23) and uncertain gap [15, 18]"
+      },
+      {
+        "source": "PMC13147215",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13147215&retmode=xml",
+        "quote": "The only reported exception is a small FOXL2 polyalanine expansion of +5 residues behaving as a recessive allele in a consanguineous Indian family [78]. This variant likely represents the milder end of a length‐ and dosage‐dependent pathogenic spectrum of FOXL2 polyalanine expansions, as it was also found in a heterozygous state in a young, male BPES patient [104].",
+        "supports": "reduced_penetrance [19, 19] (+5 residues = 19 Ala: incomplete heterozygous penetrance, recessive in one pedigree and heterozygous BPES in one sporadic male)"
+      },
+      {
+        "source": "PMID:17089161",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17089161&rettype=abstract&retmode=text",
+        "quote": "Heterozygous polyalanine expansions of +10 residues (FOXL2-Ala24) account for 30% of FOXL2 mutations and are fully penetrant for the eyelid phenotype. Here we describe the first homozygous FOXL2 mutation leading to a polyalanine expansion of +5 residues (FOXL2-Ala19).",
+        "supports": "reduced_penetrance [19, 19] (+5 = 19 Ala) and fully penetrant pathogenic lower bound 24 (+10 = 24 Ala)"
+      },
+      {
+        "source": "PMID:16131596",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16131596&rettype=abstract&retmode=text",
+        "quote": "Because of clinical aspects of BPES and abnormal ovarian function we suspected a mutation of her FOXL2 gene and found a new in-frame mutation (904_939dup36) on one allele, leading to a 12 alanine expansion within the polyalanine domain.",
+        "supports": "pathogenic open upper end [24, null] (+12 = 26 Ala dominant BPES)"
+      },
+      {
+        "source": "PMID:12149404",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12149404&rettype=abstract&retmode=text",
+        "quote": "In a Slovenian POF patient, a novel 30 bp deletion was identified that was predicted to remove 10 out of 14 alanines (A221_A230del), from the polyalanine tract downstream of the winged helix/forkhead domain of the FOXL2 protein.",
+        "supports": "uncertain contraction lower bound 4 (14 - 10 = 4 Ala in isolated POF without BPES)"
+      },
+      {
+        "source": "PMC4593235",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4593235&retmode=xml",
+        "quote": "Affected individuals in family A showed an indel mutation c.675_690delinsT, consisting of a 16-bp deletion and 1-bp (T) insertion, which is predicted to remove 5 out of 14 alanine residues (p.Ala226_Ala230del) from the poly-Ala tract located downstream of the winged helix/forkhead domain of the FOXL2 protein.",
+        "supports": "contraction <14 region (14 - 5 = 9 Ala reported in a single AD BPES family; kept in uncertain [4, 13] conservatively)"
+      }
+    ],
+    "notes": "Sources count total alanine residues in the wild-type 14-Ala tract (or +k/-k relative to 14), matching pack_counts (no conversion). Verdict is 'partly': normal [14, 14], uncertain gap [15, 18], and pathogenic [24, null] (covering Ala24/+10 and longer expansions up to Ala26/+12, Ala27/+13, Ala29/+15) are confirmed, whereas two proposed ranges are not supported as written. First, reduced_penetrance applies only to 19 Ala (+5, c.684_698dup), which both GeneReviews NBK1441 and Matton et al. 2026 (PMID:42100494 / PMC13147215, 864 BPES index cases) explicitly identify as the sole exception to complete heterozygous ocular penetrance (asymptomatic heterozygotes/affected homozygotes in Nallathambi et al. 2007 PMID:17089161, plus one heterozygous BPES male in Wang et al. 2022 PMC9603904); 20–23 Ala is therefore uncertain [20, 23] rather than reduced_penetrance (note: PMC13147215 Table S1 also lists two dominant BPES cases with complex indel c.672delins25 p.(Ala227_Ala234dup) = 22 Ala). Second, contraction lower bound 7 has no primary-source quote; retrieved primary sources document a 10-Ala deletion leaving 4 Ala in one isolated POF case without BPES (Harris et al. 2002 PMID:12149404) and a 5-Ala deletion-insertion leaving 9 Ala in a single Chinese AD BPES family (Xue et al. 2015 PMC4593235, cited in PMC13147215), supporting uncertain [4, 13]."
+  },
+  {
+    "locus": "CCHS_PHOX2B",
+    "pack_counts": "Total alanine codons (GCN in gene - orientation, NGC in + reference orientation) of the second exon 3 polyalanine tract segment body (hg19/hg38/t2t ref = 20).",
+    "current_bands": [
+      [
+        "normal",
+        7,
+        20
+      ],
+      [
+        "intermediate",
+        21,
+        23
+      ],
+      [
+        "pathogenic",
+        24,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        7,
+        20
+      ],
+      [
+        "uncertain",
+        21,
+        23
+      ],
+      [
+        "reduced_penetrance",
+        24,
+        25
+      ],
+      [
+        "pathogenic",
+        26,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        7,
+        20
+      ],
+      [
+        "uncertain",
+        21,
+        23
+      ],
+      [
+        "reduced_penetrance",
+        24,
+        25
+      ],
+      [
+        "pathogenic",
+        26,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+        "quote": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004].",
+        "supports": "normal [7, 20] (total GCN alanine repeats; 1:1 with pack_counts)"
+      },
+      {
+        "source": "NBK1427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+        "quote": "Uncertain significance. Individuals with 21-23 GCN repeats have not been described with CCHS to date; therefore, the clinical significance of GCN repeats of these sizes is not known.",
+        "supports": "uncertain [21, 23] (replaces mislabeled intermediate)"
+      },
+      {
+        "source": "PMC7503443",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML",
+        "quote": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few frameshift mutations.",
+        "supports": "reduced_penetrance [24, 25]"
+      },
+      {
+        "source": "NBK1427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+        "quote": "Genotype 20/24 would be considered a susceptibility allele (needs another factor to manifest) or a low- or variable-penetrance allele with features that can be triggered by pharmacologic agents (a pharmaco-genetic phenomenon), or a gene x environment interaction (without main effects).",
+        "supports": "reduced_penetrance lower bound 24"
+      },
+      {
+        "source": "NBK1427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+        "quote": "Individuals with 24 GCN repeats and a subset of individuals with 25 GCN repeats may have a very mild phenotype with delayed onset of the disorder and/or manifestations only when the individual is exposed to respiratory depressants and/or has severe intercurrent pulmonary illness [Repetto et al 2009].",
+        "supports": "reduced_penetrance [24, 25] vs fully penetrant ≥26"
+      },
+      {
+        "source": "NBK1427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML",
+        "quote": "Neonatal onset. Individuals with 26-33 GCN repeats, as well as most with 25 GCN repeats, present in the newborn period [Weese-Mayer et al 2003, Weese-Mayer et al 2010, Weese-Mayer et al 2017]. The largest known repeat length is 33 GCN repeats.",
+        "supports": "pathogenic [26, null] (full penetrance from 26 upward; open upper end per schema)"
+      }
+    ],
+    "notes": "Both GeneReviews NBK1427 and the 2020 European CCHS guideline (Trang et al. 2020, PMID:32958024 / PMC7503443) count total GCN alanine codons in the 20-Ala exon 3 tract, matching pack_counts (no conversion). Every proposed boundary is confirmed: normal [7, 20] spans documented benign contractions down to 7 GCN repeats up to the wild-type 20-GCN allele (note: PMC7503443 mentions rare polyalanine contractions as a candidate modifier in Hirschsprung disease/autonomic symptoms, whereas NBK1427 classifies contractions down to 7 as normal for CCHS); 21–23 GCN is explicitly 'Uncertain significance' in NBK1427 (not mutable-normal 'intermediate'); 24–25 GCN (genotypes 20/24 and 20/25) show incomplete/reduced penetrance and/or late-onset or trigger-dependent presentation (including biallelic 24/24 CCHS with asymptomatic heterozygous parents in NBK1427); and ≥26 GCN (26–33 observed) is fully penetrant pathogenic."
+  },
+  {
+    "locus": "CJD_PRNP",
+    "pack_counts": "24-bp octapeptide repeat units R2..R4 (counted_segments: body + r4), excluding the 27-bp nonapeptide R1 prefix; hg19/hg38 ref = 4, t2t ref = 3 (1-OPRD). Conversion: k-OPRI = 4 + k units; k-OPRD = 4 - k units.",
+    "current_bands": [
+      [
+        "normal",
+        3,
+        4
+      ],
+      [
+        "pathogenic",
+        5,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "contraction_pathogenic",
+        1,
+        2
+      ],
+      [
+        "normal",
+        3,
+        4
+      ],
+      [
+        "uncertain",
+        5,
+        7
+      ],
+      [
+        "reduced_penetrance",
+        8,
+        8
+      ],
+      [
+        "pathogenic",
+        9,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "contraction_pathogenic",
+        2,
+        2
+      ],
+      [
+        "normal",
+        3,
+        4
+      ],
+      [
+        "uncertain",
+        5,
+        7
+      ],
+      [
+        "reduced_penetrance",
+        8,
+        8
+      ],
+      [
+        "pathogenic",
+        9,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1229",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1229/bookXML",
+        "quote": "Normal PRNP alleles have one nonapeptide followed by four octapeptide tandem repeat sequences, each of which comprises the following amino acids: Pro-(His/Gln)-Gly-Gly-Gly-(-/Trp)-Gly-Gln.",
+        "supports": "counting convention (wild-type = 4 octapeptide repeats excluding R1 nonapeptide) and normal upper bound 4"
+      },
+      {
+        "source": "PMID:11468331",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11468331&rettype=abstract&retmode=text",
+        "quote": "Conversely, deletions of a single octapeptide repeat are found as normal polymorphisms in many populations and do not predispose individuals to prion disease. The authors report a two-octapeptide repeat deletion in an elderly woman with a rapidly progressive dementia consistent with Creutzfeldt-Jakob disease.",
+        "supports": "normal lower bound 3 (1-OPRD = 4 - 1 = 3) and contraction_pathogenic [2, 2] (2-OPRD = 4 - 2 = 2)"
+      },
+      {
+        "source": "PMC9579322",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9579322&retmode=xml",
+        "quote": "1- and 2-octapeptide repeat deletions (OPRD) have also been described in the literature. 1-OPRD is considered a benign polymorphism, whereas 2-OPRD is considered a pathogenic variant. Because no reported cases of 2-OPRD had a family history of prion disease and only five cases have been detected through international prion disease surveillance centers, penetrance is likely low (47, 52).",
+        "supports": "contraction_pathogenic restricted to [2, 2] (2-OPRD = 2; 3-OPRD = 1 is unreported) and normal lower bound 3 (1-OPRD = 3)"
+      },
+      {
+        "source": "PMC8473248",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8473248/fullTextXML",
+        "quote": "While OPRI mutations comprised of four or more repeats are clearly pathogenic in that the majority of mutation carriers develop prion disease in their lifetimes, the pathogenicity of smaller repeats has thus far remained unclear [2].",
+        "supports": "uncertain [5, 7] (1–3 OPRI = 4 + 1..3 = 5..7) and pathogenic/reduced_penetrance threshold ≥8 (≥4-OPRI)"
+      },
+      {
+        "source": "PMC8473248",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8473248/fullTextXML",
+        "quote": "Estimations of 2-OPRI penetrance by leveraging large-scale population genetic datasets in the USA and UK uniformly resulted in very low lifetime risks of between 0.13 and 0.24%, with upper bounds of 95% CI of 1.75%.",
+        "supports": "uncertain [5, 7] (2-OPRI = 6 has ~0.13–0.24% lifetime risk, not penetrant Mendelian pathogenic)"
+      },
+      {
+        "source": "PMID:21616973",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21616973&rettype=abstract&retmode=text",
+        "quote": "Here we report our investigation of patients from the UK with four extra octapeptide repeats, which suggest that the risk of clinical disease is increased by a combination of the mutation and a susceptibility haplotype on the wild-type chromosome.",
+        "supports": "reduced_penetrance [8, 8] (4-OPRI = 4 + 4 = 8; partially penetrant, often negative family history)"
+      },
+      {
+        "source": "PMID:21616973",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21616973&rettype=abstract&retmode=text",
+        "quote": "The haplotype identified may also be a risk factor in other partially penetrant inherited prion diseases although it does not modify age of onset.",
+        "supports": "reduced_penetrance [8, 8] (4-OPRI characterized as partially penetrant)"
+      },
+      {
+        "source": "PMID:37689591",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37689591&rettype=abstract&retmode=text",
+        "quote": "This study describes a family with two new cases with a 4-OPRI mutation and two asymptomatic mutation carriers.",
+        "supports": "reduced_penetrance [8, 8] vs fully penetrant pathogenic ≥9 (≥5-OPRI)"
+      },
+      {
+        "source": "PMID:17709704",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17709704&rettype=abstract&retmode=text",
+        "quote": "We report clinical and pathologic data from three families with different 5-octapeptide repeat insertion (5-OPRI) mutations of the prion protein gene (PRNP), extending the reported phenotypic range of this mutation.",
+        "supports": "pathogenic [9, null] (5-OPRI = 4 + 5 = 9 upward)"
+      }
+    ],
+    "notes": "Conversion to pack_counts (which counts the 4 wild-type 24-bp octapeptide repeats R2..R4 and excludes the 27-bp nonapeptide R1): wild-type = 4, k-OPRD = 4 - k, k-OPRI = 4 + k. Verdict is 'partly': normal [3, 4] (1-OPRD and WT), uncertain [5, 7] (1–3 OPRI; note NBK1229 broadly states 'An additional 1-12 repeats' in gPrD, whereas dedicated surveillance/population analyses in Brennecke et al. 2021 PMC8473248 and Appleby et al. 2022 PMC9579322 show 1-OPRI is benign, 2-OPRI has 0.13–0.24% lifetime risk, and <4-OPRI has unclear pathogenicity), reduced_penetrance [8, 8] (4-OPRI; partially penetrant and modified by codon 129/cis-trans haplotype per Kaski et al. 2011 PMID:21616973 and Van den Broecke et al. 2023 PMID:37689591), and pathogenic [9, null] (≥5-OPRI) are all supported. However, proposed contraction_pathogenic [1, 2] is only supported at [2, 2] (2-OPRD = 2): PMC9579322 explicitly states '1- and 2-octapeptide repeat deletions (OPRD) have also been described in the literature', and 3-OPRD (pack_counts = 1) has no clinical reports or primary-source quote. Even for 2-OPRD [2, 2], PMC9579322 notes penetrance is likely low (~5 surveillance cases, none with family history)."
+  },
+  {
+    "locus": "DM2_CNBP",
+    "pack_counts": "All tetranucleotide units of the intron 1 CCTG tract segment cctg (CAGG in + reference orientation), including internal TCTG/GCTG interruptions; adjacent (TCTG)n and (TG)n tracts are not counted (hg19/hg38 ref = 20 [17 CCTG + 3 interruptions], t2t ref = 18 [16 CCTG + 2 interruptions]).",
+    "current_bands": [
+      [
+        "normal",
+        11,
+        26
+      ],
+      [
+        "uncertain",
+        27,
+        29
+      ],
+      [
+        "premutation",
+        30,
+        54
+      ],
+      [
+        "uncertain",
+        55,
+        74
+      ],
+      [
+        "pathogenic",
+        75,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        1,
+        26
+      ],
+      [
+        "uncertain",
+        27,
+        74
+      ],
+      [
+        "pathogenic",
+        75,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        11,
+        26
+      ],
+      [
+        "uncertain",
+        27,
+        74
+      ],
+      [
+        "pathogenic",
+        75,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1466",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1466/bookXML",
+        "quote": "11-26 CCTG repeats with any GCTC or TCTG interruptions",
+        "supports": "normal [11, 26] (lower bound 11 and upper bound 26 for interrupted alleles)"
+      },
+      {
+        "source": "PMC3499739",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML",
+        "quote": "However, as repeats to 26 CCTG units are considered to be nonpathogenic, whereas disease-associated alleles contain 75 units and more, exact repeat sizing is not routinely performed.",
+        "supports": "normal upper bound 26 and pathogenic [75, null]"
+      },
+      {
+        "source": "PMC3499739",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML",
+        "quote": "Alleles between 26 and 75 CCTG units (gray area) are very rare but have been reported.32 Their clinical relevance, however, is not well characterized.",
+        "supports": "uncertain [27, 74] (collapses 27–74 into a single uncertain gray-area band)"
+      },
+      {
+        "source": "NBK1466",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1466/bookXML",
+        "quote": "The number of CCTG repeats in a pathogenic expansion ranges from approximately 75 to more than 11,000, with a mean of approximately 5,000 repeats.",
+        "supports": "pathogenic [75, null] (uninterrupted expansions; 1:1 with pack_counts)"
+      },
+      {
+        "source": "PMID:19020295",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19020295&rettype=abstract&retmode=text",
+        "quote": "We identified three classes of large non-DM2 repeat alleles: 1) up to (CCTG)(24) with two interruptions, 2) up to (CCTG)(32) with up to four interruptions, and 3) uninterrupted (CCTG)(22-33).",
+        "supports": "uncertain [27, 74] over length-only premutation [30, 54] (interrupted alleles in this length range are stable non-DM2 alleles)"
+      },
+      {
+        "source": "PMC6020772",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6020772/fullTextXML",
+        "quote": "However, the clinical significance of the presumed premutation repeat range between 25 and 75 CCTGs is still unclear and subject of discussion.",
+        "supports": "uncertain [27, 74]"
+      }
+    ],
+    "notes": "Counting convention: pack_counts sums all tetranucleotide units in segment cctg (CCTG plus internal TCTG/GCTG interruptions), excluding the flanking (TCTG)n and (TG)n tracts. Pathogenic expansions (≥75) and uninterrupted gray-zone alleles lack internal interruptions, so pack_counts equals pure CCTG repeat count with 0 offset (1:1, no conversion at 75). For interrupted normal alleles (typically 2–3 internal GCTG/TCTG tetramers, e.g., hg38 = 17 CCTG + 3 interruptions = 20; modal German alleles in Mahyera et al. 2018 PMC6020772 = 13–14 CCTG + 2 interruptions = 15–16), NBK1466 ('11-26 CCTG repeats with any GCTC or TCTG interruptions') and EMQN 2012 (Kamsteeg et al. 2012 PMID:22643181 / PMC3499739, 'repeats to 26 CCTG units') do not distinguish pure CCTG vs total cctg-tract tetramers (0 to +2..3 unit ambiguity on interrupted alleles). Verdict is 'partly': normal upper bound 26, collapsing 27–74 into a single uncertain band (rather than a length-only premutation [30, 54] tier, since pack_counts includes stable interrupted alleles up to (CCTG)32 with 4 interruptions per Bachinski et al. 2009 PMID:19020295 while uninterrupted ~30–55 alleles have disputed instability vs incomplete penetrance across PMC6020772 and Radvanszky et al. 2021 PMC8432210), and pathogenic [75, null] are all confirmed by EMQN 2012 and NBK1466. However, proposed normal.min = 1 has no primary-source quote (EMQN 2012 writes 'to 26 CCTG units' without a lower bound), whereas NBK1466 explicitly supports the parenthetical alternative 11–26."
+  },
+  {
+    "locus": "DMD_DMD",
+    "pack_counts": "Pure TTC units of intron 62 segment body (GAA/AAG in gene - orientation; hg19/hg38 ref = 16, t2t ref = 22).",
+    "current_bands": [
+      [
+        "normal",
+        16,
+        33
+      ],
+      [
+        "uncertain",
+        34,
+        58
+      ],
+      [
+        "uncertain",
+        59,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        5,
+        33
+      ],
+      [
+        "uncertain",
+        34,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        8,
+        33
+      ],
+      [
+        "uncertain",
+        34,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC13538368",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/supplementaryFiles",
+        "quote": "DMD\t(AAG)8\tAFR:1{ACB:0;ASW:1;ESN:0;GWD:0;LWK:0;MSL:0;YRI:0;};AMR:0{CLM:0;MXL:0;PEL:0;PUR:0;};EAS:0{CDX:0;CHB:0;CHS:0;JPT:0;KHV:0;};EUR:0{ASJ:0;CEU:0;FIN:0;GBR:0;IBS:0;TSI:0;};SAS:0{BEB:0;GIH:0;ITU:0;PJL:0;STU:0;};\tNA:0;AFR:1;EUR:0;EAS:0;SAS:0;AMR:0;",
+        "supports": "normal lower bound 8 (smallest pure allele across 2,530 long-read control haplotypes in Supplementary Data 7; 1:1 with pack_counts)"
+      },
+      {
+        "source": "PMID:27417533",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27417533&rettype=abstract&retmode=text",
+        "quote": "As the size of the GAA repeat is limited to 11-33 within the general population our findings may provide a novel insight towards a Trinucleotide Repeat Expansion. Whether this TNR has an impact on the reported phenotype remains to be resolved.",
+        "supports": "normal upper bound 33 (and single-study control range 11–33; 1:1 with pack_counts)"
+      },
+      {
+        "source": "PMC13538368",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/supplementaryFiles",
+        "quote": "DMD\t<34\t34-58 (U)\t≥59",
+        "supports": "normal upper bound 33 (<34) and uncertain lower bound 34 (Supplementary Data 10)"
+      },
+      {
+        "source": "PMC11938676",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11938676&retmode=xml",
+        "quote": "Instead, the DMD locus in males has our study's highest PG percentage (4.705%, ~ 1 per 20 males). A PG is identified in 0.089% of gnomAD females (~ 1 per 1,000), and 8.198% of females are carriers of an expanded allele.",
+        "supports": "refutation of ≥59 pathogenic threshold (no pathogenic band; collapses ≥34 into uncertain [34, null])"
+      },
+      {
+        "source": "PMC11938676",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11938676&retmode=xml",
+        "quote": "These STR expansions being far more common than the prevalence of all pathogenic DMD variants combined indicates that expansions at the DMD locus are unlikely to be pathogenic.",
+        "supports": "omission of pathogenic band and merging ≥59 into uncertain [34, null]"
+      },
+      {
+        "source": "PMC11938676",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11938676&retmode=xml",
+        "quote": "We thus present an additional cohort analysis to refute DMD as an STR disease loci, the largest such study to date.",
+        "supports": "refuted disease association (no pathogenic band)"
+      },
+      {
+        "source": "PMC13538368",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML",
+        "quote": "For example, the DMD RE, previously implicated in Duchenne muscular dystrophy, is rare in most populations but too frequent in AFR to support pathogenicity.",
+        "supports": "refuted pathogenicity and uncertain [34, null]"
+      },
+      {
+        "source": "PMC13370525",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13370525&retmode=xml",
+        "quote": "One 2016 study proposed that a TR locus within the DMD gene may lead to a DMD phenotype27; although the DMD gene is known to underlie the DMD disease and there is substantive evidence at the gene-level, later population-level evidence demonstrated that the distribution of repeat sizes at this locus reflects ancestry and is unrelated to disease phenotype18,28.",
+        "supports": "refuted pathogenicity of the intron 62 repeat"
+      }
+    ],
+    "notes": "All sources count the exact same intron 62 trinucleotide repeat (TTC on + reference strand, GAA/AAG on - gene strand; 1:1 with pack_counts, no conversion). Verdict is 'partly': merging the pack's duplicate uncertain bands ([34, 58] and [59, null]) into a single open-ended uncertain [34, null] band with no pathogenic band is strongly supported, because the sole disease claim rested on a single small 3-generation Greek pedigree (Kekou et al. 2016 PMID:27417533, ~59–82 GAA repeats) and has been refuted by population short-read and long-read cohorts showing ≥59 repeats in 4.705% of gnomAD males, 8.198% of gnomAD females, and 3.85% of HPRC males (Hiatt et al. 2025 PMID:40140942 / PMC11938676; Rajan-Babu et al. 2026 PMID:42686677 / PMC13538368, 92% AFR-enriched; Weiner et al. 2026 PMID:42465908 / PMC13370525 criTRia). (Indeed, because the locus-disease association is refuted, alleles ≥34 are likely benign ancestry-stratified polymorphisms as well.) However, proposed normal.min = 5 is not supported by any retrieved primary source (appears conflated with FRDA_FXN 5–33 GAA; note also curation.md mis-cited PMID:40140942 as PMC11960903, an unrelated water-management paper, instead of PMC11938676). Kekou et al. 2016 reported 11–33 in Greek controls, while both long-read assemblies (PMC13538368 Supplementary Data 7, 2,530 haplotypes) and gnomAD v3.1 STR (chrX:31284557-31284605, 179/23,149 alleles at 8 TTC, minimum = 8) establish 8 as the minimum observed normal allele, supporting normal [8, 33]."
+  }
+]

@@ -1,0 +1,657 @@
+[
+  {
+    "locus": "EIEE1_ARX",
+    "pack_counts": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene orientation, NGC in reference orientation); hg38/t2t ref = 16 Ala codons ((GGC)2 CGC TGC (CGC)10 TGC CGC)",
+    "current_bands": [
+      [
+        "normal",
+        10,
+        16
+      ],
+      [
+        "pathogenic",
+        17,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        10,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        22
+      ],
+      [
+        "pathogenic",
+        23,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "uncertain",
+        12,
+        15
+      ],
+      [
+        "normal",
+        16,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        22
+      ],
+      [
+        "pathogenic",
+        23,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "The panel below the graph shows the normal length of the pA1 as 16 residues and pA2 as 12 residues.",
+        "supports": "normal [16, 16] (wild-type pA1 tract length is 16 alanine codons)"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "Variants in Families B, C, D, E, and F are classified as variants of uncertain clinical significance (VUS). There are reports of triplet expansions increasing the pA1 tract by one, two, and three residues (Bienvenu et al. 2002; Gronskov et al. 2004; Oegema et al. 2012). The pathogenicity of these shorter expansions is not well established.",
+        "supports": "uncertain [12, 15] (Family F) and uncertain [17, 22] (+1, +2, +3 = 17, 18, 19 Ala)"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "The last case describes a 12 bp deletion: c.306GGC[6] leading to a shorter pA1 tract of 12 alanines.",
+        "supports": "uncertain lower bound 12 (Family F 12-Ala contraction classified as VUS, contradicting normal [10, 16])"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "Evidence from several other publications places in frame deletions in exon 2, leading to retraction of pA1 and pA2, in an unlikely pathogenic group, based in part on some of these deletions also being reported in healthy, unaffected males (Bienvenu et al. 2002; Gronskov et al. 2004; Conti et al. 2010; Fullston et al. 2011).",
+        "supports": "context on pA1 contractions below 16 Ala (unlikely pathogenic / VUS rather than confirmed normal 10-16)"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "In this study, we identified triplet repeat expansion increasing pA1 by one (Family D and E), three (Family C), and a novel 4 residues (Family B). In this last case, the novel mutation in pA1 expands the first tract to 20 alanines.",
+        "supports": "uncertain [17, 22] (17, 19, and 20 Ala reported; 21-22 unobserved gap below 23)"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "Although the authors have listed this mutation as a variant of unknown significance, additional cases may add weight to the potential pathogenicity of this mutation.",
+        "supports": "uncertain classification for 20-Ala allele (Family B)"
+      },
+      {
+        "source": "PMC4444162",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444162/fullTextXML",
+        "quote": "The pathogenic c.306GGC[17], p.(115Ala7) mutation in Family A leading to an increase in pA1 to 23 alanines was identified in a patient with infantile epileptic-dyskinetic encephalopathy. This variant has been reported previously and is not found in the control population (Stromme et al. 2002a; Poirier et al. 2006; Guerrini et al. 2007; Fullston et al. 2011).",
+        "supports": "pathogenic [23, null] lower bound 23"
+      },
+      {
+        "source": "PMID:17668384",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17668384&rettype=abstract&retmode=text",
+        "quote": "We screened the ARX mutation and found a hemizygous, de novo, 33-bp duplication in exon 2, 298_330dupGCGGCA(GCG)9, in two of three unrelated male patients with EIEE. This mutation is thought to expand the original 16 alanine residues to 27 alanine residues (A110_A111insAAAAAAAAAAA) in the first polyalanine tract of the ARX protein.",
+        "supports": "pathogenic [23, null] larger expansion (27 Ala in EIEE1/Ohtahara syndrome) and wild-type 16 Ala"
+      }
+    ],
+    "notes": "Counting convention: Marques et al. 2015 (PMC4444162, PMID:26029707) and Kato et al. 2007 (PMID:17668384) report total alanine residues in exon 2 polyalanine tract 1 (pA1, wild-type = 16), matching the pack's counted 'body' Ala codons directly (no conversion; note HGVS NM_139058.2:c.306GGC[n] in PMC4444162 counts only the 3' 10-triplet sub-tract where total pA1 Ala = n + 6). No dedicated GeneReviews chapter exists for ARX. Verdict is 'partly': uncertain [17, 22] and pathogenic [23, null] are supported because PMC4444162 explicitly classifies +1, +3, and +4 expansions (17, 19, 20 Ala) as VUS, notes that +1/+2/+3 expansions (17, 18, 19 Ala, including Oegema et al. 2012 PMID:22585566) do not have well-established pathogenicity (21-22 are unobserved -> uncertain), and establishes 23 Ala (19 families, 28 males) and 27 Ala (PMID:17668384) as pathogenic. (Note an abstract wording slip in PMC4444162 grouping the novel 20-Ala allele among 7 pathogenic variants, contradicted by Table 3, Results, and Discussion which classify Family B 16>20 as VUS.) However, the proposed normal lower bound 10 ([10, 16], derived from gnomAD short-read NGC bin clipping) is unsupported in retrieved primary sources (WT is 16 Ala), and 12 Ala (Family F, c.306GGC[6]) is explicitly classified as VUS in PMC4444162 (albeit in an unlikely pathogenic group for exon 2 contractions)."
+  },
+  {
+    "locus": "EPM1_CSTB",
+    "pack_counts": "number of 12-mer copies (CGCGGGGCGGGG in reference '+' orientation, CCCCGCCCCGCG in gene '-' orientation; hg38/t2t ref = 3 copies)",
+    "current_bands": [
+      [
+        "normal",
+        2,
+        3
+      ],
+      [
+        "uncertain",
+        4,
+        29
+      ],
+      [
+        "pathogenic",
+        30,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        2,
+        3
+      ],
+      [
+        "uncertain",
+        4,
+        11
+      ],
+      [
+        "premutation",
+        12,
+        17
+      ],
+      [
+        "uncertain",
+        18,
+        29
+      ],
+      [
+        "pathogenic",
+        30,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        2,
+        3
+      ],
+      [
+        "uncertain",
+        4,
+        29
+      ],
+      [
+        "pathogenic",
+        30,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1142",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1142/",
+        "quote": "Normal. 2 to 3 dodecamer repeats",
+        "supports": "normal [2, 3]"
+      },
+      {
+        "source": "NBK1142",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1142/",
+        "quote": "Uncertain significance. 12-17 dodecamer repeats (unstable, but not clinically characterized)",
+        "supports": "uncertain classification for 12-17 repeats (contradicting proposed 'premutation' label)"
+      },
+      {
+        "source": "NBK1142",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1142/",
+        "quote": "Pathogenic (full penetrance). ≥30 dodecamer repeats",
+        "supports": "pathogenic [30, null]"
+      },
+      {
+        "source": "NBK1142",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1142/",
+        "quote": "Note: The dodecamer repeat sequence is CCC-CGC-CCC-GCG. Repeats of 4-11 and 18-29 have not been observed.",
+        "supports": "uncertain [4, 29] (4-11 and 18-29 unobserved gaps merged with 12-17 uncertain significance)"
+      },
+      {
+        "source": "NBK1142",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1142/",
+        "quote": "Expanded repeats show some instability in germline transmissions, w/both contractions & expansions implied. No tendency for expansion in successive generations has been reported.",
+        "supports": "rationale against premutation label (no generational progression to full expansion documented)"
+      },
+      {
+        "source": "PMID:9126745",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9126745&rettype=abstract&retmode=text",
+        "quote": "Normal alleles contain 2 or 3 copies of this repeat whereas mutant alleles contain more than 60 such repeats and have reduced levels of CSTB messenger RNA in blood but not in cell lines. 'Premutation' CSTB alleles with 12-17 repeats show marked instability when transmitted to offspring.",
+        "supports": "normal [2, 3] and origin of the 12-17 'Premutation' term in a single early study (outranked by NBK1142)"
+      },
+      {
+        "source": "PMID:9529356",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9529356&rettype=abstract&retmode=text",
+        "quote": "The largest detected expansion was approximately 75 copies; the smallest was approximately 30 copies.",
+        "supports": "pathogenic [30, null] lower bound 30"
+      }
+    ],
+    "notes": "Counting convention: GeneReviews NBK1142 and Lalioti et al. 1997/1998 (PMID:9126745, PMID:9529356) count CCC-CGC-CCC-GCG dodecamer (12-mer) repeat copies; pack counts 12-mer copies (CGCGGGGCGGGG in reference '+' orientation): no conversion. Verdict is 'partly': numerical cutoffs normal [2, 3], unobserved gaps 4-11 and 18-29, the 12-17 unstable sub-range, and biallelic pathogenic [30, null] are all confirmed verbatim in NBK1142 and PMID:9529356. However, the proposal labels 12-17 as 'premutation' based on a single family in Lalioti et al. 1997 (PMID:9126745, where 'Premutation' was placed in scare quotes and never shown to expand to >=30 disease alleles), whereas dedicated GeneReviews chapter NBK1142 explicitly classifies 12-17 as 'Uncertain significance. 12-17 dodecamer repeats (unstable, but not clinically characterized)' and notes 'No tendency for expansion in successive generations has been reported.' Because dedicated GeneReviews outranks a single small study under our conservatism rule, 12-17 is classified as 'uncertain', collapsing 4-11, 12-17, and 18-29 into ['uncertain', 4, 29] (matching current pack bands)."
+  },
+  {
+    "locus": "FECD3_TCF4",
+    "pack_counts": "pure GCA units of segment 'body' (gene orientation TGC); hg19/hg38 ref = 25 pure units, t2t ref = 17 pure units ((GCA)8 CCA (GCA)9)",
+    "current_bands": [
+      [
+        "normal",
+        10,
+        39
+      ],
+      [
+        "intermediate",
+        40,
+        50
+      ],
+      [
+        "pathogenic",
+        51,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        10,
+        39
+      ],
+      [
+        "uncertain",
+        40,
+        49
+      ],
+      [
+        "reduced_penetrance",
+        50,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        11,
+        39
+      ],
+      [
+        "uncertain",
+        40,
+        49
+      ],
+      [
+        "reduced_penetrance",
+        50,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC3504061",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML",
+        "quote": "This version of the sequence contains 25 tandem complete copies of a TGC repeat (shown in red), lying between a TCA trinucleotide on the 5′ extremity and a series of TCC repeats on the 3′ end.",
+        "supports": "counting convention alignment (Wieben STR assay counts 25 TGC on hg19/hg38 = 25 pack GCA units, no conversion; pure CTG count in 5'-TCA(TGC)25TCC-3' is 24, so TGC = CTG + 1)"
+      },
+      {
+        "source": "PMC5568371",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML",
+        "quote": "In cases, median repeat length was 53 and ranged from 11 to 115 whereas in controls it was 18 and ranged from 11 to 83 (Fig 2).",
+        "supports": "normal lower bound 11 in TGC/GCA units"
+      },
+      {
+        "source": "PMID:9302263",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9302263&rettype=abstract&retmode=text",
+        "quote": "PCR and Southern blot analysis in pedigrees ascertained for a Johns Hopkins University bipolar disorder linkage study and in CEPH reference pedigrees revealed a tripartite distribution of CTG18.1 alleles with stable alleles (CTG10-CTG37), moderately enlarged and unstable alleles (CTG53-CTG250), and very enlarged, unstable alleles (CTG800-CTG2100).",
+        "supports": "normal lower bound 11 after +1 CTG->TGC/GCA conversion (Breschel cloned CTG24 = 25 TGC; CTG10 + 1 = 11 TGC)"
+      },
+      {
+        "source": "PMC5568371",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML",
+        "quote": "S represents short (<40 repeats; non-expanded) and L long (≥40 repeats; expanded) allele.",
+        "supports": "normal upper bound 39 (<40 non-expanded) and uncertain lower bound 40"
+      },
+      {
+        "source": "PMC3504061",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML",
+        "quote": "Among cases, 52 of 66 (79%) subjects had >50 TGC repeats, 13 (20%) had <40 repeats and 1 (2%) had an intermediate repeat length. In comparison, only 2 of 63 (3%) unaffected control subjects had >50 repeats, 60 (95%) had <40 repeats and 1 (2%) had an intermediate repeat length.",
+        "supports": "normal upper bound 39 (<40) and gray zone above 39 (1 case at 48, 1 control at 49 in Wieben 2012)"
+      },
+      {
+        "source": "PMC5985359",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML",
+        "quote": "A highly significant association between expansion of the CTG18.1 trinucleotide repeat (conservatively defined as ≥50 repeats) and FECD was identified (OR = 76.47; 95% CI: 47.45–123.2; p = 5.69 × 10−71) in the white European-only portion of the cohort (n = 392; Table 1).",
+        "supports": "uncertain upper bound 49 and reduced_penetrance lower bound 50 (Zarouchlioti 2018 uses Wieben STR primers where common homozygote is 12/12, matching pack GCA scale)"
+      },
+      {
+        "source": "PMC5985359",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML",
+        "quote": "For the AMD cohort, 4.2% (23/550) had one expanded copy (≥50 repeats) of the CTG18.1 allele, in line with reports from other unaffected populations screened for control purposes,9, 12, 13, 14 and none were found to have two expanded alleles.",
+        "supports": "reduced_penetrance [50, null] (4.2% prevalence in aged control cohort, mean age 78)"
+      },
+      {
+        "source": "PMC7988464",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML",
+        "quote": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from ≥40 to ≥50 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62–79%)",
+        "supports": "uncertain [40, 49] (published expansion cutoffs vary from >=40 to >=50)"
+      },
+      {
+        "source": "PMC7988464",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML",
+        "quote": "Despite the overwhelming evidence for CTG18.1 expansion being a strong risk factor for FECD, we have limited insight regarding the incomplete penetrance and variable expression of the disease.",
+        "supports": "reduced_penetrance label on [50, null]"
+      },
+      {
+        "source": "PMC7988464",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML",
+        "quote": "For example, we identified one family in our cohort where an unaffected father in his 90's was heterozygous with a CTG18.1 expansion allele containing >2500 repeats (in lymphocytes), but had a daughter with a smaller bi-allelic expansion (85 repeats) who developed FECD in her 50's (unpublished data).",
+        "supports": "reduced_penetrance [50, null] even at very large repeat sizes (>2500)"
+      }
+    ],
+    "notes": "Counting convention: Pack counts pure GCA units (gene '-' orientation TGC; hg19/hg38 ref = 25). Wieben et al. 2012 (PMC3504061), Kuot et al. 2017 (PMC5568371), and Zarouchlioti et al. 2018 (PMC5985359, using Wieben's STR PCR primers where modal short homozygotes are 12/12) use this exact TGC/GCA scale (no conversion). By contrast, in 5'-TCA(TGC)_N TCC-3', pure CTG (CAG on '+') has N - 1 complete triplets (Breschel et al. 1997 PMID:9302263 cloned reference CTG24 = 25 TGC; pack.json likewise shifts gnomAD CAG by +1 to GCA). No dedicated GeneReviews chapter exists for TCF4/FECD3. Verdict is 'partly': upper normal bound 39 (<40 non-expanded), uncertain [40, 49] (where studies vary between >=40 and >=50 expansion thresholds; note Zarouchlioti 2018 used >=50 while Wieben 2012 used >50 = >=51 with 1 case at 48 and 1 control at 49), and reduced_penetrance [50, null] (OR = 76.5, present in 4.2% of aged AMD controls mean age 78 and incomplete penetrance even >2500 repeats) are all supported. However, the proposed normal lower bound 10 comes from Breschel 1997's CTG10 without applying the +1 CTG->TGC/GCA conversion (CTG10 + 1 = 11 TGC, matching Kuot 2017's observed TGC minimum of 11; gnomAD short-read CAG=9 -> GCA=10 occurs at 0.044% in pack.json but is not stated in retrieved primary clinical sources)."
+  },
+  {
+    "locus": "FRA12A_DIP2B",
+    "pack_counts": "pure CGG units of segment 'body' (gene orientation CGG); hg19/hg38/t2t ref = 7 copies",
+    "current_bands": [
+      [
+        "normal",
+        6,
+        23
+      ],
+      [
+        "uncertain",
+        24,
+        138
+      ],
+      [
+        "intermediate",
+        139,
+        206
+      ],
+      [
+        "uncertain",
+        207,
+        272
+      ],
+      [
+        "uncertain",
+        273,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        6,
+        44
+      ],
+      [
+        "uncertain",
+        45,
+        270
+      ],
+      [
+        "reduced_penetrance",
+        271,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        6,
+        23
+      ],
+      [
+        "uncertain",
+        24,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC8491034",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8491034/fullTextXML",
+        "quote": "We found that a second LGS patient, patient 4, harboured 12 and 128 CGG repeat units in DIP2B, compared to 6–23 units found in controls.",
+        "supports": "normal [6, 23] (and counting alignment: Table 2 gives hg19 1-based Chr12:50898787-50898807 = 7 CGG units, matching pack hg19 start0 50898786..50898807)"
+      },
+      {
+        "source": "PMC13602277",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML",
+        "quote": "This was based on two affected probands carrying ~270 to 300 CGG repeats and unaffected familial carriers with intermediate alleles of ~130 to 200 repeats.",
+        "supports": "origin of ~270 cutoff in Winnepenninckx et al. 2007 (single small study of two affected probands)"
+      },
+      {
+        "source": "PMID:17236128",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17236128&rettype=abstract&retmode=text",
+        "quote": "DIP2B mRNA levels were halved in two subjects with FRA12A with mental retardation in whom the repeat expansion was methylated. In two individuals without mental retardation but with an expanded and methylated repeat, DIP2B expression was reduced to approximately two-thirds of the values observed in controls.",
+        "supports": "even in the original FRA12A report, methylated expansions occurred in unaffected individuals"
+      },
+      {
+        "source": "PMC13602277",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML",
+        "quote": "Among individuals with the longest repeats, there were healthy probands (152 and 616 repeats) and a patient with breast carcinoma (677 repeats).",
+        "supports": "uncertain [24, null] rather than reduced_penetrance >=271 (healthy carrier with 616 repeats on long-read sequencing)"
+      },
+      {
+        "source": "PMC13602277",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602277/fullTextXML",
+        "quote": "In summary, based on the largest cohort of individuals with expanded DIP2B alleles reported to date, we found no evidence to support an association between DIP2B CGG RE, DIP2B promoter hypermethylation, or loss‐of‐function variants and neurological disease.",
+        "supports": "uncertain [24, null] (refutes neurological disease association for DIP2B CGG expansions and LoF across 18,236 srGS, 950 lrGS, and 42,356 exomes/genomes)"
+      },
+      {
+        "source": "PMC13538368",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML",
+        "quote": "Because several loci have questionable or incompletely established relationships with disease (ZIC3, PABPN1, RUNX2, DIP2B, NIPA1, PRDM12), these were examined separately.",
+        "supports": "uncertain [24, null] (disease relationship questionable / incompletely established)"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml",
+        "quote": "Similarly, a GGC TRE in the 5’UTR of DIP2B (estimated frequency ~1 per 1,000), which is known to cause silencing of DIP2B and the FRA12A folate-sensitive fragile site and was previously identified in several individuals with neurocognitive problems25, was associated with significantly reduced height, lung capacity, vitamin E levels, altered patterns of alcohol use",
+        "supports": "high population prevalence (~1/1,000 in UK Biobank) without Mendelian intellectual disability penetrance"
+      }
+    ],
+    "notes": "Counting convention: Pack counts pure CGG units (hg19/hg38/t2t ref = 7 copies). Trost et al. 2021 (PMC8491034, PMID:34622207) reports hg19 1-based Chr12:50898787-50898807 (21 bp = 7 CGG, matching pack hg19 start0 50898786..50898807) and Ko et al. 2026 (PMC13602277, PMID:42205056) reports median 7 repeats in 18,236 srGS (no conversion; Jadhav et al. 2024 PMC11560504 writes cyclic shift GGC). No GeneReviews chapter exists for DIP2B/FRA12A. Verdict is 'partly': curation.md's parenthetical normal [6, 23] (and collapsing pack.json's 5-band zig-zag that had 'intermediate' at 139-206) is supported verbatim via PMC8491034 citing Winnepenninckx et al. 2007 (PMID:17236128; full text scanned/non-OA), whereas the primary proposed upper normal bound 44 is unsupported in retrieved DIP2B sources (note Ko et al. 2026 observed statistical 6.5x IQR outliers only above 59.5 in srGS and 70.55 in lrGS, indicating unexpanded polymorphism extends above 23 without defining a 44 cutoff). Furthermore, labeling >=271 as 'reduced_penetrance' relies on a single small discovery report of two probands (~270-300 repeats, PMID:17236128) and is contradicted by Ko et al. 2026 (PMC13602277), the largest long-read cohort to date (healthy probands up to 616 repeats, 40 heterozygous LoF carriers without shared phenotype, no association with neurological disease) and Rajan-Babu et al. 2026 (PMC13538368, classifying DIP2B as questionable/incompletely established). Conservatively, all alleles >=24 are 'uncertain' (matching curation.md's own '/Uncertain' fallback)."
+  },
+  {
+    "locus": "FRA2A_AFF3",
+    "pack_counts": "pure CCG units of segment 'body' (gene orientation CGG); hg19/hg38 ref = 8 copies, t2t ref = 17 copies",
+    "current_bands": [
+      [
+        "normal",
+        3,
+        20
+      ],
+      [
+        "uncertain",
+        21,
+        299
+      ],
+      [
+        "pathogenic",
+        300,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        3,
+        38
+      ],
+      [
+        "uncertain",
+        39,
+        156
+      ],
+      [
+        "reduced_penetrance",
+        157,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        3,
+        38
+      ],
+      [
+        "uncertain",
+        39,
+        156
+      ],
+      [
+        "reduced_penetrance",
+        157,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC3998887",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3998887/fullTextXML",
+        "quote": "PCR-based amplification and sequencing of the AFF3 CGG repeat in 200 control chromosomes revealed it to be highly polymorphic with a length ranging from 3 to 20 copies (Figure 3). The most frequent CGG allele contains eight repeats (as does the genomic reference sequence; chr2:100721261–100721286; hg19).",
+        "supports": "normal lower bound 3 and exact counting alignment (hg19 ref = 8 copies = pack hg19/hg38 8 CCG copies)"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml",
+        "quote": "While the distributions of AFF3 repeat alleles in the common polymorphic range (99% of control alleles were ≤38 copies) were indistinguishable between cases and controls, we observed a significant excess of long AFF3 alleles in probands in whom no other pathogenic mutation had been identified (p=0.002, 3.9-fold enrichment for alleles ≥61 copies) (Figure 4)",
+        "supports": "normal upper bound 38 (and uncertain lower bound 39)"
+      },
+      {
+        "source": "PMC3998887",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3998887/fullTextXML",
+        "quote": "As expansions containing over 300 repeated units cannot be reliably sized using this technique, we indicated these alleles as “>300”.",
+        "supports": "why current pack threshold 300 was a technical RP-PCR sizing ceiling rather than a biological threshold"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml",
+        "quote": "In addition, levels of DNA methylation varied, ranging from 35% in an unaffected mother who carried a consensus 133-copy allele to 94% in their affected son who carried an 822-copy allele.",
+        "supports": "uncertain [39, 156] (unmethylated/partially methylated 133-copy carrier mother; Metsu 2014 also reported unaffected carriers at 106 and ~120)"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml",
+        "quote": "In another trio, the unaffected father carried a highly (94%) methylated 424 copy allele that underwent contraction to 157 copies upon transmission to the affected proband, with slightly lower DNA methylation levels (75%).",
+        "supports": "uncertain upper bound 156 and reduced_penetrance lower bound 157 (shortest methylated HiFi-sequenced allele in an affected ID proband)"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml",
+        "quote": "As evidenced by their presence in both unaffected carrier parents and dozens of individuals in the UKB and AoU cohorts who completed university education, the AFF3 TRE shows incomplete penetrance.",
+        "supports": "reduced_penetrance label on [157, null]"
+      }
+    ],
+    "notes": "Counting convention: Pack counts pure CCG units (gene '-' orientation CGG; hg19/hg38 ref = 8 copies). On hg19/hg38, the 26-bp interval is (GCC)8 + GC = G + (CCG)8 + C, so Metsu et al. 2014's CGG count (8 on hg19), Jadhav et al. 2024's GCC count, and the pack's CCG count all yield identical unit counts (0 shift; no conversion). No GeneReviews chapter exists for AFF3/FRA2A. Verdict is 'confirmed': normal [3, 38] combines Metsu et al. 2014's sequenced minimum of 3 copies (PMC3998887) with Jadhav et al. 2024's common polymorphic ceiling of <=38 copies across 8,794 controls (PMC11560504). Above 38, short-read ExpansionHunter shows enrichment at >=60-61 copies (underestimating true length of GC-rich expansions), unaffected parents carry 106, ~120 (PMC3998887), and 133 copies (35% methylated, PMC11560504), and 157 copies (75% methylated) is the shortest PacBio HiFi-resolved expansion in an affected proband (contracted from an unaffected father's 94%-methylated 424-copy allele; note the exact 157 boundary rests on one of two HiFi-sequenced trios in PMC11560504, alongside >250,000 short-read biobank genomes demonstrating incomplete penetrance)."
+  },
+  {
+    "locus": "FRDA_FXN",
+    "pack_counts": "all units of segment 'body' (GAA and interruptions; gene orientation GAA; hg19/hg38 ref = 6, t2t ref = 9); allele classes replace ['body'] with their own units (e.g. benign (GAAGGA)65)",
+    "current_bands": [
+      [
+        "normal",
+        5,
+        33
+      ],
+      [
+        "intermediate",
+        34,
+        55
+      ],
+      [
+        "pathogenic",
+        56,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        5,
+        33
+      ],
+      [
+        "premutation",
+        34,
+        43
+      ],
+      [
+        "reduced_penetrance",
+        44,
+        65
+      ],
+      [
+        "pathogenic",
+        66,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        5,
+        33
+      ],
+      [
+        "intermediate",
+        34,
+        43
+      ],
+      [
+        "reduced_penetrance",
+        44,
+        65
+      ],
+      [
+        "pathogenic",
+        66,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
+        "supports": "normal [5, 33]"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Intermediate (also considered mutable normal). 34-65 GAA repeats. Although the exact frequency of these alleles has not been formally determined, they likely account for fewer than 1% of FXN alleles.",
+        "supports": "intermediate [34, 43] lower bound 34 and 'intermediate' (= mutable normal) label rather than 'premutation'"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "* Mutable normal GAA repeat expansions are rare. Although the exact prevalence is unknown, mutable normal GAA repeat expansions are far less commonly identified in carriers than pathogenic GAA repeat expansions. Consequently, expansion of mutable normal alleles as a means of transmitting FRDA is very unusual.",
+        "supports": "intermediate [34, 43] label ('mutable normal', very rarely expanding)"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease (i.e., the exact demarcation between normal and full-penetrance alleles) has not been clearly determined (see Penetrance). Note that an affected individual with an allele with 56 GAA repeats reported by Tai et al [2015] makes the upper limit of the mutable normal reference range less definitive.",
+        "supports": "boundary at 43/44 and upper bound 65 of borderline tier [44, 65] (explaining STRchive's 56 cutoff from Tai et al. 2015)"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Because the GAA repeat size at the lower end of the pathogenic (full-penetrance) range has not been clearly defined, it is possible that reduced penetrance is associated with borderline alleles (44-65 repeats) and expanded alleles comprising fewer than 100 GAA repeats.",
+        "supports": "reduced_penetrance [44, 65]"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Individuals who are compound heterozygous for a borderline allele and a full-penetrance allele (range 66-1,300 repeats) may develop LOFA or VLOFA.",
+        "supports": "reduced_penetrance [44, 65] clinical expression (LOFA/VLOFA in compound heterozygotes) and full-penetrance lower bound 66"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats. Most reported expanded alleles contain between 600 and 1,200 GAA repeats [Campuzano et al 1996, Dürr et al 1996, Filla et al 1996, Epplen et al 1997].",
+        "supports": "pathogenic [66, null] (biallelic full-penetrance lower bound 66)"
+      },
+      {
+        "source": "NBK1281",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/",
+        "quote": "It is nevertheless clear that a sufficient length of tandem pure GAA repeats is required for pathogenicity, since an expanded allele with ~65 tandem repeats of the GAAGGA hexanucleotide (equivalent to ~130 GAA triplets) is non-pathogenic [Ohshima et al 1999, Santoro et al 2020].",
+        "supports": "counting convention note (pure GAA vs benign GAAGGA hexamer class handled by pack.allele_classes)"
+      }
+    ],
+    "notes": "Counting convention: GeneReviews NBK1281 counts GAA triplets in FXN intron 1; pack counts all units of segment 'body' (GAA on '+' strand, hg19/hg38 ref = 6, t2t ref = 9): no conversion for GAA triplets (non-pathogenic ~65x GAAGGA hexamer alleles noted in NBK1281 are overridden separately via pack.allele_classes). Verdict is 'partly': all numerical boundaries (5-33, 34-43, 44-65, >=66) are confirmed verbatim in dedicated GeneReviews chapter NBK1281 (note Corben et al. 2022 PMC9652828, cited in curation.md, is a clinical management guideline and states no numerical GAA repeat cutoffs in its text). However, under our schema where 'intermediate' = mutable normal (not disease-causing itself), NBK1281 explicitly classifies 34-65 as 'Intermediate (also considered mutable normal)' and subdivides 44-65 as 'Borderline' (where compound heterozygotes with a 66-1,300 allele may develop LOFA/VLOFA with possible reduced penetrance, including the 56-GAA case of Tai et al. 2015 that drove STRchive's 56 cutoff, while also noting interpretation <100 can be uncertain). Thus 34-43 (where NBK1281 notes alleles <37 are unlikely to cause disease and expansion of mutable normal alleles is very unusual, mentioning 'premutation' only once in passing) maps to 'intermediate' rather than 'premutation'."
+  }
+]

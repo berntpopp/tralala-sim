@@ -1,0 +1,352 @@
+[
+  {
+    "locus": "SCA6_CACNA1A",
+    "pack_counts": "Pure coding CAG repeat units in exon 47 segment 'body' (CTG in plus-strand reference orientation; hg19/hg38/t2t = 13 CAG). GeneReviews NBK1140 and primary SCA6 cohorts also count pure exon 47 CAG repeats: no conversion (offset = 0).",
+    "current_bands": [
+      ["normal", 4, 18],
+      ["intermediate", 19, 20],
+      ["pathogenic", 21, null]
+    ],
+    "proposed_bands": [
+      ["normal", 4, 18],
+      ["intermediate", 19, 19],
+      ["reduced_penetrance", 20, 20],
+      ["pathogenic", 21, null]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      ["normal", 4, 18],
+      ["uncertain", 19, 19],
+      ["reduced_penetrance", 20, 20],
+      ["pathogenic", 21, null]
+    ],
+    "evidence": [
+      {
+        "source": "PMID:9559993",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9559993&rettype=abstract&retmode=text",
+        "quote": "The CAG repeat was 21-33 in the disease-associated alleles (n=56), and 4-18 in normal alleles (n=1148). Expanded alleles were stable during transmission, and a significant inverse correlation for CAG repeat number with age at onset was noted.",
+        "supports": "normal [4, 18], pathogenic [21, null], and intergenerational repeat stability"
+      },
+      {
+        "source": "PMID:9879686",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9879686&rettype=abstract&retmode=text",
+        "quote": "We concluded that the normal range of CAG repeats in the CACNL1A4 gene is 18 or less, and that the disease range is 20 or more.",
+        "supports": "normal max 18 and disease onset starting at 20 CAG"
+      },
+      {
+        "source": "PMID:20301319",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301319&rettype=abstract&retmode=text",
+        "quote": "The diagnosis of SCA6 rests on the use of molecular genetic testing to detect an abnormal CAG trinucleotide repeat expansion in CACNA1A. Affected individuals have 20 to 33 CAG repeats.",
+        "supports": "reduced_penetrance/disease lower threshold at 20 CAG (GeneReviews NBK1140 summary)"
+      },
+      {
+        "source": "PMC13017427",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13017427/fullTextXML",
+        "quote": "Notably, one patient with SCA6 was found to be homozygous for a 20-repeat expansion in CACNA1A, a finding consistent with previous reports of pathogenicity at this repeat size.",
+        "supports": "reduced_penetrance [20, 20] (PMID:40898875)"
+      },
+      {
+        "source": "PMC11849522",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11849522/fullTextXML",
+        "quote": "Regression analysis of cases with ≥23 RUs showed that 96.20% of cases with ≥23 RUs, 90.67% of cases with 22 RUs, 91.15% of cases with 21 RUs, 61.54% of cases with 20 RUs, and 33.33% of cases with 19 RUs fell within the 95% prediction interval for AAO. However, no patients with ≤18 RUs were included.",
+        "supports": "normal max 18, reduced_penetrance [20, 20], uncertain [19, 19], and pathogenic [21, null] (PMID:39996131)"
+      },
+      {
+        "source": "PMC11849522",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11849522/fullTextXML",
+        "quote": "However, our findings suggest that ≥21 RUs are pathologic alleles, that 19–20 RUs are intermediate alleles, and that ≤18 RUs are normal alleles.",
+        "supports": "normal max 18 and pathogenic min 21 (PMID:39996131)"
+      },
+      {
+        "source": "PMID:11673601",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11673601&rettype=abstract&retmode=text",
+        "quote": "The authors studied an Italian family in which one patient carried a fully expanded SCA6 allele with 26-CAG repeats, whereas the other affected family member was homozygous for an intermediate-size allele of 19-CAG repeats. Three family members, heterozygous for the intermediate allele, were clinically unaffected.",
+        "supports": "uncertain [19, 19] rather than non-disease-causing mutable normal (dose-dependent homozygous phenotype at 19 CAG)"
+      },
+      {
+        "source": "PMC11849522",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11849522/fullTextXML",
+        "quote": "The difference in family history positivity rates between the ≤22 and ≥23 RU groups suggests possible intergenerational changes in the RU number, although intergenerational alterations of the RU number are not well documented in SCA6.",
+        "supports": "uncertain [19, 19] rather than mutable-normal intermediate (meiotic instability at 19 CAG is not well documented)"
+      },
+      {
+        "source": "PMC13534756",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13534756/fullTextXML",
+        "quote": "Generally, the normal CAG repeat sequence in CACNA1A ranges from 4 to 18 repeats, with 19–20 repeats considered to be an intermediate range of uncertain significance (Hatano et al., 2025).",
+        "supports": "normal [4, 18] and uncertain clinical significance at 19 CAG (PMID:42688563)"
+      }
+    ],
+    "notes": "GeneReviews NBK1140, primary cohorts, and pack.json all count pure exon 47 CAG repeats (no conversion). Normal [4, 18], reduced_penetrance [20, 20], and pathogenic [21, null] are supported by retrieved sources (PMID:9559993, PMID:9879686, PMID:20301319/NBK1140 summary, PMC11849522/PMID:39996131 N=2,768, PMC13017427/PMID:40898875, PMC13534756/PMID:42688563). However, labeling 19 CAG as 'intermediate' (= mutable normal, not disease-causing itself) is not verified in retrieved texts: EMQN 2010 (PMID:20179742) is paywalled without a PubMed abstract and NBK1140 full HTML on NCBI Bookshelf is gated by reCAPTCHA; in retrieved primary literature, germline mutability of 19 CAG is not well documented (PMID:9559993; PMC11849522) while homozygous 19/19 ataxia is reported (PMID:11673601; PMC11849522), making [19, 19] 'uncertain'."
+  },
+  {
+    "locus": "SCA8_ATXN8OS",
+    "pack_counts": "Combined 3' UTR (CTA)n + (CTG)n repeat units summed across segments ['cta', 'ctg'] (hg19/hg38 = 25 = (CTA)10(CTG)15; t2t = 18 = (CTA)9(CTG)9). Clinical PCR assays and retrieved studies (Perez 2021, Miyatake 2022, Sakamoto 2026) count combined CTA+CTG repeats: no conversion (offset = 0); pure-CTG callers (e.g. STRipy) omit the polymorphic 8-19 CTA prefix.",
+    "current_bands": [
+      ["normal", 15, 50],
+      ["intermediate", 51, 70],
+      ["pathogenic", 71, null]
+    ],
+    "proposed_bands": [
+      ["normal", 15, 50],
+      ["uncertain", 51, 70],
+      ["reduced_penetrance", 71, 1300],
+      ["uncertain", 1301, null]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      ["normal", 15, 50],
+      ["uncertain", 51, 70],
+      ["reduced_penetrance", 71, null]
+    ],
+    "evidence": [
+      {
+        "source": "PMC9606279",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606279/fullTextXML",
+        "quote": "Reduced penetrance occurs in SCA8, and a possible modifier of its penetrance is repeat interruption by CCG·CGG29. Normal alleles usually have 15–50 repeats consisting of CTA-CTG·TAG-CAG (preceding polymorphic CTA and subsequent pathogenic CTG) while pathogenic alleles have 71–1300 repeats30.",
+        "supports": "normal [15, 50], gap [51, 70] uncertain, and reduced_penetrance starting at 71 combined CTA+CTG repeats (PMID:36289212)"
+      },
+      {
+        "source": "PMC13389315",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13389315/fullTextXML",
+        "quote": "The normal CTA/CTG repeat length ranges from 15 to 50 repeats (rp), whereas expansions of 71–1300 repeats are considered pathogenic [3, 32].",
+        "supports": "normal [15, 50], gap [51, 70] uncertain, and expansion threshold at 71 combined CTA+CTG repeats (PMID:42483834)"
+      },
+      {
+        "source": "PMC9606279",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606279/fullTextXML",
+        "quote": "T-LRS called the rank #1 locus as ATXN8OS/ATXN8, although it was ambiguous for apparent pathogenicity because its expanded repeat unit number was intermediate (66 repeat units), with a relatively large portion of benign CTA repeat (19 repeat units) compared with previous data showing the number of CTA repeats to be 8–1527, and without CCG interruption.",
+        "supports": "uncertain [51, 70] rather than mutable-normal intermediate (66 combined repeats is clinically ambiguous)"
+      },
+      {
+        "source": "PMID:20301445",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301445&rettype=abstract&retmode=text",
+        "quote": "SCA8 is inherited in an autosomal dominant manner with reduced penetrance.",
+        "supports": "reduced_penetrance label rather than full pathogenic across ATXN8OS expansions (GeneReviews NBK1268 summary)"
+      },
+      {
+        "source": "PMID:20301445",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301445&rettype=abstract&retmode=text",
+        "quote": "Sibs who inherit a (CTG·CAG)n repeat expansion may or may not develop clinical manifestations of SCA8.",
+        "supports": "reduced_penetrance across ATXN8OS expansions (GeneReviews NBK1268 summary)"
+      },
+      {
+        "source": "PMC8573593",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8573593/fullTextXML",
+        "quote": "Spinocerebellar ataxia type 8 (SCA8), a dominantly inherited neurodegenerative disorder caused by a CTG•CAG expansion, is unusual because most individuals that carry the mutation do not develop ataxia.",
+        "supports": "reduced_penetrance label for expanded alleles (PMID:34632710)"
+      },
+      {
+        "source": "PMC8573593",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8573593/fullTextXML",
+        "quote": "(ii) no significant difference in repeat length between affected patients (median: 113 repeats) and asymptomatic expansion carriers (median: 98 repeats; P = 0.0672; Table 1); and (iii) a wide and overlapping range of repeat lengths in affected (54–1,455) and asymptomatic expansion carriers (52–1,000; Fig 1C; Table 1).",
+        "supports": "uncertain [51, 70] and open-ended reduced_penetrance [71, null] (affected SCA8 cases documented up to 1,455 combined repeats; PMID:34632710)"
+      },
+      {
+        "source": "PMC7008061",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7008061/fullTextXML",
+        "quote": "While normal alleles contain 15 to 50 repeats, expanded alleles contain 71-1,300 repeats or more (1, 4-6). The ATXN8OS CTG expansion appears to be toxic; however, not all subjects with the CTG expansion develop cerebellar ataxia.",
+        "supports": "normal [15, 50] and open-ended reduced_penetrance [71, null] ('71-1,300 repeats or more' with incomplete penetrance; PMID:31554751)"
+      },
+      {
+        "source": "PMC13560312",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13560312/fullTextXML",
+        "quote": "While SCA8 is inherited in an autosomal dominant fashion, it is common for the disease to present sporadically, due to its incomplete penetrance, and asymptomatic carriers harboring 70 to 1300 repeat expansions have been reported [5].",
+        "supports": "reduced_penetrance across >=71 repeats (PMID:42725084)"
+      }
+    ],
+    "notes": "Both pack.json (segments ['cta', 'ctg']) and clinical flanking-PCR literature count combined (CTA)n+(CTG)n repeats (no conversion). Retrieved sources confirm normal [15, 50], revising [51, 70] from 'intermediate' to 'uncertain' (clinically ambiguous overlap zone, not a benign mutable premutation), and revising >=71 from 'pathogenic' to 'reduced_penetrance' because no ATXN8OS length band is fully penetrant (penetrance is modified by CCG/CGG interruptions per Perez et al. 2021 PMC8573593/PMID:34632710). However, capping reduced_penetrance at 1300 and setting [1301, null] to 'uncertain' ('>1300 mostly non-pen.') is not supported by retrieved primary text: NBK1268 full HTML is reCAPTCHA-gated and EMQN 2010 (PMID:20179748) is paywalled; while secondary OA introductions mention 71-1300 (PMC9606279, PMC13389315, PMC11938676), PMC7008061 states '71-1,300 repeats or more' and the largest primary cohort (PMC8573593/PMID:34632710, 77 families) documents affected SCA8 patients up to 1,455 combined repeats (vs 52-1,000 in asymptomatic carriers). Note also a citation error in curation.md: PMID:36797998 is Zanovello et al. 2023 on SBMA_AR, whereas the SCA8 interruption study is PMID:34632710."
+  },
+  {
+    "locus": "SPD1_HOXD13",
+    "pack_counts": "Total exon 1 imperfect GCN polyalanine codons in segment 'body' (1 unit = 1 alanine residue in gene and plus-strand reference orientation; hg19/hg38/t2t WT = 15 Ala). Literature reports either total alanine residues (WT = 15) or extra alanines added to WT (+N Ala): total_Ala = 15 + N.",
+    "current_bands": [
+      ["normal", 15, 15],
+      ["uncertain", 16, 21],
+      ["pathogenic", 22, null]
+    ],
+    "proposed_bands": [
+      ["normal", 15, 17],
+      ["uncertain", 18, 21],
+      ["pathogenic", 22, null]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      ["normal", 15, 17],
+      ["uncertain", 18, 21],
+      ["pathogenic", 22, null]
+    ],
+    "evidence": [
+      {
+        "source": "PMC2222244",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222244/fullTextXML",
+        "quote": "Remarkably, in both Pakistani and Indian families we also observed two normal variants of triplet-repeat sequence (45 bp and 51 bp), resulting in 15 and 17 alanine residues, respectively, in PolAR of the HOXD13 protein (Figure 4A, E).",
+        "supports": "normal [15, 17] (15 WT and 17 = +2 Ala benign variant; PMID:18072967)"
+      },
+      {
+        "source": "PMC2222244",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222244/fullTextXML",
+        "quote": "However, this gain-of-function is confined to expansion with a threshold total length of 22 alanine residues in PolAR (i.e., expansion of ≥ 7 alanines). Therefore, it has been argued that the expansions of ≤ 6 alanine residues remain without clinical consequences [6].",
+        "supports": "uncertain [18, 21] (+3 to +6 Ala unobserved below threshold) and pathogenic [22, null] (>=22 Ala; PMID:18072967)"
+      },
+      {
+        "source": "PMID:9207113",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9207113&rettype=abstract&retmode=text",
+        "quote": "The condition has recently been shown to be caused by expansions of an imperfect trinucleotide repeat sequence encoding a 15-residue polyalanine tract in HOXD13. We have studied 16 new and 4 previously published SPD families, with between 7 and 14 extra residues in the tract, to analyze the molecular basis for the observed variation in phenotype.",
+        "supports": "WT = 15 Ala and pathogenic [22, null] (15 + 7 = 22 to 15 + 14 = 29 Ala across 20 SPD1 families)"
+      },
+      {
+        "source": "PMC11523653",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11523653/fullTextXML",
+        "quote": "The expansion of two alanines does not have pathological consequences [3], and, to our knowledge, PAE of less than seven alanines has not been reported in SPD patients.",
+        "supports": "normal max 17 (15 + 2 Ala), uncertain [18, 21], and pathogenic min 22 (15 + 7 Ala; PMID:39472920)"
+      },
+      {
+        "source": "PMID:17236141",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17236141&rettype=abstract&retmode=text",
+        "quote": "In the family with complex brachydactyly and syndactyly, we detected a deletion of 21 bp in the imperfect GCN (where N denotes A, C, G, or T) triplet-containing exon 1 of HOXD13, which results in a polyalanine contraction of seven residues.",
+        "supports": "context on <15 Ala contractions causing non-SPD brachydactyly-syndactyly at 8 Ala (15 - 7)"
+      }
+    ],
+    "notes": "Conversion: pack counts total GCN alanine codons (WT = 15), so +2 Ala = 17 and +7..+14 Ala = 22..29. Note that extending normal max from 15 to 17 relies on a single primary report of 7 carriers across 2 families (5 Pakistani, 2 Indian; Malik et al. 2007 PMC2222244/PMID:18072967, cited by Chen et al. 2024 PMC11523653/PMID:39472920), with 16 Ala (+1 Ala) interpolated within [15, 17]. Below 15 Ala (outside SPD1 expansion bands), Malik et al. 2007 notes -2 (13 Ala) and -4 (11 Ala) contractions were reported without obvious pathogenic effect, whereas Zhao et al. 2007 (PMID:17236141) reported a 21-bp -7 Ala contraction (8 Ala) in non-SPD brachydactyly-syndactyly syndrome and Zu et al. 2021 (PMID:33533119) reported p.56_60delAAAA (11 Ala) in a postaxial syndactyly family."
+  },
+  {
+    "locus": "XLID_SOX3",
+    "pack_counts": "Total exon 1 first-polyalanine-tract GCN codons in segment 'body' (1 unit = 1 alanine residue, AA 234-248 of NP_005625.1; GCN in gene orientation, NGC in minus-strand reference orientation; hg19/hg38/t2t WT = 15 Ala). Literature reports in-frame indels relative to WT (+N or -N Ala): total_Ala = 15 + N (expansions) or 15 - N (deletions).",
+    "current_bands": [
+      ["contraction_pathogenic", 8, 8],
+      ["uncertain", 9, 14],
+      ["normal", 15, 15],
+      ["uncertain", 16, 21],
+      ["pathogenic", 22, null]
+    ],
+    "proposed_bands": [
+      ["contraction_pathogenic", 9, 9],
+      ["uncertain", 10, 14],
+      ["normal", 15, 15],
+      ["uncertain", 16, 21],
+      ["pathogenic", 22, null]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      ["uncertain", 6, 14],
+      ["normal", 15, 15],
+      ["uncertain", 16, 21],
+      ["pathogenic", 22, null]
+    ],
+    "evidence": [
+      {
+        "source": "PMC13368379",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML",
+        "quote": "A distinct subset of SOX3 variants involves in-frame insertions or deletions within the 15-residue polyA tract located in the SOXp domain.",
+        "supports": "normal [15, 15] WT tract length (PMID:42029673)"
+      },
+      {
+        "source": "PMID:15800844",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15800844&rettype=abstract&retmode=text",
+        "quote": "Next, we identified a novel seven-alanine expansion within a polyalanine tract in SOX3 in a family with panhypopituitarism in three male siblings with an absent infundibulum, severe APH, and EPP. This mutation led to reduced transcriptional activity, with impaired nuclear localization of the mutant protein.",
+        "supports": "pathogenic [22, null] lower threshold at 15 + 7 = 22 Ala"
+      },
+      {
+        "source": "PMID:12428212",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12428212&rettype=abstract&retmode=text",
+        "quote": "We show here that the SOX3 gene is involved in a large family in which affected individuals have mental retardation and growth hormone deficiency. The mutation results in an in-frame duplication of 33 bp encoding for 11 alanines in a polyalanine tract of the SOX3 gene.",
+        "supports": "pathogenic [22, null] including 15 + 11 = 26 Ala"
+      },
+      {
+        "source": "PMID:21289259",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21289259&rettype=abstract&retmode=text",
+        "quote": "We report a novel 18-base pair deletion (p.A243_A248del6, del6PA) in a female patient with hypopituitarism resulting in a 2-fold increase in transcriptional activation in vitro, compared with wild-type SOX3. We also identified a previously reported seven-alanine expansion (p.A240_A241ins7, +7PA) in two male siblings with isolated GH deficiency and a distinct phenotype",
+        "supports": "pathogenic min 22 (15 + 7 = 22 Ala) and arithmetic of del6PA = 15 - 6 = 9 Ala (not 8 Ala)"
+      },
+      {
+        "source": "PMC13368379",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML",
+        "quote": "At least 5 instances of in-frame expansions (+7A, +11A) and 6 of in-frame deletions (−2A, −6A, −7A, −9A) have been reported (Fig. 1 and Table 1), with phenotypes ranging from IGHD to CPHD with brain and craniofacial anomalies (28, 32, 34, 38, 40, 41, 59-62).",
+        "supports": "uncertain [16, 21] (no +1A..+6A cases) and contraction span starting at 15 - 9 = 6 Ala (PMID:42029673)"
+      },
+      {
+        "source": "PMC13368379",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML",
+        "quote": "Importantly, not all polyA deletions segregate with the disease; for instance, the −2A variant did not segregate with ID and is considered likely benign (59). The −6A and −9A deletions reported by Alatzoglou et al (38) and Laumonnier et al (32), respectively, were also identified in the patients' unaffected father (38) and maternal grandfather (32).",
+        "supports": "uncertain [6, 14] rather than contraction_pathogenic at 9 Ala (−6A was inherited from an unaffected hemizygous father)"
+      },
+      {
+        "source": "PMC13368379",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13368379/fullTextXML",
+        "quote": "Most ClinVar submissions classify these in-frame deletions as likely benign; only 1 (−6A) has been reported as a VUS.",
+        "supports": "rejecting contraction_pathogenic [9, 9] and [8, 9] in favor of uncertain [6, 14] (PMID:42029673)"
+      }
+    ],
+    "notes": "Conversion: pack counts total first-tract GCN alanine codons (WT = 15), so +7A = 22, +11A = 26, -2A = 13, -6A = 9, -7A = 8, and -9A = 6. Expansion bands normal [15, 15], uncertain [16, 21], and pathogenic [22, null] are confirmed across multiple X-linked pedigrees (PMID:12428212, PMID:15800844, PMID:21289259, PMC13368379). However, neither proposed contraction_pathogenic [9, 9] nor the parenthetical alternative [8, 9] (nor current [8, 8]) is supported as pathogenic: although curation.md rightly noted that Alatzoglou et al. 2011 (PMID:21289259) reported an 18-bp del6PA = 9 Ala (not 8 Ala) in 1 heterozygous female, that -6A allele was also carried by her unaffected hemizygous father (incompatible with pack.json's X-linked recessive biallelic rule) and is classified as VUS in ClinVar, while -2A (13 Ala, PMID:17627381), -7A (8 Ala, co-occurring with a pathogenic KMT2D frameshift in Kabuki syndrome in PMID:24346842), and -9A (6 Ala, in an unaffected maternal grandfather in PMID:12428212) are non-segregating/likely benign (PMC13368379/PMID:42029673). Thus contractions [6, 14] are at most 'uncertain'."
+  },
+  {
+    "locus": "VACTERLX_ZIC3",
+    "pack_counts": "Total exon 1 N-terminal polyalanine GCN codons in segment 'body' (1 unit = 1 alanine residue, (GCC)8 GCT GCC in gene and plus-strand reference orientation; hg19/hg38/t2t WT = 10 Ala). Literature reports total alanine/GCC codons (WT = 10) or extra alanines (+1Ala = 11, +2Ala = 12, +3Ala = 13): total_Ala = 10 + N.",
+    "current_bands": [
+      ["normal", 10, 10],
+      ["intermediate", 11, 11],
+      ["pathogenic", 12, null]
+    ],
+    "proposed_bands": [
+      ["normal", 10, 10],
+      ["uncertain", 11, 11],
+      ["pathogenic", 12, null]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      ["normal", 10, 10],
+      ["uncertain", 11, null]
+    ],
+    "evidence": [
+      {
+        "source": "PMID:32639022",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32639022&rettype=abstract&retmode=text",
+        "quote": "We describe here a large family with eight male members affected by a mild form of the spectrum, mostly auricular defects, harboring a hemizygous ZIC3 variant detected by familial exome sequencing: c.159_161dup p.(Ala55dup), resulting in an expansion of the normal 10 consecutive alanine residues to 11 alanines.",
+        "supports": "normal [10, 10] and uncertain (non-VACTERL OAVS single-family) status of 11 Ala"
+      },
+      {
+        "source": "PMID:20452998",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20452998&rettype=abstract&retmode=text",
+        "quote": "In a patient with the VACTERL association a 6-nucleotide insertion was found in the GCC repeat of the ZIC3 gene, which is predicted to expand the amino-terminal polyalanine repeat from 10 to 12 polyalanines.",
+        "supports": "normal [10, 10] and single sporadic VACTERL case report at 12 Ala"
+      },
+      {
+        "source": "PMID:32639022",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32639022&rettype=abstract&retmode=text",
+        "quote": "Furthermore, by screening of a cohort of 274 OAVS patients, we found 1 male patient carrying an expansion of 10 to 12 alanines, a variant previously reported in patient presenting with VACTERL.",
+        "supports": "only 1 additional affected male (with OAVS, not VACTERL) reported at 12 Ala"
+      },
+      {
+        "source": "PMID:24123890",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24123890&rettype=abstract&retmode=text",
+        "quote": "Aberrant cytoplasmic localization and decreased luciferase transactivation were observed for all zinc-finger variants, but not for downstream or in-frame upstream variants, including both analyzed polyalanine expansions.",
+        "supports": "uncertain [11, null] rather than pathogenic [12, null] (no functional defect in vitro for ZIC3 polyalanine expansions)"
+      },
+      {
+        "source": "PMC12202017",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML",
+        "quote": "We found 1 male proband and 1 female carrier with +1Ala who did not exhibit any reported OAVS-related phenotype themselves or in their family members. In addition, 1 male proband, 1 unrelated male healthy control, and 1 female carrier were identified as having +2Ala in ZIC3. Furthermore, another female carrier had even +3Ala.",
+        "supports": "uncertain [11, null] (+1Ala = 11, +2Ala = 12 in Sanger-verified unaffected hemizygous males and +3Ala = 13 in unaffected female; PMID:40585427)"
+      },
+      {
+        "source": "PMC12202017",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML",
+        "quote": "No clinical features of heterotaxy or congenital defects were reported in the patients themselves or in their family members. These findings are consistent with the functional study, which indicated that both variants were of uncertain significance, because the mutated ZIC3 exhibited normal cytoplasmic localization and normal reporter gene transactivation.",
+        "supports": "uncertain [11, null] (11 and 12 Ala explicitly assessed as variants of uncertain significance; PMID:40585427)"
+      },
+      {
+        "source": "PMC13538368",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML",
+        "quote": "Notably, six individuals carried dominant alleles for pediatric-onset RE disorders without symptoms, raising questions about the reported pathogenicity and penetrance of these expanded alleles. This includes the X-linked ZIC3 expansion26—previously implicated in a reportedly male-lethal disorder—identified in three apparently unaffected individuals (two females and one male).",
+        "supports": "uncertain [11, null] rather than established pathogenic [12, null] (full expansion in unaffected hemizygous male donor; PMID:42686677)"
+      },
+      {
+        "source": "PMC11938676",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11938676/fullTextXML",
+        "quote": "Disease loci with < 2 independent observations (DMD, ZIC3, TNR6CA, YEATS2, TBX1, NAXE, and RAI1 as of November 25, 2024) were removed from Figs. 1B and 3, given a lack of literature consensus to support establishing a reference for these loci.",
+        "supports": "uncertain [11, null] due to <2 independent VACTERL-X observations and lack of consensus (PMID:40140942)"
+      }
+    ],
+    "notes": "Conversion: pack counts total N-terminal GCN alanine codons (WT = 10), so +1Ala = 11, +2Ala = 12, and +3Ala = 13. Normal [10, 10] and revising 11 from 'intermediate' (= mutable normal) to 'uncertain' are confirmed: 11 Ala is a stable coding duplication reported in only 1 mild OAVS family (8 males, PMID:32639022) and observed without OAVS in Sanger-verified carriers (PMC12202017/PMID:40585427). However, retaining [12, null] as 'pathogenic' (or established 'reduced_penetrance' for VACTERL-X) relies on only 1 sporadic de novo VACTERL newborn (PMID:20452998) and 1 OAVS male (PMID:32639022), whereas ZIC3 polyalanine expansions show normal localization and transactivation in vitro (PMID:24123890), occur in Sanger- and LRS-verified unaffected hemizygous adult males at 12 Ala and an unaffected female at 13 Ala without heterotaxy/VACTERL (PMC12202017/PMID:40585427; PMC13538368/PMID:42686677), and are explicitly classified as having uncertain significance / questionable disease relationship (PMC12202017, PMC13538368, PMC11938676). Conservatively, >=11 Ala is 'uncertain' ([11, null])."
+  }
+]

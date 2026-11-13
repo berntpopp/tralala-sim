@@ -1,0 +1,685 @@
+[
+  {
+    "locus": "NIID_NOTCH2NLC",
+    "pack_counts": "all units of segment 'body' (GGC and GGA interruptions; gene = reference orientation GGC); hg38 ref = 13 ((GGC)9 GGA GGA (GGC)2), t2t ref = 14 ((GGC)10 GGA GGA (GGC)2)",
+    "current_bands": [
+      [
+        "normal",
+        7,
+        37
+      ],
+      [
+        "intermediate",
+        38,
+        65
+      ],
+      [
+        "pathogenic",
+        66,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        4,
+        40
+      ],
+      [
+        "uncertain",
+        41,
+        59
+      ],
+      [
+        "reduced_penetrance",
+        60,
+        65
+      ],
+      [
+        "pathogenic",
+        66,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        4,
+        40
+      ],
+      [
+        "uncertain",
+        41,
+        59
+      ],
+      [
+        "reduced_penetrance",
+        60,
+        65
+      ],
+      [
+        "pathogenic",
+        66,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC6612530",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML",
+        "quote": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family",
+        "supports": "counting convention (literature and pack both count total GGC+GGA triplet units; hg38 = 13)"
+      },
+      {
+        "source": "PMC10997217",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML",
+        "quote": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4–41 in China.",
+        "supports": "normal lower bound 4"
+      },
+      {
+        "source": "PMC6612530",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML",
+        "quote": "In the NIID-affected families reported in our study, a wide range (66–517) of repeat numbers were observed in affected individuals, while control subjects have fewer than 40 repeats.",
+        "supports": "normal upper bound 40 and classic NIID pathogenic lower bound 66"
+      },
+      {
+        "source": "PMC8293674",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML",
+        "quote": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): ≥ 60 repeats as pathogenic expansion, ≤ 40 as normal repeat numbers, and 41–59 as intermediate repeat numbers.",
+        "supports": "normal [4, 40] upper bound 40, uncertain [41, 59] boundaries, and ≥60 disease-associated threshold"
+      },
+      {
+        "source": "PMC12623824",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML",
+        "quote": "Intermediate NOTCH2NLC GGC repeat size is defined as 41–59 repeats according to previous studies",
+        "supports": "uncertain [41, 59] exact boundaries"
+      },
+      {
+        "source": "PMC11235938",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML",
+        "quote": "The role of intermediate‐length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain",
+        "supports": "label uncertain (rather than mutable-normal intermediate) for [41, 59]"
+      },
+      {
+        "source": "PMC10997217",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML",
+        "quote": "it was found that GGC repeat expansions within NOTCH2NLC were present in 5.6% (11/197 pedigrees) of familial cases of ET. The expanded GGC repeat sizes varied from 60 to 250 repeats.",
+        "supports": "reduced_penetrance lower bound 60 (ETM6 onset threshold below classic NIID 66)"
+      },
+      {
+        "source": "PMC11110025",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML",
+        "quote": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6–60, with a median of 20 repeats.",
+        "supports": "reduced_penetrance [60, 65] (incomplete penetrance / population overlap up to 60–64 below classic NIID floor 66)"
+      },
+      {
+        "source": "PMC8590777",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML",
+        "quote": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41–300 repeats).",
+        "supports": "epigenetic silencing / asymptomatic hypermethylated carriers above ~300 repeats despite open-ended pathogenic [66, null]"
+      }
+    ],
+    "notes": "No counting conversion: both primary literature (GC-PCR/LRS) and the pack count total triplet units (GGC plus GGA/AGC interruptions; hg38 reference (GGC)9(GGA)2(GGC)2 = 13 units). Normal [4, 40] combines the multi-cohort normal floor of 4 (Tian 2019 observed 5–38 in 211 controls; Lee 2024 observed 6–60 in Korea Biobank) with the standard ≤40 normal cutoff. Literature 'intermediate' 41–59 alleles map to 'uncertain' under tralala's vocabulary because case-control studies (Liu 2024, Chiang 2025) found no statistically significant PD enrichment and negative skin biopsy at 52 repeats, and meiotic mutability to full NIID expansion is not established for 41–59. Reduced penetrance [60, 65] captures the ETM6/neuropathy threshold (≥60; Sun 2020 / Wang 2021) below the classic NIID pathogenic floor of 66 (Tian 2019: 66–517), consistent with population-scale Korean biobank data showing non-outlier alleles up to 60 and an outlier threshold >64 (63.48; Lee 2024). Ultra-long alleles (>300, e.g. medians 390–650 in Fukuda 2021) frequently undergo CpG hypermethylation and transcriptional silencing in asymptomatic fathers with contraction/demethylation on paternal transmission, whereas unmethylated expansions up to 517 cause NIID/OPDM3."
+  },
+  {
+    "locus": "OPDM1_LRP12",
+    "pack_counts": "all units of segment 'body' (pure CCG run in + reference orientation, CGG in - gene orientation, excluding upstream GACGCCGACG flanking bases on hg19/hg38); hg19/hg38 ref = 9 ((CCG)9), t2t ref = 10 ((CCG)10)",
+    "current_bands": [
+      [
+        "normal",
+        2,
+        45
+      ],
+      [
+        "uncertain",
+        46,
+        49
+      ],
+      [
+        "intermediate",
+        50,
+        84
+      ],
+      [
+        "pathogenic",
+        85,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        2,
+        45
+      ],
+      [
+        "uncertain",
+        46,
+        49
+      ],
+      [
+        "reduced_penetrance",
+        50,
+        84
+      ],
+      [
+        "pathogenic",
+        85,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        2,
+        41
+      ],
+      [
+        "uncertain",
+        42,
+        49
+      ],
+      [
+        "reduced_penetrance",
+        50,
+        84
+      ],
+      [
+        "pathogenic",
+        85,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC13349461",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13349461/fullTextXML",
+        "quote": "Heterozygote pathogenic CGG repeat expansion (9/203 repeats) in LRP12 was detected.",
+        "supports": "counting convention (TRGT on GRCh38 calls reference non-expanded body as 9 repeats, matching pack hg38 = 9)"
+      },
+      {
+        "source": "PMC13023157",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13023157/fullTextXML",
+        "quote": "In LRP12 , non-expanded alleles in affected individuals harbored alternative flanking sequences at both sides of repeats, regardless of haplotype, whereas expanded alleles lacked these sequences",
+        "supports": "counting conversion (non-expanded fragment assays include +4 flanking triplet units absent from expanded alleles; expanded allele counts require 0 conversion)"
+      },
+      {
+        "source": "PMC11877035",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11877035/fullTextXML",
+        "quote": "In contrast, among 208 control samples, the range of CGG repeats numbers in LRP12 varied from 2 to 28",
+        "supports": "normal lower bound 2"
+      },
+      {
+        "source": "PMC13609829",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13609829/fullTextXML",
+        "quote": "Colored bars show the reported LRP12 CGG repeat-size ranges for controls (9–41), 10 patients with CMT disease/HMN (IPN; 50–152), 14 those with ALS/PMA (61–100), 13 and those with OPDM (93–630).",
+        "supports": "normal upper bound 41 on the pure CGG body scale (Ishiura 2019 control range 13–45 converted by -4 flanking units to 9–41) and uncertain lower bound 42"
+      },
+      {
+        "source": "PMC13078011",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13078011/fullTextXML",
+        "quote": "In the case of LRP12 , the CGG repeat within the 5’UTR expands from a normal repeat range of 13–45 to a range of 85–289 repeats with most patients having a repeat size between 125 and 150",
+        "supports": "origin of unadjusted 45 in proposed normal [2, 45] (13–45 includes +4 flanking units on unexpanded alleles; 45 - 4 = 41 in pack convention)"
+      },
+      {
+        "source": "PMC11877035",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11877035/fullTextXML",
+        "quote": "All reports consistently show that the count of CGG repeats within the LRP12 gene among control individuals does not exceed 50.",
+        "supports": "uncertain upper bound 49 (control alleles remain below 50)"
+      },
+      {
+        "source": "PMC11877035",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11877035/fullTextXML",
+        "quote": "The average CGG repeat number observed was 76.41±17.97 (range: 50–152 repeats), predominantly below 100 repeats (41/44 cases).",
+        "supports": "reduced_penetrance lower bound 50 (shortest disease-associated CMT/HMN expansion)"
+      },
+      {
+        "source": "PMC13609829",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13609829/fullTextXML",
+        "quote": "Expanded alleles ranged from 58 to 92 repeat units.",
+        "supports": "disease association within [50, 84] (adult-onset non-5q SMA)"
+      },
+      {
+        "source": "PMID:37339631",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37339631&rettype=abstract&retmode=text",
+        "quote": "These ALS individuals (LRP12-ALS) have 61-100 repeats, which contrasts with most OPDM individuals with repeat expansion in LRP12 (LRP12-OPDM), who have 100-200 repeats.",
+        "supports": "neurogenic disease phenotype (ALS) in [50, 84] vs classic OPDM1 at longer repeat lengths"
+      },
+      {
+        "source": "PMC13349461",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13349461/fullTextXML",
+        "quote": "These findings may be explained by the dynamic expansion during meiosis ( 1 ) and incomplete penetrance associated with intermediate repeats ( 8 ).",
+        "supports": "label reduced_penetrance (rather than mutable-normal intermediate) for [50, 84]"
+      },
+      {
+        "source": "PMC13609829",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13609829/fullTextXML",
+        "quote": "Expansions were rare in ALS cases (2/496, 0.40%) and controls (2/1,000, 0.20%).",
+        "supports": "incomplete penetrance of LRP12 expansions (0.20% carrier rate in controls)"
+      },
+      {
+        "source": "PMID:34047774",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34047774&rettype=abstract&retmode=text",
+        "quote": "Sixty-five Japanese patients with OPDM (40 men [62%]; mean [SD] age at onset, 41.0 [10.1] years) from 59 families with CGG repeat expansions in LRP12 were identified. This represents the most common OPDM subtype among all patients in Japan with genetically diagnosed OPDM. The expansions ranged from 85 to 289 repeats.",
+        "supports": "reduced_penetrance upper bound 84 and classic OPDM1 pathogenic lower bound 85"
+      }
+    ],
+    "notes": "Counting conversion: pack counts pure CCG/CGG triplets in body (hg19/hg38 chr8:104588972-104588999 = 9 units), excluding ~4 upstream interrupted flanking triplet units (GACGCCGACG) present on unexpanded hg19/hg38 alleles. Ishiura 2019 fragment sizing included those 4 flanking units (13–45 in 998/1,000 controls); when Naruse, Mitsui, Ishiura et al. 2026 (PMC13609829) plot that same cohort on the pure CGG scale (where TRGT calls hg38 = 9), it converts by -4 units to 9–41, making the converted normal band [2, 41] (combining Hobara 2025 controls 2–28 with 9–41) and uncertain [42, 49] (<50 control ceiling), rather than unadjusted [2, 45] / [46, 49]. By contrast, Eura 2026 (PMC13023157) showed that expanded LRP12 alleles in OPDM and ALS lack those flanking sequences, so expanded-allele cutoffs need 0 conversion. Revising [50, 84] from intermediate to reduced_penetrance and keeping pathogenic [85, null] are fully supported: 50–100+ pure CGG expansions cause CMT/HMN (50–152), non-5q SMA (58–92), and ALS/PMA (61–100) with documented incomplete penetrance (2/1,000 controls and asymptomatic obligate carriers), whereas ≥85 marks classic myopathic OPDM1 (85–289 in Kumutpongpanich 2021; ultra-long >300 alleles show CpG hypermethylation in Eura 2026)."
+  },
+  {
+    "locus": "OPDM4_RILPL1",
+    "pack_counts": "all units of segment 'body' (GGC in + reference orientation, GCC in - gene orientation); hg19/hg38/t2t ref = 10 ((GGC)10, exact 30-bp interval)",
+    "current_bands": [
+      [
+        "normal",
+        6,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        119
+      ],
+      [
+        "pathogenic",
+        120,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        4,
+        20
+      ],
+      [
+        "uncertain",
+        21,
+        119
+      ],
+      [
+        "pathogenic",
+        120,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        6,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        119
+      ],
+      [
+        "pathogenic",
+        120,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC10590002",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10590002/fullTextXML",
+        "quote": "Besides, we performed PR-PCR and AL-PCR in 1,000 unaffected Chinese control subjects and showed 6 ~ 16 repeat units of CGG repeat in RILPL1 (Supplementary Fig. 3 B).",
+        "supports": "normal [6, 16] and uncertain lower bound 17 (4–20 not verifiable in retrieved primary text)"
+      },
+      {
+        "source": "PMC10590002",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10590002/fullTextXML",
+        "quote": "We then determined the CGG repeat size using fluorescence amplicon length PCR (AL-PCR) analyses and found that all the affected individuals carried expanded CGG repeats, with the numbers of CGG repeat units ranging from 120 to 177 while 9 copies in all healthy family numbers (Table 1 , Fig. 3 B).",
+        "supports": "uncertain upper bound 119 and pathogenic [120, null] lower bound 120 (plus CGG=9 vs GGC=10 frame note)"
+      },
+      {
+        "source": "PMC11903759",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11903759/fullTextXML",
+        "quote": "Fluorescence amplicon length analysis PCR (AL-PCR) technology detected 126 CGG repeats in RILPL1 .",
+        "supports": "pathogenic alleles below 139 (126 CGG repeats in an independent OPDM4 patient)"
+      },
+      {
+        "source": "PMID:35148830",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35148830&rettype=abstract&retmode=text",
+        "quote": "Here, through a combination of long-read whole-genome sequencing (LRS), repeat-primed polymerase chain reaction (RP-PCR), and fluorescence amplicon length analysis PCR (AL-PCR), we found that a CGG repeat expansion in the 5' UTR of RILPL1 is associated with familial and simplex OPDM type 4 (OPDM4). The number of repeats ranged from 139 to 197.",
+        "supports": "classic OPDM4 pathogenic range 139–197 in discovery cohort"
+      },
+      {
+        "source": "PMC13470197",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13470197/fullTextXML",
+        "quote": "Their mother (L244), who was of Papua New Guinean and Ni-Vanuatu ancestry, did not have myopathy or any other neurologic features but was found to harbour a (GGC) 98 expansion in RILPL1 , falling short of the previously reported pathogenic size range of 130–197 35 .",
+        "supports": "non-pathogenicity / meiotic mutability within uncertain [17, 119] (unaffected mother with (GGC)98 transmitted (GGC)131 and (GGC)191 to affected sons)"
+      },
+      {
+        "source": "PMID:35700120",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35700120&rettype=abstract&retmode=text",
+        "quote": "Targeted methylation sequencing revealed hypermethylation at the RILPL1 locus in unaffected individuals with ultralong expansion.",
+        "supports": "epigenetic silencing modifier in unaffected carriers of ultralong expansions"
+      }
+    ],
+    "notes": "Counting convention: pack tiles the exact 30-bp interval (GGC)10 = 10 GGC units on hg19/hg38/t2t; counting the inner CGG rotation (G(CGG)9GC, as in Yang 2023 AL-PCR and Bertini 2026 ExpansionHunter where modal reference = 9) differs by up to -1 unit, whereas Yeow 2026 LRS counts (GGC)n directly (0 conversion) and AL-PCR expansion sizing has ~±1–2 repeat resolution. Pathogenic [120, null] is confirmed by Yang 2023 (PMC10590002: 120–177 in 21 affected pedigree members), Wang 2025 (PMC11903759: 126), Yeow 2026 (PMC13470197: (GGC)131 and (GGC)191), and Yu 2022 (PMID:35148830: 139–197). However, widening normal from [6, 16] to [4, 20] could not be verified from primary text because Yu 2022 (PMID:35148830) and Zeng 2022 (PMID:35700120) full texts are paywalled (their abstracts omit control ranges, and secondary STRipy 4–20 does not suffice); the largest retrieved AL-PCR control cohort (Yang 2023, n=1,000) supports normal [6, 16] (with 100KGP 99th percentile 10–12 in Bertini 2026 PMC13217079). Within uncertain [17, 119], Yeow 2026 documented an unaffected mother with (GGC)98 that expanded to (GGC)131 and (GGC)191 in her two OPDM4 sons (n=1 premutation/mutable observation), and Zeng 2022 reported hypermethylated ultralong expansions in unaffected carriers."
+  },
+  {
+    "locus": "OPDM_FAM193B",
+    "pack_counts": "pure CGC units of segment 'body' (gene orientation GCG); hg19/hg38 ref = 14 ((CGC)14), t2t ref = 14 pure units in (CGC)2 GC (CGC)12",
+    "current_bands": [
+      [
+        "normal",
+        0,
+        50
+      ],
+      [
+        "uncertain",
+        51,
+        157
+      ],
+      [
+        "intermediate",
+        158,
+        158
+      ],
+      [
+        "uncertain",
+        159,
+        193
+      ],
+      [
+        "pathogenic",
+        194,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        1,
+        50
+      ],
+      [
+        "uncertain",
+        51,
+        193
+      ],
+      [
+        "pathogenic",
+        194,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        0,
+        49
+      ],
+      [
+        "uncertain",
+        50,
+        193
+      ],
+      [
+        "pathogenic",
+        194,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC11760257",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML",
+        "quote": "ONT sequencing revealed pure CGG repeats of 198 and 194 copies in the two affected siblings with a shorter tract of 158 pure CGG repeats in the unaffected mother.",
+        "supports": "counting convention (pure CGG/CGC repeat units; 0 conversion vs pack pure CGC units) and provisional pathogenic [194, null] lower bound 194"
+      },
+      {
+        "source": "PMC11760257",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML",
+        "quote": "We found one allele in our cohort with ~154 repeats, though it contained motif impurities which may have been sequencing artifacts. All other control chromosomes carried fewer than 50 repeats.",
+        "supports": "normal [0, 49] upper bound 49 ('fewer than 50 repeats', i.e. <50 rather than proposed ≤50; non-negative floor 0 retained as no positive minimum is stated in text) and uncertain [50, 193] lower bound 50"
+      },
+      {
+        "source": "PMC12047269",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047269/fullTextXML",
+        "quote": "We observed similar tandem repeat numbers (RN A = 198, RN B = 194) for the two siblings and a smaller yet still expanded number in their unaffected parent (RN = 158), which could be consistent with a premutation allele that was expanded beyond a pathogenic threshold in both siblings ( Fig. 5 D).",
+        "supports": "collapsing current single-point intermediate [158, 158] into uncertain [50, 193] and provisional pathogenic [194, null] lower bound 194"
+      },
+      {
+        "source": "PMC11760257",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML",
+        "quote": "Ultimately, only additional OPDM patients carrying a FAM193B expansion will provide the needed confirmation.",
+        "supports": "provisional/unconfirmed single-family status supporting uncertain [50, 193] rather than established intermediate/premutation [158, 158]"
+      },
+      {
+        "source": "PMC10832122",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10832122/fullTextXML",
+        "quote": "The heterozygous expansion was confirmed in the affected siblings using Oxford Nanopore long-read sequencing, but we are lacking confirmation in additional families.",
+        "supports": "single-family candidate status of OPDM_FAM193B"
+      },
+      {
+        "source": "PMC13278280",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13278280/fullTextXML",
+        "quote": "In contrast, the substantially larger 675-copy CGG repeat identified here in an unaffected GREGoR participant was associated with strong transcriptional silencing, including a hypermethylation outlier, reduced chromatin accessibility by ATAC-seq, and underexpression by RNA-seq.",
+        "supports": "epigenetic silencing / non-penetrance of hypermethylated ultralong expansions (675 copies) within open-ended [194, null]"
+      }
+    ],
+    "notes": "Counting convention: pack counts pure CGC units of segment 'body' (reference + strand; gene - strand GCG/CGG; hg19/hg38 ref = 14); Danzi et al. 2025 (PMC11760257, bioRxiv preprint, PMID:39868092) and Jensen et al. 2025 (PMC12047269, Genome Res, PMID:40113264) measure pure CGG/CCG repeat copies at the same interval, so conversion offset = 0. Verdict 'partly': (1) Collapsing the current pack's single-integer intermediate [158, 158] island (derived from one unaffected mother in a single unconfirmed candidate family) into uncertain and retaining the provisional pathogenic floor at 194 (from 194 and 198 pure CGG repeats in the two affected siblings) are supported. (2) However, proposed normal [1, 50] / uncertain [51, 193] is off by 1 at the upper bound and unquoted at the lower bound: Danzi et al. 2025 states 'All other control chromosomes carried fewer than 50 repeats' (<50, i.e. ≤49, with one impure ~154 control allele) and states no numeric minimum in prose (their Fig. 4e-f histograms are not tabulated in text; gnomAD v3.1 STR bins ≥5 alleles span 7-50), so verified_bands retains floor 0 from current_bands and sets normal [0, 49], uncertain [50, 193], pathogenic [194, null]. Caveats: (a) SINGLE-FAMILY CANDIDATE LOCUS — all OPDM disease evidence rests on one UDN pedigree (2 affected siblings at 194 and 198, unaffected mother at 158; Fazal 2024 PMC10832122, Jensen 2025 PMC12047269, Danzi 2025 PMC11760257; PanelApp AU Red / STRchive Provisional); (b) Jensen et al. 2026 (PMC13278280, bioRxiv preprint, PMID:42326780) identified an unaffected individual with a hypermethylated, transcriptionally silenced 675-copy expansion, indicating potential upper-end methylation rescue similar to other 5' UTR CGG OPDM loci."
+  },
+  {
+    "locus": "OPMD_PABPN1",
+    "pack_counts": "Ala codons of segment 'body': one unit is one alanine codon (GCN in gene and reference orientation); hg19/hg38/t2t ref = 10 ((GCG)6 (GCA)3 GCG)",
+    "current_bands": [
+      [
+        "normal",
+        10,
+        10
+      ],
+      [
+        "pathogenic",
+        11,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        9,
+        10
+      ],
+      [
+        "reduced_penetrance",
+        11,
+        11
+      ],
+      [
+        "pathogenic",
+        12,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        10,
+        10
+      ],
+      [
+        "reduced_penetrance",
+        11,
+        11
+      ],
+      [
+        "pathogenic",
+        12,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1126",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/",
+        "quote": "Normal alleles have ten GCN repeats: GCN[10]. Expanded alleles have 11 to 18 GCN repeats: GCN[11_18].",
+        "supports": "counting convention (GeneReviews counts total GCN Ala codons, 0 conversion vs pack) and normal [10, 10] (no GCN[9] normal allele supported)"
+      },
+      {
+        "source": "NBK1126",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/",
+        "quote": "Repeat expansions were first described as pure (GCG) expansions of a (GCG)6 stretch coding for six alanines in the first exon [Brais et al 1998]. The normal GCN[10] allele was referred to as (GCN)6. The pathogenic GCN[11_18] alleles were referred to as (GCN)7-14.",
+        "supports": "conversion (+4 fixed (GCA)3GCG Ala codons added to Brais 1998 pure GCG count to obtain pack GCN Ala count)"
+      },
+      {
+        "source": "NBK1126",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/",
+        "quote": "The frequency of GCN[11] alleles is 1% to 2% of North American, European, and Japanese populations.",
+        "supports": "reduced_penetrance [11, 11] (1%-2% general population frequency precludes full monoallelic pathogenicity)"
+      },
+      {
+        "source": "NBK1126",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK1126/",
+        "quote": "Biallelic GCN trinucleotide repeat expansions that are either compound heterozygous (GCN[11] with a second expanded allele) or homozygous (GCN[11]+[11], GCN[12]+[12], or GCN[13]+[13]) (~10% of affected individuals) Note: Penetrance of an expanded allele depends on both size and zygosity.",
+        "supports": "reduced_penetrance [11, 11] (size- and zygosity-dependent penetrance; biallelic AR 11/11 or compound het modifier)"
+      },
+      {
+        "source": "PMID:9462747",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9462747&rettype=abstract&retmode=text",
+        "quote": "A (GCG)6 repeat encoding a polyalanine tract located at the N terminus of the protein was expanded to (GCG)8-13 in the 144 OPMD families screened. More severe phenotypes were observed in compound heterozygotes for the (GCG)9 mutation and a (GCG)7 allele that is found in 2% of the population, whereas homozygosity for the (GCG)7 allele leads to autosomal recessive OPMD.",
+        "supports": "normal [10, 10] ((GCG)6 + 4 = 10), reduced_penetrance [11, 11] ((GCG)7 + 4 = 11 recessive/modifier at 2% frequency), and pathogenic [12, null] ((GCG)8-13 + 4 = 12-17 autosomal dominant)"
+      },
+      {
+        "source": "PMC5272966",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5272966/fullTextXML",
+        "quote": "These patients confirmed that the (GCN)11 allele, formerly considered as a recessive allele, had in fact a dominant expression with a low penetrance.",
+        "supports": "reduced_penetrance [11, 11] exact label in heterozygous state"
+      },
+      {
+        "source": "PMC5271460",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5271460/fullTextXML",
+        "quote": "The genetic cause is a short expansion of a (GCN)10 repeat encoding for polyalanine in the poly(A) binding protein nuclear 1 (PABPN1) gene to (GCN)12–17 repeats. The (GCN)11/Ala11 allele has so far been described to be either a polymorphism or a recessive allele with no effect on the phenotype in the heterozygous state.",
+        "supports": "normal [10, 10], reduced_penetrance [11, 11], and classic AD pathogenic [12, null] lower bound 12"
+      }
+    ],
+    "notes": "Counting convention: pack counts total alanine-encoding GCN codons across exon 1 segment 'body' (hg19/hg38/t2t ref = (GCG)6(GCA)3GCG = 10 Ala codons). GeneReviews NBK1126, ENMC consensus nomenclature (Raz et al. 2013 cited in NBK1126), and Richard et al. 2015/2017 (PMC5271460, PMC5272966) use the identical GCN[n]/Alan count (0 conversion). Brais et al. 1998 (PMID:9462747) and STRipy count only the 5' pure (GCG)n stretch, excluding the 4-codon (GCA)3GCG suffix, requiring a +4 conversion (pure GCG 6 -> GCN 10; pure GCG 7 -> GCN 11; pure GCG 8-13 -> GCN 12-17). Verdict 'partly': (1) Separating GCN[11] into reduced_penetrance [11, 11] and starting classic AD pathogenic at [12, null] (reported up to GCN[18]) is strongly supported: GCN[11] has a 1%-2% carrier frequency in North American, European, and Japanese populations (NBK1126, PMID:9462747), causes autosomal recessive OPMD in homozygosity (11/11) or acts as a compound-heterozygous modifier (11/12-17), and shows low/partial penetrance with late mild onset (~72 yr) in rare 10/11 heterozygotes (6/354 French OPMD index cases in Richard et al. 2017 PMC5272966), whereas GCN[12-18] causes classic monoallelic AD OPMD. (2) However, widening normal from [10, 10] to [9, 10] is NOT supported by any retrieved source (neither NBK1126, Brais 1998 PMID:9462747, nor Richard 2017 PMC5272966 mentions a benign GCN[9]/(GCG)5 allele; NBK1126 and ENMC explicitly define normal as GCN[10]), so verified_bands retains normal [10, 10]."
+  },
+  {
+    "locus": "OPML1_NUTM2B-AS1",
+    "pack_counts": "pure GGC units of segment 'body' (gene orientation GGC; reference orientation GGC); hg19/hg38 ref = 7 ((GGC)7), t2t ref = 10 ((GGC)10)",
+    "current_bands": [
+      [
+        "normal",
+        3,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        160
+      ],
+      [
+        "pathogenic",
+        161,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        3,
+        35
+      ],
+      [
+        "uncertain",
+        36,
+        70
+      ],
+      [
+        "reduced_penetrance",
+        71,
+        160
+      ],
+      [
+        "pathogenic",
+        161,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        3,
+        16
+      ],
+      [
+        "uncertain",
+        17,
+        160
+      ],
+      [
+        "pathogenic",
+        161,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC11236329",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11236329/fullTextXML",
+        "quote": "The PCR product length was 229 bp containing (GGC) 7 repeats.",
+        "supports": "counting convention (hg38 reference = (GGC)7 = 7 repeats; 0 conversion relative to pack)"
+      },
+      {
+        "source": "PMC11006399",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11006399/fullTextXML",
+        "quote": "OPML1 AD 10q22.3 LOC642361 / NUTM2B-AS1 Noncoding transcript gene CGG/CCG 3–16 40-60 NA yes (likely) likely (polyG) [ 41 ]",
+        "supports": "normal [3, 16] physiological repeat range (citing Ishiura et al. 2019 PMID:31332380, whose full text is paywalled) and uncertain lower bound 17"
+      },
+      {
+        "source": "PMC8918734",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8918734/fullTextXML",
+        "quote": "OPML LOC642361 LncRNA CGG 3–16 50–60 Ishiura et al. (2019)",
+        "supports": "normal [3, 16] discovery control range from Ishiura et al. 2019"
+      },
+      {
+        "source": "PMC11236329",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11236329/fullTextXML",
+        "quote": "CGG/CCG repeat size was highly variable in each patient and was estimated to more than 100 repeats, whereas CGG/CCG repeat sizes in negative controls ranged from 9 to 13 ( Figure 2C ).",
+        "supports": "normal control sizes (9–13 on the (GGC)7 = 7 scale) within [3, 16] and lower-bound nature of PCR/RP-PCR estimates (>100)"
+      },
+      {
+        "source": "PMC11236329",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11236329/fullTextXML",
+        "quote": "(B) More than 200 repeat units of CGG/CCG in patient 1 are shown. The x-axis indicates the change in the repeat number relative to GRCh38/hg38.",
+        "supports": "pathogenic [161, null] (Nanopore LRS resolves >200 repeat units in patient 1 where PCR/RP-PCR only estimated >100)"
+      },
+      {
+        "source": "PMC13217079",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13217079/fullTextXML",
+        "quote": "NUTM2B-AS1 Repeat size, median (Q1–Q3) 12 (12–12) 12 (12–12) 12 (9–12) 12 (12–12) 12 (12–13) <0.001 Repeat size (99°/99.9° percentile) 17/21 16/ 30 19/24 18/26 17/ 30",
+        "supports": "absence of proposed 35 normal cutoff in 32,509 controls (99th percentile 16–19 = 14–17 pure GGC and 99.9th percentile ≤30 = ≤28 pure GGC after -2 upstream GCGGCG offset where modal 10 -> 12 and hg38 7 -> 9)"
+      },
+      {
+        "source": "PMC13217079",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13217079/fullTextXML",
+        "quote": "Expanded alleles in NOTCH2NLC , GIPC1 , NUTM2B-AS1 and ABCD3 were present, although very rare (allele frequency ≤0.05%), in controls, while no expansion was found in LRP12 and RILPL1 . Because of the known technical limitation of srWGS in sizing large repeat expansion, we were not able to accurately estimate the repeat size of the expanded alleles in controls.",
+        "supports": "uncertain [17, 160] (rare >50 srWGS control calls could not be sized and do not establish a 71–160 reduced_penetrance band)"
+      },
+      {
+        "source": "PMID:37923380",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37923380&rettype=abstract&retmode=text",
+        "quote": "We identified CGG repeat expansion in the non-coding transcripts of LOC642361/NUTM2B-AS1 in another two unrelated Chinese cases with typical pathoclinical features of OPDM. The repeat expansion was more than 70 times in the patients but less than 40 times in the normal controls.",
+        "supports": "why Gu 2024 (n=2 cases; coarse inequalities <40 and >70 with unverified primer offset in paywalled full text) does not establish normal max 35 or reduced_penetrance [71, 160]"
+      },
+      {
+        "source": "PMID:38159879",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38159879&rettype=abstract&retmode=text",
+        "quote": "Here, using repeat-primed-polymerase chain reaction and long-read sequencing, we identify 12 individuals from 3 unrelated families with CGG repeat expansions in LOC642361/NUTM2B-AS1, typically presenting with oculopharyngodistal myopathy. The CGG repeat expansions range from 161 to 669 repeat units.",
+        "supports": "uncertain upper bound 160 and pathogenic [161, null] lower bound 161 from LRS-sized OPDM pedigrees"
+      }
+    ],
+    "notes": "Counting convention: pack counts pure GGC triplets in segment 'body' (hg19/hg38 chr10:79826383-79826404 = (GGC)7 = 7 units; CHM13/t2t = (GGC)10 = 10 units, modal in gnomAD v3.1 STR at 58.7% with 98.8% of alleles in 3–16). Pongpakdee et al. 2024 (PMC11236329) explicitly calibrates fragment analysis to 229 bp = (GGC)7 (0 conversion). By contrast, ExpansionHunter's catalog locus (used in Bertini et al. 2026 PMC13217079 / PMID:40645757) starts 6 bp upstream at chr10:79826377 across imperfect GCGGCG (+2 triplet units), shifting hg38 (GGC)7 -> 9 (AFR Q1 = 9) and modal (GGC)10 -> 12 (median 12 across all 5 superpopulations). Verdict 'partly': (1) Normal floor 3 and pathogenic [161, null] (with 160 ceiling below it) are supported: Ishiura et al. 2019 (PMID:31332380, paywalled full text; cited verbatim in PMC11006399 and PMC8918734) established the 3–16 control range (corroborated by 9–13 in Thai controls in PMC11236329 and 100KGP 99th percentile 16–19 = 14–17 pure GGC after -2 conversion in PMC13217079), while Shi et al. 2024 (PMID:38159879, LRS in 12 patients from 3 families) sized full expansions at 161–669 repeat units (and Pongpakdee 2024 Nanopore LRS sized >200 units). (2) However, raising normal.max to 35 and splitting [17, 160] into uncertain [36, 70] and reduced_penetrance [71, 160] (or lowering pathogenic to 100) are NOT supported: '35' appears in none of the primary papers (it reflects ClinVar VCV000692219 n.192CCG[(35_?)] / PanelApp AU ≥35; Bertini 2026's 99.9th percentile is ≤30 = ≤28 pure GGC, and Gu 2024 PMID:37923380 states only '<40' in controls with unverified primer offset in paywalled full text). Moreover, '>70' in Gu 2024 (2 cases) and '>100' in Pongpakdee 2024 (4 cases) are open RP-PCR/fragment lower-bound estimates on a 100%-GC repeat — in Pongpakdee 2024 Patient 1, the '>100' PCR estimate measured >200 repeats by Nanopore LRS — and no source demonstrates LRS-verified alleles in 71–160 or incomplete penetrance specifically across 71–160 (Bertini 2026 could not size its 10/65,018 >50-repeat srWGS control calls, and chr2 / NUTM2A-AS1 segmental-duplication paralogs complicate short-read calling). Caveat: total published OPML1/OPDM5 cases remain small (~4 cohorts / 7 families worldwide), and full texts of PMID:31332380, PMID:37923380, and PMID:38159879 are paywalled."
+  }
+]

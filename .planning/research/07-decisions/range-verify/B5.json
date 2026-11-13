@@ -1,0 +1,647 @@
+[
+  {
+    "locus": "RCPS_EIF4A3",
+    "pack_counts": "total 18-nt (CA-18nt, unit B) and 20-nt (CACA-20nt unit A, CGCA-20nt unit C) motifs across the entire 5' UTR tandem array including prefix and suffix (hg19/hg38/t2t reference = 7 units: A-A-A-A-B-A-B in gene orientation)",
+    "current_bands": [
+      [
+        "normal",
+        2,
+        12
+      ],
+      [
+        "intermediate",
+        13,
+        13
+      ],
+      [
+        "pathogenic",
+        14,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        2,
+        12
+      ],
+      [
+        "uncertain",
+        13,
+        13
+      ],
+      [
+        "pathogenic",
+        14,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        2,
+        12
+      ],
+      [
+        "uncertain",
+        13,
+        13
+      ],
+      [
+        "pathogenic",
+        14,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMID:24360810",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24360810&rettype=abstract&retmode=text",
+        "quote": "Sequencing strategies identified an expansion of a region with several repeats of 18- or 20-nucleotide motifs in the 5' untranslated region (5' UTR) of EIF4A3, which contained from 14 to 16 repeats in the affected individuals and from 3 to 12 repeats in 520 healthy individuals.",
+        "supports": "normal max 12; pathogenic min 14 (leaving 13 in the uncharacterized gap)"
+      },
+      {
+        "source": "PMC5996909",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5996909/fullTextXML",
+        "quote": "Sanger sequencing of EIF4A3 5′UTR in 380 unaffected individuals revealed 43 different alleles (Figure 1) in heterozygosis in 85% of individuals. The total number of repeats per allele varied from 2 to 17, and the most common alleles contained 7 (25.46%) or 8 (23.21%) repeats (Supplementary Figure S1).",
+        "supports": "normal min 2 (in 380 unaffected individuals; heterozygous >=14 C-motif carriers in this AR disorder account for upper tail)"
+      },
+      {
+        "source": "PMC5996909",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5996909/fullTextXML",
+        "quote": "The most common allele contained seven repeats and was constituted by four repeats of CACA-20nt motif followed by 1 CA-18nt, 1 CACA-20nt, and 1 final CA-18nt.",
+        "supports": "counting convention: total 18-nt and 20-nt motifs across entire array (hg38 reference = 7 repeats, exact match to pack)"
+      },
+      {
+        "source": "PMC5996909",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5996909/fullTextXML",
+        "quote": "The largest allele (17 repeats) was found in heterozygosis in one control individual and contained 14 CGCA-20nt motifs. This allele must be pathogenic when in homozygosis.",
+        "supports": "open-ended pathogenic band [14, null] (autosomal recessive; heterozygous carriers are unaffected)"
+      },
+      {
+        "source": "PMID:29922329",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29922329&rettype=abstract&retmode=text",
+        "quote": "In conclusion, this study has shown that the large number of repeats in EIF4A3 does not represent a dynamic mutation and RCPS can arise in any population harboring alleles with the CGCA-20nt motif.",
+        "supports": "reclassification of 13 from intermediate (mutable normal) to uncertain: EIF4A3 alleles are meiotically stable (non-dynamic), and 13 is an uncharacterized gap between normal <=12 and pathogenic >=14"
+      },
+      {
+        "source": "PMID:29112243",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29112243&rettype=abstract&retmode=text",
+        "quote": "Although the most frequent mutation in this study was the recurrent 16-repeat expansion in EIF4A3, there was an overrepresentation of the 14-repeat expansion, with mild phenotypic expression, thus suggesting that the number of these motifs could play a role in phenotypic delineation.",
+        "supports": "pathogenic min 14 (associated with milder RCPS phenotype)"
+      }
+    ],
+    "notes": "Counting convention matches primary literature with zero offset: both Favaro et al. 2014 (PMID:24360810) and Hsia et al. 2018 (PMC5996909) count total 18-nt and 20-nt units across the full array (reference = 7 units = 4x CACA-20nt + 1x CA-18nt + 1x CACA-20nt + 1x CA-18nt). Normal min 2 is established by Sanger sequencing of 380 unaffected individuals in Hsia et al. 2018 (PMC5996909; alleles above 12 in unaffected controls were rare heterozygous carriers in this autosomal recessive condition, including a 17-repeat CGCA-20nt allele inferred to be pathogenic in homozygosis). Normal max 12 and pathogenic min 14 are established by Favaro et al. 2014 (PMID:24360810; 3-12 in 520 healthy individuals vs 14-16 in RCPS patients) and Bertola et al. 2018 (PMID:29112243; 14-repeat alleles cause milder RCPS). Relabeling 13 from 'intermediate' (mutable normal) to 'uncertain' is confirmed because Hsia et al. 2018 demonstrate EIF4A3 alleles are meiotically stable (originating via unequal crossing-over, not dynamic instability) and no 13-repeat RCPS case is established; note also that pathogenicity depends on CGCA-20nt (unit C) motif composition as well as repeat count."
+  },
+  {
+    "locus": "SCA10_ATXN10",
+    "pack_counts": "all units of segment 'body' (total tandem pentanucleotide units: ATTCT and interruptions in intron 9; gene/reference orientation ATTCT; hg19/hg38 reference = 14 units, t2t = 15 units)",
+    "current_bands": [
+      [
+        "normal",
+        10,
+        32
+      ],
+      [
+        "reduced_penetrance",
+        33,
+        799
+      ],
+      [
+        "pathogenic",
+        800,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        9,
+        32
+      ],
+      [
+        "uncertain",
+        33,
+        279
+      ],
+      [
+        "reduced_penetrance",
+        280,
+        799
+      ],
+      [
+        "pathogenic",
+        800,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        9,
+        32
+      ],
+      [
+        "uncertain",
+        33,
+        279
+      ],
+      [
+        "reduced_penetrance",
+        280,
+        850
+      ],
+      [
+        "pathogenic",
+        851,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMID:20931525",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text",
+        "quote": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number",
+        "supports": "normal [9, 32] (600 chromosomes from 300 healthy Chinese Han controls)"
+      },
+      {
+        "source": "PMC9528567",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML",
+        "quote": "In normal individuals, the repeat shows length polymorphism of 9–32 tandem ATTCT units, although some large normal alleles (≥17 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3′ end of the repeat (Matsuura et al., 2006).",
+        "supports": "normal [9, 32] and counting convention (total pentanucleotide units including 3' interruptions; no conversion offset vs pack)"
+      },
+      {
+        "source": "PMID:39918768",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text",
+        "quote": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance.",
+        "supports": "normal [9, 32], uncertain [33, 279] (>32 repeats with unclear significance and zero SCA10 cases below 280), and reduced_penetrance min 280"
+      },
+      {
+        "source": "PMID:20301354",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text",
+        "quote": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance.",
+        "supports": "reduced_penetrance [280, 850] in dedicated SCA10 GeneReviews chapter (extending reduced penetrance from proposed 799 up to 850)"
+      },
+      {
+        "source": "PMID:17420323",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text",
+        "quote": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined.",
+        "supports": "reduced_penetrance upper bound 850 (primary family study demonstrating incomplete penetrance at ~850 repeats)"
+      },
+      {
+        "source": "PMC9460507",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML",
+        "quote": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions.",
+        "supports": "pathogenic [851, null] (>850 repeats for full-penetrance pathogenic range, with penetrance also modulated by motif composition)"
+      }
+    ],
+    "notes": "Counting convention matches primary sources with zero offset: both the pack and the literature count total pentanucleotide units across the intron 9 tract, including 3' TTTCT/ATTGT interruptions in larger normal alleles (>=17) and variant motifs (ATTCC, ATCCT, ATCCC) in expanded alleles (PMC9528567, PMC9460507). Three of four proposed boundaries are confirmed: widening normal to [9, 32] (Wang et al. 2010 PMID:20931525 in 300 controls; Kurosaki & Ashizawa 2022 PMC9528567; Milla-Neyra et al. 2025 PMID:39918768; note some sources state 10-32 from earlier cohorts), splitting [33, 279] into 'uncertain' (alleles >32 in healthy Peruvian controls have unclear significance and no SCA10 patient has <280 repeats), and starting 'reduced_penetrance' at 280. However, the proposed 799/800 boundary between reduced_penetrance and pathogenic is an outdated pre-2007 cutoff from STRchive/early SCA10 reviews (Ashizawa & Matsuura 2001 PMID:12235814: 800-4,500). Raskin et al. 2007 (PMID:17420323) demonstrated reduced penetrance at ~850 repeats (6/8 asymptomatic paternal carrier relatives), and the dedicated GeneReviews chapter by Matsuura & Ashizawa (PMID:20301354 / NBK1175), Morato Torres et al. 2022 (PMC9460507: 280-850 reduced penetrance, >850 pathogenic), and Kurosaki & Ashizawa 2022 (PMC9528567) all place reduced penetrance at [280, 850] and full penetrance at >850 ([851, null]). Note also two caveats: (1) curation.md mis-cited Matsuura 2006 as PMID:16847316 (an unrelated alpha-globin paper); the actual Matsuura et al. 2006 AJHG paper is PMID:16385455 (and Alonso et al. 2006 Neurology is PMID:16717236); (2) Morato Torres et al. 2022 (PMC9460507) reported unaffected elderly carriers (ages 65 and 70) of large pure (ATTCT)n expansions (1,278-2,782 units), suggesting pure expansions without ATTCC/ATCCT interruptions may have low penetrance even above 850."
+  },
+  {
+    "locus": "SCA12_PPP2R2B",
+    "pack_counts": "pure CTG units of segment 'body' in 5' UTR of PPP2R2B (reference orientation CTG, gene orientation CAG; hg19/hg38 reference = 10 units, t2t = 15 units)",
+    "current_bands": [
+      [
+        "normal",
+        6,
+        32
+      ],
+      [
+        "uncertain",
+        33,
+        39
+      ],
+      [
+        "intermediate",
+        40,
+        49
+      ],
+      [
+        "uncertain",
+        50,
+        50
+      ],
+      [
+        "pathogenic",
+        51,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        4,
+        32
+      ],
+      [
+        "uncertain",
+        33,
+        42
+      ],
+      [
+        "reduced_penetrance",
+        43,
+        50
+      ],
+      [
+        "pathogenic",
+        51,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        4,
+        32
+      ],
+      [
+        "uncertain",
+        33,
+        42
+      ],
+      [
+        "reduced_penetrance",
+        43,
+        50
+      ],
+      [
+        "pathogenic",
+        51,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC8513972",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8513972/fullTextXML",
+        "quote": "A heterozygous expanded CAG repeat length of 64 repeats (Normal range 4-32) with 13 repeats in minor allele was noted in PPP2R2B gene confirming the diagnosis of SCA12.",
+        "supports": "normal [4, 32] (diagnostic fragment-analysis normal reference range)"
+      },
+      {
+        "source": "PMC11070597",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11070597/fullTextXML",
+        "quote": "SCA12 is caused by a CAG repeat expansion within the 5′-UTR region of the PPP2R2B gene on chr5q, which in healthy control is 4–32 repeats, whereas the pathogenic threshold for the disease onset is 43.",
+        "supports": "normal [4, 32], uncertain [33, 42] gap, and 43 lower bound for disease-causing repeats"
+      },
+      {
+        "source": "PMC11564083",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11564083/fullTextXML",
+        "quote": "for example, the median repeat size of PPP2R2B is higher in East and South Asians compared to Europeans (13 versus 10 repeats)",
+        "supports": "counting convention: pure 5' UTR CAG (= reference CTG) triplets with European modal/median allele = 10 repeats matching hg19/hg38 reference (no conversion offset)"
+      },
+      {
+        "source": "PMID:20931525",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text",
+        "quote": "Among the 300 healthy controls, the range of the CAG trinucleotide repeat number was 17 to 35 in SCA1, 14-28 in SCA2, 13-41 in SCA3/MJD, 4-16 in SCA6, 5-17 in SCA7, 5-21 in SCA12, 23-41 in SCA17, and 12-33 in DRPLA;",
+        "supports": "empirical normal alleles below pack's previous min of 6 (5-repeat alleles observed in healthy controls, also seen in PMID:18484086)"
+      },
+      {
+        "source": "PMID:27864267",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27864267&rettype=abstract&retmode=text",
+        "quote": "In this study, we specifically describe the clinical behaviour of 18 patients who harbour CAG repeats in the range of 43-50 and compare their clinical behaviour with patients carrying typical pathogenic threshold length of 51 CAG repeats.",
+        "supports": "reduced_penetrance [43, 50] and classic pathogenic [51, null] (eliminating the orphan [50, 50] gap)"
+      },
+      {
+        "source": "PMC13461124",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13461124/fullTextXML",
+        "quote": "whereas the classic pathogenic range in affected SCA12 families has been described within the 51–78 repeat range. However, lower expanded alleles, particularly in the 43–50 repeat range and rarely around 40–42 repeats, have also been reported in patients [4, 8].",
+        "supports": "distinction between classic pathogenic [51, null], lower-expanded reduced_penetrance [43, 50], and uncertain [33, 42]"
+      },
+      {
+        "source": "PMID:20301381",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301381&rettype=abstract&retmode=text",
+        "quote": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined.",
+        "supports": "pathogenic [51, null] (retired SCA12 GeneReviews chapter)"
+      }
+    ],
+    "notes": "Counting convention matches primary sources with zero offset: both the pack and the literature count pure 5' UTR CAG (reference-strand CTG) triplets (hg19/hg38 reference = 10 repeats, matching European median = 10 in PMC11564083 and wild-type CAG=10 construct in PMC11070597). Normal [4, 32] is stated directly in clinical/molecular SCA12 studies (PMC8513972, PMC11070597) and supported empirically below 6 by 5-repeat healthy control alleles in Wang et al. 2010 (PMID:20931525) and Chen et al. 2009 (PMID:18484086). Classic pathogenic [51, null] is established by the retired GeneReviews chapter (PMID:20301381) and Indian founder studies (PMID:16138911). The current pack's 5-band structure (with intermediate [40, 49] and orphan uncertain [50, 50]) was an artifact of STRchive's 6-32 / 40-49 / 51-78 table (also seen in PMC11102406). Srivastava et al. 2017 (PMID:27864267, Brain) characterized 18 symptomatic SCA12 patients with 43-50 CAG repeats (see also Dong et al. 2015 PMID:25634432 at 46 repeats, and 490 positive cases spanning 43-73 vs non-SCA12 alleles up to 42 in Faruq's 5,594-referral Indian cohort PMC9744545); because penetrance in 43-50 is incomplete/variable (e.g., non-ataxic 43-CAG carrier in PMID:22872568; reviewed in PMC13461124) and most diagnostic series retain >=51 for full penetrance (PMC13730467, PMC13190288), classifying [43, 50] as reduced_penetrance and [33, 42] as uncertain (where isolated unconfirmed reports at 36 and 40-42 overlap non-SCA12 alleles up to 42 in PMC9029677 and PMC9744545) is fully supported."
+  },
+  {
+    "locus": "SCA27B_FGF14",
+    "pack_counts": "longest pure GAA tract in intron 1 of FGF14 (reference orientation GAA, gene orientation TTC; non-GAA-pure expansions likely not pathogenic; hg19/hg38 reference = 50 GAA units, t2t = 81 GAA units)",
+    "current_bands": [
+      [
+        "normal",
+        6,
+        249
+      ],
+      [
+        "reduced_penetrance",
+        250,
+        300
+      ],
+      [
+        "pathogenic",
+        301,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        6,
+        199
+      ],
+      [
+        "uncertain",
+        200,
+        249
+      ],
+      [
+        "reduced_penetrance",
+        250,
+        299
+      ],
+      [
+        "pathogenic",
+        300,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        6,
+        199
+      ],
+      [
+        "uncertain",
+        200,
+        249
+      ],
+      [
+        "reduced_penetrance",
+        250,
+        299
+      ],
+      [
+        "pathogenic",
+        300,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC12128761",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12128761/fullTextXML",
+        "quote": "Spinocerebellar ataxia 27B FGF14 GAA 6–249 >300 Intron AD Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, neuropathy",
+        "supports": "normal min 6 (and baseline GeneReviews-style 6-249 / >300 thresholds prior to 200-249 stratification)"
+      },
+      {
+        "source": "PMC12450228",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML",
+        "quote": "We found a significant enrichment of (GAA•TTC)≥200 alleles in the ataxia cohort compared to controls (53.0%, 71/134, vs 3.6%, 30/822, p < 0.0001), including for (GAA•TTC)200–249 alleles (8.2% vs 2.6%, p = 0.0026).",
+        "supports": "normal max 199 and uncertain [200, 249] lower bound 200"
+      },
+      {
+        "source": "PMC12450228",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML",
+        "quote": "Nonetheless, current published data remains insufficient to definitively establish (GAA•TTC)200–249 expansions as pathogenic for SCA27B.",
+        "supports": "uncertain [200, 249] classification (enriched and occasionally segregating/meiotically unstable, but insufficient to classify as definitively pathogenic)"
+      },
+      {
+        "source": "PMC12450228",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML",
+        "quote": "However, we did not observe a significant enrichment of (GAA•TTC)180–249 alleles in patients compared to controls, warranting caution in interpreting the pathogenicity of alleles shorter than 200 repeat units. Conversely, non-GAA-pure expansions had a similar frequency in both controls and patients (Fig. 1), further supporting the non-pathogenicity of these alleles [24, 37].",
+        "supports": "normal [6, 199] upper bound 199 (rejecting <=179 cutoff) and counting convention restricting to pure GAA repeats"
+      },
+      {
+        "source": "PMC12404725",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12404725/fullTextXML",
+        "quote": "Repeat expansions of ≥250 GAA•TTC repeats (GAA≥250) are considered pathogenic, albeit with incomplete penetrance for expansions of 250–299 repeat units.",
+        "supports": "reduced_penetrance [250, 299] and pathogenic [300, null]"
+      },
+      {
+        "source": "PMC11372089",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372089/fullTextXML",
+        "quote": "Repeat expansions in FGF14 cause autosomal dominant late-onset cerebellar ataxia (SCA27B) with estimated pathogenic thresholds of 250 (incomplete penetrance) and 300 AAG repeats (full penetrance),",
+        "supports": "reduced_penetrance [250, 299] and pathogenic [300, null]"
+      },
+      {
+        "source": "PMID:38271551",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text",
+        "quote": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
+        "supports": "dedicated GeneReviews chapter supporting 250 lower bound of reduced penetrance and documenting the alternative 250-300 / >300 (>=301) boundary convention"
+      }
+    ],
+    "notes": "Counting convention matches primary literature with zero offset: both the pack and primary sources count pure/uninterrupted GAA (reference-strand GAA / gene-strand TTC) triplet units in intron 1 of FGF14 (GRCh38 chr13:102,161,576-102,161,726 = 50 GAA units) and treat non-GAA-pure expansions such as (GAAGGA)n and [(GAA)4(GCA)1]n as non-pathogenic (PMC12450228, PMC10819088, PMC11372089, PMC12588676). Normal min 6 is supported in Table 1 of PMC12128761 (6-249). Carving [200, 249] out of normal as 'uncertain' (leaving normal [6, 199]) is strongly supported by Iruzubieta, Pellerin, Danzi, Zuchner & Brais 2025 (PMC12450228; 134 ataxia probands vs 822 controls: significant enrichment of 200-249 at 8.2% vs 2.6%, p=0.0026, no enrichment below 200, and conclusion that data remain insufficient to definitively establish 200-249 as pathogenic) as well as maternal meiotic instability expanding 200-249 to >=250 (PMC10960143). Both [250, 299] / [300, null] (used in Pellerin et al. follow-up studies PMC10784672, PMC12450228, PMC12404725 and Mohren et al. PMC11372089) and the parenthetical [250, 300] / [301, null] alternative in curation.md (from the Jan 2024 GeneReviews chapter PMID:38271551 / NBK599589 by the same authors: '(GAA)250-300' reduced penetrance and '(GAA)>300' pathogenic) are verbatim in primary sources and indistinguishable within PCR/capillary sizing precision (±3-5 repeats at ~900 bp); note also that occasional unaffected elderly carriers above 300 have been observed in population controls (PMC10784672, PMC11372089)."
+  },
+  {
+    "locus": "SCA36_NOP56",
+    "pack_counts": "all units of segment 'body' in intron 1 of NOP56 (GGCCTG and internal interruptions, excluding the adjacent 3' (CGCCTG)2-3 suffix; gene/reference orientation GGCCTG; hg19/hg38 reference = 4 units, t2t = 6 units)",
+    "current_bands": [
+      [
+        "normal",
+        3,
+        14
+      ],
+      [
+        "intermediate",
+        15,
+        649
+      ],
+      [
+        "pathogenic",
+        650,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        3,
+        14
+      ],
+      [
+        "uncertain",
+        15,
+        649
+      ],
+      [
+        "pathogenic",
+        650,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        3,
+        14
+      ],
+      [
+        "uncertain",
+        15,
+        649
+      ],
+      [
+        "pathogenic",
+        650,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC3338928",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3338928/fullTextXML",
+        "quote": "The number of hexanucleotide repeats in normal alleles varied from 3 to 14, with the nine-repeat allele being the most frequent.",
+        "supports": "normal [3, 14] in 234 healthy Galician controls, 214 spastic paraplegia patients, and non-expanded SCA alleles"
+      },
+      {
+        "source": "PMC3338928",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3338928/fullTextXML",
+        "quote": "On the other hand, the normal GGCCTG repeat size ranged from three to eight in 300 Japanese controls, while the normal size range in our population was also slightly broader (3–14), the nine-repeat allele being the most abundant.",
+        "supports": "normal [3, 14] vs 3-8 in Japanese controls and counting-convention comparison across populations/primers"
+      },
+      {
+        "source": "PMC3338928",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3338928/fullTextXML",
+        "quote": "We then characterized the structure of non-expanded alleles by sequencing, and showed that non-expanded alleles in our populations consist of diverse combinations of an imperfect repeat (RGCCTG)-(GGCCTG)n-(CGCCTG)n, with or without a CGGGCG deletion 44 bp upstream of it (Fig. 3).",
+        "supports": "counting-convention nuance: sequenced normal alleles comprise imperfect (RGCCTG)-(GGCCTG)n-(CGCCTG)n whereas pack body counts (GGCCTG)n excluding the 2-3 unit (CGCCTG) suffix"
+      },
+      {
+        "source": "PMC10558097",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10558097/fullTextXML",
+        "quote": "By contrast, no expanded alleles (>30 GGCCTG repeats) were detected in the control group. The distribution of the non-expanded alleles ranged from 3 to 14 repeats, with the most common allele being 9 repeats (n = 5040; Fig. 1).",
+        "supports": "normal [3, 14] in 7,506 unrelated UK WGS controls genotyped with ExpansionHunter ( paralleled by STRipy 3-14 on the exact pack interval in PMC13107179)"
+      },
+      {
+        "source": "PMID:25101480",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25101480&rettype=abstract&retmode=text",
+        "quote": "Confirmation of the diagnosis relies on detection of an abnormal hexanucleotide GGCCTG repeat expansion in NOP56. Affected individuals typically have alleles with 650 or more repeats.",
+        "supports": "pathogenic [650, null] in retired SCA36 GeneReviews chapter (NBK231880)"
+      },
+      {
+        "source": "PMC13046802",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13046802/fullTextXML",
+        "quote": "However, for certain specific SCAs such as SCA10 and SCA36, a saw-tooth pattern in RP-PCR cannot be interpreted as a full mutation due to the broad range of alleles of uncertain significance between normal and full mutations.",
+        "supports": "reclassification of [15, 649] from intermediate (mutable normal) to uncertain"
+      },
+      {
+        "source": "PMID:25476002",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25476002&rettype=abstract&retmode=text",
+        "quote": "While 27 individuals had typically long expansions, three affected individuals harboured small hexanucleotide expansions of 25, 30 and 31 hexanucleotide repeat-units, demonstrating that such a small expansion could cause the disease.",
+        "supports": "atypical short disease-associated alleles (25-31 repeats) within [15, 649], ruling out 'intermediate' (= benign mutable normal) while consensus diagnostic threshold remains >=650"
+      },
+      {
+        "source": "PMC12047270",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047270/fullTextXML",
+        "quote": "The pathogenic repeat threshold of NOP56 is generally regarded to be 650 hexanucleotide repeats; however, shorter repeats are also known to be causative (Obayashi et al. 2015).",
+        "supports": "pathogenic [650, null] consensus threshold alongside rare shorter causative alleles in [15, 649]"
+      }
+    ],
+    "notes": "Counting-convention check: the pack's 'body' interval (hg38 chr20:2652733-2652757 = (GGCCTG)4, identical to STRipy) excludes the adjacent 3' (CGCCTG)3 suffix (t2t has an upstream imperfect AGCCTG + (GGCCTG)6 + (CGCCTG)2). García-Murias et al. 2012 (PMC3338928 / PMID:22492559) sequenced normal alleles and showed they consist of imperfect (RGCCTG)-(GGCCTG)n-(CGCCTG)n combinations, which explains why pure-GGCCTG PCR assays reported 3-8 in Japanese and Italian controls (Kobayashi et al. 2011 PMID:21683323; Ruffo et al. 2024 PMC11049433, with 0.9% control alleles >=9; see also TRGT two-motif calls like 9,2 in PMC13349461) whereas fragment-length and short-read WGS callers spanning or absorbing the imperfect hexamer tract report 3-14 with mode 9 (PMC3338928; Lee et al. 2016 PMC4830187 <=14; Lam et al. 2023 PMC10558097 3-14 in 7,506 UK WGS controls; Scriba et al. 2026 PMC13107179 STRipy 3-14 on the exact pack interval; gnomAD v3.1 repunit GGCCTG in pack.json spans 3-13 after dropping <5-allele bins). Thus [3, 14] is directly supported on the pack's STRipy/ExpansionHunter scale (and for expansions >=650, a 2-3 unit CGCCTG suffix is <0.5%, far smaller than Southern-blot resolution and somatic mosaicism). Reclassifying [15, 649] from 'intermediate' (mutable normal) to 'uncertain' and keeping pathogenic at [650, null] is confirmed by the retired GeneReviews chapter (PMID:25101480: >=650), PMC3338928 (~650-2500), PMC13046802 (explicitly calling 15-649 'alleles of uncertain significance between normal and full mutations' and reporting one LRS case at median 537 repeats), Zou et al. 2023 (PMC10083286: patient II-5 mean 598 repeats with 11.84% somatic subreads >650), Obayashi et al. 2015 (PMID:25476002: 3 affected individuals with short 25, 30, and 31 repeat expansions), and Steyaert et al. 2025 (PMC12047270: affected mother-child pair with >34 and >45 repeats). Note: curation.md mis-cited Ikeda 2012 as PMID:22491268 (an unrelated Nature Biotechnology news item); actual Ikeda et al. 2012 Neurology is PMID:22744658, and García-Murias et al. 2012 Brain is PMID:22492559 (PMC3338928)."
+  },
+  {
+    "locus": "SCA4_ZFHX3",
+    "pack_counts": "total codons in the coding polyGly tract of terminal exon of ZFHX3 including GGT and AGT interruptions (reference orientation GCC/ACC/ACT, gene orientation GGC/GGT/AGT; hg19/hg38 reference = 21 units, t2t = 22 units)",
+    "current_bands": [
+      [
+        "normal",
+        14,
+        26
+      ],
+      [
+        "intermediate",
+        27,
+        45
+      ],
+      [
+        "pathogenic",
+        46,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        11,
+        31
+      ],
+      [
+        "uncertain",
+        32,
+        41
+      ],
+      [
+        "reduced_penetrance",
+        42,
+        43
+      ],
+      [
+        "pathogenic",
+        44,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        11,
+        31
+      ],
+      [
+        "uncertain",
+        32,
+        43
+      ],
+      [
+        "pathogenic",
+        44,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC10806739",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+        "quote": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles.",
+        "supports": "counting convention: total codons in the ZFHX3 polyglycine tract including GGT and AGT interruptions (hg19/hg38 reference = 21 units; zero conversion offset vs pack)"
+      },
+      {
+        "source": "PMC11957069",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+        "quote": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4).",
+        "supports": "normal min 11 (from ONT long-read sequencing via vamos across 438 multi-ancestry control individuals)"
+      },
+      {
+        "source": "PMC11957069",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML",
+        "quote": "Expanded alleles typically range from 42 to 74 repeats, while normal alleles are generally shorter (14–31 repeats) and often contain interruptions by other sequences. Alleles in the 32–41 range have uncertain clinical significance10.",
+        "supports": "normal max 31 and uncertain classification beginning at 32"
+      },
+      {
+        "source": "PMC10806739",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML",
+        "quote": "Two individuals were analyzed by both short-read and long-read sequencing; their repeat length was estimated to be 52 and 56 by short-read technology, but long-read sequencing revealed 57 and 74, respectively; this suggests that estimations based on short-read data do not accurately represent the true lengths of the expanded repeats in these two individuals.",
+        "supports": "rejection of reduced_penetrance [42, 43]: the 42-repeat lower bound in Wallenius et al. 2024 Table 1 was an unvalidated Illumina short-read ExpansionHunter estimate in an affected patient (onset 45 y), not a confirmed 42-unit allele or reduced-penetrance genotype"
+      },
+      {
+        "source": "PMC13602291",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML",
+        "quote": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E‐08), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I‐1 (51 repeats using PCR analysis), 49 for II‐1 (54 repeats using PCR), and 54 for II‐2 (58 repeats using PCR).",
+        "supports": "systematic 4-5 unit underestimation of true ZFHX3 repeat lengths by short-read ExpansionHunter (explaining short-read 42 vs true exact-sized >=44)"
+      },
+      {
+        "source": "PMC11377680",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+        "quote": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
+        "supports": "pathogenic [44, null] (smallest PCR/capillary/Sanger-verified pathogenic pure GGC expansion, leaving [32, 43] as uncertain)"
+      },
+      {
+        "source": "PMC11377680",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML",
+        "quote": "Furthermore, nine non-related patients (Tab. 2), with dominant ataxia, turned all out to be carriers of a ZFHX3 expanded allele where two patients carry expansions of only 44 and 45 GGC repeats.",
+        "supports": "pathogenic [44, null] (two unrelated symptomatic dominant-ataxia patients at 44 and 45 pure GGC repeats)"
+      }
+    ],
+    "notes": "Counting convention is directly confirmed (not merely inferred) with zero offset: Wallenius et al. 2024 (PMC10806739) and Dalski et al. 2024 (PMC11377680) explicitly report the modal normal/reference allele of 18 GGC + 2 GGT + 1 AGT codons as 21 repeat units, whereas pathogenic SCA4 expansions are uninterrupted pure GGC tracts. Normal [11, 31] is confirmed from Saffie-Awad et al. 2025 (PMC11957069 / PMID:40166539: 11-24 by ONT long-read sequencing in NABEC controls, 18-29 in 1000G LRS controls, and 14-31 normal range citing Figueroa et al. 2024 PMID:38684900). Lowering the pathogenic floor to 44 ([44, null], for pure uninterrupted GGC alleles) is confirmed by Dalski et al. 2024 (PMC11377680 / PMID:39095619), who sized two symptomatic SCA4 patients at 44 (onset ~60 y) and 45 pure GGC repeats via calibrated PCR/capillary electrophoresis and Sanger sequencing (other exact-sized LRS/PCR cohorts report 46-55 in PMC11832790, 47-55 in PMC11957069, 48-57 in PMID:38197134, 51-74 in PMC13602291, and 57-74 in PMC10806739). However, the proposed 'reduced_penetrance' [42, 43] band is unsupported by any primary source: no individual has ever been confirmed by PCR, Sanger, or long-read sequencing to carry 42 or 43 repeats, and no study reports reduced penetrance at 42-43. Instead, the '42' figure in Wallenius et al. 2024 (PMC10806739 Table 1) was an unvalidated Illumina short-read WGS ExpansionHunter estimate in a clinically affected member of Family 1 (onset 45 y, ICARS 56.5), and both Wallenius et al. 2024 (52 srWGS vs 57 LRS; 56 srWGS vs 74 LRS) and Chen et al. 2026 (PMC13602291: 46 EH vs 51 PCR/ONT; 49 EH vs 54 PCR/ONT; 54 EH vs 58 PCR/ONT) demonstrate that ExpansionHunter systematically underestimates expanded ZFHX3 alleles by >=4-18 repeats. Consequently, [42, 43] merges into the uncharacterized gap ['uncertain', 32, 43]. Note also: (1) full-text HTML of the Dec 2024 GeneReviews SCA4 chapter (NBK610467 / PMID:39666847) on NCBI Bookshelf is gated by Google reCAPTCHA, and its NCBI E-utilities PubMed abstract does not list numeric repeat cutoffs; (2) pathogenicity requires loss of GGT/AGT interruptions (pure GGC; PMID:42736322)."
+  }
+]

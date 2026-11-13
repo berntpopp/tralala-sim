@@ -1,0 +1,624 @@
+[
+  {
+    "locus": "FTDALS1_C9orf72",
+    "pack_counts": "pure GGCCCC units of segment 'body' (gene orientation GGGGCC; hg19/hg38 ref=3, t2t ref=8; excludes 44-bp 3' imperfect GC-rich flank; 0 offset vs literature pure G4C2 repeat counts)",
+    "current_bands": [
+      [
+        "normal",
+        2,
+        23
+      ],
+      [
+        "intermediate",
+        24,
+        30
+      ],
+      [
+        "pathogenic",
+        31,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        2,
+        24
+      ],
+      [
+        "uncertain",
+        25,
+        60
+      ],
+      [
+        "pathogenic",
+        61,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        2,
+        24
+      ],
+      [
+        "uncertain",
+        25,
+        60
+      ],
+      [
+        "pathogenic",
+        61,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK268647",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+        "quote": "Normal. Range from 2 to 24 G4C2 repeats",
+        "supports": "normal [2, 24]"
+      },
+      {
+        "source": "NBK268647",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+        "quote": "Uncertain significance. Range from 25 to 60 G4C2 repeats",
+        "supports": "uncertain [25, 60]"
+      },
+      {
+        "source": "NBK268647",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+        "quote": "Repeats in this range are rare in the general population and typically do not segregate in families with C9orf72-FTD/ALS.",
+        "supports": "uncertain label (rather than intermediate/pathogenic) for [25, 60]"
+      },
+      {
+        "source": "NBK268647",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK268647/bookXML",
+        "quote": "Pathogenic. Range from 61 to >4000 of G4C2 repeats",
+        "supports": "pathogenic [61, null]"
+      },
+      {
+        "source": "PMID:30979436",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30979436&rettype=abstract&retmode=text",
+        "quote": "We found 7-45 repeats in 1036/3142 (33%) individuals, 20-45 repeats in 56/3142 (1.8%), 30-45 repeats in 12/3142 (0.38%), and expansion (>45 repeats) in 6/3142 (0.19%). There was no apparent clustering of neurodegenerative or psychiatric diseases in individuals with 30-45 repeats indicating that 30-45 repeats are not pathogenic.",
+        "supports": "rejection of current pathogenic >=31 threshold; non-pathogenicity of 30-45 repeats"
+      },
+      {
+        "source": "PMC3200438",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML",
+        "quote": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique.",
+        "supports": "context for why >=61 marks expansion beyond the ~60-repeat RP-PCR ceiling (whereas >30 in Renton 2011 was an arbitrary RP-PCR screening cutoff)"
+      }
+    ],
+    "notes": "GeneReviews (NBK268647) counts pure G4C2 repeats; the pack counts pure GGCCCC units in segment 'body' (0 conversion offset). Every proposed boundary (normal 2-24, uncertain 25-60, pathogenic >=61) matches NBK268647 verbatim, and Kaivola et al. 2019 (PMID:30979436) independently refutes the legacy >=31 pathogenic threshold by finding 30-45 repeats in 12/3,142 (0.38%) older Finns without ALS/FTD clustering."
+  },
+  {
+    "locus": "HFG_HOXA13-III",
+    "pack_counts": "all units of segment 'body' (GCN Ala codons in gene orientation, NGC on '+' reference strand; hg19/hg38 ref=18, t2t ref=12; 0 offset vs total Tract III polyalanine residue count, so '+k' expansion = 18 + k Ala)",
+    "current_bands": [
+      [
+        "normal",
+        8,
+        18
+      ],
+      [
+        "uncertain",
+        19,
+        21
+      ],
+      [
+        "pathogenic",
+        22,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        8,
+        18
+      ],
+      [
+        "uncertain",
+        19,
+        23
+      ],
+      [
+        "pathogenic",
+        24,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        8,
+        18
+      ],
+      [
+        "uncertain",
+        19,
+        23
+      ],
+      [
+        "pathogenic",
+        24,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1423",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1423/bookXML",
+        "quote": "Tract III. p.Ala116[8], p.Ala116[12], or p.Ala116[18] residues",
+        "supports": "normal [8, 18] (listed under 'Normal alleles' in NBK1423)"
+      },
+      {
+        "source": "NBK1423",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1423/bookXML",
+        "quote": "Tract III. Polyalanine expansions of at least six additional polyalanine residues (termed \"+6\" alleles) to as many as 14 additional polyalanine residues (termed \"+14\" alleles) [Innis et al 2004, Utsch et al 2007] may cause HFGS.",
+        "supports": "pathogenic [24, null] (18 wild-type + 6 additional Ala = 24 Ala minimum pathogenic; 19-23 uncharacterized gap -> uncertain [19, 23])"
+      },
+      {
+        "source": "PMID:12073020",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12073020&rettype=abstract&retmode=text",
+        "quote": "Genetic analysis revealed that the condition is caused by an 18-bp in-frame duplication within a cryptic trinucleotide repeat sequence encoding an 18-residue polyalanine tract in the homeoboxgene ( HOX) A13. This mutation expands the stretch with six extra alanine residues.",
+        "supports": "wild-type Tract III = 18 Ala and smallest pathogenic Tract III expansion = +6 Ala = 24 Ala (conversion: 18 + 6 = 24)"
+      },
+      {
+        "source": "NBK1423",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1423/bookXML",
+        "quote": "The significance of a shortened allele of eight polyalanine residues observed in one family is not clear given the occurrence of another disorder in the same family that complicates interpretation of the skeletal phenotype [Innis et al 2004]. A shortened allele of eight polyalanine residues was also reported in an unaffected woman [Owens et al 2013].",
+        "supports": "benign/normal observation of 8-Ala allele in an unaffected carrier (alongside NBK1423 'Normal alleles' listing)"
+      }
+    ],
+    "notes": "Pack counts total Ala codons in Tract III (wild-type hg19/hg38 = 18, T2T-CHM13 = 12); GeneReviews (NBK1423) reports Tract III normal alleles as total residue counts (8, 12, or 18) and pathogenic expansions relative to the 18-Ala wild type ('+6' to '+14' = 24 to 32 total Ala; conversion: total Ala = 18 + k). Current pack pathogenic min=22 erroneously imported Tract I's minimum (14 WT + 8 = 22 Ala). Note: NBK1423 lists p.Ala116[8], [12], and [18] under 'Normal alleles' while also noting historical discussion of shortened 8- and 12-residue alleles under 'Alleles of questionable significance'; p.Ala116[12] is the T2T-CHM13 reference allele and p.Ala116[8] was observed in an unaffected woman (Owens et al. 2013, PMID:23532960)."
+  },
+  {
+    "locus": "JBS_CBL",
+    "pack_counts": "pure CGG units of segment 'body' (gene orientation CGG; hg19/hg38/t2t ref=11; trailing C excluded; 0 offset vs literature CGG/CCG copy counts)",
+    "current_bands": [
+      [
+        "normal",
+        5,
+        79
+      ],
+      [
+        "intermediate",
+        80,
+        100
+      ],
+      [
+        "pathogenic",
+        101,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        5,
+        50
+      ],
+      [
+        "uncertain",
+        51,
+        79
+      ],
+      [
+        "premutation",
+        80,
+        100
+      ],
+      [
+        "risk",
+        101,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        6,
+        52
+      ],
+      [
+        "uncertain",
+        53,
+        79
+      ],
+      [
+        "premutation",
+        80,
+        100
+      ],
+      [
+        "risk",
+        101,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC7844047",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7844047/fullTextXML",
+        "quote": "PCR-free WGS data was obtained from a control cohort of 544 unrelated adult individuals from the Next Generation Children project (NGC)22.",
+        "supports": "control cohort context for Table 1 FRA11B/CBL normal range [6, 52]"
+      },
+      {
+        "source": "PMC7844047",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7844047/fullTextXML",
+        "quote": "FRA11B CBL 5′-UTR 88% 11 13 6 52",
+        "supports": "normal [6, 52] (Table 1 columns: Fragile site, Gene, Region, Cohort polymorphism, Reference units=11, Median units=13, Minimum units=6, Maximum units=52; 53-79 uncharacterized gap -> uncertain [53, 79])"
+      },
+      {
+        "source": "PMC2670819",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2670819/fullTextXML",
+        "quote": "In more than 70% of normal individuals this repeat is present in 11 copies, while in individuals with cytogenetic expression of the FRA11B the repeat is expanded to several hundred copies. The CCG repeats can expand to 80–100 copies as a premutation, without cytogenetic expression of the fragile site.",
+        "supports": "premutation [80, 100] and post-premutation full fragile-site expansion [101, null]"
+      },
+      {
+        "source": "PMC2670819",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2670819/fullTextXML",
+        "quote": "Only a minority of cases of JS (10%) are related to amplification of the CCG triplet at the FRA11B folate sensitive fragile site, and individuals with the FRA11B rarely have children with JS. Therefore, the presence of the FRA11B fragile site may increase the risk of having JS offspring, but not necessarily result in a child with an 11q deletion.",
+        "supports": "risk label (rather than pathogenic) for [101, null]"
+      },
+      {
+        "source": "PMC9714581",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9714581/fullTextXML",
+        "quote": "• FS typically observed in unaffected parents of non-FS-expressing Jacobsen syndrome children (11q deletion)",
+        "supports": "unaffected carrier status of FRA11B expansion parents (risk [101, null] rather than Mendelian pathogenic)"
+      },
+      {
+        "source": "PMC11560504",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11560504/fullTextXML",
+        "quote": "Other notable signals we identified (Figure 3, Supplementary Figure 7) include expansions of a CGG repeat in the 5’UTR of CBL (estimated frequency ~1 per 6,000) associated with increased blood platelet levels (p=1.1×10−14).",
+        "supports": "population presence (~1/6,000) of CBL 5'UTR CGG expansions without Jacobsen syndrome"
+      }
+    ],
+    "notes": "Sources count CGG/CCG repeats in CBL 5' UTR; pack counts pure CGG units in segment 'body' (0 conversion offset; note longer normal alleles often carry a TGG interruption per Rajan-Babu et al. 2026 PMC13538368). Premutation [80, 100] and reclassifying >=101 from pathogenic to risk are fully supported: FRA11B expansion carriers do not have Jacobsen syndrome themselves (which requires a secondary 11q deletion) and carry only a maternal predisposition to 11q breakage in offspring (PMC2670819, PMC9714581). However, the exact proposed normal bounds [5, 50] are not verbatim in any retrievable open-access primary text (Jones et al. 1995 PMID:7603564 full text is paywalled, and min=5 originated from STRchive/gnomAD API); in retrieved primary literature, Annear et al. 2021 (PMC7844047, Table 1, N=544 adult controls by PCR-free WGS) documents normal FRA11B/CBL alleles spanning 6 to 52 CGG units, leaving [53, 79] as uncertain."
+  },
+  {
+    "locus": "CCD_RUNX2",
+    "pack_counts": "all units of segment 'polyA' (coding exon GCN Ala codons; hg19/hg38/t2t ref=17; upstream 23-codon polyQ and GAG spacer uncounted; 0 offset vs total polyalanine residue count, so +kAla = 17 + k Ala)",
+    "current_bands": [
+      [
+        "normal",
+        4,
+        17
+      ],
+      [
+        "uncertain",
+        18,
+        19
+      ],
+      [
+        "pathogenic",
+        20,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        4,
+        18
+      ],
+      [
+        "uncertain",
+        19,
+        19
+      ],
+      [
+        "reduced_penetrance",
+        20,
+        26
+      ],
+      [
+        "pathogenic",
+        27,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        11,
+        18
+      ],
+      [
+        "uncertain",
+        19,
+        19
+      ],
+      [
+        "reduced_penetrance",
+        20,
+        26
+      ],
+      [
+        "pathogenic",
+        27,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "PMC11547237",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11547237/fullTextXML",
+        "quote": "Uniquely amongst the RUNT‐related family, vertebrate RUNX2 encodes a polyglutamine/polyalanine repeat (Gln23‐Glu‐Ala17 in humans), with the length of the polyalanine component completely conserved in great apes. Surprisingly, a frequent 6‐amino acid deletion polymorphism, p.(Ala84_Ala89)del, occurs in humans (termed 11A allele)",
+        "supports": "normal lower bound 11 Ala (11A deletion polymorphism) and wild-type 17 Ala (no retrieved source supports 4-10 Ala)"
+      },
+      {
+        "source": "PMID:38760592",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38760592&rettype=abstract&retmode=text",
+        "quote": "Observed AFs (and 95% CI) were 0.076 (0.053-0.104) in nsSag and 0.082 (0.055-0.118) in nsMet, compared with 0.062 (0.042-0.089) in non-transmitted parental alleles and 0.065 (0.063-0.067) in gnomAD v.4.0.0 non-Finnish European control genomes.",
+        "supports": "high control frequency (AF=0.065 in gnomAD v4.0.0 NFE) and benignity of the 11A allele"
+      },
+      {
+        "source": "PMID:26220009",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text",
+        "quote": "To date, a RUNX2 variant with alanine decapeptide expansion (+10Ala) is the only example of a causative variant of RUNX2 with polyalanine tract expansion to be reported, whilst RUNX2 (+1Ala) has been isolated from the healthy population.",
+        "supports": "normal upper bound 18 Ala (17 + 1 = 18 in healthy population; 19 uncharacterized gap -> uncertain [19, 19]) and classic pathogenic 27 Ala (17 + 10 = 27)"
+      },
+      {
+        "source": "PMID:26220009",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text",
+        "quote": "We therefore investigated the biochemical properties of the mutant RUNX2 (+3Ala), which contains 20 alanine residues in the polyalanine tract.",
+        "supports": "explicit conversion +3Ala = 20 total alanine residues (WT = 17 Ala)"
+      },
+      {
+        "source": "PMID:26220009",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26220009&rettype=abstract&retmode=text",
+        "quote": "We conclude that RUNX2 (+3Ala) is the cause of CCD in our current case, and that the accumulation of intracellular aggregates in vitro is related to the length of the alanine tract.",
+        "supports": "single sporadic CCD case reported at 20 Ala (+3Ala)"
+      },
+      {
+        "source": "PMC12202017",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML",
+        "quote": "One study reported a family with 16 affected individuals exhibiting mild CCD features who carried 27 (+10Ala) GCN repeats30 while another article reported a case of 1 proband with 20 GCN repeat expansions (+3Ala) who manifested a severe CCD phenotype.",
+        "supports": "pathogenic [27, null] (16-person family at 27 GCN repeats) and single-case basis of 20 GCN repeats"
+      },
+      {
+        "source": "PMC12202017",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML",
+        "quote": "We identified 3 probands with polyalanine expansions in RUNX2 with the lengths of 23, 21, and 20 repeats. The 21-repeat expansion was also verified in the proband's healthy mother. None of the probands or the healthy mother had reported CCD-related phenotype by the referring geneticist or medical records.",
+        "supports": "non-penetrance of 20, 21, and 23 GCN repeats in 4 individuals without CCD"
+      },
+      {
+        "source": "PMC12202017",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML",
+        "quote": "This suggests the potential for incomplete penetrance within the low pathogenic range or the possibility that the pathogenic range may be longer than 23 repeats.",
+        "supports": "reduced_penetrance [20, 26] below the fully penetrant 27-repeat (+10Ala) threshold"
+      },
+      {
+        "source": "PMID:9182765",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9182765&rettype=abstract&retmode=text",
+        "quote": "In-frame expansion of a polyalanine stretch segregates in an affected family with brachydactyly and minor clinical findings of CCD.",
+        "supports": "segregating familial polyalanine expansion in RUNX2/CBFA1 (+10Ala = 27 Ala)"
+      }
+    ],
+    "notes": "Pack counts GCN Ala codons in segment 'polyA' (wild-type = 17 Ala; conversion: +kAla = 17 + k Ala; 0 offset vs total polyA residue counts in PMC12202017 and PMC11547237). Upper revisions (18 normal, 19 uncertain, 20-26 reduced_penetrance, >=27 pathogenic) are supported by Shibata et al. 2016 (PMID:26220009), Mundlos et al. 1997 (PMID:9182765; note curation.md miscited PMID:9169149, an eotaxin SCYA11 paper), and Musilova et al. 2025 (PMC12202017), though [20, 26] rests on a single sporadic CCD case at 20 Ala (with normal transcriptional activity) vs 4 unaffected carriers at 20-23 Ala and zero reported human alleles at 24-26 Ala (so Musilova et al. also note the true pathogenic threshold may exceed 23). However, the proposed normal lower bound min=4 (carried over from STRchive) has no support in any retrieved primary source (or gnomAD STR PMF); the shortest documented benign human allele is the common 11-Ala deletion polymorphism p.(Ala84_Ala89)del (AF=0.065 in gnomAD v4.0.0 NFE, PMC11547237), supporting normal [11, 18]."
+  },
+  {
+    "locus": "DM1_DMPK",
+    "pack_counts": "all units of segment 'body' (CAG and interruptions on '-' reference strand; gene orientation CTG; allele classes replace ['body', 'body2', 'body3'] and ranges.counted_segments sums all 3; hg19/hg38 ref=20, t2t ref=5; trailing 2-bp CA excluded; 0 offset vs clinical CTG repeat counts)",
+    "current_bands": [
+      [
+        "normal",
+        5,
+        34
+      ],
+      [
+        "intermediate",
+        35,
+        49
+      ],
+      [
+        "pathogenic",
+        50,
+        null
+      ]
+    ],
+    "proposed_bands": [
+      [
+        "normal",
+        5,
+        34
+      ],
+      [
+        "premutation",
+        35,
+        49
+      ],
+      [
+        "pathogenic",
+        50,
+        null
+      ]
+    ],
+    "verdict": "confirmed",
+    "verified_bands": [
+      [
+        "normal",
+        5,
+        34
+      ],
+      [
+        "premutation",
+        35,
+        49
+      ],
+      [
+        "pathogenic",
+        50,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK1165",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1165/bookXML",
+        "quote": "Normal alleles. 5-34 CTG repeats",
+        "supports": "normal [5, 34]"
+      },
+      {
+        "source": "NBK1165",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1165/bookXML",
+        "quote": "Mutable normal (premutation) alleles. 35-49 CTG repeats. Individuals with CTG expansions in the premutation range have not been reported to have symptoms, but their children are at increased risk of inheriting a larger repeat size and thus having symptoms.",
+        "supports": "premutation [35, 49] (both numerical bounds 35-49 and explicit premutation terminology)"
+      },
+      {
+        "source": "NBK1165",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1165/bookXML",
+        "quote": "Pathogenic variants. Myotonic dystrophy type 1 (DM1) appears to be caused by a single mutational mechanism: expanded CTG trinucleotide repeat (>49).",
+        "supports": "pathogenic [50, null] (>49 = >=50)"
+      },
+      {
+        "source": "PMC11298302",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11298302",
+        "quote": "The number of CTG repeats varies in the normal population from 5 to 34, and within this range the alleles are stably transmitted. Individuals with 35 to 49 repeats (variable alleles) do not have symptoms but their children are at an increased risk of inheriting larger repeats and having symptoms.",
+        "supports": "ACMG 2024 Technical Standard confirmation of normal [5, 34] and unstable non-symptomatic carrier range [35, 49] (termed 'variable alleles')"
+      },
+      {
+        "source": "PMC11298302",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11298302",
+        "quote": "Fully-variable alleles are defined by 50 or more repeats. These repeats are unstable and are associated with disease manifestations.",
+        "supports": "ACMG 2024 Technical Standard confirmation of pathogenic [50, null]"
+      },
+      {
+        "source": "PMC3499739",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML",
+        "quote": "The number of CTG-repeat units in stable nonpathogenic DMPK alleles ranges from 5 to 35.",
+        "supports": "EMQN 2012 alternative 1-repeat-shifted convention (5-35 normal, 36-50 unstable non-DM, >=51 DM1)"
+      }
+    ],
+    "notes": "ACMG 2024 (Seifert et al., PMID:38836869 / PMC11298302) and GeneReviews (NBK1165) count 3' UTR CTG repeats (including the ~3-8% of expansions interrupted by CCG/CGG/CAG/CTC); the pack counts all 3-bp units in segments ['body', 'body2', 'body3'] (CAG and interruptions on '-' strand, trailing 2-bp CA excluded): 0 conversion offset. All numerical boundaries (5-34, 35-49, >=50) and the premutation label for 35-49 are verbatim in NBK1165 ('Mutable normal (premutation) alleles. 35-49 CTG repeats'), and the cutoffs match ACMG 2024 verbatim. Two nuances: (1) ACMG 2024 calls 35-49 'variable alleles' rather than 'premutation' (curation.md interpolated '[premutation]' in brackets, and cited MDF 2018 PMID:30588381 / PMC6294540, which does not state CTG cutoffs), while under tralala's definition ('intermediate = mutable normal, not disease-causing itself') either 'premutation' (reflecting direct single-generation risk of symptomatic >=50 DM1 offspring) or 'intermediate' aligns with NBK1165's co-term 'mutable normal (premutation)'; (2) EMQN 2012 (Kamsteeg et al., PMID:22643181 / PMC3499739) uses 5-35 / 36-50 / >=51 (a 1-repeat boundary shift)."
+  },
+  {
+    "locus": "CANVAS_RFC1",
+    "pack_counts": "all units of segment 'body' (AAAAG reference pentamer on '+' strand; gene orientation CTTTT on '-' strand; hg19/hg38/t2t ref=11; trailing 4-bp AAAA excluded; allele_classes replace ['body', 'body2', 'body3'] with motif-specific pentamer/hexamer units and classify haplotypes per motif with biallelic zygosity_rule, omitting locus-wide ranges.bands; 0 offset vs literature repeat-unit counts within each motif)",
+    "current_bands": [],
+    "proposed_bands": [
+      [
+        "normal",
+        15,
+        500
+      ],
+      [
+        "uncertain",
+        501,
+        599
+      ],
+      [
+        "pathogenic",
+        600,
+        null
+      ]
+    ],
+    "verdict": "partly",
+    "verified_bands": [
+      [
+        "normal",
+        30,
+        500
+      ],
+      [
+        "uncertain",
+        501,
+        599
+      ],
+      [
+        "pathogenic",
+        600,
+        null
+      ]
+    ],
+    "evidence": [
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "The variable pentanucleotide repeats identified in the population differ in terms of motif and size from the reference sequence (AAAAG)9-11.",
+        "supports": "motif-gated architecture and normal reference (AAAAG)9-11"
+      },
+      {
+        "source": "PMC6709527",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC6709527",
+        "quote": "The average size of (AAAAG)exp ranged from 15 to 200 repeats (mean ± s.d. 72 ± s.d. 43), and (AAAGG)exp ranged from 40 to 1,000 (mean ± s.d. 173 ± s.d. 232) (Fig. 4c).",
+        "supports": "benign (AAAAG)exp [15, 200] vs (AAAGG)exp starting at 40 (refuting proposed AAAGG lower bound 15)"
+      },
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "(AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic.",
+        "supports": "AAAGG_exp normal lower bound 30 in normal [30, 500]"
+      },
+      {
+        "source": "PMC10689911",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10689911/fullTextXML",
+        "quote": "Particular attention should be paid to carriers of compound AAGGG/AAAGG expansions when the AAAGG motif is very large (>500 repeats) or the AAGGG motif is interrupted.",
+        "supports": "AAAGG_exp normal/uncertain boundary at 500/501 (normal [30, 500], uncertain [501, 599])"
+      },
+      {
+        "source": "PMC10689911",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10689911/fullTextXML",
+        "quote": "In CANVAS patients, the AAAGG expansions were always ≥600 repeats (mean ± SD, 979 ± 257 repeat units) and were significantly larger than the AAAGG expansions (238 ± 142 repeat units) found in the controls (P < 0.0001), suggesting that, although the AAAGG repeat is usually small and non-pathogenic, as shown in Fig. 2A, larger AAAGG repeat expansions occur and may have a pathogenic role.",
+        "supports": "AAAGG_exp pathogenic [600, null] (and uncertain [501, 599] between >500 flag and >=600 patient minimum)"
+      },
+      {
+        "source": "PMC10689911",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10689911/fullTextXML",
+        "quote": "Notably, we also showed a pathogenic role for large uninterrupted or interrupted AAAGG expansions, whereas AAAAG, AAGAG and AAAGGG expansions are likely always to be benign (Fig. 4).",
+        "supports": "benign classification of AAAAG, AAGAG, and AAAGGG expansions"
+      },
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats (maximum number of repeats in one series: ~4,000) are the most common pathogenic variant in the biallelic state.",
+        "supports": "biallelic AAGGG_exp pathogenic >=250 (confirming >=250 over legacy >=400)"
+      },
+      {
+        "source": "PMC11068103",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11068103/fullTextXML",
+        "quote": "The lowest size for AAGGG repeat expansions detected in this study was 6.5 kb (i.e. ∼250 repeat units).",
+        "supports": "AAGGG_exp >=250 lower bound in 392 biallelic RFC1 patients (smallest Southern-blot estimate 249 RU)"
+      },
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "The number of individuals presenting with manifestations of RFC1-related disorders may be lower than predicted by short-read genome sequencing data due to reduced penetrance, particularly of AAGGG repeat expansions of <250 repeats.",
+        "supports": "reduced penetrance of biallelic AAGGG expansions <250 repeats"
+      },
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC, & variable size-dependent penetrance AAAGG; imperfect repeats w/interruptions are also possible.",
+        "supports": "pathogenic ACAGG and AGGGC motifs and size-dependent penetrance of AAAGG"
+      },
+      {
+        "source": "NBK564656",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK564656/bookXML",
+        "quote": "(AAAGG)10-25(AAGGG)exp(AAAGG)4-6 repeat expansion, identified in individuals of New Zealand Māori and Cook Island ancestry (multiple families) [Beecroft et al 2020]",
+        "supports": "pathogenic Māori complex (AAAGG)10-25(AAGGG)exp(AAAGG)4-6 allele"
+      },
+      {
+        "source": "PMID:32851396",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32851396&rettype=abstract&retmode=text",
+        "quote": "We show a novel, possibly population-specific CANVAS configuration (AAAGG)10-25(AAGGG)exp, which was the cause of CANVAS in all patients.",
+        "supports": "primary cohort confirmation of Māori pathogenic configuration"
+      },
+      {
+        "source": "PMID:33103729",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33103729&rettype=abstract&retmode=text",
+        "quote": "We screened an Asian-Pacific cohort for CANVAS and identified a novel RFC1 repeat expansion motif, (ACAGG)exp, in three affected individuals.",
+        "supports": "primary cohort confirmation of Asia-Pacific pathogenic (ACAGG)exp motif"
+      }
+    ],
+    "notes": "CANVAS_RFC1 is motif-gated: packs/CANVAS_RFC1/pack.json omits ranges.bands (current_bands=[]) and classifies haplotypes per motif via allele_classes[].label with biallelic zygosity_rule (0 unit-count conversion offset within each motif). Locus-wide ranges.bands MUST remain omitted because benign AAAAG (9-11 ref; 12-200 / 15-200 exp), AAAGGG, AAGAG, and AAAGG<=500 overlap in length with pathogenic AAGGG>=250. Here proposed_bands and verified_bands represent the proposed 3-tier length split of AAAGG_exp: (1) proposed lower bound 15 in curation.md's Primary Range-Conflict Table ('AAAGG 15-500') conflated (AAAAG)exp (15-200 in Cortese et al. 2019 PMC6709527) with (AAAGG)exp, whose documented lower bound is 30 (NBK564656 prose: 30-110; matching curation.md Section 3.4) or 40 (PMC6709527 and NBK564656 Table 8: 40-1000); (2) AAAGG <=500 benign, 501-599 uncertain (>500 clinical review cutoff), and >=600 pathogenic (in trans with a second pathogenic expansion) are supported by Dominik et al. 2023 (PMC10689911, 5 sized CANVAS cases including uninterrupted (AAAGG)600/(AAGGG)390 in Case XII-1; NBK564656 Table 8 summarizes this as 'Variable penetrance (pathogenic: >600 repeats)', so reduced_penetrance is also a conservative option for >=600 given small case numbers); (3) all other per-motif claims are confirmed: AAAAG/AAGAG/AAAGGG benign, biallelic AAGGG >=250 pathogenic (<250 reduced penetrance per NBK564656; range 249-3885 / ~250 minimum in Curro et al. 2024 PMC11068103, N=392), and ACAGG (~1,000 RU), Maori (AAAGG)10-25(AAGGG)exp(AAAGG)4-6, and AGGGC (>1,000 RU in NBK564656; 3 sized alleles 1240, 1875, 3200 in PMC10689911) pathogenic."
+  }
+]
