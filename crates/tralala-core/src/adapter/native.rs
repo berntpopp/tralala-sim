@@ -179,8 +179,10 @@ impl ReadSimulator for NativeBasic {
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
         for i in 1..=n {
-            let start = rng.below(len);
-            let end = (start + self.fragment_len(&mut rng, len)).min(len);
+            // Uniform start over the positions where the whole fragment fits (no 3' pileup).
+            let flen = self.fragment_len(&mut rng, len);
+            let start = rng.below(len - flen + 1);
+            let end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
             let rl = frag.len().min(self.read_len as usize);
             let plus = rng.below(2) == 0;
