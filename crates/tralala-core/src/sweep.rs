@@ -14,6 +14,9 @@ fn err(msg: impl std::fmt::Display) -> crate::Error {
     crate::Error::InvalidConfig(vec![format!("sweep: {msg}")])
 }
 
+/// Most child runs one `[sweep]` may expand to.
+pub const MAX_SWEEP: usize = 10_000;
+
 /// One child run: its index, the swept `(path, value)` pairs, and its config (no `[sweep]`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Child {
@@ -63,7 +66,13 @@ pub fn expand(cfg: &RunConfig) -> crate::Result<Vec<Child>> {
             return Err(err(format!("{k} cannot be swept")));
         }
     }
-    let total: usize = cfg.sweep.values().map(Vec::len).product();
+    // Checked: a wrapped product (64 two-value axes -> 0) would look like "no sweep".
+    let total = cfg
+        .sweep
+        .values()
+        .try_fold(1usize, |acc, v| acc.checked_mul(v.len()))
+        .filter(|&n| n <= MAX_SWEEP)
+        .ok_or_else(|| err(format!("expands to more than {MAX_SWEEP} runs")))?;
     let mut base = serde_json::to_value(cfg)?;
     if let Some(o) = base.as_object_mut() {
         o.remove("sweep");
@@ -181,5 +190,12 @@ pack = "p"
         ] {
             assert!(expand(&cfg(bad)).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn huge_sweeps_fail_instead_of_wrapping() {
+        let axes: String = (0..64).map(|i| format!("\"x.k{i}\" = [1, 2]\n")).collect();
+        let e = expand(&cfg(&axes)).expect_err("2^64 runs");
+        assert!(e.to_string().contains("more than"), "{e}");
     }
 }
