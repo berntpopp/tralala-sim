@@ -15,7 +15,7 @@ What `tools/bench.py` simulates today (docs/benchmark.md):
 | Illumina errors | `native_basic`: uniform fragments (400±50), substitutions only, Q30 flat | context-dependent systematic errors, quality decay, indel slippage in homopolymers/STRs, long fragment tail (ReSeq, PMID 33608040) |
 | Coverage | uniform at the locus | GC dropout: in PCR WGS, FMR1 was assessable in 1 of 12 samples, HTT unaffected (EH 2017, PMC5668946) |
 | Library stutter | none in WGS (amplicon only) | PCR libraries have up to 9x more STR errors than PCR-free (Fungtammasan 2015, *Genome Res* 25:736) |
-| Genome background | reads only from locus ±2 kb | off-target IRRs from paralogous repeats genome-wide, mismapped reads, real MAPQ (EH counts IRR pairs genome-wide) |
+| Genome background | reads only from locus ±2 kb | real mapping and MAPQ. **Measured (#60): no effect on EH calls** — with catalogues without `OfftargetRegions`, EH reads only the locus ±1 kb; it matters for EH streaming mode / EHdn only |
 | Flanks | reference sequence, no SNPs | ~1 SNV/kb het, flank indels; phasing callers (strkit, TRGT, LongTR) depend on them |
 | HiFi | PBSIM3 + ccs | MucOneUp measured its PBSIM3 HiFi at ~Q21 vs ≥Q30 real (*for its amplicon profile; ours unmeasured*) |
 | ONT | PBSIM3 ONT model | PBSIM3 ONT error floor ~3.5–4% (MucOneUp docs); R10 real ~2%; repeat indels dominate (LongTR, PMC11229021) |
@@ -104,7 +104,7 @@ hence probe BEDs or a tiling model.
    metrics. Cheapest test of how much "realism" moves the numbers.
 2. **Twin experiment** (§2) on CHM1–CHM13 (short) and HG002 (HiFi/ONT) at the 69 disease loci plus a
    random TR sample from the truth set; realism harness `tools/realism.py`. This is the decision point.
-3. **S2 spike-in** if background/IRR effects show up in the gap (expected for EH on long alleles).
+3. ~~S2 spike-in~~ done (#60): no effect on EH at default settings (22/22 identical calls on HG002 30x); keep it for the twin experiment and for callers that read genome-wide.
 4. **T1 `cas9`, T2 `adaptive`** (no simulator exists for either; PureTarget is the clinical TR assay
    people actually run), then **T3 `capture`** with probe BEDs.
 5. Long-read error fits (L2/L3) only where the twin gap says so.
