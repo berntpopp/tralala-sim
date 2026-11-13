@@ -26,6 +26,7 @@ use crate::io::{fetch, read_fai, write_fasta};
 mod fingerprint;
 mod jobs;
 mod libjobs;
+mod probes;
 mod reads;
 mod snps;
 mod sweep;
@@ -61,7 +62,7 @@ struct Locus {
     /// The locus ± `align_pad_bp` on the reference, aligned against in region mode.
     piece: Piece,
     /// Paralog background haplotypes; loaded only when some library sets `paralogs = true`.
-    paralogs: Vec<Assembled>,
+    paralogs: Vec<(String, Assembled)>,
 }
 
 /// Options from the command line.
@@ -108,6 +109,7 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     let work_root = abs(&out)?.join("work");
     let sims = load_adapters(cfg, &abs(&opts.adapters)?, &work_root)?;
     libjobs::check_libraries(cfg, &loci, &sims)?;
+    let beds = probes::load(cfg, &mut inputs)?;
     for (id, (def, _)) in &sims {
         for (k, v) in &def.params {
             if Path::new(v).is_file() {
@@ -139,7 +141,7 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     }
     for (dir, loci, work, sims) in &runs {
         let align = stage.as_ref().map(|s| (s, work.as_path()));
-        let reads = write_run(dir, cfg, loci, sims, &fp, align)?;
+        let reads = write_run(dir, cfg, loci, sims, &fp, align, &beds)?;
         write_provenance(dir, cfg, &fp, &inputs, &reads)?;
     }
     Ok((out, warnings, fp))
@@ -360,6 +362,7 @@ fn write_run(
     sims: &Sims,
     fp: &str,
     align: Option<(&align::Stage, &Path)>,
+    beds: &probes::Beds,
 ) -> Res<Vec<ReadsInfo>> {
     fs::create_dir_all(dir.join("reads")).map_err(ctx(dir.display()))?;
     let mut fa = Vec::new();
@@ -386,7 +389,7 @@ fn write_run(
         .unwrap_or("00000000");
     let mut infos = Vec::new();
     for (li, lib) in cfg.library.iter().enumerate() {
-        let jobs = library_jobs(lib, li, cfg.run.seed, loci)?;
+        let jobs = library_jobs(lib, li, cfg.run.seed, loci, beds.get(&li))?;
         for id in lib.adapters().0 {
             let (def, sim) = &sims[id];
             let ctx_info = RunCtx {

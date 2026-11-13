@@ -194,6 +194,9 @@ pub enum Library {
         /// ONT adaptive sampling: off-target reads ejected early (`library::Adaptive`).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         adaptive: Option<crate::library::Adaptive>,
+        /// Probe-based hybrid capture (`crate::capture::Probes`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        probes: Option<crate::capture::Probes>,
     },
     Amplicon {
         assay: String,
@@ -320,12 +323,21 @@ impl Library {
         }
     }
 
-    /// Capture/GC read thinning, when a WGS library sets `capture` or `gc`.
+    /// Capture/GC/probe read thinning, when a WGS library sets `capture`, `gc` or `probes`.
     #[must_use]
     pub fn thinning(&self) -> Option<crate::library::Thinning<'_>> {
         match self {
-            Self::Wgs { capture, gc, .. } if !capture.is_empty() || !gc.is_empty() => {
-                Some(crate::library::Thinning { capture, gc })
+            Self::Wgs {
+                capture,
+                gc,
+                probes,
+                ..
+            } if !capture.is_empty() || !gc.is_empty() || probes.is_some() => {
+                Some(crate::library::Thinning {
+                    capture,
+                    gc,
+                    probes: probes.as_ref(),
+                })
             }
             _ => None,
         }

@@ -154,6 +154,8 @@ pub struct Thinning<'a> {
     pub capture: &'a BTreeMap<String, f64>,
     /// `[gc_fraction, weight]` points, strictly increasing in GC; empty = no GC effect.
     pub gc: &'a [[f64; 2]],
+    /// Hybrid capture: off-target templates kept at `off_target` (`crate::capture`).
+    pub probes: Option<&'a crate::capture::Probes>,
 }
 
 impl Thinning<'_> {
@@ -183,6 +185,11 @@ impl Thinning<'_> {
                 p.push(format!("gc[{i}]: GC fractions must be strictly increasing"));
             }
         }
+        p.extend(
+            self.probes
+                .map(crate::capture::Probes::check)
+                .unwrap_or_default(),
+        );
         p
     }
 
@@ -212,13 +219,14 @@ impl Thinning<'_> {
     }
 
     /// Weight of a template on `[start, end)` of `hap`: the capture weight averaged by bp over
-    /// the map records it overlaps, times the GC weight of its bases.
+    /// the map records it overlaps, times the GC weight of its bases, times the probe weight
+    /// given the haplotype's probe `spans` (`capture::hap_spans`; ignored without `probes`).
     #[must_use]
     #[expect(
         clippy::cast_precision_loss,
         reason = "haplotype lengths are far below 2^53"
     )]
-    pub fn weight(&self, hap: &Assembled, start: u64, end: u64) -> f64 {
+    pub fn weight(&self, hap: &Assembled, spans: &[(u64, u64)], start: u64, end: u64) -> f64 {
         let (mut sum, mut bp) = (0.0, 0u64);
         let first = hap.map.partition_point(|r| r.hap_end <= start);
         for r in hap.map[first..].iter().take_while(|r| r.hap_start < end) {
@@ -230,7 +238,10 @@ impl Thinning<'_> {
             sum += o as f64 * self.capture.get(key).copied().unwrap_or(1.0);
             bp += o;
         }
-        let cap = if bp == 0 { 1.0 } else { sum / bp as f64 };
+        let mut cap = if bp == 0 { 1.0 } else { sum / bp as f64 };
+        if let Some(p) = self.probes {
+            cap *= p.weight(spans, start, end);
+        }
         let at =
             |v: u64| usize::try_from(v).map_or(hap.sequence.len(), |v| v.min(hap.sequence.len()));
         let seq = &hap.sequence[at(start).min(at(end))..at(end)];
@@ -243,12 +254,18 @@ impl Thinning<'_> {
 
     /// Keep a template? Without an origin (e.g. an adapter dimer) always, with no draw;
     /// otherwise with probability `weight / max_weight()`, one draw from `rng`.
-    pub fn keep(&self, hap: &Assembled, span: Option<(u64, u64)>, rng: &mut Stream) -> bool {
+    pub fn keep(
+        &self,
+        hap: &Assembled,
+        spans: &[(u64, u64)],
+        span: Option<(u64, u64)>,
+        rng: &mut Stream,
+    ) -> bool {
         let Some((start, end)) = span else {
             return true;
         };
         let m = self.max_weight();
-        m > 0.0 && rng.unit_f64() * m < self.weight(hap, start, end)
+        m > 0.0 && rng.unit_f64() * m < self.weight(hap, spans, start, end)
     }
 }
 
@@ -350,30 +367,33 @@ mod tests {
         let t = Thinning {
             capture: &capture,
             gc: &[],
+            probes: None,
         };
         let h = hap();
-        assert!((t.weight(&h, 0, 100) - 1.0).abs() < 1e-12);
-        assert!((t.weight(&h, 100, 150) - 0.2).abs() < 1e-12);
+        assert!((t.weight(&h, &[], 0, 100) - 1.0).abs() < 1e-12);
+        assert!((t.weight(&h, &[], 100, 150) - 0.2).abs() < 1e-12);
         // 50 bp flank + 50 bp repeat: the bp-weighted mean, not the min or product.
-        assert!((t.weight(&h, 50, 150) - 0.6).abs() < 1e-12);
+        assert!((t.weight(&h, &[], 50, 150) - 0.6).abs() < 1e-12);
         assert!((t.max_weight() - 1.0).abs() < 1e-12);
         let gc = [[0.0, 0.5], [0.5, 1.0], [1.0, 0.2]];
         let none = BTreeMap::new();
         let g = Thinning {
             capture: &none,
             gc: &gc,
+            probes: None,
         };
-        assert!((g.weight(&h, 100, 150) - 0.5).abs() < 1e-12); // GC 0
-        assert!((g.weight(&h, 0, 100) - 0.2).abs() < 1e-12); // GC 1, soft-masked too
-        assert!((g.weight(&h, 75, 125) - 1.0).abs() < 1e-12); // GC 0.5
-        assert!((g.weight(&h, 50, 150) - 1.0).abs() < 1e-12);
-        assert!((g.weight(&h, 90, 140) - 0.7).abs() < 1e-12); // GC 0.2: 0.5 + 0.5 * 0.2 / 0.5
+        assert!((g.weight(&h, &[], 100, 150) - 0.5).abs() < 1e-12); // GC 0
+        assert!((g.weight(&h, &[], 0, 100) - 0.2).abs() < 1e-12); // GC 1, soft-masked too
+        assert!((g.weight(&h, &[], 75, 125) - 1.0).abs() < 1e-12); // GC 0.5
+        assert!((g.weight(&h, &[], 50, 150) - 1.0).abs() < 1e-12);
+        assert!((g.weight(&h, &[], 90, 140) - 0.7).abs() < 1e-12); // GC 0.2: 0.5 + 0.5 * 0.2 / 0.5
         let one = [[0.3, 0.7]];
         let flat = Thinning {
             capture: &none,
             gc: &one,
+            probes: None,
         };
-        assert!((flat.weight(&h, 0, 10) - 0.7).abs() < 1e-12);
+        assert!((flat.weight(&h, &[], 0, 10) - 0.7).abs() < 1e-12);
         assert!((flat.max_weight() - 0.7).abs() < 1e-12);
     }
 
@@ -383,13 +403,14 @@ mod tests {
         let t = Thinning {
             capture: &capture,
             gc: &[],
+            probes: None,
         };
         assert!((t.max_weight() - 2.0).abs() < 1e-12);
         let h = hap();
         let draws = |span| {
             let mut rng = Stream::new(7, "thin/0/a/h");
             (0..20_000)
-                .map(|_| t.keep(&h, span, &mut rng))
+                .map(|_| t.keep(&h, &[], span, &mut rng))
                 .collect::<Vec<_>>()
         };
         let rep = draws(Some((100, 150)));
@@ -406,9 +427,10 @@ mod tests {
         let z = Thinning {
             capture: &zero,
             gc: &[],
+            probes: None,
         };
         let mut rng = Stream::new(7, "x");
-        assert!(!z.keep(&h, Some((100, 150)), &mut rng));
+        assert!(!z.keep(&h, &[], Some((100, 150)), &mut rng));
     }
 
     #[test]
@@ -423,6 +445,7 @@ mod tests {
         let p = Thinning {
             capture: &capture,
             gc: &gc,
+            probes: None,
         }
         .check(&segs);
         assert_eq!(p.len(), 7, "{p:?}");
@@ -431,6 +454,7 @@ mod tests {
         let fine = Thinning {
             capture: &ok,
             gc: &good,
+            probes: None,
         };
         assert_eq!(fine.check(&segs), Vec::<String>::new());
     }

@@ -237,6 +237,45 @@ paralogs = true                                 # background reads from the pack
   entry's `chrom`. With `align`, the build's reference must use `align = "genome"`, since region
   mode has no paralog sequence to align to.
 
+## Hybrid capture with probes (`wgs` libraries)
+
+Exome and panel libraries: random fragments are pulled down by a bait set.
+
+```toml
+[[library]]
+kind     = "wgs"
+coverage = 100.0                       # depth on target
+adapters = ["reseq2"]
+probes   = { bed = "twist_exome2_hg38_targets.bed", overlap = 0.5, off_target = 0.2 }
+capture  = { flank = 1.0, aag = 0.39 } # optional: a repeat interior captured less efficiently
+gc       = "pcr"                       # optional
+```
+
+- **BED.** `chrom start end [...]`, 0-based half-open, tab-separated, in the contig names of the
+  sample build's reference (after `chrom_alias`); `#`, `track` and `browser` lines are skipped;
+  overlapping or touching intervals merge. Probe or target BEDs both work. Malformed lines,
+  `start >= end` and contigs missing from the `.fai` are errors. The BED is a path, never copied
+  into the output; its SHA-256 is `inputs["probes/{library}"]` in `provenance.json` and in the
+  fingerprint. Do not commit vendor BEDs whose licence forbids redistribution.
+- **Onto haplotypes.** Each haplotype's coordinate map carries the probes over: flank records and
+  `reference` segments 1:1; a probe that overlaps the locus repeat interval on the reference
+  (`[start0, end)` of the build) covers every unit of the haplotype, however long, since a bait
+  in a repeat binds each copy. Paralog background haplotypes map 1:1 on their own contig.
+- **On target.** A template `[s, e)` is on target when it overlaps one merged probe span by at
+  least `overlap ×` the shorter of the two: of the probe for 120 bp baits under a 300 bp
+  fragment (Wessim2's and MucOneUp's `binding_min`, default 0.5), of the template for targets
+  longer than it. On-target templates weigh 1, off-target ones `off_target`: the relative depth
+  outside the probes (`coverage × off_target`), not the genome-wide off-target read fraction of
+  a real exome, which only a whole-genome background gives.
+- **Combination.** The probe weight multiplies the `capture` and `gc` weights of the same
+  template and goes through the [thinning](#capture-gc-stutter-and-paralog-reads-wgs-libraries)
+  draw (no extra stream, no extra oversimulation since it is at most 1). A repeat-interior
+  penalty is a `capture` segment weight, e.g. MucOneUp's 0.39 for the MUC1 VNTR in Twist v2
+  exomes (1,043 samples).
+- ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
+  probe density); off-target reads only come from the simulated windows. Upgrade: per-probe
+  efficiency from a fitted twin, and a genome background (spike-in, `--background`).
+
 ## Adaptive sampling (`wgs` libraries)
 
 ```toml
