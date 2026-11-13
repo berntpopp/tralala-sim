@@ -46,7 +46,11 @@ fn pack(dir: &Path) -> PathBuf {
         .parent()
         .unwrap()
         .join(format!("tralala-artefact-{}.pack.json", std::process::id()));
-    fs::write(&path, serde_json::to_string_pretty(&p).unwrap()).unwrap();
+    // Tests run in parallel and rewrite the same bytes: write aside, then rename atomically, so a
+    // reader never sees a half-written file.
+    let tmp = dir.join("pack.json.tmp");
+    fs::write(&tmp, serde_json::to_string_pretty(&p).unwrap()).unwrap();
+    fs::rename(&tmp, &path).unwrap();
     path
 }
 
