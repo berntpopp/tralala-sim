@@ -119,6 +119,36 @@ fn class_reference_segments_are_checked_like_base_ones() {
     Pack::from_json(&v.to_string()).unwrap();
 }
 
+#[test]
+fn class_ids_segment_ids_and_weights_are_checked() {
+    let reserved = "allele_classes/1: id \"default\" is reserved or repeated";
+    rejects(
+        |v| v["allele_classes"][1]["id"] = json!("default"),
+        reserved,
+    );
+    rejects(
+        |v| v["allele_classes"][1]["id"] = json!("dup"),
+        "allele_classes/1: id \"dup\" is reserved or repeated",
+    );
+    rejects(
+        |v| {
+            let s = v["allele_classes"][1]["segments"][0].clone();
+            v["allele_classes"][1]["segments"]
+                .as_array_mut()
+                .unwrap()
+                .push(s);
+        },
+        "allele_classes/1 (hyb): duplicate segment ids",
+    );
+    rejects(
+        |v| {
+            v["allele_classes"][0]["weight"] = json!(0.6);
+            v["allele_classes"][1]["weight"] = json!(0.6);
+        },
+        "allele_classes: weights sum to",
+    );
+}
+
 fn spec(class: &str, variants: Vec<VariantPlacement>) -> HaplotypeSpec {
     HaplotypeSpec {
         copy: 1,
