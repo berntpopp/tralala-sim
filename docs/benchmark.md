@@ -607,22 +607,30 @@ ExpansionHunter 5.0.0 (`bench.py call --caller ...`, conversions in `tools/calle
 (`tools/diverse.py`: 71 packs, genotype strata, allele classes, XY, somatic, 15/30/60x, hg19/T2T subset; 1,048
 genotypes). Set, installs, licences, conventions, the other arms and the full discussion:
 [benchmark-short.md](benchmark-short.md). ReSeq2 HG002 profile, hg38, XX, 30x; each cell is exact / within
-max(1 unit, 10 %) / mean signed error in units, against `al_units` (EH: truth `REPCN`, per segment). ScatTR, STRling
+max(1 unit, 10 %) / mean signed error in units (no-calls), against `al_units` (EH: truth `REPCN`, per segment). ScatTR, STRling
 and EHdn are sized on the longer allele only; adVNTR runs on the four VNTR packs with a model (24 genotypes).
 
-| Stratum | n | ExpansionHunter | GangSTR | HipSTR | adVNTR | ScatTR | STRling | EHdn |
+| Genotypes (longer allele) | n | ExpansionHunter | GangSTR | HipSTR | adVNTR | ScatTR | STRling | EHdn |
 |---|---|---|---|---|---|---|---|---|
-| normal | 78 | 0.86 / 0.94 / −3.0 | 0.52 / 0.62 / −9.6 | 0.42 / 0.42 / −7.8 | 0.25 / 0.50 / −0.5 | 0.04 / 0.14 / 18.3 | 0.00 / 0.03 / −4.1 | 0.00 / 0.03 / 1.5 |
-| intermediate | 67 | 0.87 / 0.91 / −0.8 | 0.48 / 0.64 / −8.0 | 0.41 / 0.41 / −10.2 | 0.33 / 0.33 / −5.0 | 0.02 / 0.16 / 19.7 | 0.00 / 0.05 / −5.8 | 0.00 / 0.03 / −1.7 |
-| exp_in_read (≤ 120 bp) | 50 | 0.92 / 0.98 / 0.0 | 0.37 / 0.46 / −7.5 | 0.30 / 0.30 / −5.5 | 0.00 / 0.00 / 0.0 | 0.00 / 0.04 / 14.8 | 0.02 / 0.15 / −1.5 | 0 / 0 / no call |
-| beyond_2x (300 bp) | 69 | 0.07 / 0.35 / −11.6 | 0.00 / 0.00 / −63.8 | 0.00 / 0.00 / −74.3 | 0.00 / 0.00 / −14.5 | 0.02 / 0.33 / −5.2 | 0.02 / 0.08 / −24.8 | 0.02 / 0.30 / −11.7 |
-| beyond_5x (750 bp) | 70 | 0.07 / 0.07 / −105.5 | 0.00 / 0.00 / −197.1 | 0.00 / 0.00 / −218.3 | 0.00 / 0.00 / −45.8 | 0.00 / 0.16 / −42.7 | 0.00 / 0.00 / −137.2 | 0.00 / 0.00 / −120.2 |
-| very_long (1.5 kb) | 68 | 0.07 / 0.07 / −309.4 | 0.00 / 0.00 / −432.7 | 0.00 / 0.00 / −446.4 | 0.00 / 0.00 / −87.3 | 0.00 / 0.15 / −143.5 | 0.00 / 0.00 / −371.5 | 0.00 / 0.00 / −359.2 |
-| hom_expanded (AR) | 8 | 0.00 / 0.38 / −7.4 | 0.00 / 0.00 / −76.6 | 0.00 / 0.00 / −90.0 | 0.00 / 0.00 / −26.7 | 0.00 / 0.00 / 29.3 | 0.00 / 0.12 / 29.5 | 0.00 / 0.12 / 20.2 |
-| class | 26 | 0.31 / 0.31 / −203.2 | 0.04 / 0.17 / −251.2 | 0.04 / 0.04 / −159.9 | 0.00 / 0.00 / −9.0 | 0.00 / 0.12 / −62.0 | 0.00 / 0.00 / −234.2 | 0.00 / 0.04 / −403.7 |
-| somatic | 5 | 0.20 / 0.20 / −20.8 | 0.00 / 0.00 / −52.2 | 0.00 / 0.00 / −38.0 | | 0.00 / 0.75 / −0.3 | 0.00 / 0.00 / −31.5 | 0.25 / 0.25 / −12.5 |
+| normal + intermediate + exp_in_read, ≤ 100 bp | 83 | 1.00 / 1.00 / 0.0 (0) | 0.88 / 0.93 / −0.7 (0) | 0.72 / 0.72 / −0.3 (22) | 0.50 / 0.50 / 4.0 | 0.00 / 0.00 / 28.2 (12) | – (83) | – (83) |
+| same, 101–150 bp | 73 | 0.90 / 1.00 / −0.2 (0) | 0.14 / 0.38 / −8.7 (0) | 0.13 / 0.13 / −11.0 (48) | 0.00 / 0.50 / −4.5 | 0.01 / 0.10 / 9.5 (6) | 0.01 / 0.14 / −2.5 (42) | 0.00 / 0.00 / 7.0 (67) |
+| same, 151–300 bp | 34 | 0.65 / 0.79 / 0.4 (2) | 0.00 / 0.05 / −36.0 (2) | 0.00 / 0.00 / −20.3 (18) | 0.00 / 0.00 / −9.0 | 0.14 / 0.71 / 1.2 (2) | 0.00 / 0.10 / −1.9 (12) | 0.00 / 0.14 / 1.8 (16) |
+| beyond_2x (300 bp) | 69 | 0.07 / 0.35 / −11.6 (1) | 0.00 / 0.00 / −63.7 (1) | 0.00 / 0.00 / −74.3 (60) | 0.00 / 0.00 / −14.5 | 0.02 / 0.33 / −5.2 (5) | 0.02 / 0.08 / −24.9 (21) | 0.02 / 0.30 / −11.7 (18) |
+| beyond_5x (750 bp) | 70 | 0.07 / 0.07 / −105.5 (1) | 0.00 / 0.00 / −197.1 (1) | 0.00 / 0.00 / −218.3 (47) | 0.00 / 0.00 / −45.8 | 0.00 / 0.16 / −42.7 (6) | 0.00 / 0.00 / −137.2 (21) | 0.00 / 0.00 / −120.2 (20) |
+| very_long (1.5 kb) | 68 | 0.07 / 0.07 / −309.4 (1) | 0.00 / 0.00 / −432.7 (1) | 0.00 / 0.00 / −446.4 (47) | 0.00 / 0.00 / −87.3 | 0.00 / 0.15 / −143.5 (9) | 0.00 / 0.00 / −371.5 (18) | 0.00 / 0.00 / −359.2 (17) |
+| hom_expanded (AR) | 8 | 0.00 / 0.38 / −7.5 (1) | 0.00 / 0.00 / −76.6 (1) | 0.00 / 0.00 / −90.0 (7) | 0.00 / 0.00 / −26.7 | 0.00 / 0.00 / 29.3 (1) | 0.00 / 0.12 / 29.5 (4) | 0.00 / 0.12 / 20.2 (2) |
+| class | 26 | 0.31 / 0.31 / −203.1 (0) | 0.04 / 0.17 / −251.2 (1) | 0.04 / 0.04 / −159.9 (16) | 0.00 / 0.00 / −9.0 | 0.00 / 0.12 / −61.9 (0) | 0.00 / 0.00 / −234.2 (15) | 0.00 / 0.04 / −403.7 (14) |
+| somatic | 5 | 0.20 / 0.20 / −20.8 (0) | 0.00 / 0.00 / −52.3 (0) | 0.00 / 0.00 / −38.0 (3) | | 0.00 / 0.75 / −0.3 (1) | 0.00 / 0.00 / −31.5 (0) | 0.25 / 0.25 / −12.5 (0) |
 
-(`exact` for EH beyond the read comes from fixed per-segment rows.) Detection of expanded alleles (calls at
+The `normal` stratum puts copy 2 at the top of the normal band, which is above 100 bp for 41 of 78 packs (FRA2A
+38 × 3 = 114 bp, SCA27B 199 × 3 = 597 bp), so the three short strata are pooled and split by the longer truth
+allele. At ≤ 100 bp every caller that counts the interval agrees with truth whenever it calls: ExpansionHunter
+83/83, GangSTR's misses are 93–105 bp alleles (SCA2 31 → 28, SCA4 31 → 24, FRDA 33 → 23; it finds no enclosing
+read for them, its search grid stops at the longest enclosed allele) and impure 5-mer loci (FAME1/FAME8 ±1);
+HipSTR's 23 misses are 22 no-calls (4 period > 9 by design, 2 in the NUTM2B-AS1 segmental duplication, the rest
+`FLANK_INDEL_FRAC`/`FLANK_ASSEMBLY_CYCLIC` at 66–99 bp alleles) and one 99 bp allele called short. No signed
+offset (catalogue start/end, motif phase, HipSTR's GB convention) shows up: every called ≤ 100 bp genotype except
+those is exact. (`exact` for EH beyond the read comes from fixed per-segment rows.) Detection of expanded alleles (calls at
 truth-expanded loci): EHdn 45/63, 44/64, 45/62 at 300 bp / 750 bp / 1.5 kb with 4/59 calls on `normal`; STRling
 42/63, 43/64, 44/62 with 10/59; ScatTR calls nearly everything (58/63, 51/59 on `normal`). Every miss beyond the
 read is a caller limit: window-bound callers (GangSTR, HipSTR, adVNTR) never see the fully repetitive pairs, which

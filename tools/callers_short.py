@@ -320,10 +320,9 @@ def run(a, bam, d, prefix):
 
 
 def table(work, callers):
-    """Per caller x (arm, build, sex, coverage, stratum): metrics against `al_units` (the interval count every
-    caller here reports), against truth REPCN for ExpansionHunter (as above; its per-segment rows carry their
-    segment truth), plus detection for
-    discovery callers (truth expanded = a truth REPCN above the pack's normal maximum; detected = any call;
+    """Per caller x (arm, build, sex, coverage, stratum, longer-allele bp bin): metrics against `al_units` (the
+    interval count every caller here reports), against truth REPCN for ExpansionHunter (its per-segment rows carry
+    their segment truth), plus detection for discovery callers (truth expanded = a truth REPCN above the pack's normal maximum; detected = any call;
     sized on the longer allele only)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import bench
@@ -344,10 +343,10 @@ def table(work, callers):
                 r = dict(zip(hdr, ln.split("\t")))
                 if Path(r["run"]).name != f"sweep-{idx:04d}":
                     continue
-                key = (c, f[5], f[4], f[6], f[7], label)
+                key = (c, f[5], f[4], f[6], f[7], label, r.get("stratum", ""))  # + the longer allele's bp bin
                 groups.setdefault(key, []).append((r, f[9]))
-    cols = ["caller", "arm", "build", "sex", "coverage", "stratum", "n", "no_call", "exact", "within1",
-            "within10pct", "mean_signed_err", "ci_contains", "expanded", "detected_expanded", "detected_normal"]
+    cols = ["caller", "arm", "build", "sex", "coverage", "stratum", "allele_bp", "n", "no_call", "exact", "within1",
+            "within10pct", "mean_signed_err", "n_sized", "ci_contains", "expanded", "detected_expanded", "detected_normal"]
     out = ["\t".join(cols)]
     for key in sorted(groups):
         rs = groups[key]
@@ -375,7 +374,7 @@ def table(work, callers):
         n = len(rs)
         frac = lambda x, d: f"{x}/{d}" if d else "-"
         out.append("\t".join(map(str, [*key, n, n - called, frac(exact, n), frac(w1, n), frac(w10, n),
-                                        f"{sum(errs) / len(errs):.1f}" if errs else "NA", frac(ci_ok, ci_n),
+                                        f"{sum(errs) / len(errs):.1f}" if errs else "NA", len(errs), frac(ci_ok, ci_n),
                                         exp_n, frac(det_exp, exp_n), frac(det_norm, norm_n)])))
     return "\n".join(out) + "\n"
 
