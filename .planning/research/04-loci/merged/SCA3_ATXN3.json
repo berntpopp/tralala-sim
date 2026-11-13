@@ -3879,7 +3879,48 @@
    "value": 44
   },
   "benign_min": {
-   "confirmed_by": [
+   "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC11522074",
+     "note": "The ATXN3 repeat is complex with the reference sequence ( NM_004993.6 ) incorporating two synonymous glutamine-encoding CAA variants at positions three and six, and a non-synonymous lysine-encoding AAG variant at position four, i.e., (CAG) 2 (CAA) 1 (AAG) 1 (CAG) 1 (CAA) 1 (CAG) x (Kawaguchi et al. ",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11522074/fullTextXML"
+    },
+    {
+     "id": "PMC13107179",
+     "note": "Standard diagnostic practice includes this region for calculating the number of repeats from the PCR assay as the sequence is not detected by this technique. This results in four additional repeats calculated by the PCR assay compared to STRipy.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13107179/fullTextXML"
+    },
+    {
+     "id": "NBK1196",
+     "note": "Normal. 12 to 44 CAG repeats. Overall, 93.5% of normal alleles have fewer than 31 CAG repeats.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1196/"
+    },
+    {
+     "id": "PMID:15457499",
+     "note": "We report a three generation Indian pedigree with the proband having 45 repeats at the Machado Joseph Disease (MJD)/spinocerebellar ataxia 3 (SCA3) disease locus. The proband exhibited clinical features of SCA and showed signs of cerebellar and brainstem atrophy on the MRI scan. The 45 repeat allele",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15457499&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC11311680",
+     "note": "Normal ATXN3 alleles contain 12\u201344 CAG repeats, while expanded alleles contain ~60\u201387 repeats [ 1 , 6 ]. Intermediate alleles (45\u201359 CAG repeats) tend to be unstable and can expand into the pathogenic fully penetrant range in successive generations. Individuals carrying an intermediate allele may ex",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11311680/fullTextXML"
+    },
+    {
+     "id": "PMC12563690",
+     "note": "Normal alleles in this cohort range from 12 to 40 repeats (n = 6510; mean = 21 repeats), and are shown in Figure 3 A, whilst expanded alleles that range from 58 to 91 repeats (n = 86; mean = 69 repeats) are shown in Figure 3 B.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12563690/fullTextXML"
+    },
     {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "benign_min",
@@ -3896,18 +3937,63 @@
      "url": "https://api.stripy.org/locus/ATXN3"
     }
    ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA3_ATXN3"
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "benign_min",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA3_ATXN3"
+    },
+    "value": 11
    },
-   "value": 11
+   "value": 12
   },
   "categories": {
    "provenance": [
+    {
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMC11522074",
+     "note": "The ATXN3 repeat is complex with the reference sequence ( NM_004993.6 ) incorporating two synonymous glutamine-encoding CAA variants at positions three and six, and a non-synonymous lysine-encoding AAG variant at position four, i.e., (CAG) 2 (CAA) 1 (AAG) 1 (CAG) 1 (CAA) 1 (CAG) x (Kawaguchi et al. ",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11522074/fullTextXML"
+    },
+    {
+     "id": "PMC13107179",
+     "note": "Standard diagnostic practice includes this region for calculating the number of repeats from the PCR assay as the sequence is not detected by this technique. This results in four additional repeats calculated by the PCR assay compared to STRipy.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13107179/fullTextXML"
+    },
+    {
+     "id": "NBK1196",
+     "note": "Normal. 12 to 44 CAG repeats. Overall, 93.5% of normal alleles have fewer than 31 CAG repeats.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK1196/"
+    },
+    {
+     "id": "PMID:15457499",
+     "note": "We report a three generation Indian pedigree with the proband having 45 repeats at the Machado Joseph Disease (MJD)/spinocerebellar ataxia 3 (SCA3) disease locus. The proband exhibited clinical features of SCA and showed signs of cerebellar and brainstem atrophy on the MRI scan. The 45 repeat allele",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15457499&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC11311680",
+     "note": "Normal ATXN3 alleles contain 12\u201344 CAG repeats, while expanded alleles contain ~60\u201387 repeats [ 1 , 6 ]. Intermediate alleles (45\u201359 CAG repeats) tend to be unstable and can expand into the pathogenic fully penetrant range in successive generations. Individuals carrying an intermediate allele may ex",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11311680/fullTextXML"
+    },
+    {
+     "id": "PMC12563690",
+     "note": "Normal alleles in this cohort range from 12 to 40 repeats (n = 6510; mean = 21 repeats), and are shown in Figure 3 A, whilst expanded alleles that range from 58 to 91 repeats (n = 86; mean = 69 repeats) are shown in Figure 3 B.",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12563690/fullTextXML"
+    },
     {
      "id": "NBK1196:diagnosis",
      "source": "GeneReviews",
@@ -3920,6 +4006,8 @@
      "source": "STRchive"
     }
    ],
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "replaces": null,
    "value": {
     "full_penetrance": [
      60,
@@ -3930,7 +4018,7 @@
      59
     ],
     "normal": [
-     11,
+     12,
      44
     ]
    }

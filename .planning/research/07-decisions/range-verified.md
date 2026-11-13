@@ -57,3 +57,8 @@ Evidence (verbatim quotes, URLs, notes): `range-verify/B1.json` … `B6.json`.
   SCA10_ATXN10 (pathogenic from 851).
 - **No change:** EPM1_CSTB, OPDM4_RILPL1, OPML1_NUTM2B-AS1 (verification kept the current bands, proposal rejected);
   CANVAS_RFC1 (motif-gated; the pack has no length bands per allele class, so AAAGG stays `uncertain`).
+- **Round 3 (overlay conflicts never source-checked; `range-verify/B7.json`, 57/57 quotes script-checked):**
+  applied DBQD2_XYLT1 pathogenic ≥120 (was 110 from STRipy; 21–119 uncertain) and SCA3_ATXN3 normal floor 12
+  (GeneReviews NBK1196). Confirmed unchanged: OPDM_TBC1D7 (83–148), MRUPAV_PLIN4 (≥37), SCA2_ATXN2 (normal ≤31),
+  FAME3_MARCHF6 (motif-gated). Rejected for now: SCA_EP400 pathogenic ≥44 (two preprints plus a count conversion;
+  revisit once peer-reviewed), so ≥71 stays. Other overlay conflicts (coordinates, conventions) keep the curated choice.

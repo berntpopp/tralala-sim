@@ -869,11 +869,42 @@
   "pathogenic_min": {
    "provenance": [
     {
-     "note": "conflict length_model.pathogenic_min: STRchive 72, STRipy 110; Phase 1 chose 110",
+     "file": ".planning/research/07-decisions/range-verified.md",
+     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
      "source": "tralala curation"
+    },
+    {
+     "id": "PMC7348995",
+     "note": "By applying methylation-specific PCR (MS-PCR) and Southern blot analysis, the authors found dense methylation of the region within 5\u2032 of the XYLT1 exon 1 and the presence of a larger allele (from 216 to 360 bp) compared to the wild type (WT) allele (ranging from 27 to 60).",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7348995/fullTextXML"
+    },
+    {
+     "id": "PMC8918734",
+     "note": "LOF BSS XYLT1 Promoter CGG 9\u201320 120\u2013800 LaCroix et al. (2019)",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8918734/fullTextXML"
+    },
+    {
+     "id": "PMC11006399",
+     "note": "BSS AR 16p12.3 XYLT1 Promoter CGG 9-20 120-800",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11006399/fullTextXML"
+    },
+    {
+     "id": "PMID:30554721",
+     "note": "Southern blot studies combined with repeat expansion analysis of genome sequence data showed that the hypermethylation is associated with expansion of a GGC repeat in the XYLT1 promoter region that is not present in the reference genome, confirming that BSS is a trinucleotide repeat expansion disord",
+     "source": "primary source (verified quote)",
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30554721&rettype=abstract&retmode=text"
+    },
+    {
+     "id": "PMC13277683",
+     "note": "distinct VDD scenarios, including a CTG expansion (up to 1,209 repeats) in DMPK (MIM: 605377 ), a CAGG expansion (up to 5,779 repeats) in CNBP (MIM: 116955 ), and GGC repeats (222 and 477 repeats) in XYLT1 (MIM: 608124 )",
+     "source": "primary source (verified quote)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13277683/fullTextXML"
     }
    ],
-   "reason": "apply the recorded conflict decision (conflicts: chosen 110, 'use 110 for definite, flag 72-109'); 72-109 becomes an uncertain gap",
+   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -885,7 +916,7 @@
     },
     "value": 72
    },
-   "value": 110
+   "value": 120
   }
  },
  "links": {
