@@ -1,0 +1,107 @@
+# PacBio PureTarget 20-locus repeat-expansion panel simulation (HiFi Cas9 both_ends).
+# Paths are relative to the repository root; requires GRCh38 (`ref/hg38.fa` + `.fai` +
+# `ref/hg38.fa.map-hifi.mmi`) and external tools `pbsim`, `ccs`, `minimap2`, `samtools`.
+
+[run]
+seed    = 1
+out_dir = "out/puretarget"
+threads = 8
+
+[reference.hg38]
+fasta = "ref/hg38.fa"
+align = "genome"
+
+[sample]
+build = "hg38"
+sex   = "XY"
+name  = "HG002"
+
+[[locus]]
+pack = "packs/SBMA_AR/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/DRPLA_ATN1/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA1_ATXN1/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA10_ATXN10/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA2_ATXN2/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA3_ATXN3/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA7_ATXN7/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA8_ATXN8OS/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/FTDALS1_C9orf72/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA6_CACNA1A/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/DM2_CNBP/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/DM1_DMPK/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/FXS_FMR1/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/FRDA_FXN/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/HD_HTT/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/OPMD_PABPN1/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA12_PPP2R2B/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/CANVAS_RFC1/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/SCA17_TBP/pack.json"
+flank_bp = 5000
+
+[[locus]]
+pack = "packs/FECD3_TCF4/pack.json"
+flank_bp = 5000
+
+[[library]]
+kind                = "cas9"
+mode                = "both_ends"
+cuts                = "docs/examples/puretarget_cuts_hg38.bed"
+reads               = 6000
+off_target_fraction = 0.81
+off_target_length   = { mean = 7208.0, sd = 5569.0 }
+adapters            = ["pbsim3_hifi"]
+align               = { pbsim3_hifi = "minimap2_hifi" }

@@ -533,3 +533,27 @@ Targeted reference for the `cas9` library (PacBio PureTarget repeat expansion pa
 reads on target (± 5 kb), 99 % of target reads start and end within 50 bp of the per-target modal cut site,
 read length median 4.07 kb, 13 % of spanning HiFi reads off the modal repeat length (stutter plus error). All
 replicate distances sit at the replicate floor, so the tool's own noise is small at ~5,000 reads.
+
+Validation of `cas9` `both_ends` (`docs/examples/puretarget_cas9.toml`, `docs/examples/puretarget_cuts_hg38.bed`;
+all 20 PureTarget targets exist as hg38 packs, XY, `reads = 6000` → 5,552 mapped primary HiFi reads, `pbsim3_hifi`
++ `ccs` + `minimap2 -ax map-hifi --MD`, `--window 5000`, `bc2001` real vs `bc2002` floor): PacBio's panel BED
+records only the short repeat intervals, not the crRNA cut sites, so cut coordinates were taken from the modal
+alignment start and end of `bc2001` on-target reads (794–3,574 bp into the flanks), with `off_target_fraction =
+0.81` and `off_target_length = { mean = 7208.0, sd = 5569.0 }` fitted to `bc2001`'s 18,304 primary off-target
+reads:
+
+| Metric | Real (`bc2001`) | Sim (`cas9` + `pbsim3_hifi`) | Distance (`bc2002` floor) |
+|---|---|---|---|
+| `on_target_frac` (of `idxstats` mapped; primary) | 18.9 % (23.1 %) | 18.4 % (19.3 %) | – |
+| `per_locus_fixed_start_frac` / `fixed_end_frac`, median | 0.995 / 0.994 | 1.000 / 1.000 | KS 0.85 / 0.70 (0.35 / 0.35) |
+| on-target `read_length`, median (IQR) | 4,070 bp (546) | 4,073 bp (430) | KS 0.055, W1/IQR 0.135 (0.011 / 0.041) |
+| off-target read length, median (mean, IQR) | 5,391 bp (7,208, 6,097) | 7,831 bp (8,191, 6,669) | normal vs right-skewed tail |
+| `mapq_repeat` 60+ / `softclipped_repeat` | 100 % / 3.0 % | 100 % / 10.1 % | JSD 0.0000 / 0.0158 (0.0000 / 0.0002) |
+| `indel_rate_in_repeat` / `mismatch_rate_in_repeat`, median | 0.0143 / 0 | 0.0152 / 0 | KS 0.164 / 0.141 (0.007 / 0.013) |
+| spanning reads at modal repeat length (`0 / 1–2 / 3–5 / ≥6` bp) | .87/.06/.05/.03 | .66/.12/.11/.11 | JSD 0.048 (0.0001) |
+| off-target mismatch / indel rate per bp, mean (median) | 3.0e-3 (8.2e-4) / 9.3e-4 (4.9e-4) | 3.3e-4 (7.0e-5) / 4.9e-3 (2.9e-3) | SNPs absent; Sequel vs Revio model |
+
+Remaining gaps: `MoleculeLength` is a symmetric Gaussian (resampled ≥ 100 bp), raising the off-target median over
+the right-skewed real distribution; `both_ends` omits the ~0.5 % sheared background around targets; off-target
+windows carry no germline SNPs; and `ERRHMM-SEQUEL.model` + 10-pass `ccs` leaves ~5× higher 1-bp indel rates than
+Revio chemistry.
