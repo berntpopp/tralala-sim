@@ -196,7 +196,8 @@ fn wgs_jobs<'a>(
     let Library::Wgs { coverage, .. } = lib else {
         return Err("unreachable: not a wgs library".into());
     };
-    let m = lib.thinning().map_or(1.0, |t| t.max_weight());
+    let m = lib.thinning().map_or(1.0, |t| t.max_weight())
+        * lib.adaptive().map_or(1.0, |a| a.enrichment);
     let mut jobs = Vec::new();
     for l in loci {
         let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
