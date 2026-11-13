@@ -4,13 +4,14 @@ use std::fs;
 use std::path::Path;
 
 use tralala_core::adapter::{
-    AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads,
+    AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads, SimTemplates,
 };
 use tralala_core::config::RunConfig;
 use tralala_core::rng::Stream;
 use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 
-use super::libjobs::Job;
+use super::jobs::JobOut;
+use super::libjobs::{Job, Template};
 use super::{ReadsInfo, Res, conversion, ctx, simulate_jobs};
 use crate::io::{gzip, write_fastq};
 
@@ -35,7 +36,10 @@ pub(super) fn simulate_adapter(
     let outs = simulate_jobs(c, def, sim, jobs);
     for (job, out) in jobs.iter().zip(outs) {
         conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
-        let mut out: SimReads = out.map_err(ctx(c.adapter))?;
+        let (mut out, indices) = match out.map_err(ctx(c.adapter))? {
+            JobOut::Haploid(r) => (r, None),
+            JobOut::Templates(SimTemplates { reads, templates }) => (reads, Some(templates)),
+        };
         if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
             return Err(format!(
                 "{}: mixed single- and paired-end output",
@@ -51,7 +55,12 @@ pub(super) fn simulate_adapter(
         argv.push(std::mem::take(&mut out.argv));
         post_argv.push(std::mem::take(&mut out.post_argv));
         version = std::mem::take(&mut out.tool_version);
-        collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows));
+        match indices {
+            None => collect_reads(c, job, out, (&mut r1, &mut r2, &mut rows)),
+            Some(idx) => {
+                collect_templates(c, &job.templates, out, &idx, (&mut r1, &mut r2, &mut rows));
+            }
+        }
     }
     let base = format!("L{}.{}", c.lib, c.adapter);
     let fastq = write_lib_reads(dir, &base, [&r1, &r2], paired == Some(true), c.cfg.run.gzip)?;
@@ -102,7 +111,7 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
     let path = format!("adaptive/{}/{}/{}", c.lib, c.adapter, job.asm.name);
     let mut arng = Stream::new(c.cfg.run.seed, &path);
     for (i, mut rec) in out.r1.into_iter().enumerate() {
-        let base = job.offset as u64 + job.ref_offset;
+        let base = job.offset as u64;
         let mut span = out
             .origins
             .get(i)
@@ -135,6 +144,40 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             row.molecule = Some("adaptive_reject".into());
         }
         if let Some((parent, label)) = &job.artefact {
+            row.hap.clone_from(parent);
+            row.molecule = Some(label.clone());
+        }
+        rows.push(row);
+        if let Some(m) = mates.get(i) {
+            r2.push(FastqRecord {
+                name: name.clone(),
+                ..m.clone()
+            });
+        }
+        r1.push(FastqRecord { name, ..rec });
+    }
+}
+
+fn collect_templates(
+    c: &RunCtx<'_>,
+    templates: &[Template<'_>],
+    out: SimReads,
+    indices: &[usize],
+    (r1, r2, rows): Sinks<'_>,
+) {
+    let mates = out.r2.unwrap_or_default();
+    for (i, (rec, &idx)) in out.r1.into_iter().zip(indices).enumerate() {
+        let tpl = &templates[idx];
+        let base = tpl.offset as u64 + tpl.ref_offset;
+        let span = out
+            .origins
+            .get(i)
+            .copied()
+            .flatten()
+            .map(|(s, e, st)| (s + base, e + base, st));
+        let name = format!("tll:{}:{}:{}", c.run8, tpl.asm.name, rows.len() + 1);
+        let mut row = annotate(&tpl.asm, &name, &rec.name, span);
+        if let Some((parent, label)) = &tpl.artefact {
             row.hap.clone_from(parent);
             row.molecule = Some(label.clone());
         }

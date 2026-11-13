@@ -16,6 +16,12 @@ came from.
   `bases` = read length (single-end) or twice it (paired, one read = one pair), and records
   requested and passed values in `provenance.json` (`reads[].conversions`). Without it, such a job
   stops with an error.
+- **Multi-record templates (`[template]`, for `cas9`):** `cas9` libraries send all molecules of a
+  haplotype (and all genome-wide off-target molecules) as one multi-record FASTA (`>t0`, `>t1`, ...)
+  per job. Command adapters declare `[template]` (`args`, optional `post`, `reads`, `truth`; PBSIM3
+  uses `--strategy templ --template {input}`) with `origin.kind` in `maf`, `maf_zmw` or `sam` so
+  tralala maps every read back to its template record `t<i>`. An adapter without template mapping is
+  a hard error for `cas9`.
 - **Safety:** argv is rendered without a shell, from run-config values and resolved paths only,
   never from pack strings.
 - **Determinism:** a run's provenance records the weakest class among its adapters. The class is

@@ -84,64 +84,90 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
     if !problems.is_empty() {
         return Err(format!("config: {}", problems.join("; ")));
     }
+    let genome = cfg
+        .reference
+        .get(&cfg.sample.build)
+        .is_some_and(|r| r.align == AlignTo::Genome);
     for (i, lib) in cfg.library.iter().enumerate() {
-        let (adapters, align) = lib.adapters();
-        if let Some(t) = lib.thinning() {
-            let problems = t.check(&segments);
-            if !problems.is_empty() {
-                return Err(format!("config: library {i}: {}", problems.join("; ")));
-            }
-        }
-        if lib.thinning().is_some() || lib.adaptive().is_some() {
-            let blind = adapters.iter().find(|id| {
-                sims[*id]
-                    .0
-                    .origin
-                    .as_ref()
-                    .is_some_and(|o| o.kind == "haplotype_only")
-            });
-            if let Some(id) = blind {
-                return Err(format!(
-                    "config: library {i}: capture/gc thinning and adaptive sampling need read \
-                     origins, but adapter {id} only knows the haplotype"
-                ));
-            }
-        }
-        let genome = cfg
-            .reference
-            .get(&cfg.sample.build)
-            .is_some_and(|r| r.align == AlignTo::Genome);
-        let cas9_off = matches!(
-            lib,
-            Library::Cas9 {
-                off_target_fraction,
-                ..
-            } if *off_target_fraction > 0.0
-        );
-        if (lib.paralogs() || cas9_off) && !align.is_empty() && !genome {
-            return Err(format!(
-                "config: library {i}: paralogs or cas9 off-target reads with align need \
-                 [reference.{}] align = \"genome\" (region mode covers only the loci)",
-                cfg.sample.build
-            ));
-        }
+        check_one_library(lib, i, &cfg.sample.build, genome, (&segments, sims))?;
     }
     Ok(())
 }
 
+fn check_one_library(
+    lib: &Library,
+    i: usize,
+    build: &str,
+    genome: bool,
+    (segments, sims): (&BTreeSet<&str>, &Sims),
+) -> Res<()> {
+    let (adapters, align) = lib.adapters();
+    if let Some(t) = lib.thinning() {
+        let problems = t.check(segments);
+        if !problems.is_empty() {
+            return Err(format!("config: library {i}: {}", problems.join("; ")));
+        }
+    }
+    if lib.thinning().is_some() || lib.adaptive().is_some() {
+        let blind = adapters.iter().find(|id| {
+            sims[*id]
+                .0
+                .origin
+                .as_ref()
+                .is_some_and(|o| o.kind == "haplotype_only")
+        });
+        if let Some(id) = blind {
+            return Err(format!(
+                "config: library {i}: capture/gc thinning and adaptive sampling need read \
+                 origins, but adapter {id} only knows the haplotype"
+            ));
+        }
+    }
+    if matches!(lib, Library::Cas9 { .. })
+        && let Some(id) = adapters.iter().find(|id| !sims[*id].0.supports_templates())
+    {
+        return Err(format!(
+            "config: library {i}: cas9 needs an adapter with multi-record template mapping \
+             ([template] with truth origins), which adapter {id} lacks"
+        ));
+    }
+    let cas9_off = matches!(
+        lib,
+        Library::Cas9 {
+            off_target_fraction,
+            ..
+        } if *off_target_fraction > 0.0
+    );
+    if (lib.paralogs() || cas9_off) && !align.is_empty() && !genome {
+        return Err(format!(
+            "config: library {i}: paralogs or cas9 off-target reads with align need \
+             [reference.{build}] align = \"genome\" (region mode covers only the loci)"
+        ));
+    }
+    Ok(())
+}
+
+/// One excised molecule in a multi-record template job (`cas9`).
+pub(super) struct Template<'a> {
+    pub(super) asm: Cow<'a, Assembled>,
+    pub(super) offset: usize,
+    pub(super) len: usize,
+    pub(super) ref_offset: u64,
+    pub(super) artefact: Option<(String, String)>,
+}
+
 /// One haplotype's input to a simulator: which assembled haplotype (or artefact molecule), the
-/// slice simulated (whole haplotype for WGS, the amplicon otherwise) and how much.
+/// slice simulated (whole haplotype for WGS, the amplicon otherwise) and how much; or, when
+/// `templates` is non-empty (`cas9`), one multi-record template job over `templates`.
 pub(super) struct Job<'a> {
     pub(super) asm: Cow<'a, Assembled>,
     pub(super) offset: usize,
     pub(super) len: usize,
-    /// Reference coordinate offset added to read origins (genome-wide background windows).
-    pub(super) ref_offset: u64,
     pub(super) quantity: Quantity,
     /// An artefact molecule's (parent haplotype, manifest `molecule` label).
     pub(super) artefact: Option<(String, String)>,
-    /// Extra seed-path component when one haplotype has several jobs (cas9 molecules).
-    pub(super) key: Option<String>,
+    /// Multi-record template molecules (`cas9`); empty for single-haplotype jobs.
+    pub(super) templates: Vec<Template<'a>>,
     /// The locus interval on `asm` (between the flanks) for adaptive sampling; `None` for
     /// background haplotypes (paralogs) and non-WGS jobs.
     pub(super) target: Option<(u64, u64)>,
@@ -204,10 +230,9 @@ fn wgs_jobs<'a>(
                 asm: Cow::Borrowed(a),
                 offset: 0,
                 len: a.sequence.len(),
-                ref_offset: 0,
                 quantity: Quantity::Coverage(c * share(clean) * m),
                 artefact: None,
-                key: None,
+                templates: Vec::new(),
                 target: target(a),
                 probes: probes(a, &l.chrom, repeat),
             });
@@ -216,10 +241,9 @@ fn wgs_jobs<'a>(
                 probes: probes(&mol.asm, &l.chrom, repeat),
                 offset: mol.offset,
                 len: mol.len,
-                ref_offset: 0,
                 quantity: Quantity::Coverage(c * share(mol.reads) * m),
                 artefact: Some((mol.parent, mol.label)),
-                key: None,
+                templates: Vec::new(),
                 asm: Cow::Owned(mol.asm),
             }));
         }
@@ -231,10 +255,9 @@ fn wgs_jobs<'a>(
             asm: Cow::Borrowed(p),
             offset: 0,
             len: p.sequence.len(),
-            ref_offset: 0,
             quantity: Quantity::Coverage(coverage * m),
             artefact: None,
-            key: None,
+            templates: Vec::new(),
             target: None,
         }));
     }
@@ -383,40 +406,81 @@ fn cas9_jobs<'a>(
         let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", a.name));
         let pieces =
             cas9::molecules(a.sequence.len(), cuts, &design, n, &mut rng).map_err(ctx(&a.name))?;
-        jobs.extend(pieces.into_iter().map(|p| on_piece_job(a, p)));
+        let templates = pieces_to_templates(a, pieces);
+        if !templates.is_empty() {
+            jobs.push(template_job(Cow::Borrowed(a), templates));
+        }
     }
-    let off = beds.off_targets.get(&li).map_or(&[][..], Vec::as_slice);
-    jobs.extend(off.iter().map(off_window_job));
+    if let Some(off) = beds.off_targets.get(&li).filter(|v| !v.is_empty()) {
+        jobs.extend(off_target_jobs(off));
+    }
     Ok(jobs)
 }
 
-fn on_piece_job(a: &Assembled, p: cas9::Piece) -> Job<'_> {
-    Job {
-        asm: Cow::Borrowed(a),
-        offset: p.start,
-        len: p.end - p.start,
-        ref_offset: 0,
-        quantity: Quantity::Reads(p.reads),
-        artefact: None,
-        key: Some(format!("on{}-{}", p.start, p.end)),
-        target: None,
-        probes: Vec::new(),
-    }
+fn pieces_to_templates(a: &Assembled, pieces: Vec<cas9::Piece>) -> Vec<Template<'_>> {
+    pieces
+        .into_iter()
+        .flat_map(|p| {
+            (0..p.reads).map(move |_| Template {
+                asm: Cow::Borrowed(a),
+                offset: p.start,
+                len: p.end - p.start,
+                ref_offset: 0,
+                artefact: None,
+            })
+        })
+        .collect()
 }
 
-fn off_window_job(w: &super::offtarget::OffWindow) -> Job<'_> {
+/// Batch genome-wide off-target templates into fixed-size chunks so external tools (`pbsim` +
+/// `ccs`) scale across `run.threads` while keeping job count and seeds independent of `threads`.
+const OFF_TARGET_BATCH: usize = 256;
+
+fn off_target_jobs(off: &[super::offtarget::OffWindow]) -> Vec<Job<'_>> {
+    let mut templates: Vec<Template<'_>> = off
+        .iter()
+        .flat_map(|w| {
+            (0..w.reads).map(move |_| Template {
+                asm: Cow::Borrowed(&w.asm),
+                offset: 0,
+                len: w.asm.sequence.len(),
+                ref_offset: w.start0,
+                artefact: Some((w.asm.name.clone(), "off_target".to_owned())),
+            })
+        })
+        .collect();
+    if templates.len() <= OFF_TARGET_BATCH {
+        let tag = Assembled {
+            name: "off_target".to_owned(),
+            sequence: Vec::new(),
+            map: Vec::new(),
+        };
+        return vec![template_job(Cow::Owned(tag), templates)];
+    }
+    let mut jobs = Vec::new();
+    let mut bi = 0_usize;
+    while !templates.is_empty() {
+        let rest = templates.split_off(OFF_TARGET_BATCH.min(templates.len()));
+        let chunk = std::mem::replace(&mut templates, rest);
+        let tag = Assembled {
+            name: format!("off_target.{bi}"),
+            sequence: Vec::new(),
+            map: Vec::new(),
+        };
+        jobs.push(template_job(Cow::Owned(tag), chunk));
+        bi += 1;
+    }
+    jobs
+}
+
+fn template_job<'a>(asm: Cow<'a, Assembled>, templates: Vec<Template<'a>>) -> Job<'a> {
     Job {
-        asm: Cow::Borrowed(&w.asm),
+        asm,
         offset: 0,
-        len: w.asm.sequence.len(),
-        ref_offset: w.start0,
-        quantity: Quantity::Reads(w.reads),
-        artefact: Some((w.asm.name.clone(), "off_target".to_owned())),
-        key: Some(format!(
-            "off{}-{}",
-            w.start0,
-            w.start0 + w.asm.sequence.len() as u64
-        )),
+        len: 0,
+        quantity: Quantity::Reads(templates.len() as u64),
+        artefact: None,
+        templates,
         target: None,
         probes: Vec::new(),
     }
@@ -434,10 +498,9 @@ fn amplicon_jobs<'a>(
             asm: Cow::Borrowed(a),
             offset: *s,
             len: e - s,
-            ref_offset: 0,
             quantity: Quantity::Reads(n),
             artefact: None,
-            key: None,
+            templates: Vec::new(),
             target: None,
             probes: Vec::new(),
         });
@@ -445,10 +508,9 @@ fn amplicon_jobs<'a>(
             asm: Cow::Owned(m.asm),
             offset: m.offset,
             len: m.len,
-            ref_offset: 0,
             quantity: Quantity::Reads(m.reads),
             artefact: Some((m.parent, m.label)),
-            key: None,
+            templates: Vec::new(),
             target: None,
             probes: Vec::new(),
         }));

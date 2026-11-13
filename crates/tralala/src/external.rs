@@ -6,22 +6,25 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Read;
-
-use flate2::read::MultiGzDecoder;
 use std::path::{Path, PathBuf};
 
+use flate2::read::MultiGzDecoder;
 use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, Quantity, ReadSimulator,
-    SimReads, nanosim_origin,
+    SimReads, SimTemplates, TemplateJob, nanosim_origin,
 };
 use tralala_core::{Error, Result};
 
 use crate::io::{read_fastq, write_fasta};
 
 mod cmd;
+mod origins;
 pub(crate) use cmd::Cmd;
-
-type Origin = Option<(u64, u64, char)>;
+use origins::{
+    Origin, RecordOrigin, maf_records, mate_key, parse_sam_records, template_index, zmw, zmw_spans,
+};
+#[cfg(test)]
+use origins::{parse_maf, parse_sam};
 
 /// A `kind = "command"` adapter bound to a working directory.
 #[derive(Debug, Clone)]
@@ -67,6 +70,34 @@ impl CommandAdapter {
             .resolve(self.def.executable.as_deref().unwrap_or_default())
     }
 
+    fn base_values(
+        &self,
+        seed: u64,
+        threads: u32,
+        out_dir: &Path,
+        input: &Path,
+    ) -> Result<BTreeMap<String, String>> {
+        let path = |p: &Path| {
+            p.to_str()
+                .map(String::from)
+                .ok_or_else(|| self.err("non-UTF-8 path"))
+        };
+        let mut v = BTreeMap::from([
+            ("input".to_string(), path(input)?),
+            ("out_dir".into(), path(out_dir)?),
+            ("prefix".into(), path(&out_dir.join("sim"))?),
+            ("seed".into(), self.def.map_seed(seed).to_string()),
+            ("threads".into(), threads.to_string()),
+        ]);
+        v.extend(
+            self.def
+                .params
+                .iter()
+                .map(|(k, val)| (format!("param.{k}"), val.clone())),
+        );
+        Ok(v)
+    }
+
     /// Placeholder values for one job; unset quantities are simply absent.
     fn values(
         &self,
@@ -80,38 +111,25 @@ impl CommandAdapter {
             Quantity::Coverage(c) => ("coverage", c.to_string()),
             Quantity::Reads(n) => ("reads", n.to_string()),
         };
-        let path = |p: &Path| {
-            p.to_str()
-                .map(String::from)
-                .ok_or_else(|| self.err("non-UTF-8 path"))
-        };
-        let mut v = BTreeMap::from([
-            ("input".to_string(), path(input)?),
-            ("out_dir".into(), path(out_dir)?),
-            ("prefix".into(), path(&out_dir.join("sim"))?),
-            ("seed".into(), self.def.map_seed(job.seed).to_string()),
-            ("threads".into(), job.threads.to_string()),
-            (key.into(), value),
-        ]);
-        v.extend(
-            self.def
-                .params
-                .iter()
-                .map(|(k, val)| (format!("param.{k}"), val.clone())),
-        );
+        let mut v = self.base_values(job.seed, job.threads, out_dir, input)?;
+        v.insert(key.into(), value);
         Ok(v)
     }
 
     /// Full argv (`argv[0]` = executable). Unset tokens drop with their flag if listed in
     /// `optional_pairs`, otherwise they are an error.
-    fn render(&self, values: &BTreeMap<String, String>) -> Result<Vec<String>> {
+    fn render_args(
+        &self,
+        tokens: &[String],
+        values: &BTreeMap<String, String>,
+    ) -> Result<Vec<String>> {
         let mut argv = vec![self.executable().to_string_lossy().into_owned()];
-        for (i, token) in self.def.args.iter().enumerate() {
+        for (i, token) in tokens.iter().enumerate() {
             if let Some(t) = self.render_token(token, values)? {
                 argv.push(t);
                 continue;
             }
-            let flag = i.checked_sub(1).map(|j| &self.def.args[j]);
+            let flag = i.checked_sub(1).map(|j| &tokens[j]);
             let optional = self
                 .def
                 .optional_pairs
@@ -127,15 +145,27 @@ impl CommandAdapter {
         Ok(argv)
     }
 
-    /// The `post` commands as they will run (`argv[0]` resolved like `executable`).
-    fn render_post(&self, values: &BTreeMap<String, String>) -> Result<Vec<Vec<String>>> {
+    fn render(&self, values: &BTreeMap<String, String>) -> Result<Vec<String>> {
+        self.render_args(&self.def.args, values)
+    }
+
+    fn render_posts(
+        &self,
+        posts: &[Vec<String>],
+        values: &BTreeMap<String, String>,
+    ) -> Result<Vec<Vec<String>>> {
         let c = self.cmd();
-        (self.def.post.iter().enumerate())
+        (posts.iter().enumerate())
             .map(|(i, cmd)| {
                 c.render_all(cmd, values, &format!("post[{i}]"))
                     .map_err(|e| self.err(e))
             })
             .collect()
+    }
+
+    /// The `post` commands as they will run (`argv[0]` resolved like `executable`).
+    fn render_post(&self, values: &BTreeMap<String, String>) -> Result<Vec<Vec<String>>> {
+        self.render_posts(&self.def.post, values)
     }
 
     fn render_token(
@@ -205,6 +235,51 @@ impl CommandAdapter {
         Ok(out)
     }
 
+    fn truth_records(
+        &self,
+        r1: &[FastqRecord],
+        truth: Option<&str>,
+        values: &BTreeMap<String, String>,
+    ) -> Result<Vec<RecordOrigin>> {
+        let spec = self
+            .def
+            .origin
+            .as_ref()
+            .ok_or_else(|| self.err("no [origin]"))?;
+        let truth = truth.ok_or_else(|| self.err("this origin needs outputs.truth"))?;
+        let parse = if spec.kind == "sam" {
+            parse_sam_records
+        } else {
+            maf_records
+        };
+        let mut map = BTreeMap::new();
+        for f in self.files(truth, values)? {
+            let text = String::from_utf8(self.read_output(&f)?)
+                .map_err(|e| self.err(format!("{}: {e}", f.display())))?;
+            map.extend(parse(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?);
+        }
+        if spec.kind == "maf_zmw" {
+            let spans = map.into_iter().filter_map(|(k, v)| Some((k, v?))).collect();
+            map = zmw_spans(&spans)
+                .map_err(|e| self.err(e))?
+                .into_iter()
+                .map(|(k, v)| (k, Some(v)))
+                .collect();
+        }
+        r1.iter()
+            .map(|r| {
+                let key = match spec.kind.as_str() {
+                    "maf_zmw" => zmw(&r.name).map_err(|e| self.err(e))?,
+                    "sam" => mate_key(&r.name),
+                    _ => &r.name,
+                };
+                map.get(key)
+                    .cloned()
+                    .ok_or_else(|| self.err(format!("read {} not in the truth file", r.name)))
+            })
+            .collect()
+    }
+
     fn origins(
         &self,
         r1: &[FastqRecord],
@@ -228,40 +303,11 @@ impl CommandAdapter {
                 .collect(),
             "maf" | "maf_zmw" | "sam" => {
                 let truth = self.def.outputs.as_ref().and_then(|o| o.truth.as_deref());
-                let truth = truth.ok_or_else(|| self.err("this origin needs outputs.truth"))?;
-                let parse = if spec.kind == "sam" {
-                    parse_sam
-                } else {
-                    maf_origins
-                };
-                let mut map = BTreeMap::new();
-                for f in self.files(truth, values)? {
-                    let text = String::from_utf8(self.read_output(&f)?)
-                        .map_err(|e| self.err(format!("{}: {e}", f.display())))?;
-                    map.extend(
-                        parse(&text).map_err(|e| self.err(format!("{}: {e}", f.display())))?,
-                    );
-                }
-                if spec.kind == "maf_zmw" {
-                    let spans = map.into_iter().filter_map(|(k, v)| Some((k, v?))).collect();
-                    map = zmw_spans(&spans)
-                        .map_err(|e| self.err(e))?
-                        .into_iter()
-                        .map(|(k, v)| (k, Some(v)))
-                        .collect();
-                }
-                r1.iter()
-                    .map(|r| {
-                        let key = match spec.kind.as_str() {
-                            "maf_zmw" => zmw(&r.name).map_err(|e| self.err(e))?,
-                            "sam" => mate_key(&r.name),
-                            _ => &r.name,
-                        };
-                        map.get(key).copied().ok_or_else(|| {
-                            self.err(format!("read {} not in the truth file", r.name))
-                        })
-                    })
-                    .collect()
+                Ok(self
+                    .truth_records(r1, truth, values)?
+                    .into_iter()
+                    .map(|v| v.map(|(_, s, e, st)| (s, e, st)))
+                    .collect())
             }
             k => Err(self.err(format!("origin kind {k:?} unsupported"))),
         }
@@ -272,18 +318,11 @@ impl CommandAdapter {
         if r2.len() != r1.len() {
             return Err(self.err("R1 and R2 have different read counts"));
         }
-        // Mates pair by position; their names must agree up to a /1, /2 suffix.
-        let key = |n: &str| {
-            n.strip_suffix("/1")
-                .or_else(|| n.strip_suffix("/2"))
-                .unwrap_or(n)
-                .to_string()
-        };
         if let Some((i, (a, b))) = r1
             .iter()
             .zip(r2)
             .enumerate()
-            .find(|(_, (a, b))| key(&a.name) != key(&b.name))
+            .find(|(_, (a, b))| mate_key(&a.name) != mate_key(&b.name))
         {
             return Err(self.err(format!(
                 "mate {}: R1 {:?} and R2 {:?} differ",
@@ -292,13 +331,33 @@ impl CommandAdapter {
                 b.name
             )));
         }
-
         Ok(())
     }
 
-    /// Fresh `work_dir/{record}` with the haplotype written as `{record}.fa`.
-    fn prepare(&self, job: &HaploidJob<'_>) -> Result<(PathBuf, PathBuf)> {
-        let r = job.record;
+    fn collect_fastq(
+        &self,
+        patterns: &[String],
+        values: &BTreeMap<String, String>,
+    ) -> Result<(Vec<FastqRecord>, Option<Vec<FastqRecord>>)> {
+        let outputs = self
+            .def
+            .outputs
+            .as_ref()
+            .ok_or_else(|| self.err("no [outputs]"))?;
+        if outputs.interleaved {
+            // Every shipped paired-end tool writes R1 and R2 files; tralala pairs mates by order
+            // and checks their names. ponytail: no interleaved reader; upgrade: split by order.
+            return Err(self.err("interleaved output is unsupported; list R1 and R2 files"));
+        }
+        let r1 = self.reads(&patterns[0], values)?;
+        let r2 = patterns.get(1).map(|p| self.reads(p, values)).transpose()?;
+        if let Some(r2) = &r2 {
+            self.check_mates(&r1, r2)?;
+        }
+        Ok((r1, r2))
+    }
+
+    fn create_job_dir(&self, r: &str) -> Result<(PathBuf, PathBuf)> {
         if r.is_empty()
             || r == "."
             || r == ".."
@@ -313,9 +372,30 @@ impl CommandAdapter {
         if fs::read_dir(&out_dir).map_err(io)?.next().is_some() {
             return Err(self.err(format!("{} is not empty", out_dir.display())));
         }
-        let input = out_dir.join(format!("{r}.fa"));
+        Ok((out_dir.clone(), out_dir.join(format!("{r}.fa"))))
+    }
+
+    /// Fresh `work_dir/{record}` with the haplotype written as `{record}.fa`.
+    fn prepare(&self, job: &HaploidJob<'_>) -> Result<(PathBuf, PathBuf)> {
+        let (out_dir, input) = self.create_job_dir(job.record)?;
+        let io = |e: std::io::Error| self.err(format!("{}: {e}", out_dir.display()));
         let mut buf = Vec::new();
-        write_fasta(&mut buf, r, job.sequence).map_err(io)?;
+        write_fasta(&mut buf, job.record, job.sequence).map_err(io)?;
+        fs::write(&input, buf).map_err(io)?;
+        Ok((out_dir, input))
+    }
+
+    /// Fresh `work_dir/{record}` with multi-record templates `t0`, `t1`, ... in `{record}.fa`.
+    fn prepare_templates(&self, job: &TemplateJob<'_>) -> Result<(PathBuf, PathBuf)> {
+        let (out_dir, input) = self.create_job_dir(job.record)?;
+        let io = |e: std::io::Error| self.err(format!("{}: {e}", out_dir.display()));
+        let mut buf = Vec::new();
+        for (i, seq) in job.templates.iter().enumerate() {
+            if seq.is_empty() {
+                return Err(self.err(format!("template t{i} in {} is empty", job.record)));
+            }
+            write_fasta(&mut buf, &format!("t{i}"), seq).map_err(io)?;
+        }
         fs::write(&input, buf).map_err(io)?;
         Ok((out_dir, input))
     }
@@ -335,26 +415,13 @@ impl ReadSimulator for CommandAdapter {
             .outputs
             .as_ref()
             .ok_or_else(|| self.err("no [outputs]"))?;
-        if outputs.interleaved {
-            // Every shipped paired-end tool writes R1 and R2 files; tralala pairs mates by order
-            // and checks their names. ponytail: no interleaved reader; upgrade: split by order.
-            return Err(self.err("interleaved output is unsupported; list R1 and R2 files"));
-        }
         let tool_version = self.version()?;
         let post_argv = self.render_post(&values)?;
         self.run(&argv, &out_dir, "tralala")?;
         for (i, a) in post_argv.iter().enumerate() {
             self.run(a, &out_dir, &format!("tralala.post{i}"))?;
         }
-        let mut r1 = self.reads(&outputs.reads[0], &values)?;
-        let mut r2 = outputs
-            .reads
-            .get(1)
-            .map(|p| self.reads(p, &values))
-            .transpose()?;
-        if let Some(r2) = &r2 {
-            self.check_mates(&r1, r2)?;
-        }
+        let (mut r1, mut r2) = self.collect_fastq(&outputs.reads, &values)?;
         let mut origins = self.origins(&r1, &values, job.sequence.len() as u64)?;
         let determinism = self
             .def
@@ -362,12 +429,8 @@ impl ReadSimulator for CommandAdapter {
             .as_ref()
             .map_or(Determinism::None, |s| s.determinism);
         if determinism == Determinism::SortedExact {
-            let mut order: Vec<usize> = (0..r1.len()).collect();
-            order.sort_by(|&a, &b| r1[a].name.cmp(&r1[b].name));
-            let pick = |v: &[FastqRecord]| order.iter().map(|&i| v[i].clone()).collect::<Vec<_>>();
-            origins = order.iter().map(|&i| origins[i]).collect();
-            r2 = r2.as_deref().map(pick);
-            r1 = pick(&r1);
+            let mut empty = Vec::new();
+            sort_by_name(&mut r1, &mut r2, &mut origins, &mut empty);
         }
         Ok(SimReads {
             r1,
@@ -379,6 +442,112 @@ impl ReadSimulator for CommandAdapter {
             post_argv,
         })
     }
+
+    fn simulate_templates(&self, job: &TemplateJob<'_>) -> Result<SimTemplates> {
+        let tpl = self.def.template.as_ref().ok_or_else(|| {
+            self.err("adapter has no [template] section and cannot map reads back to templates")
+        })?;
+        let outputs = self
+            .def
+            .outputs
+            .as_ref()
+            .ok_or_else(|| self.err("no [outputs]"))?;
+        let determinism = self
+            .def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism);
+        let tool_version = self.version()?;
+        if job.templates.is_empty() {
+            return Ok(empty_templates(determinism, tool_version));
+        }
+        let (out_dir, input) = self.prepare_templates(job)?;
+        let values = self.base_values(job.seed, job.threads, &out_dir, &input)?;
+        let argv = self.render_args(&tpl.args, &values)?;
+        let post_argv = self.render_posts(&tpl.post, &values)?;
+        self.run(&argv, &out_dir, "tralala")?;
+        for (i, a) in post_argv.iter().enumerate() {
+            self.run(a, &out_dir, &format!("tralala.post{i}"))?;
+        }
+        let read_pats = if tpl.reads.is_empty() {
+            &outputs.reads
+        } else {
+            &tpl.reads
+        };
+        let (mut r1, mut r2) = self.collect_fastq(read_pats, &values)?;
+        let truth = tpl.truth.as_deref().or(outputs.truth.as_deref());
+        let (mut origins, mut templates) =
+            self.map_template_reads(&r1, truth, &values, job.templates.len())?;
+        if determinism == Determinism::SortedExact {
+            sort_by_name(&mut r1, &mut r2, &mut origins, &mut templates);
+        }
+        Ok(SimTemplates {
+            reads: SimReads {
+                r1,
+                r2,
+                origins,
+                determinism,
+                tool_version,
+                argv,
+                post_argv,
+            },
+            templates,
+        })
+    }
+}
+
+impl CommandAdapter {
+    fn map_template_reads(
+        &self,
+        r1: &[FastqRecord],
+        truth: Option<&str>,
+        values: &BTreeMap<String, String>,
+        n_templates: usize,
+    ) -> Result<(Vec<Origin>, Vec<usize>)> {
+        let recs = self.truth_records(r1, truth, values)?;
+        let (mut origins, mut templates) =
+            (Vec::with_capacity(r1.len()), Vec::with_capacity(r1.len()));
+        for (r, rec) in r1.iter().zip(recs) {
+            let (rname, s, e, st) =
+                rec.ok_or_else(|| self.err(format!("read {} is unmapped in truth file", r.name)))?;
+            let idx = template_index(&rname, n_templates, &r.name).map_err(|e| self.err(e))?;
+            origins.push(Some((s, e, st)));
+            templates.push(idx);
+        }
+        Ok((origins, templates))
+    }
+}
+
+const fn empty_templates(determinism: Determinism, tool_version: String) -> SimTemplates {
+    SimTemplates {
+        reads: SimReads {
+            r1: Vec::new(),
+            r2: None,
+            origins: Vec::new(),
+            determinism,
+            tool_version,
+            argv: Vec::new(),
+            post_argv: Vec::new(),
+        },
+        templates: Vec::new(),
+    }
+}
+
+fn sort_by_name(
+    r1: &mut Vec<FastqRecord>,
+    r2: &mut Option<Vec<FastqRecord>>,
+    origins: &mut Vec<Origin>,
+    templates: &mut Vec<usize>,
+) {
+    let mut order: Vec<usize> = (0..r1.len()).collect();
+    order.sort_by(|&a, &b| r1[a].name.cmp(&r1[b].name));
+    let pick = |v: &[FastqRecord]| order.iter().map(|&i| v[i].clone()).collect::<Vec<_>>();
+    *origins = order.iter().map(|&i| origins[i]).collect();
+    if !templates.is_empty() {
+        *templates = order.iter().map(|&i| templates[i]).collect();
+    }
+    *r2 = r2.as_deref().map(pick);
+    *r1 = pick(r1);
 }
 
 /// The quantity passed to the tool for a job over `len` bases, and the bases per read used when
@@ -477,146 +646,6 @@ fn glob(pattern: &Path) -> std::io::Result<Vec<PathBuf>> {
         }
     }
     out.sort();
-    Ok(out)
-}
-
-/// Read origins from a PBSIM-style MAF: per `a` block, the first `s` line is the reference and
-/// the second the read. Coordinates are 0-based on the reference `+` strand.
-fn parse_maf(text: &str) -> std::result::Result<BTreeMap<String, (u64, u64, char)>, String> {
-    let mut out = BTreeMap::new();
-    let mut reference: Option<(u64, u64, char)> = None;
-    for (i, line) in text.lines().enumerate() {
-        let f: Vec<&str> = line.split_whitespace().collect();
-        match f.first() {
-            Some(&"a") => reference = None,
-            Some(&"s") => {
-                let bad = || format!("line {}: malformed MAF 's' line", i + 1);
-                let num = |k: usize| f.get(k).and_then(|v| v.parse::<u64>().ok()).ok_or_else(bad);
-                let (start, size, src) = (num(2)?, num(3)?, num(5)?);
-                let strand = match f.get(4) {
-                    Some(&"+") => '+',
-                    Some(&"-") => '-',
-                    _ => return Err(bad()),
-                };
-                match reference.take() {
-                    None => {
-                        // MAF '-' coordinates count from the end of the source.
-                        let s = if strand == '-' {
-                            src.checked_sub(start + size).ok_or_else(bad)?
-                        } else {
-                            start
-                        };
-                        reference = Some((s, s + size, strand));
-                    }
-                    Some((s, e, ref_strand)) => {
-                        let read_strand = if strand == ref_strand { '+' } else { '-' };
-                        out.insert(f[1].to_string(), (s, e, read_strand));
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
-    Ok(out)
-}
-
-/// `parse_maf` with every read placed.
-fn maf_origins(text: &str) -> std::result::Result<BTreeMap<String, Origin>, String> {
-    Ok(parse_maf(text)?
-        .into_iter()
-        .map(|(k, v)| (k, Some(v)))
-        .collect())
-}
-
-/// A read name without a `/1` or `/2` mate suffix.
-fn mate_key(name: &str) -> &str {
-    name.strip_suffix("/1")
-        .or_else(|| name.strip_suffix("/2"))
-        .unwrap_or(name)
-}
-
-/// Template origins from a truth SAM (Mason, ART): primary records only (no 0x100/0x800); a
-/// template spans its mates' reference extents and takes the strand of its first (or only) read;
-/// an unmapped template (all mates 0x4) has no origin. POS is 1-based; reference length from the
-/// CIGAR (M, D, N, =, X).
-fn parse_sam(text: &str) -> std::result::Result<BTreeMap<String, Origin>, String> {
-    let mut out: BTreeMap<String, Origin> = BTreeMap::new();
-    let mut first_strand: BTreeMap<String, char> = BTreeMap::new();
-    for (i, line) in text.lines().enumerate() {
-        if line.starts_with('@') || line.is_empty() {
-            continue;
-        }
-        let bad = |what: &str| format!("line {}: SAM {what}", i + 1);
-        let f: Vec<&str> = line.split('\t').collect();
-        if f.len() < 11 {
-            return Err(bad("record has fewer than 11 fields"));
-        }
-        let flag: u16 = f[1].parse().map_err(|_| bad("FLAG"))?;
-        if flag & 0x900 != 0 {
-            continue;
-        }
-        let name = mate_key(f[0]).to_string();
-        let slot = out.entry(name.clone()).or_insert(None);
-        if flag & 0x4 != 0 {
-            continue;
-        }
-        let pos: u64 = f[3]
-            .parse()
-            .ok()
-            .filter(|&p| p > 0)
-            .ok_or_else(|| bad("POS"))?;
-        let mut len = 0_u64;
-        let mut num = 0_u64;
-        for c in f[5].chars() {
-            match c {
-                '0'..='9' => num = num * 10 + u64::from(c as u8 - b'0'),
-                'M' | 'D' | 'N' | '=' | 'X' => (len, num) = (len + num, 0),
-                'I' | 'S' | 'H' | 'P' => num = 0,
-                _ => return Err(bad("CIGAR")),
-            }
-        }
-        let (start, end) = (pos - 1, pos - 1 + len);
-        let strand = if flag & 0x10 != 0 { '-' } else { '+' };
-        if flag & 0x80 == 0 {
-            first_strand.insert(name.clone(), strand);
-        }
-        *slot = Some(match *slot {
-            Some((lo, hi, st)) => (lo.min(start), hi.max(end), st),
-            None => (start, end, strand),
-        });
-    }
-    for (name, st) in first_strand {
-        if let Some(Some(o)) = out.get_mut(&name) {
-            o.2 = st;
-        }
-    }
-    Ok(out)
-}
-
-/// The ZMW of a read name, `movie/zmw/...` -> `movie/zmw` (ccs `m/7/ccs`, subread `m/7/0`).
-fn zmw(name: &str) -> std::result::Result<&str, String> {
-    match name.rsplit_once('/') {
-        Some((z, _)) if z.contains('/') => Ok(z),
-        _ => Err(format!("read name {name:?} is not movie/zmw/...")),
-    }
-}
-
-/// Per-ZMW template spans from per-subread MAF origins. All subreads of a ZMW must share one
-/// span and strand, otherwise the consensus read's origin would be a guess.
-fn zmw_spans(
-    subreads: &BTreeMap<String, (u64, u64, char)>,
-) -> std::result::Result<BTreeMap<String, (u64, u64, char)>, String> {
-    let mut out = BTreeMap::new();
-    for (name, o) in subreads {
-        let z = zmw(name)?;
-        if let Some(prev) = out.insert(z.to_string(), *o)
-            && prev != *o
-        {
-            return Err(format!(
-                "ZMW {z}: subreads disagree on the template ({prev:?} vs {o:?} at {name})"
-            ));
-        }
-    }
     Ok(out)
 }
 

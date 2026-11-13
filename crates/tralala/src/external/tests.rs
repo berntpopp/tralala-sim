@@ -584,3 +584,58 @@ fn sam_origins() {
     );
     assert!(parse_sam("r\t0\thap\n").is_err(), "short");
 }
+
+#[test]
+fn multi_record_templates_map_back_even_when_zmw_is_filtered() {
+    let (src, w) = (TempDir::new("tplsrc"), TempDir::new("tpl"));
+    // 3 templates t0 (5 bp), t1 (filtered by ccs), t2 (4 bp).
+    let fq = "@S/3/ccs\trq:f:0.999\nACGT\n+\n~~~~\n@S/1/ccs\trq:f:0.998\nACGTA\n+\n~~~~~\n";
+    fs::write(src.0.join("sim.hifi.fastq"), fq).unwrap();
+    let maf = "a\ns t0 0 5 + 5 ACGTA\ns S/1/0 0 5 + 5 ACGTA\n\n\
+               a\ns t1 0 6 + 6 TTTTTT\ns S/2/0 0 6 + 6 TTTTTT\n\n\
+               a\ns t2 0 4 + 4 ACGT\ns S/3/0 0 4 + 4 ACGT\n";
+    fs::write(src.0.join("sim.maf.gz"), gz(&[maf])).unwrap();
+    let script = format!("cp {}/* \"$0\"", src.0.display());
+    let adapter = fake(
+        |d| {
+            d.executable = Some("sh".into());
+            d.version_cmd.clear();
+            d.outputs.as_mut().unwrap().reads = vec!["{prefix}.hifi.fastq".into()];
+            d.outputs.as_mut().unwrap().truth = Some("{prefix}_0001.maf.gz".into());
+            d.origin.as_mut().unwrap().kind = "maf_zmw".into();
+            d.template = Some(tralala_core::adapter::TemplateSpec {
+                args: vec!["-c".into(), script.clone(), "{out_dir}".into()],
+                post: Vec::new(),
+                reads: Vec::new(),
+                truth: Some("{prefix}.maf.gz".into()),
+            });
+        },
+        &w,
+    );
+    let seqs: [&[u8]; 3] = [b"ACGTA", b"TTTTTT", b"ACGT"];
+    let out = adapter
+        .simulate_templates(&TemplateJob {
+            record: "hap1",
+            templates: &seqs,
+            seed: 1,
+            threads: 1,
+        })
+        .unwrap();
+    let written = fs::read_to_string(w.0.join("hap1/hap1.fa")).unwrap();
+    assert!(written.contains(">t0\n") && written.contains(">t1\n") && written.contains(">t2\n"));
+    assert_eq!(out.templates, [2, 0]);
+    assert_eq!(out.reads.origins, [Some((0, 4, '+')), Some((0, 5, '+'))]);
+
+    // Out-of-range template index in truth is a hard error.
+    let bad = adapter.simulate_templates(&TemplateJob {
+        record: "hap2",
+        templates: &seqs[..2],
+        seed: 1,
+        threads: 1,
+    });
+    assert!(
+        bad.unwrap_err()
+            .to_string()
+            .contains("unknown template record \"t2\"")
+    );
+}

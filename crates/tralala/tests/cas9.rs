@@ -163,6 +163,18 @@ fn one_end_with_off_target_is_independent_of_threads() {
         r.iter()
             .all(|row| row[10] == "." || row[10] == "off_target")
     );
+    // Exact molecule lengths (no 100 bp BIN rounding) for both on-target one_end and off-target.
+    let span = |row: &Vec<String>| row[4].parse::<u64>().unwrap() - row[3].parse::<u64>().unwrap();
+    assert!(
+        r.iter()
+            .filter(|row| row[10] == ".")
+            .any(|row| span(row) % 100 != 0)
+    );
+    assert!(off.iter().any(|row| span(row) % 100 != 0));
+    // One job per haplotype + one off-target job = 3 jobs total.
+    let prov: serde_json::Value =
+        serde_json::from_slice(&fs::read(x.join("provenance.json")).unwrap()).unwrap();
+    assert_eq!(prov["reads"][0]["argv"].as_array().unwrap().len(), 3);
 }
 
 #[test]
@@ -195,6 +207,28 @@ fn guide_and_config_errors() {
     assert!(e.contains("exactly one of guides or cuts"), "{e}");
     let e = err("both", &lib("both_ends", "cuts = \"x.bed\"\n"));
     assert!(e.contains("exactly one of guides or cuts"), "{e}");
+    let no_tpl = ok_or_err_with_adapter("fake", &lib("both_ends", ""));
+    assert!(no_tpl.contains("multi-record template mapping"), "{no_tpl}");
+}
+
+fn ok_or_err_with_adapter(adapter: &str, library: &str) -> String {
+    let d = dir("bad-adapter");
+    let out = d.join("out");
+    let cfg = format!(
+        "[run]\nseed = 5\nout_dir = {:?}\n[reference.toy]\nfasta = \"fixtures/toy/toy.fa\"\n\
+         [sample]\nbuild = \"toy\"\nsex = \"XX\"\n\
+         [[locus]]\npack = \"fixtures/toy/toy.pack.json\"\nflank_bp = 300\n\
+         [[library]]\nadapters = [{adapter:?}]\n{library}",
+        out.display().to_string(),
+    );
+    fs::write(d.join("run.toml"), cfg).unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        .args(["simulate", d.join("run.toml").to_str().unwrap()])
+        .current_dir(root())
+        .output()
+        .unwrap();
+    assert!(!o.status.success());
+    String::from_utf8_lossy(&o.stderr).into_owned()
 }
 
 fn dir(tag: &str) -> PathBuf {

@@ -61,3 +61,16 @@ truth  = "{prefix}_0001.maf.gz"    # one block per subread S1/<zmw>/<pass>
 
 [origin]
 kind = "maf_zmw"   # a ccs read takes the template span its ZMW's subreads share in the MAF
+
+# Multi-record template mode (--strategy templ writes {prefix}.bam and {prefix}.maf.gz without
+# _0001): 1 ZMW of pass_num passes per FASTA record, mapped back via maf_zmw reference names.
+# ponytail: pbsim --strategy templ sequences every FASTA record on its '+' strand; upgrade:
+# draw per-template strand in tralala and reverse-complement '-' records.
+[template]
+args = ["--strategy", "templ", "--method", "errhmm", "--errhmm", "{param.model}",
+        "--template", "{input}", "--pass-num", "{param.pass_num}",
+        "--accuracy-mean", "{param.accuracy_mean}", "--seed", "{seed}", "--prefix", "{prefix}"]
+post = [["ccs", "{prefix}.bam", "{prefix}.hifi.bam", "--min-passes", "{param.min_passes}",
+         "--min-rq", "{param.min_rq}", "-j", "{threads}"],
+        ["samtools", "fastq", "-T", "rq", "-0", "{prefix}.hifi.fastq", "{prefix}.hifi.bam"]]
+truth = "{prefix}.maf.gz"
