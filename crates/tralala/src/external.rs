@@ -22,7 +22,8 @@ mod cmd;
 mod origins;
 pub(crate) use cmd::Cmd;
 use origins::{
-    Origin, RecordOrigin, maf_records, mate_key, parse_sam_records, template_index, zmw, zmw_spans,
+    Origin, RecordOrigin, maf_records, map_template_span, mate_key, parse_sam_records, revcomp,
+    template_index, zmw, zmw_spans,
 };
 #[cfg(test)]
 use origins::{parse_maf, parse_sam};
@@ -392,16 +393,25 @@ impl CommandAdapter {
         Ok((out_dir, input))
     }
 
-    /// Fresh `work_dir/{record}` with multi-record templates `t0`, `t1`, ... in `{record}.fa`.
-    fn prepare_templates(&self, job: &TemplateJob<'_>) -> Result<(PathBuf, PathBuf)> {
+    /// Fresh `work_dir/{record}` with multi-record templates `t0`, `t1`, ... in `{record}.fa`
+    /// (`'-'` templates reverse-complemented).
+    fn prepare_templates(
+        &self,
+        job: &TemplateJob<'_>,
+        strands: &[char],
+    ) -> Result<(PathBuf, PathBuf)> {
         let (out_dir, input) = self.create_job_dir(job.record)?;
         let io = |e: std::io::Error| self.err(format!("{}: {e}", out_dir.display()));
         let mut buf = Vec::new();
-        for (i, seq) in job.templates.iter().enumerate() {
+        for (i, (&seq, &st)) in job.templates.iter().zip(strands).enumerate() {
             if seq.is_empty() {
                 return Err(self.err(format!("template t{i} in {} is empty", job.record)));
             }
-            write_fasta(&mut buf, &format!("t{i}"), seq).map_err(io)?;
+            if st == '-' {
+                write_fasta(&mut buf, &format!("t{i}"), &revcomp(seq)).map_err(io)?;
+            } else {
+                write_fasta(&mut buf, &format!("t{i}"), seq).map_err(io)?;
+            }
         }
         fs::write(&input, buf).map_err(io)?;
         Ok((out_dir, input))
@@ -468,7 +478,11 @@ impl ReadSimulator for CommandAdapter {
         if job.templates.is_empty() {
             return Ok(empty_templates(determinism, tool_version));
         }
-        let (out_dir, input) = self.prepare_templates(job)?;
+        let mut rng = tralala_core::rng::Stream::new(job.seed, "template_strand");
+        let strands: Vec<char> = (0..job.templates.len())
+            .map(|_| if rng.below(2) == 0 { '+' } else { '-' })
+            .collect();
+        let (out_dir, input) = self.prepare_templates(job, &strands)?;
         let values = self.base_values(job.seed, job.threads, &out_dir, &input)?;
         let argv = self.render_args(&tpl.args, &values)?;
         let post_argv = self.render_posts(&tpl.post, &values)?;
@@ -483,8 +497,9 @@ impl ReadSimulator for CommandAdapter {
         };
         let (mut r1, mut r2) = self.collect_fastq(read_pats, &values)?;
         let truth = tpl.truth.as_deref().or(outputs.truth.as_deref());
+        let recs = self.truth_records(&r1, truth, &values)?;
         let (mut origins, mut templates) =
-            self.map_template_reads(&r1, truth, &values, job.templates.len())?;
+            self.map_template_reads(&r1, recs, job.templates, &strands)?;
         if determinism == Determinism::SortedExact {
             sort_by_name(&mut r1, &mut r2, &mut origins, &mut templates);
         }
@@ -507,18 +522,19 @@ impl CommandAdapter {
     fn map_template_reads(
         &self,
         r1: &[FastqRecord],
-        truth: Option<&str>,
-        values: &BTreeMap<String, String>,
-        n_templates: usize,
+        recs: Vec<RecordOrigin>,
+        tpls: &[&[u8]],
+        strands: &[char],
     ) -> Result<(Vec<Origin>, Vec<usize>)> {
-        let recs = self.truth_records(r1, truth, values)?;
         let (mut origins, mut templates) =
             (Vec::with_capacity(r1.len()), Vec::with_capacity(r1.len()));
         for (r, rec) in r1.iter().zip(recs) {
             let (rname, s, e, st) =
                 rec.ok_or_else(|| self.err(format!("read {} is unmapped in truth file", r.name)))?;
-            let idx = template_index(&rname, n_templates, &r.name).map_err(|e| self.err(e))?;
-            origins.push(Some((s, e, st)));
+            let idx = template_index(&rname, tpls.len(), &r.name).map_err(|e| self.err(e))?;
+            let span = map_template_span((s, e, st), tpls[idx].len() as u64, strands[idx], &r.name)
+                .map_err(|e| self.err(e))?;
+            origins.push(Some(span));
             templates.push(idx);
         }
         Ok((origins, templates))

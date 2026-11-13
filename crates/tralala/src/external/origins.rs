@@ -180,3 +180,47 @@ pub(super) fn template_index(
             )
         })
 }
+
+pub(super) fn revcomp(s: &[u8]) -> Vec<u8> {
+    s.iter()
+        .rev()
+        .map(|b| match b {
+            b'A' => b'T',
+            b'C' => b'G',
+            b'G' => b'C',
+            b'T' => b'A',
+            b'a' => b't',
+            b'c' => b'g',
+            b'g' => b'c',
+            b't' => b'a',
+            b'n' => b'n',
+            _ => b'N',
+        })
+        .collect()
+}
+
+/// Map a read's `(start, end, strand)` on the written template back to the forward template of
+/// length `len`, flipping `[s, e)` to `[len - e, len - s)` and toggling strand when `tpl_strand`
+/// is `'-'`.
+pub(super) fn map_template_span(
+    (s, e, st): (u64, u64, char),
+    len: u64,
+    tpl_strand: char,
+    read_name: &str,
+) -> Result<(u64, u64, char), String> {
+    if s > e || e > len {
+        return Err(format!(
+            "read {read_name}: template span {s}..{e} outside 0..{len}"
+        ));
+    }
+    Ok(if tpl_strand == '-' {
+        let flipped = match st {
+            '+' => '-',
+            '-' => '+',
+            c => c,
+        };
+        (len - e, len - s, flipped)
+    } else {
+        (s, e, st)
+    })
+}

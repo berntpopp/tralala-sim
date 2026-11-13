@@ -449,3 +449,118 @@ fn check_off_target_manifest(out: &Path, contigs: &std::collections::BTreeMap<St
     }
     assert!((155..198).contains(&long_n), "chrT got {long_n}/200");
 }
+
+fn fasta_map(path: &Path) -> std::collections::BTreeMap<String, String> {
+    let (mut out, mut name, mut seq) = (
+        std::collections::BTreeMap::new(),
+        String::new(),
+        String::new(),
+    );
+    for line in fs::read_to_string(path).unwrap().lines() {
+        if let Some(h) = line.strip_prefix('>') {
+            if !name.is_empty() {
+                out.insert(std::mem::take(&mut name), std::mem::take(&mut seq));
+            }
+            name = h.split_whitespace().next().unwrap().to_string();
+        } else {
+            seq.push_str(line.trim());
+        }
+    }
+    if !name.is_empty() {
+        out.insert(name, seq);
+    }
+    out
+}
+
+#[test]
+fn cas9_with_fake_template_adapter_emits_both_strands_and_traces_origins() {
+    let work = dir("fake-tpl");
+    let adapters = work.join("adapters");
+    fs::create_dir_all(&adapters).unwrap();
+    let exe = root().join("fixtures/fake-sim.sh").display().to_string();
+    let base = fs::read_to_string(root().join("adapters/fake.toml")).unwrap();
+    let head = base.split("[origin]").next().unwrap();
+    let fake = format!(
+        "{}\ntruth = \"{{out_dir}}/fake_reads.maf\"\n\n[origin]\nkind = \"maf\"\n\n\
+         [template]\nargs = [\"--template\", \"--input\", \"{{input}}\", \"--seed\", \"{{seed}}\", \
+         \"--out\", \"{{out_dir}}\"]\n",
+        head.replace("\"../fixtures/fake-sim.sh\"", &format!("{exe:?}"))
+            .trim_end(),
+    );
+    fs::write(adapters.join("fake.toml"), fake).unwrap();
+    let (gs, cuts) = guides();
+    let run_tpl = |tag: &str, threads: u32| -> PathBuf {
+        let out = work.join(tag);
+        let cfg = format!(
+            "[run]\nseed = 7\nout_dir = {:?}\nthreads = {threads}\n\
+             [reference.toy]\nfasta = \"fixtures/toy/toy.fa\"\n[sample]\nbuild = \"toy\"\nsex = \"XX\"\n\
+             [[locus]]\npack = \"fixtures/toy/toy.pack.json\"\nflank_bp = 300\n\
+             [[locus.haplotype]]\ncopy = 1\nlengths = {{ aag = 8 }}\n\
+             [[locus.haplotype]]\ncopy = 2\nlengths = {{ aag = 18 }}\n\
+             [[library]]\nkind = \"cas9\"\nguides = [{:?}, {:?}]\nmode = \"both_ends\"\nreads = 200\n\
+             off_target_fraction = 0.25\noff_target_length = {{ mean = 200, sd = 30 }}\n\
+             adapters = [\"fake\"]\n",
+            out.display().to_string(),
+            gs[0],
+            gs[1],
+        );
+        let cfg_p = work.join(format!("{tag}.toml"));
+        fs::write(&cfg_p, cfg).unwrap();
+        let res = Command::new(env!("CARGO_BIN_EXE_tralala"))
+            .args([
+                "simulate",
+                cfg_p.to_str().unwrap(),
+                "--adapters",
+                adapters.to_str().unwrap(),
+            ])
+            .current_dir(root())
+            .output()
+            .unwrap();
+        assert!(
+            res.status.success(),
+            "{}",
+            String::from_utf8_lossy(&res.stderr)
+        );
+        out
+    };
+    let (t1, t4) = (run_tpl("t1", 1), run_tpl("t4", 4));
+    for rel in ["reads/L0.fake.R1.fastq", "reads/L0.fake.manifest.tsv"] {
+        assert_eq!(
+            fs::read(t1.join(rel)).unwrap(),
+            fs::read(t4.join(rel)).unwrap()
+        );
+    }
+    check_fake_template_origins(&t1, cuts[0] - 1700);
+}
+
+fn check_fake_template_origins(out: &Path, left: usize) {
+    let mut seqs = fasta_map(&out.join("haplotypes.fa"));
+    seqs.extend(fasta_map(&root().join("fixtures/toy/toy.fa")));
+    let fq = fs::read_to_string(out.join("reads/L0.fake.R1.fastq")).unwrap();
+    let fq_lines: Vec<&str> = fq.lines().collect();
+    let tsv = fs::read_to_string(out.join("reads/L0.fake.manifest.tsv")).unwrap();
+    let (mut plus, mut minus) = (0usize, 0usize);
+    for line in tsv.lines().skip(1) {
+        let row: Vec<&str> = line.split('\t').collect();
+        let (start, end): (usize, usize) = (row[3].parse().unwrap(), row[4].parse().unwrap());
+        if row[10] == "." {
+            assert_eq!(start, left, "hap_start unchanged on {}", row[5]);
+        }
+        let src = seqs[row[1]][start..end].to_ascii_uppercase();
+        assert!(matches!(row[5], "+" | "-"), "unexpected strand {}", row[5]);
+        let want = if row[5] == "+" {
+            plus += 1;
+            src
+        } else {
+            minus += 1;
+            revcomp(&src)
+        };
+        let got = fq_lines
+            .chunks(4)
+            .find(|chunk| &chunk[0][1..] == row[0])
+            .unwrap()[1];
+        assert_eq!(got.to_ascii_uppercase(), want, "{row:?}");
+    }
+    assert_eq!(plus + minus, 200);
+    assert!(plus > 60 && minus > 60, "plus={plus} minus={minus}");
+}

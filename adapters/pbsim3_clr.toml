@@ -39,8 +39,6 @@ truth  = "{prefix}*.maf.gz"
 [origin]
 kind = "maf"   # per-read reference start/strand from MAF 's' lines
 
-# ponytail: pbsim --strategy templ sequences every FASTA record on its '+' strand; upgrade:
-# draw per-template strand in tralala and reverse-complement '-' records.
 [template]
 args = ["--strategy", "templ", "--method", "errhmm", "--errhmm", "{param.model}",
         "--template", "{input}", "--accuracy-mean", "{param.accuracy_mean}",
