@@ -189,23 +189,28 @@ pub fn sample_length(model: &LengthModel, rng: &mut Stream) -> crate::Result<u32
     }
 }
 
-/// Smallest and largest unit count the model can produce.
-#[must_use]
-pub fn length_support(model: &LengthModel) -> (u32, u32) {
-    match *model {
-        LengthModel::Fixed { value } => (value, value),
+/// The unit counts a model draws with positive probability, as inclusive ranges (an empirical
+/// pmf gives one single-length range per key of weight > 0). Errors name a bad or empty pmf.
+pub(crate) fn length_support(model: &LengthModel) -> Result<Vec<(u32, u32)>, String> {
+    match model {
+        LengthModel::Fixed { value } => Ok(vec![(*value, *value)]),
         LengthModel::Uniform { min, max } | LengthModel::TruncatedNormal { min, max, .. } => {
-            (min, max)
+            Ok(vec![(*min, *max)])
         }
-        LengthModel::Empirical { ref pmf } => {
-            let keys = pmf
-                .iter()
-                .filter(|(_, w)| **w > 0.0)
-                .filter_map(|(k, _)| k.parse().ok());
-            keys.fold(None, |acc: Option<(u32, u32)>, n| {
-                Some(acc.map_or((n, n), |(lo, hi)| (lo.min(n), hi.max(n))))
-            })
-            .unwrap_or((0, 0))
+        LengthModel::Empirical { pmf } => {
+            let mut keys = Vec::new();
+            for (k, w) in pmf {
+                let n: u32 = k
+                    .parse()
+                    .map_err(|_| format!("length pmf key {k:?} is not a unit count"))?;
+                if *w > 0.0 {
+                    keys.push((n, n));
+                }
+            }
+            if keys.is_empty() {
+                return Err("length pmf has no length of weight > 0".into());
+            }
+            Ok(keys)
         }
     }
 }
@@ -316,11 +321,21 @@ mod tests {
             twelves += i32::from(e == 12);
         }
         assert!((2800..3200).contains(&twelves));
-        assert_eq!(length_support(&tn), (20, 130));
-        assert_eq!(length_support(&emp), (3, 12));
+        assert_eq!(length_support(&tn), Ok(vec![(20, 130)]));
+        assert_eq!(
+            length_support(&emp),
+            Ok(vec![(12, 12), (3, 3)]),
+            "string key order"
+        );
+        let zero = BTreeMap::from([("5".to_owned(), 0.0), ("6".to_owned(), 1.0)]);
+        let zero = LengthModel::Empirical { pmf: zero };
+        assert_eq!(length_support(&zero), Ok(vec![(6, 6)]));
+        let none = BTreeMap::from([("5".to_owned(), 0.0)]);
+        assert!(length_support(&LengthModel::Empirical { pmf: none }).is_err());
         let bad = LengthModel::Empirical {
             pmf: BTreeMap::from([("x".to_owned(), 1.0)]),
         };
+        assert!(length_support(&bad).is_err());
         assert!(sample_length(&bad, &mut rng).is_err());
         let impossible = LengthModel::TruncatedNormal {
             mean: 0.0,
