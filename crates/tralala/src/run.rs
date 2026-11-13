@@ -12,7 +12,7 @@ use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, NativeBasic, Quantity, ReadSimulator,
 };
 use tralala_core::allele::{Assembled, RefSlices, assemble};
-use tralala_core::config::{Library, Reference, RunConfig};
+use tralala_core::config::{Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
@@ -288,10 +288,7 @@ type Sims = BTreeMap<String, (AdapterDef, Box<dyn ReadSimulator>)>;
 fn load_adapters(cfg: &RunConfig, dir: &Path, work: &Path) -> Res<Sims> {
     let mut sims = Sims::new();
     for lib in &cfg.library {
-        let ids = match lib {
-            Library::Wgs { adapters, .. } | Library::Amplicon { adapters, .. } => adapters,
-        };
-        for id in ids {
+        for id in lib.adapters().0 {
             if sims.contains_key(id) {
                 continue;
             }
@@ -390,10 +387,7 @@ fn write_run(
     let mut infos = Vec::new();
     for (li, lib) in cfg.library.iter().enumerate() {
         let jobs = library_jobs(lib, li, cfg.run.seed, loci)?;
-        let ids = match lib {
-            Library::Wgs { adapters, .. } | Library::Amplicon { adapters, .. } => adapters,
-        };
-        for id in ids {
+        for id in lib.adapters().0 {
             let (def, sim) = &sims[id];
             let ctx_info = RunCtx {
                 cfg,

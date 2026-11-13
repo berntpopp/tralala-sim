@@ -28,7 +28,10 @@ pub(super) fn simulate_jobs(
         threads.div_euclid(workers).max(1)
     };
     let run = |job: &Job<'_>| {
-        let path = format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+        let mut path = format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+        if let Some(k) = &job.key {
+            path = format!("{path}/{k}");
+        }
         sim.simulate(&HaploidJob {
             record: &job.asm.name,
             sequence: &job.asm.sequence[job.offset..job.offset + job.len],
@@ -126,6 +129,7 @@ mod tests {
                 len: 4,
                 quantity: Quantity::Reads(1),
                 artefact: None,
+                key: None,
             })
             .collect();
         for (threads, want_peak, tool) in [(1, 1, 1), (4, 4, 1), (8, 4, 2)] {

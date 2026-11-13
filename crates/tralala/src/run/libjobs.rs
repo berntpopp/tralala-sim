@@ -10,8 +10,9 @@ use tralala_core::allele::{Assembled, MapKind, MapRecord};
 use tralala_core::artefact::{Molecule, Products};
 use tralala_core::config::{AlignTo, Library, Reference, RunConfig};
 use tralala_core::fingerprint::sha256_hex;
-use tralala_core::library;
 use tralala_core::pack::{Pack, Segment};
+use tralala_core::rng::Stream;
+use tralala_core::{cas9, library};
 
 use super::{Locus, Res, Sims, contig, ctx};
 use crate::io::fetch;
@@ -126,6 +127,8 @@ pub(super) struct Job<'a> {
     pub(super) quantity: Quantity,
     /// An artefact molecule's (parent haplotype, manifest `molecule` label).
     pub(super) artefact: Option<(String, String)>,
+    /// Extra seed-path component when one haplotype has several jobs (cas9 molecules).
+    pub(super) key: Option<String>,
 }
 
 /// WGS: each component at its share of `coverage`, each paralog (when opted in) at `coverage`;
@@ -151,6 +154,7 @@ fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>>
                 len: a.sequence.len(),
                 quantity: Quantity::Coverage(c * m),
                 artefact: None,
+                key: None,
             });
         }
     }
@@ -217,7 +221,69 @@ pub(super) fn library_jobs<'a>(
             };
             Ok(amplicon_jobs(&l.asm, &spans, carved))
         }
+        Library::Cas9 { .. } => cas9_jobs(lib, li, seed, loci),
     }
+}
+
+/// Cas9: reads split over every haplotype of every locus by fraction (largest remainder), then
+/// one job per distinct molecule (stream `cas9/{li}/{hap}`); off-target molecules are labelled.
+///
+/// ponytail: one guide pair for all loci of the run, so each must hold both guides; upgrade:
+/// guide pairs per pack.
+fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
+    let Library::Cas9 {
+        guides,
+        mode,
+        length,
+        reads,
+        off_target_fraction,
+        ..
+    } = lib
+    else {
+        return Err("unreachable: not a cas9 library".into());
+    };
+    let haps: Vec<(&Locus, &Assembled, f64)> = loci
+        .iter()
+        .flat_map(|l| {
+            l.asm
+                .iter()
+                .zip(&l.haps)
+                .map(move |(a, h)| (l, a, h.fraction))
+        })
+        .collect();
+    let design = cas9::Design {
+        mode: *mode,
+        length: *length,
+        off_target_fraction: *off_target_fraction,
+    };
+    let weights: Vec<f64> = haps.iter().map(|h| h.2).collect();
+    let counts = library::largest_remainder(&weights, *reads);
+    let mut jobs = Vec::new();
+    for ((l, a, _), n) in haps.into_iter().zip(counts) {
+        let cut = |g: &String| cas9::find_cut(&a.sequence, g, &a.name).map_err(ctx(&l.pack.id));
+        let cuts = [cut(&guides[0])?, cut(&guides[1])?];
+        let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", a.name));
+        let pieces =
+            cas9::molecules(a.sequence.len(), cuts, &design, n, &mut rng).map_err(ctx(&a.name))?;
+        jobs.extend(pieces.into_iter().map(|p| {
+            Job {
+                asm: Cow::Borrowed(a),
+                offset: p.start,
+                len: p.end - p.start,
+                quantity: Quantity::Reads(p.reads),
+                artefact: p
+                    .off_target
+                    .then(|| (a.name.clone(), "off_target".to_owned())),
+                key: Some(format!(
+                    "{}{}-{}",
+                    if p.off_target { "off" } else { "on" },
+                    p.start,
+                    p.end
+                )),
+            }
+        }));
+    }
+    Ok(jobs)
 }
 
 /// Each haplotype's clean amplicon job, followed by its artefact molecules' jobs.
@@ -234,6 +300,7 @@ fn amplicon_jobs<'a>(
             len: e - s,
             quantity: Quantity::Reads(n),
             artefact: None,
+            key: None,
         });
         jobs.extend(mols.into_iter().map(|m| Job {
             asm: Cow::Owned(m.asm),
@@ -241,6 +308,7 @@ fn amplicon_jobs<'a>(
             len: m.len,
             quantity: Quantity::Reads(m.reads),
             artefact: Some((m.parent, m.label)),
+            key: None,
         }));
     }
     jobs
