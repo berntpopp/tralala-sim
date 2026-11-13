@@ -365,7 +365,7 @@ fn pbsim3_ont_reads_trace_and_carry_qualities() {
     need_tool("pbsim", &[]);
     let model = need_env("TRALALA_PBSIM3_ONT_MODEL");
     let dir = adapters_dir("pbsim3_ont");
-    // Shorter reads than the shipped 5666 so the ~3.9 kb toy haplotypes give >= 20 reads.
+    // Shorter reads than the shipped 18233 so the ~3.9 kb toy haplotypes give >= 20 reads.
     adapter_with(
         &dir,
         "pbsim3_ont",

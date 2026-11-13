@@ -1,19 +1,14 @@
 # PBSIM3 3.0.5 single pass Oxford Nanopore reads, QSHMM-ONT-HQ model (MucOneUp's ONT pbsim3 model,
 # config.json ont_amplicon_params). Verified against bioconda pbsim3 3.0.5 (docs/adapters.md,
 # `make test-external`). QSHMM writes real Phred qualities (seen: '#'..'{'), unlike ERRHMM.
-# Defaults follow MucOneUp: accuracy_mean 0.95; lengths moment-match its log-normal fragment model
-# (median 5000, sigma 0.5 -> mean 5666, sd 3021) to PBSIM3's gamma; length_min 100 is
-# DEFAULT_ONT_MIN_READ_LENGTH. PBSIM3 3.0.5 has no --accuracy-sd/--accuracy-min (exits 255).
-# difference_ratio 39:24:36 is PBSIM3's own recommendation for ONT (`pbsim` usage); MucOneUp leaves
-# it unset, i.e. PBSIM3's RS II default 6:55:39.
+# PBSIM3 3.0.5 has no --accuracy-sd/--accuracy-min (exits 255). length_min 100 is MucOneUp's
+# DEFAULT_ONT_MIN_READ_LENGTH.
 # Depth is per FASTA record (pbsim.cpp:705), so one haplotype per call is exact.
 # PBSIM3 writes .fq.gz/.maf.gz; tralala gunzips them (flate2, ADR 0008). Amplicon read counts are
 # converted to --depth with length_mean (read_len_param, config-schema §3).
 # Reads longer than the haplotype are clipped to it (pbsim.cpp:1754), and a read can end a few
 # bases under length_min after errors (seen: 97). A narrow length distribution breaks PBSIM3's
 # gamma table and exits 255 (pbsim.cpp:1997-2024); that is a hard error here too.
-# ponytail: genomic wgs reads with a generic length model, no adaptive sampling or R10 calibration
-# (MucOneUp's empirical error profiles); upgrade: a calibrated ONT adapter when realism matters.
 id          = "pbsim3_ont"
 platform    = "ont"
 kind        = "command"
@@ -29,7 +24,17 @@ args = ["--strategy", "wgs", "--method", "qshmm", "--qshmm", "{param.model}",
 quantity    = ["coverage"]
 read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean read length
 # model: PBSIM3's own QSHMM-ONT-HQ.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
-params      = { model = "/models/QSHMM-ONT-HQ.model", length_mean = "5666", length_sd = "3021", length_min = "100", length_max = "1000000", accuracy_mean = "0.95", difference_ratio = "39:24:36" }
+# Calibrated on HG002 ONT R10.4.1 Dorado sup (2026-11-13, tools/realism.py, 44 loci simulated at
+# HG002's own HiFi genotypes, 50 kb flanks, genome-wide minimap2). Lengths: real per-read mean 18.2 kb,
+# sd 16.2 kb (MucOneUp's 5666 +- 3021 gave a locus read-length median of 6.2 kb vs real 28.1 kb; now
+# 29.0 kb, KS 0.14). Accuracy: QSHMM-ONT-HQ (and ERRHMM-ONT-HQ) top out at accuracy_mean 0.99, a
+# realised per-read median of ~0.978 vs real 0.993, so the error budget is ~3x real. difference_ratio
+# 39:24:36 -> 90:4:6 spends it on substitutions: flank indel rate 0.0133 -> 0.0025 (real 0.0024),
+# spanning reads at the modal repeat length 66 % -> 85 % (real 93 %); per-read median mismatch rate
+# 0.020 vs real 0.0025.
+# ponytail: substitutions ~8x real, flank reads without an indel 23 % vs 4 % (PBSIM3 cannot reach
+# R10 sup accuracy); upgrade: an empirical R10 error channel (#65).
+params      = { model = "/models/QSHMM-ONT-HQ.model", length_mean = "18233", length_sd = "16171", length_min = "100", length_max = "1000000", accuracy_mean = "0.99", difference_ratio = "90:4:6" }
 timeout_s   = 0
 
 [seed]

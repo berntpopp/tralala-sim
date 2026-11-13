@@ -158,3 +158,28 @@ now matches (median 17.8 vs 17.2 kb, KS 0.06) and fixed starts vanish (0.01 vs 0
 vs PBSIM3 `pass_num`: 10 → 0.0033, 15 → 0.0015, 20 → 0.00105 (real 0.0012); default set to 20. The
 in-repeat metrics of that run are not comparable (the bench sweeps repeat lengths, so one locus mixes
 genotypes); they need the per-locus twin run (#59).
+
+ONT recalibrated (2026-11-13). Real HG002 R10.4.1 sup (chr20, 17.8 k primary reads, aggregate): per-read
+length mean 18.2 kb, sd 16.2 kb, median 15.8 kb; per-read accuracy median 0.993 (mean 0.968); per-read
+median error rates sub 0.0025, ins 0.0018, del 0.0023 bases per aligned base. PBSIM3's ONT models cannot
+reach that: QSHMM-ONT-HQ and ERRHMM-ONT-HQ cap at `accuracy_mean` 0.99 (0.995 gives identical reads),
+realised median accuracy ~0.978. PBSIM3's sample mode with a real R10 FASTQ overshoots (median 0.998, the
+sup qualities are optimistic). So the adapter keeps QSHMM-ONT-HQ at 0.99 with the real length model and
+moves the ~3x excess error budget to substitutions. Twin run: 44 single-segment autosomal loci simulated
+at HG002's genotypes (the two modal HiFi spanning lengths), 40x, 50 kb flanks, genome-wide minimap2, so
+the in-repeat rows are comparable:
+
+| Metric (sim vs real) | real | before (0.95, 39:24:36, 5.7 kb) | len only (0.99) | 75:10:15 | 90:4:6 (new) | ERRHMM-ONT-HQ |
+|---|---|---|---|---|---|---|
+| Median read length at loci | 28.1 kb | 6.2 kb | 29.9 kb | 29.0 kb | 29.0 kb (KS 0.14) | 29.0 kb |
+| Indel rate, flank (median) | 0.0024 | 0.0133 | 0.0096 | 0.0061 | 0.0025 (KS 0.19) | 0.0088 |
+| Flank reads with 0 indels | 4 % | 0.3 % | 16 % | 22 % | 23 % | 19 % |
+| Repeat length deviation = 0 bp | 93 % | 66 % | 74 % | 79 % | 85 % | 74 % |
+| Repeat length deviation 1-2 bp | 2.8 % | 24 % | 20 % | 17 % | 12 % | 17 % |
+| Per-read median mismatch rate | 0.0025 | 0.014 | 0.010 | 0.016 | 0.020 | 0.007 |
+| MAPQ ≥ 60, flank | 0.99 | 0.99 | 1.00 | 0.99 | 1.00 | 1.00 |
+
+The earlier MAPQ gap (0.77) was the 2 kb-flank window, not the error model. After calibration the
+in-repeat gap is still large: 15 % of spanning reads off the modal repeat length vs 7 % real (1-2 bp
+slips 4x real), with substitutions 8x real and too many indel-free reads. An empirical R10 error
+channel (L2) is needed to close it; PBSIM3 parameters are exhausted.
