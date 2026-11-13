@@ -131,7 +131,27 @@ impl Pack {
         if ids.len() != self.segments.len() {
             r.errors.push("duplicate segment ids".into());
         }
+        // "default" is the sampler's name for the unmodified allele (the weight remainder).
+        let mut class_ids = BTreeSet::from(["default"]);
+        let total: f64 = self.allele_classes.iter().map(|c| c.weight).sum();
+        if total > 1.0 + 1e-9 {
+            r.errors
+                .push(format!("allele_classes: weights sum to {total} > 1"));
+        }
         for (i, ac) in self.allele_classes.iter().enumerate() {
+            if !class_ids.insert(&ac.id) {
+                r.errors.push(format!(
+                    "allele_classes/{i}: id {:?} is reserved or repeated",
+                    ac.id
+                ));
+            }
+            let seg_ids: BTreeSet<&str> = ac.segments.iter().map(Segment::id).collect();
+            if seg_ids.len() != ac.segments.len() {
+                r.errors.push(format!(
+                    "allele_classes/{i} ({}): duplicate segment ids",
+                    ac.id
+                ));
+            }
             for seg in ac.segments.iter().filter(|s| !ids.contains(s.id())) {
                 r.errors.push(format!(
                     "allele_classes/{i} ({}): segment {} replaces no base segment",
