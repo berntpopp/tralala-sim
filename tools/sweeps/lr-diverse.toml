@@ -1,0 +1,141 @@
+# Diverse long-read benchmark set (tools/sweep_long.py). Every case is one tralala run; its seed is
+# derived from `seed` and the case name (sha256), so adding or reordering cases moves no other case.
+#   python3 -I tools/sweep_long.py write tools/sweeps/lr-diverse.toml --fasta hg38.fa --out WORK
+# Copies a case does not set are sampled from the pack (copy 1 everywhere: a pack-sampled allele).
+seed     = 20261113
+build    = "hg38"
+flank_bp = 25000           # long reads must not be clipped at the window (bench.py config --reads long)
+
+[wgs]
+depths   = [15, 30]        # template coverage over all copies
+adapters = ["pbsim3_hifi", "pbsim3_ont"]
+align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }
+
+# Copy-2 strata, from the pack's length bands, on bench.py's swept segment (copy 1 for XY X-linked):
+#   normal       = max of the `normal` band
+#   intermediate = middle of the first band between normal and the first pathogenic band (min if open)
+#   expanded     = middle of the first `pathogenic` band, 1.5 x its min if open (no such band: the last band)
+#   very_long    = very_long_bp / unit length, where the expanded allele is >= very_long_min_bp or the
+#                  pack is in very_long_packs (kb-scale expansions are typical there)
+[strata]
+very_long_bp     = 5000
+very_long_min_bp = 300
+very_long_packs  = ["DM1_DMPK", "FRDA_FXN"]
+skip             = []      # every hg38 pack with bands; band-less packs come in through [[extra]] / classes
+
+# Every allele class of every hg38 pack: copy 2 = that class, lengths sampled from the class (both depths).
+[classes]
+enabled = true
+
+# Targeted libraries. cas9: one run per stratum with every panel locus that has it, PureTarget cuts.
+[cas9]
+loci_from           = "docs/examples/puretarget_cas9.toml"
+cuts                = "docs/examples/puretarget_cuts_hg38.bed"
+flank_bp            = 5000
+reads_per_locus     = 300
+mode                = "both_ends"
+off_target_fraction = 0.81
+off_target_length   = { mean = 7208.0, sd = 5569.0 }
+adapters            = ["pbsim3_hifi"]
+align               = { pbsim3_hifi = "minimap2_hifi" }
+strata              = ["normal", "intermediate", "expanded", "very_long"]
+
+# amplicon: one run per (pack with assays.amplicon, stratum), the pack's first assay.
+[amplicon]
+reads    = 500
+# The packs' assays carry primers only. E(L) = e_max exp(-alpha L) per cycle: a 5 kb product amplifies at
+# ~6 % of a short one's yield after 25 cycles (preferential amplification of the short allele).
+# ponytail: config-schema example values, not fitted to an assay; upgrade: per-assay pcr from the source paper.
+pcr      = { e_max = 0.95, alpha = 5e-5, cycles = 25 }
+adapters = ["pbsim3_hifi"]
+# map-ont, not map-hifi: map-hifi's -s 200 (min alignment score) drops short amplicon reads whose repeat
+# insertion costs more than the flanks score (SCA7 Chen 2015 product with 56 CAG: 110 + 198 bp anchors around a
+# 138 bp insertion, 233 of 233 expanded-allele reads unmapped); map-ont aligns them as 110M135I198M.
+align    = { pbsim3_hifi = "minimap2_ont" }
+strata   = ["normal", "expanded", "very_long"]
+
+# Explicit cases: haplotype entries go into [[locus.haplotype]] as written. kinds: wgs (both depths) and/or
+# amplicon (first assay). sex defaults to XX, XY for X-linked packs.
+[[extra]]
+name = "rfc1-aaggg-5kb"
+pack = "CANVAS_RFC1"
+kinds = ["wgs", "amplicon"]
+haplotype = [{ copy = 1, class = "AAGGG_exp", lengths = { body = 1000 } }, { copy = 2, class = "AAGGG_exp", lengths = { body = 800 } }]
+
+[[extra]]
+name = "rfc1-acagg-het"
+pack = "CANVAS_RFC1"
+haplotype = [{ copy = 2, class = "ACAGG_exp", lengths = { body = 1000 } }]
+
+[[extra]]
+name = "rfc1-maori"
+pack = "CANVAS_RFC1"
+haplotype = [{ copy = 2, class = "maori_complex" }]
+
+[[extra]]
+name = "fgf14-pure-2.7kb"
+pack = "SCA27B_FGF14"
+kinds = ["wgs", "amplicon"]
+haplotype = [{ copy = 2, class = "pathogenic_pure", lengths = { body = 900 } }]
+
+[[extra]]
+name = "htt-loi-45"
+pack = "HD_HTT"
+haplotype = [{ copy = 2, class = "loss_of_interruption", lengths = { cag = 45 } }]
+
+[[extra]]
+name = "fmr1-pm-2agg"
+pack = "FXS_FMR1"
+haplotype = [{ copy = 1, class = "two_AGG", lengths = { body = 10, body3 = 9, body5 = 70 } }]
+
+[[extra]]
+name = "fmr1-fm-0agg-xx"
+pack = "FXS_FMR1"
+sex = "XX"
+haplotype = [{ copy = 1, class = "one_AGG" }, { copy = 2, class = "zero_AGG", lengths = { body = 600 } }]
+
+[[extra]]
+name = "dmpk-interrupted"
+pack = "DM1_DMPK"
+haplotype = [{ copy = 2, class = "interrupted_tome2018" }]
+
+[[extra]]
+name = "muc1-vntr"
+pack = "ADTKD_MUC1"
+kinds = ["wgs", "amplicon"]
+haplotype = [{ copy = 1, lengths = { vntr = 40 } }, { copy = 2, lengths = { vntr = 80 } }]
+
+[[extra]]
+name = "fame1-canonical"
+pack = "FAME1_SAMD12"
+haplotype = [{ copy = 2, class = "pathogenic_canonical" }]
+
+[[extra]]
+name = "sca37-insertion"
+pack = "SCA37_DAB1"
+haplotype = [{ copy = 2, class = "pathogenic_insertion" }]
+
+[[extra]]
+name = "region-arx"
+pack = "REGION_ARX"
+
+# Somatic / mosaic (truth.vcf reports the largest component; a somatic copy its median-length draw).
+[[extra]]
+name = "htt-somatic"
+pack = "HD_HTT"
+haplotype = [{ copy = 2, lengths = { cag = 60 }, somatic = { segment = "cag", sd = 4.0, components = 20, shift = 2.0 } }]
+
+[[extra]]
+name = "dmpk-somatic"
+pack = "DM1_DMPK"
+haplotype = [{ copy = 2, lengths = { body = 600 }, somatic = { segment = "body", sd = 60.0, components = 20, shift = 30.0 } }]
+
+[[extra]]
+name = "c9-somatic"
+pack = "FTDALS1_C9orf72"
+haplotype = [{ copy = 2, lengths = { body = 400 }, somatic = { segment = "body", sd = 40.0, components = 20 } }]
+
+[[extra]]
+name = "fmr1-size-mosaic"
+pack = "FXS_FMR1"
+haplotype = [{ copy = 1, lengths = { body = 300 }, fraction = 0.7 }, { copy = 1, lengths = { body = 40 }, fraction = 0.3 }]

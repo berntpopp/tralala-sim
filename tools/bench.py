@@ -19,6 +19,8 @@ Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) a
 and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers report allele lengths, turned
 into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC, TRGT: AL) and compared the
 same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style release) runs on HiFi BAMs only.
+`call --caller vamos|treat|nanorepeat|tandem_genotypes|strdust` (tools/callers_long.py) writes each tool's own
+catalogue from the run's catalogs/ and scores the same way; vamos adds `comp_acc` (per-unit composition).
 Tolerant columns: `within1` (every sorted allele within 1 unit of truth REPCN), `within5pct`/`within10pct`
 (within max(1 unit, 5 %/10 % of truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter: every
 truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
@@ -41,6 +43,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+import callers_long  # noqa: E402
 import callers_short  # noqa: E402
 import spike  # noqa: E402
 
@@ -206,6 +209,8 @@ def run_caller(a, bam, d, prefix):
     """Run a.caller on one BAM with the run's catalogue -> parsed calls (records shape)."""
     if a.caller in callers_short.EXES:  # short-read callers (GangSTR, HipSTR, STRling, EHdn, ScatTR, adVNTR)
         return callers_short.run(a, bam, d, prefix)
+    if a.caller in callers_long.CALLERS:  # vamos, TREAT, NanoRepeat, tandem-genotypes, STRdust
+        return callers_long.run(a, bam, d, prefix)
     cat = d / "catalogs"
     bed = cat / f"{a.caller}.bed"
     if a.caller != "expansionhunter" and not bed.read_text().strip():
@@ -239,6 +244,8 @@ def run_caller(a, bam, d, prefix):
                  f"{prefix}.trgt.vcf.gz"),
     }[a.caller]
     r = subprocess.run([str(x) for x in argv], capture_output=True, text=True)
+    if a.caller == "strkit" and r.returncode and "ZeroDivisionError" in r.stderr:
+        return {}  # strkit 0.25.0 divides by the loci with reads: none has any -> every locus a no-call
     if r.returncode or "panicked" in r.stderr:  # a TRGT worker panic drops the locus but exits 0
         sys.exit(f"bench: {a.caller} failed on {bam}:\n{r.stderr.strip()[-1000:]}")
     if a.caller == "expansionhunter":
@@ -364,10 +371,11 @@ def call(a):
             prefix = d / "bench" / (("real." if a.real else "") + bam.stem + (".spike" if a.background else ""))
             prefix.parent.mkdir(exist_ok=True)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
-            for row in compare(truth, run_caller(a, reads, d, prefix), segments,
-                               ci=a.caller in {"expansionhunter", *callers_short.CI}):
-                rows.append({"run": str(d), "bam": bam.name, **row})
-    text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
+            called = run_caller(a, reads, d, prefix)
+            for row in compare(truth, called, segments, ci=a.caller in {"expansionhunter", *callers_short.CI}):
+                rows.append({"run": str(d), "bam": bam.name, **row, **callers_long.extra(a.caller, called, row)})
+    cols = COLS + callers_long.EXTRA_COLS.get(a.caller, [])
+    text = "\t".join(cols) + "\n" + "".join("\t".join(str(r[c]) for c in cols) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
 
 
@@ -419,7 +427,8 @@ def main():
     k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
     k.add_argument("--tsv", help="output TSV (default stdout)")
     k.add_argument("--caller", default="expansionhunter",
-                   choices=["expansionhunter", "longtr", "straglr", "strkit", "trgt", *callers_short.EXES])
+                   choices=["expansionhunter", "longtr", "straglr", "strkit", "trgt",
+                            *callers_short.EXES, *callers_long.CALLERS])
     k.add_argument("--expansionhunter", default="ExpansionHunter")
     k.add_argument("--longtr", default="LongTR")
     k.add_argument("--straglr", default="straglr.py")
@@ -427,6 +436,7 @@ def main():
     k.add_argument("--trgt", default="trgt")
     for name, exe in callers_short.EXES.items():
         k.add_argument(f"--{name}", default=exe)
+    callers_long.add_args(k)
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--real", help="genotype this real BAM/CRAM instead of reads/*.bam (twin runs, tools/twin.py)")
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
