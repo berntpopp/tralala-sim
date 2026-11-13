@@ -329,7 +329,8 @@ such as 101 reads over two equal alleles gives 51/50 here and 50/51 there; see
 Packs with a published primer pair (`assays.amplicon[].name`, cited in the pack provenance):
 ADTKD_MUC1 (`wenzel2018_lr_pcr`), FXS_FMR1 (`fu1991_c_f`), CANVAS_RFC1 (`cortese2019_flanking`),
 FTDALS1_C9orf72 (`dejesus2011_flanking`), DM1_DMPK (`emqn_copenhagen_pcr`), DM2_CNBP
-(`emqn_nijmegen_lr_pcr`), SCA1_ATXN1, SCA2_ATXN2 and SCA3_ATXN3 (`chen2015`), FRDA_FXN
+(`emqn_nijmegen_lr_pcr`), SCA1_ATXN1, SCA2_ATXN2, SCA3_ATXN3, SCA7_ATXN7, SCA8_ATXN8OS,
+SCA12_PPP2R2B, SCA17_TBP and DRPLA_ATN1 (`chen2015`), FRDA_FXN
 (`setI_long`) and SCA27B_FGF14 (`fgf14_F1_R1`). Primers sit up to about 1 kb from the repeat, so
 keep `flank_bp` at the pack default (1000).
 

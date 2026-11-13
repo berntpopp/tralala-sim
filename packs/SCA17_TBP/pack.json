@@ -12,6 +12,15 @@
    "weight": 0
   }
  ],
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "CCTTATGGCACTGGACTGAC",
+    "name": "chen2015",
+    "reverse_primer": "GTTCCCTGTGTTGCCTGCTG"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus SCA17_TBP at commit 84a798a3; re-structured by tralala"
  ],
@@ -102,6 +111,20 @@
    {
     "note": "no class prior: weight 0 (only when requested)",
     "source": "tralala build_pack"
+   }
+  ],
+  "/assays/amplicon": [
+   {
+    "id": "PMID:26112709",
+    "source": "PubMed"
+   },
+   {
+    "note": "Table in PMC4733707",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr6:170870920-170871165 (245 bp at reference); hg38: chr6:170561832-170562077 (245 bp at reference); t2t: chr6:171935384-171935629 (245 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
    }
   ],
   "/builds/hg19": [
