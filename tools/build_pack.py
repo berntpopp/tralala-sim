@@ -28,7 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not 
 from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, expand, fit_chain,  # noqa: E402,F401
                       parse_body, parse_codons, revcomp, rotations, split_literals, structure, tokenize)
 from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, assays, attribution, clinvar, documented_units, genome_cite,  # noqa: E402,F401
-                        interval, note, overlay_prov, population_length, prov, value)
+                        interval, note, overlay_prov, population_chain, population_length, population_structure,
+                        prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
 from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
 import pack_segments  # noqa: E402
@@ -578,6 +579,15 @@ def str_region(d, oid, cls, motif, pmotif, builds, genomes, ident, normal_band, 
             note("tralala build_pack", "fitted from " + "; ".join(f"{b} {structure(unit, parsed[b][3])}" for b in sorted(parsed)))
         ] + [parsed[b][5] for b in sorted(parsed)]
         P["/units"] += [q for a in doc_used for q in documented[a] if q not in P["/units"]]
+    pc = population_chain(d, P, ["body"], used)
+    if pc:
+        chain = pc[1]
+        P["/segments/0"] = [q for q in P["/segments/0"] if q.get("note") != CHAIN_NOTE] + [
+            note("tralala build_pack", "chain from motifs.population_chain, replacing the reference fit")]
+    ps_note = population_structure(d, P, sorted(blocks), used)
+    for blk in blocks.values() if ps_note else ():
+        ra = blk["reference_allele"]
+        ra["note"] = "; ".join(x for x in (ra.get("note"), ps_note) if x)
     conv = f"pure {unit} units of segment 'body' (gene orientation {gene_unit})" if mode != "total" else \
         f"all units of segment 'body' ({unit} and interruptions; gene orientation {gene_unit})"
     return blocks, chain, used, conv, mode

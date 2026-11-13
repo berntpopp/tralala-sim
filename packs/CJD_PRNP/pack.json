@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus CJD_PRNP at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus CJD_PRNP at commit 84a798a3; re-structured by tralala",
+  "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)"
  ],
  "builds": {
   "hg19": {
@@ -914,10 +915,6 @@
     "source": "tralala curation"
    },
    {
-    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
-    "source": "tralala build_pack"
-   },
-   {
     "note": "fitted from hg19 (R2)2 R3; hg38 (R2)2 R3; t2t R2 R3",
     "source": "tralala build_pack"
    },
@@ -938,16 +935,50 @@
     "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
     "source": "UCSC hs1 sequence",
     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr20;start=4738606;end=4738705"
+   },
+   {
+    "note": "chain from motifs.population_chain, replacing the reference fit",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/1/chain": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/CJD_PRNP.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "maintainer-approved rounding of the fit R2->R2 0.4988, R2->R3 0.5012 (421 alleles); end state R3 only (the one R2-ending allele is not modelled)",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    }
   ],
   "/segments/1/length": [
    {
-    "note": "draft motifs.unit_alphabet R1-R4 (plus strand = reference): fixed R1 nonapeptide (not counted), octarepeat body, fixed R4 (counted); the draft's hand-estimated insertion transitions are not used",
-    "source": "tralala curation"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/CJD_PRNP.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "body length (octarepeats between R1 and R4) of the 421 decoded haplotypes: 2 in 4, 3 in 417; the 41 haplotypes with a 99-bp array ending in an R3/R4 hybrid unit (24-bp deletion, unverified, pending a literature check) are not modelled",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "note": "ponytail: body takes the normal band 3-4 minus the other counted segments: uniform 2-3 (placeholder, issue #10; the engine has no total-length constraint across segments); at least 2 units (chain)",
-    "source": "tralala design"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/CJD_PRNP.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "body length (octarepeats between R1 and R4) of the 421 decoded haplotypes: 2 in 4, 3 in 417; the 41 haplotypes with a 99-bp array ending in an R3/R4 hybrid unit (24-bp deletion, unverified, pending a literature check) are not modelled",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    }
   ],
   "/segments/2": [
@@ -1047,17 +1078,19 @@
     },
     "transitions": {
      "R2": {
-      "R2": 0.4,
-      "R3": 0.6
+      "R2": 0.5,
+      "R3": 0.5
      }
     }
    },
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 3,
-    "min": 2
+    "kind": "empirical",
+    "pmf": {
+     "2": 0.009501,
+     "3": 0.990499
+    }
    }
   },
   {

@@ -19,7 +19,7 @@ from functools import lru_cache
 
 from pack_classes import bounds, class_length
 from pack_draft import (CHAIN_NOTE, assays, attribution, clinvar, genome_cite, interval, note, overlay_prov,
-                        population_length, value)
+                        population_chain, population_length, value)
 from pack_seq import BuildError, fit_chain
 
 # model.engine_features of the batch-5 drafts -> pack field (build_pack.FEATURES), or None (no schema field yet).
@@ -313,6 +313,12 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
     ref_alleles(d, oid, segs, parsed, normal_band, P)
     pop = population_length(d, P, [s["id"] if s["kind"] == "repeat" else None for s in segs])
     seg_out, used = segments(segs, units, parsed, normal_band, ps, P, info, pop)
+    pc = population_chain(d, P, [s["id"] if s["kind"] == "repeat" else None for s in segs], used)
+    for i, s in enumerate(seg_out if pc else ()):
+        if s["id"] == pc[0]:
+            s["chain"] = pc[1]
+            P[f"/segments/{i}"] = [q for q in P[f"/segments/{i}"] if q.get("note") != CHAIN_NOTE] + [
+                note("tralala build_pack", "chain from motifs.population_chain, replacing the reference fit")]
     acs, cused = classes(d, segs, units, P)
     P["/units"] = ps + [note("tralala build_pack", "reference orientation; the units of the reference parses"
                              + (" and of the allele classes" if cused else ""))]

@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus EPM1_CSTB at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus EPM1_CSTB at commit 84a798a3; re-structured by tralala",
+  "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)"
  ],
  "builds": {
   "hg19": {
@@ -654,14 +655,28 @@
   ],
   "/segments/0/length": [
    {
-    "note": "minus-strand gene: dodecamer CCCCGCCCCGCG = CGCGGGGCGGGG in reference orientation; length = draft length_model.mixture EUR component (STRipy EUR 318/681 two-copy); ponytail: EUR only, other ancestries differ (EAS 0.72 two-copy); upgrade: per-ancestry length priors",
-    "source": "tralala curation"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/EPM1_CSTB.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 460 fully decoded haplotypes in the normal band 2-3; 2 outside it dropped (expanded alleles stay in their allele classes)",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "id": "NBK1142:0033",
-    "note": "normal 2-3, uncertain 12-17, full penetrance >= 30",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/EPM1_CSTB.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 460 fully decoded haplotypes in the normal band 2-3; 2 outside it dropped (expanded alleles stay in their allele classes)",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    }
   ],
   "/unit_orientation": [
@@ -732,8 +747,8 @@
    "length": {
     "kind": "empirical",
     "pmf": {
-     "2": 0.32,
-     "3": 0.68
+     "2": 0.46087,
+     "3": 0.53913
     }
    }
   }

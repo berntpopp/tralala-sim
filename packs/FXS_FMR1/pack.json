@@ -1,6 +1,921 @@
 {
  "allele_classes": [
   {
+   "id": "hprc_10A10A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.031792
+  },
+  {
+   "id": "hprc_10A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.026012
+  },
+  {
+   "id": "hprc_10A9A10",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    }
+   ],
+   "weight": 0.034682
+  },
+  {
+   "id": "hprc_10A9A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.254335
+  },
+  {
+   "id": "hprc_19A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 19
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.017341
+  },
+  {
+   "id": "hprc_9A19",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 19
+     }
+    }
+   ],
+   "weight": 0.020231
+  },
+  {
+   "id": "hprc_9A9A10",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 10
+     }
+    }
+   ],
+   "weight": 0.014451
+  },
+  {
+   "id": "hprc_9A9A6A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 6
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body6",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body7",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.020231
+  },
+  {
+   "id": "hprc_9A9A9",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "AGG"
+      ],
+      "start": {
+       "AGG": 1.0
+      },
+      "transitions": {
+       "AGG": {
+        "AGG": 1.0
+       }
+      }
+     },
+     "id": "body4",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "CGG"
+      ],
+      "start": {
+       "CGG": 1.0
+      },
+      "transitions": {
+       "CGG": {
+        "CGG": 1.0
+       }
+      }
+     },
+     "id": "body5",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 9
+     }
+    }
+   ],
+   "weight": 0.306358
+  },
+  {
    "id": "one_AGG",
    "segments": [
     {
@@ -64,8 +979,8 @@
      "kind": "repeat",
      "length": {
       "kind": "uniform",
-      "max": 33,
-      "min": 1
+      "max": 30,
+      "min": 6
      }
     }
    ],
@@ -221,7 +1136,7 @@
      "kind": "repeat",
      "length": {
       "kind": "uniform",
-      "max": 11,
+      "max": 8,
       "min": 1
      }
     }
@@ -335,7 +1250,7 @@
      "kind": "repeat",
      "length": {
       "kind": "uniform",
-      "max": 22,
+      "max": 19,
       "min": 1
      }
     }
@@ -363,8 +1278,8 @@
      "kind": "repeat",
      "length": {
       "kind": "uniform",
-      "max": 44,
-      "min": 5
+      "max": 41,
+      "min": 16
      }
     }
    ],
@@ -381,7 +1296,8 @@
   ]
  },
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus FXS_FMR1 at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus FXS_FMR1 at commit 84a798a3; re-structured by tralala",
+  "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)"
  ],
  "builds": {
   "hg19": {
@@ -499,11 +1415,19 @@
     "source": "tralala curation"
    },
    {
-    "note": "orientation reference",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "note": "ponytail: segment body3 takes the remaining length, uniform 1-33, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "note": "orientation reference",
     "source": "tralala build_pack"
    },
    {
@@ -513,12 +1437,20 @@
   ],
   "/allele_classes/0/weight": [
    {
-    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "id": "PMID:7987398",
-    "source": "PubMed"
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/1": [
@@ -548,11 +1480,19 @@
     "source": "tralala curation"
    },
    {
-    "note": "orientation reference",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "note": "ponytail: segment body7 takes the remaining length, uniform 1-11, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "note": "orientation reference",
     "source": "tralala build_pack"
    },
    {
@@ -561,6 +1501,197 @@
    }
   ],
   "/allele_classes/1/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/10": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body7 takes the remaining length, uniform 1-8, so the allele total stays in the base length 16-41 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/10/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
+  "/allele_classes/11": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body5 takes the remaining length, uniform 1-19, so the allele total stays in the base length 16-41 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/11/weight": [
+   {
+    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
+    "source": "tralala build_pack"
+   },
+   {
+    "id": "PMID:7987398",
+    "source": "PubMed"
+   }
+  ],
+  "/allele_classes/12": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body takes the remaining length, uniform 16-41, so the allele total stays in the base length 16-41 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/12/weight": [
    {
     "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
     "source": "tralala build_pack"
@@ -597,11 +1728,19 @@
     "source": "tralala curation"
    },
    {
-    "note": "orientation reference",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "note": "ponytail: segment body5 takes the remaining length, uniform 1-22, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "note": "orientation reference",
     "source": "tralala build_pack"
    },
    {
@@ -611,12 +1750,20 @@
   ],
   "/allele_classes/2/weight": [
    {
-    "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "id": "PMID:7987398",
-    "source": "PubMed"
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/3": [
@@ -646,11 +1793,19 @@
     "source": "tralala curation"
    },
    {
-    "note": "orientation reference",
-    "source": "tralala build_pack"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "note": "ponytail: segment body takes the remaining length, uniform 5-44, so the allele total stays in the base length 5-44 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "note": "orientation reference",
     "source": "tralala build_pack"
    },
    {
@@ -659,6 +1814,400 @@
    }
   ],
   "/allele_classes/3/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/4": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/4/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/5": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/5/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/6": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/6/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/7": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/7/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/8": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/8/weight": [
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "ponytail: class priors for HPRC_r2_pooled only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.725433 = 0.274567 (draft: None None, other None)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/9": [
+   {
+    "id": "PMID:7987398",
+    "note": "common patterns 9A9A9, 10A9A9, 9A12A9 (frequencies unverified)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:7911740",
+    "source": "PubMed"
+   },
+   {
+    "id": "NBK1384:0026",
+    "note": "in stable normal alleles the CGG region is interrupted by an AGG at every nine to ten CGG repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1384:0003",
+    "note": "normal alleles without AGG are more likely unstable; AGG count governs stability below ~90 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
+    "source": "tralala curation"
+   },
+   {
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: segment body3 takes the remaining length, uniform 6-30, so the allele total stays in the base length 16-41 (the engine has no total-length constraint across segments; request a total by giving this segment's length); upgrade: total-length-conditioned segments",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/9/weight": [
    {
     "note": "ponytail: class priors {\"normal_range\": {\"one_AGG\": null, \"three_AGG\": null, \"two_AGG\": null, \"zero_AGG\": null}, \"premutation_range\": {\"one_AGG\": 0.7, \"other\": 0.3}} are conditional on the allele length range; the engine has no length-conditional class prior, so weight 0 (only when requested); upgrade: length-conditional class weights",
     "source": "tralala build_pack"
@@ -1522,46 +3071,28 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FXS_FMR1"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 342 fully decoded haplotypes in the normal band 5-44; 4 outside it dropped (expanded alleles stay in their allele classes)",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "id": "NBK1384",
-    "note": "0003",
-    "source": "GeneReviews"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FXS_FMR1"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "id": "NBK1384",
-    "note": "0003",
-    "source": "GeneReviews"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 342 fully decoded haplotypes in the normal band 5-44; 4 outside it dropped (expanded alleles stay in their allele classes)",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    }
   ],
   "/segments/1": [
@@ -1698,9 +3229,30 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 44,
-    "min": 5
+    "kind": "empirical",
+    "pmf": {
+     "16": 0.002924,
+     "20": 0.02924,
+     "22": 0.020468,
+     "23": 0.026316,
+     "24": 0.023392,
+     "25": 0.01462,
+     "26": 0.002924,
+     "27": 0.002924,
+     "28": 0.008772,
+     "29": 0.356725,
+     "30": 0.298246,
+     "31": 0.081871,
+     "32": 0.035088,
+     "33": 0.011696,
+     "34": 0.005848,
+     "35": 0.01462,
+     "36": 0.038012,
+     "37": 0.011696,
+     "39": 0.008772,
+     "40": 0.002924,
+     "41": 0.002924
+    }
    }
   },
   {

@@ -25,7 +25,9 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
 - **Allele classes:** each class `weight` is the probability of that class for a haplotype the
   config gives no class; the remainder up to 1 is the unmodified `default` allele. The weights
   therefore sum to at most 1, class ids are unique and not `default`, and a class replaces each
-  base segment at most once.
+  base segment at most once. A haplotype with explicit `lengths` or `chain` but no `class` can
+  still draw a weighted class (e.g. the FXS_FMR1 HPRC structure classes), so give
+  `class = "default"` (or the class you mean) with them.
 - **Hybrid alleles:** an allele class may hold `reference` segments, and may replace one. A class
   `reference` segment replaces the base segment of that id with a copied reference interval, e.g.
   a paralog's sequence; it must lie inside the pack interval like any reference segment (so the
