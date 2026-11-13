@@ -282,9 +282,11 @@ fn is_one(v: &f64) -> bool {
 }
 
 /// `adaptive = { buffer_bp, reject_len = { mean, sd }, enrichment = 1.0 }` on a `wgs` library:
-/// ONT adaptive sampling (read-until). Haplotypes are simulated at `coverage * enrichment`; an
-/// off-target read (missing `target` ± `buffer_bp`) is kept with probability `1 / enrichment`
-/// and then ejected after a drawn number of bases, while on-target reads are kept whole.
+/// ONT adaptive sampling (read-until). Haplotypes are simulated at `coverage * enrichment`. The
+/// pore decides on the first bases sequenced, so a read is on target when its 5' end (`hap_start`
+/// on `+`, `hap_end` on `-`) lies in `target` ± `buffer_bp`; an off-target read is kept with
+/// probability `1 / enrichment` and then ejected after a drawn number of bases, while on-target
+/// reads are kept whole.
 ///
 /// ponytail: no time-dependent pore decay; the read is cut by bases and its origin by bp alike,
 /// ignoring indels; upgrade: model pore-occupancy decay over run time.
@@ -312,22 +314,29 @@ impl Adaptive {
         p
     }
 
-    /// Bases kept of a read of `read_len` bases with origin `span` on a haplotype whose locus
-    /// interval is `target` (`None` for a background haplotype, always off-target), or `None`
+    /// Bases kept of a read of `read_len` bases with origin `span` (start, end, strand) on a
+    /// haplotype whose locus interval is `target` (`None` for a background haplotype, always off-target), or `None`
     /// when thinned out by `1 / enrichment`. Reads without an origin and on-target reads are kept
     /// whole with no draw; when `enrichment == 1`, no thinning draw is taken.
     pub fn keep_len(
         &self,
         target: Option<(u64, u64)>,
-        span: Option<(u64, u64)>,
+        span: Option<(u64, u64, char)>,
         read_len: usize,
         rng: &mut Stream,
     ) -> Option<usize> {
-        let Some((s, e)) = span else {
+        let Some((s, e, strand)) = span else {
             return Some(read_len);
         };
+        let five = if strand == '-' {
+            e.saturating_sub(1)
+        } else {
+            s
+        };
         let b = self.buffer_bp;
-        if target.is_some_and(|(t0, t1)| s < t1.saturating_add(b) && e > t0.saturating_sub(b)) {
+        if target
+            .is_some_and(|(t0, t1)| five >= t0.saturating_sub(b) && five < t1.saturating_add(b))
+        {
             return Some(read_len);
         }
         if self.enrichment > 1.0 && rng.unit_f64() * self.enrichment >= 1.0 {
@@ -490,17 +499,18 @@ mod tests {
         };
         let mut rng = Stream::new(1, "adaptive");
         let t = Some((1000, 2000));
-        assert_eq!(
-            a.keep_len(t, Some((2049, 9000)), 8000, &mut rng),
-            Some(8000)
-        );
-        assert_eq!(a.keep_len(t, Some((0, 951)), 951, &mut rng), Some(951));
-        assert_eq!(a.keep_len(t, Some((2050, 9000)), 7000, &mut rng), Some(400));
-        assert_eq!(a.keep_len(t, Some((0, 950)), 300, &mut rng), Some(300));
-        assert_eq!(
-            a.keep_len(None, Some((1500, 1600)), 900, &mut rng),
-            Some(400)
-        );
+        let p = |s, e| Some((s, e, '+'));
+        let m = |s, e| Some((s, e, '-'));
+        assert_eq!(a.keep_len(t, p(2049, 9000), 8000, &mut rng), Some(8000));
+        assert_eq!(a.keep_len(t, m(0, 951), 951, &mut rng), Some(951));
+        assert_eq!(a.keep_len(t, p(2050, 9000), 7000, &mut rng), Some(400));
+        assert_eq!(a.keep_len(t, m(0, 950), 300, &mut rng), Some(300));
+        assert_eq!(a.keep_len(None, p(1500, 1600), 900, &mut rng), Some(400));
+        // The decision is on the 5' end: a '-' read over the target that starts (at its end) far
+        // outside is rejected, one starting inside is kept whole, whatever it overlaps.
+        assert_eq!(a.keep_len(t, m(1500, 9000), 7500, &mut rng), Some(400));
+        assert_eq!(a.keep_len(t, m(100, 1500), 1400, &mut rng), Some(1400));
+        assert_eq!(a.keep_len(t, p(100, 1500), 1400, &mut rng), Some(400));
         assert_eq!(a.keep_len(t, None, 900, &mut rng), Some(900));
         assert_eq!(a.check(), Vec::<String>::new());
 
@@ -509,13 +519,10 @@ mod tests {
             ..a
         };
         let kept_off = (0..2000)
-            .filter(|_| enr.keep_len(t, Some((2050, 9000)), 7000, &mut rng) == Some(400))
+            .filter(|_| enr.keep_len(t, p(2050, 9000), 7000, &mut rng) == Some(400))
             .count();
         assert!((420..580).contains(&kept_off), "{kept_off}");
-        assert_eq!(
-            enr.keep_len(t, Some((1200, 1800)), 600, &mut rng),
-            Some(600)
-        );
+        assert_eq!(enr.keep_len(t, p(1200, 1800), 600, &mut rng), Some(600));
 
         let bad = Adaptive {
             buffer_bp: 0,

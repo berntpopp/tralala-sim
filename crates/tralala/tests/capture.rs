@@ -146,6 +146,7 @@ fn bad_probes_are_hard_errors() {
     assert!(err("empty", "chrT\t5\t5\n", PROBES).contains("start < end"));
     assert!(err("num", "chrT\tx\t9\n", PROBES).contains("non-negative integer"));
     assert!(err("contig", "chrZ\t1\t9\n", PROBES).contains("\"chrZ\" is not in"));
+    assert!(err("bounds", "chrT\t4990\t5001\n", PROBES).contains("past the contig end 5000"));
     let lib = "probes = { bed = \"BED\", overlap = 0.0, off_target = 2.0 }\n";
     let e = err("range", "chrT\t1\t9\n", lib);
     assert!(

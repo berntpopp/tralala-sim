@@ -85,5 +85,13 @@ fn read_checked(
     if let Some(c) = bed.keys().find(|c| !contigs.contains_key(*c)) {
         return Err(format!("{path}: contig {c:?} is not in {fai}"));
     }
+    for (c, ivs) in &bed {
+        let len = contigs[c].len;
+        if let Some((s, e)) = ivs.iter().find(|iv| iv.1 > len) {
+            return Err(format!(
+                "{path}: {c}:{s}-{e} ends past the contig end {len} in {fai}"
+            ));
+        }
+    }
     Ok((text, bed))
 }
