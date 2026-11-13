@@ -387,3 +387,27 @@ Findings (tralala or its interfaces):
 
 No truth or coordinate issue: for SCA7 23/33 TRGT's `AL` (69,99) equals truth `AL` exactly, so
 `trgt.bed` intervals and truth lengths agree; the misses are within `ALLR` and in one direction.
+
+## Read realism: ReSeq2 vs native_basic (2026-11-13, issue #58)
+
+Same 64 hg38 packs and sweeps as above, ExpansionHunter 5.0.0, tralala 0.3.0 (11eedbe), three seeds
+(`--seed 1/2/3`), so 1,287 genotypes per arm. Arms: `native_basic` (uniform fragments, substitutions
+only, Q30), and `reseq2` 2.0.3 with the `Hs-Nova-TruSeq` profile (errors, qualities, GC and fragment
+bias learned from a real NovaSeq run). A third arm, ReSeq2 plus 1 random flank SNP per kb (seed 1
+only), changed nothing for EH, which does not phase. Outputs: `tralala-bench/r58-*`.
+
+| Longer allele | n | native exact / ±1 / ±10 % | ReSeq2 exact / ±1 / ±10 % |
+|---|---|---|---|
+| ≤ 100 bp | 450 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| 101–150 bp | 298 | 0.87 / 0.92 / 0.99 | 0.85 / 0.90 / 0.98 |
+| 151–300 bp | 270 | 0.38 / 0.47 / 0.69 | 0.38 / 0.46 / 0.69 |
+| 301–1000 bp | 203 | 0.11 / 0.13 / 0.27 | 0.10 / 0.12 / 0.18 |
+| > 1000 bp | 66 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+- Realistic sequencing errors barely move exact calls; read length still dominates.
+- ReSeq2 hurts long-allele sizing, and mostly at 100 % GC motifs (CGG/CCG/GGC, GGGGCC): per locus
+  (alleles > 100 bp), ±10 % got worse in 11 GC-only loci and better in 1 (20 unchanged), vs 12 worse
+  and 9 better for the other motifs. That is the learned GC coverage bias, the effect EH's authors saw
+  for FMR1 in real PCR WGS. Use ReSeq2 (`--reads short-reseq`) for short-read benchmarks.
+- Not modelled yet: genome-wide background reads (#60) and PCR/PCR-free stutter presets (#61); the
+  sim-vs-real twin comparison (#59) will say how much of the real gap remains.
