@@ -110,7 +110,8 @@ fn normalised(counts: &BTreeMap<String, f64>) -> Weights {
     counts.iter().map(|(k, c)| (k.clone(), c / total)).collect()
 }
 
-/// Maximum-likelihood chain from non-empty `chains`, `pseudocount` on every observed transition.
+/// Maximum-likelihood chain from non-empty `chains`, `pseudocount` on every transition between
+/// observed units out of a unit that has an observed successor.
 fn counted(chains: &[Vec<String>], pseudocount: f64) -> Chain {
     let mut start = BTreeMap::new();
     let mut trans: BTreeMap<String, BTreeMap<String, f64>> = BTreeMap::new();
@@ -126,8 +127,9 @@ fn counted(chains: &[Vec<String>], pseudocount: f64) -> Chain {
         }
     }
     if pseudocount > 0.0 {
-        for a in &states {
-            let row = trans.entry(a.clone()).or_default();
+        // Observed rows only: a unit never followed by another (a 3' cap) keeps no row, so the
+        // conditioned sampler places it last and nowhere else.
+        for row in trans.values_mut() {
             for b in &states {
                 *row.entry(b.clone()).or_insert(0.0) += pseudocount;
             }
@@ -235,6 +237,20 @@ mod tests {
         assert_eq!(s.chain.start, f.chain.start, "no pseudocount on start");
         assert!(fit("s", &chains, -1.0).is_err());
         assert!(fit("s", &[], 0.0).is_err());
+    }
+
+    /// C only ever ends a chain: no row even with a pseudocount, so it is never sampled inside.
+    #[test]
+    fn pseudocount_keeps_a_cap_unit_last() {
+        let capped = [syms("A B C"), syms("A A B C"), syms("B C")];
+        let fitted = fit("s", &capped, 1.0).expect("fit");
+        assert!(!fitted.chain.transitions.contains_key("C"));
+        let sampler = ChainSampler::new("s", &fitted.chain, 8).expect("table");
+        let mut rng = Stream::new(3, "fit/cap");
+        for _ in 0..500 {
+            let drawn = sampler.sample(8, &mut rng).expect("sample");
+            assert_eq!(drawn.iter().position(|x| x == "C"), Some(7), "{drawn:?}");
+        }
     }
 
     #[test]
