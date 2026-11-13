@@ -141,8 +141,9 @@ def config(a):
         reseq_adapters(a.reseq_profile, out.parent / "adapters")
         print(f"bench: ReSeq2 adapters in {out.parent / 'adapters'} (tralala simulate --adapters ...)")
     text = RUN.format(seed=a.seed, out=Path(a.out_dir or out.parent / "out").resolve(), threads=a.threads,
-                      build=a.build, fasta=os.path.abspath(a.fasta), align=a.align,
-                      pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage,
+                      build=a.build, fasta=os.path.abspath(a.fasta),
+                      align=a.align or ("genome" if a.reads == "long" else "region"),
+                      pack=Path(a.pack).resolve(), flank=a.flank or (25000 if a.reads == "long" else 2000), coverage=a.coverage,
                       library=LIBRARY[a.reads], seg=seg, values=", ".join(map(str, vals)))
     if a.snps_per_kb:  # 0 leaves the config byte-identical to before
         text += f'\n[emit]\nsnps = {{ random_per_kb = {a.snps_per_kb}, region = "flanks" }}\n'
@@ -396,10 +397,13 @@ def main():
     c.add_argument("--fasta", required=True)
     c.add_argument("--out", required=True, help="run.toml to write")
     c.add_argument("--out-dir", help="the run's out_dir (default: out/ next to the config)")
-    c.add_argument("--align", choices=["region", "genome"], default="region")
+    c.add_argument("--align", choices=["region", "genome"],
+                   help="default region; genome for --reads long (long reads span far past a region)")
     c.add_argument("--coverage", type=float, default=30.0)
     c.add_argument("--reads", choices=sorted(LIBRARY), default="short")
-    c.add_argument("--flank", type=int, default=2000)
+    # Long reads must not be clipped at the simulated window: real Revio HiFi has mean 16.7 kb, p90 23 kb
+    # (HG002, 2026-11-13), and a 2 kb flank gave 93 % of reads a fixed start/end (real: 2 %).
+    c.add_argument("--flank", type=int, help="flank bp each side (default 2000; 25000 for --reads long)")
     c.add_argument("--seed", type=int, default=1)
     c.add_argument("--threads", type=int, default=4)
     c.add_argument("--reseq-profile", help="ReSeq2 .reseq profile for --reads short-reseq (its .ipf next to it)")

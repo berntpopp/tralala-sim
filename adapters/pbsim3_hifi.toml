@@ -34,7 +34,13 @@ post = [["ccs", "{prefix}_0001.bam", "{prefix}.hifi.bam", "--min-passes", "{para
 quantity    = ["coverage"]
 read_len_param = "length_mean"   # reads <-> coverage conversion uses this mean template length
 # model: PBSIM3's own ERRHMM-SEQUEL.model (GPL-2.0), shipped by bioconda at $CONDA_PREFIX/data/.
-params      = { model = "/models/ERRHMM-SEQUEL.model", pass_num = "10", length_mean = "15000", length_sd = "5000", accuracy_mean = "0.85", min_passes = "3", min_rq = "0.99" }
+# Calibrated on HG002 (2026-11-13, tools/realism.py, 6 packs, 25 kb flanks, genome-wide minimap2):
+# real Revio HiFi template length mean 16.7 kb, sd 4.7 kb (sim median 17.8 vs real 17.2 kb, KS 0.06);
+# flank indel rate per aligned base, real median 0.00119 vs pass_num 10: 0.00333, 15: 0.00151,
+# 20: 0.00105 (KS 0.53 / 0.20 / 0.11), so 20.
+# ponytail: one sample, one ERRHMM model, flank metrics only (the run swept repeat lengths, so the
+# in-repeat metrics mixed genotypes); upgrade: per-locus twin comparison (#59), in-repeat fit (#65).
+params      = { model = "/models/ERRHMM-SEQUEL.model", pass_num = "20", length_mean = "16700", length_sd = "4700", accuracy_mean = "0.85", min_passes = "3", min_rq = "0.99" }
 timeout_s   = 0
 
 [seed]

@@ -125,3 +125,27 @@ hence probe BEDs or a tiling model.
 - Sehgal et al. 2024, simTR, *Bioinformatics* (*unverified*).
 - Own repos: MucOneUp (`docs/guides/vntr-capture-efficiency.md`, `realistic-read-simulation.md`),
   ReSeq2 (`docs/user-guide`), pulsar-sim (`results/H4_realism.md`).
+
+## 6. Measured long-read gaps (L1, 2026-11-13)
+
+HG002 real (HiFi Revio 48x; ONT R10 sup, PAW71238) vs PBSIM3 defaults from the first long-read bench
+(2 kb flanks, region alignment), `tools/realism.py`, 64 loci pooled. Read length and fixed-start rows
+are window artefacts of that bench setup, not of PBSIM3; the error rows are real model gaps.
+
+| Metric | HiFi real | HiFi sim | ONT real | ONT sim |
+|---|---|---|---|---|
+| Median read length | 17.2 kb | 4.0 kb | 28.1 kb | 4.0 kb |
+| Fixed-start fraction per locus | 0.02 | 0.93 | 0.04 | 0.64 |
+| Indel rate, flank | 0.0012 | 0.0047 | 0.0023 | 0.0147 |
+| Repeat length deviation = 0 bp | 90 % | 81 % | 90 % | 62 % |
+| MAPQ ≥ 60, flank | – | – | 0.99 | 0.77 |
+
+PBSIM3's ONT model is ~6x too noisy for R10 sup in flanks and puts 38 % of reads off the true repeat
+length (real: 10 %), so ONT benchmark numbers are pessimistic. Decision: L2 (empirical ONT channel)
+is worth doing.
+
+HiFi recalibrated (25 kb flanks, genome-wide alignment, Revio length model 16.7 ± 4.7 kb): read length
+now matches (median 17.8 vs 17.2 kb, KS 0.06) and fixed starts vanish (0.01 vs 0.02). Flank indel rate
+vs PBSIM3 `pass_num`: 10 → 0.0033, 15 → 0.0015, 20 → 0.00105 (real 0.0012); default set to 20. The
+in-repeat metrics of that run are not comparable (the bench sweeps repeat lengths, so one locus mixes
+genotypes); they need the per-locus twin run (#59).
