@@ -62,7 +62,7 @@ need the full merge (the ponytail in `spike.py`).
 A consequence: with `flank_bp` (2000) larger than EH's extension plus a read, every read EH looks at
 comes from the simulation, so EH calls cannot change. Real reads only reach EH when the flank is
 shorter than ~1.2 kb or a caller looks further. The real-background effects that remain are reads
-from elsewhere mis-mapped into the window, which the method removes along with the window's own
+from elsewhere mismapped into the window, which the method removes along with the window's own
 reads (an EHdn-style limit), and a coverage step at the window edges.
 
 `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem" }`). It needs
