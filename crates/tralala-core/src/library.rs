@@ -2,7 +2,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use serde::{Deserialize, Serialize};
+
 use crate::allele::{Assembled, MapKind};
+use crate::cas9::MoleculeLength;
 use crate::pack::PcrParams;
 use crate::rng::Stream;
 
@@ -233,6 +236,65 @@ impl Thinning<'_> {
     }
 }
 
+/// `adaptive = { buffer_bp, reject_len = { mean, sd } }` on a `wgs` library: ONT adaptive
+/// sampling (read-until). A read whose origin misses the locus interval ± `buffer_bp` of its
+/// haplotype is ejected after a drawn number of bases, counted from its start in sequencing
+/// direction; on-target reads are kept whole.
+///
+/// ponytail: no enrichment factor or decay (pores freed by ejection are not re-filled with more
+/// on-target reads); the read is cut by bases and its origin by bp alike, ignoring indels;
+/// upgrade: an `enrichment` key oversimulating on-target coverage.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Adaptive {
+    pub buffer_bp: u64,
+    pub reject_len: MoleculeLength,
+}
+
+impl Adaptive {
+    /// Config problems: `reject_len` mean >= 1 and sd >= 0.
+    #[must_use]
+    pub fn check(&self) -> Vec<String> {
+        let l = self.reject_len;
+        if l.mean.is_finite() && l.mean >= 1.0 && l.sd.is_finite() && l.sd >= 0.0 {
+            Vec::new()
+        } else {
+            vec!["adaptive.reject_len: mean must be >= 1 and sd >= 0".into()]
+        }
+    }
+
+    /// Bases kept of a read of `read_len` bases with origin `span` on a haplotype whose locus
+    /// interval is `target` (`None` for a background haplotype, always off-target). Reads
+    /// without an origin and on-target reads are kept whole with no draw; an off-target read
+    /// draws its rejection length (at least 1) from `rng`.
+    pub fn keep_len(
+        &self,
+        target: Option<(u64, u64)>,
+        span: Option<(u64, u64)>,
+        read_len: usize,
+        rng: &mut Stream,
+    ) -> usize {
+        let Some((s, e)) = span else {
+            return read_len;
+        };
+        let b = self.buffer_bp;
+        if target.is_some_and(|(t0, t1)| s < t1.saturating_add(b) && e > t0.saturating_sub(b)) {
+            return read_len;
+        }
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            clippy::cast_precision_loss,
+            reason = "clamped to [1, read_len]; reads are far below 2^53"
+        )]
+        let k = rng
+            .normal(self.reject_len.mean, self.reject_len.sd)
+            .round()
+            .clamp(1.0, read_len.max(1) as f64) as usize;
+        k
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -355,6 +417,31 @@ mod tests {
             gc: &good,
         };
         assert_eq!(fine.check(&segs), Vec::<String>::new());
+    }
+
+    #[test]
+    fn adaptive_rejects_off_target_only() {
+        let a = Adaptive {
+            buffer_bp: 50,
+            reject_len: MoleculeLength {
+                mean: 400.0,
+                sd: 0.0,
+            },
+        };
+        let mut rng = Stream::new(1, "adaptive");
+        let t = Some((1000, 2000));
+        assert_eq!(a.keep_len(t, Some((2049, 9000)), 8000, &mut rng), 8000);
+        assert_eq!(a.keep_len(t, Some((0, 951)), 951, &mut rng), 951);
+        assert_eq!(a.keep_len(t, Some((2050, 9000)), 7000, &mut rng), 400);
+        assert_eq!(a.keep_len(t, Some((0, 950)), 300, &mut rng), 300);
+        assert_eq!(a.keep_len(None, Some((1500, 1600)), 900, &mut rng), 400);
+        assert_eq!(a.keep_len(t, None, 900, &mut rng), 900);
+        assert_eq!(a.check(), Vec::<String>::new());
+        let bad = Adaptive {
+            buffer_bp: 0,
+            reject_len: MoleculeLength { mean: 0.0, sd: 1.0 },
+        };
+        assert_eq!(bad.check().len(), 1);
     }
 
     #[test]

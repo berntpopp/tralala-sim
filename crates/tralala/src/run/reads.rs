@@ -42,6 +42,12 @@ pub(super) fn simulate_adapter(
                 c.adapter
             ));
         }
+        if out.r2.is_some() && c.cfg.library[c.lib].adaptive().is_some() {
+            return Err(format!(
+                "{}: adaptive sampling needs single-end reads (ONT), got paired-end",
+                c.adapter
+            ));
+        }
         argv.push(std::mem::take(&mut out.argv));
         post_argv.push(std::mem::take(&mut out.post_argv));
         version = std::mem::take(&mut out.tool_version);
@@ -85,14 +91,18 @@ type Sinks<'s> = (
 );
 
 /// Thin one haplotype's templates (capture/GC, stream `thin/{lib}/{adapter}/{hap}`; mates share
-/// the decision), then rename the kept ones `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
+/// the decision), cut adaptive-sampling rejects (stream `adaptive/{lib}/{adapter}/{hap}`), then
+/// rename the kept reads `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
 fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
     let mates = out.r2.unwrap_or_default();
     let thin = c.cfg.library[c.lib].thinning();
     let path = format!("thin/{}/{}/{}", c.lib, c.adapter, job.asm.name);
     let mut rng = Stream::new(c.cfg.run.seed, &path);
-    for (i, rec) in out.r1.into_iter().enumerate() {
-        let span = out
+    let adaptive = c.cfg.library[c.lib].adaptive();
+    let path = format!("adaptive/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+    let mut arng = Stream::new(c.cfg.run.seed, &path);
+    for (i, mut rec) in out.r1.into_iter().enumerate() {
+        let mut span = out
             .origins
             .get(i)
             .copied()
@@ -101,8 +111,21 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
         if thin.is_some_and(|t| !t.keep(&job.asm, span.map(|(s, e, _)| (s, e)), &mut rng)) {
             continue;
         }
+        let mut rejected = false;
+        if let Some(a) = adaptive {
+            let n = rec.seq.len();
+            let k = a.keep_len(job.target, span.map(|(s, e, _)| (s, e)), n, &mut arng);
+            if k < n {
+                (rejected, span) = (true, span.map(|o| eject(o, k as u64)));
+                rec.seq.truncate(k);
+                rec.qual.truncate(k);
+            }
+        }
         let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
         let mut row = annotate(&job.asm, &name, &rec.name, span);
+        if rejected {
+            row.molecule = Some("adaptive_reject".into());
+        }
         if let Some((parent, label)) = &job.artefact {
             row.hap.clone_from(parent);
             row.molecule = Some(label.clone());
@@ -115,6 +138,16 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             });
         }
         r1.push(FastqRecord { name, ..rec });
+    }
+}
+
+/// The origin of a read cut to its first `k` bases: they come from the start of `[s, e)` on the
+/// `+` strand, from its end on `-`.
+fn eject((s, e, strand): (u64, u64, char), k: u64) -> (u64, u64, char) {
+    if strand == '-' {
+        (e.saturating_sub(k).max(s), e, strand)
+    } else {
+        (s, s.saturating_add(k).min(e), strand)
     }
 }
 

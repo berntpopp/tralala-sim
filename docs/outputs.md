@@ -8,7 +8,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
-| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact or a cas9 off-target molecule, below), and BAM + `.bai` when a library aligns |
+| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, a cas9 off-target molecule or an adaptive-sampling reject, below), and BAM + `.bai` when a library aligns |
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 | `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
@@ -209,6 +209,29 @@ paralogs = true                                 # background reads from the pack
   `inputs["paralog/{pack}.paralog{i}"].start0` in `provenance.json` plus `hap_start`, on that
   entry's `chrom`. With `align`, the build's reference must use `align = "genome"`, since region
   mode has no paralog sequence to align to.
+
+## Adaptive sampling (`wgs` libraries)
+
+```toml
+[[library]]
+kind     = "wgs"
+coverage = 30.0
+adapters = ["pbsim3_ont"]
+adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }
+```
+
+ONT adaptive sampling (read-until). A read whose origin `[hap_start, hap_end)` does not overlap
+the locus interval of its haplotype (between the flanks) ± `buffer_bp` is ejected: it keeps only
+its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal, rounded, at
+least 1; stream `adaptive/{lib}/{adapter}/{hap}`, one draw per off-target read), and its origin
+is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
+have `molecule` = `adaptive_reject`; on-target reads, off-target reads no longer than `k` and
+reads without an origin are kept whole. Paralog background reads are always off-target. Needs
+read origins (an adapter with `origin.kind = "haplotype_only"` is an error) and single-end reads
+(paired output is an error). Runs after capture/GC thinning.
+
+- Limits (`ponytail`): no enrichment factor or decay (ejection does not add on-target yield), and
+  the read is cut by bases while its origin is cut by bp, ignoring simulated indels.
 
 ## Molecule artefacts (`amplicon` libraries)
 

@@ -89,6 +89,8 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
             if !problems.is_empty() {
                 return Err(format!("config: library {i}: {}", problems.join("; ")));
             }
+        }
+        if lib.thinning().is_some() || lib.adaptive().is_some() {
             let blind = adapters.iter().find(|id| {
                 sims[*id]
                     .0
@@ -98,8 +100,8 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
             });
             if let Some(id) = blind {
                 return Err(format!(
-                    "config: library {i}: capture/gc thinning needs read origins, but adapter \
-                     {id} only knows the haplotype"
+                    "config: library {i}: capture/gc thinning and adaptive sampling need read \
+                     origins, but adapter {id} only knows the haplotype"
                 ));
             }
         }
@@ -129,6 +131,9 @@ pub(super) struct Job<'a> {
     pub(super) artefact: Option<(String, String)>,
     /// Extra seed-path component when one haplotype has several jobs (cas9 molecules).
     pub(super) key: Option<String>,
+    /// The locus interval on `asm` (between the flanks) for adaptive sampling; `None` for
+    /// background haplotypes (paralogs) and non-WGS jobs.
+    pub(super) target: Option<(u64, u64)>,
 }
 
 /// WGS: each component at its share of `coverage`, each paralog (when opted in) at `coverage`;
@@ -142,12 +147,15 @@ fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>>
         // ponytail: a paralog takes the locus copy number and is one haploid job at the library
         // coverage (the total over all copies); upgrade: a chrom_class per paralog.
         let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
+        let flanks = (l.flank5.len() as u64, l.flank3.len() as u64);
+        let target = |a: &Assembled| Some((flanks.0, a.sequence.len() as u64 - flanks.1));
         let all = l
             .asm
             .iter()
             .zip(cov)
-            .chain(background.map(|p| (p, coverage)));
-        for (a, c) in all {
+            .map(|(a, c)| (a, c, target(a)))
+            .chain(background.map(|p| (p, coverage, None)));
+        for (a, c, target) in all {
             jobs.push(Job {
                 asm: Cow::Borrowed(a),
                 offset: 0,
@@ -155,6 +163,7 @@ fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>>
                 quantity: Quantity::Coverage(c * m),
                 artefact: None,
                 key: None,
+                target,
             });
         }
     }
@@ -280,6 +289,7 @@ fn cas9_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<
                     p.start,
                     p.end
                 )),
+                target: None,
             }
         }));
     }
@@ -301,6 +311,7 @@ fn amplicon_jobs<'a>(
             quantity: Quantity::Reads(n),
             artefact: None,
             key: None,
+            target: None,
         });
         jobs.extend(mols.into_iter().map(|m| Job {
             asm: Cow::Owned(m.asm),
@@ -309,6 +320,7 @@ fn amplicon_jobs<'a>(
             quantity: Quantity::Reads(m.reads),
             artefact: Some((m.parent, m.label)),
             key: None,
+            target: None,
         }));
     }
     jobs

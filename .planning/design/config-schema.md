@@ -57,6 +57,7 @@ align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: ad
 capture  = { flank = 1.0, vntr = 0.3 }   # optional, wgs only: relative capture weight per segment id or `flank`; unlisted = 1
 gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear
 paralogs = false               # optional, wgs only: also simulate the packs' paralogs[] as background reads
+adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }   # optional, wgs only: ONT adaptive sampling; docs/outputs.md
 
 [[library]]
 kind     = "amplicon"
@@ -94,6 +95,7 @@ Validation, all errors:
 - Adapter ids resolve to files under `adapters/`. Amplicon primers are found exactly once on each haplotype; an assay that would fail is reported before any simulation runs.
 - `stutter` (`per_unit`, `expand_fraction`) and `chimera_rate` exist on `amplicon` libraries only; every rate lies in [0, 1] (checked by `tralala validate` too). They are left out of the fingerprint when absent, so a library without them is byte-identical to before.
 - `cas9` guides are 20 nt of A/C/G/T; `length` is required for `one_end` and rejected for `both_ends` (mean >= 1, sd >= 0); `off_target_fraction` lies in [0, 1]. Each guide matches exactly once with its PAM on every haplotype, and `one_end` guides face the target.
+- `adaptive` exists on `wgs` libraries only; `reject_len` has mean >= 1 and sd >= 0; it needs read origins (no `haplotype_only` adapter) and single-end reads.
 - `capture`, `gc` and `paralogs` exist on `wgs` libraries only (an amplicon library rejects them as unknown keys). Capture keys are `flank` or a segment id (base or allele-class segment) of one of the run's packs; weights are finite and ≥ 0; GC fractions lie in [0, 1] and strictly increase. A thinned library may not use an adapter with `origin.kind = "haplotype_only"`. `paralogs = true` together with `align` needs `[reference.<build>] align = "genome"`.
 
 **Thinning (capture + GC).** Weights are relative to a nominal 1.0, so a part of weight 1 keeps

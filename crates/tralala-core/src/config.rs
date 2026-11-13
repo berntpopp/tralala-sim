@@ -177,6 +177,9 @@ pub enum Library {
         /// Also simulate background reads from the packs' `paralogs[]` of the sample build.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         paralogs: bool,
+        /// ONT adaptive sampling: off-target reads ejected early (`library::Adaptive`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        adaptive: Option<crate::library::Adaptive>,
     },
     Amplicon {
         assay: String,
@@ -300,6 +303,15 @@ impl Library {
         }
     }
 
+    /// Adaptive sampling, when a WGS library sets `adaptive`.
+    #[must_use]
+    pub const fn adaptive(&self) -> Option<crate::library::Adaptive> {
+        match self {
+            Self::Wgs { adaptive, .. } => *adaptive,
+            _ => None,
+        }
+    }
+
     /// Whether the library simulates paralog background reads.
     #[must_use]
     pub const fn paralogs(&self) -> bool {
@@ -325,6 +337,7 @@ impl RunConfig {
     pub fn artefact_problems(&self) -> Vec<String> {
         let each = |(i, l): (usize, &Library)| {
             let mut p = l.artefacts().map(|a| a.check()).unwrap_or_default();
+            p.extend(l.adaptive().map(|a| a.check()).unwrap_or_default());
             if let Library::Cas9 {
                 guides,
                 mode,
