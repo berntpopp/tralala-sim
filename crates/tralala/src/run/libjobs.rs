@@ -136,38 +136,86 @@ pub(super) struct Job<'a> {
     pub(super) target: Option<(u64, u64)>,
 }
 
+/// Stutter splits a WGS coverage by carving this many shares (parts per million) per haplotype.
+const SHARES: u64 = 1_000_000;
+
 /// WGS: each component at its share of `coverage`, each paralog (when opted in) at `coverage`;
-/// with thinning, M times more, since a template is kept with probability weight / M.
-fn wgs_jobs<'a>(lib: &Library, coverage: f64, loci: &'a [Locus]) -> Vec<Job<'a>> {
+/// with thinning, M times more, since a template is kept with probability weight / M. With
+/// `stutter`, a component's coverage splits over it and its ±1-unit variants (streams
+/// `artefact/{li}/...`), each variant a job right after its parent; paralogs never stutter.
+fn wgs_jobs<'a>(lib: &Library, li: usize, seed: u64, loci: &'a [Locus]) -> Res<Vec<Job<'a>>> {
+    let Library::Wgs { coverage, .. } = lib else {
+        return Err("unreachable: not a wgs library".into());
+    };
     let m = lib.thinning().map_or(1.0, |t| t.max_weight());
     let mut jobs = Vec::new();
     for l in loci {
         let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
-        let cov = library::wgs_coverages(coverage, l.copies, &fractions);
-        // ponytail: a paralog takes the locus copy number and is one haploid job at the library
-        // coverage (the total over all copies); upgrade: a chrom_class per paralog.
-        let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
+        let cov = library::wgs_coverages(*coverage, l.copies, &fractions);
         let flanks = (l.flank5.len() as u64, l.flank3.len() as u64);
         let target = |a: &Assembled| Some((flanks.0, a.sequence.len() as u64 - flanks.1));
-        let all = l
-            .asm
-            .iter()
-            .zip(cov)
-            .map(|(a, c)| (a, c, target(a)))
-            .chain(background.map(|p| (p, coverage, None)));
-        for (a, c, target) in all {
+        let carved = match lib.artefacts() {
+            Some(a) => {
+                let spans: Vec<(usize, usize)> =
+                    l.asm.iter().map(|a| (0, a.sequence.len())).collect();
+                let products = Products {
+                    haps: &l.asm,
+                    spans: &spans,
+                    counts: &vec![SHARES; l.asm.len()],
+                    repeats: &repeat_ids(&l.pack),
+                };
+                a.carve(&products, seed, &format!("artefact/{li}"))
+                    .map_err(ctx(&l.pack.id))?
+            }
+            None => l.asm.iter().map(|_| (SHARES, Vec::new())).collect(),
+        };
+        #[expect(clippy::cast_precision_loss, reason = "shares are at most 10^6")]
+        let share = |n: u64| n as f64 / SHARES as f64;
+        for ((a, c), (clean, mols)) in l.asm.iter().zip(cov).zip(carved) {
             jobs.push(Job {
                 asm: Cow::Borrowed(a),
                 offset: 0,
                 len: a.sequence.len(),
-                quantity: Quantity::Coverage(c * m),
+                quantity: Quantity::Coverage(c * share(clean) * m),
                 artefact: None,
                 key: None,
-                target,
+                target: target(a),
             });
+            jobs.extend(mols.into_iter().map(|mol| Job {
+                target: target(&mol.asm),
+                offset: mol.offset,
+                len: mol.len,
+                quantity: Quantity::Coverage(c * share(mol.reads) * m),
+                artefact: Some((mol.parent, mol.label)),
+                key: None,
+                asm: Cow::Owned(mol.asm),
+            }));
         }
+        // ponytail: a paralog takes the locus copy number and is one haploid job at the library
+        // coverage (the total over all copies); upgrade: a chrom_class per paralog.
+        let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
+        jobs.extend(background.map(|p| Job {
+            asm: Cow::Borrowed(p),
+            offset: 0,
+            len: p.sequence.len(),
+            quantity: Quantity::Coverage(coverage * m),
+            artefact: None,
+            key: None,
+            target: None,
+        }));
     }
-    jobs
+    Ok(jobs)
+}
+
+/// Segment ids whose units can slip: `repeat` and `array` segments, base or allele class.
+fn repeat_ids(pack: &Pack) -> BTreeSet<&str> {
+    let classes = pack.allele_classes.iter().flat_map(|c| &c.segments);
+    pack.segments
+        .iter()
+        .chain(classes)
+        .filter(|s| matches!(s, Segment::Repeat { .. } | Segment::Array { .. }))
+        .map(Segment::id)
+        .collect()
 }
 
 /// Library `li`'s jobs. Amplicon artefacts (streams `artefact/{li}/...`) follow their parent.
@@ -178,7 +226,7 @@ pub(super) fn library_jobs<'a>(
     loci: &'a [Locus],
 ) -> Res<Vec<Job<'a>>> {
     match lib {
-        Library::Wgs { coverage, .. } => Ok(wgs_jobs(lib, *coverage, loci)),
+        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci),
         Library::Amplicon {
             assay, reads, pcr, ..
         } => {
@@ -212,15 +260,11 @@ pub(super) fn library_jobs<'a>(
             let lens: Vec<usize> = spans.iter().map(|(s, e)| e - s).collect();
             let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
             let counts = library::pcr_counts(&lens, &fractions, *reads, &params);
-            let classes = l.pack.allele_classes.iter().flat_map(|c| &c.segments);
-            let repeats = l.pack.segments.iter().chain(classes);
-            let repeats =
-                repeats.filter(|s| matches!(s, Segment::Repeat { .. } | Segment::Array { .. }));
             let products = Products {
                 haps: &l.asm,
                 spans: &spans,
                 counts: &counts,
-                repeats: &repeats.map(Segment::id).collect(),
+                repeats: &repeat_ids(&l.pack),
             };
             let carved = match lib.artefacts() {
                 Some(a) => a

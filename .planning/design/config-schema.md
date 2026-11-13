@@ -55,7 +55,8 @@ coverage = 30.0                # total over all copies; split by copy and fracti
 adapters = ["reseq2", "pbsim3_clr"]
 align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: adapter -> aligner (adapters/aligners/<id>.toml)
 capture  = { flank = 1.0, vntr = 0.3 }   # optional, wgs only: relative capture weight per segment id or `flank`; unlisted = 1
-gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear
+gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear; or "pcr" / "pcr_free"
+stutter  = "pcr"               # optional, wgs or amplicon: ±1-unit stutter, a table as below or "pcr" / "pcr_free"
 paralogs = false               # optional, wgs only: also simulate the packs' paralogs[] as background reads
 adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }   # optional, wgs only: ONT adaptive sampling; docs/outputs.md
 
@@ -65,7 +66,7 @@ assay    = "wenzel2018_lr_pcr" # pack.assays.amplicon[].name
 reads    = 2000
 pcr      = { e_max = 0.95, alpha = 5e-5, cycles = 25 }   # overrides pack defaults
 adapters = ["pbsim3_clr"]
-stutter  = { per_unit = 0.005, expand_fraction = 0.1 }   # optional, amplicon only: ±1-unit PCR stutter; docs/outputs.md
+stutter  = { per_unit = 0.005, expand_fraction = 0.1 }   # optional, wgs or amplicon: ±1-unit PCR stutter, or "pcr" / "pcr_free"; docs/outputs.md
 chimera_rate = 0.01            # optional, amplicon only: fraction of each parent's reads on a chimera
 
 [[library]]
@@ -93,7 +94,7 @@ Validation, all errors:
 - Explicit lengths only need to be reachable by the chain (sampler table). The length model only governs *sampled* lengths, so benchmark expansions (e.g. HTT 45 CAG) stay possible.
 - Variant names exist, units are within range and allowed, and there are no duplicate targets.
 - Adapter ids resolve to files under `adapters/`. Amplicon primers are found exactly once on each haplotype; an assay that would fail is reported before any simulation runs.
-- `stutter` (`per_unit`, `expand_fraction`) and `chimera_rate` exist on `amplicon` libraries only; every rate lies in [0, 1] (checked by `tralala validate` too). They are left out of the fingerprint when absent, so a library without them is byte-identical to before.
+- `stutter` (`per_unit`, `expand_fraction`, or a preset `"pcr"` / `"pcr_free"`) exists on `wgs` and `amplicon` libraries, `chimera_rate` on `amplicon` libraries only; `gc` also takes those preset names; an unknown preset name is an error; every rate lies in [0, 1] (checked by `tralala validate` too). They are left out of the fingerprint when absent, so a library without them is byte-identical to before.
 - `cas9` guides are 20 nt of A/C/G/T; `length` is required for `one_end` and rejected for `both_ends` (mean >= 1, sd >= 0); `off_target_fraction` lies in [0, 1]. Each guide matches exactly once with its PAM on every haplotype, and `one_end` guides face the target.
 - `adaptive` exists on `wgs` libraries only; `reject_len` has mean >= 1 and sd >= 0; it needs read origins (no `haplotype_only` adapter) and single-end reads.
 - `capture`, `gc` and `paralogs` exist on `wgs` libraries only (an amplicon library rejects them as unknown keys). Capture keys are `flank` or a segment id (base or allele-class segment) of one of the run's packs; weights are finite and ≥ 0; GC fractions lie in [0, 1] and strictly increase. A thinned library may not use an adapter with `origin.kind = "haplotype_only"`. `paralogs = true` together with `align` needs `[reference.<build>] align = "genome"`.

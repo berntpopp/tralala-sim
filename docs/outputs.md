@@ -182,7 +182,7 @@ ExpansionHunter is PolyForm Strict 1.0.0 (noncommercial use permitted) and is in
 shipped. Current TRGT's licence limits it to PacBio-instrument data (issue #4); the benchmark runs only
 TRGT v0.5.0, the last BSD-style release (see [benchmark.md](benchmark.md)).
 
-## Capture, GC and paralog reads (`wgs` libraries)
+## Capture, GC, stutter and paralog reads (`wgs` libraries)
 
 ```toml
 [[library]]
@@ -190,9 +190,36 @@ kind     = "wgs"
 coverage = 30.0
 adapters = ["native_basic"]
 capture  = { flank = 1.0, aag = 0.3 }          # segment id or `flank` -> relative weight; unlisted = 1
-gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points
+gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points; or "pcr" / "pcr_free"
+stutter  = "pcr"                                # or "pcr_free", or { per_unit = 0.004, expand_fraction = 0.1 }
 paralogs = true                                 # background reads from the packs' paralogs[]
 ```
+
+- **Stutter.** The amplicon stutter model (see [Molecule artefacts](#molecule-artefacts-amplicon-libraries))
+  on whole haplotypes: a component with `n` units of `repeat`/`array` segments puts
+  `p = 1 − (1 − per_unit)^n` of its coverage on ±1-unit variants (a share `expand_fraction` on +1),
+  split by largest remainder over 10^6 shares, each variant one extra job right after its parent
+  (molecules `{hap}.stutter_minus` / `{hap}.stutter_plus`, streams `artefact/{lib}/{hap}/...`).
+  Variants are thinned and adaptively sampled like their parent; paralog jobs never stutter.
+  Manifest rows carry `hap` = the parent and `molecule` = `stutter:±1:{segment}:{unit index}`.
+  `haplotypes.fa`, `truth.*` and the catalogues stay byte-identical to a run without stutter.
+  Limits (`ponytail`) as for amplicon stutter: one slipped unit per haplotype and direction,
+  ±1-unit slips only, one rate for every motif (no per-period or per-locus stutter).
+- **Presets** (provisional, to be fitted on sim-vs-real twins, #59). A preset is its values: the
+  fingerprint and reads equal those of the explicit form. An unknown name is an error.
+
+  | key | `pcr` | `pcr_free` |
+  |---|---|---|
+  | `stutter` | `per_unit = 0.004` (~4 % at 10 units, ~8 % at 20) | `per_unit = 0.0005` |
+  | `gc` | `[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]` | `[[0.7, 1.0], [1.0, 0.5]]` |
+
+  Both stutter presets keep `expand_fraction = 0.1`. Sources: HipSTR (Willems et al. 2017, Nat
+  Methods) learns in-frame stutter of a few percent per locus in PCR WGS; PCR-free libraries have
+  up to 9x fewer STR errors (Fungtammasan et al. 2015, Genome Res 25:736), so `pcr_free` is 8x
+  lower. ExpansionHunter (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC)
+  in only 1 of 12 PCR-amplified WGS samples while HTT (67 % GC) was unaffected and PCR-free
+  samples covered FMR1: `gc = "pcr"` is flat to GC 0.7 and steep above; the `pcr_free` drop to 0.5
+  is a conservative guess, not a measured value.
 
 - **Thinning.** Each template gets a weight: the capture weights of the parts it overlaps,
   averaged by bp (`flank` covers the flanks and `reference` segments), times the GC curve at its
