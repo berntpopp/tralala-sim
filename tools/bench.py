@@ -290,7 +290,7 @@ def compare(truth, called, segments=None, ci=True):
     locus's stratum. ci: REPCI holds unit intervals (ExpansionHunter). Pure: no files or tools."""
     rows = []
     for key, (chrom, pos, info, fmt) in sorted(truth.items()):
-        strat = stratum(max(int(x) for x in fmt["AL"].split(",")))
+        strat_label = stratum(max(int(x) for x in fmt["AL"].split(",")))
         rci = lambda k: called[k][3].get("REPCI") if ci and k in called else None
         per_seg = sorted(k for k in called if k.startswith(key + "_") and k in (segments or {}))
         if key not in called and per_seg:
@@ -303,7 +303,7 @@ def compare(truth, called, segments=None, ci=True):
                              "eh_repci": called[k][3].get("REPCI", "."),
                              "exact": int(ok and c == t), "exact_al_units": int(ok and c == t),
                              "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA",
-                             **tolerant(t, c, rci(k)), "stratum": strat})
+                             **tolerant(t, c, rci(k)), "stratum": strat_label})
             continue
         motif = info["MOTIFS"].split(",")[0]
         al = [int(x) for x in fmt["AL"].split(",")]
@@ -317,7 +317,7 @@ def compare(truth, called, segments=None, ci=True):
                      "eh_repci": called[key][3].get("REPCI", ".") if key in called else ".",
                      "exact": int(ok and c == t), "exact_al_units": int(ok and c == u),
                      "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA",
-                     **tolerant(t, c, rci(key)), "stratum": strat})
+                     **tolerant(t, c, rci(key)), "stratum": strat_label})
     return rows
 
 
