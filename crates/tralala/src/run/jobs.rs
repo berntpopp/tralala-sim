@@ -130,6 +130,7 @@ mod tests {
                 quantity: Quantity::Reads(1),
                 artefact: None,
                 key: None,
+                target: None,
             })
             .collect();
         for (threads, want_peak, tool) in [(1, 1, 1), (4, 4, 1), (8, 4, 2)] {
