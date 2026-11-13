@@ -386,20 +386,23 @@ Set either `cuts` or `guides` (setting both or neither is an error):
   cuts.
 - **`one_end`** (nCATS): Cas9 stays bound on the PAM-distal side, so a molecule starts at a cut and
   runs through the PAM. The left guide's PAM must face right and the right guide's face left
-  (into the target), else error. Each read picks a cut at random and a length from
-  `length` (normal, at least 1, rounded up to 100 bp), clipped at the haplotype end.
+  (into the target), else error. Each read picks a cut at random and an exact integer length from
+  `length` (normal, rounded, at least 1), clipped at the haplotype end.
 - **Off-target.** Library `reads` split into `(1 − off_target_fraction, off_target_fraction)` by
   largest remainder. Off-target molecules come from random genome-wide intervals of the sample
   build's reference FASTA (via `.fai`, contigs weighted by length, `N`-only windows skipped; stream
-  `cas9/{lib}/off_target`) with length drawn from `off_target_length = { mean, sd }` (required when
-  `off_target_fraction > 0`). Their manifest rows carry `hap` = the reference contig,
+  `cas9/{lib}/off_target`) with exact integer length drawn from `off_target_length = { mean, sd }`
+  (required when `off_target_fraction > 0`). Their manifest rows carry `hap` = the reference contig,
   `hap_start`/`hap_end` = 0-based reference coordinates on that contig, and `molecule` =
   `off_target` (like paralog background reads, they are not in `truth.json`). With `align`, the
   build's reference must use `align = "genome"`. The sampled intervals are hashed into
   `inputs["cas9_off_target/{library}"]`.
 
 On-target reads are split over all haplotypes by fraction (largest remainder, ties to the lower
-index; stream `cas9/{lib}/{hap}`). Output is byte-identical for any `--threads`. On-target
+index; stream `cas9/{lib}/{hap}`). Each haplotype's molecules (and the library's off-target
+molecules) go to the adapter as one multi-record template FASTA (`>t0`, `>t1`, ...); adapters must
+be `native` or declare `[template]` with truth origins (`pbsim3_hifi`, `pbsim3_clr`, `pbsim3_ont`),
+else the run stops with an error. Output is byte-identical for any `--threads`. On-target
 molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype positions, there are no
 PCR artefacts, and the truth files and catalogues do not change.
 

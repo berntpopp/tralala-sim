@@ -2,11 +2,18 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use tralala_core::adapter::{AdapterDef, HaploidJob, ReadSimulator, SimReads};
+use tralala_core::adapter::{
+    AdapterDef, HaploidJob, ReadSimulator, SimReads, SimTemplates, TemplateJob,
+};
 use tralala_core::rng::derive_seed;
 
 use super::libjobs::Job;
 use super::reads::RunCtx;
+
+pub(super) enum JobOut {
+    Haploid(SimReads),
+    Templates(SimTemplates),
+}
 
 /// Run `jobs` on up to `run.threads` workers; results come back in job order, so output bytes
 /// never depend on the thread count. `run.threads` is shared out: each job's tool gets
@@ -18,40 +25,18 @@ pub(super) fn simulate_jobs(
     def: &AdapterDef,
     sim: &dyn ReadSimulator,
     jobs: &[Job<'_>],
-) -> Vec<tralala_core::Result<SimReads>> {
+) -> Vec<tralala_core::Result<JobOut>> {
     let threads = c.cfg.run.threads.max(1) as usize;
     let workers = threads.min(jobs.len()).max(1);
     let sensitive = def.seed.as_ref().is_some_and(|s| s.thread_sensitive);
-    let tool_threads = if sensitive {
+    let tool_threads = u32::try_from(if sensitive {
         1
     } else {
         threads.div_euclid(workers).max(1)
-    };
-    let run = |job: &Job<'_>| {
-        let mut path = format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name);
-        if let Some(k) = &job.key {
-            path = format!("{path}/{k}");
-        }
-        let clean: String = job
-            .asm
-            .name
-            .chars()
-            .map(|ch| if matches!(ch, '/' | '\\') { '_' } else { ch })
-            .collect();
-        let record = match &job.key {
-            Some(k) => format!("{clean}.{k}"),
-            None => clean,
-        };
-        sim.simulate(&HaploidJob {
-            record: &record,
-            sequence: &job.asm.sequence[job.offset..job.offset + job.len],
-            quantity: job.quantity,
-            seed: derive_seed(c.cfg.run.seed, &path),
-            threads: u32::try_from(tool_threads).unwrap_or(u32::MAX),
-        })
-    };
+    })
+    .unwrap_or(u32::MAX);
     let next = AtomicUsize::new(0);
-    let mut done: Vec<(usize, tralala_core::Result<SimReads>)> = std::thread::scope(|s| {
+    let mut done: Vec<(usize, tralala_core::Result<JobOut>)> = std::thread::scope(|s| {
         let pool: Vec<_> = (0..workers)
             .map(|_| {
                 s.spawn(|| {
@@ -59,7 +44,7 @@ pub(super) fn simulate_jobs(
                     loop {
                         let i = next.fetch_add(1, Ordering::Relaxed);
                         let Some(job) = jobs.get(i) else { break mine };
-                        mine.push((i, run(job)));
+                        mine.push((i, run_one_job(c, sim, job, tool_threads)));
                     }
                 })
             })
@@ -71,6 +56,45 @@ pub(super) fn simulate_jobs(
     });
     done.sort_by_key(|(i, _)| *i);
     done.into_iter().map(|(_, r)| r).collect()
+}
+
+fn run_one_job(
+    c: &RunCtx<'_>,
+    sim: &dyn ReadSimulator,
+    job: &Job<'_>,
+    threads: u32,
+) -> tralala_core::Result<JobOut> {
+    let path = format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+    let clean: String = job
+        .asm
+        .name
+        .chars()
+        .map(|ch| if matches!(ch, '/' | '\\') { '_' } else { ch })
+        .collect();
+    let seed = derive_seed(c.cfg.run.seed, &path);
+    if job.templates.is_empty() {
+        sim.simulate(&HaploidJob {
+            record: &clean,
+            sequence: &job.asm.sequence[job.offset..job.offset + job.len],
+            quantity: job.quantity,
+            seed,
+            threads,
+        })
+        .map(JobOut::Haploid)
+    } else {
+        let seqs: Vec<&[u8]> = job
+            .templates
+            .iter()
+            .map(|t| &t.asm.sequence[t.offset..t.offset + t.len])
+            .collect();
+        sim.simulate_templates(&TemplateJob {
+            record: &clean,
+            templates: &seqs,
+            seed,
+            threads,
+        })
+        .map(JobOut::Templates)
+    }
 }
 
 #[cfg(test)]
@@ -137,10 +161,9 @@ mod tests {
                 asm: std::borrow::Cow::Borrowed(a),
                 offset: 0,
                 len: 4,
-                ref_offset: 0,
                 quantity: Quantity::Reads(1),
                 artefact: None,
-                key: None,
+                templates: Vec::new(),
                 target: None,
                 probes: Vec::new(),
             })
@@ -159,7 +182,11 @@ mod tests {
             };
             let out: Vec<String> = simulate_jobs(&c, &def, &sim, &jobs)
                 .into_iter()
-                .map(|r| r.expect("ok").tool_version)
+                .map(|r| match r.expect("ok") {
+                    JobOut::Haploid(s) | JobOut::Templates(SimTemplates { reads: s, .. }) => {
+                        s.tool_version
+                    }
+                })
                 .collect();
             let want: Vec<String> = (0..4).map(|i| format!("h{i}:{tool}")).collect();
             assert_eq!(out, want, "threads {threads}");

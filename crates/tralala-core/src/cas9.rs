@@ -15,10 +15,6 @@ use crate::rng::Stream;
 pub const GUIDE_LEN: usize = 20;
 const CUT: usize = 17;
 
-/// ponytail: one-end lengths and off-target starts are rounded to this grid so each distinct
-/// molecule is one simulator job; upgrade: per-read jobs or a multi-template adapter API.
-pub const BIN: usize = 100;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Cas9Mode {
@@ -28,7 +24,10 @@ pub enum Cas9Mode {
     OneEnd,
 }
 
-/// `length = { mean, sd }`: molecule length in bp, normal, at least 1.
+/// `length = { mean, sd }`: molecule length in bp, normal, resampled below `MIN_MOLECULE_BP`.
+///
+/// ponytail: symmetric normal resampled below `MIN_MOLECULE_BP`; upgrade: log-normal length model
+/// for right-skewed genomic fragments.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct MoleculeLength {
@@ -315,6 +314,11 @@ pub fn molecules(
         .collect())
 }
 
+/// Minimum molecule length when `model.mean` and `max_bp` allow it: PBSIM3 `--strategy templ`
+/// segfaults on sub-15 bp templates, and negative normal tail draws should be resampled rather
+/// than piled onto 1 bp.
+const MIN_MOLECULE_BP: f64 = 100.0;
+
 /// Draw one candidate `(contig_index, start0, end)` genome-wide off-target interval from
 /// `contig_lens` (weighted by `weights`), with length drawn from `model` and clamped to the contig.
 pub fn draw_off_target(
@@ -324,22 +328,12 @@ pub fn draw_off_target(
     rng: &mut Stream,
 ) -> Option<(usize, u64, u64)> {
     let ci = rng.categorical(weights)?;
-    let clen = *contig_lens.get(ci)?;
-    if clen == 0 {
+    let contig_len = *contig_lens.get(ci)?;
+    if contig_len == 0 {
         return None;
     }
-    #[expect(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        clippy::cast_precision_loss,
-        reason = "clamped to [1, clen]; contig lengths are far below 2^53"
-    )]
-    let raw = rng
-        .normal(model.mean, model.sd)
-        .round()
-        .clamp(1.0, clen as f64) as u64;
-    let bp = (raw.div_ceil(BIN as u64) * BIN as u64).min(clen);
-    let start = rng.below(clen - bp + 1);
+    let bp = sample_bp(model, contig_len, rng);
+    let start = rng.below(contig_len - bp + 1);
     Some((ci, start, start + bp))
 }
 
@@ -349,19 +343,30 @@ pub fn has_acgt(seq: &[u8]) -> bool {
     seq.iter().any(|b| b"ACGTacgt".contains(b))
 }
 
-/// A length from `model`, at least 1, rounded up to `BIN` and capped at `len`.
-fn draw_len(model: MoleculeLength, len: usize, rng: &mut Stream) -> usize {
+/// Exact integer length drawn from `model` in `[floor, max_bp]`.
+fn sample_bp(model: MoleculeLength, max_bp: u64, rng: &mut Stream) -> u64 {
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         clippy::cast_precision_loss,
-        reason = "clamped to [1, len]; haplotypes are far below 2^53"
+        reason = "clamped to [1, max_bp]; contig and haplotype lengths are far below 2^53"
     )]
-    let bp = rng
-        .normal(model.mean, model.sd)
-        .round()
-        .clamp(1.0, len as f64) as usize;
-    (bp.div_ceil(BIN) * BIN).min(len)
+    {
+        let hi = max_bp as f64;
+        let floor = (model.mean * 0.5).clamp(1.0, MIN_MOLECULE_BP).min(hi);
+        for _ in 0..64 {
+            let x = rng.normal(model.mean, model.sd).round();
+            if x >= floor {
+                return (x.min(hi) as u64).min(max_bp);
+            }
+        }
+        (floor as u64).clamp(1, max_bp)
+    }
+}
+
+/// Exact integer length drawn from `model`, clamped to `len`.
+fn draw_len(model: MoleculeLength, len: usize, rng: &mut Stream) -> usize {
+    usize::try_from(sample_bp(model, len as u64, rng)).unwrap_or(len)
 }
 
 #[cfg(test)]
@@ -520,11 +525,7 @@ mod tests {
             .expect("m")
         };
         assert_eq!(run(), run());
-        assert!(
-            run()
-                .iter()
-                .all(|p| (p.end - p.start) % BIN == 0 || p.end == len)
-        );
+        assert!(run().iter().any(|p| (p.end - p.start) % 100 != 0));
         // PAM facing outward: error.
         let out = [cut(100, false), cut(900, false)];
         assert!(molecules(len, out, &d(Cas9Mode::OneEnd, l, 0.0, None), 5, &mut rng).is_err());
@@ -649,6 +650,19 @@ mod tests {
             (1020, 1251),
         ] {
             assert!(map_cuts(&map, bad, (1100, 1150), "h1").is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn wide_sd_resamples_above_the_short_template_floor() {
+        let mut rng = Stream::new(7, "wide");
+        let m = MoleculeLength {
+            mean: 7208.0,
+            sd: 5569.0,
+        };
+        for _ in 0..500 {
+            let (_, s, e) = draw_off_target(&[100_000], &[1.0], m, &mut rng).expect("draw");
+            assert!(e - s >= 100, "got {} bp", e - s);
         }
     }
 }

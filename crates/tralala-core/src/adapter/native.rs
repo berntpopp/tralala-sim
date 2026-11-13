@@ -2,7 +2,7 @@
 
 use super::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, Quantity, ReadSimulator,
-    SimReads,
+    SimReads, SimTemplates, TemplateJob,
 };
 use crate::rng::Stream;
 
@@ -204,6 +204,45 @@ impl ReadSimulator for NativeBasic {
             tool_version: concat!("tralala-native/", env!("CARGO_PKG_VERSION")).to_string(),
             argv: Vec::new(),
             post_argv: Vec::new(),
+        })
+    }
+
+    fn simulate_templates(&self, job: &TemplateJob<'_>) -> crate::Result<SimTemplates> {
+        let paired = self.fragment_mean.is_some();
+        let mut rng = Stream::new(job.seed, "native");
+        let (mut r1, mut r2, mut origins, mut templates) =
+            (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        for (idx, &seq) in job.templates.iter().enumerate() {
+            if seq.is_empty() {
+                return Err(self.sim_err(format!("template t{idx} in {} is empty", job.record)));
+            }
+            let rl = seq.len().min(self.read_len as usize);
+            let plus = rng.below(2) == 0;
+            let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));
+            let (a, b) = if plus {
+                (head.to_vec(), tail)
+            } else {
+                (tail, head.to_vec())
+            };
+            let n = (idx + 1) as u64;
+            r1.push(self.record(n, &a, &mut rng));
+            if paired {
+                r2.push(self.record(n, &b, &mut rng));
+            }
+            origins.push(Some((0, seq.len() as u64, if plus { '+' } else { '-' })));
+            templates.push(idx);
+        }
+        Ok(SimTemplates {
+            reads: SimReads {
+                r1,
+                r2: paired.then_some(r2),
+                origins,
+                determinism: Determinism::Exact,
+                tool_version: concat!("tralala-native/", env!("CARGO_PKG_VERSION")).to_string(),
+                argv: Vec::new(),
+                post_argv: Vec::new(),
+            },
+            templates,
         })
     }
 }

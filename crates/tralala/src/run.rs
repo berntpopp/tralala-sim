@@ -340,7 +340,7 @@ fn conversion(def: &AdapterDef, job: &Job<'_>) -> Result<Option<Value>, String> 
         Quantity::Coverage(c) => json!({ "coverage": c }),
         Quantity::Reads(n) => json!({ "reads": n }),
     };
-    if def.kind != AdapterKind::Command {
+    if def.kind != AdapterKind::Command || !job.templates.is_empty() {
         return Ok(None);
     }
     let (passed, bases) = tool_quantity(def, job.quantity, job.len)?;

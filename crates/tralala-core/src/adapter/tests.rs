@@ -334,3 +334,52 @@ fn nanosim_names() {
         assert!(nanosim_origin(bad, 1000).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn template_spec_validation_and_native_templates() {
+    for yes in ["native_basic", "pbsim3_clr", "pbsim3_ont", "pbsim3_hifi"] {
+        assert!(
+            AdapterDef::from_toml(read_adapter(yes))
+                .unwrap()
+                .supports_templates()
+        );
+    }
+    for no in ["fake", "reseq2", "nanosim"] {
+        assert!(
+            !AdapterDef::from_toml(read_adapter(no))
+                .unwrap()
+                .supports_templates()
+        );
+    }
+    let bad_origin = format!("{FAKE}\n[template]\nargs = [\"--template\", \"{{input}}\"]\n");
+    assert!(problems(&bad_origin)[0].contains("origin.kind maf"));
+    let maf_base = FAKE.replace("haplotype_only", "maf").replace(
+        "format = \"fastq\"",
+        "format = \"fastq\"\ntruth = \"{out_dir}/s.maf\"",
+    );
+    assert!(
+        problems(&format!("{maf_base}\n[template]\nargs = []\n"))[0]
+            .contains("template.args must not be empty")
+    );
+    assert!(
+        problems(&format!(
+            "{maf_base}\n[template]\nargs = [\"--depth\", \"{{coverage}}\"]\n"
+        ))[0]
+            .contains("must not use {coverage}")
+    );
+
+    let nb = NativeBasic::from_def(&AdapterDef::from_toml(read_adapter("native_basic")).unwrap())
+        .unwrap();
+    let seqs: [&[u8]; 2] = [b"ACGTACGTACGT", b"TTTTAAAACCCCGGGG"];
+    let out = nb
+        .simulate_templates(&TemplateJob {
+            record: "h1",
+            templates: &seqs,
+            seed: 7,
+            threads: 1,
+        })
+        .unwrap();
+    assert_eq!(out.templates, [0, 1]);
+    assert_eq!(out.reads.origins[0].unwrap().1, 12);
+    assert_eq!(out.reads.origins[1].unwrap().1, 16);
+}

@@ -63,11 +63,37 @@ pub struct SimReads {
     pub post_argv: Vec<Vec<String>>,
 }
 
-/// Anything that turns one haploid sequence into reads.
+/// Multi-record template simulation job: 1 read (or pair / ZMW) per excised molecule in `templates`.
+#[derive(Debug, Clone)]
+pub struct TemplateJob<'a> {
+    /// Job directory / FASTA stem; records inside `{record}.fa` are named `t0`, `t1`, ...
+    pub record: &'a str,
+    /// Excised molecule sequences, reference orientation, uppercase ACGT.
+    pub templates: &'a [&'a [u8]],
+    pub seed: u64,
+    pub threads: u32,
+}
+
+/// Output of [`ReadSimulator::simulate_templates`]: `templates[i]` indexes `job.templates` for
+/// `reads.r1[i]`, and `reads.origins[i]` lies on `job.templates[templates[i]]`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SimTemplates {
+    pub reads: SimReads,
+    pub templates: Vec<usize>,
+}
+
+/// Anything that turns one haploid sequence (or a multi-record template FASTA) into reads.
 /// `Sync`: the binary runs one simulator on several haplotypes at once.
 pub trait ReadSimulator: Sync {
     fn id(&self) -> &str;
     fn simulate(&self, job: &HaploidJob<'_>) -> crate::Result<SimReads>;
+    fn simulate_templates(&self, job: &TemplateJob<'_>) -> crate::Result<SimTemplates> {
+        let _ = job;
+        Err(crate::Error::Simulator {
+            id: self.id().to_owned(),
+            reason: "adapter does not support multi-record template jobs".into(),
+        })
+    }
 }
 
 /// `adapters/<id>.toml`, specified in `.planning/design/config-schema.md` §3.
@@ -107,6 +133,9 @@ pub struct AdapterDef {
     pub outputs: Option<OutputSpec>,
     #[serde(default)]
     pub origin: Option<OriginSpec>,
+    /// Multi-record template mode (`cas9` molecules); omitted from the fingerprint when unset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub template: Option<TemplateSpec>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -170,6 +199,19 @@ pub struct OriginSpec {
     pub descending_is_reverse: bool,
 }
 
+/// `[template]` in `adapters/<id>.toml`: multi-record template mode (1 molecule per FASTA record).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TemplateSpec {
+    pub args: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub post: Vec<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reads: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub truth: Option<String>,
+}
+
 /// Placeholders a command template may use; `{param.<k>}` is checked against `params`.
 const PLACEHOLDERS: [&str; 7] = [
     "input", "out_dir", "prefix", "seed", "threads", "coverage", "reads",
@@ -229,10 +271,20 @@ impl AdapterDef {
                 if self.executable.is_some() {
                     p.push("native adapter must not set executable".into());
                 }
+                if self.template.is_some() {
+                    p.push("native adapter must not set [template]".into());
+                }
             }
             AdapterKind::Command => self.command_problems(&mut p),
         }
         p
+    }
+
+    /// Whether this adapter can run [`ReadSimulator::simulate_templates`] and map every read back
+    /// to its template record (`native`, or `command` with `[template]` and truth origins).
+    #[must_use]
+    pub const fn supports_templates(&self) -> bool {
+        matches!(self.kind, AdapterKind::Native) || self.template.is_some()
     }
 
     fn command_problems(&self, p: &mut Vec<String>) {
@@ -287,13 +339,58 @@ impl AdapterDef {
             .chain(self.optional_pairs.iter().flatten())
             .chain(self.post.iter().flatten());
         for token in tokens {
-            match placeholders(token) {
-                Err(e) => p.push(e),
-                Ok(names) => {
-                    for name in names {
-                        self.check_placeholder(name, token, &optional, p);
-                    }
+            self.check_token(token, &optional, p);
+        }
+        if let Some(t) = &self.template {
+            self.template_problems(t, &optional, p);
+        }
+    }
+
+    fn check_token(&self, token: &str, optional: &[&str], p: &mut Vec<String>) {
+        match placeholders(token) {
+            Err(e) => p.push(e),
+            Ok(names) => {
+                for name in names {
+                    self.check_placeholder(name, token, optional, p);
                 }
+            }
+        }
+    }
+
+    fn template_problems(&self, t: &TemplateSpec, optional: &[&str], p: &mut Vec<String>) {
+        if t.args.is_empty() {
+            p.push("template.args must not be empty".into());
+        }
+        if t.post.iter().any(Vec::is_empty) {
+            p.push("template.post commands must not be empty".into());
+        }
+        if t.reads.len() > 2 {
+            p.push("template.reads needs at most 2 (R1, R2) entries".into());
+        }
+        let ok_origin = self
+            .origin
+            .as_ref()
+            .is_some_and(|o| matches!(o.kind.as_str(), "maf" | "maf_zmw" | "sam"));
+        if !ok_origin {
+            p.push(
+                "[template] needs origin.kind maf, maf_zmw or sam to map reads back to templates"
+                    .into(),
+            );
+        }
+        for token in t
+            .args
+            .iter()
+            .chain(t.post.iter().flatten())
+            .chain(&t.reads)
+            .chain(&t.truth)
+        {
+            self.check_token(token, optional, p);
+            if let Ok(names) = placeholders(token)
+                && names.iter().any(|&n| n == "coverage" || n == "reads")
+            {
+                p.push(format!(
+                    "[template] token {token:?} must not use {{coverage}} or {{reads}}"
+                ));
             }
         }
     }
