@@ -102,12 +102,13 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
     let path = format!("adaptive/{}/{}/{}", c.lib, c.adapter, job.asm.name);
     let mut arng = Stream::new(c.cfg.run.seed, &path);
     for (i, mut rec) in out.r1.into_iter().enumerate() {
+        let base = job.offset as u64 + job.ref_offset;
         let mut span = out
             .origins
             .get(i)
             .copied()
             .flatten()
-            .map(|(s, e, st)| (s + job.offset as u64, e + job.offset as u64, st));
+            .map(|(s, e, st)| (s + base, e + base, st));
         if thin.is_some_and(|t| {
             !t.keep(
                 &job.asm,

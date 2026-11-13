@@ -364,6 +364,7 @@ adapters = ["pbsim3_hifi"]
 # one_end only: molecule length from the cut, bp
 # length = { mean = 15000, sd = 5000 }
 off_target_fraction = 0.05        # optional, default 0
+off_target_length   = { mean = 4000, sd = 1500 }  # required when off_target_fraction > 0
 ```
 
 Set either `cuts` or `guides` (setting both or neither is an error):
@@ -387,19 +388,24 @@ Set either `cuts` or `guides` (setting both or neither is an error):
   runs through the PAM. The left guide's PAM must face right and the right guide's face left
   (into the target), else error. Each read picks a cut at random and a length from
   `length` (normal, at least 1, rounded up to 100 bp), clipped at the haplotype end.
-- **Off-target.** `off_target_fraction` of each haplotype's reads (largest remainder) come from
-  random fragments of the haplotype window with the on-target length (cut to cut, or `length`),
-  starts rounded down to 100 bp. Their manifest `molecule` is `off_target`; on-target reads have `.`.
+- **Off-target.** Library `reads` split into `(1 − off_target_fraction, off_target_fraction)` by
+  largest remainder. Off-target molecules come from random genome-wide intervals of the sample
+  build's reference FASTA (via `.fai`, contigs weighted by length, `N`-only windows skipped; stream
+  `cas9/{lib}/off_target`) with length drawn from `off_target_length = { mean, sd }` (required when
+  `off_target_fraction > 0`). Their manifest rows carry `hap` = the reference contig,
+  `hap_start`/`hap_end` = 0-based reference coordinates on that contig, and `molecule` =
+  `off_target` (like paralog background reads, they are not in `truth.json`). With `align`, the
+  build's reference must use `align = "genome"`. The sampled intervals are hashed into
+  `inputs["cas9_off_target/{library}"]`.
 
-Reads are split over all haplotypes by fraction (largest remainder, ties to the lower index). All
-draws come from the stream `cas9/{lib}/{hap}`; each distinct molecule is one simulator job seeded
-from `reads/{lib}/{adapter}/{hap}/{on|off}{start}-{end}`, so output is the same for any
-`--threads`. Molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype
-positions, there are no PCR artefacts, and the truth files and catalogues do not change.
+On-target reads are split over all haplotypes by fraction (largest remainder, ties to the lower
+index; stream `cas9/{lib}/{hap}`). Output is byte-identical for any `--threads`. On-target
+molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype positions, there are no
+PCR artefacts, and the truth files and catalogues do not change.
 
-- Limits (`ponytail`): one guide pair for all loci of a run; lengths and off-target starts on a
-  100 bp grid (one job per distinct molecule); off-target fragments come from the haplotype
-  window, not the genome.
+- Limits (`ponytail`): `guides` gives one guide pair for all loci of a run (use `cuts` for panels);
+  off-target windows are drawn uniformly by length without modelling Cas9 sequence-similarity
+  hotspots.
 
 ## Methylation and somatic distributions
 

@@ -44,24 +44,28 @@ pub struct Cut {
     pub forward: bool,
 }
 
-/// One molecule species on a haplotype: `[start, end)`, its reads, and whether it is off-target.
+/// One on-target molecule species on a haplotype: `[start, end)` and its read count.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Piece {
-    pub off_target: bool,
     pub start: usize,
     pub end: usize,
     pub reads: u64,
 }
 
-/// A cas9 library's molecule model: `mode`, the `one_end` `length`, `off_target_fraction`.
+/// A cas9 library's molecule model: `mode`, `one_end` `length`, and genome-wide off-target model.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Design {
     pub mode: Cas9Mode,
     pub length: Option<MoleculeLength>,
     pub off_target_fraction: f64,
+    pub off_target_length: Option<MoleculeLength>,
 }
 
-/// Config problems of a cas9 library (`guides`/`cuts`, `mode`/`length`, `off_target_fraction`).
+fn valid_len(l: MoleculeLength) -> bool {
+    l.mean.is_finite() && l.mean >= 1.0 && l.sd.is_finite() && l.sd >= 0.0
+}
+
+/// Config problems of a cas9 library (`guides`/`cuts`, `mode`/`length`, off-target settings).
 #[must_use]
 pub fn check(guides: Option<&[String; 2]>, cuts: Option<&str>, d: &Design) -> Vec<String> {
     let mut p = Vec::new();
@@ -86,15 +90,21 @@ pub fn check(guides: Option<&[String; 2]>, cuts: Option<&str>, d: &Design) -> Ve
         (Cas9Mode::BothEnds, Some(_)) => {
             p.push("length is for mode one_end; both_ends molecules run cut to cut".into());
         }
-        (_, Some(l))
-            if !(l.mean.is_finite() && l.mean >= 1.0 && l.sd.is_finite() && l.sd >= 0.0) =>
-        {
+        (_, Some(l)) if !valid_len(l) => {
             p.push("length: mean must be >= 1 and sd >= 0".into());
         }
         _ => {}
     }
     if !(0.0..=1.0).contains(&d.off_target_fraction) {
         p.push("off_target_fraction must be in [0, 1]".into());
+    }
+    if d.off_target_fraction > 0.0 && d.off_target_length.is_none() {
+        p.push("off_target_fraction > 0 needs off_target_length = { mean, sd }".into());
+    }
+    if let Some(l) = d.off_target_length
+        && !valid_len(l)
+    {
+        p.push("off_target_length: mean must be >= 1 and sd >= 0".into());
     }
     p
 }
@@ -241,13 +251,15 @@ fn err(guide: &str, reason: String) -> crate::Error {
     }
 }
 
-/// Molecules of one haplotype of length `len` with the two guides' `cuts`: `reads` split into
-/// on- and off-target by `off_target_fraction` (largest remainder), on-target per `mode`.
-/// Off-target molecules are random fragments of the haplotype with the on-target length model.
+/// Split total library `reads` into `(on_target, off_target)` by largest remainder.
+#[must_use]
+pub fn split_reads(reads: u64, off_target_fraction: f64) -> (u64, u64) {
+    let s = largest_remainder(&[1.0 - off_target_fraction, off_target_fraction], reads);
+    (s[0], s[1])
+}
+
+/// On-target molecules of one haplotype of length `len` with `cuts` for `reads` on-target reads.
 /// Draws come from `rng` only; returned sorted, one entry per distinct molecule.
-///
-/// ponytail: off-target fragments come from this haplotype window, not the genome; upgrade:
-/// background from reference intervals (like `paralogs`).
 pub fn molecules(
     len: usize,
     cuts: [Cut; 2],
@@ -266,17 +278,10 @@ pub fn molecules(
             format!("both guides cut at position {}", lo.pos),
         ));
     }
-    let off = design.off_target_fraction;
-    let split = largest_remainder(&[1.0 - off, off], reads);
-    let mut out = BTreeMap::<(bool, usize, usize), u64>::new();
-    let draw = |rng: &mut Stream| {
-        design
-            .length
-            .map_or(hi.pos - lo.pos, |m| draw_len(m, len, rng))
-    };
+    let mut out = BTreeMap::<(usize, usize), u64>::new();
     match design.mode {
-        Cas9Mode::BothEnds if split[0] > 0 => {
-            out.insert((false, lo.pos, hi.pos), split[0]);
+        Cas9Mode::BothEnds if reads > 0 => {
+            out.insert((lo.pos, hi.pos), reads);
         }
         Cas9Mode::BothEnds => {}
         Cas9Mode::OneEnd => {
@@ -290,33 +295,58 @@ pub fn molecules(
                         .into(),
                 ));
             }
-            for _ in 0..split[0] {
-                let bp = draw(rng);
+            let m = design
+                .length
+                .ok_or_else(|| err("length", "one_end needs length".into()))?;
+            for _ in 0..reads {
+                let bp = draw_len(m, len, rng);
                 let key = if rng.below(2) == 0 {
-                    (false, lo.pos, (lo.pos + bp).min(len))
+                    (lo.pos, (lo.pos + bp).min(len))
                 } else {
-                    (false, hi.pos.saturating_sub(bp), hi.pos)
+                    (hi.pos.saturating_sub(bp), hi.pos)
                 };
                 *out.entry(key).or_default() += 1;
             }
         }
     }
-    for _ in 0..split[1] {
-        let bp = draw(rng).min(len);
-        let span = u64::try_from(len - bp + 1).unwrap_or(u64::MAX);
-        let start = usize::try_from(rng.below(span)).unwrap_or(0);
-        let start = start - start % BIN;
-        *out.entry((true, start, start + bp)).or_default() += 1;
-    }
     Ok(out
         .into_iter()
-        .map(|((off_target, start, end), reads)| Piece {
-            off_target,
-            start,
-            end,
-            reads,
-        })
+        .map(|((start, end), reads)| Piece { start, end, reads })
         .collect())
+}
+
+/// Draw one candidate `(contig_index, start0, end)` genome-wide off-target interval from
+/// `contig_lens` (weighted by `weights`), with length drawn from `model` and clamped to the contig.
+pub fn draw_off_target(
+    contig_lens: &[u64],
+    weights: &[f64],
+    model: MoleculeLength,
+    rng: &mut Stream,
+) -> Option<(usize, u64, u64)> {
+    let ci = rng.categorical(weights)?;
+    let clen = *contig_lens.get(ci)?;
+    if clen == 0 {
+        return None;
+    }
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::cast_precision_loss,
+        reason = "clamped to [1, clen]; contig lengths are far below 2^53"
+    )]
+    let raw = rng
+        .normal(model.mean, model.sd)
+        .round()
+        .clamp(1.0, clen as f64) as u64;
+    let bp = (raw.div_ceil(BIN as u64) * BIN as u64).min(clen);
+    let start = rng.below(clen - bp + 1);
+    Some((ci, start, start + bp))
+}
+
+/// True when `seq` contains at least one `A`/`C`/`G`/`T` base (not an `N`-only window).
+#[must_use]
+pub fn has_acgt(seq: &[u8]) -> bool {
+    seq.iter().any(|b| b"ACGTacgt".contains(b))
 }
 
 /// A length from `model`, at least 1, rounded up to `BIN` and capped at `len`.
@@ -342,11 +372,17 @@ mod tests {
     const G1: &str = "GATTACAGATTACAGATTAC";
     const G2: &str = "TTTTCCCCGGGGAAAATTCC"; // revcomp: GGAATTTTCCCCGGGGAAAA
 
-    const fn d(mode: Cas9Mode, length: Option<MoleculeLength>, f: f64) -> Design {
+    const fn d(
+        mode: Cas9Mode,
+        length: Option<MoleculeLength>,
+        f: f64,
+        off_len: Option<MoleculeLength>,
+    ) -> Design {
         Design {
             mode,
             length,
             off_target_fraction: f,
+            off_target_length: off_len,
         }
     }
 
@@ -397,7 +433,7 @@ mod tests {
     }
 
     #[test]
-    fn both_ends_is_cut_to_cut() {
+    fn both_ends_and_off_target_draws() {
         let h = hap();
         let cuts = [
             find_cut(&h, G2, "h").expect("r"),
@@ -407,7 +443,7 @@ mod tests {
         let m = molecules(
             h.len(),
             cuts,
-            &d(Cas9Mode::BothEnds, None, 0.0),
+            &d(Cas9Mode::BothEnds, None, 0.0, None),
             10,
             &mut rng,
         )
@@ -415,7 +451,6 @@ mod tests {
         assert_eq!(
             m,
             vec![Piece {
-                off_target: false,
                 start: 19,
                 end: 51,
                 reads: 10
@@ -425,56 +460,49 @@ mod tests {
             h[19..51],
             *format!("TACAGG{}CCTGGA", "TA".repeat(10)).as_bytes()
         );
-        let off = molecules(
-            h.len(),
-            cuts,
-            &d(Cas9Mode::BothEnds, None, 0.3),
-            10,
-            &mut rng,
-        )
-        .expect("m");
-        let n = |o: bool| {
-            off.iter()
-                .filter(|p| p.off_target == o)
-                .map(|p| p.reads)
-                .sum::<u64>()
+        assert_eq!(split_reads(10, 0.3), (7, 3));
+        assert!(has_acgt(b"nnnAn"));
+        assert!(!has_acgt(b"NNNnn"));
+        let model = MoleculeLength {
+            mean: 120.0,
+            sd: 20.0,
         };
-        assert_eq!((n(false), n(true)), (7, 3));
-        assert!(
-            off.iter()
-                .all(|p| p.end - p.start == 32 && p.end <= h.len())
-        );
+        let lens = [100_u64, 900];
+        let weights = [100.0, 900.0];
+        let mut long_hits = 0;
+        for _ in 0..200 {
+            let (ci, s, e) = draw_off_target(&lens, &weights, model, &mut rng).expect("win");
+            assert!(s < e && e <= lens[ci]);
+            long_hits += usize::from(ci == 1);
+        }
+        assert!(long_hits > 150, "{long_hits}");
+    }
+
+    const fn ml(mean: f64, sd: f64) -> MoleculeLength {
+        MoleculeLength { mean, sd }
     }
 
     #[test]
     fn one_end_starts_at_the_cut_and_clips() {
         let len = 1000;
-        let cuts = [
-            Cut {
-                pos: 100,
-                forward: true,
-            },
-            Cut {
-                pos: 900,
-                forward: false,
-            },
-        ];
-        let l = Some(MoleculeLength {
-            mean: 300.0,
-            sd: 0.0,
-        });
+        let cut = |pos, forward| Cut { pos, forward };
+        let cuts = [cut(100, true), cut(900, false)];
+        let l = Some(ml(300.0, 0.0));
         let mut rng = Stream::new(3, "cas9");
-        let m = molecules(len, cuts, &d(Cas9Mode::OneEnd, l, 0.0), 50, &mut rng).expect("m");
+        let m = molecules(len, cuts, &d(Cas9Mode::OneEnd, l, 0.0, None), 50, &mut rng).expect("m");
         assert_eq!(m.len(), 2, "{m:?}");
         assert_eq!((m[0].start, m[0].end), (100, 400));
         assert_eq!((m[1].start, m[1].end), (600, 900));
         assert_eq!(m.iter().map(|p| p.reads).sum::<u64>(), 50);
         // Longer than the haplotype: clipped at its ends.
-        let long = Some(MoleculeLength {
-            mean: 5000.0,
-            sd: 0.0,
-        });
-        let m = molecules(len, cuts, &d(Cas9Mode::OneEnd, long, 0.0), 20, &mut rng).expect("m");
+        let m = molecules(
+            len,
+            cuts,
+            &d(Cas9Mode::OneEnd, Some(ml(5000.0, 0.0)), 0.0, None),
+            20,
+            &mut rng,
+        )
+        .expect("m");
         assert_eq!(
             m.iter().map(|p| (p.start, p.end)).collect::<Vec<_>>(),
             vec![(0, 900), (100, 1000)]
@@ -482,11 +510,14 @@ mod tests {
         // Same seed, same molecules.
         let run = || {
             let mut r = Stream::new(9, "d");
-            let l = Some(MoleculeLength {
-                mean: 300.0,
-                sd: 80.0,
-            });
-            molecules(len, cuts, &d(Cas9Mode::OneEnd, l, 0.1), 200, &mut r).expect("m")
+            molecules(
+                len,
+                cuts,
+                &d(Cas9Mode::OneEnd, Some(ml(300.0, 80.0)), 0.0, None),
+                200,
+                &mut r,
+            )
+            .expect("m")
         };
         assert_eq!(run(), run());
         assert!(
@@ -495,45 +526,48 @@ mod tests {
                 .all(|p| (p.end - p.start) % BIN == 0 || p.end == len)
         );
         // PAM facing outward: error.
-        let out = [
-            Cut {
-                pos: 100,
-                forward: false,
-            },
-            Cut {
-                pos: 900,
-                forward: false,
-            },
-        ];
-        assert!(molecules(len, out, &d(Cas9Mode::OneEnd, l, 0.0), 5, &mut rng).is_err());
+        let out = [cut(100, false), cut(900, false)];
+        assert!(molecules(len, out, &d(Cas9Mode::OneEnd, l, 0.0, None), 5, &mut rng).is_err());
     }
 
     #[test]
     fn config_checks() {
         let ok = [G1.to_string(), G2.to_string()];
+        let ol = Some(MoleculeLength {
+            mean: 400.0,
+            sd: 50.0,
+        });
         assert_eq!(
-            check(Some(&ok), None, &d(Cas9Mode::BothEnds, None, 0.1)),
+            check(Some(&ok), None, &d(Cas9Mode::BothEnds, None, 0.1, ol)),
             Vec::<String>::new()
         );
         assert_eq!(
-            check(None, Some("cuts.bed"), &d(Cas9Mode::BothEnds, None, 0.1)),
+            check(
+                None,
+                Some("cuts.bed"),
+                &d(Cas9Mode::BothEnds, None, 0.1, ol)
+            ),
             Vec::<String>::new()
         );
         assert_eq!(
-            check(None, None, &d(Cas9Mode::BothEnds, None, 0.0)).len(),
+            check(Some(&ok), None, &d(Cas9Mode::BothEnds, None, 0.1, None)).len(),
+            1
+        );
+        assert_eq!(
+            check(None, None, &d(Cas9Mode::BothEnds, None, 0.0, None)).len(),
             1
         );
         assert_eq!(
             check(
                 Some(&ok),
                 Some("cuts.bed"),
-                &d(Cas9Mode::BothEnds, None, 0.0)
+                &d(Cas9Mode::BothEnds, None, 0.0, None)
             )
             .len(),
             1
         );
         assert_eq!(
-            check(None, Some(" "), &d(Cas9Mode::BothEnds, None, 0.0)).len(),
+            check(None, Some(" "), &d(Cas9Mode::BothEnds, None, 0.0, None)).len(),
             1
         );
         let bad = ["ACGT".to_string(), "NNNNNNNNNNNNNNNNNNNN".to_string()];
@@ -542,15 +576,15 @@ mod tests {
             sd: -1.0,
         });
         assert_eq!(
-            check(Some(&bad), None, &d(Cas9Mode::OneEnd, l, 2.0)).len(),
-            4
+            check(Some(&bad), None, &d(Cas9Mode::OneEnd, l, 2.0, l)).len(),
+            5
         );
         assert_eq!(
-            check(Some(&ok), None, &d(Cas9Mode::OneEnd, None, 0.0)).len(),
+            check(Some(&ok), None, &d(Cas9Mode::OneEnd, None, 0.0, None)).len(),
             1
         );
         assert_eq!(
-            check(Some(&ok), None, &d(Cas9Mode::BothEnds, l, 0.0)).len(),
+            check(Some(&ok), None, &d(Cas9Mode::BothEnds, l, 0.0, None)).len(),
             1
         );
     }
