@@ -88,7 +88,8 @@ class Table(unittest.TestCase):
                 f"{sweep}\t0\tnormal\tSCA7\thg38\treseq2\tXX\t30\t15/27\t27\n"
                 f"{sweep}\t1\tbeyond_2x\tSCA7\thg38\treseq2\tXX\t30\t15/100\t27\n")
             rows = [dict(zip(bench.COLS, [""] * len(bench.COLS)), run=str(sweep / f"sweep-{i:04d}"), truth_repcn=t,
-                         al_units=t, eh_repcn=c, eh_repci=".") for i, t, c in [(0, "15/27", "."), (1, "15/100", "0/77")]]
+                         al_units=t, eh_repcn=c, eh_repci=".", stratum=b)
+                    for i, t, c, b in [(0, "15/27", ".", "<=100"), (1, "15/100", "0/77", "301-1000")]]
             (sweep / "calls.strling.tsv").write_text("\t".join(bench.COLS) + "\n" + "".join(
                 "\t".join(r[k] for k in bench.COLS) + "\n" for r in rows))
             out = [ln.split("\t") for ln in cs.table(d, ["strling"]).splitlines()]
@@ -97,6 +98,7 @@ class Table(unittest.TestCase):
         self.assertEqual((got["normal"]["detected_normal"], got["normal"]["no_call"]), ("0/1", "1"))
         # discovery callers are sized on the longer allele: 77 vs 100
         self.assertEqual((got["beyond_2x"]["detected_expanded"], got["beyond_2x"]["mean_signed_err"]), ("1/1", "-23.0"))
+        self.assertEqual((got["normal"]["allele_bp"], got["beyond_2x"]["allele_bp"]), ("<=100", "301-1000"))
 
 
 class Diverse(unittest.TestCase):

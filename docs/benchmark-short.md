@@ -13,7 +13,7 @@ python3 -I tools/diverse.py WORK --fasta hg38=hg38.fa --fasta hg19=hg19.fa --fas
     --reseq-profile HG002-NovaSeq-PCRfree.reseq
 scripts/bench-diverse-slurm.sh sim WORK                      # tralala simulate, one array task per sweep
 REF_hg38=... REF_hg19=... REF_t2t=... scripts/bench-diverse-slurm.sh call WORK expansionhunter gangstr hipstr strling ehdn scattr
-python3 -I tools/callers_short.py table WORK > table.tsv     # caller x arm x build x sex x coverage x stratum
+python3 -I tools/callers_short.py table WORK > table.tsv     # caller x arm x build x sex x coverage x stratum x allele bp bin
 ```
 
 Strata (units of the swept segment, copy 1 at the normal-band midpoint; the module docstring has the rules):
@@ -117,6 +117,42 @@ building): exact 4/24 native, 2/24 ReSeq2. Short alleles are right when the mode
 (CSTB 2/3 and 2/4, PRNP 5/5 for 5/6); every allele beyond a read is a lower bound (CSTB 2/2 for 2/125, PRNP 5/7 for
 5/65), RCPS_EIF4A3 is 8/8 for every genotype (10/15 to 10/87, degenerate 20 bp units the model does not recognise)
 and HMNR7_VWA1 6/6 for 2/2 (the model's repeat extends past the 20 bp pack interval into similar sequence).
+
+## Short alleles: HipSTR and GangSTR
+
+HipSTR (0.42) and GangSTR (0.52) looked weak on `normal`, well below their published accuracy on real WGS, so
+every `normal`, `intermediate` and `exp_in_read` row was checked per locus and per signed error:
+
+- **The stratum holds long alleles.** Its copy 2 is the top of the normal band: > 100 bp in 41 of 78 rows. Split
+  by the longer allele (table in benchmark.md), ≤ 100 bp: EH 83/83, GangSTR 73/83, HipSTR 60/83 exact.
+- **No offset.** Every called ≤ 100 bp genotype is exact except GangSTR on 93–105 bp alleles (signed −2 to −10 on
+  the longer allele only) and the FAME1/FAME8 5-mer replacement loci (±1); none is a whole-unit shift of both
+  alleles, as a start/end or phase error would give. HipSTR's `GB` → units conversion matches EH on every call.
+- **GangSTR** sees no enclosing read for alleles ≥ 93 bp (`RC` enclosing count 0 for the long allele; the
+  manifest has 5 reads spanning SCA2's 31-unit allele, with few flank bases), and its genotype grid ends at the
+  longest enclosed allele (SCA4 `GRID=18,27`, truth 31). `--minscore 50`, `--minmatch 3`, and insert sizes trimmed
+  to the 1st–99th percentile (sd 148–167 instead of 157–178) changed no call on SCA2, SCA4, SCA12, FRDA, DRPLA, SCA7,
+  FRA2A, GLS. `--readlength` (151) and the flank depth (~29x) are right. Caller limit.
+- **HipSTR** no-calls are its own sample filters: `FLANK_INDEL_FRAC` (> 15 % of reads with an indel outside the
+  STR) and `FLANK_ASSEMBLY_CYCLIC`. On the 65 period ≤ 9 loci, sweep-0000 BAMs: native 45 PASS / 11 / 5, ReSeq2
+  37 / 16 / 7, real HG002 30x at the same loci (its own, mostly shorter, alleles) 56 / 3 / 1. In native reads
+  (no indel errors) the flank indels are the expansion itself, left-aligned onto the padding base or into the
+  impure tract next to the pack interval (SCA7 15/27: 4 reads with `I15@63912685`, one base before HipSTR's
+  region). Variants on the 131 ≤ 120 bp genotypes per arm (exact / called): current 67/78 (ReSeq2), 70/88
+  (native); regions padded 5 bp 59/75, 66/90; padded + `--max-flank-indel 1` 62/112, 66/121; unpadded +
+  `--max-flank-indel 1` 70/104, 70/111. Lifting the filter adds calls but they are mostly the short allele twice
+  (SCA7 15/27 → 15/15, DMD 20/33 → 20/20), so HipSTR keeps its defaults (`--def-stutter-model`, which a
+  one-locus run needs; `--min-reads 5`) and the pack interval.
+- **One ReSeq2 realism gap.** OPMD_PABPN1 has the same genotype as HG002 (10/10 = reference): 0 of 92 real
+  reads over chr14:23321400-23321580 carry an indel, 5 of 95 ReSeq2 reads do (native 0/65), enough for HipSTR's
+  `FLANK_INDEL_FRAC`. ReSeq2's HG002 profile puts more 1–5 bp indels into this GC-rich flank than the real
+  library. Reproducer: `tools/diverse.py` hg38 OPMD_PABPN1 XX 30x sweep 0, `samtools view -F 0xD04` over that window.
+
+ExpansionHunter's 0.86 on `normal` is the same length effect: every ≤ 100 bp locus row is exact (21/21) and 33/35
+per-segment rows; the misses are alleles of 117–597 bp (JBS_CBL 156 bp −1, OPDM_FAM193B −4, SCA10 −2, SCA37 −2,
+SCA27B 597 bp, SCA8 `ctg` and EP400 at 150 and 117 bp, −1), the 60 bp MUC1 and 20 bp EIF4A3 VNTRs, the
+patched DBQD2_XYLT1 (no catalogue entry) and OPDM_TBC1D7 (198 bp complex tract). The r58 result (1.00 at
+≤ 100 bp) holds.
 
 ## Discrepancies
 
