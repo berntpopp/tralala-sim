@@ -41,7 +41,8 @@ CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogeni
                   "questionable": "uncertain", "mutable_normal": "intermediate",
                   "full_penetrance": "pathogenic", "intermediate_reduced_penetrance": "reduced_penetrance",
                   "intermediate_incomplete_penetrance": "reduced_penetrance", "full_penetrance_pure": "pathogenic",
-                  "intermediate_pure": "intermediate", "premutation": "premutation"}
+                  "intermediate_pure": "intermediate", "premutation": "premutation",
+                  "contraction_pathogenic": "contraction_pathogenic"}
 # Conditional or overlapping categories a band list cannot express; left out and reported.
 CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
 # Loci held back by maintainer decision: no pack until the reason is resolved.
