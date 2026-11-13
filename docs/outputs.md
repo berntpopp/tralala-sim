@@ -8,7 +8,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
-| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, below), and BAM + `.bai` when a library aligns |
+| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, a cas9 off-target molecule or an adaptive-sampling reject, below), and BAM + `.bai` when a library aligns |
 | `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 | `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
@@ -210,6 +210,29 @@ paralogs = true                                 # background reads from the pack
   entry's `chrom`. With `align`, the build's reference must use `align = "genome"`, since region
   mode has no paralog sequence to align to.
 
+## Adaptive sampling (`wgs` libraries)
+
+```toml
+[[library]]
+kind     = "wgs"
+coverage = 30.0
+adapters = ["pbsim3_ont"]
+adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }
+```
+
+ONT adaptive sampling (read-until). A read whose origin `[hap_start, hap_end)` does not overlap
+the locus interval of its haplotype (between the flanks) ± `buffer_bp` is ejected: it keeps only
+its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal, rounded, at
+least 1; stream `adaptive/{lib}/{adapter}/{hap}`, one draw per off-target read), and its origin
+is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
+have `molecule` = `adaptive_reject`; on-target reads, off-target reads no longer than `k` and
+reads without an origin are kept whole. Paralog background reads are always off-target. Needs
+read origins (an adapter with `origin.kind = "haplotype_only"` is an error) and single-end reads
+(paired output is an error). Runs after capture/GC thinning.
+
+- Limits (`ponytail`): no enrichment factor or decay (ejection does not add on-target yield), and
+  the read is cut by bases while its origin is cut by bp, ignoring simulated indels.
+
 ## Molecule artefacts (`amplicon` libraries)
 
 ```toml
@@ -257,6 +280,45 @@ with reads is one extra simulator job right after its parent's.
 - Limits (`ponytail`): one slipped unit per parent and direction, one chimera junction per
   parent, ±1-unit slips only, no per-cycle model; smear, concatemer and off-target products are
   not modelled.
+
+## Cas9-targeted reads (`cas9` libraries)
+
+```toml
+[[library]]
+kind     = "cas9"                 # PacBio PureTarget / No-Amp, ONT nCATS; no PCR
+guides   = ["GATTACAGATTACAGATTAC", "TTTTCCCCGGGGAAAATTCC"]  # 20-nt protospacers, 5'->3', either strand
+mode     = "both_ends"            # both_ends | one_end
+reads    = 2000
+adapters = ["pbsim3_hifi"]
+# one_end only: molecule length from the cut, bp
+# length = { mean = 15000, sd = 5000 }
+off_target_fraction = 0.05        # optional, default 0
+```
+
+Each guide is a 20-nt protospacer given 5'->3' on either strand; on that strand `NGG` must follow
+it. Each guide must match exactly once, PAM included, on every haplotype of every locus of the
+run (case-insensitive, like amplicon primers), or the run stops naming the guide and haplotype.
+Cas9 cuts 3 bp before the PAM (between protospacer positions 17 and 18).
+
+- **`both_ends`** (PureTarget, No-Amp): one molecule per haplotype, the haplotype between the two
+  cuts.
+- **`one_end`** (nCATS): Cas9 stays bound on the PAM-distal side, so a molecule starts at a cut and
+  runs through the PAM. The left guide's PAM must face right and the right guide's face left
+  (into the target), else error. Each read picks a cut at random and a length from
+  `length` (normal, at least 1, rounded up to 100 bp), clipped at the haplotype end.
+- **Off-target.** `off_target_fraction` of each haplotype's reads (largest remainder) come from
+  random fragments of the haplotype window with the on-target length (cut to cut, or `length`),
+  starts rounded down to 100 bp. Their manifest `molecule` is `off_target`; on-target reads have `.`.
+
+Reads are split over all haplotypes by fraction (largest remainder, ties to the lower index). All
+draws come from the stream `cas9/{lib}/{hap}`; each distinct molecule is one simulator job seeded
+from `reads/{lib}/{adapter}/{hap}/{on|off}{start}-{end}`, so output is the same for any
+`--threads`. Molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype
+positions, there are no PCR artefacts, and the truth files and catalogues do not change.
+
+- Limits (`ponytail`): one guide pair for all loci of a run; lengths and off-target starts on a
+  100 bp grid (one job per distinct molecule); off-target fragments come from the haplotype
+  window, not the genome.
 
 ## Methylation and somatic distributions
 

@@ -24,6 +24,9 @@ pub enum Error {
     /// An amplicon assay cannot be applied to a haplotype.
     #[error("amplicon {assay}: {reason}")]
     Amplicon { assay: String, reason: String },
+    /// A Cas9 guide cannot be applied to a haplotype.
+    #[error("cas9 guide {guide}: {reason}")]
+    Cas9 { guide: String, reason: String },
     /// A read simulator failed or produced untraceable output.
     #[error("simulator {id}: {reason}")]
     Simulator { id: String, reason: String },
