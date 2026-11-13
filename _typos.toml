@@ -28,3 +28,4 @@ repid = "repid" # ExpansionHunter VCF INFO key REPID
 ba = "ba" # BAMs (plural of BAM)
 tre = "tre" # straglr module tre.py
 hom = "hom" # homozygous (test locus name HOM in tools/test_bench.py)
+anc = "anc" # ExpansionHunter Denovo locus.tsv column num_anc_irrs
