@@ -350,3 +350,22 @@ fn somatic_clamps_and_validates() {
         assert!(resolve(&pack, &xx(), &[bad], 5).is_err());
     }
 }
+
+#[test]
+fn explicit_lengths_skip_classes_that_fix_the_segment() {
+    // The CGG pack's hprc_* classes fix every block length: drawn freely, never under an explicit length.
+    let pack = load(include_str!("../../../../packs/FXS_FMR1/pack.json"));
+    let classes = |s: HaplotypeSpec| -> BTreeSet<String> {
+        (0..40)
+            .map(|seed| {
+                resolve(&pack, &xx(), std::slice::from_ref(&s), seed).expect("resolve")[0]
+                    .class
+                    .clone()
+            })
+            .collect()
+    };
+    assert!(classes(spec(1)).iter().any(|c| c.starts_with("hprc_")));
+    let mut s = spec(1);
+    s.lengths.insert("body".into(), 200);
+    assert_eq!(classes(s).into_iter().collect::<Vec<_>>(), ["default"]);
+}

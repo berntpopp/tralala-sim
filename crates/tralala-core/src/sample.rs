@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use crate::Error;
 use crate::config::{HaplotypeSpec, Sample, Somatic};
 use crate::grammar::{ChainSampler, sample_length};
-use crate::pack::{ChromClass, Pack, Segment};
+use crate::pack::{ChromClass, LengthModel, Pack, Segment};
 use crate::rng::Stream;
 
 /// One unit of a sampled repeat segment (or the single "unit" of a fixed/choice segment).
@@ -220,7 +220,22 @@ fn pick_class<'a>(
         None => {
             let rest = 1.0 - pack.allele_classes.iter().map(|c| c.weight).sum::<f64>();
             let mut w = vec![rest.max(0.0)];
-            w.extend(pack.allele_classes.iter().map(|c| c.weight));
+            // A class that fixes a segment the spec sets explicitly (a population structure class)
+            // would silently ignore that length or chain: draw only among classes that leave it free.
+            w.extend(pack.allele_classes.iter().map(|c| {
+                let fixes = |id: &String| {
+                    c.segments.iter().any(|r| {
+                        r.id() == id
+                            && !matches!(r, Segment::Repeat { length, .. }
+                                if !matches!(length, LengthModel::Fixed { .. }))
+                    })
+                };
+                if spec.lengths.keys().chain(spec.chain.keys()).any(fixes) {
+                    0.0
+                } else {
+                    c.weight
+                }
+            }));
             match rng().categorical(&w) {
                 Some(0) => "default".to_owned(),
                 Some(i) => pack.allele_classes[i - 1].id.clone(),
