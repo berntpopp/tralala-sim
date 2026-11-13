@@ -567,6 +567,82 @@
         }
       ],
       "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
+    },
+    {
+      "path": "length_model.kind",
+      "action": "add",
+      "value": "categorical",
+      "provenance": [
+        {
+          "source": "HPRC release 2",
+          "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+          "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv",
+          "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+          "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+          "file": ".planning/research/07-decisions/hprc/SCA27B_FGF14.json",
+          "method": ".planning/research/07-decisions/hprc/README.md",
+          "note": "length_units_hist of the 398 fully decoded haplotypes in the normal band 6-199; the 64 interrupted or untileable arrays (statuses unknown_units, untileable) are not counted",
+          "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+          "retrieved": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "path": "length_model.weights",
+      "action": "add",
+      "value": {
+        "8": 0.20603,
+        "9": 0.241206,
+        "10": 0.01005,
+        "11": 0.045226,
+        "12": 0.007538,
+        "13": 0.002513,
+        "14": 0.030151,
+        "15": 0.030151,
+        "16": 0.085427,
+        "17": 0.057789,
+        "18": 0.050251,
+        "19": 0.027638,
+        "20": 0.017588,
+        "21": 0.020101,
+        "22": 0.032663,
+        "23": 0.017588,
+        "24": 0.022613,
+        "25": 0.020101,
+        "26": 0.01005,
+        "27": 0.017588,
+        "28": 0.007538,
+        "59": 0.002513,
+        "79": 0.002513,
+        "91": 0.002513,
+        "98": 0.002513,
+        "100": 0.002513,
+        "106": 0.002513,
+        "112": 0.002513,
+        "120": 0.002513,
+        "131": 0.002513,
+        "141": 0.002513,
+        "144": 0.002513,
+        "166": 0.002513,
+        "170": 0.002513,
+        "172": 0.002513,
+        "188": 0.002513,
+        "193": 0.002513
+      },
+      "provenance": [
+        {
+          "source": "HPRC release 2",
+          "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+          "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv",
+          "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+          "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+          "file": ".planning/research/07-decisions/hprc/SCA27B_FGF14.json",
+          "method": ".planning/research/07-decisions/hprc/README.md",
+          "note": "length_units_hist of the 398 fully decoded haplotypes in the normal band 6-199; the 64 interrupted or untileable arrays (statuses unknown_units, untileable) are not counted",
+          "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+          "retrieved": "2026-11-13"
+        }
+      ]
     }
   ],
   "conflicts": [

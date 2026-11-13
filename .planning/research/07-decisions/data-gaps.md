@@ -170,7 +170,8 @@ HTT HD1/HD3 and Hu4/Hu5 (rejected above); SCA6 (no exact hg38 match).
 2. ~~Add a small builder path for `assays.amplicon` from overlays, and ingest the primer pairs (#12).~~ Done for 15 loci
    (see "#12 PCR primers").
 3. Decide Q5 (ClinVar field) and ingest `disease.clinvar` (#9).
-4. Builder support for segment-targeted pmfs (7 loci, including HTT and ATXN3), and AGG-class weights for FMR1.
+4. Builder support for segment-targeted pmfs (7 loci, including HTT and ATXN3). FMR1 AGG-class weights: done
+   2026-11-13 from HPRC release 2 structures (`07-decisions/hprc/README.md`, "Applied").
 5. Fetch the #56 full texts (Q6), then rebuild the held-back loci.
 6. Later: replace short-read gnomAD with long-read population catalogues for loci above 150 bp (FGF14, DAB1, TCF4, CBL ...).
 

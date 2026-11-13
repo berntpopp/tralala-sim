@@ -148,7 +148,7 @@ def smoke(tralala, work, pack_path, build, fa):
     ref_chain = chain_of(ra["structure"])
     copy1 = ("chain = { body = [" + ", ".join(f'"{u}"' for u in ref_chain) + "] }") if pure else \
         f"lengths = {{ body = {ra['copies']} }}"
-    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1)
+    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1 + default_class(pack))
     if err:
         return err
     seqs, truth = out
@@ -174,7 +174,7 @@ def smoke_segments(tralala, work, pack_path, pack, build, fa):
     if err:
         return err
     copy1 = "chain = { " + ", ".join(f'{k} = [' + ", ".join(f'"{u}"' for u in v) + "]" for k, v in chains.items()) + " }"
-    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1)
+    out, err = run(tralala, work / pack["id"] / build, build, fa, pack_path, copy1 + default_class(pack))
     if err:
         return err
     seqs, truth = out
@@ -254,6 +254,11 @@ def class_layout(pack, cls, t):
                 ts["chain"][-1] not in ch.get("end_states", states):
             return f"segment {s['id']}: units {sorted(set(ts['chain']))} do not follow its chain"
     return None
+
+
+def default_class(pack):
+    """Weighted allele classes would otherwise replace the base segments the explicit copy-1 chain is for."""
+    return '\n  class = "default"' if pack.get("allele_classes") else ""
 
 
 def run(tralala, d, build, fa, pack_path, copy1):

@@ -6198,6 +6198,35 @@
    },
    "value": 5
   },
+  "class_priors": {
+   "provenance": [
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+    }
+   ],
+   "value": {
+    "HPRC_r2_pooled": {
+     "hprc_10A10A9": 0.031792,
+     "hprc_10A9": 0.026012,
+     "hprc_10A9A10": 0.034682,
+     "hprc_10A9A9": 0.254335,
+     "hprc_19A9": 0.017341,
+     "hprc_9A19": 0.020231,
+     "hprc_9A9A10": 0.014451,
+     "hprc_9A9A6A9": 0.020231,
+     "hprc_9A9A9": 0.306358
+    }
+   }
+  },
   "count_convention": {
    "provenance": [
     {
@@ -6252,6 +6281,23 @@
     "url": "https://strchive.org/loci/FXS_FMR1"
    },
    "value": 45
+  },
+  "kind": {
+   "provenance": [
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "length_units_hist of the 342 fully decoded haplotypes in the normal band 5-44; 4 outside it dropped (expanded alleles stay in their allele classes)",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+    }
+   ],
+   "value": "categorical"
   },
   "pathogenic_max": {
    "confirmed_by": [
@@ -6394,6 +6440,45 @@
      "default": 0.5,
      "default_inferred": true
     }
+   }
+  },
+  "weights": {
+   "provenance": [
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "length_units_hist of the 342 fully decoded haplotypes in the normal band 5-44; 4 outside it dropped (expanded alleles stay in their allele classes)",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+    }
+   ],
+   "value": {
+    "16": 0.002924,
+    "20": 0.02924,
+    "22": 0.020468,
+    "23": 0.026316,
+    "24": 0.023392,
+    "25": 0.01462,
+    "26": 0.002924,
+    "27": 0.002924,
+    "28": 0.008772,
+    "29": 0.356725,
+    "30": 0.298246,
+    "31": 0.081871,
+    "32": 0.035088,
+    "33": 0.011696,
+    "34": 0.005848,
+    "35": 0.01462,
+    "36": 0.038012,
+    "37": 0.011696,
+    "39": 0.008772,
+    "40": 0.002924,
+    "41": 0.002924
    }
   }
  },
@@ -7269,9 +7354,353 @@
     {
      "note": "issue #54: AGG position rule as consecutive segments in reference orientation, CGG 9-10 (uniform, GeneReviews 'nine to ten') then AGG, the last CGG block takes the remaining length; replaces the placeholder 9/10 and 9/12 split weights (invented, issue #11); three_AGG built by the same rule; the 9A12A9 middle block (12) is outside the rule and not modelled; no significance: the length bands classify (AGG count changes stability, not the band)",
      "source": "tralala curation"
+    },
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/FXS_FMR1.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "hprc_* classes: the 9 commonest structures of the 346 decoded X haplotypes (251 alleles, 72.5%); weight = count / 346; the default allele (first-order chain, length pmf) takes the rest",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
     }
    ],
    "value": {
+    "hprc_10A10A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_10A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_10A9A10": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_10A9A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_19A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 19
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_9A19": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 19
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_9A9A10": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 10
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_9A9A6A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 6
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
+    "hprc_9A9A9": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "AGG"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 9
+       },
+       "unit": "CGG"
+      }
+     ]
+    },
     "one_AGG": {
      "orientation": "reference",
      "segments": [

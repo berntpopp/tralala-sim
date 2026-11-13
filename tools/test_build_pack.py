@@ -299,6 +299,28 @@ class Builder(Genome):
             with self.assertRaisesRegex(bp.BuildError, msg):
                 self.build(e)
 
+    def test_population_chain_and_structure(self):
+        d = copy.deepcopy(DRAFT)
+        hp = {"source": "HPRC release 2"}
+        ch = {"start": {"CTG": 1.0}, "transitions": {"CTG": {"CTG": 1.0}}, "end_states": ["CTG"]}
+        d["motifs"]["population_chain"] = {"value": ch, "provenance": [hp]}
+        d["motifs"]["population_structure"] = {"value": {"structure": "(CTG)10", "haplotypes": 3, "of": 4},
+                                               "provenance": [hp]}
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["segments"][0]["chain"], ch)
+        self.assertEqual(pack["provenance"]["/segments/0/chain"], [hp])
+        self.assertIn(hp, pack["provenance"]["/builds/hg38/reference_allele"])
+        self.assertEqual(pack["builds"]["hg38"]["reference_allele"]["note"],
+                         "commonest population structure (CTG)10 (3 of 4 haplotypes)")
+        for field, v, msg in (("population_chain", dict(ch, start={"ATG": 1.0}), "in no reference allele"),
+                              ("population_chain", dict(ch, transitions={"CTG": {"CTG": 0.5}}), "sum to 1"),
+                              ("population_chain", dict(ch, segment="polyA"), "segment one of"),
+                              ("population_structure", {"structure": "(CTG)10", "haplotypes": 5, "of": 4}, "haplotypes")):
+            e = copy.deepcopy(d)
+            e["motifs"][field] = {"value": v, "provenance": [hp]}
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                self.build(e)
+
     def test_amplicon_assay(self):  # forward plus-strand left of the body, reverse written minus-strand right of it
         d, src = copy.deepcopy(DRAFT), [{"source": "PubMed", "id": "PMID:1"}]
         amp = {"name": "toy", "forward_primer": "ACGTAG", "reverse_primer": "ATTGTG"}

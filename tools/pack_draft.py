@@ -120,6 +120,44 @@ def population_length(d, P, seg_ids):
     return target, {"kind": "empirical", "pmf": pmf}
 
 
+def population_chain(d, P, seg_ids, units):
+    """Overlay motifs.population_chain {segment (default 'body'), start, transitions, end_states}: a chain
+    fitted from population structures that replaces the reference-fitted chain of that repeat segment ->
+    (segment id, chain), provenance at /segments/<i>/chain; None without the field. Every state must be a
+    unit of the reference parses (`units`), and each row a positive distribution summing to 1."""
+    if "population_chain" not in d["motifs"]:
+        return None
+    v, p = value(d, "motifs.population_chain")
+    target = v.get("segment", "body")
+    if not set(v) <= {"segment", "start", "transitions", "end_states"} or target not in seg_ids:
+        raise BuildError(f"motifs.population_chain: keys segment/start/transitions/end_states, segment one of {seg_ids}")
+    chain = {"start": v["start"], "transitions": v["transitions"], "end_states": sorted(v["end_states"])}
+    rows = [chain["start"], *chain["transitions"].values()]
+    states = {s for r in rows for s in r} | set(chain["transitions"]) | set(chain["end_states"])
+    if not states <= set(units):
+        raise BuildError(f"motifs.population_chain: units {sorted(states - set(units))} are in no reference allele")
+    if not chain["end_states"] or any(not r or any(not w > 0 for w in r.values()) or abs(sum(r.values()) - 1) > 1e-9
+                                      for r in rows):
+        raise BuildError("motifs.population_chain: start and each transition row must be positive and sum to 1")
+    P[f"/segments/{seg_ids.index(target)}/chain"] = p
+    return target, chain
+
+
+def population_structure(d, P, builds, units):
+    """Overlay motifs.population_structure {structure, haplotypes, of}: the commonest population structure,
+    noted next to every build's reference allele. None without the field."""
+    if "population_structure" not in d["motifs"]:
+        return None
+    v, p = value(d, "motifs.population_structure")
+    toks = re.findall(r"[ACGT]+", v.get("structure", ""))
+    if set(v) != {"structure", "haplotypes", "of"} or not toks or not set(toks) <= set(units) \
+            or not 0 < v["haplotypes"] <= v["of"]:
+        raise BuildError(f"motifs.population_structure {v!r}: structure in pack units, 0 < haplotypes <= of")
+    for b in builds:
+        P[f"/builds/{b}/reference_allele"] = P.get(f"/builds/{b}/reference_allele", []) + p
+    return f"commonest population structure {v['structure']} ({v['haplotypes']} of {v['of']} haplotypes)"
+
+
 def attribution(oid, P):
     """The STRchive line, plus the `attribution` of every provenance entry that carries one (e.g. gnomAD)."""
     extra = sorted({q["attribution"] for ps in P.values() for q in ps if "attribution" in q})

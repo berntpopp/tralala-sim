@@ -4394,6 +4394,61 @@
     "CTG"
    ]
   },
+  "population_chain": {
+   "provenance": [
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/SCA2_ATXN2.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "tralala fit-transitions maximum-likelihood fit (segment body: 461 alleles, 15-30 units, 2 states, log-likelihood -2656.338631)",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+    }
+   ],
+   "value": {
+    "end_states": [
+     "CTG"
+    ],
+    "segment": "body",
+    "start": {
+     "CTG": 1.0
+    },
+    "transitions": {
+     "CTG": {
+      "CTG": 0.9129854233893402,
+      "TTG": 0.08701457661065984
+     },
+     "TTG": {
+      "CTG": 1.0
+     }
+    }
+   }
+  },
+  "population_structure": {
+   "provenance": [
+    {
+     "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+     "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+     "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+     "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+     "file": ".planning/research/07-decisions/hprc/SCA2_ATXN2.json",
+     "method": ".planning/research/07-decisions/hprc/README.md",
+     "note": "structures: commonest of 462 haplotypes (461 decoded)",
+     "retrieved": "2026-11-13",
+     "source": "HPRC release 2",
+     "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
+    }
+   ],
+   "value": {
+    "haplotypes": 276,
+    "of": 462,
+    "structure": "(CTG)8 TTG (CTG)4 TTG (CTG)8"
+   }
+  },
   "ref_copies": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

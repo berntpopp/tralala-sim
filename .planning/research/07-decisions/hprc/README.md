@@ -146,6 +146,32 @@ Not covered: CEL/MODY8, PLIN4/MRUPAV and TYMS/CPUM have no pack in `packs/`. HTT
 were not run, but adding a pack path to `hprc_r2.sbatch` covers them. Ancestry stratification was
 not done.
 
+## Applied (2026-11-13, maintainer-approved)
+
+Through overlays, `pack_merge.py` and `make packs` (cluster); provenance cites this README, the per-locus
+JSON and the release 2 indexes at commit `2a7e3a5b1ca1`. New builder overlay fields:
+`motifs.population_chain` (replaces a repeat segment's reference-fitted chain) and
+`motifs.population_structure` (a note next to every build's reference allele).
+
+| Pack | Change |
+|---|---|
+| SCA1_ATXN1 | chain = HPRC fit (CTG→ATG 0.0650) |
+| SCA2_ATXN2 | chain = HPRC fit (CTG→TTG 0.0870); reference alleles note `(CTG)8 TTG (CTG)4 TTG (CTG)8` (276 of 462) |
+| FXS_FMR1 | body pmf from the 342 X haplotypes in the normal band 5-44 (4 longer dropped); 9 weighted classes `hprc_*` = the commonest structures (251 of 346 alleles, 72.5 %), weight = count / 346; the default allele (reference-fitted first-order chain + pmf) takes 27.5 % |
+| SCA27B_FGF14 | body pmf from the 398 pure-GAA haplotypes (all inside 6-199) |
+| EPM1_CSTB | body pmf {2: 212/460, 3: 248/460} (the 5- and 47-unit haplotypes dropped) |
+| CJD_PRNP | chain R2→{R2 0.5, R3 0.5}, end R3; body pmf {2: 4/421, 3: 417/421} |
+
+FMR1 check (500 simulated alleles, seeds 1-250, hg38): AGG count per allele 0 / 1 / 2 / 3 / 4+ =
+0.044 / 0.132 / 0.748 / 0.056 / 0.020, against HPRC 0.032 / 0.214 / 0.720 / 0.032 / 0.003. The default
+allele's first-order chain under-produces one-AGG alleles and over-produces 3+.
+
+Not modelled: the PRNP 24-bp R3/R4 deletion (41 haplotypes); it is unverified, pending a literature
+check. Not applied: the MUC1 refit (#2). Side effect: the opt-in FMR1 classes `zero_AGG`..`three_AGG`
+take their remaining-length block from the new base pmf (16-41 instead of 5-44).
+A config that gives FMR1 explicit `lengths` or `chain` should also give `class = "default"` (or the
+class it means), since the weighted classes are drawn otherwise.
+
 ## Reproduce (cluster)
 
 ```sh

@@ -40,7 +40,8 @@
   ]
  },
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus SCA27B_FGF14 at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus SCA27B_FGF14 at commit 84a798a3; re-structured by tralala",
+  "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)"
  ],
  "builds": {
   "hg19": {
@@ -742,54 +743,28 @@
   ],
   "/segments/0/length": [
    {
-    "id": "NBK599589:0001",
-    "note": "Normal 6-249 GAA; likely pathogenic (reduced penetrance) 250-300; pathogenic >300 [Pellerin 2023a, Rafehi 2023, M\u00e9reaux 2024]; maintainer rule: GeneReviews bands (as SCA2/SCA10)",
-    "source": "GeneReviews",
-    "tool": "genereviews_get_passages_batch"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/SCA27B_FGF14.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 398 fully decoded haplotypes in the normal band 6-199; the 64 interrupted or untileable arrays (statuses unknown_units, untileable) are not counted",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    },
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
-    "source": "tralala curation"
-   },
-   {
-    "id": "PMC12128761",
-    "note": "Spinocerebellar ataxia 27B FGF14 GAA 6\u2013249 >300 Intron AD Late-onset ataxia, may have episodic onset, downbeat nystagmus, vertigo, neuropathy",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12128761/fullTextXML"
-   },
-   {
-    "id": "PMC12450228",
-    "note": "We found a significant enrichment of (GAA\u2022TTC)\u2265200 alleles in the ataxia cohort compared to controls (53.0%, 71/134, vs 3.6%, 30/822, p < 0.0001), including for (GAA\u2022TTC)200\u2013249 alleles (8.2% vs 2.6%, p = 0.0026).",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12450228/fullTextXML"
-   },
-   {
-    "id": "PMC12404725",
-    "note": "Repeat expansions of \u2265250 GAA\u2022TTC repeats (GAA\u2265250) are considered pathogenic, albeit with incomplete penetrance for expansions of 250\u2013299 repeat units.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12404725/fullTextXML"
-   },
-   {
-    "id": "PMC11372089",
-    "note": "Repeat expansions in FGF14 cause autosomal dominant late-onset cerebellar ataxia (SCA27B) with estimated pathogenic thresholds of 250 (incomplete penetrance) and 300 AAG repeats (full penetrance),",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372089/fullTextXML"
-   },
-   {
-    "id": "PMID:38271551",
-    "note": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "NBK599589:0001",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "attribution": "Human Pangenome Reference Consortium (HPRC) release 2 assemblies, open access; aggregate repeat structure counts derived by tralala (.planning/research/07-decisions/hprc/README.md)",
+    "chains_url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/annotation/chains/chains_to_grch38_mc_hprc_r2_v1.0.index.csv",
+    "commit": "2a7e3a5b1ca10454762699176b1a0a1027ccbf21",
+    "dataset": "assemblies_release2_v1.0 + chains_to_grch38_mc_hprc_r2_v1.0",
+    "file": ".planning/research/07-decisions/hprc/SCA27B_FGF14.json",
+    "method": ".planning/research/07-decisions/hprc/README.md",
+    "note": "length_units_hist of the 398 fully decoded haplotypes in the normal band 6-199; the 64 interrupted or untileable arrays (statuses unknown_units, untileable) are not counted",
+    "retrieved": "2026-11-13",
+    "source": "HPRC release 2",
+    "url": "https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv"
    }
   ],
   "/unit_orientation": [
@@ -861,9 +836,46 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 199,
-    "min": 6
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.01005,
+     "100": 0.002513,
+     "106": 0.002513,
+     "11": 0.045226,
+     "112": 0.002513,
+     "12": 0.007538,
+     "120": 0.002513,
+     "13": 0.002513,
+     "131": 0.002513,
+     "14": 0.030151,
+     "141": 0.002513,
+     "144": 0.002513,
+     "15": 0.030151,
+     "16": 0.085427,
+     "166": 0.002513,
+     "17": 0.057789,
+     "170": 0.002513,
+     "172": 0.002513,
+     "18": 0.050251,
+     "188": 0.002513,
+     "19": 0.027638,
+     "193": 0.002513,
+     "20": 0.017588,
+     "21": 0.020101,
+     "22": 0.032663,
+     "23": 0.017588,
+     "24": 0.022613,
+     "25": 0.020101,
+     "26": 0.01005,
+     "27": 0.017588,
+     "28": 0.007538,
+     "59": 0.002513,
+     "79": 0.002513,
+     "8": 0.20603,
+     "9": 0.241206,
+     "91": 0.002513,
+     "98": 0.002513
+    }
    }
   }
  ],
