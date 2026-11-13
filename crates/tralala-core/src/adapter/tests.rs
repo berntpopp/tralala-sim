@@ -293,6 +293,39 @@ fn native_reads_match_origins() {
 }
 
 #[test]
+fn native_fragments_do_not_pile_up_at_the_template_end() {
+    fn origins(sim: &NativeBasic, sequence: &[u8]) -> Vec<(u64, u64, char)> {
+        let job = HaploidJob {
+            record: "hap1",
+            sequence,
+            quantity: Quantity::Reads(5000),
+            seed: 7,
+            threads: 1,
+        };
+        let out = sim.simulate(&job).unwrap();
+        out.origins.into_iter().map(Option::unwrap).collect()
+    }
+    let seq = vec![b'A'; 2000];
+    // Uniform starts put ~5000/1881 fragments at the end; the old clamped draw put ~300 there.
+    let at_end = origins(&native(Some(120), 0.0), &seq)
+        .iter()
+        .filter(|o| o.1 == 2000)
+        .count();
+    assert!(at_end < 20, "{at_end} fragments end at the template end");
+    assert!(
+        origins(&native(None, 0.0), &seq)
+            .iter()
+            .all(|&(s, e, _)| e - s == 50)
+    );
+    // A molecule shorter than read_len (amplicon) is read whole from its start.
+    assert!(
+        origins(&native(None, 0.0), &seq[..30])
+            .iter()
+            .all(|&(s, e, _)| (s, e) == (0, 30))
+    );
+}
+
+#[test]
 fn seed_bounds_accept_decimal_strings() {
     let with = |max: &str| FAKE.replace("max = 9", &format!("max = {max}"));
     assert!(FAKE.contains("max = 9"), "FAKE layout changed");
