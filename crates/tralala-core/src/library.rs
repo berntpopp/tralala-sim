@@ -129,6 +129,22 @@ pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
     counts
 }
 
+/// Named GC curves (`gc = "pcr"` / `"pcr_free"`), clamped at the ends like any `gc` curve.
+///
+/// `ExpansionHunter` (Dolzhenko et al. 2017, Genome Res 27:1895): a 100 % GC CGG repeat was
+/// assessable in only 1 of 12 PCR-amplified WGS samples while a 67 % GC CAG repeat was
+/// unaffected, and PCR-free samples covered the CGG repeat. So `pcr` keeps weight 1 up to GC 0.7 and drops steeply to 0.1 at 0.9
+/// and 0.05 at 1.0; `pcr_free` falls mildly to 0.5 at GC 1.0 (a guess: covered, not quantified).
+#[must_use]
+pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
+    // ponytail: provisional, fit on twin data (#59); upgrade: fitted presets
+    match name {
+        "pcr" => Some(&[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]),
+        "pcr_free" => Some(&[[0.7, 1.0], [1.0, 0.5]]),
+        _ => None,
+    }
+}
+
 /// Capture + GC read thinning of a WGS library. Weights are relative to a nominal 1.0: the
 /// adapter simulates `coverage × max_weight()` and each template is kept with probability
 /// `weight / max_weight()`, so a part of weight 1 keeps the library coverage.

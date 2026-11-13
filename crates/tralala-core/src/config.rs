@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use serde::de::{DeserializeOwned, Deserializer, Error as _};
 use serde::{Deserialize, Serialize};
 
 use crate::artefact::{Artefacts, Stutter};
@@ -171,9 +172,22 @@ pub enum Library {
         /// unlisted parts weigh 1. Reads are thinned by it (`library::Thinning`).
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         capture: BTreeMap<String, f64>,
-        /// GC curve `[[gc_fraction, weight], ...]`, piecewise linear, clamped at the ends.
-        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        /// GC curve `[[gc_fraction, weight], ...]`, piecewise linear, clamped at the ends, or a
+        /// preset name (`library::gc_preset`).
+        #[serde(
+            default,
+            skip_serializing_if = "Vec::is_empty",
+            deserialize_with = "gc_form"
+        )]
         gc: Vec<[f64; 2]>,
+        /// Stutter variants of each haplotype (`artefact::Stutter` or a preset name); library
+        /// stage only, never in the truth.
+        #[serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "stutter_form"
+        )]
+        stutter: Option<Stutter>,
         /// Also simulate background reads from the packs' `paralogs[]` of the sample build.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         paralogs: bool,
@@ -189,8 +203,13 @@ pub enum Library {
         adapters: Vec<String>,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
-        /// PCR stutter products (`artefact::Stutter`); library stage only, never in the truth.
-        #[serde(default, skip_serializing_if = "Option::is_none")]
+        /// PCR stutter products (`artefact::Stutter` or a preset name); library stage only,
+        /// never in the truth.
+        #[serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "stutter_form"
+        )]
         stutter: Option<Stutter>,
         /// Fraction of each parent's reads on a chimera with a template of the same locus.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -212,6 +231,31 @@ pub enum Library {
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
     },
+}
+
+/// A preset name (`"pcr"`, `"pcr_free"`) resolved by `named`, or the explicit form. The resolved
+/// values are what serialize, so the fingerprint records the numbers.
+fn preset<'de, D, T>(d: D, key: &str, named: impl Fn(&str) -> Option<T>) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: DeserializeOwned,
+{
+    match serde_json::Value::deserialize(d)? {
+        serde_json::Value::String(s) => named(&s).ok_or_else(|| {
+            D::Error::custom(format!(
+                "unknown {key} preset {s:?}; expected \"pcr_free\" or \"pcr\""
+            ))
+        }),
+        v => serde_json::from_value(v).map_err(D::Error::custom),
+    }
+}
+
+fn stutter_form<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Stutter>, D::Error> {
+    preset(d, "stutter", Stutter::preset).map(Some)
+}
+
+fn gc_form<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<[f64; 2]>, D::Error> {
+    preset(d, "gc", |n| crate::library::gc_preset(n).map(<[_]>::to_vec))
 }
 
 #[expect(
@@ -287,10 +331,17 @@ impl Library {
         }
     }
 
-    /// Molecule artefacts, when an amplicon library sets `stutter` or `chimera_rate`.
+    /// Molecule artefacts, when an amplicon library sets `stutter` or `chimera_rate`, or a WGS
+    /// library sets `stutter`.
     #[must_use]
     pub fn artefacts(&self) -> Option<Artefacts> {
         match self {
+            Self::Wgs {
+                stutter: Some(s), ..
+            } => Some(Artefacts {
+                stutter: Some(*s),
+                chimera_rate: 0.0,
+            }),
             Self::Amplicon {
                 stutter,
                 chimera_rate,

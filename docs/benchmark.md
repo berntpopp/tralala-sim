@@ -409,5 +409,6 @@ only), changed nothing for EH, which does not phase. Outputs: `tralala-bench/r58
   (alleles > 100 bp), ±10 % got worse in 11 GC-only loci and better in 1 (20 unchanged), vs 12 worse
   and 9 better for the other motifs. That is the learned GC coverage bias, the effect EH's authors saw
   for FMR1 in real PCR WGS. Use ReSeq2 (`--reads short-reseq`) for short-read benchmarks.
-- Not modelled yet: genome-wide background reads (#60) and PCR/PCR-free stutter presets (#61); the
+- Not modelled yet: genome-wide background reads (#60); PCR/PCR-free stutter and GC presets (#61)
+  exist but are provisional and were not used here; the
   sim-vs-real twin comparison (#59) will say how much of the real gap remains.

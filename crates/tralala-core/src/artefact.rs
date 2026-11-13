@@ -34,7 +34,30 @@ const fn expand_default() -> f64 {
     0.1
 }
 
-/// The artefacts of one amplicon library.
+impl Stutter {
+    /// Named presets (`stutter = "pcr"` / `"pcr_free"`).
+    ///
+    /// `pcr`: `HipSTR` (Willems et al. 2017, Nat Methods 14:590) learns per-locus stutter in PCR
+    /// WGS with in-frame stutter probabilities of a few percent; 0.004 per unit gives ~4 % at 10
+    /// units and ~8 % at 20. `pcr_free`: PCR-free libraries have up to 9x fewer STR errors
+    /// (Fungtammasan et al. 2015, Genome Res 25:736), so 0.0005 (8x fewer, conservative).
+    /// Both keep the contraction-biased default `expand_fraction` (`HipSTR`: −1 stutter dominates).
+    #[must_use]
+    pub fn preset(name: &str) -> Option<Self> {
+        // ponytail: provisional, fit on twin data (#59); upgrade: fitted presets
+        let per_unit = match name {
+            "pcr" => 0.004,
+            "pcr_free" => 0.0005,
+            _ => return None,
+        };
+        Some(Self {
+            per_unit,
+            expand_fraction: expand_default(),
+        })
+    }
+}
+
+/// The artefacts of one library (`wgs` libraries carry stutter only).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Artefacts {
     pub stutter: Option<Stutter>,

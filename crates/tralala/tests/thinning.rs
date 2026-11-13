@@ -1,4 +1,5 @@
-//! Capture/GC read thinning and paralog background reads (issue #34) on the toy run.
+//! Capture/GC read thinning and paralog background reads (issue #34), WGS stutter and the
+//! `pcr`/`pcr_free` presets (issue #61) on the toy run.
 
 #![allow(
     clippy::expect_used,
@@ -6,7 +7,7 @@
     reason = "integration test: a failed expect is the assertion"
 )]
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -185,6 +186,98 @@ fn paralog_reads_are_background_on_the_reference() {
     let prov: Value =
         serde_json::from_str(&fs::read_to_string(plain.join("provenance.json")).unwrap()).unwrap();
     assert!(prov["inputs"].get("paralog/TOY_STR.paralog1").is_none());
+}
+
+/// Reads of `rs` per (parent hap, molecule kind: `.`, `-1` or `+1`).
+fn per_molecule(rs: &[Vec<String>]) -> BTreeMap<(String, String), usize> {
+    let mut m = BTreeMap::new();
+    for r in rs {
+        let kind = r[10].split(':').nth(1).unwrap_or(".").to_owned();
+        *m.entry((r[1].clone(), kind)).or_default() += 1;
+    }
+    m
+}
+
+#[test]
+fn wgs_stutter_splits_coverage_and_keeps_truth() {
+    let lib = "stutter = { per_unit = 0.02 }\n";
+    let (plain, st, st4) = (ok("st0", "", 1), ok("st1", lib, 1), ok("st4", lib, 4));
+    for f in ["haplotypes.fa", "truth.json"] {
+        assert_eq!(
+            fs::read(plain.join(f)).unwrap(),
+            fs::read(st.join(f)).unwrap()
+        );
+    }
+    for f in ["R1.fastq", "R2.fastq", "manifest.tsv"] {
+        let f = format!("reads/L0.native_basic.{f}");
+        assert_eq!(
+            fs::read(st.join(&f)).unwrap(),
+            fs::read(st4.join(&f)).unwrap()
+        );
+    }
+    let rs = rows(&st);
+    for r in rs.iter().filter(|r| r[10] != ".") {
+        let record = r[0].split(':').nth(2).unwrap();
+        assert!(!r[10].contains(":spacer:"), "a fixed spacer cannot slip");
+        let kind = if r[10].starts_with("stutter:-1:") {
+            "stutter_minus"
+        } else {
+            assert!(r[10].starts_with("stutter:+1:"), "{}", r[10]);
+            "stutter_plus"
+        };
+        assert_eq!(record, format!("{}.{kind}", r[1]));
+    }
+    let m = per_molecule(&rs);
+    let haps: BTreeSet<&String> = m.keys().map(|k| &k.0).collect();
+    assert_eq!(haps.len(), 2, "{m:?}");
+    // 8 + 6 and 18 + 6 units (aag + ttcc) at 2 % per unit: 1 - 0.98^n = 24.6 % and 38.4 % of
+    // the coverage on ±1 variants, split 9:1.
+    for (h, want) in haps.into_iter().zip([0.246, 0.384]) {
+        let n = |k: &str| m.get(&(h.clone(), k.to_owned())).copied().unwrap_or(0);
+        let total = n(".") + n("-1") + n("+1");
+        #[expect(clippy::cast_precision_loss, reason = "small counts")]
+        let frac = (n("-1") + n("+1")) as f64 / total as f64;
+        assert!((frac - want).abs() < 0.05, "{h}: {frac} of {total}");
+        assert!(n("-1") > 3 * n("+1"), "{h}: contraction-biased");
+    }
+}
+
+#[test]
+fn presets_parse_and_unknown_names_are_errors() {
+    // A preset is its values: same fingerprint, same reads as the explicit form.
+    let out = ok("preset", "stutter = \"pcr\"\ngc = \"pcr\"\n", 1);
+    let explicit = ok(
+        "explicit",
+        "stutter = { per_unit = 0.004 }\ngc = [[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]\n",
+        1,
+    );
+    let f = "reads/L0.native_basic.manifest.tsv";
+    assert_eq!(
+        fs::read(out.join(f)).unwrap(),
+        fs::read(explicit.join(f)).unwrap()
+    );
+    assert!(rows(&out).iter().any(|r| r[10] != "."));
+    ok(
+        "preset_free",
+        "stutter = \"pcr_free\"\ngc = \"pcr_free\"\n",
+        1,
+    );
+    for (tag, lib, want) in [
+        (
+            "bad_st",
+            "stutter = \"pcr-free\"\n",
+            "unknown stutter preset \"pcr-free\"",
+        ),
+        ("bad_gc", "gc = \"wgs\"\n", "unknown gc preset \"wgs\""),
+        (
+            "bad_key",
+            "stutter = { rate = 0.1 }\n",
+            "unknown field `rate`",
+        ),
+    ] {
+        let e = err(tag, lib, None);
+        assert!(e.contains(want), "{tag}: {e}");
+    }
 }
 
 #[test]
