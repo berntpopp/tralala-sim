@@ -23,9 +23,10 @@ python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta
 tralala simulate d/run.toml --adapters my-adapters
 python3 -I tools/bench.py call d/out --caller longtr --reference hg38.fa --tsv d/calls.longtr.tsv   # or straglr, strkit, trgt (HiFi BAMs only)
 
-# ReSeq2 short reads (+ random flank SNPs); writes d/adapters/ with the profile paths set
+# ReSeq2 short reads (+ random flank SNPs); writes d/adapters/ with the profile paths set.
+# Default profile: trained on HG002 NovaSeq PCR-free (tools/train-reseq-profile.sh, see "ReSeq2 profile" below)
 python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --align genome \
-  --reads short-reseq --reseq-profile /models/Hs-Nova-TruSeq.reseq --snps-per-kb 1 --out d/run.toml
+  --reads short-reseq --reseq-profile /models/HG002-NovaSeq-PCRfree.reseq --snps-per-kb 1 --out d/run.toml
 tralala simulate d/run.toml --adapters d/adapters
 python3 -I tools/bench.py call d/out --reference hg38.fa --tsv d/calls.tsv
 python3 -I tools/bench.py summary --by stratum */calls.tsv   # or --by locus (default)
@@ -68,7 +69,7 @@ reads (an EHdn-style limit), and a coverage step at the window edges.
 `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem" }`). It needs
 `--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
 `<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
---adapters` takes (`scripts/bench-slurm.sh` still passes the shipped `adapters/`). `--snps-per-kb X`
+--adapters` takes (`scripts/bench-slurm.sh` picks it up when present). `--snps-per-kb X`
 adds `[emit] snps = { random_per_kb = X, region = "flanks" }`; the default 0 writes the same config as
 before. Besides the columns below, `call` writes tolerant metrics against truth `REPCN`, per sorted
 allele: `within1` (|call - truth| <= 1), `within5pct` and `within10pct` (<= max(1, 5 % or 10 % of
@@ -527,6 +528,39 @@ Caveats: HG002 is XY, the simulated sample XX, so flank depth at chrX loci diffe
 and the two ARX packs share a locus, so their simulated depths add up (2–3x). Genotypes differ (sweep alleles vs
 HG002), so `*_in_repeat`, the repeat/flank depth ratio and spanning-read metrics are not like-for-like.
 Outputs: `tralala-bench/realism/` (`hg002_illumina_vs_r58_{reseq,native}.tsv`).
+
+### ReSeq2 profile trained on HG002 (default for short-read benchmarks, 2026-11-13)
+
+`tools/train-reseq-profile.sh BAM REF.fa OUT_DIR NAME` learns a profile (`NAME.reseq` + `.ipf`) from
+a real paired-end BAM: chr20 + chr21 of the HG002 NovaSeq PCR-free 30x BAM above (27.4 M reads; pairs with
+both mates on those contigs), ReSeq2 2.0.3 `--statsOnly`, then `--stopAfterEstimation` to fit the `.ipf`
+(~3.7 h on 16 threads). The profile comes from a public reference sample's reads: keep it with the
+data, never commit it. Pass it as `--reseq-profile .../HG002-NovaSeq-PCRfree.reseq`.
+
+Same 64 packs, seed 1, genotypes and harness as above, only the profile changed (tralala at
+ff4ce21; rerunning the stock arm with that build reproduced every realism row of `r58-reseq`).
+Pooled, `sweep-0000` per pack, HG002 real vs sim (distance KS / W1÷IQR or JSD; floor in brackets):
+
+| Metric | Real | Hs-Nova-TruSeq | HG002 profile | Distance stock → HG002 (floor) |
+|---|---|---|---|---|
+| insert size, median | 377 | 514 | 374 | KS 0.42 → **0.019**, W1 0.51 → 0.018 (0.012), now passes |
+| flank mismatch rate | | | | KS 0.056 → 0.049, W1 0.122 → **0.075** (0.005/0.017), now passes |
+| flank reads soft-clipped | 4.6 % | 2.4 % | 3.6 % | JSD 0.0026 → 0.0005 |
+| spanning reads off the modal length | 2.0 % | 3.9 % | 3.4 % | JSD 0.0071 → 0.0016 |
+| repeat/flank depth ratio, median over loci | 0.96 | 0.82 | 0.90 | KS 0.25 → 0.125 (genotype-dependent) |
+| flank reads with ≥ 1 indel | 2.5 % | 2.1 % | 3.3 % | JSD 0.0002 → 0.0004 (passes) |
+| norm. depth, GC < 0.35 / 0.35–0.45 / 0.45–0.55 | .97/.96/.99 | .99/.97/.98 | .93/.94/.96 | KS .085/.082/.072 → .148/.086/.114: two bins now fail |
+| norm. depth, GC 0.55–0.65 / ≥ 0.65 | 1.01/1.01 | .99/1.01 | 1.00/1.08 | W1 .136/.130 → .091/.272: first now passes |
+| pooled gates passed | | 16 / 26 | **17 / 26** | per-locus failing rows 567 → 536 |
+
+Insert size, the largest gap, is gone (per locus 62 → 17 fails), and flank errors and soft clips move to
+real. The cost is GC: this profile's coverage drops at GC < 0.55 and rises at ≥ 0.65 more than real HG002
+(chr20 + chr21 hold little extreme-GC sequence to fit on). ExpansionHunter accuracy is about the same
+(seed 1, 429 genotypes, exact stock / HG002): ≤ 100 bp 1.00 / 0.98, 101–150 0.86 / 0.89, 151–300 0.40 /
+0.42, 301–1000 0.12 / 0.10, > 1000 0 / 0; within ±10 %: 1.00/0.99, 0.97/0.99, 0.67/0.69, 0.18/0.18.
+The HG002 profile is the default for short-read benchmarks; on a SLURM cluster run ReSeq2 2.0.3
+(bioconda) off ivybridge nodes, where it dies with SIGILL. Outputs: `tralala-bench/r58-reseq-hg002`,
+`r58-reseq-stockcur` (control), `realism/hg002_illumina_vs_r58_reseq_{hg002,stockcur}.tsv`.
 
 Targeted reference for the `cas9` library (PacBio PureTarget repeat expansion panel, public HG002 Revio 48-plex,
 20 targets, all reads aligned with minimap2 map-hifi; barcode bc2001 vs bc2002, floor bc2003): 19 % of mapped

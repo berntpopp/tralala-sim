@@ -69,6 +69,15 @@ results move toward real.
 | S5 | **Flank variation on by default** | S | med | `[emit.snps] random_per_kb` exists; bench should use ~1/kb het. Later: sample from gnomAD site frequencies (no individual data) |
 | S6 | Native Illumina model port | M | med | pulsar-sim's per-cycle quantile copula + homopolymer slippage (Rust, fitted on HiSeq 2×75 RNA): deterministic and fast, but needs refitting on DNA, and slippage covers only mono-runs |
 
+**S1 measured (2026-11-13).** A profile trained on HG002 NovaSeq PCR-free chr20 + chr21
+(`tools/train-reseq-profile.sh`, ~3.7 h) against the stock `Hs-Nova-TruSeq`, same 64 packs and genotypes,
+`tools/realism.py` vs HG002: insert size median 514 → 374 bp (real 377; KS 0.42 → 0.019, now passes),
+flank mismatch rate passes (W1/IQR 0.12 → 0.075), soft-clipped flank reads 2.4 → 3.6 % (real 4.6 %),
+repeat/flank depth ratio 0.82 → 0.90 (real 0.96); pooled gates 16 → 17 of 26. Worse: GC-depth (two more
+bins fail; under-coverage below GC 0.55, +8 % at ≥ 0.65, likely too little extreme-GC sequence on two
+contigs). EH accuracy unchanged within noise. It is now the documented short-read benchmark profile
+(`docs/benchmark.md`); the next short-read gap is GC (train on more contigs, or S4 presets) and S2/S5.
+
 ### 3.2 Long reads
 
 | # | Option | Effort | Gain | Notes |
