@@ -96,6 +96,56 @@ class LongRead(unittest.TestCase):
         self.assertEqual(calls["DM2"][3]["REPCN"], ".")
 
 
+class Tolerant(unittest.TestCase):
+    def test_metrics(self):
+        m = bench.tolerant([10, 38], [11, 36], "10-12/30-37")
+        self.assertEqual(m, {"within1": 0, "within5pct": 0, "within10pct": 1, "signed_err": -1, "ci_contains": 0})
+        m = bench.tolerant([10, 100], [9, 105], "8-10/101-110")  # 5 % of 100 = 5; 1 unit floor for 10
+        self.assertEqual((m["within1"], m["within5pct"], m["signed_err"], m["ci_contains"]), (0, 1, 4, 0))
+        self.assertEqual(bench.tolerant([10, 100], [10, 100], "10-10/95-104")["ci_contains"], 1)
+        self.assertEqual(bench.tolerant([10, 38], None, None),
+                         {"within1": 0, "within5pct": 0, "within10pct": 0, "signed_err": "NA", "ci_contains": ""})
+
+    def test_strata_and_rows(self):
+        self.assertEqual([bench.stratum(b) for b in (100, 101, 150, 151, 300, 1000, 1001)],
+                         ["<=100", "101-150", "101-150", "151-300", "151-300", "301-1000", ">1000"])
+        rows = {r["locus"]: r for r in bench.compare(parse(TRUTH), parse(EH))}
+        self.assertEqual((rows["SCA7"]["stratum"], rows["SCA7"]["ci_contains"], rows["DM2"]["signed_err"]),
+                         ("101-150", 1, 4))
+        rows = {r["locus"]: r for r in bench.compare(parse(TRUTH), parse(EH), ci=False)}
+        self.assertEqual(rows["SCA7"]["ci_contains"], "")
+
+
+class Config(unittest.TestCase):
+    def run_config(self, d, *extra):
+        pack = Path(d) / "pack.json"
+        pack.write_text('{"id": "P", "builds": {"hg38": {}}, "ranges": {"bands": [{"min": 4, "max": 9}]},'
+                        '"segments": [{"id": "r", "kind": "repeat", "length": {"kind": "uniform", "min": 1, "max": 9}}]}')
+        a = bench.argparse.Namespace(pack=str(pack), build="hg38", fasta="x.fa", out=f"{d}/run.toml", out_dir=None,
+                                     align="region", coverage=30.0, reads="short", flank=2000, seed=1, threads=4,
+                                     reseq_profile=None, snps_per_kb=0.0)
+        for kv in extra:
+            setattr(a, *kv)
+        bench.config(a)
+        return (Path(d) / "run.toml").read_text()
+
+    def test_snps_and_reseq(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertNotIn("[emit]", self.run_config(d))
+            text = self.run_config(d, ("snps_per_kb", 0.5))
+            self.assertTrue(text.endswith('\n[emit]\nsnps = { random_per_kb = 0.5, region = "flanks" }\n'))
+            prof = Path(d) / "p.reseq"
+            with self.assertRaises(SystemExit):  # no .ipf next to the profile
+                prof.write_text("")
+                self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
+            Path(f"{prof}.ipf").write_text("")
+            text = self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
+            self.assertIn('align    = { reseq2 = "bwa_mem" }', text)
+            toml = (Path(d) / "adapters" / "reseq2.toml").read_text()
+            self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf" }}', toml)
+            self.assertTrue((Path(d) / "adapters" / "aligners" / "bwa_mem.toml").is_file())
+
+
 class Sweep(unittest.TestCase):
     def test_values_and_segment(self):
         pack = {"ranges": {"bands": [{"min": 4, "max": 27}, {"min": 28, "max": 33}, {"min": 37, "max": None}],
