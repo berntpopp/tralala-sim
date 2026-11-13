@@ -116,9 +116,10 @@ fn off_target_reads_are_cut_on_target_kept() {
     let (mut cut, mut kept) = (0, 0);
     for (r, len) in rows.iter().zip(lens) {
         let (s, e): (u64, u64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
-        // Locus interval [300, len - 300) ± 20 on each haplotype (flank 300).
+        // 5' end in the locus interval [300, len - 300) ± 20 on each haplotype (flank 300).
         let end = haps[r[1]] - 300;
-        let near = s < end + 20 && e > 280;
+        let five = if r[5] == "-" { e - 1 } else { s };
+        let near = five + 20 >= 300 && five < end + 20;
         if r[10] == "adaptive_reject" {
             assert!(!near, "{r:?}");
             assert_eq!((len, e - s), (50, 50), "{r:?}");

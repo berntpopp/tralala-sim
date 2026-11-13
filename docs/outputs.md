@@ -292,8 +292,10 @@ ONT adaptive sampling (read-until). When `enrichment` > 1 (optional, default `1.
 haplotypes are simulated at `coverage × enrichment` and off-target reads are kept with probability
 `1 / enrichment` before ejection, so on-target windows receive `coverage × enrichment` while
 off-target pore initiations remain at `coverage` (omitting `enrichment` or setting `1.0` leaves the
-fingerprint and reads unchanged). A kept read whose origin `[hap_start, hap_end)` does not overlap
-the locus interval of its haplotype (between the flanks) ± `buffer_bp` is ejected: it keeps only
+fingerprint and reads unchanged). The pore decides on the first bases sequenced, so a read is on
+target when its 5' end (`hap_start` on `+`, `hap_end` on `-`) lies in the locus interval of its
+haplotype (between the flanks) ± `buffer_bp`, whatever the rest of the read overlaps. A kept
+off-target read is ejected: it keeps only
 its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal, rounded, at
 least 1; stream `adaptive/{lib}/{adapter}/{hap}`), and its origin
 is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
