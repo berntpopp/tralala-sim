@@ -105,10 +105,8 @@ impl Params {
                 return Err(format!("{k}: {s:?} is not upper-case DNA"));
             }
         }
-        if let Some((k, s)) = self.snapshot.primers.iter().find(|(_, s)| !bases(s, false)) {
-            return Err(format!(
-                "snapshot/primers/{k}: {s:?} is not upper-case ACGT"
-            ));
+        if let Some((k, s)) = self.snapshot.primers.iter().find(|(_, s)| !bases(s, true)) {
+            return Err(format!("snapshot/primers/{k}: {s:?} is not upper-case DNA"));
         }
         if !self
             .snapshot
@@ -209,8 +207,9 @@ pub struct HapResult {
     pub products: Vec<Product>,
 }
 
+/// The (IUPAC) primer's first binding site on the amplicon as written, then the next base.
 fn extend(amplicon: &[u8], primer: &[u8], e: &Extension) -> Extended {
-    let at = amplicon.windows(primer.len()).position(|w| w == primer);
+    let at = sites(amplicon, primer).first().copied();
     let next = at
         .and_then(|i| amplicon.get(i + primer.len()))
         .map(|&b| char::from(b));
@@ -333,6 +332,18 @@ mod tests {
         assert!(r.detected);
         let ext = r.products[1].extension.as_ref().expect("survivor");
         assert_eq!((ext.binds, ext.next_base), (true, Some('G')));
+    }
+
+    #[test]
+    fn degenerate_extension_primer_binds() {
+        let mut p = params(5);
+        p.snapshot.primers.insert("p".into(), "AARC".into());
+        assert_eq!(p.check(), Ok(()));
+        let r = run(&p, &target(b"AAACGGGGTTT"));
+        let ext = r.products[0].extension.as_ref().expect("survivor");
+        assert_eq!((ext.binds, ext.next_base), (true, Some('G')));
+        p.snapshot.primers.insert("p".into(), "AAXC".into());
+        assert!(p.check().is_err());
     }
 
     #[test]
