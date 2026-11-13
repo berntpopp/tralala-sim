@@ -1,4 +1,33 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:34966298",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41386846",
+     "source": "PubMed"
+    },
+    {
+     "note": "Fu et al. 1991 Cell (PMID:1760838; primers c and f)",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chrX:146993447-146993728 (281 bp at reference); hg38: chrX:147911929-147912210 (281 bp at reference); t2t: chrX:146176557-146176868 (311 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "GCTCAGCTCCGTTTCGGTTTCACTTCCGGT",
+     "name": "fu1991_c_f",
+     "reverse_primer": "AGCCCCGCACTTCCACCACCAGCTCCTCCA"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

@@ -473,6 +473,32 @@
           "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique."
         }
       ]
+    },
+    {
+      "path": "assays.amplicon",
+      "action": "add",
+      "value": [
+        {
+          "name": "dejesus2011_flanking",
+          "forward_primer": "GCAGGCACCGCAACCGCAG",
+          "reverse_primer": "CAAGGAGGGAAACAACCGCAGCC"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:37138766"
+        },
+        {
+          "source": "literature",
+          "note": "DeJesus-Hernandez et al. 2011 Neuron (PMID:21944778) flanking PCR, as used in PMC10149854; paper calls CAAGG... forward (gene orientation, C9orf72 minus strand)"
+        },
+        {
+          "source": "UCSC sequence (in-silico check)",
+          "note": "hg19: chr9:27573464-27573602 (138 bp at reference); hg38: chr9:27573466-27573604 (138 bp at reference); t2t: chr9:27584045-27584213 (168 bp at reference)"
+        }
+      ],
+      "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
     }
   ],
   "conflicts": [

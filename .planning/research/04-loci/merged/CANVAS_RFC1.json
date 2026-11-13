@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:32582864",
+     "source": "PubMed"
+    },
+    {
+     "note": "Cortese et al. 2019 Nat Genet (PMID:30926972), as cited (ref 9) in PMC7274910; paper names TCAAG... forward and GTGGG... reverse (gene orientation, RFC1 is on the minus strand); swapped here to reference orientation",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr4:39349803-39350151 (348 bp at reference); hg38: chr4:39348183-39348531 (348 bp at reference); t2t: chr4:39317836-39318184 (348 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "GTGGGAGACAGGCCAATCACTTCAG",
+     "name": "cortese2019_flanking",
+     "reverse_primer": "TCAAGTGATACTCCAGCTACACCGTTGC"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

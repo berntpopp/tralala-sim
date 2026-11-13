@@ -512,6 +512,32 @@
           "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
         }
       ]
+    },
+    {
+      "path": "assays.amplicon",
+      "action": "add",
+      "value": [
+        {
+          "name": "emqn_nijmegen_lr_pcr",
+          "forward_primer": "AGCCTAGGGGACAAAGTGAG",
+          "reverse_primer": "TTGGACTTGGAATGAGTGAATG"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:22643181"
+        },
+        {
+          "source": "literature",
+          "note": "EMQN DM best practice Table 2, Nijmegen (PMID:22643181); table labels agcctagg... 'Reverse LR-PCR/QP-PCR' and ttggactt... 'Forward PCR' (gene orientation, CNBP minus strand)"
+        },
+        {
+          "source": "UCSC sequence (in-silico check)",
+          "note": "hg19: chr3:128891394-128891611 (217 bp at reference); hg38: chr3:129172551-129172768 (217 bp at reference); t2t: chr3:131917457-131917660 (203 bp at reference)"
+        }
+      ],
+      "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
     }
   ],
   "conflicts": [

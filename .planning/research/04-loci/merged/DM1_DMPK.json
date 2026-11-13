@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:22643181",
+     "source": "PubMed"
+    },
+    {
+     "note": "Brook et al. 1992 primers 101/102 (PMID:1310900); EMQN DM best practice Table 2 (Kamsteeg et al. 2012, PMID:22643181)",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr19:46273385-46273557 (172 bp at reference); hg38: chr19:45770127-45770299 (172 bp at reference); t2t: chr19:48597662-48597789 (127 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "CTTCCCAGGCCTGCAGTTTGCCCATC",
+     "name": "emqn_copenhagen_pcr",
+     "reverse_primer": "GAACGGGGCTCGAAGGGTCCTTGTAGC"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

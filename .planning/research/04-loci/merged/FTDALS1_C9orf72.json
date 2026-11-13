@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:37138766",
+     "source": "PubMed"
+    },
+    {
+     "note": "DeJesus-Hernandez et al. 2011 Neuron (PMID:21944778) flanking PCR, as used in PMC10149854; paper calls CAAGG... forward (gene orientation, C9orf72 minus strand)",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr9:27573464-27573602 (138 bp at reference); hg38: chr9:27573466-27573604 (138 bp at reference); t2t: chr9:27584045-27584213 (168 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "GCAGGCACCGCAACCGCAG",
+     "name": "dejesus2011_flanking",
+     "reverse_primer": "CAAGGAGGGAAACAACCGCAGCC"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

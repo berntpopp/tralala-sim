@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:39574782",
+     "source": "PubMed"
+    },
+    {
+     "note": "Pellerin et al. (cited as ref 9 in PMC11581763)",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr13:102813817-102814132 (315 bp at reference); hg38: chr13:102161467-102161782 (315 bp at reference); t2t: chr13:101377451-101377845 (394 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "AGCAATCGTCAGTCAGTGTAAGC",
+     "name": "fgf14_F1_R1",
+     "reverse_primer": "CAGTTCCTGCCCACATAGAGC"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {

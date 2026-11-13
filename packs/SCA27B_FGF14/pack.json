@@ -30,6 +30,15 @@
    "weight": 0
   }
  ],
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "AGCAATCGTCAGTCAGTGTAAGC",
+    "name": "fgf14_F1_R1",
+    "reverse_primer": "CAGTTCCTGCCCACATAGAGC"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus SCA27B_FGF14 at commit 84a798a3; re-structured by tralala"
  ],
@@ -137,6 +146,20 @@
    {
     "note": "no class prior in the draft: weight 0 (only when requested)",
     "source": "tralala build_pack"
+   }
+  ],
+  "/assays/amplicon": [
+   {
+    "id": "PMID:39574782",
+    "source": "PubMed"
+   },
+   {
+    "note": "Pellerin et al. (cited as ref 9 in PMC11581763)",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr13:102813817-102814132 (315 bp at reference); hg38: chr13:102161467-102161782 (315 bp at reference); t2t: chr13:101377451-101377845 (394 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
    }
   ],
   "/builds/hg19": [

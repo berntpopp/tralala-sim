@@ -1610,6 +1610,32 @@
           "note": "The number of CTG-repeat units in stable nonpathogenic DMPK alleles ranges from 5 to 35."
         }
       ]
+    },
+    {
+      "path": "assays.amplicon",
+      "action": "add",
+      "value": [
+        {
+          "name": "emqn_copenhagen_pcr",
+          "forward_primer": "CTTCCCAGGCCTGCAGTTTGCCCATC",
+          "reverse_primer": "GAACGGGGCTCGAAGGGTCCTTGTAGC"
+        }
+      ],
+      "provenance": [
+        {
+          "source": "PubMed",
+          "id": "PMID:22643181"
+        },
+        {
+          "source": "literature",
+          "note": "Brook et al. 1992 primers 101/102 (PMID:1310900); EMQN DM best practice Table 2 (Kamsteeg et al. 2012, PMID:22643181)"
+        },
+        {
+          "source": "UCSC sequence (in-silico check)",
+          "note": "hg19: chr19:46273385-46273557 (172 bp at reference); hg38: chr19:45770127-45770299 (172 bp at reference); t2t: chr19:48597662-48597789 (127 bp at reference)"
+        }
+      ],
+      "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
     }
   ],
   "conflicts": [],

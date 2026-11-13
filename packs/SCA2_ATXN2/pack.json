@@ -1,4 +1,13 @@
 {
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "CGGGCTTGCGGACATTGG",
+    "name": "chen2015",
+    "reverse_primer": "GGGCCCCTCACCATGTCG"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus SCA2_ATXN2 at commit 84a798a3; re-structured by tralala",
   "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
@@ -90,6 +99,20 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/assays/amplicon": [
+   {
+    "id": "PMID:26112709",
+    "source": "PubMed"
+   },
+   {
+    "note": "Table in PMC4733707",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr12:112036720-112036850 (130 bp at reference); hg38: chr12:111598916-111599046 (130 bp at reference); t2t: chr12:111575840-111575967 (127 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
+   }
+  ],
   "/builds/hg19": [
    {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",

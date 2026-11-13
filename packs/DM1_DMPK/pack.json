@@ -73,6 +73,15 @@
    "weight": 0
   }
  ],
+ "assays": {
+  "amplicon": [
+   {
+    "forward_primer": "CTTCCCAGGCCTGCAGTTTGCCCATC",
+    "name": "emqn_copenhagen_pcr",
+    "reverse_primer": "GAACGGGGCTCGAAGGGTCCTTGTAGC"
+   }
+  ]
+ },
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus DM1_DMPK at commit 84a798a3; re-structured by tralala",
   "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
@@ -1244,6 +1253,20 @@
    {
     "note": "no class prior in the draft: weight 0 (only when requested)",
     "source": "tralala build_pack"
+   }
+  ],
+  "/assays/amplicon": [
+   {
+    "id": "PMID:22643181",
+    "source": "PubMed"
+   },
+   {
+    "note": "Brook et al. 1992 primers 101/102 (PMID:1310900); EMQN DM best practice Table 2 (Kamsteeg et al. 2012, PMID:22643181)",
+    "source": "literature"
+   },
+   {
+    "note": "hg19: chr19:46273385-46273557 (172 bp at reference); hg38: chr19:45770127-45770299 (172 bp at reference); t2t: chr19:48597662-48597789 (127 bp at reference)",
+    "source": "UCSC sequence (in-silico check)"
    }
   ],
   "/builds/hg19": [

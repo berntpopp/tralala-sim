@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
 from pack_seq import (BuildError, Fasta, check_flank_codons, codon_structure, expand, fit_chain,  # noqa: E402,F401
                       parse_body, parse_codons, revcomp, rotations, split_literals, structure, tokenize)
-from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, attribution, clinvar, documented_units, genome_cite,  # noqa: E402,F401
+from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, assays, attribution, clinvar, documented_units, genome_cite,  # noqa: E402,F401
                         interval, note, overlay_prov, population_length, prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
 from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
@@ -498,14 +498,14 @@ def build_pack(oid, d, genomes, builds, lk):
         conv += f"; allele classes replace {ids} with their own units"
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
     P["/unit_orientation"] = [note("tralala build_pack", "units in reference orientation, verified against the genome")]
-    cv = clinvar(d, P)
+    cv, am = clinvar(d, P), assays(d, P, genomes, blocks, 1000)
     pack = {
         "schema": "tralala-locus-pack/1", "id": oid, "version": "0.1.0", "licence": "CC-BY-4.0",
         "attribution": attribution(oid, P), **({"clinvar": cv} if cv else {}),
         "repeat_class": cls, "identity": ident, "diseases": diseases, "chrom_class": chrom_class,
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
         "units": {u: u for u in sorted(used)}, "segments": segs, **({"allele_classes": classes} if classes else {}),
-        "ranges": ranges, "provenance": P,
+        "ranges": ranges, **({"assays": am} if am else {}), "provenance": P,
     }
     return pack, features, info
 

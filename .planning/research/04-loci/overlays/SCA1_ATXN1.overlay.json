@@ -686,6 +686,32 @@
      "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
     }
    ]
+  },
+  {
+   "path": "assays.amplicon",
+   "action": "add",
+   "value": [
+    {
+     "name": "chen2015",
+     "forward_primer": "AACTGGAAATGTGGACGTAC",
+     "reverse_primer": "CAACATGGGCAGTCTGAG"
+    }
+   ],
+   "provenance": [
+    {
+     "source": "PubMed",
+     "id": "PMID:26112709"
+    },
+    {
+     "source": "literature",
+     "note": "Table in PMC4733707"
+    },
+    {
+     "source": "UCSC sequence (in-silico check)",
+     "note": "hg19: chr6:16327784-16327996 (212 bp at reference); hg38: chr6:16327553-16327765 (212 bp at reference); t2t: chr6:16200108-16200323 (215 bp at reference)"
+    }
+   ],
+   "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
   }
  ],
  "conflicts": [

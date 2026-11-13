@@ -1,4 +1,29 @@
 {
+ "assays": {
+  "amplicon": {
+   "provenance": [
+    {
+     "id": "PMID:39574782",
+     "source": "PubMed"
+    },
+    {
+     "note": "FXN_SetI in PMC11581763",
+     "source": "literature"
+    },
+    {
+     "note": "hg19: chr9:71651811-71653199 (1388 bp at reference); hg38: chr9:69036895-69038283 (1388 bp at reference); t2t: chr9:81210441-81211840 (1399 bp at reference)",
+     "source": "UCSC sequence (in-silico check)"
+    }
+   ],
+   "value": [
+    {
+     "forward_primer": "GGAGGGAACCGTCTGGGCAAAGG",
+     "name": "setI_long",
+     "reverse_primer": "CAATCCAGGACAGTCAGGGCTTT"
+    }
+   ]
+  }
+ },
  "attribution": "STRchive (https://strchive.org) by Harriet Dashnow et al., CC BY 4.0; fields copied verbatim and re-structured by tralala.",
  "citations": [
   {
