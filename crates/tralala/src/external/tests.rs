@@ -133,6 +133,15 @@ fn quantity_conversion() {
         ),
         (Quantity::Coverage(0.75), Some(100))
     );
+    // A 30 bp haplotype clips 50 bp reads to 30: 4 reads are 4x depth, not 4 * 50 / 30.
+    assert_eq!(
+        q(
+            &def("coverage", Some("read_len"), 1),
+            Quantity::Reads(4),
+            30
+        ),
+        (Quantity::Coverage(4.0), Some(30))
+    );
     let e = tool_quantity(&def("coverage", None, 1), Quantity::Reads(3), 300).unwrap_err();
     assert!(
         e.contains("not accepted") && e.contains("set read_len_param"),
