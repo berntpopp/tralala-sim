@@ -599,3 +599,36 @@ Remaining gaps: `MoleculeLength` is a symmetric Gaussian (resampled ≥ 100 bp),
 the right-skewed real distribution; `both_ends` omits the ~0.5 % sheared background around targets; off-target
 windows carry no germline SNPs; and `ERRHMM-SEQUEL.model` + 10-pass `ccs` leaves ~5× higher 1-bp indel rates than
 Revio chemistry.
+
+## Short-read callers on the diverse set (2026-11-13)
+
+GangSTR 2.5.0, HipSTR 0.7, STRling 0.6.0, ExpansionHunter Denovo 0.9.0, ScatTR 0.2.2 and adVNTR 1.5.0 next to
+ExpansionHunter 5.0.0 (`bench.py call --caller ...`, conversions in `tools/callers_short.py`), on the `diverse` set
+(`tools/diverse.py`: 71 packs, genotype strata, allele classes, XY, somatic, 15/30/60x, hg19/T2T subset; 1,048
+genotypes). Set, installs, licences, conventions, the other arms and the full discussion:
+[benchmark-short.md](benchmark-short.md). ReSeq2 HG002 profile, hg38, XX, 30x; each cell is exact / within
+max(1 unit, 10 %) / mean signed error in units, against `al_units` (EH: truth `REPCN`, per segment). ScatTR, STRling
+and EHdn are sized on the longer allele only; adVNTR runs on the four VNTR packs with a model (24 genotypes).
+
+| Stratum | n | ExpansionHunter | GangSTR | HipSTR | adVNTR | ScatTR | STRling | EHdn |
+|---|---|---|---|---|---|---|---|---|
+| normal | 78 | 0.86 / 0.94 / −3.0 | 0.52 / 0.62 / −9.6 | 0.42 / 0.42 / −7.8 | 0.25 / 0.50 / −0.5 | 0.04 / 0.14 / 18.3 | 0.00 / 0.03 / −4.1 | 0.00 / 0.03 / 1.5 |
+| intermediate | 67 | 0.87 / 0.91 / −0.8 | 0.48 / 0.64 / −8.0 | 0.41 / 0.41 / −10.2 | 0.33 / 0.33 / −5.0 | 0.02 / 0.16 / 19.7 | 0.00 / 0.05 / −5.8 | 0.00 / 0.03 / −1.7 |
+| exp_in_read (≤ 120 bp) | 50 | 0.92 / 0.98 / 0.0 | 0.37 / 0.46 / −7.5 | 0.30 / 0.30 / −5.5 | 0.00 / 0.00 / 0.0 | 0.00 / 0.04 / 14.8 | 0.02 / 0.15 / −1.5 | 0 / 0 / no call |
+| beyond_2x (300 bp) | 69 | 0.07 / 0.35 / −11.6 | 0.00 / 0.00 / −63.8 | 0.00 / 0.00 / −74.3 | 0.00 / 0.00 / −14.5 | 0.02 / 0.33 / −5.2 | 0.02 / 0.08 / −24.8 | 0.02 / 0.30 / −11.7 |
+| beyond_5x (750 bp) | 70 | 0.07 / 0.07 / −105.5 | 0.00 / 0.00 / −197.1 | 0.00 / 0.00 / −218.3 | 0.00 / 0.00 / −45.8 | 0.00 / 0.16 / −42.7 | 0.00 / 0.00 / −137.2 | 0.00 / 0.00 / −120.2 |
+| very_long (1.5 kb) | 68 | 0.07 / 0.07 / −309.4 | 0.00 / 0.00 / −432.7 | 0.00 / 0.00 / −446.4 | 0.00 / 0.00 / −87.3 | 0.00 / 0.15 / −143.5 | 0.00 / 0.00 / −371.5 | 0.00 / 0.00 / −359.2 |
+| hom_expanded (AR) | 8 | 0.00 / 0.38 / −7.4 | 0.00 / 0.00 / −76.6 | 0.00 / 0.00 / −90.0 | 0.00 / 0.00 / −26.7 | 0.00 / 0.00 / 29.3 | 0.00 / 0.12 / 29.5 | 0.00 / 0.12 / 20.2 |
+| class | 26 | 0.31 / 0.31 / −203.2 | 0.04 / 0.17 / −251.2 | 0.04 / 0.04 / −159.9 | 0.00 / 0.00 / −9.0 | 0.00 / 0.12 / −62.0 | 0.00 / 0.00 / −234.2 | 0.00 / 0.04 / −403.7 |
+| somatic | 5 | 0.20 / 0.20 / −20.8 | 0.00 / 0.00 / −52.2 | 0.00 / 0.00 / −38.0 | | 0.00 / 0.75 / −0.3 | 0.00 / 0.00 / −31.5 | 0.25 / 0.25 / −12.5 |
+
+(`exact` for EH beyond the read comes from fixed per-segment rows.) Detection of expanded alleles (calls at
+truth-expanded loci): EHdn 45/63, 44/64, 45/62 at 300 bp / 750 bp / 1.5 kb with 4/59 calls on `normal`; STRling
+42/63, 43/64, 44/62 with 10/59; ScatTR calls nearly everything (58/63, 51/59 on `normal`). Every miss beyond the
+read is a caller limit: window-bound callers (GangSTR, HipSTR, adVNTR) never see the fully repetitive pairs, which
+bwa places on other long tracts (chr18 TCF4 for CAG/CTG); pure catalogue motifs undercount GCN polyalanine tracts.
+No truth or coordinate error (every `haplotypes.fa` length = 2 × flank + `AL`; EH exact on 46/50 alleles that fit a
+read). Tralala-side findings: genome-wide caller statistics (EHdn depth, GangSTR insert size, ScatTR stats) are
+undefined on window-only BAMs and are computed from the flanks by the harness, EHdn aborts on hg19 sweeps whose
+locus is not on the first 23 contigs, and per-segment EH regions cannot describe allele classes that delete a
+literal (SCA17_TBP `mid_lost`); details and reproducer in [benchmark-short.md](benchmark-short.md#discrepancies).

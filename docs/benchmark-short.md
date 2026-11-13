@@ -1,0 +1,158 @@
+# Short-read callers on the `diverse` set
+
+Summary and headline table: [benchmark.md](benchmark.md#short-read-callers-on-the-diverse-set-2026-11-13).
+Only aggregate numbers are here; raw outputs stay on the cluster.
+
+## The set
+
+`tools/diverse.py` writes one sweep per pack, build, sex and coverage, one child per genotype, all fixed by the
+packs and its seed (20261113); `strata.tsv` maps every child to its stratum.
+
+```sh
+python3 -I tools/diverse.py WORK --fasta hg38=hg38.fa --fasta hg19=hg19.fa --fasta t2t=t2t.fa \
+    --reseq-profile HG002-NovaSeq-PCRfree.reseq
+scripts/bench-diverse-slurm.sh sim WORK                      # tralala simulate, one array task per sweep
+REF_hg38=... REF_hg19=... REF_t2t=... scripts/bench-diverse-slurm.sh call WORK expansionhunter gangstr hipstr strling ehdn scattr
+python3 -I tools/callers_short.py table WORK > table.tsv     # caller x arm x build x sex x coverage x stratum
+```
+
+Strata (units of the swept segment, copy 1 at the normal-band midpoint; the module docstring has the rules):
+`normal` (copy 2 at the normal maximum), `intermediate` (first band above normal, unless pathogenic),
+`exp_in_read` (above normal and ≤ 120 bp), `beyond_2x` / `beyond_5x` (300 / 750 bp), `very_long` (1.5 kb where the
+top band allows it), `hom_expanded` (both copies at 300 bp, autosomal biallelic packs), `class` (every allele class,
+set explicitly), `somatic` (300 bp copy 2 as 20 components, sd 10 %; HD_HTT, DM1_DMPK, FXS_FMR1, FTDALS1_C9orf72).
+XY samples for the X packs (normal, exp_in_read, beyond_2x); 15x and 60x (exp_in_read, beyond_2x, beyond_5x) and
+hg19 + T2T (every stratum) for ten packs (SCA7, SCA1, FMR1, C9orf72, HTT, DMPK, FGF14, FXN, GLS, NOP56). Arms: ReSeq2
+with the HG002 profile (every sweep) and native_basic (hg38 main set only, control). 202 sweeps, 1,048 genotypes
+(ReSeq2: 482 hg38, 68 hg19, 68 T2T; native_basic: 430 hg38), all 71 packs on hg38 (every pack with a repeat
+segment). Packs without bands get `normal` from their length
+support plus their classes. 2 x 151 bp, 30x unless stated, `flank_bp` 2000, bwa-mem genome mode.
+
+Run 2026-11-13 on BIH HPC: tralala 0.3.0 at d18bc1f (release build on a compute node), harness ce1fba5 and later on
+this branch. Simulation: 202 tasks, 4 CPUs / 16 GB, ≤ 1 min each. All callers for one sweep: 2–4 min. Every
+`haplotypes.fa` length equals 2 × flank + truth `AL` (1,048 / 1,048). Outputs:
+`tralala-bench/sr/diverse/` (`strata.tsv`, `runs/<arm>/<sweep>/calls.<caller>.tsv`), `tralala-bench/sr/table.tsv`.
+
+## Callers
+
+| Caller | Version | Licence | Install | Notes |
+|---|---|---|---|---|
+| GangSTR | 2.5.0 | GPL-2.0 | bioconda (`env-sr`) | |
+| HipSTR | 0.7 | GPL-2.0 | bioconda (`env-sr`) | |
+| STRling | 0.6.0 | MIT | bioconda (`env-sr`) | `strling index` per build → `<fasta>.str` |
+| ExpansionHunter Denovo | 0.9.0 | PolyForm Strict 1.0.0 | bioconda (`env-ehdn`, py 3.9) | needs Python < 3.10 deps |
+| ScatTR | 0.2.2 | MIT or Apache-2.0 | `cargo install --git github.com/g2lab/scattr --tag 0.2.2` | the release binary needs glibc 2.38 |
+| adVNTR | 1.5.0 | BSD-3-Clause | bioconda (`env-advntr`) | + biopython 1.81, muscle 3.8.1551, networkx 1.11 (`fractions.gcd` → `math.gcd`); cascadelake nodes only (TensorFlow SIGILL on haswell/broadwell) |
+| danbing-tk | 1.3.2.5 | BSD-3-Clause | bioconda (`env-danbing`) | installed, not run: it genotypes against a pangenome graph built from assemblies, not a catalogue |
+| ExpansionHunter | 5.0.0 | PolyForm Strict 1.0.0 | bioconda | baseline, as above |
+
+## Conventions (`tools/callers_short.py`)
+
+Every catalogue is rewritten from the run's `catalogs/straglr.bed` (pack interval, primary motif, patched loci
+already left out):
+
+- **GangSTR**: `chrom start0+1 end period motif` (1-based, closed; GangSTR has no id column, so calls are joined on
+  chromosome + `POS`). `REPCN a,b` and `REPCI` → units. GangSTR cannot estimate coverage or insert size from a
+  window-only BAM ("Not enough reads ... set insert size distribution manually"), so `--coverage`,
+  `--insertmean/--insertsdev` and `--readlength` come from the run's flanks (500–1500 bp each side), `--samp-sex`
+  from the sample.
+- **HipSTR**: `chrom start0+1 end period copies id`, periods ≤ 9 only (HipSTR's limit; MUC1, PRNP, CSTB, EIF4A3,
+  VWA1 are no-calls), `--min-reads 5 --def-stutter-model --max-str-len 2000`, `--haploid-chrs chrX` for XY. Units =
+  (`END` − `START` + 1 + `GB`) / period, as for LongTR.
+- **STRling** (discovery, no catalogue): `extract -g <fasta>.str`, `call`; a call is joined to a locus when it
+  overlaps the interval ± 100 bp on the same chromosome and its repeat unit equals the primary motif up to phase,
+  strand and multiples (`AGC` ~ `CAG`); units = `allele*_est` × len(unit) / len(primary).
+- **ExpansionHunter Denovo** (discovery): `profile`, joined like STRling. Its `het_str_size` is
+  (RL + n × RL / (D / 2)) / unit with D = reads × RL / genome length; a window-only BAM makes D ~ 1e-6 and the size
+  absurd (693,812,058 for SCA7 15/500), so the harness applies the same formula with the flank depth.
+- **ScatTR**: TSV `id contig start0 end motif` (0-based, half-open, as its example). `stats` samples random 100 kb
+  autosome windows, which a window-only BAM leaves empty, so `stats.json` is computed from the flanks with ScatTR's
+  own recipe (depth cut 0.99; insert size σ 6, cut 0.998) plus one pseudocount per depth bin: ScatTR scores every
+  decoy base's depth and a zero bin gives an infinite cost and a panic (`genotype.rs:246`). That panic, also hit
+  when a locus has no informative pairs, is a no-call. Default (heterozygous) mode: ScatTR reports the reference
+  count as the normal allele, so it is sized on the longer allele only.
+- **adVNTR**: one model per locus with `addmodel -c chrom -s start0 -e end -p <first reference unit>` (loci whose
+  primary motif is ≥ 10 bp), `genotype -vid 1`, `--haploid` on chrX in XY. RU counts are compared to `al_units`.
+
+Scoring (`callers_short.py table`): truth is `al_units` (interval bp / primary motif length, what an interval
+caller counts) for every caller but ExpansionHunter, which keeps truth `REPCN` and its per-segment rows. Tolerant
+metrics as in `bench.py` (`within1`, `within10pct`, `signed_err`, `ci_contains` for EH, GangSTR and ScatTR).
+STRling, EHdn and ScatTR are sized on the longer allele; for them `detected_expanded` = any call at a locus whose
+truth `REPCN` exceeds the pack's normal maximum, `detected_normal` = any call otherwise.
+
+## Results by arm
+
+Detection (ReSeq2, hg38, XX, 30x; calls at expanded loci / truth expanded):
+
+| Stratum | ScatTR | STRling | EHdn |
+|---|---|---|---|
+| exp_in_read | 41/46 | 13/46 | 0/46 |
+| beyond_2x | 58/63 | 42/63 | 45/63 |
+| beyond_5x | 58/64 | 43/64 | 44/64 |
+| very_long | 53/62 | 44/62 | 45/62 |
+| calls in `normal` (false positives) | 51/59 | 10/59 | 4/59 |
+
+ScatTR always proposes an expanded allele (≥ ~50 units on hg38), so its detection is not specific; it is a sizer.
+
+**native_basic vs ReSeq2** (hg38 XX 30x, pooled over strata; exact / ±10 %): EH 199/441, 251/441 vs 195/441, 229/441;
+GangSTR 87/403, 117/403 vs 84/403, 108/403; ScatTR ±10 % 107/403 vs 68/403. ReSeq2 costs mostly long-allele sizing
+(EH beyond_2x ±10 % 0.57 → 0.35, ScatTR beyond_5x 0.38 → 0.16), short alleles barely move, as in the r58 arm.
+
+**Coverage** (ten packs; ±10 % at 15x / 30x / 60x): EH beyond_2x 3/10, 2/10, 6/10; ScatTR beyond_2x 1/9, 5/9, 4/9,
+beyond_5x 1/10, 3/10, 4/10; EHdn beyond_2x 3/9, 4/9, 7/9; GangSTR and HipSTR 0 at every depth beyond the read.
+EH exp_in_read is 7/8, 7/8, 8/8 exact; detection by EHdn/STRling of 300+ bp alleles is ≥ 7/9 at 15x.
+
+**Builds** (ten packs): EH, GangSTR, HipSTR and STRling give the same picture on hg19 and T2T as on hg38 (EH on
+both: normal 10/11, intermediate 9/11, exp_in_read 7/8 exact). EHdn aborts on 5 of the 10 hg19 sweeps (below).
+ScatTR's mean signed error is positive in every hg19 and T2T stratum (+19 to +65 units) on reads that differ only
+in the flanks: FXS_FMR1 24/44 is 20/50 on hg38, 20/119 on hg19, 30/121 on T2T (30 = T2T's reference count), with
+the same bag of reads (324 vs 324) and the same stats. The shift is inside ScatTR (`define`/`genotype`); not
+explained here.
+
+**XY** (ten X packs, one copy): EH 11/11 normal and 8/8 exp_in_read exact (native), 7/8 (ReSeq2); GangSTR 7/10 and
+5/8; ScatTR overestimates every haploid allele (+15 to +52 units): it has no ploidy option and models two copies.
+
+**adVNTR** (hg38, 24 genotypes per arm on CJD_PRNP, EPM1_CSTB, RCPS_EIF4A3, HMNR7_VWA1; ADTKD_MUC1 model still
+building): exact 4/24 native, 2/24 ReSeq2. Short alleles are right when the model's unit matches the pack's
+(CSTB 2/3 and 2/4, PRNP 5/5 for 5/6); every allele beyond a read is a lower bound (CSTB 2/2 for 2/125, PRNP 5/7 for
+5/65), RCPS_EIF4A3 is 8/8 for every genotype (10/15 to 10/87, degenerate 20 bp units the model does not recognise)
+and HMNR7_VWA1 6/6 for 2/2 (the model's repeat extends past the 20 bp pack interval into similar sequence).
+
+## Discrepancies
+
+Caller limits (no tralala bug):
+- **Read length.** GangSTR and HipSTR need enclosing or spanning reads: both are near 0 beyond 2 × read length and
+  GangSTR plateaus at ~30 CAG for every SCA7 allele ≥ 100 (its `RC` shows 0 FRR reads). Fully repetitive pairs of
+  long CAG/CTG alleles align (MAPQ 0) to the longest reference CTG tract, chr18 TCF4 (158 of 1,052 alignments for
+  SCA7 15/500), as bwa does on real data, so window-bound callers never see them. HipSTR no-calls most alleles > 100 bp.
+- **Impure tracts.** GangSTR, HipSTR and ScatTR get one pure primary motif: polyalanine GCN tracts (BPES, RUNX2,
+  PHOX2B, HOXA13-I/II/III, PABPN1, ARX, ZIC2) are sized at 19–52 % of truth by ScatTR at 750–1500 bp, and GangSTR returns
+  1/1 or a constant on RUNX2, PRNP, EIF4A3, SCA3 (CAA/AAG interruptions), SCA8, REGION_ARX and OPDM_TBC1D7.
+- **Discovery tools.** EHdn sees only anchored in-repeat reads: nothing at ≤ 120 bp, and with 2 × 151 bp reads the
+  count saturates near a fragment (SCA7 15/500 → 136 units). STRling's estimates are lower bounds beyond ~150 units.
+- **ScatTR** assumes a heterozygous expansion with the reference count as the other allele; short or homozygous
+  alleles get ~50 (hg38) or more, haploid alleles are overestimated.
+- **adVNTR** in Illumina mode reports at most what reads span; `--expansion` was not used.
+
+Window-only simulation (tralala realism, not a truth error): the BAM holds the locus window only, so every
+genome-wide statistic a caller derives is wrong. EHdn's depth is ~1e-6 (sizes recomputed above) and on hg19 it
+aborts ("Median of an empty array is undefined", 5 of 10 sweeps: loci on chr3, 4, 6, 9 and X): it takes depth
+from the first 23 `@SQ` contigs, which in UCSC hg19 order (chr1, chr10–chr19 with randoms, chr2, chr20, chr21)
+hold none of those loci's reads.
+GangSTR and ScatTR cannot learn insert size or depth. Spike-in into a genome-wide background (`call --background`
+with a full merge, the ponytail in `spike.py`) or genome-wide background reads (#60) would remove the workarounds.
+Two loci in segmental duplications (NIID_NOTCH2NLC, OPML1_NUTM2B-AS1) have almost no proper pairs in their flanks
+(mates align to the paralogs, MAPQ 0–5), as on real data; the flank stats therefore use every local pair.
+
+Catalogue limit found (tralala, not truth): **allele classes that delete a literal of a per-segment EH region.**
+SCA17_TBP `mid_lost` (copy 2: x = 8, mid = 0, y = 9) leaves CAG×17 where the catalogue has
+`(CAG)*CAACAGCAA(CAG)*`; EH calls x 11/15 and y 14/32 against truth 8/11 and 9/32 on both arms. `truth.json` is
+right; per-segment truth is not observable for such an allele. Reproducer: `tools/diverse.py` hg38
+SCA17_TBP XX sweep index 5 (`[{copy = 1, lengths = { y = 32 }}, {copy = 2, class = "mid_lost"}]`), then
+`bench.py call`. Possible fix: emit the single-interval EH entry (or flag the segment rows) for runs whose
+classes remove a literal.
+
+No coordinate, truth or reversed-build error: on hg38 ExpansionHunter is exact on 46/50 exp_in_read genotypes and
+on every XY normal genotype; its remaining short-allele misses are 120 bp alleles one unit short (GDPAG_GLS 21/40,
+DMD_DMD 20/40, OPDM4_RILPL1 11/40: spanning reads with ≤ 15 bp of flank are rare), the 20 bp EIF4A3 units and the
+SCA17 class above.
