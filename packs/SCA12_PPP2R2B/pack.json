@@ -467,35 +467,51 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "id": "PMC8513972",
+    "note": "A heterozygous expanded CAG repeat length of 64 repeats (Normal range 4-32) with 13 repeats in minor allele was noted in PPP2R2B gene confirming the diagnosis of SCA12.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8513972/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC11070597",
+    "note": "SCA12 is caused by a CAG repeat expansion within the 5\u2032-UTR region of the PPP2R2B gene on chr5q, which in healthy control is 4\u201332 repeats, whereas the pathogenic threshold for the disease onset is 43.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11070597/fullTextXML"
    },
    {
-    "id": "PMID:37906407",
-    "source": "PubMed"
+    "id": "PMC11564083",
+    "note": "for example, the median repeat size of PPP2R2B is higher in East and South Asians compared to Europeans (13 versus 10 repeats)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11564083/fullTextXML"
    },
    {
-    "note": "normal 6-32",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/PPP2R2B"
+    "id": "PMID:20931525",
+    "note": "Among the 300 healthy controls, the range of the CAG trinucleotide repeat number was 17 to 35 in SCA1, 14-28 in SCA2, 13-41 in SCA3/MJD, 4-16 in SCA6, 5-17 in SCA7, 5-21 in SCA12, 23-41 in SCA17, and 12-33 in DRPLA;",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:27864267",
+    "note": "In this study, we specifically describe the clinical behaviour of 18 patients who harbour CAG repeats in the range of 43-50 and compare their clinical behaviour with patients carrying typical pathogenic threshold length of 51 CAG repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27864267&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC13461124",
+    "note": "whereas the classic pathogenic range in affected SCA12 families has been described within the 51\u201378 repeat range. However, lower expanded alleles, particularly in the 43\u201350 repeat range and rarely around 40\u201342 repeats, have also been reported in patients [4, 8].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13461124/fullTextXML"
+   },
+   {
+    "id": "PMID:20301381",
+    "note": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301381&rettype=abstract&retmode=text"
    }
   ],
   "/ranges/bands/1": [
@@ -506,59 +522,100 @@
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "id": "PMC8513972",
+    "note": "A heterozygous expanded CAG repeat length of 64 repeats (Normal range 4-32) with 13 repeats in minor allele was noted in PPP2R2B gene confirming the diagnosis of SCA12.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8513972/fullTextXML"
+   },
+   {
+    "id": "PMC11070597",
+    "note": "SCA12 is caused by a CAG repeat expansion within the 5\u2032-UTR region of the PPP2R2B gene on chr5q, which in healthy control is 4\u201332 repeats, whereas the pathogenic threshold for the disease onset is 43.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11070597/fullTextXML"
+   },
+   {
+    "id": "PMC11564083",
+    "note": "for example, the median repeat size of PPP2R2B is higher in East and South Asians compared to Europeans (13 versus 10 repeats)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11564083/fullTextXML"
+   },
+   {
+    "id": "PMID:20931525",
+    "note": "Among the 300 healthy controls, the range of the CAG trinucleotide repeat number was 17 to 35 in SCA1, 14-28 in SCA2, 13-41 in SCA3/MJD, 4-16 in SCA6, 5-17 in SCA7, 5-21 in SCA12, 23-41 in SCA17, and 12-33 in DRPLA;",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:27864267",
+    "note": "In this study, we specifically describe the clinical behaviour of 18 patients who harbour CAG repeats in the range of 43-50 and compare their clinical behaviour with patients carrying typical pathogenic threshold length of 51 CAG repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27864267&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC13461124",
+    "note": "whereas the classic pathogenic range in affected SCA12 families has been described within the 51\u201378 repeat range. However, lower expanded alleles, particularly in the 43\u201350 repeat range and rarely around 40\u201342 repeats, have also been reported in patients [4, 8].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13461124/fullTextXML"
+   },
+   {
+    "id": "PMID:20301381",
+    "note": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301381&rettype=abstract&retmode=text"
    }
   ],
   "/ranges/bands/3": [
    {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/4": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC8513972",
+    "note": "A heterozygous expanded CAG repeat length of 64 repeats (Normal range 4-32) with 13 repeats in minor allele was noted in PPP2R2B gene confirming the diagnosis of SCA12.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8513972/fullTextXML"
    },
    {
-    "id": "PMID:37906407",
-    "source": "PubMed"
+    "id": "PMC11070597",
+    "note": "SCA12 is caused by a CAG repeat expansion within the 5\u2032-UTR region of the PPP2R2B gene on chr5q, which in healthy control is 4\u201332 repeats, whereas the pathogenic threshold for the disease onset is 43.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11070597/fullTextXML"
    },
    {
-    "note": "pathogenic >=51",
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/PPP2R2B"
+    "id": "PMC11564083",
+    "note": "for example, the median repeat size of PPP2R2B is higher in East and South Asians compared to Europeans (13 versus 10 repeats)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11564083/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA12_PPP2R2B"
+    "id": "PMID:20931525",
+    "note": "Among the 300 healthy controls, the range of the CAG trinucleotide repeat number was 17 to 35 in SCA1, 14-28 in SCA2, 13-41 in SCA3/MJD, 4-16 in SCA6, 5-17 in SCA7, 5-21 in SCA12, 23-41 in SCA17, and 12-33 in DRPLA;",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:27864267",
+    "note": "In this study, we specifically describe the clinical behaviour of 18 patients who harbour CAG repeats in the range of 43-50 and compare their clinical behaviour with patients carrying typical pathogenic threshold length of 51 CAG repeats.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27864267&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC13461124",
+    "note": "whereas the classic pathogenic range in affected SCA12 families has been described within the 51\u201378 repeat range. However, lower expanded alleles, particularly in the 43\u201350 repeat range and rarely around 40\u201342 repeats, have also been reported in patients [4, 8].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13461124/fullTextXML"
+   },
+   {
+    "id": "PMID:20301381",
+    "note": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301381&rettype=abstract&retmode=text"
    },
    {
     "note": "open-ended; reported pathogenic_max 78",
@@ -658,22 +715,17 @@
    {
     "label": "normal",
     "max": 32,
-    "min": 6
+    "min": 4
    },
    {
     "label": "uncertain",
-    "max": 39,
+    "max": 42,
     "min": 33
    },
    {
-    "label": "intermediate",
-    "max": 49,
-    "min": 40
-   },
-   {
-    "label": "uncertain",
+    "label": "reduced_penetrance",
     "max": 50,
-    "min": 50
+    "min": 43
    },
    {
     "label": "pathogenic",

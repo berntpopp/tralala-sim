@@ -247,6 +247,13 @@ class Builder(Genome):
         self.assertEqual([(b["label"], b["min"], b["max"]) for b in pack["ranges"]["bands"]],
                          [("normal", 5, 30), ("premutation", 31, 39), ("pathogenic", 40, None)])
 
+    def test_categories_without_pathogenic_open_the_top_band(self):
+        d = copy.deepcopy(DRAFT)
+        d["length_model"]["categories"] = f({"normal": [5, 30], "premutation": [35, 39], "risk": [40, 99]})
+        pack, _, _ = self.build(d)
+        self.assertEqual([(b["label"], b["min"], b["max"]) for b in pack["ranges"]["bands"]],
+                         [("normal", 5, 30), ("uncertain", 31, 34), ("premutation", 35, 39), ("risk", 40, None)])
+
     def test_half_band_is_an_error(self):
         d = copy.deepcopy(DRAFT)
         d["length_model"]["contraction_pathogenic_max"] = f(2)

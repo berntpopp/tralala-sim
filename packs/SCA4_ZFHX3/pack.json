@@ -469,66 +469,70 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
+    "id": "PMC10806739",
+    "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "PMC11957069",
+    "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML"
    },
    {
-    "id": "PMID:38035881",
-    "source": "PubMed"
+    "id": "PMC13602291",
+    "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML"
+   },
+   {
+    "id": "PMC11377680",
+    "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA4_ZFHX3"
+    "id": "PMC10806739",
+    "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML"
+   },
+   {
+    "id": "PMC11957069",
+    "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML"
+   },
+   {
+    "id": "PMC13602291",
+    "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML"
+   },
+   {
+    "id": "PMC11377680",
+    "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML"
    },
    {
     "note": "open-ended; reported pathogenic_max 74",
@@ -669,18 +673,18 @@
   "bands": [
    {
     "label": "normal",
-    "max": 26,
-    "min": 14
+    "max": 31,
+    "min": 11
    },
    {
-    "label": "intermediate",
-    "max": 45,
-    "min": 27
+    "label": "uncertain",
+    "max": 43,
+    "min": 32
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 46
+    "min": 44
    }
   ],
   "counted_segments": [

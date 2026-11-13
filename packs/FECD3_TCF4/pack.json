@@ -479,63 +479,85 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
+    "id": "PMC3504061",
+    "note": "This version of the sequence contains 25 tandem complete copies of a TGC repeat (shown in red), lying between a TCA trinucleotide on the 5\u2032 extremity and a series of TCC repeats on the 3\u2032 end.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML"
+   },
+   {
+    "id": "PMC5568371",
+    "note": "In cases, median repeat length was 53 and ranged from 11 to 115 whereas in controls it was 18 and ranged from 11 to 83 (Fig 2).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML"
+   },
+   {
+    "id": "PMID:9302263",
+    "note": "PCR and Southern blot analysis in pedigrees ascertained for a Johns Hopkins University bipolar disorder linkage study and in CEPH reference pedigrees revealed a tripartite distribution of CTG18.1 alleles with stable alleles (CTG10-CTG37), moderately enlarged and unstable alleles (CTG53-CTG250), and ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9302263&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC5985359",
+    "note": "A highly significant association between expansion of the CTG18.1 trinucleotide repeat (conservatively defined as \u226550 repeats) and FECD was identified (OR = 76.47; 95% CI: 47.45\u2013123.2; p = 5.69 \u00d7 10\u221271) in the white European-only portion of the cohort (n = 392; Table 1).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML"
+   },
+   {
+    "id": "PMC7988464",
+    "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
+    "note": "gap between reported ranges",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FECD3_TCF4"
+    "id": "PMC3504061",
+    "note": "This version of the sequence contains 25 tandem complete copies of a TGC repeat (shown in red), lying between a TCA trinucleotide on the 5\u2032 extremity and a series of TCC repeats on the 3\u2032 end.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3504061/fullTextXML"
    },
    {
-    "note": "open-ended; reported pathogenic_max 2600",
-    "source": "tralala build_pack"
+    "id": "PMC5568371",
+    "note": "In cases, median repeat length was 53 and ranged from 11 to 115 whereas in controls it was 18 and ranged from 11 to 83 (Fig 2).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5568371/fullTextXML"
    },
    {
-    "note": "STRchive evidence level Definitive",
+    "id": "PMID:9302263",
+    "note": "PCR and Southern blot analysis in pedigrees ascertained for a Johns Hopkins University bipolar disorder linkage study and in CEPH reference pedigrees revealed a tripartite distribution of CTG18.1 alleles with stable alleles (CTG10-CTG37), moderately enlarged and unstable alleles (CTG53-CTG250), and ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9302263&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC5985359",
+    "note": "A highly significant association between expansion of the CTG18.1 trinucleotide repeat (conservatively defined as \u226550 repeats) and FECD was identified (OR = 76.47; 95% CI: 47.45\u2013123.2; p = 5.69 \u00d7 10\u221271) in the white European-only portion of the cohort (n = 392; Table 1).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5985359/fullTextXML"
+   },
+   {
+    "id": "PMC7988464",
+    "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML"
+   },
+   {
+    "note": "open-ended top band; categories end at 2600",
     "source": "tralala build_pack"
    }
   ],
@@ -632,17 +654,17 @@
    {
     "label": "normal",
     "max": 39,
-    "min": 10
+    "min": 11
    },
    {
-    "label": "intermediate",
-    "max": 50,
+    "label": "uncertain",
+    "max": 49,
     "min": 40
    },
    {
-    "label": "pathogenic",
+    "label": "reduced_penetrance",
     "max": null,
-    "min": 51
+    "min": 50
    }
   ],
   "counted_segments": [

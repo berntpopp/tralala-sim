@@ -426,67 +426,91 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
+    "id": "PMID:32639022",
+    "note": "We describe here a large family with eight male members affected by a mild form of the spectrum, mostly auricular defects, harboring a hemizygous ZIC3 variant detected by familial exome sequencing: c.159_161dup p.(Ala55dup), resulting in an expansion of the normal 10 consecutive alanine residues to ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32639022&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:20452998",
+    "note": "In a patient with the VACTERL association a 6-nucleotide insertion was found in the GCC repeat of the ZIC3 gene, which is predicted to expand the amino-terminal polyalanine repeat from 10 to 12 polyalanines.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20452998&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMID:24123890",
+    "note": "Aberrant cytoplasmic localization and decreased luciferase transactivation were observed for all zinc-finger variants, but not for downstream or in-frame upstream variants, including both analyzed polyalanine expansions.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24123890&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC12202017",
+    "note": "We found 1 male proband and 1 female carrier with +1Ala who did not exhibit any reported OAVS-related phenotype themselves or in their family members. In addition, 1 male proband, 1 unrelated male healthy control, and 1 female carrier were identified as having +2Ala in ZIC3. Furthermore, another fem",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML"
+   },
+   {
+    "id": "PMC13538368",
+    "note": "Notably, six individuals carried dominant alleles for pediatric-onset RE disorders without symptoms, raising questions about the reported pathogenicity and penetrance of these expanded alleles. This includes the X-linked ZIC3 expansion26\u2014previously implicated in a reportedly male-lethal disorder\u2014ide",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML"
+   },
+   {
+    "id": "PMC11938676",
+    "note": "Disease loci with < 2 independent observations (DMD, ZIC3, TNR6CA, YEATS2, TBX1, NAXE, and RAI1 as of November 25, 2024) were removed from Figs. 1B and 3, given a lack of literature consensus to support establishing a reference for these loci.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11938676/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
     "id": "PMID:32639022",
-    "source": "PubMed"
+    "note": "We describe here a large family with eight male members affected by a mild form of the spectrum, mostly auricular defects, harboring a hemizygous ZIC3 variant detected by familial exome sequencing: c.159_161dup p.(Ala55dup), resulting in an expansion of the normal 10 consecutive alanine residues to ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32639022&rettype=abstract&retmode=text"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
-   }
-  ],
-  "/ranges/bands/2": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
+    "id": "PMID:20452998",
+    "note": "In a patient with the VACTERL association a 6-nucleotide insertion was found in the GCC repeat of the ZIC3 gene, which is predicted to expand the amino-terminal polyalanine repeat from 10 to 12 polyalanines.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20452998&rettype=abstract&retmode=text"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/VACTERLX_ZIC3"
+    "id": "PMID:24123890",
+    "note": "Aberrant cytoplasmic localization and decreased luciferase transactivation were observed for all zinc-finger variants, but not for downstream or in-frame upstream variants, including both analyzed polyalanine expansions.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24123890&rettype=abstract&retmode=text"
    },
    {
-    "note": "open-ended; reported pathogenic_max 12",
-    "source": "tralala build_pack"
+    "id": "PMC12202017",
+    "note": "We found 1 male proband and 1 female carrier with +1Ala who did not exhibit any reported OAVS-related phenotype themselves or in their family members. In addition, 1 male proband, 1 unrelated male healthy control, and 1 female carrier were identified as having +2Ala in ZIC3. Furthermore, another fem",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12202017/fullTextXML"
    },
    {
-    "note": "STRchive evidence level Limited",
+    "id": "PMC13538368",
+    "note": "Notably, six individuals carried dominant alleles for pediatric-onset RE disorders without symptoms, raising questions about the reported pathogenicity and penetrance of these expanded alleles. This includes the X-linked ZIC3 expansion26\u2014previously implicated in a reportedly male-lethal disorder\u2014ide",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/fullTextXML"
+   },
+   {
+    "id": "PMC11938676",
+    "note": "Disease loci with < 2 independent observations (DMD, ZIC3, TNR6CA, YEATS2, TBX1, NAXE, and RAI1 as of November 25, 2024) were removed from Figs. 1B and 3, given a lack of literature consensus to support establishing a reference for these loci.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11938676/fullTextXML"
+   },
+   {
+    "note": "open-ended top band; categories end at 12",
     "source": "tralala build_pack"
    }
   ],
@@ -620,14 +644,9 @@
     "min": 10
    },
    {
-    "label": "intermediate",
-    "max": 11,
-    "min": 11
-   },
-   {
-    "label": "pathogenic",
+    "label": "uncertain",
     "max": null,
-    "min": 12
+    "min": 11
    }
   ],
   "counted_segments": [

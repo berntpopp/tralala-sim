@@ -388,28 +388,21 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA2A_AFF3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA2A_AFF3"
+    "id": "PMC3998887",
+    "note": "PCR-based amplification and sequencing of the AFF3 CGG repeat in 200 control chromosomes revealed it to be highly polymorphic with a length ranging from 3 to 20 copies (Figure 3). The most frequent CGG allele contains eight repeats (as does the genomic reference sequence; chr2:100721261\u2013100721286; h",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3998887/fullTextXML"
    },
    {
-    "field": "benign_max",
-    "source": "STRchive seed"
-   },
-   {
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/AFF3"
+    "id": "PMC11560504",
+    "note": "While the distributions of AFF3 repeat alleles in the common polymorphic range (99% of control alleles were \u226438 copies) were indistinguishable between cases and controls, we observed a significant excess of long AFF3 alleles in probands in whom no other pathogenic mutation had been identified (p=0.0",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
    }
   ],
   "/ranges/bands/1": [
@@ -420,35 +413,24 @@
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA2A_AFF3"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "field": "pathogenic_min",
-    "source": "STRchive seed"
+    "id": "PMC3998887",
+    "note": "PCR-based amplification and sequencing of the AFF3 CGG repeat in 200 control chromosomes revealed it to be highly polymorphic with a length ranging from 3 to 20 copies (Figure 3). The most frequent CGG allele contains eight repeats (as does the genomic reference sequence; chr2:100721261\u2013100721286; h",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3998887/fullTextXML"
    },
    {
-    "source": "STRipy",
-    "url": "https://api.stripy.org/locus/AFF3"
+    "id": "PMC11560504",
+    "note": "While the distributions of AFF3 repeat alleles in the common polymorphic range (99% of control alleles were \u226438 copies) were indistinguishable between cases and controls, we observed a significant excess of long AFF3 alleles in probands in whom no other pathogenic mutation had been identified (p=0.0",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/FRA2A_AFF3"
-   },
-   {
-    "note": "open-ended; reported pathogenic_max 300",
-    "source": "tralala build_pack"
-   },
-   {
-    "note": "STRchive evidence level Definitive",
+    "note": "open-ended top band; categories end at 300",
     "source": "tralala build_pack"
    }
   ],
@@ -540,18 +522,18 @@
   "bands": [
    {
     "label": "normal",
-    "max": 20,
+    "max": 38,
     "min": 3
    },
    {
     "label": "uncertain",
-    "max": 299,
-    "min": 21
+    "max": 156,
+    "min": 39
    },
    {
-    "label": "pathogenic",
+    "label": "reduced_penetrance",
     "max": null,
-    "min": 300
+    "min": 157
    }
   ],
   "counted_segments": [

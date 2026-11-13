@@ -462,55 +462,67 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DMD_DMD"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DMD_DMD"
+    "id": "PMC13538368",
+    "note": "DMD\t(AAG)8\tAFR:1{ACB:0;ASW:1;ESN:0;GWD:0;LWK:0;MSL:0;YRI:0;};AMR:0{CLM:0;MXL:0;PEL:0;PUR:0;};EAS:0{CDX:0;CHB:0;CHS:0;JPT:0;KHV:0;};EUR:0{ASJ:0;CEU:0;FIN:0;GBR:0;IBS:0;TSI:0;};SAS:0{BEB:0;GIH:0;ITU:0;PJL:0;STU:0;};\tNA:0;AFR:1;EUR:0;EAS:0;SAS:0;AMR:0;",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/supplementaryFiles"
+   },
+   {
+    "id": "PMID:27417533",
+    "note": "As the size of the GAA repeat is limited to 11-33 within the general population our findings may provide a novel insight towards a Trinucleotide Repeat Expansion. Whether this TNR has an impact on the reported phenotype remains to be resolved.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27417533&rettype=abstract&retmode=text"
+   },
+   {
+    "id": "PMC11938676",
+    "note": "Instead, the DMD locus in males has our study's highest PG percentage (4.705%, ~ 1 per 20 males). A PG is identified in 0.089% of gnomAD females (~ 1 per 1,000), and 8.198% of females are carriers of an expanded allele.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11938676&retmode=xml"
+   },
+   {
+    "id": "PMC13370525",
+    "note": "One 2016 study proposed that a TR locus within the DMD gene may lead to a DMD phenotype27; although the DMD gene is known to underlie the DMD disease and there is substantive evidence at the gene-level, later population-level evidence demonstrated that the distribution of repeat sizes at this locus ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13370525&retmode=xml"
    }
   ],
   "/ranges/bands/1": [
    {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/2": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DMD_DMD"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/DMD_DMD"
+    "id": "PMC13538368",
+    "note": "DMD\t(AAG)8\tAFR:1{ACB:0;ASW:1;ESN:0;GWD:0;LWK:0;MSL:0;YRI:0;};AMR:0{CLM:0;MXL:0;PEL:0;PUR:0;};EAS:0{CDX:0;CHB:0;CHS:0;JPT:0;KHV:0;};EUR:0{ASJ:0;CEU:0;FIN:0;GBR:0;IBS:0;TSI:0;};SAS:0{BEB:0;GIH:0;ITU:0;PJL:0;STU:0;};\tNA:0;AFR:1;EUR:0;EAS:0;SAS:0;AMR:0;",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13538368/supplementaryFiles"
    },
    {
-    "note": "open-ended; reported pathogenic_max 82",
-    "source": "tralala build_pack"
+    "id": "PMID:27417533",
+    "note": "As the size of the GAA repeat is limited to 11-33 within the general population our findings may provide a novel insight towards a Trinucleotide Repeat Expansion. Whether this TNR has an impact on the reported phenotype remains to be resolved.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27417533&rettype=abstract&retmode=text"
    },
    {
-    "note": "STRchive evidence level Refuted",
-    "source": "tralala build_pack"
+    "id": "PMC11938676",
+    "note": "Instead, the DMD locus in males has our study's highest PG percentage (4.705%, ~ 1 per 20 males). A PG is identified in 0.089% of gnomAD females (~ 1 per 1,000), and 8.198% of females are carriers of an expanded allele.",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11938676&retmode=xml"
    },
    {
-    "note": "reported label pathogenic; evidence Refuted, so not emitted",
+    "id": "PMC13370525",
+    "note": "One 2016 study proposed that a TR locus within the DMD gene may lead to a DMD phenotype27; although the DMD gene is known to underlie the DMD disease and there is substantive evidence at the gene-level, later population-level evidence demonstrated that the distribution of repeat sizes at this locus ",
+    "source": "primary source (verified quote)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13370525&retmode=xml"
+   },
+   {
+    "note": "open-ended top band; categories end at 82",
     "source": "tralala build_pack"
    }
   ],
@@ -603,17 +615,12 @@
    {
     "label": "normal",
     "max": 33,
-    "min": 16
-   },
-   {
-    "label": "uncertain",
-    "max": 58,
-    "min": 34
+    "min": 8
    },
    {
     "label": "uncertain",
     "max": null,
-    "min": 59
+    "min": 34
    }
   ],
   "counted_segments": [

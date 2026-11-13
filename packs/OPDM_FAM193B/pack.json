@@ -393,20 +393,33 @@
   ],
   "/ranges/bands/0": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+    "id": "PMC11760257",
+    "note": "ONT sequencing revealed pure CGG repeats of 198 and 194 copies in the two affected siblings with a shorter tract of 158 pure CGG repeats in the unaffected mother.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML"
+   },
+   {
+    "id": "PMC12047269",
+    "note": "We observed similar tandem repeat numbers (RN A = 198, RN B = 194) for the two siblings and a smaller yet still expanded number in their unaffected parent (RN = 158), which could be consistent with a premutation allele that was expanded beyond a pathogenic threshold in both siblings ( Fig. 5 D).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047269/fullTextXML"
+   },
+   {
+    "id": "PMC10832122",
+    "note": "The heterozygous expansion was confirmed in the affected siblings using Oxford Nanopore long-read sequencing, but we are lacking confirmation in additional families.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10832122/fullTextXML"
+   },
+   {
+    "id": "PMC13278280",
+    "note": "In contrast, the substantially larger 675-copy CGG repeat identified here in an unaffected GREGoR participant was associated with strong transcriptional silencing, including a hypermethylation outlier, reduced chromatin accessibility by ATAC-seq, and underexpression by RNA-seq.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13278280/fullTextXML"
    }
   ],
   "/ranges/bands/1": [
@@ -417,44 +430,33 @@
   ],
   "/ranges/bands/2": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
-   }
-  ],
-  "/ranges/bands/3": [
-   {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/4": [
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+    "id": "PMC11760257",
+    "note": "ONT sequencing revealed pure CGG repeats of 198 and 194 copies in the two affected siblings with a shorter tract of 158 pure CGG repeats in the unaffected mother.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11760257/fullTextXML"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/OPDM_FAM193B"
+    "id": "PMC12047269",
+    "note": "We observed similar tandem repeat numbers (RN A = 198, RN B = 194) for the two siblings and a smaller yet still expanded number in their unaffected parent (RN = 158), which could be consistent with a premutation allele that was expanded beyond a pathogenic threshold in both siblings ( Fig. 5 D).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047269/fullTextXML"
+   },
+   {
+    "id": "PMC10832122",
+    "note": "The heterozygous expansion was confirmed in the affected siblings using Oxford Nanopore long-read sequencing, but we are lacking confirmation in additional families.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10832122/fullTextXML"
+   },
+   {
+    "id": "PMC13278280",
+    "note": "In contrast, the substantially larger 675-copy CGG repeat identified here in an unaffected GREGoR participant was associated with strong transcriptional silencing, including a hypermethylation outlier, reduced chromatin accessibility by ATAC-seq, and underexpression by RNA-seq.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13278280/fullTextXML"
    },
    {
     "note": "open-ended; reported pathogenic_max 198",
@@ -557,23 +559,13 @@
   "bands": [
    {
     "label": "normal",
-    "max": 50,
+    "max": 49,
     "min": 0
    },
    {
     "label": "uncertain",
-    "max": 157,
-    "min": 51
-   },
-   {
-    "label": "intermediate",
-    "max": 158,
-    "min": 158
-   },
-   {
-    "label": "uncertain",
     "max": 193,
-    "min": 159
+    "min": 50
    },
    {
     "label": "pathogenic",
