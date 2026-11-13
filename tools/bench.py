@@ -24,6 +24,8 @@ Tolerant columns: `within1` (every sorted allele within 1 unit of truth REPCN), 
 truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
 `config --reads short-reseq --reseq-profile P.reseq` simulates with ReSeq2 (P.reseq + P.reseq.ipf) and writes an
 adapters copy next to the run config; `--snps-per-kb X` adds random flank SNPs (`[emit] snps`).
+`call --background BG.bam` spikes each BAM into a real background first (tools/spike.py: BG reads in the
+simulated windows removed by name, simulated reads merged in); simulate at BG's depth (`config --coverage X`).
 `summary` aggregates rows per locus (or `--by stratum`): runs, exact-match and tolerant rates, mean abs_err.
 """
 import argparse
@@ -35,6 +37,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+import spike  # noqa: E402
 
 COLS = ["run", "bam", "locus", "chrom", "pos", "truth_repcn", "al_units", "truth_al_bp", "eh_repcn", "eh_repci",
         "exact", "exact_al_units", "abs_err", "within1", "within5pct", "within10pct", "signed_err", "ci_contains",
@@ -340,9 +345,10 @@ def call(a):
         truth = records(d / "truth.vcf")
         segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
-            prefix = d / "bench" / bam.stem
+            prefix = d / "bench" / (bam.stem + (".spike" if a.background else ""))  # keeps plain outputs
             prefix.parent.mkdir(exist_ok=True)
-            for row in compare(truth, run_caller(a, bam, d, prefix), segments, ci=a.caller == "expansionhunter"):
+            reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
+            for row in compare(truth, run_caller(a, reads, d, prefix), segments, ci=a.caller == "expansionhunter"):
                 rows.append({"run": str(d), "bam": bam.name, **row})
     text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
@@ -399,6 +405,7 @@ def main():
     k.add_argument("--strkit", default="strkit")
     k.add_argument("--trgt", default="trgt")
     k.add_argument("--sex", default="female", choices=["female", "male"])
+    k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
     k.add_argument("--threads", type=int, default=4)
     s = sub.add_parser("summary", help="per-locus (or per-stratum) match rates and mean abs error over call TSVs")
     s.add_argument("tsvs", nargs="+")
