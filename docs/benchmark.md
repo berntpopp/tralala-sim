@@ -22,7 +22,26 @@ BENCH_SBATCH="-p short" scripts/bench-slurm.sh WORK hg38.fa hg38 packs/*/pack.js
 python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --reads long --threads 1 --out d/run.toml
 tralala simulate d/run.toml --adapters my-adapters
 python3 -I tools/bench.py call d/out --caller longtr --reference hg38.fa --tsv d/calls.longtr.tsv   # or straglr, strkit, trgt (HiFi BAMs only)
+
+# ReSeq2 short reads (+ random flank SNPs); writes d/adapters/ with the profile paths set
+python3 -I tools/bench.py config packs/SCA7_ATXN7/pack.json --build hg38 --fasta hg38.fa --align genome \
+  --reads short-reseq --reseq-profile /models/Hs-Nova-TruSeq.reseq --snps-per-kb 1 --out d/run.toml
+tralala simulate d/run.toml --adapters d/adapters
+python3 -I tools/bench.py call d/out --reference hg38.fa --tsv d/calls.tsv
+python3 -I tools/bench.py summary --by stratum */calls.tsv   # or --by locus (default)
 ```
+
+`--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem" }`). It needs
+`--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
+`<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
+--adapters` takes (`scripts/bench-slurm.sh` still passes the shipped `adapters/`). `--snps-per-kb X`
+adds `[emit] snps = { random_per_kb = X, region = "flanks" }`; the default 0 writes the same config as
+before. Besides the columns below, `call` writes tolerant metrics against truth `REPCN`, per sorted
+allele: `within1` (|call - truth| <= 1), `within5pct` and `within10pct` (<= max(1, 5 % or 10 % of
+truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter only: both truth alleles
+inside `REPCI`; empty for the long-read callers) and `stratum`, the locus's longer truth allele in bp
+(`<=100`, `101-150`, `151-300`, `301-1000`, `>1000`; per-segment rows take their locus's stratum).
+`summary` adds `within1_rate` and `within10pct_rate` (`NA` for TSVs from an older `bench.py`).
 
 `config` writes an XX sample with copy 1 sampled from the pack and copy 2 swept over the pack's
 length bands (each band's min and finite max, plus twice the highest band min). It sweeps the counted,

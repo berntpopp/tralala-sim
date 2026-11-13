@@ -19,18 +19,28 @@ Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) a
 and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers report allele lengths, turned
 into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC, TRGT: AL) and compared the
 same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style release) runs on HiFi BAMs only.
-`summary` aggregates rows per locus: runs, exact-match rate, mean abs_err.
+Tolerant columns: `within1` (every sorted allele within 1 unit of truth REPCN), `within5pct`/`within10pct`
+(within max(1 unit, 5 %/10 % of truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter: every
+truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
+`config --reads short-reseq --reseq-profile P.reseq` simulates with ReSeq2 (P.reseq + P.reseq.ipf) and writes an
+adapters copy next to the run config; `--snps-per-kb X` adds random flank SNPs (`[emit] snps`).
+`summary` aggregates rows per locus (or `--by stratum`): runs, exact-match and tolerant rates, mean abs_err.
 """
 import argparse
 import gzip
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 COLS = ["run", "bam", "locus", "chrom", "pos", "truth_repcn", "al_units", "truth_al_bp", "eh_repcn", "eh_repci",
-        "exact", "exact_al_units", "abs_err"]
+        "exact", "exact_al_units", "abs_err", "within1", "within5pct", "within10pct", "signed_err", "ci_contains",
+        "stratum"]
+# Longer truth allele (bp): fits a 150 bp read with flank, about one read, about one fragment, longer.
+STRATA = [(100, "<=100"), (150, "101-150"), (300, "151-300"), (1000, "301-1000"), (float("inf"), ">1000")]
 
 RUN = """[run]
 seed    = {seed}
@@ -70,7 +80,25 @@ coverage = {coverage}
 # (one BAM each). The PBSIM3 adapters need their model paths set (`--adapters` copy, docs/adapters.md).
 LIBRARY = {"short": 'adapters = ["native_basic"]\nalign    = { native_basic = "bwa_mem" }',
            "long": 'adapters = ["pbsim3_hifi", "pbsim3_ont"]\n'
-                   'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }'}
+                   'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }',
+           # ReSeq2 2 x 150 bp: `config --reseq-profile` writes the profile paths into an adapters copy.
+           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem" }'}
+ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
+
+
+def reseq_adapters(profile, dest):
+    """Copy adapters/ to dest with reseq2's params set to profile and profile + '.ipf' (both must exist)."""
+    prof = Path(profile).resolve()
+    for f in (prof, Path(f"{prof}.ipf")):
+        if not f.is_file():
+            sys.exit(f"bench: ReSeq2 profile file {f} not found (need the .reseq and its .ipf next to it)")
+    shutil.copytree(ADAPTERS, dest, dirs_exist_ok=True)
+    toml = dest / "reseq2.toml"
+    text, n = re.subn(r"(?m)^params\s*=.*$", f'params = {{ stats = "{prof}", ipf = "{prof}.ipf" }}',
+                      toml.read_text())
+    if n != 1:
+        sys.exit(f"bench: {toml} has {n} params lines, expected 1")
+    toml.write_text(text)
 
 
 def sweep_values(pack):
@@ -99,12 +127,21 @@ def config(a):
     if not vals or not seg:
         sys.exit(f"bench: {pack['id']} has no length bands or repeat segment to sweep")
     out = Path(a.out)
+    if (a.reads == "short-reseq") != bool(a.reseq_profile):
+        sys.exit("bench: --reseq-profile goes with --reads short-reseq, and short-reseq needs it")
+    if a.snps_per_kb < 0:
+        sys.exit("bench: --snps-per-kb must be >= 0")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(RUN.format(seed=a.seed, out=Path(a.out_dir or out.parent / "out").resolve(), threads=a.threads,
-                              build=a.build, fasta=os.path.abspath(a.fasta), align=a.align,
-                              pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage,
-                              library=LIBRARY[a.reads], seg=seg,
-                              values=", ".join(map(str, vals))))
+    if a.reseq_profile:
+        reseq_adapters(a.reseq_profile, out.parent / "adapters")
+        print(f"bench: ReSeq2 adapters in {out.parent / 'adapters'} (tralala simulate --adapters ...)")
+    text = RUN.format(seed=a.seed, out=Path(a.out_dir or out.parent / "out").resolve(), threads=a.threads,
+                      build=a.build, fasta=os.path.abspath(a.fasta), align=a.align,
+                      pack=Path(a.pack).resolve(), flank=a.flank, coverage=a.coverage,
+                      library=LIBRARY[a.reads], seg=seg, values=", ".join(map(str, vals)))
+    if a.snps_per_kb:  # 0 leaves the config byte-identical to before
+        text += f'\n[emit]\nsnps = {{ random_per_kb = {a.snps_per_kb}, region = "flanks" }}\n'
+    out.write_text(text)
     print(f"{out}: {pack['id']} {seg} = {vals}")
 
 
@@ -223,12 +260,33 @@ def segment_truth(haps):
     return {k: sorted(v) for k, v in out.items()}
 
 
-def compare(truth, called, segments=None):
+def stratum(bp):
+    """Longer truth allele in bp -> its STRATA label."""
+    return next(label for top, label in STRATA if bp <= top)
+
+
+def tolerant(t, c, ci=None):
+    """Tolerant metrics for sorted truth t and sorted call c (None: no call). ci: ExpansionHunter REPCI text
+    ('10-12/38-45') or None for callers without one -> ci_contains ''."""
+    ok = c is not None and len(c) == len(t)
+    within = lambda p: int(ok and all(abs(x - y) <= max(1, p * y) for x, y in zip(c, t)))
+    out = {"within1": within(0), "within5pct": within(0.05), "within10pct": within(0.10),
+           "signed_err": sum(x - y for x, y in zip(c, t)) if ok else "NA", "ci_contains": ""}
+    if ci is not None and ci not in ("", "."):
+        # ponytail: intervals and truth are paired by sort order, wrong only if REPCIs cross; upgrade: pair by REPCN.
+        iv = sorted(tuple(int(x) for x in s.split("-")) for s in ci.split("/"))
+        out["ci_contains"] = int(len(iv) == len(t) and all(lo <= x <= hi for x, (lo, hi) in zip(t, iv)))
+    return out
+
+
+def compare(truth, called, segments=None, ci=True):
     """Rows for each truth locus (called may lack it: no call). A locus called per segment
-    (VariantIds `<locus>_<segment>` with truth in `segments`) gets one row per segment instead.
-    Pure: no files or tools."""
+    (VariantIds `<locus>_<segment>` with truth in `segments`) gets one row per segment instead, with the
+    locus's stratum. ci: REPCI holds unit intervals (ExpansionHunter). Pure: no files or tools."""
     rows = []
     for key, (chrom, pos, info, fmt) in sorted(truth.items()):
+        strat = stratum(max(int(x) for x in fmt["AL"].split(",")))
+        rci = lambda k: called[k][3].get("REPCI") if ci and k in called else None
         per_seg = sorted(k for k in called if k.startswith(key + "_") and k in (segments or {}))
         if key not in called and per_seg:
             for k in per_seg:
@@ -239,7 +297,8 @@ def compare(truth, called, segments=None):
                              "truth_al_bp": ".", "eh_repcn": "/".join(map(str, c)) if c else ".",
                              "eh_repci": called[k][3].get("REPCI", "."),
                              "exact": int(ok and c == t), "exact_al_units": int(ok and c == t),
-                             "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA"})
+                             "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA",
+                             **tolerant(t, c, rci(k)), "stratum": strat})
             continue
         motif = info["MOTIFS"].split(",")[0]
         al = [int(x) for x in fmt["AL"].split(",")]
@@ -252,7 +311,8 @@ def compare(truth, called, segments=None):
                      "eh_repcn": "/".join(map(str, c)) if c else ".",
                      "eh_repci": called[key][3].get("REPCI", ".") if key in called else ".",
                      "exact": int(ok and c == t), "exact_al_units": int(ok and c == u),
-                     "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA"})
+                     "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA",
+                     **tolerant(t, c, rci(key)), "stratum": strat})
     return rows
 
 
@@ -282,7 +342,7 @@ def call(a):
         for bam in bams:
             prefix = d / "bench" / bam.stem
             prefix.parent.mkdir(exist_ok=True)
-            for row in compare(truth, run_caller(a, bam, d, prefix), segments):
+            for row in compare(truth, run_caller(a, bam, d, prefix), segments, ci=a.caller == "expansionhunter"):
                 rows.append({"run": str(d), "bam": bam.name, **row})
     text = "\t".join(COLS) + "\n" + "".join("\t".join(str(r[c]) for c in COLS) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
@@ -293,15 +353,22 @@ def summary(a):
     for t in a.tsvs:
         lines = Path(t).read_text().splitlines()
         hdr = lines[0].split("\t")
+        if a.by not in hdr:
+            sys.exit(f"bench: {t} has no {a.by} column (written by an older bench.py; rerun `call`)")
         for ln in lines[1:]:
             r = dict(zip(hdr, ln.split("\t")))
-            per.setdefault(r["locus"], []).append(r)
-    print("locus\truns\texact\texact_rate\texact_al_units_rate\tmean_abs_err\tno_call")
-    for k, rs in sorted(per.items()):
+            per.setdefault(r[a.by], []).append(r)
+    order = [s for _, s in STRATA] if a.by == "stratum" else sorted(per)
+    # Tolerant rates are NA for rows from TSVs written before those columns existed.
+    rate = lambda rs, c: f"{sum(int(r[c]) for r in rs) / len(rs):.2f}" if all(c in r for r in rs) else "NA"
+    print(f"{a.by}\truns\texact\texact_rate\texact_al_units_rate\tmean_abs_err\tno_call\twithin1_rate\twithin10pct_rate")
+    for k in (k for k in order if k in per):
+        rs = per[k]
         errs = [int(r["abs_err"]) for r in rs if r["abs_err"] != "NA"]
-        ex, exu = sum(int(r["exact"]) for r in rs), sum(int(r["exact_al_units"]) for r in rs)
-        print(f"{k}\t{len(rs)}\t{ex}\t{ex / len(rs):.2f}\t{exu / len(rs):.2f}\t"
-              f"{sum(errs) / len(errs) if errs else float('nan'):.1f}\t{len(rs) - len(errs)}")
+        ex = sum(int(r["exact"]) for r in rs)
+        print(f"{k}\t{len(rs)}\t{ex}\t{rate(rs, 'exact')}\t{rate(rs, 'exact_al_units')}\t"
+              f"{sum(errs) / len(errs) if errs else float('nan'):.1f}\t{len(rs) - len(errs)}\t"
+              f"{rate(rs, 'within1')}\t{rate(rs, 'within10pct')}")
 
 
 def main():
@@ -319,6 +386,8 @@ def main():
     c.add_argument("--flank", type=int, default=2000)
     c.add_argument("--seed", type=int, default=1)
     c.add_argument("--threads", type=int, default=4)
+    c.add_argument("--reseq-profile", help="ReSeq2 .reseq profile for --reads short-reseq (its .ipf next to it)")
+    c.add_argument("--snps-per-kb", type=float, default=0.0, help="random flank SNPs per kb ([emit] snps; 0 = off)")
     k = sub.add_parser("call", help="run a caller on run/sweep dirs and compare with truth.vcf")
     k.add_argument("runs", nargs="+")
     k.add_argument("--reference", required=True, help="the genome FASTA the BAMs are aligned to")
@@ -331,8 +400,9 @@ def main():
     k.add_argument("--trgt", default="trgt")
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--threads", type=int, default=4)
-    s = sub.add_parser("summary", help="per-locus exact-match rate and mean abs error over call TSVs")
+    s = sub.add_parser("summary", help="per-locus (or per-stratum) match rates and mean abs error over call TSVs")
     s.add_argument("tsvs", nargs="+")
+    s.add_argument("--by", choices=["locus", "stratum"], default="locus")
     a = ap.parse_args()
     {"config": config, "call": call, "summary": summary}[a.cmd](a)
 
