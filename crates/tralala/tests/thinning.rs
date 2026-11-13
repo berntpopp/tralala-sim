@@ -102,9 +102,24 @@ fn capture_thins_flank_reads_deterministically() {
     let units = |rs: &[Vec<String>]| rs.iter().filter(|r| r[6] != ".").count();
     assert!(units(&half) * 2 >= units(&plain));
 
-    // No flank capture: every kept read touches the repeat.
-    let none = rows(&ok("none", "capture = { flank = 0.0 }\n", 1));
-    assert!(!none.is_empty() && none.iter().all(|r| r[6] != "."));
+    // No flank capture: every kept template touches the units [300, len - 300) (flank 300); its
+    // mates may both lie in the flanks, so `first_unit` can be `.`.
+    let out = ok("none", "capture = { flank = 0.0 }\n", 1);
+    let fa = fs::read_to_string(out.join("haplotypes.fa")).unwrap();
+    let lens: BTreeMap<&str, u64> = fa
+        .split('>')
+        .skip(1)
+        .map(|rec| {
+            let (name, seq) = rec.split_once('\n').unwrap();
+            (name, seq.lines().map(str::len).sum::<usize>() as u64)
+        })
+        .collect();
+    let none = rows(&out);
+    let touches = |r: &Vec<String>| {
+        let (s, e): (u64, u64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+        s < lens[r[1].as_str()] - 300 && e > 300
+    };
+    assert!(!none.is_empty() && none.iter().all(touches));
 }
 
 #[test]

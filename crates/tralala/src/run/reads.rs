@@ -141,7 +141,7 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             }
         }
         let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
-        let mut row = annotate(&job.asm, &name, &rec.name, span);
+        let mut row = annotate(&job.asm, &name, &rec.name, span, pair(&rec, mates.get(i)));
         if rejected {
             row.molecule = Some("adaptive_reject".into());
         }
@@ -178,7 +178,7 @@ fn collect_templates(
             .flatten()
             .map(|(s, e, st)| (s + base, e + base, st));
         let name = format!("tll:{}:{}:{}", c.run8, tpl.asm.name, rows.len() + 1);
-        let mut row = annotate(&tpl.asm, &name, &rec.name, span);
+        let mut row = annotate(&tpl.asm, &name, &rec.name, span, pair(&rec, mates.get(i)));
         if let Some((parent, label)) = &tpl.artefact {
             row.hap.clone_from(parent);
             row.molecule = Some(label.clone());
@@ -192,6 +192,11 @@ fn collect_templates(
         }
         r1.push(FastqRecord { name, ..rec });
     }
+}
+
+/// R1 and R2 lengths of a pair, for `annotate`'s sequenced intervals.
+fn pair(r1: &FastqRecord, r2: Option<&FastqRecord>) -> Option<(u64, u64)> {
+    r2.map(|m| (r1.seq.len() as u64, m.seq.len() as u64))
 }
 
 /// The origin of a read cut to its first `k` bases: they come from the start of `[s, e)` on the

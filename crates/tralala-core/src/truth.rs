@@ -20,24 +20,31 @@ pub struct ManifestRow {
     pub last_unit: Option<String>,
     /// Variant names overlapped, comma-joined in TSV.
     pub variants: Vec<String>,
-    /// The read covers every repeat unit of every repeat segment plus one flank base each side.
+    /// One read (or one mate) covers every unit of every segment plus one flank base each side.
     pub spans_repeat: bool,
     /// The artefact molecule the read came from (`artefact::Molecule::label`); `None` for a
     /// clean template. `hap` is then the parent haplotype and the coordinates are on the molecule.
     pub molecule: Option<String>,
 }
 
-/// Annotate one read interval against a haplotype's coordinate map.
+/// Annotate one read (template `span`) against a haplotype's coordinate map. `mates` = the R1
+/// and R2 lengths of a pair: only `[start, start + head)` and `[end - tail, end)` are sequenced
+/// (R1 at the start on `+`, at the end on `-`), so units, variants and `spans_repeat` come from
+/// those intervals while `hap_start`/`hap_end` stay the template span.
 ///
 /// Every non-flank map record counts as a unit (the map has no segment kinds; `reference`
-/// segments of a region pack are flank records), so `spans_repeat` means the read covers
+/// segments of a region pack are flank records), so `spans_repeat` means one read or mate covers
 /// `[first unit start - 1, last unit end + 1)`, every tract and the reference between them.
+///
+/// ponytail: mate lengths in bases stand in for bp, ignoring simulated indels; upgrade: per-mate
+/// origins from the adapter.
 #[must_use]
 pub fn annotate(
     hap: &Assembled,
     read_id: &str,
     orig_name: &str,
     span: Option<(u64, u64, char)>,
+    mates: Option<(u64, u64)>,
 ) -> ManifestRow {
     let units = || {
         hap.map.iter().filter_map(|r| match &r.kind {
@@ -63,13 +70,25 @@ pub fn annotate(
         spans_repeat: false,
         molecule: None,
     };
-    let Some((start, end, _)) = span else {
+    let Some((start, end, strand)) = span else {
         return row;
+    };
+    let seqd = match mates {
+        None => vec![(start, end)],
+        Some((l1, l2)) => {
+            let (head, tail) = if strand == '-' { (l2, l1) } else { (l1, l2) };
+            vec![
+                (start, start.saturating_add(head).min(end)),
+                (end.saturating_sub(tail).max(start), end),
+            ]
+        }
     };
     let label = |(_, _, seg, idx, sym, _): (u64, u64, &String, &u32, &String, _)| {
         format!("{seg}:{idx}:{sym}")
     };
-    let mut hits = units().filter(|u| start < u.1 && u.0 < end).peekable();
+    let mut hits = units()
+        .filter(|u| seqd.iter().any(|&(s, e)| s < u.1 && u.0 < e))
+        .peekable();
     row.first_unit = hits.peek().copied().map(label);
     for u in hits {
         if let Some(v) = u.5
@@ -80,7 +99,8 @@ pub fn annotate(
         row.last_unit = Some(label(u));
     }
     let (first, last) = (units().next(), units().next_back());
-    row.spans_repeat = matches!((first, last), (Some(f), Some(l)) if start < f.0 && end > l.1);
+    row.spans_repeat = matches!((first, last), (Some(f), Some(l))
+        if seqd.iter().any(|&(s, e)| s < f.0 && e > l.1));
     row
 }
 
@@ -158,22 +178,22 @@ mod tests {
     #[test]
     fn annotate_units_variants_span() {
         let h = hap();
-        let r = annotate(&h, "tll:x:hap1:1", "orig", Some((9, 20, '+')));
+        let r = annotate(&h, "tll:x:hap1:1", "orig", Some((9, 20, '+')), None);
         assert_eq!(r.first_unit.as_deref(), Some("rep:1:CAG"));
         assert_eq!(r.last_unit.as_deref(), Some("rep:3:CAG"));
         assert_eq!(r.variants, vec!["v1".to_string()]);
         assert!(r.spans_repeat);
         // Exactly the units, no flank base on either side: not spanning.
-        assert!(!annotate(&h, "a", "o", Some((10, 19, '+'))).spans_repeat);
-        assert!(!annotate(&h, "a", "o", Some((9, 19, '+'))).spans_repeat);
-        let r = annotate(&h, "a", "o", Some((14, 15, '-')));
+        assert!(!annotate(&h, "a", "o", Some((10, 19, '+')), None).spans_repeat);
+        assert!(!annotate(&h, "a", "o", Some((9, 19, '+')), None).spans_repeat);
+        let r = annotate(&h, "a", "o", Some((14, 15, '-')), None);
         assert_eq!(
             (r.first_unit.as_deref(), r.last_unit.as_deref()),
             (Some("rep:2:CAG"), Some("rep:2:CAG"))
         );
-        let r = annotate(&h, "a", "o", Some((0, 10, '.')));
+        let r = annotate(&h, "a", "o", Some((0, 10, '.')), None);
         assert_eq!((r.first_unit, r.strand, r.variants.len()), (None, None, 0));
-        let r = annotate(&h, "a", "o", None);
+        let r = annotate(&h, "a", "o", None, None);
         assert_eq!(
             (r.hap_start, r.first_unit, r.spans_repeat),
             (None, None, false)
@@ -181,11 +201,31 @@ mod tests {
     }
 
     #[test]
+    fn annotate_pairs_use_sequenced_mates() {
+        let h = hap();
+        // Template [0, 30) whose 8 bp mates leave the units [10, 19) in the unsequenced gap.
+        let r = annotate(&h, "a", "o", Some((0, 30, '+')), Some((8, 8)));
+        assert_eq!((r.hap_start, r.hap_end), (Some(0), Some(30)));
+        assert_eq!(
+            (r.first_unit, r.variants.len(), r.spans_repeat),
+            (None, 0, false)
+        );
+        // R2 (20 bp, at the start on '-') spans the repeat on its own; R1 only touches flank.
+        let r = annotate(&h, "a", "o", Some((5, 30, '-')), Some((4, 20)));
+        assert_eq!(r.last_unit.as_deref(), Some("rep:3:CAG"));
+        assert!(r.spans_repeat);
+        // Each mate covers one end of the repeat, none spans it.
+        let r = annotate(&h, "a", "o", Some((5, 25, '+')), Some((10, 10)));
+        assert_eq!(r.variants, vec!["v1".to_string()]);
+        assert!(!r.spans_repeat);
+    }
+
+    #[test]
     fn tsv_layout() {
         let h = hap();
         let rows = [
-            annotate(&h, "r1", "o1", Some((9, 20, '+'))),
-            annotate(&h, "r2", "o2", None),
+            annotate(&h, "r1", "o1", Some((9, 20, '+')), None),
+            annotate(&h, "r2", "o2", None, None),
         ];
         let tsv = manifest_tsv(&rows);
         let lines: Vec<&str> = tsv.lines().collect();
