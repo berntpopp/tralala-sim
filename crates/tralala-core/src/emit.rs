@@ -230,7 +230,6 @@ pub fn truth_vcf(
         }
         recs.extend(snv_records(l)?.into_iter().map(|(p, r)| (l.chrom, p, r)));
     }
-    // Stable: a flank SNV on the padding base stays after its repeat record.
     recs.sort_by_key(|r| (r.0, r.1));
     for (_, _, rec) in recs {
         out.push_str(&rec);
@@ -263,7 +262,8 @@ fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'
 }
 
 /// Flank SNPs of the GT components as phased SNV records `(POS, line)`, one per position. SNPs
-/// in a `reference` segment lie inside the pack interval, so they are already in the locus allele.
+/// in a `reference` segment lie inside the pack interval, so they are already in the locus allele;
+/// a SNP on the padding base (`POS = start0`) is in the repeat record's ALT.
 fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
     let gt_haps = gt_components(l)?;
     let (start0, end) = interval(l)?;
@@ -271,7 +271,7 @@ fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
     for (ci, (h, _)) in gt_haps.iter().enumerate() {
         for (_, s) in l.snps.iter().filter(|(n, _)| *n == h.name) {
             if let Target::Flank { ref_pos } = s.target
-                && (ref_pos <= start0 || ref_pos > end)
+                && (ref_pos < start0 || ref_pos > end)
             {
                 let e = at
                     .entry(ref_pos)
@@ -335,14 +335,21 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
         Vec::new(),
         Vec::new(),
     );
+    let full_ref = format!("{pad}{ref_body}");
     for (h, allele) in &gt_haps {
         let a = up(allele);
-        let idx = if a == ref_body {
+        // A flank SNP on the padding base is this allele's first base, not a record of its own.
+        let pad_snp = l
+            .snps
+            .iter()
+            .find(|(n, s)| *n == h.name && s.target == Target::Flank { ref_pos: start0 });
+        let full = pad_snp.map_or_else(|| pad.clone(), |(_, s)| up(&[s.alt])) + &a;
+        let idx = if full == full_ref {
             0
-        } else if let Some(i) = alts.iter().position(|x| *x == a) {
+        } else if let Some(i) = alts.iter().position(|x| *x == full) {
             i + 1
         } else {
-            alts.push(a.clone());
+            alts.push(full);
             alts.len()
         };
         gt.push(idx.to_string());
@@ -359,13 +366,10 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     let alt = if alts.is_empty() {
         ".".into()
     } else {
-        alts.iter()
-            .map(|a| format!("{pad}{a}"))
-            .collect::<Vec<_>>()
-            .join(",")
+        alts.join(",")
     };
     Ok(Some(format!(
-        "{}\t{start0}\t{id}\t{pad}{ref_body}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN{meth_key}\t{}:{}:{}:{}{meth_val}\n",
+        "{}\t{start0}\t{id}\t{full_ref}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN{meth_key}\t{}:{}:{}:{}{meth_val}\n",
         l.chrom,
         motifs.join(","),
         gt.join("|"),

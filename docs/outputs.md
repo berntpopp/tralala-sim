@@ -66,7 +66,9 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
 - One record per locus, sorted by contig and position. `ID` and `INFO/TRID` are the pack id (the
   STRchive id). `POS` is the padding base, so it equals the 0-based start of the pack interval;
   `INFO/END` is the interval end. `REF` is the padding base + the reference interval, and each
-  `ALT` is the padding base + a haplotype's allele. Records are not left-normalised (like TRGT).
+  `ALT` is the padding base + a haplotype's allele (a flank SNP of that haplotype on the padding
+  base replaces it there, so it gets no SNV record of its own). Records are not left-normalised
+  (like TRGT).
 - `INFO/MOTIFS`: the locus motifs in reference orientation. The first is the primary motif (see
   catalogues).
 - `GT` is phased, copy 1 first; a haploid copy (X in XY) gives `1` or `0`. Allele-level fields
