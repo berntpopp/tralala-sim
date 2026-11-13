@@ -29,18 +29,6 @@ fn job(seq: &[u8], quantity: Quantity) -> HaploidJob<'_> {
     }
 }
 
-fn revcomp(s: &[u8]) -> Vec<u8> {
-    s.iter()
-        .rev()
-        .map(|b| match b {
-            b'A' => b'T',
-            b'C' => b'G',
-            b'G' => b'C',
-            _ => b'A',
-        })
-        .collect()
-}
-
 #[test]
 fn render_drops_optional_pairs() {
     let work = TempDir::new("render");
@@ -588,11 +576,18 @@ fn sam_origins() {
 #[test]
 fn multi_record_templates_map_back_even_when_zmw_is_filtered() {
     let (src, w) = (TempDir::new("tplsrc"), TempDir::new("tpl"));
-    // 3 templates t0 (5 bp), t1 (filtered by ccs), t2 (4 bp).
-    let fq = "@S/3/ccs\trq:f:0.999\nACGT\n+\n~~~~\n@S/1/ccs\trq:f:0.998\nACGTA\n+\n~~~~~\n";
+    // Pick a seed where t0 (5 bp) draws '-' and t2 (4 bp) draws '+'; t1 is filtered by ccs.
+    let seed = (0..100)
+        .find(|&s| {
+            let mut r = tralala_core::rng::Stream::new(s, "template_strand");
+            let (a, _, c) = (r.below(2), r.below(2), r.below(2));
+            a == 1 && c == 0
+        })
+        .unwrap();
+    let fq = "@S/3/ccs\trq:f:0.999\nACGT\n+\n~~~~\n@S/1/ccs\trq:f:0.998\ntAC\n+\n~~~\n";
     fs::write(src.0.join("sim.hifi.fastq"), fq).unwrap();
-    let maf = "a\ns t0 0 5 + 5 ACGTA\ns S/1/0 0 5 + 5 ACGTA\n\n\
-               a\ns t1 0 6 + 6 TTTTTT\ns S/2/0 0 6 + 6 TTTTTT\n\n\
+    let maf = "a\ns t0 0 3 + 5 tAC\ns S/1/0 0 3 + 3 tAC\n\n\
+               a\ns t1 0 6 + 6 AAAAAA\ns S/2/0 0 6 + 6 AAAAAA\n\n\
                a\ns t2 0 4 + 4 ACGT\ns S/3/0 0 4 + 4 ACGT\n";
     fs::write(src.0.join("sim.maf.gz"), gz(&[maf])).unwrap();
     let script = format!("cp {}/* \"$0\"", src.0.display());
@@ -612,25 +607,25 @@ fn multi_record_templates_map_back_even_when_zmw_is_filtered() {
         },
         &w,
     );
-    let seqs: [&[u8]; 3] = [b"ACGTA", b"TTTTTT", b"ACGT"];
+    let seqs: [&[u8]; 3] = [b"ACGTa", b"TTTTTT", b"ACGT"];
     let out = adapter
         .simulate_templates(&TemplateJob {
             record: "hap1",
             templates: &seqs,
-            seed: 1,
+            seed,
             threads: 1,
         })
         .unwrap();
     let written = fs::read_to_string(w.0.join("hap1/hap1.fa")).unwrap();
-    assert!(written.contains(">t0\n") && written.contains(">t1\n") && written.contains(">t2\n"));
+    assert!(written.contains(">t0\ntACGT\n") && written.contains(">t2\nACGT\n"));
     assert_eq!(out.templates, [2, 0]);
-    assert_eq!(out.reads.origins, [Some((0, 4, '+')), Some((0, 5, '+'))]);
+    assert_eq!(out.reads.origins, [Some((0, 4, '+')), Some((2, 5, '-'))]);
 
     // Out-of-range template index in truth is a hard error.
     let bad = adapter.simulate_templates(&TemplateJob {
         record: "hap2",
         templates: &seqs[..2],
-        seed: 1,
+        seed,
         threads: 1,
     });
     assert!(
