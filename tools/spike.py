@@ -45,6 +45,18 @@ def windows(truth_haps, truth_vcf_records, provenance):
     return sorted(out)
 
 
+def flank_mids(truth_haps, truth_vcf_records):
+    """Middle half [(chrom, a, b)] of every locus flank record (reference coordinates): where simulated depth is flat,
+    away from the window edges (fragment ramp) and the repeat (expansion, GC and mapping effects)."""
+    out = set()
+    for h in truth_haps:
+        for m in h["map"]:
+            if "flank_ref_start0" in m and h["locus"] in truth_vcf_records:
+                a, n = m["flank_ref_start0"], m["hap"][1] - m["hap"][0]
+                out.add((truth_vcf_records[h["locus"]][0], a + n // 4, a + 3 * n // 4))
+    return sorted(out)
+
+
 def ref_len(cigar):
     """Reference bases an alignment covers (M D N = X); `*` (unmapped mate placed at its mate) -> 1."""
     n = sum(int(k) for k, op in CIGAR.findall(cigar) if op in "MDN=X")
@@ -140,8 +152,9 @@ def spike(run_dir, bam, background, reference, prefix, threads, records):
     eh = json.loads((d / "catalogs" / "expansionhunter.json").read_text())
     if "OfftargetRegions" in json.dumps(eh):
         sys.exit("spike: the EH catalogue has OfftargetRegions; the subset merge would miss reads there (see spike.py)")
-    wins = windows(json.loads((d / "truth.json").read_text()), records,
-                   json.loads((d / "provenance.json").read_text()))
+    haps = json.loads((d / "truth.json").read_text())
+    wins = windows(haps, records, json.loads((d / "provenance.json").read_text()))
+    mids = flank_mids(haps, records)
     bed = Path(f"{prefix}.bed")
     bed.write_text("".join(f"{c}\t{max(0, s - PAD)}\t{e + PAD}\n" for c, s, e in wins))
     bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
@@ -150,7 +163,10 @@ def spike(run_dir, bam, background, reference, prefix, threads, records):
     kept = drop_windows(bg, wins)
     for c, s, e in wins:  # coverage of the background next to the window vs the simulated flank
         bg_dp = (depth(kept, c, max(0, s - 5000), s) + depth(kept, c, e, e + 5000)) / 2
-        sim_dp = depth(sim, c, s + 500, s + 1500)
+        probes = [(a, b) for mc, a, b in mids if mc == c and s <= a and b <= e and a < b]
+        if not probes:  # paralog windows have no flank record
+            continue
+        sim_dp = sum(depth(sim, c, a, b) for a, b in probes) / len(probes)
         if sim_dp and abs(bg_dp - sim_dp) > 0.2 * sim_dp:
             print(f"spike: warning: {c}:{s}-{e} background depth {bg_dp:.1f}x vs simulated {sim_dp:.1f}x "
                   f"(> 20 %; simulate with `bench.py config --coverage {bg_dp:.0f}`)", file=sys.stderr)

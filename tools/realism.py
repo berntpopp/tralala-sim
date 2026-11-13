@@ -185,6 +185,8 @@ def locus_features(reads, locus, window, gc):
     for x in reads:
         cls = "repeat" if x["pos"] < re_ + NEAR and x["end"] > rs - NEAR else "flank"
         aligned = sum(b - a for a, b in x["blocks"])
+        if not aligned or not x["qlen"]:  # no aligned reference base or query (all-clip CIGAR): no rates
+            continue
         for a, b in x["blocks"]:
             a, b = max(a, lo), min(b, hi)
             if a < b:

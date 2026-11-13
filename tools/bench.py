@@ -99,8 +99,8 @@ def reseq_adapters(profile, dest):
             sys.exit(f"bench: ReSeq2 profile file {f} not found (need the .reseq and its .ipf next to it)")
     shutil.copytree(ADAPTERS, dest, dirs_exist_ok=True)
     toml = dest / "reseq2.toml"
-    text, n = re.subn(r"(?m)^params\s*=.*$", f'params = {{ stats = "{prof}", ipf = "{prof}.ipf" }}',
-                      toml.read_text())
+    line = f"params = {{ stats = {json.dumps(str(prof))}, ipf = {json.dumps(f'{prof}.ipf')} }}"
+    text, n = re.subn(r"(?m)^params\s*=.*$", lambda _: line, toml.read_text())  # lambda: no \ escapes
     if n != 1:
         sys.exit(f"bench: {toml} has {n} params lines, expected 1")
     toml.write_text(text)
@@ -181,7 +181,7 @@ def lr_records(text, caller, motifs=None):
         if caller == "longtr":
             key, n = f[2], int(info["END"]) - int(info["START"]) + 1
             m = len(motifs[key].split(",")[0])
-            units = [(n + int(b)) / m for b in fmt.get("GB", ".").split("|") if b != "."]
+            units = [(n + int(b)) / m for b in re.split("[|/]", fmt.get("GB", ".")) if b != "."]
         elif caller == "straglr":
             key, rb = info["LOCUS"], [int(x) for x in info.get("RB", "").split(",") if x]
             sizes = [int(info["END"]) - int(f[1])] + rb
@@ -270,6 +270,17 @@ def stratum(bp):
     return next(label for top, label in STRATA if bp <= top)
 
 
+def paired_ci(fmt):
+    """REPCI reordered to sorted-REPCN order, so each allele keeps its own interval ('20/15', '10-30/14-16' ->
+    '14-16/10-30'); None or '.' when absent or not parseable."""
+    ci, cn = fmt.get("REPCI"), fmt.get("REPCN", "")
+    try:
+        pairs = sorted(zip((int(x) for x in cn.split("/")), ci.split("/"), strict=True))
+    except (AttributeError, ValueError):
+        return ci
+    return "/".join(i for _, i in pairs)
+
+
 def tolerant(t, c, ci=None):
     """Tolerant metrics for sorted truth t and sorted call c (None: no call). ci: ExpansionHunter REPCI text
     ('10-12/38-45') or None for callers without one -> ci_contains ''."""
@@ -278,8 +289,7 @@ def tolerant(t, c, ci=None):
     out = {"within1": within(0), "within5pct": within(0.05), "within10pct": within(0.10),
            "signed_err": sum(x - y for x, y in zip(c, t)) if ok else "NA", "ci_contains": ""}
     if ci is not None and ci not in ("", "."):
-        # ponytail: intervals and truth are paired by sort order, wrong only if REPCIs cross; upgrade: pair by REPCN.
-        iv = sorted(tuple(int(x) for x in s.split("-")) for s in ci.split("/"))
+        iv = [tuple(int(x) for x in s.split("-")) for s in ci.split("/")]  # in sorted-call order (paired_ci)
         out["ci_contains"] = int(len(iv) == len(t) and all(lo <= x <= hi for x, (lo, hi) in zip(t, iv)))
     return out
 
@@ -291,7 +301,7 @@ def compare(truth, called, segments=None, ci=True):
     rows = []
     for key, (chrom, pos, info, fmt) in sorted(truth.items()):
         band = stratum(max(int(x) for x in fmt["AL"].split(",")))
-        rci = lambda k: called[k][3].get("REPCI") if ci and k in called else None
+        rci = lambda k: paired_ci(called[k][3]) if ci and k in called else None
         per_seg = sorted(k for k in called if k.startswith(key + "_") and k in (segments or {}))
         if key not in called and per_seg:
             for k in per_seg:

@@ -21,6 +21,13 @@ class Spike(unittest.TestCase):
         with self.assertRaises(SystemExit):
             spike.windows(HAPS, {}, {})
 
+    def test_flank_mids_stay_inside_flanks(self):
+        mids = spike.flank_mids(HAPS, {"L": ("chr1", "1000", {}, {})})
+        self.assertTrue(mids)
+        for c, a, b in mids:  # strictly inside some flank record, never in the repeat
+            self.assertTrue(any(m["flank_ref_start0"] < a < b < m["flank_ref_start0"] + m["hap"][1] - m["hap"][0]
+                                for h in HAPS for m in h["map"] if "flank_ref_start0" in m))
+
     def test_overlap_uses_cigar_reference_length(self):
         w = [("chr1", 1000, 1660)]
         # 1-based 991 + 10M covers 0-based 990..999: just left of the window; 5M5D reaches 1000 (D consumes ref).

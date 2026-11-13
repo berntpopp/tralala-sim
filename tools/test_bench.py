@@ -70,6 +70,8 @@ class LongRead(unittest.TestCase):
         nocall = H + "chr3\t63912686\tSCA7\tCAG\t.\t.\t.\tSTART=63912686;END=63912715;PERIOD=3\tGT:GB\t.:.\n"
         rep = lambda t, c: {k: v[3]["REPCN"] for k, v in bench.lr_records(t, c).items()}
         self.assertEqual(bench.lr_records(longtr, "longtr", {"SCA7": "CAG"})["SCA7"][3]["REPCN"], "12/60")
+        self.assertEqual(bench.lr_records(longtr.replace("1|2:6|150", "1/2:6/150"), "longtr", {"SCA7": "CAG"})
+                         ["SCA7"][3]["REPCN"], "12/60")  # unphased GB (#79)
         # FRDA pilot record: a motif list gives PERIOD=-1, so units use the catalogue's first motif (18 bp + GB)
         frda = H + ("chr9\t69037286\tFRDA\tGAA\tG,G\t.\t.\tSTART=69037287;END=69037304;MOTIF=GAA,GAAGGA;PERIOD=-1\t"
                     "GT:GB\t1|2:-3|44\n")
@@ -98,6 +100,12 @@ class LongRead(unittest.TestCase):
 
 class Tolerant(unittest.TestCase):
     def test_metrics(self):
+        # CIs follow their REPCN allele, not their own sort order (#79)
+        self.assertEqual(bench.paired_ci({"REPCN": "20/15", "REPCI": "10-30/14-16"}), "14-16/10-30")
+        self.assertEqual(bench.tolerant([15, 20], [15, 20], bench.paired_ci({"REPCN": "15/20", "REPCI": "14-16/10-30"}))
+                         ["ci_contains"], 1)
+        self.assertIsNone(bench.paired_ci({"REPCN": "15/20"}))
+        self.assertEqual(bench.paired_ci({"REPCN": ".", "REPCI": "."}), ".")
         m = bench.tolerant([10, 38], [11, 36], "10-12/30-37")
         self.assertEqual(m, {"within1": 0, "within5pct": 0, "within10pct": 1, "signed_err": -1, "ci_contains": 0})
         m = bench.tolerant([10, 100], [9, 105], "8-10/101-110")  # 5 % of 100 = 5; 1 unit floor for 10
