@@ -32,8 +32,18 @@ pub(super) fn simulate_jobs(
         if let Some(k) = &job.key {
             path = format!("{path}/{k}");
         }
+        let clean: String = job
+            .asm
+            .name
+            .chars()
+            .map(|ch| if matches!(ch, '/' | '\\') { '_' } else { ch })
+            .collect();
+        let record = match &job.key {
+            Some(k) => format!("{clean}.{k}"),
+            None => clean,
+        };
         sim.simulate(&HaploidJob {
-            record: &job.asm.name,
+            record: &record,
             sequence: &job.asm.sequence[job.offset..job.offset + job.len],
             quantity: job.quantity,
             seed: derive_seed(c.cfg.run.seed, &path),
@@ -127,6 +137,7 @@ mod tests {
                 asm: std::borrow::Cow::Borrowed(a),
                 offset: 0,
                 len: 4,
+                ref_offset: 0,
                 quantity: Quantity::Reads(1),
                 artefact: None,
                 key: None,

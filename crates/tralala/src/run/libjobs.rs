@@ -111,10 +111,17 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
             .reference
             .get(&cfg.sample.build)
             .is_some_and(|r| r.align == AlignTo::Genome);
-        if lib.paralogs() && !align.is_empty() && !genome {
+        let cas9_off = matches!(
+            lib,
+            Library::Cas9 {
+                off_target_fraction,
+                ..
+            } if *off_target_fraction > 0.0
+        );
+        if (lib.paralogs() || cas9_off) && !align.is_empty() && !genome {
             return Err(format!(
-                "config: library {i}: paralogs = true with align needs [reference.{}] \
-                 align = \"genome\" (region mode cannot place paralog reads)",
+                "config: library {i}: paralogs or cas9 off-target reads with align need \
+                 [reference.{}] align = \"genome\" (region mode covers only the loci)",
                 cfg.sample.build
             ));
         }
@@ -128,6 +135,8 @@ pub(super) struct Job<'a> {
     pub(super) asm: Cow<'a, Assembled>,
     pub(super) offset: usize,
     pub(super) len: usize,
+    /// Reference coordinate offset added to read origins (genome-wide background windows).
+    pub(super) ref_offset: u64,
     pub(super) quantity: Quantity,
     /// An artefact molecule's (parent haplotype, manifest `molecule` label).
     pub(super) artefact: Option<(String, String)>,
@@ -195,6 +204,7 @@ fn wgs_jobs<'a>(
                 asm: Cow::Borrowed(a),
                 offset: 0,
                 len: a.sequence.len(),
+                ref_offset: 0,
                 quantity: Quantity::Coverage(c * share(clean) * m),
                 artefact: None,
                 key: None,
@@ -206,6 +216,7 @@ fn wgs_jobs<'a>(
                 probes: probes(&mol.asm, &l.chrom, repeat),
                 offset: mol.offset,
                 len: mol.len,
+                ref_offset: 0,
                 quantity: Quantity::Coverage(c * share(mol.reads) * m),
                 artefact: Some((mol.parent, mol.label)),
                 key: None,
@@ -220,6 +231,7 @@ fn wgs_jobs<'a>(
             asm: Cow::Borrowed(p),
             offset: 0,
             len: p.sequence.len(),
+            ref_offset: 0,
             quantity: Quantity::Coverage(coverage * m),
             artefact: None,
             key: None,
@@ -246,7 +258,7 @@ pub(super) fn library_jobs<'a>(
     li: usize,
     seed: u64,
     loci: &'a [Locus],
-    beds: &super::probes::Beds,
+    beds: &'a super::probes::Beds,
 ) -> Res<Vec<Job<'a>>> {
     match lib {
         Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, beds.probes.get(&li)),
@@ -297,9 +309,7 @@ pub(super) fn library_jobs<'a>(
             };
             Ok(amplicon_jobs(&l.asm, &spans, carved))
         }
-        Library::Cas9 { .. } => {
-            cas9_jobs(lib, li, seed, loci, beds.cuts.get(&li).map(Vec::as_slice))
-        }
+        Library::Cas9 { .. } => cas9_jobs(lib, li, seed, loci, beds),
     }
 }
 
@@ -323,8 +333,8 @@ fn hap_cuts(
     }
 }
 
-/// Cas9: reads split over every haplotype of every locus by fraction (largest remainder), then
-/// one job per distinct molecule (stream `cas9/{li}/{hap}`); off-target molecules are labelled.
+/// Cas9: `reads` split into on- and off-target; on-target split over haplotypes by fraction
+/// (streams `cas9/{li}/{hap}`), off-target from genome-wide reference intervals (`cas9/{li}/off_target`).
 ///
 /// ponytail: `guides` gives one guide pair for all loci of the run (use `cuts` for multi-locus
 /// panels); upgrade: guide pairs per pack.
@@ -333,7 +343,7 @@ fn cas9_jobs<'a>(
     li: usize,
     seed: u64,
     loci: &'a [Locus],
-    cut_beds: Option<&[(u64, u64)]>,
+    beds: &'a super::probes::Beds,
 ) -> Res<Vec<Job<'a>>> {
     let Library::Cas9 {
         guides,
@@ -341,11 +351,19 @@ fn cas9_jobs<'a>(
         length,
         reads,
         off_target_fraction,
+        off_target_length,
         ..
     } = lib
     else {
         return Err("unreachable: not a cas9 library".into());
     };
+    let design = cas9::Design {
+        mode: *mode,
+        length: *length,
+        off_target_fraction: *off_target_fraction,
+        off_target_length: *off_target_length,
+    };
+    let cut_beds = beds.cuts.get(&li).map(Vec::as_slice);
     let haps: Vec<(usize, &Locus, &Assembled, f64)> = loci
         .iter()
         .enumerate()
@@ -356,40 +374,52 @@ fn cas9_jobs<'a>(
                 .map(move |(a, h)| (idx, l, a, h.fraction))
         })
         .collect();
-    let design = cas9::Design {
-        mode: *mode,
-        length: *length,
-        off_target_fraction: *off_target_fraction,
-    };
+    let (on_reads, _) = cas9::split_reads(*reads, *off_target_fraction);
     let weights: Vec<f64> = haps.iter().map(|h| h.3).collect();
-    let counts = library::largest_remainder(&weights, *reads);
+    let counts = library::largest_remainder(&weights, on_reads);
     let mut jobs = Vec::new();
     for ((idx, l, a, _), n) in haps.into_iter().zip(counts) {
         let cuts = hap_cuts(guides.as_ref(), cut_beds, idx, l, a)?;
         let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", a.name));
         let pieces =
             cas9::molecules(a.sequence.len(), cuts, &design, n, &mut rng).map_err(ctx(&a.name))?;
-        jobs.extend(pieces.into_iter().map(|p| {
-            Job {
-                asm: Cow::Borrowed(a),
-                offset: p.start,
-                len: p.end - p.start,
-                quantity: Quantity::Reads(p.reads),
-                artefact: p
-                    .off_target
-                    .then(|| (a.name.clone(), "off_target".to_owned())),
-                key: Some(format!(
-                    "{}{}-{}",
-                    if p.off_target { "off" } else { "on" },
-                    p.start,
-                    p.end
-                )),
-                target: None,
-                probes: Vec::new(),
-            }
-        }));
+        jobs.extend(pieces.into_iter().map(|p| on_piece_job(a, p)));
     }
+    let off = beds.off_targets.get(&li).map_or(&[][..], Vec::as_slice);
+    jobs.extend(off.iter().map(off_window_job));
     Ok(jobs)
+}
+
+fn on_piece_job(a: &Assembled, p: cas9::Piece) -> Job<'_> {
+    Job {
+        asm: Cow::Borrowed(a),
+        offset: p.start,
+        len: p.end - p.start,
+        ref_offset: 0,
+        quantity: Quantity::Reads(p.reads),
+        artefact: None,
+        key: Some(format!("on{}-{}", p.start, p.end)),
+        target: None,
+        probes: Vec::new(),
+    }
+}
+
+fn off_window_job(w: &super::offtarget::OffWindow) -> Job<'_> {
+    Job {
+        asm: Cow::Borrowed(&w.asm),
+        offset: 0,
+        len: w.asm.sequence.len(),
+        ref_offset: w.start0,
+        quantity: Quantity::Reads(w.reads),
+        artefact: Some((w.asm.name.clone(), "off_target".to_owned())),
+        key: Some(format!(
+            "off{}-{}",
+            w.start0,
+            w.start0 + w.asm.sequence.len() as u64
+        )),
+        target: None,
+        probes: Vec::new(),
+    }
 }
 
 /// Each haplotype's clean amplicon job, followed by its artefact molecules' jobs.
@@ -404,6 +434,7 @@ fn amplicon_jobs<'a>(
             asm: Cow::Borrowed(a),
             offset: *s,
             len: e - s,
+            ref_offset: 0,
             quantity: Quantity::Reads(n),
             artefact: None,
             key: None,
@@ -414,6 +445,7 @@ fn amplicon_jobs<'a>(
             asm: Cow::Owned(m.asm),
             offset: m.offset,
             len: m.len,
+            ref_offset: 0,
             quantity: Quantity::Reads(m.reads),
             artefact: Some((m.parent, m.label)),
             key: None,

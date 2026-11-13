@@ -77,6 +77,7 @@ mode     = "one_end"           # both_ends (cut to cut) | one_end (nCATS: from a
 length   = { mean = 15000, sd = 5000 }   # one_end only (required there)
 reads    = 2000
 off_target_fraction = 0.05     # optional, in [0, 1]
+off_target_length   = { mean = 4000, sd = 1500 }   # required when off_target_fraction > 0
 adapters = ["pbsim3_ont"]
 
 [emit]
@@ -96,7 +97,7 @@ Validation, all errors:
 - Variant names exist, units are within range and allowed, and there are no duplicate targets.
 - Adapter ids resolve to files under `adapters/`. Amplicon primers are found exactly once on each haplotype; an assay that would fail is reported before any simulation runs.
 - `stutter` (`per_unit`, `expand_fraction`, or a preset `"pcr"` / `"pcr_free"`) exists on `wgs` and `amplicon` libraries, `chimera_rate` on `amplicon` libraries only; `gc` also takes those preset names; an unknown preset name is an error; every rate lies in [0, 1] (checked by `tralala validate` too). They are left out of the fingerprint when absent, so a library without them is byte-identical to before.
-- `cas9` sets either `cuts` (a BED with one `start < end` flanking cut pair per locus; hashed as `inputs["cuts/{library}"]`) or `guides` (two 20-nt A/C/G/T protospacers, each matching once with PAM on every haplotype, `one_end` guides facing the target); `length` is required for `one_end` and rejected for `both_ends` (mean >= 1, sd >= 0); `off_target_fraction` lies in [0, 1].
+- `cas9` sets either `cuts` (a BED with one `start < end` flanking cut pair per locus; hashed as `inputs["cuts/{library}"]`) or `guides` (two 20-nt A/C/G/T protospacers, each matching once with PAM on every haplotype, `one_end` guides facing the target); `length` is required for `one_end` and rejected for `both_ends` (mean >= 1, sd >= 0); `off_target_fraction` lies in [0, 1] and requires `off_target_length = { mean, sd }` (mean >= 1, sd >= 0) when > 0 (and `align = "genome"` when `align` is set).
 - `probes` exists on `wgs` libraries only; `overlap` (default 0.5) lies in (0, 1], `off_target` in [0, 1]; the BED must parse (>= 3 tab-separated fields, integer `start < end`) and name only contigs of the sample build's `.fai`; it needs read origins like `capture`. Its content hash is `inputs["probes/{library}"]`.
 - `adaptive` exists on `wgs` libraries only; `reject_len` has mean >= 1 and sd >= 0; it needs read origins (no `haplotype_only` adapter) and single-end reads.
 - `capture`, `gc` and `paralogs` exist on `wgs` libraries only (an amplicon library rejects them as unknown keys). Capture keys are `flank` or a segment id (base or allele-class segment) of one of the run's packs; weights are finite and ≥ 0; GC fractions lie in [0, 1] and strictly increase. A thinned library may not use an adapter with `origin.kind = "haplotype_only"`. `paralogs = true` together with `align` needs `[reference.<build>] align = "genome"`.

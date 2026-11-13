@@ -26,6 +26,7 @@ use crate::io::{fetch, read_fai, write_fasta};
 mod fingerprint;
 mod jobs;
 mod libjobs;
+mod offtarget;
 mod probes;
 mod reads;
 mod snps;

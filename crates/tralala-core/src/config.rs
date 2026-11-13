@@ -231,9 +231,13 @@ pub enum Library {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         length: Option<crate::cas9::MoleculeLength>,
         reads: u64,
-        /// Share of reads from random fragments of the haplotype window.
+        /// Share of reads from random genome-wide intervals of the sample build's reference.
         #[serde(default, skip_serializing_if = "is_zero")]
         off_target_fraction: f64,
+        /// Molecule length `{ mean, sd }` of genome-wide off-target fragments (required when
+        /// `off_target_fraction > 0`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        off_target_length: Option<crate::cas9::MoleculeLength>,
         adapters: Vec<String>,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
@@ -448,6 +452,7 @@ impl RunConfig {
                 mode,
                 length,
                 off_target_fraction,
+                off_target_length,
                 ..
             } = l
             {
@@ -455,6 +460,7 @@ impl RunConfig {
                     mode: *mode,
                     length: *length,
                     off_target_fraction: *off_target_fraction,
+                    off_target_length: *off_target_length,
                 };
                 p.extend(crate::cas9::check(guides.as_ref(), cuts.as_deref(), &d));
             }

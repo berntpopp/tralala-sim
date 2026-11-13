@@ -140,7 +140,8 @@ fn both_ends_reads_stay_between_the_cuts_and_truth_is_untouched() {
 fn one_end_with_off_target_is_independent_of_threads() {
     let l = lib(
         "one_end",
-        "length = { mean = 250, sd = 60 }\noff_target_fraction = 0.25\n",
+        "length = { mean = 250, sd = 60 }\noff_target_fraction = 0.25\n\
+         off_target_length = { mean = 250, sd = 60 }\n",
     );
     let (x, y) = (ok("t1", &l, 1), ok("t4", &l, 4));
     for f in [
@@ -155,8 +156,9 @@ fn one_end_with_off_target_is_independent_of_threads() {
     }
     let r = rows(&x);
     assert_eq!(r.len(), 400);
-    let off = r.iter().filter(|row| row[10] == "off_target").count();
-    assert_eq!(off, 100);
+    let off: Vec<_> = r.iter().filter(|row| row[10] == "off_target").collect();
+    assert_eq!(off.len(), 100);
+    assert!(off.iter().all(|row| row[1] == "chrT" && row[6] == "."));
     assert!(
         r.iter()
             .all(|row| row[10] == "." || row[10] == "off_target")
@@ -176,6 +178,11 @@ fn guide_and_config_errors() {
     assert!(e.contains("one_end needs length"), "{e}");
     let e = err("frac", &lib("both_ends", "off_target_fraction = 1.5\n"));
     assert!(e.contains("off_target_fraction"), "{e}");
+    let e = err(
+        "no-offlen",
+        &lib("both_ends", "off_target_fraction = 0.2\n"),
+    );
+    assert!(e.contains("off_target_length"), "{e}");
     let e = err(
         "short",
         &lib("both_ends", "").replace("guides = [\"", "guides = [\"A"),
@@ -312,4 +319,99 @@ fn cuts_bed_hard_errors() {
         let e = err(name, &l);
         assert!(e.contains(needle), "{name}: expected {needle:?} in {e}");
     }
+}
+
+fn write_multi_ref(d: &Path) -> (PathBuf, std::collections::BTreeMap<String, String>) {
+    let toy: String = fs::read_to_string(root().join("fixtures/toy/toy.fa"))
+        .unwrap()
+        .lines()
+        .skip(1)
+        .collect::<String>()
+        .to_ascii_uppercase();
+    let short = toy[..500].to_string();
+    let n_contig = "N".repeat(5000);
+    let fa = d.join("multi.fa");
+    fs::write(
+        &fa,
+        format!(">chrT\n{toy}\n>chrN\n{n_contig}\n>chrShort\n{short}\n"),
+    )
+    .unwrap();
+    // Byte offsets: ">chrT\n" = 6; 6 + 5001 + ">chrN\n" (6) = 5013; 5013 + 5001 + ">chrShort\n" (10) = 10024.
+    fs::write(
+        d.join("multi.fa.fai"),
+        "chrT\t5000\t6\t5000\t5001\nchrN\t5000\t5013\t5000\t5001\nchrShort\t500\t10024\t500\t501\n",
+    )
+    .unwrap();
+    let map = std::collections::BTreeMap::from([("chrT".into(), toy), ("chrShort".into(), short)]);
+    (fa, map)
+}
+
+#[test]
+fn genome_wide_off_target_skips_n_weights_contigs_and_tracks_origin() {
+    let d = dir("off-bg");
+    let (fa, contigs) = write_multi_ref(&d);
+    let bed = d.join("cuts.bed");
+    fs::write(&bed, "chrT\t1800\t2200\tTOY_STR\n").unwrap();
+    let run_multi = |tag: &str, threads: u32| -> PathBuf {
+        let out = d.join(tag);
+        let cfg = format!(
+            "[run]\nseed = 11\nout_dir = {:?}\nthreads = {threads}\n\
+             [reference.toy]\nfasta = {:?}\n[sample]\nbuild = \"toy\"\nsex = \"XX\"\n\
+             [[locus]]\npack = \"fixtures/toy/toy.pack.json\"\nflank_bp = 300\n\
+             [[locus.haplotype]]\ncopy = 1\nlengths = {{ aag = 8 }}\n\
+             [[locus.haplotype]]\ncopy = 2\nlengths = {{ aag = 12 }}\n\
+             [[library]]\nkind = \"cas9\"\ncuts = {:?}\nmode = \"both_ends\"\nreads = 400\n\
+             off_target_fraction = 0.5\noff_target_length = {{ mean = 220, sd = 30 }}\n\
+             adapters = [\"native_basic\"]\n",
+            out.display().to_string(),
+            fa.display().to_string(),
+            bed.display().to_string(),
+        );
+        let cfg_p = d.join(format!("{tag}.toml"));
+        fs::write(&cfg_p, cfg).unwrap();
+        let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+            .args(["simulate", cfg_p.to_str().unwrap()])
+            .current_dir(root())
+            .output()
+            .unwrap();
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        out
+    };
+    let (t1, t4) = (run_multi("t1", 1), run_multi("t4", 4));
+    assert_eq!(
+        fs::read(t1.join("reads/L0.native_basic.R1.fastq")).unwrap(),
+        fs::read(t4.join("reads/L0.native_basic.R1.fastq")).unwrap(),
+    );
+    check_off_target_manifest(&t1, &contigs);
+}
+
+fn check_off_target_manifest(out: &Path, contigs: &std::collections::BTreeMap<String, String>) {
+    let prov: serde_json::Value =
+        serde_json::from_slice(&fs::read(out.join("provenance.json")).unwrap()).unwrap();
+    assert!(prov["inputs"]["cas9_off_target/0"].as_str().is_some());
+    let fastq = fs::read_to_string(out.join("reads/L0.native_basic.R1.fastq")).unwrap();
+    let lines: Vec<&str> = fastq.lines().collect();
+    let rs = rows(out);
+    let off: Vec<_> = rs.iter().filter(|r| r[10] == "off_target").collect();
+    assert_eq!(off.len(), 200);
+    let mut long_n = 0;
+    for r in &off {
+        assert_ne!(r[1], "chrN", "N-only contig was not skipped");
+        long_n += usize::from(r[1] == "chrT");
+        let (s, e): (usize, usize) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+        let src = &contigs[&r[1]][s..e];
+        let target = if r[5] == "+" {
+            src.to_string()
+        } else {
+            revcomp(src)
+        };
+        let seq = lines.chunks(4).find(|c| c[0][1..] == r[0]).unwrap()[1];
+        let mism = seq
+            .bytes()
+            .zip(target.bytes())
+            .filter(|(a, b)| a != b)
+            .count();
+        assert!(mism <= 10, "{mism} mismatches on {r:?}");
+    }
+    assert!((155..198).contains(&long_n), "chrT got {long_n}/200");
 }

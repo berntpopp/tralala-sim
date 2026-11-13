@@ -13,10 +13,11 @@ use tralala_core::fingerprint::sha256_hex;
 use super::{Locus, Res, ctx};
 use crate::io::read_fai;
 
-/// Parsed library BEDs: `wgs` probe spans and `cas9` per-locus `(left, right)` cut pairs.
+/// Parsed library BEDs and sampled Cas9 genome-wide off-target windows.
 pub(super) struct Beds {
     pub(super) probes: BTreeMap<usize, Bed>,
     pub(super) cuts: BTreeMap<usize, Vec<(u64, u64)>>,
+    pub(super) off_targets: super::offtarget::OffTargets,
 }
 
 /// Read and check each library's `probes` or `cuts` BED against the sample build's `.fai` and
@@ -59,7 +60,12 @@ pub(super) fn load(
             _ => {}
         }
     }
-    Ok(Beds { probes, cuts })
+    let off_targets = super::offtarget::load(cfg, inputs)?;
+    Ok(Beds {
+        probes,
+        cuts,
+        off_targets,
+    })
 }
 
 fn read_checked(
