@@ -333,10 +333,12 @@ with reads is one extra simulator job right after its parent's.
   `{hap}.stutter_minus` / `{hap}.stutter_plus`.
 - **Chimera.** A fraction `chimera_rate` of each parent's reads come from a template switch: the
   parent's amplicon up to a junction, then a partner's from the matching position. The partner is
-  another template of the locus drawn by read count (the parent itself when it is the only one,
-  without the identity junction). The junction needs homology: the 12 bases before it occur in
-  both (case-insensitive), uniform over such parent positions, then over the partner's
-  occurrences; none is a hard error. Molecule `{hap}.chimera`, stream `artefact/{lib}/{hap}/chimera`.
+  another template of the locus drawn by read count (the parent itself when it is the only one).
+  The junction needs homology: the 12 bases before it occur in both (case-insensitive), uniform
+  over such parent positions, then over the partner's occurrences. Junctions whose product equals
+  either parent (a switch inside the shared flanks, the identity junction) are excluded, so
+  `chimera_rate` is the rate of molecules that differ from both parents; no junction left is a
+  hard error. Molecule `{hap}.chimera`, stream `artefact/{lib}/{hap}/chimera`.
 - **Manifest.** Reads are named `tll:{run8}:{molecule}:{n}`; `hap` is the parent haplotype and the
   new last column `molecule` says what the template was (`.` for a clean template):
   `stutter:-1:{segment}:{unit index}`, `stutter:+1:{segment}:{unit index}` or
