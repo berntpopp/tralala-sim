@@ -391,11 +391,16 @@ fn write_run(
     let mut infos = Vec::new();
     for (li, lib) in cfg.library.iter().enumerate() {
         let jobs = library_jobs(lib, li, cfg.run.seed, loci, beds)?;
+        let tag = if cfg.library.len() > 1 {
+            format!("{run8}.L{li}")
+        } else {
+            run8.to_owned()
+        };
         for id in lib.adapters().0 {
             let (def, sim) = &sims[id];
             let ctx_info = RunCtx {
                 cfg,
-                run8,
+                run8: &tag,
                 lib: li,
                 adapter: id,
             };

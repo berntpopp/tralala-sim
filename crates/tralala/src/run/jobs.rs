@@ -58,6 +58,24 @@ pub(super) fn simulate_jobs(
     done.into_iter().map(|(_, r)| r).collect()
 }
 
+fn clean_record(c: &RunCtx<'_>, name: &str) -> String {
+    let clean: String = name
+        .chars()
+        .map(|ch| {
+            if matches!(ch, '/' | '\\' | ':') || ch.is_whitespace() {
+                '_'
+            } else {
+                ch
+            }
+        })
+        .collect();
+    if c.cfg.library.len() > 1 || c.lib > 0 {
+        format!("L{}.{clean}", c.lib)
+    } else {
+        clean
+    }
+}
+
 fn run_one_job(
     c: &RunCtx<'_>,
     sim: &dyn ReadSimulator,
@@ -65,16 +83,11 @@ fn run_one_job(
     threads: u32,
 ) -> tralala_core::Result<JobOut> {
     let path = format!("reads/{}/{}/{}", c.lib, c.adapter, job.asm.name);
-    let clean: String = job
-        .asm
-        .name
-        .chars()
-        .map(|ch| if matches!(ch, '/' | '\\') { '_' } else { ch })
-        .collect();
+    let record = clean_record(c, &job.asm.name);
     let seed = derive_seed(c.cfg.run.seed, &path);
     if job.templates.is_empty() {
         sim.simulate(&HaploidJob {
-            record: &clean,
+            record: &record,
             sequence: &job.asm.sequence[job.offset..job.offset + job.len],
             quantity: job.quantity,
             seed,
@@ -88,7 +101,7 @@ fn run_one_job(
             .map(|t| &t.asm.sequence[t.offset..t.offset + t.len])
             .collect();
         sim.simulate_templates(&TemplateJob {
-            record: &clean,
+            record: &record,
             templates: &seqs,
             seed,
             threads,
@@ -196,5 +209,30 @@ mod tests {
                 "threads {threads}"
             );
         }
+    }
+
+    #[test]
+    fn clean_record_sanitises_and_prefixes_multi_library() {
+        let base = "[run]\nseed = 1\nout_dir = \"x\"\n[reference.b]\nfasta = \"f\"\n\
+            [sample]\nbuild = \"b\"\nsex = \"XX\"\n[[locus]]\npack = \"p\"\n";
+        let lib = "[[library]]\nkind = \"wgs\"\ncoverage = 1.0\nadapters = [\"a\"]\n";
+        let one = RunConfig::from_toml(&format!("{base}{lib}")).expect("one");
+        let two = RunConfig::from_toml(&format!("{base}{lib}{lib}")).expect("two");
+        let ctx = |cfg, lib| RunCtx {
+            cfg,
+            run8: "00000000",
+            lib,
+            adapter: "a",
+        };
+        assert_eq!(clean_record(&ctx(&one, 0), "TOY_STR.c1.1"), "TOY_STR.c1.1");
+        assert_eq!(clean_record(&ctx(&one, 0), "a/b\\c:d e"), "a_b_c_d_e");
+        assert_eq!(
+            clean_record(&ctx(&two, 0), "TOY_STR.c1.1"),
+            "L0.TOY_STR.c1.1"
+        );
+        assert_eq!(
+            clean_record(&ctx(&two, 1), "TOY_STR.c1.1"),
+            "L1.TOY_STR.c1.1"
+        );
     }
 }
