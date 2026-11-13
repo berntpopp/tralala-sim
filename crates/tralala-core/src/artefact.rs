@@ -153,20 +153,26 @@ impl Artefacts {
             ];
             let split = largest_remainder(&weights, prod.counts.get(i).copied().unwrap_or(0));
             let rng = |kind: &str| Stream::new(seed, &format!("{path}/{}/{kind}", hap.name));
-            let mut mols = Vec::new();
+            let (mut clean, mut mols) = (split[0], Vec::new());
             for (kind, sign, reads) in [
                 ("stutter_minus", -1, split[1]),
                 ("stutter_plus", 1, split[2]),
             ] {
                 if reads > 0 {
                     let unit = units[pick(&mut rng(kind), units.len())];
-                    mols.push(slipped(hap, span, unit, sign, reads));
+                    let m = slipped(hap, span, unit, sign, reads);
+                    // A one-unit amplicon cannot lose its unit: those reads stay clean (#74).
+                    if m.len == 0 {
+                        clean += reads;
+                    } else {
+                        mols.push(m);
+                    }
                 }
             }
             if split[3] > 0 {
                 mols.push(chimera(prod, i, split[3], &mut rng("chimera"))?);
             }
-            out.push((split[0], mols));
+            out.push((clean, mols));
         }
         Ok(out)
     }
@@ -518,6 +524,26 @@ mod tests {
             }
         }
         assert_eq!(same, 0, "{same}/{total} chimeras equal a parent");
+    }
+
+    #[test]
+    fn empty_slip_reads_stay_clean() {
+        // One unit and no flanks (wgs, flank_bp = 0): a −1 slip would be an empty molecule.
+        let haps = [hap_in("h", 1, b"", b"")];
+        let p = Products {
+            haps: &haps,
+            spans: &[(0, 3)],
+            counts: &[100],
+            repeats: &BTreeSet::from(["rep"]),
+        };
+        let art = Artefacts {
+            stutter: Some(Stutter {
+                per_unit: 1.0,
+                expand_fraction: 0.0,
+            }),
+            chimera_rate: 0.0,
+        };
+        assert_eq!(art.carve(&p, 1, "a").unwrap(), vec![(100, vec![])]);
     }
 
     #[test]
