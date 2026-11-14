@@ -58,5 +58,24 @@ class Phase(unittest.TestCase):
         self.assertEqual(cl.hp_tag("other_read\t0\tchr3"), "other_read\t0\tchr3")
 
 
+class Flank(unittest.TestCase):
+    def test_aligned_flank(self):
+        # DM1 EMQN amplicon: reads at 45770128 over [45770204, 45770264); 35 bp aligned right flank, one clipped read
+        alns = [(45770128, "77M21D74M")] * 3 + [(45770128, "139M75S")]
+        self.assertEqual(cl.aligned_flank(45770204, 45770264, alns), 35)
+        self.assertEqual(cl.aligned_flank(45770204, 45770264, [(45770128, "139M75S")]), 2)
+        self.assertIsNone(cl.aligned_flank(1, 2, []))
+
+    def test_flank_opt(self):
+        a = type("A", (), {})()
+        self.assertEqual(cl.flank_opt(a, "--flank-len", 250), [])  # not measured: the caller's default
+        a.read_flank = 35
+        self.assertEqual(cl.flank_opt(a, "--flank-len", 250), ["--flank-len", 25])
+        a.read_flank = 4
+        self.assertEqual(cl.flank_opt(a, "--flank-len", 250), ["--flank-len", 10])
+        a.read_flank = 8000  # WGS
+        self.assertEqual(cl.flank_opt(a, "--flank-len", 250), [])
+
+
 if __name__ == "__main__":
     unittest.main()

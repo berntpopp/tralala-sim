@@ -19,6 +19,11 @@ primary motif over the whole interval (compared with truth `al_units` by bench.c
   interval +- --tg-margin, the BAM's reads in it (samtools fastq), lastdb -uNEAR, last-train, lastal |
   last-split, then tandem-genotypes -o2 on `win start-off end-off primary`. Columns 7-8 are copy-number changes
   against the reference interval: units = (end - start) / motif length + change.
+- Amplicon reads end at the primers, often 25-120 bp past the repeat. read_flank() measures the aligned flank the
+  reads leave and flank_opt() shrinks a caller's flank requirement to it (TRGT --flank-len 250, STRkit --flank-size
+  70, tandem-genotypes --far 100); TREAT's otter skips loci over 200x (-omc), raised above the reads' depth. Not
+  tunable: straglr 1.5.6 wants 50 aligned bp each side (tre.py single_neighbour_size); NanoRepeat maps its anchors
+  to the reads with minimap2, which finds no anchor in a ~40 bp flank (a shorter --anchor_len lost C9, SCA17, SCA7).
 - STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
   --haploid chrX,chrY for --sex male; FORMAT FRB = full repeat length (bp) per allele.
 """
@@ -75,6 +80,36 @@ def sh(argv, a, **kw):
     if r.returncode:
         sys.exit(f"bench: {argv[0]} failed:\n{r.stderr.strip()[-1500:]}")
     return r.stdout
+
+
+def aligned_flank(start0, end, alns):
+    """Median over reads of the smaller aligned flank (bp) around [start0, end); alns = [(pos1, cigar)] of primary
+    alignments. Negative when the reads end inside the interval (clipped at an expansion). None without reads."""
+    m = sorted(min(start0 - (p - 1), p - 1 + sum(map(int, re.findall(r"(\d+)[MDN=X]", c))) - end)
+               for p, c in alns)
+    return m[len(m) // 2] if m else None
+
+
+def read_flank(bam, d):
+    """(smallest aligned flank over the run's loci, most reads over one locus) of a BAM; flank None without reads."""
+    flank, depth = None, 0
+    for ln in (Path(d) / "catalogs" / "longtr.bed").read_text().splitlines():
+        c, s, e = ln.split("\t")[:3]
+        sam = subprocess.run(["samtools", "view", "-F", "0x904", str(bam), f"{c}:{int(s) + 1}-{e}"],
+                             capture_output=True, text=True, check=True).stdout
+        alns = [(int(f[3]), f[5]) for f in (x.split("\t") for x in sam.splitlines())]
+        f = aligned_flank(int(s), int(e), alns)
+        flank = f if flank is None or (f is not None and f < flank) else flank
+        depth = max(depth, len(alns))
+    return flank, depth
+
+
+def flank_opt(a, opt, default):
+    """[opt, n]: a caller's flank requirement lowered to 10 bp under the reads' aligned flank (a.read_flank, set per
+    BAM by bench.call), at least 10; [] when its default already fits (WGS, Cas9)."""
+    f = getattr(a, "read_flank", None)
+    n = None if f is None else max(10, f - 10)
+    return [] if n is None or n >= default else [opt, n]
 
 
 def haploid(a, chrom):
@@ -136,7 +171,7 @@ def treat(a, bam, d, out, ls):
     (out / "treat.bed").write_text("".join(f"{c}\t{s}\t{e}\t{i}\n" for i, c, s, e, _, _ in ls))
     res = out / "asm"
     argv = ["python3", a.treat, "assembly", "-b", out / "treat.bed", "-i", bam, "-o", res, "-r", a.reference,
-            "-t", a.threads]
+            "-t", a.threads, "-omc", max(200, 2 * getattr(a, "read_depth", 0))]  # otter skips loci over -omc reads
     if all(haploid(a, c) for _, c, *_ in ls):
         argv += ["-p", 1]
     if res.exists():
@@ -195,8 +230,8 @@ def tandem_genotypes(a, bam, d, out, ls):
         aln = sh(["lastal", "-P", a.threads, "-p", w / "par", w / "win", w / "r.fq"], a)
         (w / "aln.maf").write_text(sh(["last-split"], a, input=aln))
         (w / "cat.txt").write_text(f"win\t{s - off}\t{e - off}\t{p}\n")
-        rows = [ln.split("\t") for ln in sh([a.tandem_genotypes, "-o2", w / "cat.txt", w / "aln.maf"], a).splitlines()
-                if ln and not ln.startswith("#")]
+        tg = sh([a.tandem_genotypes, "-o2", *flank_opt(a, "-f", 100), w / "cat.txt", w / "aln.maf"], a)
+        rows = [ln.split("\t") for ln in tg.splitlines() if ln and not ln.startswith("#")]
         ch = [float(x) for x in rows[0][6:8] if x not in (".", "")] if rows else []
         calls[i] = rec(c, s, [(e - s) / len(p) + x for x in ch], haploid(a, c))
     return calls

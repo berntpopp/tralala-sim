@@ -80,11 +80,21 @@ class LongRead(unittest.TestCase):
         motifs = {"SCA7": "CAG", "HOM": "CAG", "FOXL2": "CGC"}
         self.assertEqual({k: v[3]["REPCN"] for k, v in bench.lr_records(straglr, "straglr", motifs).items()},
                          {"SCA7": "12/60", "HOM": "10/12", "FOXL2": "14/14"})  # 0 = ref (30 bp); lone allele = hom
+        hemi = straglr.replace("chr3\t138946020", "chrX\t138946020")  # X in XY: the lone allele is the one allele
+        self.assertEqual(bench.lr_records(hemi, "straglr", motifs, lambda c: c == "chrX")["FOXL2"][3]["REPCN"], "14")
         self.assertEqual(rep(strkit, "strkit"), {"SCA7": "12/59"})
         self.assertEqual(bench.lr_records(nocall, "longtr", {"SCA7": "CAG"})["SCA7"][3]["REPCN"], ".")
         truth = parse(TRUTH)  # SCA7 truth 38/10
         (row,) = [r for r in bench.compare(truth, bench.lr_records(strkit, "strkit")) if r["locus"] == "SCA7"]
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), ("12/59", 0, 23))
+
+    def test_straglr_loci_lists_every_motif(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "straglr.bed").write_text("chr4\t39348424\t39348479\tAAGGG\tRFC1\n")
+            (d / "longtr.bed").write_text("chr4\t39348425\t39348479\tAAGGG,AAAAG,ACAGG\tRFC1\n")
+            self.assertEqual(bench.straglr_loci(d, d / "p").read_text(),
+                             "chr4\t39348424\t39348479\tAAGGG,AAAAG,ACAGG\tRFC1\n")
 
     def test_trgt(self):
         # TRGT v0.5.0 on the SCA7 23/33 sweep point (hg38, PBSIM3 HiFi), ALT sequences shortened; then a no-call
