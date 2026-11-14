@@ -90,7 +90,8 @@ align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }
 
 This writes `reads/L0.reseq2.bam` and `reads/L0.pbsim3_clr.bam`, each with a `.bai`, read group
 `ID:L{lib}.{adapter} SM:<name> PL:ILLUMINA|ONT|PACBIO`. Shipped aligners (`adapters/aligners/`):
-`bwa_mem`, `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`; `fake_align` is test-only. A new
+`bwa_mem`, `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`, `minimap2_amplicon` (long-read PCR products: keeps
+read ends aligned past a repeat insertion); `fake_align` is test-only. A new
 aligner is a TOML file (config-schema.md §3a).
 
 - **Region mode (default).** All reads come from the locus ± `flank_bp`, so tralala aligns

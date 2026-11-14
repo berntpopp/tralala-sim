@@ -2,7 +2,7 @@
 
 use super::*;
 
-const SHIPPED: [(&str, &str); 5] = [
+const SHIPPED: [(&str, &str); 6] = [
     (
         "bwa_mem",
         include_str!("../../../../adapters/aligners/bwa_mem.toml"),
@@ -22,6 +22,10 @@ const SHIPPED: [(&str, &str); 5] = [
     (
         "fake_align",
         include_str!("../../../../adapters/aligners/fake_align.toml"),
+    ),
+    (
+        "minimap2_amplicon",
+        include_str!("../../../../adapters/aligners/minimap2_amplicon.toml"),
     ),
 ];
 

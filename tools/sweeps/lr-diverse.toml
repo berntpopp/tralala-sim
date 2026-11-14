@@ -51,7 +51,9 @@ adapters = ["pbsim3_hifi"]
 # map-ont, not map-hifi: map-hifi's -s 200 (min alignment score) drops short amplicon reads whose repeat
 # insertion costs more than the flanks score (SCA7 Chen 2015 product with 56 CAG: 110 + 198 bp anchors around a
 # 138 bp insertion, 233 of 233 expanded-allele reads unmapped); map-ont aligns them as 110M135I198M.
-align    = { pbsim3_hifi = "minimap2_ont" }
+# minimap2_amplicon = map-ont that keeps the read ends aligned: plain map-ont soft-clipped the short far flank
+# behind an insertion (DM1 expanded 466 of 467 reads, #84).
+align    = { pbsim3_hifi = "minimap2_amplicon" }
 strata   = ["normal", "expanded", "very_long"]
 
 # Explicit cases: haplotype entries go into [[locus.haplotype]] as written. kinds: wgs (both depths) and/or
