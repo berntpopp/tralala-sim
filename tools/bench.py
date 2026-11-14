@@ -232,7 +232,8 @@ def run_caller(a, bam, d, prefix):
                              "--sex", a.sex, "--threads", a.threads], f"{prefix}.vcf"),
         # --min-mean-qual 0: PBSIM3 ONT qualities sit under LongTR's default 30 (half the reads dropped).
         "longtr": ([a.longtr, "--bams", bam, "--fasta", a.reference, "--regions", cat / "longtr.bed",
-                    "--tr-vcf", f"{prefix}.longtr.vcf.gz", "--lib-from-samp", "--min-mean-qual", 0],
+                    "--tr-vcf", f"{prefix}.longtr.vcf.gz", "--lib-from-samp", "--min-mean-qual", 0,
+                    *(["--haploid-chrs", "chrX,chrY"] if a.sex == "male" else [])],  # else X in XY is diploid
                    f"{prefix}.longtr.vcf.gz"),
         "straglr": ([a.straglr, bam, a.reference, f"{prefix}.straglr", "--loci", cat / "straglr.bed",
                      "--genotype_in_size", "--sex", a.sex[0], "--nprocs", a.threads], f"{prefix}.straglr.vcf"),

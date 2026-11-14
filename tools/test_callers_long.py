@@ -42,6 +42,16 @@ class Composition(unittest.TestCase):
 
 
 class Phase(unittest.TestCase):
+    def test_nanorepeat_three_alleles(self):
+        row = "chr9\t1\t19\tGAA\t3\t130\t9\tAllele_Repeat_Size;Allele_Num_Support_Reads|9;17|58;1|130;19".split("\t")
+        self.assertEqual(cl.nr_sizes(row), [130.0, 9.0])
+        self.assertEqual(cl.nr_sizes(row[:4] + ["0"] + row[7:]), [])
+
+    def test_haploid_collapses_equal_alleles_only(self):
+        self.assertEqual(cl.rec("chrX", 5, [34.2, 33.9], hap=True)[3]["REPCN"], "34")
+        self.assertEqual(cl.rec("chrX", 5, [34, 40], hap=True)[3]["REPCN"], "34/40")
+        self.assertEqual(cl.rec("chr1", 5, [34, 34])[3]["REPCN"], "34/34")
+
     def test_hp_tag(self):
         self.assertTrue(cl.hp_tag("tll:20dc781a:SCA7_ATXN7.c2.1:67\t0\tchr3").endswith("\tHP:i:2"))
         self.assertEqual(cl.hp_tag("@HD\tVN:1.6"), "@HD\tVN:1.6")
