@@ -34,25 +34,25 @@ WGS HiFi:
 
 | Stratum | n | LongTR | TRGT | STRdust | TREAT | vamos | tandem-genotypes | STRkit | straglr | NanoRepeat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| normal | 128 | 0.89 / 0.98 | 0.84 / 0.98 | 0.77 / 0.88 | 0.88 / 0.98 | 0.80 / 0.89 | 0.66 / 0.87 | 0.68 / 0.88 | 0.35 / 0.60 | 0.59 / 0.65 |
-| intermediate | 114 | 0.78 / 0.97 | 0.68 / 0.93 | 0.73 / 0.95 | 0.77 / 0.97 | 0.69 / 0.89 | 0.54 / 0.81 | 0.48 / 0.89 | 0.29 / 0.53 | 0.60 / 0.75 |
-| expanded | 126 | 0.62 / 0.95 | 0.56 / 0.94 | 0.63 / 0.94 | 0.60 / 0.95 | 0.62 / 0.85 | 0.29 / 0.67 | 0.41 / 0.83 | 0.20 / 0.59 | 0.45 / 0.72 |
-| very_long (5 kb) | 52 | 0.10 / 0.88 | 0.08 / 0.88 | 0.12 / 0.94 | 0.10 / 0.90 | 0.13 / 0.73 | 0.08 / 0.71 | 0.06 / 0.73 | 0.08 / 0.58 | 0.04 / 0.08 |
-| class | 48 | 0.46 / 0.96 | 0.46 / 0.92 | 0.56 / 0.98 | 0.50 / 1.00 | 0.25 / 0.77 | 0.31 / 0.73 | 0.27 / 0.58 | 0.10 / 0.31 | 0.38 / 0.52 |
-| extra | 24 | 0.29 / 0.83 | 0.25 / 1.00 | 0.38 / 0.96 | 0.38 / 0.96 | 0.21 / 0.79 | 0.17 / 0.79 | 0.00 / 0.54 | 0.00 / 0.38 | 0.17 / 0.33 |
-| mosaic | 8 | 0.12 / 0.38 | 0.00 / 0.62 | 0.25 / 0.25 | 0.00 / 0.75 | 0.25 / 0.50 | 0.00 / 0.25 | 0.00 / 0.25 | 0.00 / 0.25 | 0.00 / 0.38 |
+| normal | 128 | 0.89 / 0.98 | 0.84 / 0.98 | 0.77 / 0.88 | 0.88 / 0.98 | 0.80 / 0.89 | 0.66 / 0.87 | 0.68 / 0.88 | 0.55 / 0.84 | 0.59 / 0.65 |
+| intermediate | 114 | 0.78 / 0.97 | 0.68 / 0.93 | 0.73 / 0.95 | 0.77 / 0.97 | 0.69 / 0.89 | 0.54 / 0.81 | 0.48 / 0.89 | 0.40 / 0.70 | 0.60 / 0.75 |
+| expanded | 126 | 0.62 / 0.95 | 0.56 / 0.94 | 0.63 / 0.94 | 0.60 / 0.95 | 0.62 / 0.85 | 0.29 / 0.67 | 0.41 / 0.83 | 0.38 / 0.87 | 0.45 / 0.72 |
+| very_long (5 kb) | 52 | 0.10 / 0.88 | 0.08 / 0.88 | 0.12 / 0.94 | 0.10 / 0.90 | 0.13 / 0.73 | 0.08 / 0.71 | 0.06 / 0.73 | 0.08 / 0.77 | 0.04 / 0.08 |
+| class | 48 | 0.46 / 0.96 | 0.46 / 0.92 | 0.56 / 0.98 | 0.50 / 1.00 | 0.25 / 0.77 | 0.31 / 0.73 | 0.27 / 0.58 | 0.33 / 0.81 | 0.38 / 0.52 |
+| extra | 24 | 0.29 / 0.83 | 0.25 / 1.00 | 0.38 / 0.96 | 0.38 / 0.96 | 0.21 / 0.79 | 0.17 / 0.79 | 0.00 / 0.54 | 0.17 / 0.79 | 0.17 / 0.33 |
+| mosaic | 8 | 0.12 / 0.38 | 0.00 / 0.62 | 0.25 / 0.25 | 0.00 / 0.75 | 0.25 / 0.50 | 0.00 / 0.25 | 0.00 / 0.25 | 0.00 / 0.75 | 0.00 / 0.38 |
 
 WGS ONT (TRGT takes HiFi only):
 
 | Stratum | n | LongTR | STRdust | TREAT | vamos | tandem-genotypes | STRkit | straglr | NanoRepeat |
 |---|---|---|---|---|---|---|---|---|---|
-| normal | 128 | 0.95 / 0.98 | 0.91 / 0.96 | 0.97 / 0.98 | 0.81 / 0.91 | 0.88 / 0.94 | 0.71 / 0.86 | 0.38 / 0.53 | 0.64 / 0.65 |
-| intermediate | 114 | 0.96 / 0.98 | 0.89 / 0.98 | 0.94 / 0.95 | 0.82 / 0.91 | 0.87 / 0.92 | 0.68 / 0.85 | 0.43 / 0.56 | 0.73 / 0.75 |
-| expanded | 126 | 0.94 / 0.98 | 0.79 / 0.98 | 0.96 / 0.98 | 0.74 / 0.91 | 0.68 / 0.83 | 0.44 / 0.75 | 0.37 / 0.58 | 0.70 / 0.74 |
-| very_long (5 kb) | 52 | 0.67 / 0.92 | 0.33 / 0.92 | 0.81 / 0.94 | 0.46 / 0.81 | 0.33 / 0.85 | 0.04 / 0.62 | 0.33 / 0.69 | 0.08 / 0.08 |
-| class | 48 | 0.75 / 0.94 | 0.54 / 0.98 | 0.94 / 1.00 | 0.69 / 0.88 | 0.73 / 0.98 | 0.23 / 0.52 | 0.21 / 0.38 | 0.44 / 0.52 |
-| extra | 24 | 0.62 / 0.92 | 0.38 / 1.00 | 0.96 / 1.00 | 0.62 / 0.88 | 0.62 / 0.92 | 0.08 / 0.46 | 0.08 / 0.38 | 0.29 / 0.33 |
-| mosaic | 8 | 0.25 / 0.25 | 0.25 / 0.75 | 0.38 / 0.75 | 0.25 / 0.38 | 0.12 / 0.38 | 0.00 / 0.38 | 0.00 / 0.38 | 0.12 / 0.25 |
+| normal | 128 | 0.95 / 0.98 | 0.91 / 0.96 | 0.97 / 0.98 | 0.81 / 0.91 | 0.88 / 0.94 | 0.71 / 0.86 | 0.61 / 0.77 | 0.64 / 0.65 |
+| intermediate | 114 | 0.96 / 0.98 | 0.89 / 0.98 | 0.94 / 0.95 | 0.82 / 0.91 | 0.87 / 0.92 | 0.68 / 0.85 | 0.59 / 0.74 | 0.73 / 0.75 |
+| expanded | 126 | 0.94 / 0.98 | 0.79 / 0.98 | 0.96 / 0.98 | 0.74 / 0.91 | 0.68 / 0.83 | 0.44 / 0.75 | 0.60 / 0.86 | 0.70 / 0.74 |
+| very_long (5 kb) | 52 | 0.67 / 0.92 | 0.33 / 0.92 | 0.81 / 0.94 | 0.46 / 0.81 | 0.33 / 0.85 | 0.04 / 0.62 | 0.42 / 0.87 | 0.08 / 0.08 |
+| class | 48 | 0.75 / 0.94 | 0.54 / 0.98 | 0.94 / 1.00 | 0.69 / 0.88 | 0.73 / 0.98 | 0.23 / 0.52 | 0.50 / 0.90 | 0.44 / 0.52 |
+| extra | 24 | 0.62 / 0.92 | 0.38 / 1.00 | 0.96 / 1.00 | 0.62 / 0.88 | 0.62 / 0.92 | 0.08 / 0.46 | 0.25 / 0.83 | 0.29 / 0.33 |
+| mosaic | 8 | 0.25 / 0.25 | 0.25 / 0.75 | 0.38 / 0.75 | 0.25 / 0.38 | 0.12 / 0.38 | 0.00 / 0.38 | 0.38 / 0.75 | 0.12 / 0.25 |
 
 Cas9 (PureTarget-like, HiFi):
 
@@ -90,7 +90,7 @@ re-simulated with the new aligner.
 - **NanoRepeat** does not finish on most `very_long` cases: no result within 90 min at 48 GB (42 of 52 WGS
   cases, both Cas9 expanded and very_long). It also leaves about a third of `normal` alleles uncalled. Treat its
   `very_long` row as a runtime limit, not an accuracy number.
-- **straglr**: its columns above are understated (#84). Two harness problems caused most of its
+- **straglr**: the columns above are the rerun with both harness fixes (all 500 WGS cases). Two harness problems caused most of its
   "uncalled" rows. First, on X in XY, straglr's single allele was doubled into two, so 67 of 500 d30 rows
   failed the allele count. Second, the loci BED gave only the primary motif. straglr only keeps reads whose TRF
   motif is in that list, so it dropped GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1. Both
@@ -99,7 +99,9 @@ re-simulated with the new aligner.
   15/19 to 44/57, and the mean signed error moved from −46/−72 to −2/−1 units. The 8 rows still missed are
   XYLT1, which has no straglr catalogue entry. The other settings (`--min_support 2`, `--min_cluster_size 0.1`,
   `--flank_size 80`; `--max_str_len` is ignored for `--loci`) match the straglr 1.5.6 defaults and were not
-  changed. The full WGS table has not been rerun yet.
+  changed. Over all 500 WGS cases it now leaves 2 rows uncalled per stratum (XYLT1) and is within 2 % on
+  70–90 % of cases, up from 31–69 %; exact calls stay below LongTR and TREAT, and HiFi 5 kb alleles are
+  undercalled (mean −42 units).
 - **Mosaic** (somatic spread, 8 cases): no caller gets more than 3/8 exact.
 - **vamos** reports per-unit composition. Mean composition accuracy is 0.93–0.96 at normal to expanded, 0.77/0.86
   (HiFi/ONT) at 5 kb, 0.63–0.66 on mosaic cases.
