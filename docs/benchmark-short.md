@@ -210,7 +210,22 @@ bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own cata
 All three callers disagree with the truth on the real reads by one unit at the same four loci (FECD3_TCF4 16/18
 vs 15/18, OPDM1_LRP12 3/8 vs 3/9, SCA10_ATXN10 15/16 vs 16/16, SCA1_ATXN1 29/30 vs 29/31). When every caller
 agrees, an error in the truth set (built partly on the CHM1 CLR assembly) or in the mapping is more likely than
-a caller error. OPDM1's truth interval reaches 8 bp past the pack's. On the real reads GangSTR calls SCA1 27/27 and
+a caller error. It is the truth set. Counting units between exact hg38 flanks in spanning real reads (and
+reading T2T-CHM13, one of the two haplotypes) gives the callers' genotype at every locus:
+
+| Locus | Truth (pack units) | Spanning reads, inner bp vs hg38 | Reads | T2T (CHM13) | Wrong haplotype |
+|---|---|---|---|---|---|
+| FECD3_TCF4 | 15/18 | −27 bp ×9, −21 bp ×9 | 16/18 | 18 (one CCA) | CHM1: 16, not 15 |
+| OPDM1_LRP12 | 3/9 | −18 bp ×8, −3 bp ×13 | 3/8 | −3 bp | CHM13: 8, not 9 |
+| SCA10_ATXN10 | 16/16 | +5 bp ×7, +10 bp ×5 | 15/16 | 15 | CHM13: 15, not 16 |
+| SCA1_ATXN1 | 29/31 | +0 bp ×2, +3 bp ×2 | 29/30 | 30 | CHM13: 30, not 31 |
+
+The mapping is not at fault: the truth row's own repeat counts are off by one before any shift. OPDM1's truth
+interval reaches 8 bp past the pack's, but CHM13's −3 bp there is the loss of the CGA interruption left of the
+pack interval (`…GACG CCG×9` becomes pure `CCG×10`), so the allele is 8 units by length and 10 pure units by
+structure; callers report length. Packs agree with T2T (copies 18 with interruption, 10, 15, 30). Three of the
+four rows contradict the truth set's own `NumRepeatsInT2T`; `tools/twin.py` now skips such rows (6 % of the truth
+set). FECD3 is MULTI with no T2T count, so that check does not catch it. On the real reads GangSTR calls SCA1 27/27 and
 HipSTR calls FTDALS1_C9orf72 8/8 (truth 8/11). HipSTR makes no call on the same three loci in real and simulated reads (EPM1_CSTB, FECD3_TCF4,
 SBMA_AR).
 

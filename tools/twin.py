@@ -8,7 +8,8 @@ For every hg38 pack whose only segment is its repeat, the truth row on the same 
 pack interval with the same motif size and canonical motif gives the two haplotypes: a variant row its short and
 long allele (NumRepeatsShortAllele/LongAllele, the reference allele included for HET), a negative (hom-ref) locus
 the reference twice. Pack units = the pack's hg38 reference copies + (truth repeats - truth reference repeats),
-so interval boundaries need not agree. Writes WORK/configs/twin/hg38-<pack>.toml (a sweep of --reps identical points, each
+so interval boundaries need not agree. A row whose NumRepeatsInT2T (the CHM13 haplotype) is neither allele
+is skipped: one of its haplotypes is wrong. Writes WORK/configs/twin/hg38-<pack>.toml (a sweep of --reps identical points, each
 child its own seed, XX, ReSeq2 WGS), WORK/jobs.txt (config<TAB>adapters, the diverse.py job format) and
 WORK/twin.tsv (per pack: the matched truth row and the simulated lengths, or why the pack was skipped).
 Simulate and call with scripts/bench-diverse-slurm.sh (REAL=REAL.cram genotypes the real reads against each
@@ -33,21 +34,22 @@ def canonical(m):
 
 
 def truth_rows(variants, negative):
-    """{chrom: [(start0, end, motif, ref_repeats, short, long, source)]} from both truth files."""
+    """{chrom: [(start0, end, motif, ref_repeats, short, long, source, t2t_repeats or None)]} from both truth files."""
     out = {}
     with gzip.open(variants, "rt") as f:
         head = f.readline().rstrip("\n").split("\t")
         for ln in f:
             r = dict(zip(head, ln.rstrip("\n").split("\t")))
             ref = round(float(r["NumRepeatsInReference"]))
+            t2t = r.get("NumRepeatsInT2T", "")
             out.setdefault(r["Chrom"], []).append((int(r["Start1Based"]) - 1, int(r["End1Based"]), r["Motif"], ref,
                                                    int(r["NumRepeatsShortAllele"]), int(r["NumRepeatsLongAllele"]),
-                                                   r["HET_or_HOM_or_MULTI"]))
+                                                   r["HET_or_HOM_or_MULTI"], round(float(t2t)) if t2t else None))
     with gzip.open(negative, "rt") as f:
         for ln in f:
             c, s, e, motif = ln.split("\t")[:4]
             n = (int(e) - int(s)) // len(motif)
-            out.setdefault(c, []).append((int(s), int(e), motif, n, n, n, "HOMREF"))
+            out.setdefault(c, []).append((int(s), int(e), motif, n, n, n, "HOMREF", None))
     return out
 
 
@@ -65,6 +67,10 @@ def match(pack, rows):
     if len(hits) != 1:
         return None, f"{len(hits)} truth rows overlap with motif {unit}"
     r = hits[0]
+    if r[7] is not None and r[7] not in (r[4], r[5]):
+        # CHM13 is one haplotype, so its T2T count must be one allele (spanning real reads agree with T2T, #59).
+        # ponytail: rows without a T2T count (MULTI, SkippedValidation) go unchecked; upgrade: read-level recount.
+        return None, f"truth {r[4]}/{r[5]} excludes the T2T (CHM13) count {r[7]}"
     ref = b["reference_allele"]["copies"]
     lens = [ref + r[4] - r[3], ref + r[5] - r[3]]
     if min(lens) < 1:
