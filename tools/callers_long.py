@@ -59,7 +59,12 @@ def loci(d):
             for f in (ln.split("\t") for ln in (cat / "straglr.bed").read_text().splitlines())]
 
 
-def rec(chrom, start0, units):
+def rec(chrom, start0, units, hap=False):
+    """One call in bench.records shape. hap (a haploid locus, X in XY): two equal alleles are one; vamos (no ploidy
+    option, oracle HP puts every read on copy 1), TREAT (-p 1 does not reach assembly mode) and tandem-genotypes
+    always report two."""
+    if hap and len(units) == 2 and round(units[0]) == round(units[1]):
+        units = units[:1]
     return (chrom, str(start0), {}, {"REPCN": "/".join(str(round(u)) for u in units) if units else ".", "REPCI": "."})
 
 
@@ -121,7 +126,7 @@ def vamos(a, bam, d, out, ls):
         for h in ("H1", "H2")[:len(gt)]:
             ann = info.get(f"ALTANNO_{h}", info.get("ALTANNO_H1"))  # 1/1: H1 only
             alleles.append([ru[int(x)] for x in re.split("[-,]", ann) if x != ""] if ann not in (None, ".") else [])
-        calls[i] = rec(f[0], f[1], [sum(map(len, al)) / len(p) for al in alleles])
+        calls[i] = rec(f[0], f[1], [sum(map(len, al)) / len(p) for al in alleles], haploid(a, f[0]))
         acc = comp_acc(truth.get(i, []), alleles)
         calls[i][3]["COMP_ACC"] = "NA" if acc is None else f"{acc:.4f}"
     return calls
@@ -146,7 +151,7 @@ def treat(a, bam, d, out, ls):
         fmt = dict(zip(f[8].split(";"), f[9].split(";")))  # TREAT separates FORMAT fields with ';'
         i, p = by_id[f[2]]
         bp = [int(x) - 1 for x in fmt.get("GT_LEN", ".").split("|") if x not in (".", "")]
-        calls[i] = rec(f[0], f[1], [x / len(p) for x in bp])
+        calls[i] = rec(f[0], f[1], [x / len(p) for x in bp], haploid(a, f[0]))
     return calls
 
 
@@ -160,9 +165,15 @@ def nanorepeat(a, bam, d, out, ls):
     for ln in (out / "s.NanoRepeat_output.tsv").read_text().splitlines():
         f = ln.split("\t")
         i, _ = by_pos[(f[0], int(f[1]), int(f[2]))]
-        n = int(f[4]) if f[4].isdigit() else 0
-        calls[i] = rec(f[0], f[1], [float(x) for x in f[5:5 + n]])
+        calls[i] = rec(f[0], f[1], nr_sizes(f), haploid(a, f[0]))
     return calls
+
+
+def nr_sizes(f):
+    """Allele sizes of one NanoRepeat row: column 5 counts the alleles found (3+ on mosaic or
+    somatic copies), but at most two sizes follow before the per-allele support column."""
+    n = int(f[4]) if f[4].isdigit() else 0
+    return [float(x) for x in f[5:5 + min(n, 2)]]
 
 
 def tandem_genotypes(a, bam, d, out, ls):
@@ -187,7 +198,7 @@ def tandem_genotypes(a, bam, d, out, ls):
         rows = [ln.split("\t") for ln in sh([a.tandem_genotypes, "-o2", w / "cat.txt", w / "aln.maf"], a).splitlines()
                 if ln and not ln.startswith("#")]
         ch = [float(x) for x in rows[0][6:8] if x not in (".", "")] if rows else []
-        calls[i] = rec(c, s, [(e - s) / len(p) + x for x in ch])
+        calls[i] = rec(c, s, [(e - s) / len(p) + x for x in ch], haploid(a, c))
     return calls
 
 
@@ -203,7 +214,7 @@ def strdust(a, bam, d, out, ls):
         if f[2] in prim:
             c, s, p = prim[f[2]]
             bp = [int(x) for x in fmt.get("FRB", ".").split(",") if x not in (".", "")]
-            calls[f[2]] = rec(c, s, [x / len(p) for x in bp])
+            calls[f[2]] = rec(c, s, [x / len(p) for x in bp], haploid(a, c))
     return calls
 
 
