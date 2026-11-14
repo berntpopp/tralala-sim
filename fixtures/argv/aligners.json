@@ -139,6 +139,95 @@
       ]
     }
   },
+  "minimap2_amplicon": {
+    "paired": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-y",
+        "-x",
+        "map-ont",
+        "--end-bonus",
+        "1000",
+        "-z",
+        "100000,100000",
+        "-r",
+        "20000,100000",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "minimap2",
+        "-a",
+        "-y",
+        "-x",
+        "map-ont",
+        "--end-bonus",
+        "1000",
+        "-z",
+        "100000,100000",
+        "-r",
+        "20000,100000",
+        "-t",
+        "4",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [],
+      "post": [
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/o/reads/L0.x.bam",
+          "/w/L0.x/aligned.sam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
   "minimap2_hifi": {
     "paired": {
       "args": [

@@ -63,10 +63,22 @@ Cas9 (PureTarget-like, HiFi):
 | expanded | 19 | 0.74 / 1.00 | 0.53 / 0.95 | 0.74 / 1.00 | 0.63 / 1.00 | 0.42 / 0.89 | 0.21 / 0.63 | 0.16 / 0.79 | 0.11 / 0.68 | timeout |
 | very_long | 6 | 0.00 / 0.83 | 0.00 / 1.00 | 0.17 / 0.83 | 0.00 / 1.00 | 0.00 / 0.67 | 0.00 / 0.67 | 0.00 / 0.50 | 0.00 / 0.50 | timeout |
 
-Amplicon (HiFi, 38 runs): every caller fails on most cases. Best is LongTR at 6/14 exact on `normal`; TREAT
-makes no call on any amplicon case, and TRGT, tandem-genotypes, STRkit and straglr make no call on 10–13 of
-14 `normal` cases. Not yet explained (#84): either these callers need flank sequence beyond the primers, or the
-simulated products lack something real amplicon reads have.
+Amplicon (HiFi, 38 runs): the first run failed on most cases (TREAT no call on any, TRGT, tandem-genotypes,
+STRkit and straglr none on 10–13 of 14 `normal`). The cause was in the harness and the aligner, not in the
+products (#84). The packs' primers are diagnostic PCR primers, so reads end 25–120 bp past the repeat, under
+the callers' flank defaults: TRGT `--flank-len` 250, STRkit `--flank-size` 70, tandem-genotypes `--far` 100.
+`bench.py call` now measures the reads' aligned flank and lowers these to it. TREAT's otter skips loci over 200
+reads, so `-omc` is now raised above the read depth. Rerun on the same 38 BAMs, the no-calls drop from 35 to 0
+(TRGT), 33 to 5 (tandem-genotypes), 38 to 4 (TREAT) and 30 to 8 (STRkit). TRGT is now within 2 % on 13 of 14
+`normal` and 9 of 14 `expanded`. straglr (50 bp flank, hard-coded) and NanoRepeat (minimap2 anchor mapping)
+cannot be tuned, and they still miss the cases with flanks under about 50 bp. Second, map-ont soft-clips the
+short far flank behind a repeat insertion. In DM1 `expanded`, 466 of 467 reads end inside the repeat, so callers
+see only the short allele. The `minimap2_amplicon` aligner (map-ont `--end-bonus 1000 -z 100000,100000 -r
+20000,100000`) is now used for amplicon runs in `lr-diverse.toml`. On 8 re-simulated cases it recovers the long
+allele for LongTR (DM1 expanded 4/4 → 5/74, SCA1 27/28 → 28/58, SCA3 29/30 → 30/50, FGF14 no call → 103/104),
+STRdust, TREAT and STRkit. FMR1 302 CGG (100 bp CGG-rich flank) stays clipped for LongTR. RFC1 5 kb AAGGG
+(15 bp flanks) maps to chrX, and MUC1 (6 bp flank) stays uncalled. The full 38-run set has not yet been
+re-simulated with the new aligner.
 
 ## Findings
 
@@ -78,8 +90,16 @@ simulated products lack something real amplicon reads have.
 - **NanoRepeat** does not finish on most `very_long` cases: no result within 90 min at 48 GB (42 of 52 WGS
   cases, both Cas9 expanded and very_long). It also leaves about a third of `normal` alleles uncalled. Treat its
   `very_long` row as a runtime limit, not an accuracy number.
-- **straglr** with `--genotype_in_size` leaves 15–40 % of every stratum uncalled and has a positive size bias
-  on allele classes. Its settings are the earlier run's, not tuned (#84).
+- **straglr**: its columns above are understated (#84). Two harness problems caused most of its
+  "uncalled" rows. First, on X in XY, straglr's single allele was doubled into two, so 67 of 500 d30 rows
+  failed the allele count. Second, the loci BED gave only the primary motif. straglr only keeps reads whose TRF
+  motif is in that list, so it dropped GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1. Both
+  are fixed: the BED now lists every catalogue motif. On a 92-case d30 sample (every case with a straglr miss,
+  plus every fifth other case), the 184 rows went from 53/45 to 4/4 misses (HiFi/ONT). Exact calls rose from
+  15/19 to 44/57, and the mean signed error moved from −46/−72 to −2/−1 units. The 8 rows still missed are
+  XYLT1, which has no straglr catalogue entry. The other settings (`--min_support 2`, `--min_cluster_size 0.1`,
+  `--flank_size 80`; `--max_str_len` is ignored for `--loci`) match the straglr 1.5.6 defaults and were not
+  changed. The full WGS table has not been rerun yet.
 - **Mosaic** (somatic spread, 8 cases): no caller gets more than 3/8 exact.
 - **vamos** reports per-unit composition. Mean composition accuracy is 0.93–0.96 at normal to expanded, 0.77/0.86
   (HiFi/ONT) at 5 kb, 0.63–0.66 on mosaic cases.

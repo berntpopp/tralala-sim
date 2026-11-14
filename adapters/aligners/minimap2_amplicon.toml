@@ -1,0 +1,23 @@
+# minimap2 2.30 -x map-ont for long-read PCR amplicons (HiFi or ONT): every read runs primer to primer, so
+# its ends belong in the alignment. With only 25-120 bp of genome past the repeat (diagnostic primers) plain
+# map-ont soft-clips the far flank behind a repeat insertion: DM1 EMQN product with 75 CTG, 466 of 467 reads
+# end inside the repeat; SCA27B FGF14 105/199 GAA, 427 of 427 (#84). --end-bonus 1000 pays for reaching the
+# read end and -z / -r keep the extension from stopping at the insertion: 0 of 467 and 0 of 443 clipped
+# (FXS FMR1 302 CGG with a 100 bp CGG-rich flank still 262 of 416). -y keeps ccs `rq` (as minimap2_hifi).
+# map-ont, not map-hifi: map-hifi's -s 200 drops short amplicon reads (tools/sweeps/lr-diverse.toml).
+# Verified with bioconda minimap2 2.30 and samtools 1.23 on the lr2 amplicon FASTQs, 2026-11-14.
+# ponytail: `exact` is carried over from minimap2_ont, not re-checked across -t with these flags; upgrade: add it
+# to `make test-external`'s thread-invariance runs.
+# tralala drops the @PG lines when it rewrites {sam}; samtools runs with --no-PG.
+id           = "minimap2_amplicon"
+executable   = "minimap2"
+index_format = "minimap2"   # genome mode needs a .mmi built with this preset (header-checked)
+preset       = "map-ont"
+determinism  = "exact"
+versions = [{ cmd = ["minimap2", "--version"] }, { cmd = ["samtools", "--version"] }]
+# Region mode: minimap2 indexes the small region FASTA in memory, so no index step.
+args = ["-a", "-y", "-x", "{preset}", "--end-bonus", "1000", "-z", "100000,100000", "-r", "20000,100000",
+        "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}", "{reference}", "{r1}", "{r2}"]
+post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
+        ["samtools", "index", "{output}"]]
+timeout_s = 0
