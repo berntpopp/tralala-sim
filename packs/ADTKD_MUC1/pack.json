@@ -150,9 +150,9 @@
  "assays": {
   "amplicon": [
    {
-    "forward_primer": "GGAGAAAAGGAGACTTCGGCTACCCAG",
+    "forward_primer": "GCCGTTGTGCACCAGAGTAGAAGCTGA",
     "name": "wenzel2018_lr_pcr",
-    "reverse_primer": "GCCGTTGTGCACCAGAGTAGAAGCTGA"
+    "reverse_primer": "GGAGAAAAGGAGACTTCGGCTACCCAG"
    }
   ]
  },
