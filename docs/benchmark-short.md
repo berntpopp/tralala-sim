@@ -192,3 +192,35 @@ No coordinate, truth or reversed-build error: on hg38 ExpansionHunter is exact o
 on every XY normal genotype; its remaining short-allele misses are 120 bp alleles one unit short (GDPAG_GLS 21/40,
 DMD_DMD 20/40, OPDM4_RILPL1 11/40: spanning reads with ≤ 15 bp of flank are rare), the 20 bp EIF4A3 units and the
 SCA17 class above.
+
+## Sim-vs-real twin on CHM1–CHM13 (2026-11-14, issue #59)
+
+`tools/twin.py` writes one run per hg38 pack with CHM1–CHM13's own genotype from the Weisburd 2023 STR truth set
+(variant rows give both haplotypes, negative loci the reference twice; pack units = pack reference copies +
+truth delta). Of 71 hg38 packs, 19 single-repeat packs have a truth row. 18 multi-segment packs are not
+mapped yet, and 34 have no row (the truth set lists variant loci and a sample of hom-ref loci, not every locus).
+Three replicates per pack, ReSeq2 HG002 4c profile, 40x, XX; the real reads are ERR1341796 (PCR-free 2×151,
+bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own catalogue (`bench.py call --real`).
+
+| | ExpansionHunter | GangSTR | HipSTR |
+|---|---|---|---|
+| sim exact vs truth (57 genotypes) | 56 | 56 | 41 (15 no-calls) |
+| real exact vs truth (19 loci) | 15 | 15 | 12 (3 no-calls) |
+
+All three callers disagree with the truth on the real reads by one unit at the same four loci (FECD3_TCF4 16/18
+vs 15/18, OPDM1_LRP12 3/8 vs 3/9, SCA10_ATXN10 15/16 vs 16/16, SCA1_ATXN1 29/30 vs 29/31). When every caller
+agrees, an error in the truth set (built partly on the CHM1 CLR assembly) or in the mapping is more likely than
+a caller error. OPDM1's truth interval reaches 8 bp past the pack's. On the real reads GangSTR calls SCA1 27/27 and
+HipSTR calls FTDALS1_C9orf72 8/8 (truth 8/11). HipSTR makes no call on the same three loci in real and simulated reads (EPM1_CSTB, FECD3_TCF4,
+SBMA_AR).
+
+Read level (`tools/realism.py`, 19 loci, about 18,000 reads each): MAPQ, indels in and outside the repeat,
+repeat-length deviation and in-repeat soft clips pass. Mismatches per flank read (real 53 % with at least one,
+sim 22 %), insert size (median 330 vs 375), flank soft clips (14 % vs 4 %) and the GC-depth curve (real higher at
+GC < 0.45, lower at ≥ 0.65; sim the reverse) fail. These are differences in the sequencing run, not in the
+repeat model: the profile was trained on HG002 NovaSeq, and ERR1341796 is an older run. Next is a ReSeq2 profile
+trained on ERR1341796 itself (`tools/train-reseq-profile.sh`, chr19–chr22), followed by a rerun.
+
+adVNTR on ADTKD_MUC1 (diverse set): `RU count lower bounds: 3/3` with no spanning reads. A 150 bp read
+cannot span a VNTR of about 4 kb with 60 bp units, so adVNTR reports a lower bound, not a genotype. This is a
+limit of short reads, not a setup error.
