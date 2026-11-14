@@ -188,8 +188,10 @@ pack = {
     "variants": variants,
     "variant_rules": [{"id": "muc1_frameshift", "segment": "vntr", "net_len_mod3": 1,
                        "class": "pathogenic"}],
-    "assays": {"amplicon": [{"name": "wenzel2018_lr_pcr", **{k: cfg["amplicon_params"][k]
-                             for k in cfg["amplicon_params"] if k in ("forward_primer", "reverse_primer")}}]},
+    # MucOneUp primes in MUC1 (minus-strand) orientation; tralala wants the + strand pair, so they swap.
+    "assays": {"amplicon": [{"name": "wenzel2018_lr_pcr",
+                             "forward_primer": cfg["amplicon_params"]["reverse_primer"],
+                             "reverse_primer": cfg["amplicon_params"]["forward_primer"]}]},
     "modules": {
         # tralala-only keys: the primer MucOneUp picks by name (snapshot_validator.py) and the
         # ORF length floor of `muconeup analyze orfs --orf-min-aa` (default 100).
