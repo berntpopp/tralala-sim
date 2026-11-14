@@ -8,7 +8,8 @@ For every hg38 pack whose only segment is its repeat (empty class placeholders a
 pack interval with the same motif size and canonical motif gives the two haplotypes: a variant row its short and
 long allele (NumRepeatsShortAllele/LongAllele, the reference allele included for HET), a negative (hom-ref) locus
 the reference twice. Pack units = the pack's hg38 reference copies + (truth repeats - truth reference repeats),
-so interval boundaries need not agree. A pack with several segments (fixed sequence, reference gap or more than
+so interval boundaries need not agree; a one-repeat pack's haplotype is its hg38 reference structure with the
+longest pure run resized to that length (ref_chain), so interruptions stay in place. A pack with several segments (fixed sequence, reference gap or more than
 one repeat) parses its hg38 interval into segments as tools/smoke_packs.py does; each truth row goes to the
 repeat segment whose bp span it overlaps with the same motif (match_segments), the others keep their reference
 units. A row whose NumRepeatsInT2T (the CHM13 haplotype) is neither allele is skipped: one of its
@@ -21,6 +22,7 @@ run's own catalogue and truth: calls.<caller>.real.tsv).
 import argparse
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +65,27 @@ def single(pack):
     ok = len(reps) == 1 and all(s["kind"] == "repeat" or (s["kind"] == "fixed" and not s["sequence"])
                                 for s in pack["segments"])
     return reps[0] if ok else None
+
+
+def ref_chain(pack, n):
+    """The hg38 reference structure as a unit chain of n units: the longest pure run (the last on ties) takes the
+    length change, so interruptions stay where the reference has them. Lengths alone let the grammar place them
+    anywhere, and a misplaced CAA in a CAG run aligns as a mismatch real reads of the same genotype lack.
+    None if the structure cannot absorb the change."""
+    units = {v: k for k, v in pack["units"].items()}
+    chain = []
+    for t in pack["builds"]["hg38"]["reference_allele"].get("structure", "").split():
+        m = re.fullmatch(r"\(([ACGTN]+)\)(\d+)|([ACGTN]+)", t)
+        if not m or (m[1] or m[3]) not in units:
+            return None
+        chain.append([units[m[1] or m[3]], int(m[2] or 1)])
+    if not chain:
+        return None
+    run = max(range(len(chain)), key=lambda i: (chain[i][1], i))
+    chain[run][1] += n - sum(c for _, c in chain)
+    if chain[run][1] < 1:
+        return None
+    return [u for u, c in chain for _ in range(c)]
 
 
 def t2t_conflict(r):
@@ -182,7 +205,18 @@ def main():
         if lens is None:
             out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tskip\t{r}\t.")
             continue
-        haps = [{"copy": c + 1, "lengths": {s: v[c] for s, v in sorted(lens.items())}} for c in (0, 1)]
+        if single(p):
+            (seg, v), = lens.items()
+            chains = [ref_chain(p, n) for n in v]
+            if None in chains:
+                out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tskip\t"
+                           f"{v} units do not fit the reference structure\t.")
+                continue
+            haps = [{"copy": c + 1, "chain": {seg: ch}} for c, ch in enumerate(chains)]
+        else:
+            # ponytail: multi-segment packs give lengths only, so the grammar places interruptions; upgrade: resize
+            # the longest run of each segment's reference chain (segment_spans already parses it).
+            haps = [{"copy": c + 1, "lengths": {s: v[c] for s, v in sorted(lens.items())}} for c in (0, 1)]
         cfg = work / "configs" / "twin" / f"hg38-{p['id']}.toml"  # scripts/bench-diverse-slurm.sh layout
         cfg.parent.mkdir(parents=True, exist_ok=True)
         cfg.write_text(diverse.RUN.format(seed=SEED, out=work / "runs" / "twin" / f"hg38-{p['id']}", build="hg38",
