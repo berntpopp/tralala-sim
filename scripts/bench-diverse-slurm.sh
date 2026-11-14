@@ -6,7 +6,8 @@
 # call: samtools and each caller (bench.py's --<caller> defaults) on PATH, and REF_<build>=FASTA for every build
 # in WORK (e.g. REF_hg38=/ref/hg38.fa). Env: BENCH_SBATCH (extra sbatch flags; on BIH:
 # "-p short --exclude=hpc-cpu-43,hpc-cpu-[165-228]", ReSeq2 dies with SIGILL on ivybridge),
-# BENCH_PARALLEL (tasks at once, default 50). Then: python3 -I tools/callers_short.py table WORK
+# BENCH_PARALLEL (tasks at once, default 50), REAL (call: genotype this real BAM/CRAM instead, tools/twin.py).
+# Then: python3 -I tools/callers_short.py table WORK
 set -euo pipefail
 [ $# -ge 2 ] || { echo "usage: $0 sim|call WORK [CALLER...]" >&2; exit 2; }
 mode=$1 work=$(realpath "$2"); shift 2
@@ -21,7 +22,7 @@ esac
 # shellcheck disable=SC2086 # BENCH_SBATCH is a list of flags
 sbatch --parsable --array="1-$n%${BENCH_PARALLEL:-50}" -c 4 --mem "$mem" -t 4:00:00 -J "diverse-$mode" \
   -o "$work/logs/$mode-%A_%a.log" ${BENCH_SBATCH:-} \
-  --export=ALL,ROOT="$root",WORK="$work",MODE="$mode",CALLERS="$*" <<'EOF'
+  --export=ALL,ROOT="$root",WORK="$work",MODE="$mode",CALLERS="$*",REAL="${REAL:-}" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 IFS=$'\t' read -r cfg adapters < <(sed -n "${SLURM_ARRAY_TASK_ID}p" "$WORK/jobs.txt")
@@ -35,6 +36,6 @@ build=${name%%-*} ref_var="REF_${name%%-*}"
 sex=female; case $name in *-XY-*) sex=male ;; esac
 for c in $CALLERS; do
   python3 -I "$ROOT/tools/bench.py" call "$d" --caller "$c" --reference "${!ref_var}" --sex "$sex" \
-    --threads 4 --tsv "$d/calls.$c.tsv" || echo "diverse: $c failed on $d ($build)" >&2
+    --threads 4 ${REAL:+--real "$REAL"} --tsv "$d/calls.$c${REAL:+.real}.tsv" || echo "diverse: $c failed on $d ($build)" >&2
 done
 EOF
