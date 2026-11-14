@@ -218,8 +218,29 @@ Read level (`tools/realism.py`, 19 loci, about 18,000 reads each): MAPQ, indels 
 repeat-length deviation and in-repeat soft clips pass. Mismatches per flank read (real 53 % with at least one,
 sim 22 %), insert size (median 330 vs 375), flank soft clips (14 % vs 4 %) and the GC-depth curve (real higher at
 GC < 0.45, lower at ≥ 0.65; sim the reverse) fail. These are differences in the sequencing run, not in the
-repeat model: the profile was trained on HG002 NovaSeq, and ERR1341796 is an older run. Next is a ReSeq2 profile
-trained on ERR1341796 itself (`tools/train-reseq-profile.sh`, chr19–chr22), followed by a rerun.
+repeat model: the profile was trained on HG002 NovaSeq, and ERR1341796 is an older run.
+
+Rerun with a ReSeq2 profile trained on ERR1341796 itself (`tools/train-reseq-profile.sh`, chr19–chr22, 3.7 h on
+16 cores), same configs and seeds. KS distance on the pooled metric, sim vs real (two replicates):
+
+| Metric | HG002 profile | ERR1341796 profile |
+|---|---|---|
+| mismatch rate per flank read | 0.31 / 0.32 FAIL | 0.03 / 0.04 pass |
+| insert size (median, real 330) | 375, 0.19 FAIL | 328, 0.02 pass |
+| flank soft-clip fraction | 0.10 / 0.10 FAIL | 0.02 / 0.02 pass |
+| GC-depth bins passing (of 5) | 0 / 0 | 2 / 0 (KS 0.07–0.24, was 0.11–0.42) |
+| mismatch rate in repeat | 0.11 / 0.17 FAIL | 0.23 / 0.22 FAIL |
+| repeat/flank depth ratio per locus (real 0.90) | 1.07 FAIL | 0.79 FAIL |
+
+The run-specific failures close. Two remain: in-repeat mismatches (the profile's errors are not context-aware
+inside repeats), and repeat depth, which sim now puts below real instead of above. The per-locus metrics have
+only 19 points, so their gate is noisy. MAPQ, indels and repeat-length deviation still pass.
+
+Callers on the new reads: ExpansionHunter 56/57 exact (57/57 within one unit), GangSTR 51/57 (was 56; SCA1 wrong
+in all three replicates, as on the real reads, plus single misses on FTDALS1_C9orf72, HSAN-VIII_PRDM12 and
+SCA4_ZFHX3), HipSTR 43/57 (13 no-calls, again all replicates of EPM1_CSTB, FECD3_TCF4 and SBMA_AR, and FTDALS1_C9orf72 in 3
+of 3, was 2).
+With the matched profile the simulated reads are harder for GangSTR, closer to its real-read result (15/19).
 
 adVNTR on ADTKD_MUC1 (diverse set): `RU count lower bounds: 3/3` with no spanning reads. A 150 bp read
 cannot span a VNTR of about 4 kb with 60 bp units, so adVNTR reports a lower bound, not a genotype. This is a
