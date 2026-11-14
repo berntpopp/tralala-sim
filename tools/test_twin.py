@@ -74,6 +74,17 @@ class TwinTest(unittest.TestCase):
         self.assertIn("T2T", twin.match(PACK, {"chr4": [(1000, 1060, "CAG", 20, 22, 22, "HOM", 21)]})[1])
         self.assertIsNotNone(twin.match(PACK, {"chr4": [(1000, 1060, "CAG", 20, 21, 22, "HET", 21)]})[0])
 
+    def test_ref_chain_keeps_interruptions(self):
+        p = {"units": {"CAG": "CAG", "CAA": "CAA"},
+             "builds": {"hg38": {"reference_allele": {"structure": "(CAG)1 CAA (CAG)1 CAA (CAG)15"}}}}
+        self.assertEqual(twin.ref_chain(p, 12), ["CAG", "CAA", "CAG", "CAA"] + ["CAG"] * 8)
+        self.assertEqual(twin.ref_chain(p, 21), ["CAG", "CAA", "CAG", "CAA"] + ["CAG"] * 17)
+        self.assertIsNone(twin.ref_chain(p, 4))  # the tail cannot shrink below one unit
+        tie = {"units": {"CTG": "CTG", "ATG": "ATG"},
+               "builds": {"hg38": {"reference_allele": {"structure": "(CTG)3 ATG (CTG)3"}}}}
+        self.assertEqual(twin.ref_chain(tie, 8), ["CTG"] * 3 + ["ATG"] + ["CTG"] * 4)  # ties: the 3' run
+        self.assertIsNone(twin.ref_chain({"units": {}, "builds": {"hg38": {"reference_allele": {}}}}, 3))
+
     def test_truth_rows(self):
         with tempfile.TemporaryDirectory() as t:
             v, n = Path(t, "v.tsv.gz"), Path(t, "n.bed.gz")
