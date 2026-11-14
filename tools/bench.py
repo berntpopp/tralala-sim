@@ -171,12 +171,13 @@ def records(vcf):
     return out
 
 
-def lr_records(text, caller, motifs=None):
+def lr_records(text, caller, motifs=None, haploid=lambda chrom: False):
     """A long-read caller's VCF text -> {locus id: (chrom, pos, {}, {"REPCN": "a/b"})}, units of the catalogue motif
     per GT allele; no genotype -> REPCN ".". `motifs`: id -> catalogue motif (LongTR: the first of its list; LongTR
     writes PERIOD=-1 for a motif list). LongTR: (END - START + 1 + GB) / motif length; straglr: RB (bp, ALT order;
     the ref allele is END - POS) / motif length, id in INFO LOCUS; strkit: MC (copies per GT allele); TRGT: AL (bp per
-    GT allele) / length of the first INFO MOTIFS entry, id in INFO TRID, ALLR kept as REPCI."""
+    GT allele) / length of the first INFO MOTIFS entry, id in INFO TRID, ALLR kept as REPCI. `haploid(chrom)`: straglr's
+    lone GT allele there is the one allele (X in XY), elsewhere a homozygous call."""
     out = {}
     for line in text.splitlines():
         if line.startswith("#"):
@@ -193,8 +194,7 @@ def lr_records(text, caller, motifs=None):
             key, rb = info["LOCUS"], [int(x) for x in info.get("RB", "").split(",") if x]
             sizes = [int(info["END"]) - int(f[1])] + rb
             # straglr writes one GT allele when all reads fall in one cluster (seen: `0` for a 2-copy locus)
-            # ponytail: a lone allele is taken as homozygous, right for the XX bench sample only; upgrade: ploidy per chrom.
-            units = [sizes[int(g)] / len(motifs[key]) for g in (gt * 2 if len(gt) == 1 else gt)]
+            units = [sizes[int(g)] / len(motifs[key]) for g in (gt * 2 if len(gt) == 1 and not haploid(f[0]) else gt)]
         elif caller == "trgt":
             key, m = info["TRID"], len(info["MOTIFS"].split(",")[0])
             units = [int(x) / m for x in fmt.get("AL", ".").split(",") if x != "."]
@@ -235,13 +235,15 @@ def run_caller(a, bam, d, prefix):
                     "--tr-vcf", f"{prefix}.longtr.vcf.gz", "--lib-from-samp", "--min-mean-qual", 0,
                     *(["--haploid-chrs", "chrX,chrY"] if a.sex == "male" else [])],  # else X in XY is diploid
                    f"{prefix}.longtr.vcf.gz"),
-        "straglr": ([a.straglr, bam, a.reference, f"{prefix}.straglr", "--loci", cat / "straglr.bed",
+        "straglr": ([a.straglr, bam, a.reference, f"{prefix}.straglr", "--loci", straglr_loci(cat, prefix),
                      "--genotype_in_size", "--sex", a.sex[0], "--nprocs", a.threads], f"{prefix}.straglr.vcf"),
         "strkit": ([a.strkit, "call", bam, "--ref", a.reference, "--loci", cat / "strkit.bed", "--respect-ref",
                     "--sex-chr", "XX" if a.sex == "female" else "XY", "--seed", 1, "--processes", a.threads,
-                    "--no-tsv", "--vcf", f"{prefix}.strkit.vcf"], f"{prefix}.strkit.vcf"),
+                    *callers_long.flank_opt(a, "--flank-size", 70), "--no-tsv", "--vcf", f"{prefix}.strkit.vcf"],
+                   f"{prefix}.strkit.vcf"),
         "trgt": ([a.trgt, "--genome", a.reference, "--reads", bam, "--repeats", bed, "--output-prefix",
-                  f"{prefix}.trgt", "--karyotype", "XX" if a.sex == "female" else "XY", "--threads", a.threads],
+                  f"{prefix}.trgt", "--karyotype", "XX" if a.sex == "female" else "XY", "--threads", a.threads,
+                  *callers_long.flank_opt(a, "--flank-len", 250)],
                  f"{prefix}.trgt.vcf.gz"),
     }[a.caller]
     r = subprocess.run([str(x) for x in argv], capture_output=True, text=True)
@@ -254,7 +256,18 @@ def run_caller(a, bam, d, prefix):
     text = gzip.open(out, "rt").read() if out.endswith(".gz") else Path(out).read_text()
     motifs = ({ln.split("\t")[4]: ln.split("\t")[3] for ln in bed.read_text().splitlines()}
               if a.caller in ("longtr", "straglr") else None)
-    return lr_records(text, a.caller, motifs)
+    return lr_records(text, a.caller, motifs, lambda c: callers_long.haploid(a, c))
+
+
+def straglr_loci(cat, prefix):
+    """catalogs/straglr.bed with every motif of the locus (longtr.bed's list, e.g. RFC1 AAGGG,AAAAG,ACAGG,...): straglr
+    keeps only reads whose TRF motif matches one listed, and with the primary motif alone it drops GCN polyalanine,
+    DM2 and RFC1 class reads. The first motif stays the primary (units)."""
+    allm = {f[4]: f[3] for f in (ln.split("\t") for ln in (cat / "longtr.bed").read_text().splitlines())}
+    out = Path(f"{prefix}.straglr.loci.bed")
+    out.write_text("".join("\t".join([*f[:3], allm.get(f[4], f[3]), *f[4:]]) + "\n"
+                           for f in (ln.split("\t") for ln in (cat / "straglr.bed").read_text().splitlines())))
+    return out
 
 
 def counts(text):
@@ -371,6 +384,7 @@ def call(a):
         for bam in bams:
             prefix = d / "bench" / (("real." if a.real else "") + bam.stem + (".spike" if a.background else ""))
             prefix.parent.mkdir(exist_ok=True)
+            a.read_flank, a.read_depth = (None, 0) if a.real else callers_long.read_flank(bam, d)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
             called = run_caller(a, reads, d, prefix)
             for row in compare(truth, called, segments, ci=a.caller in {"expansionhunter", *callers_short.CI}):
