@@ -9,19 +9,65 @@ PACK = {"segments": [{"id": "body", "kind": "repeat", "chain": {"start": {"CAG":
         "builds": {"hg38": {"chrom": "chr4", "start0": 1000, "end": 1060, "reference_allele": {"copies": 20}}}}
 
 
+def rep(sid, unit):
+    return {"id": sid, "kind": "repeat", "length": {"kind": "uniform", "min": 1, "max": 50},
+            "chain": {"start": {unit: 1.0}, "transitions": {unit: {unit: 1.0}}, "end_states": [unit]}}
+
+
+# (CAG)4 CAACAG (CCG)3 at chr4:100-127, the HD_HTT layout in small
+SEG = {"id": "SEG", "units": {"CAG": "CAG", "CCG": "CCG"},
+       "segments": [rep("cag", "CAG"), {"id": "mid", "kind": "fixed", "sequence": "CAACAG"}, rep("ccg", "CCG")],
+       "builds": {"hg38": {"chrom": "chr4", "start0": 100, "end": 127,
+                           "reference_allele": {"copies": 8, "structure": "(CAG)4 | CAACAG | (CCG)3"}}}}
+SPANS = [("cag", 100, 112, 4, "CAG"), ("ccg", 118, 127, 3, "CCG")]
+
+
+class FakeFasta:
+    def fetch(self, chrom, s, e):
+        return ("N" * 100 + "CAG" * 4 + "CAACAG" + "CCG" * 3 + "N" * 100)[s:e]
+
+
 class TwinTest(unittest.TestCase):
     def test_delta_from_truth_reference(self):
         # truth interval differs from the pack's (19 ref repeats there, 20 in the pack): shift by the delta
         rows = {"chr4": [(1003, 1060, "CTG", 19, 17, 25, "MULTI", None)]}
-        (lens, seg), _ = twin.match(PACK, rows)
-        self.assertEqual((lens, seg), ([18, 26], "body"))
+        self.assertEqual(twin.match(PACK, rows)[0], {"body": [18, 26]})
+        # empty class placeholders do not make a pack multi-segment
+        placeholder = dict(PACK, segments=PACK["segments"] + [{"id": "b2", "kind": "fixed", "sequence": ""}])
+        self.assertEqual(twin.match(placeholder, rows)[0], {"body": [18, 26]})
 
     def test_motif_and_ambiguity(self):
         self.assertIsNone(twin.match(PACK, {"chr4": [(1000, 1060, "CAGG", 15, 15, 15, "HOM", None)]})[0])
         two = {"chr4": [(1000, 1030, "AGC", 10, 10, 11, "HET", None), (1030, 1060, "GCA", 10, 9, 10, "HET", None)]}
         self.assertIsNone(twin.match(PACK, two)[0])
-        multi = dict(PACK, segments=PACK["segments"] * 2)
-        self.assertEqual(twin.match(multi, {})[1], "multi-segment pack")
+
+    def test_segment_spans(self):
+        self.assertEqual(twin.segment_spans(SEG, FakeFasta()), (SPANS, None))
+        patched = dict(SEG, builds={"hg38": dict(SEG["builds"]["hg38"], patches=[{}])})
+        self.assertIn("patched", twin.segment_spans(patched, FakeFasta())[1])
+        wrong = dict(SEG, builds={"hg38": dict(SEG["builds"]["hg38"], end=130)})
+        self.assertIsNone(twin.segment_spans(wrong, FakeFasta())[0])
+
+    def test_match_segments(self):
+        b = SEG["builds"]["hg38"]
+        # CAG row reaching into the fixed CAACAG: the cag segment; ccg keeps its 3 reference units
+        lens, rows = twin.match(SEG, {"chr4": [(99, 115, "AGC", 5, 4, 9, "HET", None)]}, FakeFasta())
+        self.assertEqual(lens, {"cag": [3, 8], "ccg": [3, 3]})
+        self.assertEqual(len(rows), 1)
+        both = [(100, 112, "CAG", 4, 4, 6, "HET", None), (118, 127, "GCC", 3, 2, 3, "HET", None)]
+        self.assertEqual(twin.match_segments(b, {"chr4": both}, SPANS)[0], {"cag": [4, 6], "ccg": [2, 3]})
+        # a hom-ref row with another motif is ignored; a changing one is not
+        other = (105, 120, "CA", 7, 7, 7, "HOMREF", None)
+        self.assertEqual(twin.match_segments(b, {"chr4": both + [other]}, SPANS)[0]["cag"], [4, 6])
+        self.assertIn("matches no", twin.match_segments(b, {"chr4": [other[:4] + (6, 8, "HET", None)]}, SPANS)[1])
+        spans2 = [("x", 100, 112, 4, "CAG"), ("y", 118, 127, 3, "CAG")]
+        self.assertIn("spans segments x+y", twin.match_segments(b, {"chr4": [(100, 127, "CAG", 9, 9, 10, "HET", None)]},
+                                                                spans2)[1])
+        twice = [(100, 106, "CAG", 2, 2, 3, "HET", None), (106, 112, "CAG", 2, 2, 2, "HOM", None)]
+        self.assertIn("both on segment cag", twin.match_segments(b, {"chr4": twice}, SPANS)[1])
+        self.assertIn("0 truth rows", twin.match_segments(b, {}, SPANS)[1])
+        self.assertIn("T2T", twin.match_segments(b, {"chr4": [(100, 112, "CAG", 4, 4, 6, "HET", 5)]}, SPANS)[1])
+        self.assertIn("gives", twin.match_segments(b, {"chr4": [(100, 112, "CAG", 4, 0, 4, "HET", None)]}, SPANS)[1])
 
     def test_t2t_conflict(self):
         # SCA10-like: truth HOM 16/16, but CHM13 (T2T) has 15, so one haplotype is wrong; skip, not simulate it

@@ -4,12 +4,15 @@
     python3 -I tools/twin.py WORK --variants STR_truth_set.v1.variants.tsv.gz --negative negative_loci.bed.gz \
         --fasta hg38.fa --reseq-profile HG002-NovaSeq-PCRfree-4c.reseq [--coverage 40] [--reps 3] [--packs packs]
 
-For every hg38 pack whose only segment is its repeat, the truth row on the same chromosome that overlaps the
+For every hg38 pack whose only segment is its repeat (empty class placeholders aside), the truth row on the same chromosome that overlaps the
 pack interval with the same motif size and canonical motif gives the two haplotypes: a variant row its short and
 long allele (NumRepeatsShortAllele/LongAllele, the reference allele included for HET), a negative (hom-ref) locus
 the reference twice. Pack units = the pack's hg38 reference copies + (truth repeats - truth reference repeats),
-so interval boundaries need not agree. A row whose NumRepeatsInT2T (the CHM13 haplotype) is neither allele
-is skipped: one of its haplotypes is wrong. Writes WORK/configs/twin/hg38-<pack>.toml (a sweep of --reps identical points, each
+so interval boundaries need not agree. A pack with several segments (fixed sequence, reference gap or more than
+one repeat) parses its hg38 interval into segments as tools/smoke_packs.py does; each truth row goes to the
+repeat segment whose bp span it overlaps with the same motif (match_segments), the others keep their reference
+units. A row whose NumRepeatsInT2T (the CHM13 haplotype) is neither allele is skipped: one of its
+haplotypes is wrong. Writes WORK/configs/twin/hg38-<pack>.toml (a sweep of --reps identical points, each
 child its own seed, XX, ReSeq2 WGS), WORK/jobs.txt (config<TAB>adapters, the diverse.py job format) and
 WORK/twin.tsv (per pack: the matched truth row and the simulated lengths, or why the pack was skipped).
 Simulate and call with scripts/bench-diverse-slurm.sh (REAL=REAL.cram genotypes the real reads against each
@@ -24,7 +27,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bench  # noqa: E402
 import diverse  # noqa: E402
-from pack_seq import revcomp, rotations  # noqa: E402
+import smoke_packs  # noqa: E402
+from pack_seq import Fasta, revcomp, rotations  # noqa: E402
 
 SEED = 20261114
 
@@ -53,29 +57,103 @@ def truth_rows(variants, negative):
     return out
 
 
-def match(pack, rows):
-    """((pack lengths [a, b], segment id), truth row) or (None, reason)."""
-    if len(pack["segments"]) != 1 or pack["segments"][0]["kind"] != "repeat":
-        # ponytail: multi-segment packs (HTT, FMR1, RFC1 ...) need per-segment truth; upgrade: map by segment bp.
-        return None, "multi-segment pack"
+def single(pack):
+    """The repeat segment of a one-repeat pack (other segments only empty class placeholders), else None."""
+    reps = [s for s in pack["segments"] if s["kind"] == "repeat"]
+    ok = len(reps) == 1 and all(s["kind"] == "repeat" or (s["kind"] == "fixed" and not s["sequence"])
+                                for s in pack["segments"])
+    return reps[0] if ok else None
+
+
+def t2t_conflict(r):
+    """Why a truth row is wrong, or None: CHM13 is one haplotype, so its T2T count must be one allele (spanning
+    real reads agree with T2T, #59).
+    ponytail: rows without a T2T count (MULTI, SkippedValidation) go unchecked; upgrade: read-level recount."""
+    if r[7] is not None and r[7] not in (r[4], r[5]):
+        return f"truth {r[4]}/{r[5]} excludes the T2T (CHM13) count {r[7]}"
+    return None
+
+
+def match(pack, rows, fa=None):
+    """({segment id: [copy 1, copy 2] units}, [truth rows]) or (None, reason). fa: hg38 Fasta, read only
+    for packs with several segments."""
     b = pack["builds"]["hg38"]
-    seg = pack["segments"][0]["id"]
+    s = single(pack)
+    if s is None:
+        spans, err = segment_spans(pack, fa)
+        return (None, err) if spans is None else match_segments(b, rows, spans)
+    seg = s["id"]
     L = diverse.unit_bp(pack, seg)
-    unit = pack["units"][max(pack["segments"][0]["chain"]["start"], key=pack["segments"][0]["chain"]["start"].get)]
+    unit = pack["units"][max(s["chain"]["start"], key=s["chain"]["start"].get)]
     hits = [r for r in rows.get(b["chrom"], []) if r[0] < b["end"] and r[1] > b["start0"]
             and len(r[2]) == L and canonical(r[2]) == canonical(unit)]
     if len(hits) != 1:
         return None, f"{len(hits)} truth rows overlap with motif {unit}"
     r = hits[0]
-    if r[7] is not None and r[7] not in (r[4], r[5]):
-        # CHM13 is one haplotype, so its T2T count must be one allele (spanning real reads agree with T2T, #59).
-        # ponytail: rows without a T2T count (MULTI, SkippedValidation) go unchecked; upgrade: read-level recount.
-        return None, f"truth {r[4]}/{r[5]} excludes the T2T (CHM13) count {r[7]}"
+    if t2t_conflict(r):
+        return None, t2t_conflict(r)
     ref = b["reference_allele"]["copies"]
     lens = [ref + r[4] - r[3], ref + r[5] - r[3]]
     if min(lens) < 1:
         return None, f"truth row {r} gives {lens} units"
-    return (lens, seg), r
+    return {seg: lens}, [r]
+
+
+def segment_spans(pack, fa):
+    """[(repeat segment id, start0, end, reference units, commonest unit)] in hg38 coordinates, from the pack's
+    own unique parse of the reference interval (tools/smoke_packs.py), or (None, reason)."""
+    b = pack["builds"]["hg38"]
+    if b.get("patches"):
+        return None, "patched hg38 reference: segment spans are not genome coordinates"
+    chains, err = smoke_packs.seg_reference(pack, b, fa)
+    if err:
+        return None, err
+    pos, out = b["start0"], []
+    for s in pack["segments"]:
+        if s["kind"] == "repeat":
+            ch = chains[s["id"]]
+            n = sum(len(pack["units"][u]) for u in ch)
+            out.append((s["id"], pos, pos + n, len(ch), pack["units"][max(sorted(set(ch)), key=ch.count)]))
+        elif s["kind"] == "reference":
+            n = s["builds"]["hg38"]["end"] - s["builds"]["hg38"]["start0"]
+        else:
+            n = len(s.get("sequence", ""))
+        pos += n
+    if pos != b["end"]:
+        return None, f"segments end at {pos}, not the interval end {b['end']}"
+    return out, None
+
+
+def match_segments(b, rows, spans):
+    """Each truth row overlapping the pack interval goes to the one repeat segment it overlaps with the same motif
+    size and canonical motif: that segment gets its reference units + the truth delta, every other repeat segment
+    its reference units. Skips a row on two segments, two rows on one segment, and a row that changes the
+    genotype but matches no segment (a hom-ref row there is ignored).
+    ponytail: truth rows are unphased, so every segment puts its short allele on copy 1; upgrade: a phased truth
+    set (e.g. from the assemblies) if callers ever score segments jointly."""
+    lens = {seg: [ref, ref] for seg, _, _, ref, _ in spans}
+    used = {}
+    for r in sorted(r for r in rows.get(b["chrom"], []) if r[0] < b["end"] and r[1] > b["start0"]):
+        hits = [sp for sp in spans if r[0] < sp[2] and r[1] > sp[1] and len(r[2]) == len(sp[4])
+                and canonical(r[2]) == canonical(sp[4])]
+        if len(hits) > 1:
+            return None, f"truth row {r} spans segments {'+'.join(h[0] for h in hits)}"
+        if not hits:
+            if r[3] == r[4] == r[5]:
+                continue
+            return None, f"truth row {r} matches no repeat segment by span and motif"
+        seg, _, _, ref, _ = hits[0]
+        if t2t_conflict(r):
+            return None, t2t_conflict(r)
+        if seg in used:
+            return None, f"truth rows {used[seg]} and {r} both on segment {seg}"
+        used[seg] = r
+        lens[seg] = [ref + r[4] - r[3], ref + r[5] - r[3]]
+        if min(lens[seg]) < 1:
+            return None, f"truth row {r} gives {lens[seg]} units of {seg}"
+    if not used:
+        return None, f"0 truth rows overlap a repeat segment ({', '.join(f'{s[0]}:{s[4]}' for s in spans)})"
+    return lens, [used[s] for s in sorted(used)]
 
 
 def main():
@@ -93,18 +171,18 @@ def main():
     adapters = work / "adapters-reseq2"
     bench.reseq_adapters(a.reseq_profile, adapters)
     rows = truth_rows(a.variants, a.negative)
+    fa = Fasta(a.fasta)
     jobs, out = [], ["pack\tchrom\tstart0\tend\tstatus\ttruth\tlengths"]
     for path in sorted(Path(a.packs).glob("*/pack.json")):
         p = json.loads(path.read_text())
         if "hg38" not in p["builds"]:
             continue
         b = p["builds"]["hg38"]
-        m, r = match(p, rows)
-        if m is None:
+        lens, r = match(p, rows, fa)
+        if lens is None:
             out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tskip\t{r}\t.")
             continue
-        lens, seg = m
-        haps = [{"copy": 1, "lengths": {seg: lens[0]}}, {"copy": 2, "lengths": {seg: lens[1]}}]
+        haps = [{"copy": c + 1, "lengths": {s: v[c] for s, v in sorted(lens.items())}} for c in (0, 1)]
         cfg = work / "configs" / "twin" / f"hg38-{p['id']}.toml"  # scripts/bench-diverse-slurm.sh layout
         cfg.parent.mkdir(parents=True, exist_ok=True)
         cfg.write_text(diverse.RUN.format(seed=SEED, out=work / "runs" / "twin" / f"hg38-{p['id']}", build="hg38",
@@ -112,8 +190,9 @@ def main():
                                           coverage=a.coverage, library=bench.LIBRARY["short-reseq"],
                                           points=f"  {diverse.toml_value(haps)},\n" * a.reps))
         jobs.append(f"{cfg}\t{adapters}")
-        out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tok\t{'|'.join(map(str, r))}\t"
-                   f"{lens[0]}/{lens[1]}")
+        out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tok\t"
+                   f"{';'.join('|'.join(map(str, x)) for x in r)}\t"
+                   f"{';'.join(f'{s}={v[0]}/{v[1]}' for s, v in sorted(lens.items()))}")
     (work / "jobs.txt").write_text("\n".join(jobs) + "\n")
     (work / "twin.tsv").write_text("\n".join(out) + "\n")
     print(f"twin: {len(jobs)} packs with a truth genotype, {len(out) - 1 - len(jobs)} skipped; {work}/twin.tsv")
