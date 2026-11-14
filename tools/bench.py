@@ -353,7 +353,7 @@ def run_dirs(paths):
 def call(a):
     rows = []
     for d in run_dirs(a.runs):
-        bams = sorted((d / "reads").glob("*.bam"))
+        bams = [Path(a.real)] if a.real else sorted((d / "reads").glob("*.bam"))
         if a.caller == "trgt":  # a HiFi caller; the rq tag it needs is only meaningful for ccs reads
             bams = [b for b in bams if "hifi" in b.name]
         if not bams:
@@ -361,7 +361,7 @@ def call(a):
         truth = records(d / "truth.vcf")
         segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
-            prefix = d / "bench" / (bam.stem + (".spike" if a.background else ""))  # keeps plain outputs
+            prefix = d / "bench" / (("real." if a.real else "") + bam.stem + (".spike" if a.background else ""))
             prefix.parent.mkdir(exist_ok=True)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
             for row in compare(truth, run_caller(a, reads, d, prefix), segments,
@@ -428,6 +428,7 @@ def main():
     for name, exe in callers_short.EXES.items():
         k.add_argument(f"--{name}", default=exe)
     k.add_argument("--sex", default="female", choices=["female", "male"])
+    k.add_argument("--real", help="genotype this real BAM/CRAM instead of reads/*.bam (twin runs, tools/twin.py)")
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
     k.add_argument("--threads", type=int, default=4)
     s = sub.add_parser("summary", help="per-locus (or per-stratum) match rates and mean abs error over call TSVs")
