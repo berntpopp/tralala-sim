@@ -640,3 +640,12 @@ read). Tralala-side findings: genome-wide caller statistics (EHdn depth, GangSTR
 undefined on window-only BAMs and are computed from the flanks by the harness, EHdn aborts on hg19 sweeps whose
 locus is not on the first 23 contigs, and per-segment EH regions cannot describe allele classes that delete a
 literal (SCA17_TBP `mid_lost`); details and reproducer in [benchmark-short.md](benchmark-short.md#discrepancies).
+
+## Long-read callers on the diverse long-read set (2026-11-14)
+
+LongTR, TRGT, STRdust, TREAT, vamos, tandem-genotypes, STRkit, straglr and NanoRepeat on 542 cases
+(`tools/sweep_long.py`, `tools/sweeps/lr-diverse.toml`: WGS HiFi + ONT strata, allele classes, mosaic,
+amplicon, Cas9). Tables and discussion: [benchmark-long.md](benchmark-long.md). Headline (WGS ONT, exact /
+within max(1 unit, 2 %)): at `expanded`, LongTR 0.94 / 0.98, TREAT 0.96 / 0.98, STRdust 0.79 / 0.98; at 5 kb,
+TREAT 0.81 / 0.94, LongTR 0.67 / 0.92. HiFi is lower on exact calls (more in-repeat stutter in the PBSIM3
+model, #65). NanoRepeat does not finish 5 kb alleles within 90 min. Most callers fail on amplicon reads (open, #84).
