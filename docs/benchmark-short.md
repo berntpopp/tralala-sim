@@ -197,8 +197,8 @@ SCA17 class above.
 
 `tools/twin.py` writes one run per hg38 pack with CHM1–CHM13's own genotype from the Weisburd 2023 STR truth set
 (variant rows give both haplotypes, negative loci the reference twice; pack units = pack reference copies +
-truth delta). Of 71 hg38 packs, 19 single-repeat packs have a truth row. 18 multi-segment packs are not
-mapped yet, and 34 have no row (the truth set lists variant loci and a sample of hom-ref loci, not every locus).
+truth delta). Of 71 hg38 packs, 19 single-repeat packs have a truth row in the first run (twin59). 18 multi-segment packs were not
+mapped then (see twin60 below), and 34 have no row (the truth set lists variant loci and a sample of hom-ref loci, not every locus).
 Three replicates per pack, ReSeq2 HG002 4c profile, 40x, XX; the real reads are ERR1341796 (PCR-free 2×151,
 bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own catalogue (`bench.py call --real`).
 
@@ -256,6 +256,36 @@ in all three replicates, as on the real reads, plus single misses on FTDALS1_C9o
 SCA4_ZFHX3), HipSTR 43/57 (13 no-calls, again all replicates of EPM1_CSTB, FECD3_TCF4 and SBMA_AR, and FTDALS1_C9orf72 in 3
 of 3, was 2).
 With the matched profile the simulated reads are harder for GangSTR, closer to its real-read result (15/19).
+
+Two causes behind the remaining read-level gaps:
+- **In-repeat mismatches came from misplaced interruptions, not the error model.** The twin gave lengths only,
+  so the pack grammar put CAA/ATG/TTG/ACC interruptions anywhere, and they aligned to hg38 as mismatches. At
+  ATN1, ATXN1 and ZFHX3, 67–100 % of simulated in-repeat reads had a mismatch, against 19–26 % of real reads.
+  One-repeat packs now get an explicit chain (the hg38 structure with its longest pure run resized), and the
+  pooled in-repeat mismatch KS drops from 0.23 to 0.07 (pass). ATXN2 stays off: the sample does not carry the
+  hg38 structure there, and the truth set has counts only.
+- **Repeat depth:** the matched profile places fragments like the real run (repeat/flank fragment coverage 0.872
+  vs 0.877; the HG002 profile over-covered 100 % GC repeats, 1.16 vs 0.85). The rest of the gap comes at
+  alignment, at a few loci (TCF4, GLS, CACNA1A, ATXN1), and is close to the noise floor (two halves of the real
+  data alone give KS 0.26).
+
+### twin60: truth-checked, multi-segment, interruptions in place
+
+Rerun with the ERR1341796 profile after three changes to `tools/twin.py`: truth rows that contradict their own T2T
+count are skipped (drops OPDM1, SCA10, SCA1, and HTT and SCA17 among multi-segment packs), multi-segment packs map
+truth rows by segment bp span (adds DM1, SCA37, SCA3, SCA8; SCA8 scores two segments), and the reference
+interruption pattern is kept. 20 packs, 21 scored loci, three replicates.
+
+| | ExpansionHunter | GangSTR | HipSTR |
+|---|---|---|---|
+| sim exact (genotypes) | 62/63 | 55/60 | 45/60 (13 no-calls) |
+| real exact (loci) | 17/21 | 16/20 | 14/20 (3 no-calls) |
+| real within one unit | 20/21 | 19/20 | 15/20 |
+
+Real-read misses: FECD3_TCF4 (all callers, the known truth error), SCA8_ATXN8OS (all callers one unit off on
+both segments, so probably the truth set again), SCA37_DAB1 (truth 7/17; callers disagree with each other: 7/20,
+7/12, 15/15), GangSTR SCA3_ATXN3 (one unit), HipSTR C9orf72 8/8. GangSTR also misses SCA3's long allele in all
+three simulated replicates (23/23 for 23/28).
 
 adVNTR on ADTKD_MUC1 (diverse set): `RU count lower bounds: 3/3` with no spanning reads. A 150 bp read
 cannot span a VNTR of about 4 kb with 60 bp units, so adVNTR reports a lower bound, not a genotype. This is a
