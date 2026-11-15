@@ -65,11 +65,22 @@ class Writer(unittest.TestCase):
 
 
 class Scales(unittest.TestCase):
-    def test_scaled_drops_rounding_duplicates(self):
-        self.assertEqual(sweep_long.scaled({}, "normal", 20), [("", 20)])
-        sec = {"scales": {"very_long": [0.5, 0.51, 1.0, 0.0]}}
-        self.assertEqual(sweep_long.scaled(sec, "very_long", 10), [(".x0.5", 5), (".x1", 10), (".x0", 1)])
-        self.assertEqual(sweep_long.scaled(sec, "normal", 10), [("", 10)])
+    def test_scaled_keeps_band_and_factor_nearest_one(self):
+        # 0.5 and 0.51 both round to 5: 0.51 is nearer 1.0; 0.0 clamps to 1, inside an open [1, ...)
+        self.assertEqual(sweep_long.scaled([0.5, 0.51, 1.0, 0.0], 10, 1, None), {0.51: 5, 1.0: 10, 0.0: 1})
+        self.assertEqual(sweep_long.scaled([0.96, 1.04, 1.0], 10, 1, None), {1.0: 10})
+        self.assertEqual(sweep_long.scaled([2.0, 1.0], 10, 1, 15), {1.0: 10})
+
+    def test_narrow_closed_pathogenic_band(self):
+        p = pack([("normal", 5, 30), ("intermediate", 31, 44), ("pathogenic", 45, 60)])
+        n, lo, hi = sweep_long.strata_bands(p, RULES)["expanded"]
+        self.assertEqual((n, lo, hi), (52, 45, 60))
+        kept = sweep_long.scaled([0.5, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5], n, lo, hi)
+        self.assertEqual(kept, {0.9: 47, 1.0: 52, 1.1: 57})
+        self.assertTrue(all(lo <= m <= hi for m in kept.values()))
+        vl = sweep_long.strata_bands(p, {**RULES, "very_long_packs": ["P"]})["very_long"]
+        self.assertEqual(vl, (1000, 53, None))  # above the expanded length, open
+        self.assertEqual(sweep_long.scaled([0.01, 0.05, 1.0], *vl), {1.0: 1000})
 
     def test_native_extra_counts(self):
         spec = Path(__file__).resolve().parent / "sweeps" / "lr-native-extra.toml"

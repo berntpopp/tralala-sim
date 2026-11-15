@@ -39,6 +39,12 @@ def unit_len(pack, seg_id):
 
 def strata(pack, rules):
     """{stratum: units of the swept segment} from the pack's bands (module docstring of the spec)."""
+    return {k: v[0] for k, v in strata_bands(pack, rules).items()}
+
+
+def strata_bands(pack, rules):
+    """{stratum: (units, lo, hi)}: strata() plus the band its length came from (hi None = open);
+    very_long's band is (expanded + 1, open)."""
     bands = (pack.get("ranges") or {}).get("bands") or []
     seg = bench.swept_segment(pack)
     if not bands or not seg:
@@ -47,20 +53,24 @@ def strata(pack, rules):
     normal = [i for i, b in enumerate(bands) if b["label"] == "normal"]
     ni = normal[-1] if normal else 0
     out = {"normal": bands[ni]["max"] if normal and bands[ni]["max"] is not None else bands[ni]["min"]}
+    band = {"normal": (bands[ni]["min"], bands[ni]["max"])}
     path = [i for i, b in enumerate(bands) if b["label"] == PATHOGENIC and i > ni]
     pi = path[0] if path else len(bands) - 1
     between = [b for b in bands[ni + 1:pi] if not b["label"].endswith(PATHOGENIC)]
     if between and mid(between[0]) > out["normal"]:
         out["intermediate"] = mid(between[0])
+        band["intermediate"] = (between[0]["min"], between[0]["max"])
     b = bands[pi]
     exp = round(1.5 * b["min"]) if b["max"] is None else mid(b)
     if exp > out["normal"]:
         out["expanded"] = exp
+        band["expanded"] = (b["min"], b["max"])
     ul = unit_len(pack, seg)
     vl = round(rules["very_long_bp"] / ul)
     if (exp * ul >= rules["very_long_min_bp"] or pack["id"] in rules["very_long_packs"]) and vl > exp:
         out["very_long"] = vl
-    return {k: v for k, v in out.items() if v > 0}
+        band["very_long"] = (exp + 1, None)
+    return {k: (v, *band[k]) for k, v in out.items() if v > 0}
 
 
 def inline(v):
@@ -76,16 +86,27 @@ def inline(v):
     return "{ " + ", ".join(f"{k} = {inline(x)}" for k, x in v.items()) + " }"
 
 
-def scaled(sec, st, n):
-    """[(name suffix, units)] of a cas9 / amplicon stratum: n alone, or one per factor of sec.scales[st]
-    (round(n * f), at least 1; a factor that rounds onto an earlier one's length is dropped)."""
+def scaled(fs, n, lo, hi):
+    """{factor: round(n * f)} (at least 1) for the factors whose length stays in the band [lo, hi] (hi None = open);
+    of factors that round onto one length, the one nearest 1.0 is kept. Spec order."""
+    best = {}
+    for f in sorted(fs, key=lambda f: (abs(f - 1), f)):
+        m = max(1, round(n * f))
+        if lo <= m and (hi is None or m <= hi) and m not in best.values():
+            best[f] = m
+    return {f: best[f] for f in fs if f in best}
+
+
+def scales_of(sec, where, st, nlh):
+    """[(name suffix, units)] of a stratum: (\"\", n) without sec.scales[st], else scaled(); drops go to stderr."""
     fs = (sec.get("scales") or {}).get(st)
     if not fs:
-        return [("", n)]
-    out = {}
-    for f in fs:
-        out.setdefault(max(1, round(n * f)), f".x{f:g}")
-    return [(sfx, m) for m, sfx in out.items()]
+        return [("", nlh[0])]
+    kept = scaled(fs, *nlh)
+    if len(kept) < len(fs):
+        print(f"sweep_long: {where} {st}: dropped {len(fs) - len(kept)} of {len(fs)} scales "
+              f"(out of band {nlh[1:]} or same length)", file=sys.stderr)
+    return [(f".x{f:g}", m) for f, m in kept.items()]
 
 
 def with_stutter(sec, lib):
@@ -124,7 +145,7 @@ def cases(spec, packs, spec_dir):
         if build not in p["builds"] or pid in rules["skip"]:
             continue
         seg, sx = bench.swept_segment(p), sex_of(p)
-        for st, n in strata(p, rules).items():
+        for st, (n, *lh) in strata_bands(p, rules).items():
             hap = lambda m: [{"copy": copy_of(p, sx), "lengths": {seg: m}}]
             for d in wgs["depths"]:
                 yield f"{pid}.{st}.d{d}", "wgs", st, "", d, sx, [(path, flank, hap(n))], lib_wgs(d)
@@ -132,7 +153,7 @@ def cases(spec, packs, spec_dir):
             if assays and st in amp["strata"]:
                 lib = with_stutter(amp, {"kind": "amplicon", "assay": assays[0]["name"], "reads": amp["reads"],
                                          "pcr": amp["pcr"], "adapters": amp["adapters"], "align": amp["align"]})
-                for sfx, m in scaled(amp, st, n):
+                for sfx, m in scales_of(amp, pid, st, (n, *lh)):
                     yield f"{pid}.{st}{sfx}.amplicon", "amplicon", st, "", "", sx, [(path, flank, hap(m))], lib
         if spec["classes"]["enabled"]:
             for c in p.get("allele_classes") or []:
@@ -156,19 +177,24 @@ def cases(spec, packs, spec_dir):
     c9 = spec["cas9"]
     panel = tomllib.loads((spec_dir / c9["loci_from"]).read_text())
     ids = [json.loads(Path(ROOT / loc["pack"]).read_text())["id"] for loc in panel["locus"]]
-    for st, f in ((st, f) for st in c9["strata"] for f in (c9.get("scales") or {}).get(st) or [None]):
-        loci = []
+    for st in c9["strata"]:  # per locus the lengths scales_of keeps; one run per scale over the loci that kept it
+        per = {}
         for pid in ids:
             path, p = packs[pid]
-            n = strata(p, rules).get(st)
-            if n is not None:  # XY panel: X-linked loci have copy 1 only
-                m = n if f is None else max(1, round(n * f))
-                loci.append((path, c9["flank_bp"], [{"copy": copy_of(p, "XY"), "lengths": {bench.swept_segment(p): m}}]))
-        lib = with_stutter(c9, {
-            "kind": "cas9", "mode": c9["mode"], "cuts": str((spec_dir / c9["cuts"]).resolve()),
-            "reads": c9["reads_per_locus"] * len(loci), "off_target_fraction": c9["off_target_fraction"],
-            "off_target_length": c9["off_target_length"], "adapters": c9["adapters"], "align": c9["align"]})
-        yield f"cas9.{st}" + ("" if f is None else f".x{f:g}"), "cas9", st, "", "", "XY", loci, lib
+            nlh = strata_bands(p, rules).get(st)
+            if nlh is not None:  # XY panel: X-linked loci have copy 1 only
+                per[pid] = (path, p, dict(scales_of(c9, pid, st, nlh)))
+        fs = (c9.get("scales") or {}).get(st)
+        for sfx in [f".x{f:g}" for f in fs] if fs else [""]:
+            loci = [(path, c9["flank_bp"], [{"copy": copy_of(p, "XY"), "lengths": {bench.swept_segment(p): ms[sfx]}}])
+                    for path, p, ms in per.values() if sfx in ms]
+            if not loci:
+                continue
+            lib = with_stutter(c9, {
+                "kind": "cas9", "mode": c9["mode"], "cuts": str((spec_dir / c9["cuts"]).resolve()),
+                "reads": c9["reads_per_locus"] * len(loci), "off_target_fraction": c9["off_target_fraction"],
+                "off_target_length": c9["off_target_length"], "adapters": c9["adapters"], "align": c9["align"]})
+            yield f"cas9.{st}{sfx}", "cas9", st, "", "", "XY", loci, lib
 
 
 def pack_files(packs):

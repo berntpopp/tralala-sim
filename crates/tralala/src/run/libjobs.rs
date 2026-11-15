@@ -436,6 +436,7 @@ fn cas9_jobs<'a>(
                 cas9::molecules(mol.asm.sequence.len(), cuts, &design, mol.reads, &mut rng)
                     .map_err(ctx(&mol.asm.name))?;
             let artefact = Some((mol.parent, mol.label));
+            // ponytail: one Assembled clone per stutter read; upgrade: Rc-shared molecule in Template
             templates.extend(
                 pieces_to_templates(&mol.asm, pieces)
                     .into_iter()
