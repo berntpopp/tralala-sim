@@ -558,6 +558,9 @@ fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a 
     if class_reps.any(|s| !base_rep(s.id())) {
         return Ok(None);
     }
+    if class_edits_literal(l) {
+        return Ok(None);
+    }
     if l.ref_padded.len() as u64 != end - start0 + 1 {
         return Err(bad(
             p,
@@ -685,6 +688,9 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
         ("trgt.bed", trgt),
     ]))
 }
+
+mod literal;
+use literal::class_edits_literal;
 
 #[cfg(test)]
 mod tests;

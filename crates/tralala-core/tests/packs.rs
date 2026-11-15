@@ -320,3 +320,21 @@ fn no_locus_names_in_core_src() {
     }
     assert!(hits.is_empty(), "locus names in core code: {hits:?}");
 }
+
+#[test]
+fn amplicon_pcr_bias_is_checked() {
+    let amp = |pcr: Value| {
+        move |v: &mut Value| {
+            v["assays"] = json!({"amplicon": [{"name": "a", "forward_primer": "ACGT", "reverse_primer": "ACGT",
+                                                "pcr_bias": pcr}]});
+        }
+    };
+    rejects(
+        amp(json!({"e_max": 1.5, "alpha": 0.001, "cycles": 25})),
+        "assays/amplicon/0/pcr_bias: pcr: need e_max in [0, 1]",
+    );
+    rejects(
+        amp(json!({"e_max": 0.9, "alpha": -1.0, "cycles": 25})),
+        "assays/amplicon/0/pcr_bias",
+    );
+}

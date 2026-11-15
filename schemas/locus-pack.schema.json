@@ -176,7 +176,7 @@
               "name": {"type": "string"},
               "forward_primer": {"$ref": "#/$defs/dna"},
               "reverse_primer": {"$ref": "#/$defs/dna"},
-              "pcr_bias": {"type": "object", "properties": {"e_max": {"type": "number"}, "alpha": {"type": "number"}, "cycles": {"type": "integer"}}}
+              "pcr_bias": {"type": "object", "properties": {"e_max": {"type": "number", "minimum": 0, "maximum": 1}, "alpha": {"type": "number", "minimum": 0}, "cycles": {"type": "integer", "minimum": 0}}}
             }
           }
         }

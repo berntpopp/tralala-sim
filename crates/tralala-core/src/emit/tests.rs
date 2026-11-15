@@ -327,6 +327,23 @@ fn eh_regions_per_segment() {
         e["ReferenceRegion"],
         json!(["chr:170561925-170561949", "chr:170561958-170562015"])
     );
+    // A run with the `mid_lost` class (it empties the `mid` literal) gets the single interval (#81).
+    let mut lost = hap(1, 1.0, &["CAG"]);
+    lost.class = "mid_lost".into();
+    let padded = format!("A{body}");
+    let run = LocusTruth {
+        pack: &tbp,
+        build: "hg38",
+        chrom: "chr",
+        chrom_len: 1 << 30,
+        ref_padded: padded.as_bytes(),
+        haps: &[(&lost, b"CAG".as_slice())],
+        snps: &[],
+    };
+    let eh = &catalogs(&[run]).expect("catalogs")["expansionhunter.json"];
+    let e = serde_json::from_str::<serde_json::Value>(eh).expect("json")[0].clone();
+    assert_eq!(e["LocusStructure"], "(CAG)*");
+    assert!(e["ReferenceRegion"].is_string());
 }
 
 #[test]
