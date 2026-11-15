@@ -539,12 +539,61 @@
     "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1427:0004",
+    "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1427:0035",
+    "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 7",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
    {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1427",
+    "note": "A 20-GCN repeat is the most common normal allele. Normal alleles with 7, 13, 14, and 15 repeats have been reported [Amiel et al 2003, Weese-Mayer et al 2003, Toyota et al 2004].",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1427/bookXML"
+   },
+   {
+    "id": "PMC7503443",
+    "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1427:0004",
+    "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1427:0035",
+    "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/2": [
@@ -564,6 +613,22 @@
     "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1427:0004",
+    "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1427:0035",
+    "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/3": [
@@ -583,6 +648,22 @@
     "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1427:0004",
+    "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1427:0035",
+    "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 33",
@@ -732,7 +813,7 @@
    {
     "label": "normal",
     "max": 20,
-    "min": 7
+    "min": 1
    },
    {
     "label": "uncertain",
@@ -741,13 +822,13 @@
    },
    {
     "label": "reduced_penetrance",
-    "max": 25,
+    "max": 24,
     "min": 24
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 26
+    "min": 25
    }
   ],
   "counted_segments": [

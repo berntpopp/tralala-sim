@@ -535,6 +535,10 @@
     "note": "In the presence of clinical findings consistent with SCA12, an expansion of 51 or more CAG triplets within PPP2R2B is diagnostic; however, the boundary between the normal and mutated allele size remains to be determined.",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301381&rettype=abstract&retmode=text"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 4",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -738,7 +742,7 @@
    {
     "label": "normal",
     "max": 32,
-    "min": 4
+    "min": 1
    },
    {
     "label": "uncertain",

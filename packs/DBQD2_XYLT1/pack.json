@@ -506,6 +506,10 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/DBQD2_XYLT1"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 9",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -788,7 +792,7 @@
    {
     "label": "normal",
     "max": 20,
-    "min": 9
+    "min": 1
    },
    {
     "label": "uncertain",

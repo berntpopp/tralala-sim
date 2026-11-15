@@ -392,6 +392,10 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/SCA_EP400"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 19",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -565,7 +569,7 @@
    {
     "label": "normal",
     "max": 39,
-    "min": 19
+    "min": 1
    },
    {
     "label": "uncertain",

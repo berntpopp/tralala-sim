@@ -472,6 +472,10 @@
     "note": "Similarly, a GGC TRE in the 5\u2019UTR of DIP2B (estimated frequency ~1 per 1,000), which is known to cause silencing of DIP2B and the FRA12A folate-sensitive fragile site and was previously identified in several individuals with neurocognitive problems25, was associated with significantly reduced height",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -604,7 +608,7 @@
    {
     "label": "normal",
     "max": 23,
-    "min": 6
+    "min": 1
    },
    {
     "label": "uncertain",

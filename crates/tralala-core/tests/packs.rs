@@ -99,7 +99,7 @@ fn class_bands_parse_and_are_checked() {
     assert_eq!(
         bands,
         [
-            ("normal", 6, Some(35)),
+            ("normal", 1, Some(35)), // floored at the fewest countable units (2026-11-15)
             ("intermediate", 36, Some(38)),
             ("pathogenic", 39, None)
         ]

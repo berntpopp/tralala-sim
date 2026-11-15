@@ -547,16 +547,8 @@
           11,
           26
         ],
-        "uncertain_normal_mutable": [
+        "uncertain": [
           27,
-          29
-        ],
-        "premutation": [
-          30,
-          54
-        ],
-        "uncertain_premutation_pathogenic": [
-          55,
           74
         ],
         "pathogenic": [
@@ -564,7 +556,7 @@
           11000
         ]
       },
-      "reason": "restore the premutation band; base alleles carry TCTG/GCTG interruptions (normal 11-26)",
+      "reason": "interrupted alleles (the base bands): 27-74 uncertain, no premutation; large interrupted alleles are stable. The uninterrupted class keeps premutation 30-54",
       "provenance": [
         {
           "source": "tralala curation",
@@ -575,6 +567,10 @@
           "tool": "genereviews_search_passages",
           "id": "NBK1466:0003",
           "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable."
+        },
+        {
+          "source": "tralala curation",
+          "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)"
         }
       ]
     },

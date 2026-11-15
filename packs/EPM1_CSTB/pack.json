@@ -518,6 +518,10 @@
    {
     "id": "NBK1142",
     "source": "GeneReviews"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 2",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -707,7 +711,7 @@
    {
     "label": "normal",
     "max": 3,
-    "min": 2
+    "min": 1
    },
    {
     "label": "uncertain",

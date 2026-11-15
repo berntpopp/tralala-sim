@@ -523,6 +523,10 @@
     "note": "While SCA8 is inherited in an autosomal dominant fashion, it is common for the disease to present sporadically, due to its incomplete penetrance, and asymptomatic carriers harboring 70 to 1300 repeat expansions have been reported [5].",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13560312/fullTextXML"
+   },
+   {
+    "note": "normal from 2 (fewest countable units), not the reported minimum 15",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -747,7 +751,7 @@
    {
     "label": "normal",
     "max": 50,
-    "min": 15
+    "min": 2
    },
    {
     "label": "uncertain",

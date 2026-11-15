@@ -403,6 +403,10 @@
     "note": "While the distributions of AFF3 repeat alleles in the common polymorphic range (99% of control alleles were \u226438 copies) were indistinguishable between cases and controls, we observed a significant excess of long AFF3 alleles in probands in whom no other pathogenic mutation had been identified (p=0.0",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11560504&retmode=xml"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 3",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -523,7 +527,7 @@
    {
     "label": "normal",
     "max": 38,
-    "min": 3
+    "min": 1
    },
    {
     "label": "uncertain",

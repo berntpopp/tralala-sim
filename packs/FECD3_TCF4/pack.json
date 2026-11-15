@@ -512,6 +512,10 @@
     "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 11",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -654,7 +658,7 @@
    {
     "label": "normal",
     "max": 39,
-    "min": 11
+    "min": 1
    },
    {
     "label": "uncertain",

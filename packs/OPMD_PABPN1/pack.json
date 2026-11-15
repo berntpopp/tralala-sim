@@ -667,6 +667,10 @@
     "note": "The genetic cause is a short expansion of a (GCN)10 repeat encoding for polyalanine in the poly(A) binding protein nuclear 1 (PABPN1) gene to (GCN)12\u201317 repeats. The (GCN)11/Ala11 allele has so far been described to be either a polymorphism or a recessive allele with no effect on the phenotype in th",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5271460/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 10",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -872,7 +876,7 @@
    {
     "label": "normal",
     "max": 10,
-    "min": 10
+    "min": 1
    },
    {
     "label": "reduced_penetrance",

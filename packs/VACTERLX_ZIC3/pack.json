@@ -465,6 +465,10 @@
     "note": "Disease loci with < 2 independent observations (DMD, ZIC3, TNR6CA, YEATS2, TBX1, NAXE, and RAI1 as of November 25, 2024) were removed from Figs. 1B and 3, given a lack of literature consensus to support establishing a reference for these loci.",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11938676/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 10",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -641,7 +645,7 @@
    {
     "label": "normal",
     "max": 10,
-    "min": 10
+    "min": 1
    },
    {
     "label": "uncertain",

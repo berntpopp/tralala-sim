@@ -1156,7 +1156,24 @@
               }
             ]
           },
-          "src": "GeneReviews NBK564656:0004; STRchive details citing PMID:37450567"
+          "src": "GeneReviews NBK564656:0004; STRchive details citing PMID:37450567",
+          "bands": [
+            {
+              "label": "normal",
+              "min": 1,
+              "max": 110
+            },
+            {
+              "label": "uncertain",
+              "min": 111,
+              "max": 600
+            },
+            {
+              "label": "reduced_penetrance",
+              "min": 601,
+              "max": null
+            }
+          ]
         },
         "AAAGGG_exp": {
           "segments": [
@@ -1233,7 +1250,19 @@
             "source": "STRchive/STRipy",
             "pathogenic_min": 400
           },
-          "src": "GeneReviews; Cortese 2019 PMID:30926972"
+          "src": "GeneReviews; Cortese 2019 PMID:30926972",
+          "bands": [
+            {
+              "label": "uncertain",
+              "min": 1,
+              "max": 249
+            },
+            {
+              "label": "pathogenic",
+              "min": 250,
+              "max": null
+            }
+          ]
         },
         "ACAGG_exp": {
           "segments": [
@@ -1248,7 +1277,19 @@
           ],
           "significance": "pathogenic",
           "population": "East Asia / Pacific",
-          "src": "PMID:33103729; PMID:32694621"
+          "src": "PMID:33103729; PMID:32694621",
+          "bands": [
+            {
+              "label": "uncertain",
+              "min": 1,
+              "max": 249
+            },
+            {
+              "label": "pathogenic",
+              "min": 250,
+              "max": null
+            }
+          ]
         },
         "AGGGC_exp": {
           "segments": [
@@ -1264,7 +1305,19 @@
           "significance": "pathogenic",
           "population": "Europe",
           "src": "PMID:37450567 (Dominik 2023)",
-          "note": "ponytail: uniform 1000-2000 from '>1,000 repeats', no size distribution reported; upgrade: fit to sized AGGGC alleles when published"
+          "note": "ponytail: uniform 1000-2000 from '>1,000 repeats', no size distribution reported; upgrade: fit to sized AGGGC alleles when published",
+          "bands": [
+            {
+              "label": "uncertain",
+              "min": 1,
+              "max": 249
+            },
+            {
+              "label": "pathogenic",
+              "min": 250,
+              "max": null
+            }
+          ]
         },
         "maori_complex": {
           "segments": [
@@ -1294,7 +1347,19 @@
             }
           ],
           "significance": "pathogenic",
-          "src": "PMID:32851396 via GeneReviews"
+          "src": "PMID:32851396 via GeneReviews",
+          "bands": [
+            {
+              "label": "uncertain",
+              "min": 1,
+              "max": 249
+            },
+            {
+              "label": "pathogenic",
+              "min": 250,
+              "max": null
+            }
+          ]
         },
         "AGAGG_compound": {
           "example": "(AAAGG)470(AGAGG)470",
@@ -1331,6 +1396,20 @@
           "tool": "genereviews_search_passages",
           "id": "NBK564656:0043",
           "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC"
+        },
+        {
+          "source": "tralala curation",
+          "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK564656:0004",
+          "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats"
+        },
+        {
+          "source": "tralala curation",
+          "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600"
         }
       ]
     }

@@ -3962,9 +3962,13 @@
      "note": "Normal. 12 to 44 CAG repeats ... Intermediate. CAG repeat size ranges between clearly normal and full penetrance. The smallest unstable repeat size is 45 CAG repeats ... Pathogenic (full penetrance). ~60 to 87",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+     "source": "tralala curation"
     }
    ],
-   "reason": "45 to ~60 is intermediate in GeneReviews, not reduced penetrance",
+   "reason": "45-59: GeneReviews 'Intermediate' with variable expressivity; maintainer call reduced_penetrance (clinically safer)",
    "replaces": {
     "provenance": [
      {
@@ -4042,13 +4046,13 @@
      60,
      87
     ],
-    "intermediate": [
-     45,
-     59
-    ],
     "normal": [
      12,
      44
+    ],
+    "reduced_penetrance": [
+     45,
+     59
     ]
    }
   },

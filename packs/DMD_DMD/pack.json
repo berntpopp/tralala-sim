@@ -489,6 +489,10 @@
     "note": "One 2016 study proposed that a TR locus within the DMD gene may lead to a DMD phenotype27; although the DMD gene is known to underlie the DMD disease and there is substantive evidence at the gene-level, later population-level evidence demonstrated that the distribution of repeat sizes at this locus ",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13370525&retmode=xml"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 8",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -615,7 +619,7 @@
    {
     "label": "normal",
     "max": 33,
-    "min": 8
+    "min": 1
    },
    {
     "label": "uncertain",

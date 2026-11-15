@@ -2608,6 +2608,20 @@
      "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK564656:0004",
+     "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+     "source": "tralala curation"
     }
    ],
    "reason": "add the AGGGC_exp pathogenic class",
@@ -2901,6 +2915,23 @@
      "src": "GeneReviews; PMID:37450567"
     },
     "AAAGG_exp": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 110,
+       "min": 1
+      },
+      {
+       "label": "uncertain",
+       "max": 600,
+       "min": 111
+      },
+      {
+       "label": "reduced_penetrance",
+       "max": null,
+       "min": 601
+      }
+     ],
      "segments": [
       {
        "length": {
@@ -2958,6 +2989,18 @@
       "pathogenic_min": 400,
       "source": "STRchive/STRipy"
      },
+     "bands": [
+      {
+       "label": "uncertain",
+       "max": 249,
+       "min": 1
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 250
+      }
+     ],
      "segments": [
       {
        "length": {
@@ -3001,6 +3044,18 @@
      "src": "GeneReviews; Cortese 2019 PMID:30926972"
     },
     "ACAGG_exp": {
+     "bands": [
+      {
+       "label": "uncertain",
+       "max": 249,
+       "min": 1
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 250
+      }
+     ],
      "population": "East Asia / Pacific",
      "segments": [
       {
@@ -3021,6 +3076,18 @@
      "src": "GeneReviews; PMID:37450567"
     },
     "AGGGC_exp": {
+     "bands": [
+      {
+       "label": "uncertain",
+       "max": 249,
+       "min": 1
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 250
+      }
+     ],
      "note": "ponytail: uniform 1000-2000 from '>1,000 repeats', no size distribution reported; upgrade: fit to sized AGGGC alleles when published",
      "population": "Europe",
      "segments": [
@@ -3041,6 +3108,18 @@
      "src": "STRchive pathogenic_motif_reference_orientation"
     },
     "maori_complex": {
+     "bands": [
+      {
+       "label": "uncertain",
+       "max": 249,
+       "min": 1
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 250
+      }
+     ],
      "segments": [
       {
        "length": {

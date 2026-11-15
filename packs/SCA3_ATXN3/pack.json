@@ -521,6 +521,14 @@
     "note": "Normal. 12 to 44 CAG repeats ... Intermediate. CAG repeat size ranges between clearly normal and full penetrance. The smallest unstable repeat size is 45 CAG repeats ... Pathogenic (full penetrance). ~60 to 87",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "normal from 7 (fewest countable units), not the reported minimum 12",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -533,6 +541,10 @@
     "note": "Normal. 12 to 44 CAG repeats ... Intermediate. CAG repeat size ranges between clearly normal and full penetrance. The smallest unstable repeat size is 45 CAG repeats ... Pathogenic (full penetrance). ~60 to 87",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
    }
   ],
   "/ranges/bands/2": [
@@ -545,6 +557,10 @@
     "note": "Normal. 12 to 44 CAG repeats ... Intermediate. CAG repeat size ranges between clearly normal and full penetrance. The smallest unstable repeat size is 45 CAG repeats ... Pathogenic (full penetrance). ~60 to 87",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
    },
    {
     "note": "category 'full_penetrance' -> pathogenic",
@@ -785,10 +801,10 @@
    {
     "label": "normal",
     "max": 44,
-    "min": 12
+    "min": 7
    },
    {
-    "label": "intermediate",
+    "label": "reduced_penetrance",
     "max": 59,
     "min": 45
    },

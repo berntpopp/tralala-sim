@@ -446,6 +446,10 @@
    {
     "id": "PMID:39068203",
     "source": "PubMed"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 3",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -582,7 +586,7 @@
    {
     "label": "normal",
     "max": 44,
-    "min": 3
+    "min": 1
    },
    {
     "label": "uncertain",

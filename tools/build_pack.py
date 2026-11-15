@@ -31,7 +31,7 @@ from pack_draft import (CHAIN_NOTE, COMMIT, UCSC_DB, assays, attribution, clinva
                         interval, note, overlay_prov, population_chain, population_length, population_structure,
                         prov, value)
 from pack_codon import codon_region, is_codon_locus  # noqa: E402
-from pack_classes import base_length, class_ranges, has_classes, motif_classes, seg_id  # noqa: E402
+from pack_classes import base_length, class_ranges, floor_normal, has_classes, motif_classes, seg_id  # noqa: E402
 import pack_segments  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -497,7 +497,7 @@ def build_pack(oid, d, genomes, builds, lk):
     P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")] if ids == ["body"] else \
         [note("tralala build_pack", "every segment id: the bands count the total units of the allele, every class")]
     ranges = {"bands": bands, "counted_segments": ids, "zygosity_rule": zyg} if bands is not None else \
-        class_ranges(d, classes, unit, ids, zyg, P)
+        class_ranges(d, classes, unit, ids, zyg, P, seg["length"])
     if classes:
         conv += f"; allele classes replace {ids} with their own units"
     P["/flank_bp"] = [note("tralala design", "1 kb default; run config may override")]
@@ -666,6 +666,7 @@ def main():
         try:
             draft = json.loads((a.drafts / f"{oid}.json").read_text())
             pack, (kept, dropped), info = build_pack(oid, draft, genomes, a.builds.split(","), lk)
+            floor_normal(pack)
         except (BuildError, FileNotFoundError) as e:
             print(f"{oid}: ERROR: {e}")
             bad += 1

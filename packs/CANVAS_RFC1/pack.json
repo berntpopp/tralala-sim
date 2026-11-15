@@ -59,6 +59,23 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 110,
+     "min": 1
+    },
+    {
+     "label": "uncertain",
+     "max": 600,
+     "min": 111
+    },
+    {
+     "label": "reduced_penetrance",
+     "max": null,
+     "min": 601
+    }
+   ],
    "id": "AAAGG_exp",
    "label": "uncertain",
    "segments": [
@@ -117,6 +134,18 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "uncertain",
+     "max": 249,
+     "min": 1
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 250
+    }
+   ],
    "id": "AAGGG_exp",
    "label": "pathogenic",
    "segments": [
@@ -146,6 +175,18 @@
    "weight": 0.007
   },
   {
+   "bands": [
+    {
+     "label": "uncertain",
+     "max": 249,
+     "min": 1
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 250
+    }
+   ],
    "id": "ACAGG_exp",
    "label": "pathogenic",
    "segments": [
@@ -177,6 +218,18 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "uncertain",
+     "max": 249,
+     "min": 1
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 250
+    }
+   ],
    "id": "AGGGC_exp",
    "label": "pathogenic",
    "segments": [
@@ -206,6 +259,18 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "uncertain",
+     "max": 249,
+     "min": 1
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 250
+    }
+   ],
    "id": "maori_complex",
    "label": "pathogenic",
    "segments": [
@@ -378,6 +443,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -427,6 +506,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -472,6 +565,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -491,6 +598,42 @@
    {
     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
     "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/2/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class AAAGG_exp bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/2/weight": [
@@ -527,6 +670,20 @@
     "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
    },
    {
     "note": "orientation reference",
@@ -574,6 +731,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -597,6 +768,42 @@
    {
     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
     "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/4/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class AAGGG_exp bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/4/weight": [
@@ -635,6 +842,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -650,6 +871,42 @@
    {
     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
     "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/5/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class ACAGG_exp bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/5/weight": [
@@ -676,6 +933,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -687,6 +958,42 @@
    {
     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
     "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/6/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class AGGGC_exp bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/6/weight": [
@@ -713,6 +1020,20 @@
     "tool": "genereviews_search_passages"
    },
    {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
     "note": "orientation reference",
     "source": "tralala build_pack"
    },
@@ -728,6 +1049,42 @@
    {
     "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
     "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/7/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class maori_complex bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
    }
   ],
   "/allele_classes/7/weight": [
@@ -1218,6 +1575,42 @@
     "source": "Ensembl REST"
    }
   ],
+  "/ranges/bands/0": [
+   {
+    "note": "default allele = reference class ref_AAAAG (benign), over the default length 1-11",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0004",
+    "note": "Normal (non-pathogenic) (AAAAG)9-11 ... (AAAGG)exp usually in the range of 30-110 repeats are non-pathogenic ... greater than 600 repeats ... can be pathogenic ... Pathogenic - AAGGG repeat expansions ranging from 250 to greater than 2,000 repeats",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class bands: AAGGG/ACAGG/AGGGC/maori uncertain <250, pathogenic >=250 (no pack-specific floor for ACAGG/AGGGC/maori: the AAGGG threshold); AAAGG normal <=110, uncertain 111-600, reduced_penetrance >600",
+    "source": "tralala curation"
+   }
+  ],
   "/ranges/counted_segments": [
    {
     "note": "every segment id: the total units of the allele",
@@ -1396,12 +1789,19 @@
   ]
  },
  "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 11,
+    "min": 1
+   }
+  ],
   "counted_segments": [
    "body",
    "body2",
    "body3"
   ],
-  "note": "motif-gated: classify by allele class label (allele_classes[].label); no length bands",
+  "note": "motif-gated: allele classes classify by their label or their own bands; the default (reference) allele by ranges.bands",
   "zygosity_rule": "biallelic"
  },
  "repeat_class": "motif_replacement",

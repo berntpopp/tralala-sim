@@ -533,6 +533,10 @@
     "note": "The pathogenic repeat threshold of NOP56 is generally regarded to be 650 hexanucleotide repeats; however, shorter repeats are also known to be causative (Obayashi et al. 2015).",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12047270/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 3",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -703,7 +707,7 @@
    {
     "label": "normal",
     "max": 14,
-    "min": 3
+    "min": 1
    },
    {
     "label": "uncertain",

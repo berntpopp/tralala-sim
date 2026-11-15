@@ -5,7 +5,7 @@
     {
      "label": "normal",
      "max": 29,
-     "min": 11
+     "min": 1
     },
     {
      "label": "premutation",
@@ -163,6 +163,12 @@
    },
    {
     "note": "class uninterrupted bands from the draft; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/bands/0": [
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 11",
     "source": "tralala build_pack"
    }
   ],
@@ -613,6 +619,14 @@
     "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 11",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -627,8 +641,8 @@
     "tool": "genereviews_search_passages"
    },
    {
-    "note": "category 'uncertain_normal_mutable' -> uncertain",
-    "source": "tralala build_pack"
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
    }
   ],
   "/ranges/bands/2": [
@@ -641,34 +655,10 @@
     "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
-   }
-  ],
-  "/ranges/bands/3": [
+   },
    {
-    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
     "source": "tralala curation"
-   },
-   {
-    "id": "NBK1466:0003",
-    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "note": "category 'uncertain_premutation_pathogenic' -> uncertain",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/4": [
-   {
-    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
-    "source": "tralala curation"
-   },
-   {
-    "id": "NBK1466:0003",
-    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 11000",
@@ -906,22 +896,12 @@
    {
     "label": "normal",
     "max": 26,
-    "min": 11
-   },
-   {
-    "label": "uncertain",
-    "max": 29,
-    "min": 27
-   },
-   {
-    "label": "premutation",
-    "max": 54,
-    "min": 30
+    "min": 1
    },
    {
     "label": "uncertain",
     "max": 74,
-    "min": 55
+    "min": 27
    },
    {
     "label": "pathogenic",

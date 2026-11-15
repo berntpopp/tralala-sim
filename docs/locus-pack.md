@@ -55,7 +55,11 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   one record over its whole interval (ponytail; upgrade: one record per tract).
 - **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
-  `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`. A band list is
+  `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`. A lowest `normal`
+  band starts at the fewest units the counted segments can hold (1 per repeat), not at the smallest
+  reported allele, so a short call is never unlabelled; a motif-gated pack (no length bands) gets one
+  base band for its default allele from the reference class's label, once every non-benign class has its
+  own bands. A band list is
   ordered by `min`, never overlaps, and only its last band may be open-ended (`max: null`). An allele
   class may carry its own `bands` (same shape), e.g. SCA1 `pure` (uninterrupted CAG): normal ≤35,
   intermediate 36-38, pathogenic ≥39, while CAT-interrupted alleles use `ranges.bands`.

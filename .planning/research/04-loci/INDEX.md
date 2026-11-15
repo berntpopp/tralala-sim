@@ -10,7 +10,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 24 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
 | CANVAS_RFC1 | RFC1 | AAAAG | motif_replacement | AR | 250 | chr4:39348424-39348479 | 11/11/11 | [RFC1.md](RFC1.md) |
 | CCD_RUNX2 | RUNX2 | GCN | complex | AD | 27 | chr6:45422678-45422801 | 17/17/17 | [CCD_RUNX2.md](CCD_RUNX2.md) |
-| CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 26 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
+| CCHS_PHOX2B | PHOX2B | NGC | interrupted_str | AD | 25 | chr4:41745971-41746031 | 20/20/20 | [CCHS_PHOX2B.md](CCHS_PHOX2B.md) |
 | CHNG3_MIR7-2 | MIR7-2 | TTTG | interrupted_str | AD | 3 | chr15:88569433-88569452 | 4/4/4 | [CHNG3_MIR7-2.md](CHNG3_MIR7-2.md) |
 | CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 9 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
 | CPEO_POLG | POLG | CTG | interrupted_str |  |  | chr15:89333589-89333628 | 10/10/10 | [CPEO_POLG.md](CPEO_POLG.md) |
@@ -75,7 +75,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | SCA36_NOP56 | NOP56 | GGCCTG | interrupted_str | AD | 650 | chr20:2652733-2652757 | 4/4/6 | [SCA36_NOP56.md](SCA36_NOP56.md) |
 | SCA37_DAB1 | DAB1 | AAAAT | motif_replacement | AD | 31 | chr1:57367043-57367121 | 15/15/7 | [SCA37_DAB1.md](SCA37_DAB1.md) |
 | SCA3_ATXN3 | ATXN3 | CTG | interrupted_str | AD | 60 | chr14:92071010-92071052 | 14/14/28 | [SCA3_ATXN3.md](SCA3_ATXN3.md) |
-| SCA4_ZFHX3 | ZFHX3 | CCG | interrupted_str | AD | 44 | chr16:72787694-72787757 | 21/21/22 | [SCA4_ZFHX3.md](SCA4_ZFHX3.md) |
+| SCA4_ZFHX3 | ZFHX3 | CCG | interrupted_str | AD | 42 | chr16:72787694-72787757 | 21/21/22 | [SCA4_ZFHX3.md](SCA4_ZFHX3.md) |
 | SCA51_THAP11 | THAP11 | CAG | interrupted_str | AD | 45 | chr16:67842863-67842950 | 29/29/29 | [SCA51_THAP11.md](SCA51_THAP11.md) |
 | SCA6_CACNA1A | CACNA1A | CTG | pure_str | AD | 20 | chr19:13207858-13207897 | 13/13/13 | [SCA6_CACNA1A.md](SCA6_CACNA1A.md) |
 | SCA7_ATXN7 | ATXN7 | CAG | pure_str | AD | 37 | chr3:63912685-63912715 | 10/10/10 | [SCA7_ATXN7.md](SCA7_ATXN7.md) |

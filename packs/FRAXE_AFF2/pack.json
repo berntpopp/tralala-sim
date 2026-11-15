@@ -499,6 +499,10 @@
    {
     "note": "issue #55: the 40-200 range is labelled premutation",
     "source": "tralala maintainer decision"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 4",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -670,7 +674,7 @@
    {
     "label": "normal",
     "max": 39,
-    "min": 4
+    "min": 1
    },
    {
     "label": "premutation",

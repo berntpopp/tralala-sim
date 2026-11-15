@@ -1409,6 +1409,22 @@
      "note": "The offspring who receives the mutation is affected to a degree that depends on the penetrance of the mutation transmitted; for example, incomplete penetrance or very mild manifestations have been demonstrated for the 20/24 or 20/25 genotypes and also for most of the missense, nonsense, and a few fr",
      "source": "primary source (verified quote)",
      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7503443/fullTextXML"
+    },
+    {
+     "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1427:0004",
+     "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1427:0035",
+     "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     }
    ],
    "value": {
@@ -1417,12 +1433,16 @@
      20
     ],
     "pathogenic": [
-     26,
+     25,
      33
     ],
     "reduced_penetrance": [
      24,
-     25
+     24
+    ],
+    "uncertain": [
+     21,
+     23
     ]
    }
   },
@@ -1519,9 +1539,25 @@
     {
      "source": "STRipy",
      "url": "https://api.stripy.org/locus/PHOX2B"
+    },
+    {
+     "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1427:0004",
+     "note": "Uncertain significance 21-23 ... Full penetrance - Later onset: 24 GCN repeats and a subset of 25 ... Neonatal onset: 26-33 ... as well as most with 25",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    },
+    {
+     "id": "NBK1427:0035",
+     "note": "biallelic reduced penetrance PHOX2B pathogenic variants ... 20/24 PARM ... parents not overtly symptomatic",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     }
    ],
-   "reason": "Issue #8 range revision, verified against primary sources and accepted by the maintainer",
+   "reason": "most 25 present neonatally: pathogenic from 25",
    "replaces": {
     "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1533,7 +1569,7 @@
     },
     "value": 26
    },
-   "value": 26
+   "value": 25
   },
   "weights": {
    "provenance": [

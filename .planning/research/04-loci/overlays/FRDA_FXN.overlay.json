@@ -499,7 +499,7 @@
           34,
           43
         ],
-        "borderline": [
+        "reduced_penetrance": [
           44,
           65
         ],
@@ -508,7 +508,7 @@
           1700
         ]
       },
-      "reason": "44-65 is the borderline part of the intermediate (mutable normal) range, not reduced penetrance",
+      "reason": "44-65 (borderline) is reduced penetrance: such alleles may cause LOFA/VLOFA",
       "provenance": [
         {
           "source": "tralala curation",
@@ -519,6 +519,16 @@
           "tool": "genereviews_search_passages",
           "id": "NBK1281:0003",
           "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats."
+        },
+        {
+          "source": "tralala curation",
+          "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1281:0023",
+          "note": "Penetrance: individuals with borderline (44-65) alleles may develop late-onset or very-late-onset FRDA"
         }
       ]
     }
