@@ -281,14 +281,37 @@ def strdust(a, bam, d, out, ls):
     return calls
 
 
+def mate_regions(sam, pad=1000):
+    """Windows (+-pad) around every mate (RNEXT/PNEXT) and supplementary (SA:Z) position in SAM text."""
+    out = set()
+    for ln in sam.splitlines():
+        f = ln.split("\t")
+        hits = [((f[2] if f[6] == "=" else f[6]), int(f[7]))] if f[6] != "*" and int(f[7]) > 0 else []
+        hits += [(x.split(",")[0], int(x.split(",")[1])) for t in f[11:] if t.startswith("SA:Z:")
+                 for x in t[5:].split(";") if x]
+        out |= {f"{c}:{max(1, q - pad)}-{q + pad}" for c, q in hits}
+    return out
+
+
 def bam_of(a, bam, out, ls):
-    """The caller reads BAM only: a CRAM becomes the catalogue loci +- 10 kb cut out of it."""
+    """The caller reads BAM only: a CRAM becomes every record of every read with a record in the catalogue loci
+    +- 10 kb (mates and supplementaries kept, unaltered, as in the full file the other callers read)."""
     if not str(bam).endswith(".cram"):
         return bam
-    sub = out / "reads.bam"
-    sh(["samtools", "view", "-b", "-T", a.reference, "-o", sub, bam,
-        *(f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls)], a)
+    sub, names = out / "reads.bam", out / "reads.qnames"
+    regs = {f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls}
+    view = ["samtools", "view", "-T", a.reference, "-M"]
+    sam = sh([*view, bam, *sorted(regs)], a)
+    names.write_text("".join(sorted({ln.split("\t", 1)[0] + "\n" for ln in sam.splitlines()})))
+    for _ in range(3):  # mate of a supplementary, etc.: a few hops, until no new windows
+        more = mate_regions(sh([*view, "-N", names, bam, *sorted(regs)], a)) - regs
+        if not more:
+            break
+        regs |= more
+    sh([*view, "-b", "-N", names, "-o", out / "reads.unsorted.bam", bam, *sorted(regs)], a)
+    sh(["samtools", "sort", "-o", sub, out / "reads.unsorted.bam"], a)
     sh(["samtools", "index", sub], a)
+    (out / "reads.unsorted.bam").unlink()
     return sub
 
 
