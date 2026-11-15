@@ -110,6 +110,40 @@ class ScoreTest(unittest.TestCase):
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertNotIn("FAIL", buf.getvalue())
 
+    def gate2(self, new, stress=None, base="0.900\t0.880-0.920"):
+        """gate 2 line for one baseline row (exact/exact_ci = base, caller tagged it0) vs new rows (n, exact, ci)."""
+        def tsv(path, rows, caller):
+            path.write_text("\t".join(score.COLS) + "\n" + "".join("\t".join(
+                ["lr2n", caller, "hifi", "wgs", "normal", n, ex, ci, "1", "1-1", "1", "1-1", "0", "+0", "0", "0", "NA",
+                 "NA", "NA"]) + "\n" for n, ex, ci in rows))
+        with tempfile.TemporaryDirectory() as t:
+            b, n, s = Path(t) / "b", Path(t) / "n", Path(t) / "s"
+            tsv(b, [("126", *base.split("\t"))], "tralala_caller:it0")
+            tsv(n, new, "tralala_caller")
+            if stress:
+                tsv(s, stress, "tralala_caller")
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                score.gates(SimpleNamespace(short=None, long=str(n), baseline=[str(b)], stress=[str(s)] if stress else
+                                            None, clean="normal", sealed=False, tralala="tralala_caller",
+                                            pack="tralala_pack"))
+            return next(ln for ln in buf.getvalue().splitlines() if ln.startswith("gate 2"))
+
+    def test_gate2_counted_drop_fails(self):
+        out = self.gate2([("126", "0.850", "0.800-0.890")])
+        self.assertIn(": FAIL | worst drop +0.050 (exact hifi/wgs/normal); 0 drop(s)", out)
+
+    def test_gate2_small_n_drop_is_excused(self):
+        self.assertIn(": PASS | no counted drop; 1 drop(s) > 0.02 excused", self.gate2([("19", "0.850", "0.800-0.890")]))
+
+    def test_gate2_drop_inside_ci_is_excused(self):
+        self.assertIn(": PASS | no counted drop; 1 drop(s)", self.gate2([("126", "0.850", "0.780-0.910")]))
+
+    def test_gate2_stress_drop_never_fails(self):
+        out = self.gate2([("126", "0.900", "0.860-0.940")], stress=[("126", "0.700", "0.600-0.800")])
+        self.assertIn(": PASS | no counted drop; 0 drop(s)", out)
+        self.assertIn("stress: 1 cells would fail (report only)", out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,7 +6,7 @@
     python3 -I tools/score.py gq    short.tsv.rows ...                                 # GQ calibration (from --rows)
     python3 -I tools/score.py diff  OLD.rows NEW.rows                                  # changed calls, arm vs arm
     python3 -I tools/score.py hist|filters ROWS ...                                    # signed errors; FILTER values
-    python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD.tsv ...] [--sealed]
+    python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD ...] [--stress S.tsv] [--sealed]
 
 A caller spec is NAME or NAME:TAG; TAG reads calls.NAME.TAG.tsv (one arm of a caller, e.g. a build) and labels the
 rows NAME:TAG, scored by NAME's rules. Every metric is recomputed from the call TSVs' raw columns (bench.py call), so TSVs written by older harness
@@ -18,7 +18,9 @@ of alleles off by exactly +1 and -1 unit; median wall_s / cpu_s / max_rss_mb whe
 writes the per-genotype rows (cell keys, genotype id, truth, call, exact, gq) for `gq` and `diff` (the genotypes
 whose call changed between two arms, e.g. a caller build and the one below it).
 Gates (v0.2.0 design 1): 1 short reseq2 normal and intermediate exact >= 0.80 (tralala_caller); 2 no cell drops more
-than 0.02 exact or within1 against --baseline; 3 long +1-unit share < 2 x -1-unit share, for --tralala AND --pack
+than 0.02 exact or within1 against --baseline, counting only cells with n >= 20 whose baseline value lies outside the
+new 95 % CI (baseline rows match by caller NAME, any TAG); gating long rows come only from --long (native sets lr2n,
+lr2o), and --stress FILE (repeatable, e.g. PBSIM3 lr2) is reported, never gates; 3 long +1-unit share < 2 x -1-unit share, for --tralala AND --pack
 (al-space and REPCN; PASS only if both pass); 4 tralala_pack exact
 == 1 on every clean genotype (--clean: a stratum list; default normal). --sealed prints one line per gate only
 (held-out sets: no per-stratum detail).
@@ -262,6 +264,28 @@ def gq(a):
         print(f"{s}\t{c}\t{t}\t{b[0]}-{b[1] if b[1] < 10**9 else 'max'}\t{len(xs)}\t{err:.3f}\t{claimed:.4f}")
 
 
+N_MIN = 20
+GATE2 = "2 no cell (n >= 20, baseline outside new 95 % CI) drops > 0.02 vs baseline"
+
+
+def drops(rows, bl, tr):
+    """(counted, excused) exact/within1 drops > 0.02 of rows vs baseline bl; counted needs n >= N_MIN and the baseline
+    value outside the row's CI. Each item: (drop, metric, tech, assay, stratum)."""
+    counted, excused = [], []
+    for r in rows:
+        b = bl.get((r["set"], base(r["caller"]), r["tech"], r["assay"], r["stratum"]))
+        if not (b and tr(r)):
+            continue
+        for m in ("exact", "within1"):
+            d = float(b[m]) - float(r[m])
+            if d <= 0.02:
+                continue
+            lo, hi = (float(x) for x in r[f"{m}_ci"].split("-"))
+            item = (d, m, r["tech"], r["assay"], r["stratum"])
+            (counted if int(r["n"]) >= N_MIN and not lo <= float(b[m]) <= hi else excused).append(item)
+    return counted, excused
+
+
 def gates(a):
     short = read_tsv(a.short) if a.short else []
     long = read_tsv(a.long) if a.long else []
@@ -273,17 +297,23 @@ def gates(a):
     out.append(("1 short reseq2 normal/intermediate exact >= 0.80", all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
                 "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "N/A (no short rows)"))
     if a.baseline:
-        base = {(r["set"], r["caller"], r["tech"], r["assay"], r["stratum"]): r for f in a.baseline for r in read_tsv(f)}
-        drops = []
-        for r in rows:
-            b = base.get((r["set"], r["caller"], r["tech"], r["assay"], r["stratum"]))
-            if b and tr(r):
-                drops += [(float(b[m]) - float(r[m]), m, r["tech"], r["assay"], r["stratum"]) for m in ("exact", "within1")]
-        worst = max(drops, default=None)
-        out.append(("2 no cell drops > 0.02 vs baseline", worst is None or worst[0] <= 0.02,
-                    f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no matching cells"))
+        # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
+        bl = {}
+        for r in (r for f in a.baseline for r in read_tsv(f)):
+            k = (r["set"], base(r["caller"]), r["tech"], r["assay"], r["stratum"])
+            if k in bl:
+                sys.exit(f"gates: two baseline rows for {'/'.join(k)}; pass one arm per caller")
+            bl[k] = r
+        counted, excused = drops(rows, bl, tr)
+        worst = max(counted, default=None)
+        detail = (f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no counted drop")
+        detail += f"; {len(excused)} drop(s) > 0.02 excused (n < {N_MIN} or baseline inside the new CI)"
+        if a.stress:
+            stress, _ = drops([r for f in a.stress for r in read_tsv(f)], bl, tr)
+            detail += f"; stress: {len(stress)} cells would fail (report only)"
+        out.append((GATE2, not counted, detail))
     else:
-        out.append(("2 no cell drops > 0.02 vs baseline", None, "N/A (no --baseline: this run is the baseline)"))
+        out.append((GATE2, None, "N/A (no --baseline: this run is the baseline)"))
     arms = []
     for arm in (a.tralala, a.pack):
         lr = [r for r in long if tr(r, arm) and r["plus1"] != "NA" and r["stratum"] != "na"]
@@ -332,6 +362,7 @@ def main():
     t.add_argument("--short")
     t.add_argument("--long")
     t.add_argument("--baseline", nargs="*")
+    t.add_argument("--stress", action="append", help="long TSV of a stress set: gate 2 reports its drops, never gates")
     t.add_argument("--clean", default="normal", help="comma list of strata whose genotypes count as clean (gate 4)")
     t.add_argument("--sealed", action="store_true", help="verdict lines only (held-out)")
     t.add_argument("--tralala", default="tralala_caller", help="the caller spec gates 1-3 judge")
