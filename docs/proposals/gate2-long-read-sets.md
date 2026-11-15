@@ -1,7 +1,7 @@
 # Proposal: gate 2 judges long reads on the native sets
 
-Status: proposal, 2026-11-15. **This changes a v0.2.0 tag gate, so it needs the maintainer's decision.**
-Nothing in `tools/score.py` or the gate code has been changed.
+Status: **Decided 2026-11-15 by the maintainer**: native lr2n (HiFi) and lr2o (ONT) gate, PBSIM3 lr2 is a
+non-gating stress set, and the n >= 20 / outside-CI reading is part of gate 2 (`tools/score.py gates --stress`).
 
 ## Current wording
 
@@ -62,7 +62,7 @@ the held-out (sealed) sets; the real HG002 check, which stays the tie-breaker.
 - `tools/score.py` module docstring (lines 20–21, "2 no cell drops more than 0.02 exact or within1 against
   --baseline"): the same reading.
 - `LEDGER.md`: a dated entry recording the decision and the rung it applies from.
-- `tools/score.py gates` (not implemented here):
+- `tools/score.py gates` (implemented):
   - Skip cells with n < 20, and cells whose baseline value lies inside the new `exact_ci`/`within1_ci`.
   - Today the `set` column comes from `score.py long --set`, which defaults to "tuning", so current rows cannot be
     filtered by set name. Score each long set with its own `--set` label (lr2n, lr2o, lr2). Pass only the
