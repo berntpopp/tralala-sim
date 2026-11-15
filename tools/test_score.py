@@ -57,6 +57,21 @@ class ScoreTest(unittest.TestCase):
             self.assertEqual(out[0], "# 1 of 2 genotypes changed: 1 now exact, 0 no longer exact")
             self.assertEqual(out[2].split("\t")[3:7], ["x", "10/20", "10/21", "10/20"])
 
+    def test_hist_and_filters(self):
+        head = "set\tcaller\ttech\tassay\tstratum\tid\ttruth\tcall\texact\tno_call\tgq\tdiffs\tfilter\n"
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"
+            f.write_text(head + "s\tc\thifi\twgs\tn\ta\t10/20\t11/20\t0\t0\t5\t1,0\tLowGQ\n"
+                         + "s\tc\thifi\twgs\tn\tb\t10/20\t10/15\t1\t0\t50\t0,-5\tPASS\n")
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                score.hist(SimpleNamespace(rows=[str(f)]))
+                score.filters(SimpleNamespace(rows=[str(f)]))
+            lines = buf.getvalue().splitlines()
+            self.assertEqual(lines[1].split("\t")[4:13], ["2", "4", "1", "0", "0", "2", "1", "0", "0"])
+            self.assertEqual(lines[1].split("\t")[13], "0.250")
+            self.assertIn("s\tc\thifi\twgs\tLowGQ\t1\t1\t1.000", lines)
+
     def test_cell_and_gates(self):
         rows = [score.genotype([10, 10], [10, 10])] * 9 + [score.genotype([10, 10], [11, 10])]
         c = score.cell([{**r, "gq": "NA"} for r in rows], random.Random(1))
@@ -74,6 +89,11 @@ class ScoreTest(unittest.TestCase):
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertIn("gate 1 short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("N/A", buf.getvalue())
+            buf = io.StringIO()
+            with redirect_stdout(buf):  # a rung with no short and no long set: N/A, never FAIL
+                score.gates(SimpleNamespace(short=None, long=None, baseline=None, clean="normal", sealed=True,
+                                            tralala="tralala_caller", pack="tralala_pack"))
+            self.assertNotIn("FAIL", buf.getvalue())
 
 
 if __name__ == "__main__":
