@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
 import score as sc  # noqa: E402  -- aliased: gate4.score is the subcommand
-from sweep_long import case_seed  # noqa: E402
+from sweep_long import case_seed, pack_files  # noqa: E402
 
 SEED, ANCHOR = 20261116, 20
 TECH = {  # tech: (adapter id, platform, params, aligner, coverage, longest coverable allele bp)
@@ -69,7 +69,7 @@ def write(a):
     jobs, strata = [], ["sweep_dir\tindex\tstratum\tpack\tbuild\tarm\tsex\tcoverage\tlengths\tnormal_max"]
     for tech, (aid, platform, params, aligner, cov, _) in TECH.items():
         (work / "adapters" / f"{aid}.toml").write_text(ADAPTER.format(id=aid, platform=platform, params=params))
-        for p in sorted(a.packs.resolve().glob("*/pack.json")):
+        for p in pack_files(a.packs):
             pid = json.loads(p.read_text())["id"]
             name = f"hg38-{pid}-XX-{cov}x"
             cfg, out = work / "configs" / tech / f"{name}.toml", work / "runs" / tech / name
@@ -128,7 +128,7 @@ def main():
         a = ap.parse_args()
         return score(a)
     ap.add_argument("work", type=Path)
-    ap.add_argument("--packs", type=Path, required=True)
+    ap.add_argument("--packs", required=True, help="pack dir(s), colon-separated")
     ap.add_argument("--fasta", type=Path, required=True)
     ap.add_argument("--adapters", type=Path, required=True, help="adapters dir to copy (aligners/ included)")
     ap.add_argument("--seed", type=int, default=SEED)
