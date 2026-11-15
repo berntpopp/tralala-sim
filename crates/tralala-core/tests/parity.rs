@@ -122,6 +122,7 @@ fn g8_fixed_chains() {
             fraction: 1.0,
             methylation: None,
             somatic: None,
+            flank_deletion: None,
         };
         let haps = resolve(&pack, &sample, &[spec], 7).expect("resolve");
         let asm = assemble(&pack, &haps[0], "hg38", &RefSlices::default()).expect("assemble");

@@ -186,13 +186,13 @@ pub fn map_cuts(
     let left = left.ok_or_else(|| {
         err(
             "cuts",
-            format!("left cut {lo} lies outside {hap}'s 5' flank (increase flank_bp)"),
+            format!("left cut {lo} lies outside {hap}'s 5' flank or falls in a flank_deletion (increase flank_bp)"),
         )
     })?;
     let right = right.ok_or_else(|| {
         err(
             "cuts",
-            format!("right cut {hi} lies outside {hap}'s 3' flank (increase flank_bp)"),
+            format!("right cut {hi} lies outside {hap}'s 3' flank or falls in a flank_deletion (increase flank_bp)"),
         )
     })?;
     Ok([
