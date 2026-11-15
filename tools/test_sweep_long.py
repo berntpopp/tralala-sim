@@ -50,7 +50,7 @@ class Writer(unittest.TestCase):
     def test_shipped_spec_writes_valid_toml(self):
         spec = Path(__file__).resolve().parent / "sweeps" / "lr-diverse.toml"
         with tempfile.TemporaryDirectory() as d:
-            args = type("A", (), {"spec": spec, "fasta": "/x/hg38.fa", "out": d, "packs": str(sweep_long.ROOT / "packs")})
+            args = type("A", (), {"spec": spec, "fasta": "/x/hg38.fa", "out": d, "packs": f"{sweep_long.ROOT / 'packs'}:{sweep_long.ROOT / 'packs-region'}"})
             sweep_long.write(args)
             rows = (Path(d) / "cases.tsv").read_text().splitlines()[1:]
             kinds = {r.split("\t")[1] for r in rows}

@@ -148,10 +148,16 @@ def cases(spec, packs, spec_dir):
         yield f"cas9.{st}", "cas9", st, "", "", "XY", loci, lib
 
 
+def pack_files(packs):
+    """Every <id>/pack.json under the dirs of a colon-separated --packs (default packs:packs-region: region packs
+    overlap single-tract packs, so they live outside the default packs/ set, tralala #33)."""
+    return sorted(f.resolve() for d in str(packs).split(":") for f in Path(d).glob("*/pack.json"))
+
+
 def write(a):
     spec = tomllib.loads(Path(a.spec).read_text())
     packs = {}
-    for f in sorted(Path(a.packs).glob("*/pack.json")):
+    for f in pack_files(a.packs):
         p = json.loads(f.read_text())
         packs[p["id"]] = (f.resolve(), p)
     out = Path(a.out).resolve()
@@ -219,7 +225,7 @@ def main():
     w.add_argument("spec")
     w.add_argument("--fasta", required=True)
     w.add_argument("--out", required=True)
-    w.add_argument("--packs", default=str(ROOT / "packs"))
+    w.add_argument("--packs", default=f"{ROOT / 'packs'}:{ROOT / 'packs-region'}")
     s = sub.add_parser("summary", help="aggregate WORK/*/calls.<caller>.tsv by case metadata")
     s.add_argument("work")
     s.add_argument("--caller", required=True)

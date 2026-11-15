@@ -40,7 +40,7 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
 - **Methylation:** an allele class may set `methylation` (in [0, 1], the fraction of CpG sites
   methylated) as the default for haplotypes of that class; the run config overrides it per
   haplotype. Set it only with a citation in `provenance`; no shipped pack sets it yet.
-- **Region packs:** several repeat tracts on one haplotype (e.g. `packs/REGION_ARX`: the PRTS_ARX
+- **Region packs:** several repeat tracts on one haplotype (e.g. `packs-region/REGION_ARX`: the PRTS_ARX
   and EIEE1_ARX polyalanine tracts, 84 bp apart). Short gaps can be a literal `fixed` sequence; a
   `reference` segment, `{"id": "gap", "kind": "reference", "builds": {"hg38": {"start0": ..,
   "end": ..}}}`, instead copies its interval from the reference FASTA at run time, so the gap can be
@@ -53,6 +53,9 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   `flank_ref_start0` (like the flanks), so reads and SNPs in it map back to the genome; random
   SNPs with `region = "flanks"` can land in it. `truth.vcf` and the catalogues give a region pack
   one record over its whole interval (ponytail; upgrade: one record per tract).
+  Region packs live in `packs-region/`, not `packs/`: they overlap the single-tract packs (REGION_ARX
+  covers PRTS_ARX and EIEE1_ARX), and a caller's default pack set must not hold two overlapping packs
+  (tralala #33). The benchmark set builders read `packs:packs-region` (colon-separated `--packs`).
 - **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
   `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`. A lowest `normal`
