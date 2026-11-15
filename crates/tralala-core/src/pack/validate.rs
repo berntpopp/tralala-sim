@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::{Chain, Edit, LengthModel, Pack, Report, Segment};
+use super::{Chain, Edit, LengthModel, Pack, PcrParams, Report, Segment};
 use crate::grammar::length_support;
 
 impl Pack {
@@ -241,6 +241,10 @@ impl Pack {
                 false,
                 r,
             );
+            // the run falls back to this when the config gives no pcr: check it as the config's is (#83)
+            for e in a.pcr_bias.iter().flat_map(PcrParams::check) {
+                r.errors.push(format!("assays/amplicon/{i}/pcr_bias: {e}"));
+            }
         }
     }
 
