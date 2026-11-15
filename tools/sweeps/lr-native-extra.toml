@@ -1,0 +1,55 @@
+# Native-HiFi top-up of lr-diverse (tools/sweep_long.py): more amplicon very_long and cas9 genotypes, so exact /
+# within-1 / caller comparisons there rest on more than a handful of alleles. Same seed, build, flanks, strata rules
+# and targeted-library settings as lr-diverse.toml; case names carry an `.x<scale>` suffix, so they never collide
+# with lr-diverse's (seeds are sha256(seed / name)).
+#   python3 -I tools/sweep_long.py write tools/sweeps/lr-native-extra.toml --fasta hg38.fa --out WORK
+seed     = 20261113
+build    = "hg38"
+flank_bp = 25000
+
+# No WGS cases here (depths = []); lr-diverse carries them.
+[wgs]
+depths   = []
+adapters = ["native_hifi"]
+align    = { native_hifi = "minimap2_hifi" }
+
+# lr-diverse's rules, plus CANVAS_RFC1 in very_long_packs: its AAGGG expansions are 400-2000 units (2-10 kb), so a
+# kb-scale allele is typical there. That makes 8 amplicon loci with a very_long stratum.
+[strata]
+very_long_bp     = 5000
+very_long_min_bp = 300
+very_long_packs  = ["DM1_DMPK", "FRDA_FXN", "CANVAS_RFC1"]
+skip             = []
+
+[classes]
+enabled = false
+
+# Native reads carry no repeat-length noise of their own: the HG002-calibrated WGS stutter (adapters/native_hifi.toml)
+# stands in for it on every library.
+# cas9: one run per (stratum, scale), every panel locus with that stratum, copy 2 at round(units x scale).
+[cas9]
+loci_from           = "docs/examples/puretarget_cas9.toml"
+cuts                = "docs/examples/puretarget_cuts_hg38.bed"
+flank_bp            = 5000
+reads_per_locus     = 300
+mode                = "both_ends"
+off_target_fraction = 0.81
+off_target_length   = { mean = 7208.0, sd = 5569.0 }
+adapters            = ["native_hifi"]
+align               = { native_hifi = "minimap2_hifi" }
+stutter             = { per_unit = 0.002, expand_fraction = 0.65 }
+strata              = ["normal", "expanded", "very_long"]
+# normal stays at or under the band max; expanded spreads around the middle of the first pathogenic band; very_long
+# spans 2-8 kb around lr-diverse's 5 kb.
+scales = { normal = [0.5, 0.75, 1.0], expanded = [0.8, 1.0, 1.25], very_long = [0.4, 0.6, 0.8, 1.0, 1.3, 1.6] }
+
+# amplicon: one run per (pack with assays.amplicon and a very_long stratum, scale), the pack's first assay.
+[amplicon]
+reads    = 500
+# ponytail: config-schema example values, not fitted to an assay (as lr-diverse); upgrade: per-assay pcr.
+pcr      = { e_max = 0.95, alpha = 5e-5, cycles = 25 }
+adapters = ["native_hifi"]
+align    = { native_hifi = "minimap2_amplicon" }   # why not map-hifi: lr-diverse.toml [amplicon]
+stutter  = { per_unit = 0.002, expand_fraction = 0.65 }
+strata   = ["very_long"]
+scales   = { very_long = [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6] }

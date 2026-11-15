@@ -379,6 +379,7 @@ adapters = ["pbsim3_hifi"]
 # length = { mean = 15000, sd = 5000 }
 off_target_fraction = 0.05        # optional, default 0
 off_target_length   = { mean = 4000, sd = 1500 }  # required when off_target_fraction > 0
+stutter  = { per_unit = 0.002, expand_fraction = 0.65 }  # optional, as in wgs; default none
 ```
 
 Set either `cuts` or `guides` (setting both or neither is an error):
@@ -419,6 +420,13 @@ be `native` or declare `[template]` with truth origins (`pbsim3_hifi`, `pbsim3_c
 else the run stops with an error. Output is byte-identical for any `--threads`. On-target
 molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype positions, there are no
 PCR artefacts, and the truth files and catalogues do not change.
+
+- **Stutter** (optional, absent = none, output unchanged). Not PCR: it stands in for the repeat-length
+  noise of the reads, like a `wgs` library's `stutter` (same model, presets and ±1-unit limits as
+  [amplicon stutter](#molecule-artefacts-amplicon-libraries)). Each haplotype's on-target reads are
+  carved into clean, −1 and +1 molecules (streams `artefact/{lib}/{hap}/...`); a variant is cut at
+  the same `cuts` / `guides` sites mapped onto its own sequence (stream `cas9/{lib}/{hap}.stutter_*`).
+  Its manifest rows carry `hap` = the parent and `molecule` = `stutter:±1:{segment}:{unit index}`.
 
 - Limits (`ponytail`): `guides` gives one guide pair for all loci of a run (use `cuts` for panels);
   off-target windows are drawn uniformly by length without modelling Cas9 sequence-similarity
