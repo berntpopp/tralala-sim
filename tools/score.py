@@ -4,6 +4,7 @@
     python3 -I tools/score.py short WORK --callers C1,C2 [--set NAME] > short.tsv    # a tools/diverse.py WORK
     python3 -I tools/score.py long  WORK --callers C1,C2 [--set NAME] > long.tsv     # a tools/sweep_long.py WORK
     python3 -I tools/score.py gq    short.tsv.rows ...                                 # GQ calibration (from --rows)
+    python3 -I tools/score.py diff  OLD.rows NEW.rows                                  # changed calls, arm vs arm
     python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD.tsv ...] [--sealed]
 
 A caller spec is NAME or NAME:TAG; TAG reads calls.NAME.TAG.tsv (one arm of a caller, e.g. a build) and labels the
@@ -13,9 +14,11 @@ call file is missing (a timeout or a failed caller) is a no-call, never dropped.
 within1 (every allele within 1 unit), within10pct (within max(1, 10 %)), each with a 95 % percentile bootstrap CI
 over genotypes (1,000 resamples, fixed seed); no-call rate; mean signed error per called allele (bias); the shares
 of alleles off by exactly +1 and -1 unit; median wall_s / cpu_s / max_rss_mb where recorded. `--rows FILE` also
-writes the per-genotype rows (cell keys, exact, gq) for `gq` and for diffing arms.
+writes the per-genotype rows (cell keys, genotype id, truth, call, exact, gq) for `gq` and `diff` (the genotypes
+whose call changed between two arms, e.g. a caller build and the one below it).
 Gates (v0.2.0 design 1): 1 short reseq2 normal and intermediate exact >= 0.80 (tralala_caller); 2 no cell drops more
-than 0.02 exact or within1 against --baseline; 3 long +1-unit share < 2 x -1-unit share; 4 tralala_pack exact
+than 0.02 exact or within1 against --baseline; 3 long +1-unit share < 2 x -1-unit share, for --tralala AND --pack
+(al-space and REPCN; PASS only if both pass); 4 tralala_pack exact
 == 1 on every clean genotype (--clean: a stratum list; default normal). --sealed prints one line per gate only
 (held-out sets: no per-stratum detail).
 """
@@ -65,7 +68,8 @@ def calls_file(d, caller):
 
 def scored(caller, r):
     t = units(r["truth_repcn"] if base(caller) in REPCN_CALLERS else r["al_units"])
-    return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"),
+    return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"), "id": f"{r['run']}|{r['bam']}|{r['locus']}",
+            "truth": "/".join(map(str, t)), "call": r["eh_repcn"],
             **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
 
 
@@ -85,7 +89,8 @@ def short_rows(work, caller):
     for run, (sweep, tech, stratum) in sorted(meta.items()):
         rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
         if rs == [None] or sweep not in have:
-            yield (caller, tech, "wgs", stratum), {**genotype([0], None), "gq": "NA"}
+            yield (caller, tech, "wgs", stratum), {**genotype([0], None), "gq": "NA", "id": run, "truth": "?",
+                                                   "call": "missing"}
             continue
         g = [scored(caller, r) for r in rs]
         yield (caller, tech, "wgs", stratum), {**g[0], **{m: min(x[m] for x in g) for m in METRICS},
@@ -103,7 +108,8 @@ def long_rows(work, caller):
             mine = [r for r in rows if tech in r["bam"]]
             key = (caller, tech, kind, stratum)
             if not mine:
-                yield key, {**genotype([0], None), "gq": "NA"}
+                yield key, {**genotype([0], None), "gq": "NA", "id": f"{case['case']}|{tech}", "truth": "?",
+                            "call": "missing"}
             for r in mine:
                 yield key, scored(caller, r)
 
@@ -151,9 +157,26 @@ def table(a):
         c = cell(cells[key], rng)
         print("\t".join([a.set, *key, *(str(c[k]) for k in COLS[5:])]))
     if a.rows:
-        Path(a.rows).write_text("set\tcaller\ttech\tassay\tstratum\texact\tno_call\tgq\tdiffs\n" + "".join(
-            f"{a.set}\t" + "\t".join(k) + f"\t{r['exact']}\t{r['no_call']}\t{r['gq']}\t"
-            + ",".join(map(str, r["diffs"])) + "\n" for k, r in flat))
+        Path(a.rows).write_text("set\tcaller\ttech\tassay\tstratum\tid\ttruth\tcall\texact\tno_call\tgq\tdiffs\n" + "".join(
+            f"{a.set}\t" + "\t".join(k) + f"\t{r['id']}\t{r['truth']}\t{r['call']}\t{r['exact']}\t{r['no_call']}\t"
+            f"{r['gq']}\t" + ",".join(map(str, r["diffs"])) + "\n" for k, r in flat))
+
+
+def diff(a):
+    """Genotypes whose call differs between two rows files (one arm each), joined on (tech, assay, stratum, id)."""
+    key = lambda r: (r["tech"], r["assay"], r["stratum"], r["id"])
+    old = {key(r): r for r in read_tsv(a.old)}
+    new = {key(r): r for r in read_tsv(a.new)}
+    if set(old) != set(new):
+        sys.exit(f"score diff: the two arms cover different genotypes ({len(set(old) ^ set(new))} differ)")
+    changed = [(k, old[k], new[k]) for k in sorted(old) if old[k]["call"] != new[k]["call"]]
+    fixed = sum(o["exact"] == "0" and n["exact"] == "1" for _, o, n in changed)
+    broke = sum(o["exact"] == "1" and n["exact"] == "0" for _, o, n in changed)
+    print(f"# {len(changed)} of {len(old)} genotypes changed: {fixed} now exact, {broke} no longer exact")
+    print("tech\tassay\tstratum\tid\ttruth\told\tnew\told_exact\tnew_exact\told_gq\tnew_gq")
+    for (tech, assay, stratum, gid), o, n in changed:
+        print("\t".join([tech, assay, stratum, gid, o["truth"], o["call"], n["call"], o["exact"], n["exact"],
+                         o["gq"], n["gq"]]))
 
 
 GQ_BINS = [(0, 10), (10, 20), (20, 30), (30, 50), (50, 99), (99, 10**9)]
@@ -198,12 +221,15 @@ def gates(a):
                     f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no matching cells"))
     else:
         out.append(("2 no cell drops > 0.02 vs baseline", None, "N/A (no --baseline: this run is the baseline)"))
-    lr = [r for r in long if tr(r) and r["plus1"] != "NA"]
-    n = sum(int(r["n"]) for r in lr) or 1
-    p1 = sum(float(r["plus1"]) * int(r["n"]) for r in lr) / n
-    m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
-    out.append(("3 long +1 share < 2 x -1 share", bool(lr) and p1 < 2 * m1,
-                f"+1 {p1:.3f} vs -1 {m1:.3f} (genotype-weighted)" if lr else "no rows"))
+    arms = []
+    for arm in (a.tralala, a.pack):
+        lr = [r for r in long if tr(r, arm) and r["plus1"] != "NA"]
+        n = sum(int(r["n"]) for r in lr) or 1
+        p1 = sum(float(r["plus1"]) * int(r["n"]) for r in lr) / n
+        m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
+        arms.append((arm, bool(lr) and p1 < 2 * m1, f"{arm} +1 {p1:.3f} vs -1 {m1:.3f}" if lr else f"{arm} no rows"))
+    out.append(("3 long +1 share < 2 x -1 share (both arms)", all(ok for _, ok, _ in arms),
+                "; ".join(d for *_, d in arms) + " (genotype-weighted)"))
     pk = [r for r in rows if tr(r, a.pack) and r["stratum"] in a.clean.split(",")]
     if pk:
         worst = min(pk, key=lambda r: float(r["exact"]))
@@ -227,6 +253,10 @@ def main():
         p.add_argument("--set", default="tuning")
         p.add_argument("--rows", help="also write per-genotype rows here")
         p.set_defaults(kind=kind, fn=table)
+    d = sub.add_parser("diff")
+    d.add_argument("old")
+    d.add_argument("new")
+    d.set_defaults(fn=diff)
     g = sub.add_parser("gq")
     g.add_argument("rows", nargs="+")
     g.set_defaults(fn=gq)

@@ -2,7 +2,9 @@
 
     python3 -I -m unittest discover -s tools
 """
+import tempfile
 import unittest
+from pathlib import Path
 
 import callers_long as cl
 
@@ -68,15 +70,21 @@ class Phase(unittest.TestCase):
         calls = cl.tralala_rows(text, {"A": ("chr6", 10, "CTG")}, lambda c: False, repcn=True)
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
-        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1})
+        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1, "filter": "NA"})
         self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
-        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42"})
+        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA"})
+        with tempfile.TemporaryDirectory() as t:
+            vcf = Path(t) / "c.vcf"
+            vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A\n")
+            self.assertEqual(cl.with_filter(calls, vcf)["A"][3]["FILTER"], "LowSupport")
 
     def test_amplicon_lifts_read_cap(self):
         import argparse
         amp = argparse.Namespace(sex="female", threads=4, assay="amplicon")
         self.assertEqual(cl.tralala_common(amp)[-2:], ["--max-long-reads", 0])
         self.assertNotIn("--max-long-reads", cl.tralala_common(argparse.Namespace(sex="male", threads=4, assay="wgs")))
+        keep = argparse.Namespace(sex="female", threads=4, assay="amplicon", keep_read_cap=True)
+        self.assertNotIn("--max-long-reads", cl.tralala_common(keep))
 
     def test_hp_tag(self):
         self.assertTrue(cl.hp_tag("tll:20dc781a:SCA7_ATXN7.c2.1:67\t0\tchr3").endswith("\tHP:i:2"))

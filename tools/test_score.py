@@ -18,7 +18,7 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(score.genotype([10], None)["no_call"], 1)
 
     def test_truth_follows_the_caller(self):
-        r = {"truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "24/33"}
+        r = {"run": "r", "bam": "b", "locus": "L", "truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "24/33"}
         self.assertEqual(score.scored("tralala_caller", r)["exact"], 1)  # interval units: al_units
         self.assertEqual(score.scored("tralala_pack", r)["exact"], 0)    # pack REPCN: truth REPCN
 
@@ -40,8 +40,22 @@ class ScoreTest(unittest.TestCase):
 
     def test_tagged_caller_spec(self):
         self.assertEqual(score.calls_file("/d", "tralala_pack:it0"), Path("/d/calls.tralala_pack.it0.tsv"))
-        r = {"truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "17/26"}
+        r = {"run": "r", "bam": "b", "locus": "L", "truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "17/26"}
         self.assertEqual(score.scored("tralala_pack:it0", r)["exact"], 1)
+
+    def test_diff_lists_changed_calls(self):
+        head = "set\tcaller\ttech\tassay\tstratum\tid\ttruth\tcall\texact\tno_call\tgq\tdiffs\n"
+        row = "t\tc\tsr-reseq2\twgs\tnormal\t{id}\t10/20\t{call}\t{ex}\t0\t30\t\n"
+        with tempfile.TemporaryDirectory() as t:
+            a, b = Path(t) / "a", Path(t) / "b"
+            a.write_text(head + row.format(id="x", call="10/21", ex=0) + row.format(id="y", call="10/20", ex=1))
+            b.write_text(head + row.format(id="x", call="10/20", ex=1) + row.format(id="y", call="10/20", ex=1))
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                score.diff(SimpleNamespace(old=str(a), new=str(b)))
+            out = buf.getvalue().splitlines()
+            self.assertEqual(out[0], "# 1 of 2 genotypes changed: 1 now exact, 0 no longer exact")
+            self.assertEqual(out[2].split("\t")[3:7], ["x", "10/20", "10/21", "10/20"])
 
     def test_cell_and_gates(self):
         rows = [score.genotype([10, 10], [10, 10])] * 9 + [score.genotype([10, 10], [11, 10])]
