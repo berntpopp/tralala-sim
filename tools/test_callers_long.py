@@ -62,6 +62,22 @@ class Phase(unittest.TestCase):
         self.assertEqual(calls["B"][3]["REPCN"], ".")
         self.assertNotIn("Z", calls)  # loci outside the run's catalogue are ignored
 
+    def test_tralala_pack_rows_and_mc(self):
+        head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp\tmc\tclass\tgq"
+        text = "\n".join([head, "s\tA\tchr6\t11\t70\tCAT,CTG\t2\t1/2\t29/58\t.\t87,174\t0_29,6_52\tdefault\t42"])
+        calls = cl.tralala_rows(text, {"A": ("chr6", 10, "CTG")}, lambda c: False, repcn=True)
+        self.assertEqual(calls["A"][3]["REPCN"], "29/58")
+        row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
+        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1})
+        self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
+        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42"})
+
+    def test_amplicon_lifts_read_cap(self):
+        import argparse
+        amp = argparse.Namespace(sex="female", threads=4, assay="amplicon")
+        self.assertEqual(cl.tralala_common(amp)[-2:], ["--max-long-reads", 0])
+        self.assertNotIn("--max-long-reads", cl.tralala_common(argparse.Namespace(sex="male", threads=4, assay="wgs")))
+
     def test_hp_tag(self):
         self.assertTrue(cl.hp_tag("tll:20dc781a:SCA7_ATXN7.c2.1:67\t0\tchr3").endswith("\tHP:i:2"))
         self.assertEqual(cl.hp_tag("@HD\tVN:1.6"), "@HD\tVN:1.6")

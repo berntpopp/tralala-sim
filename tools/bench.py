@@ -11,9 +11,10 @@ length bands (each band's min and finite max, plus twice the last band's min), X
 native_basic paired 150 bp, reads aligned with bwa_mem (`--align genome` needs <fasta>.bwt etc.).
 `call` takes run dirs or sweep dirs (with sweep.tsv), runs ExpansionHunter on every reads/*.bam with
 the run's own catalogs/expansionhunter.json and writes one TSV row per locus and BAM. Repeat counts are
-compared as unphased multisets: `exact` = sorted truth REPCN == sorted EH REPCN, `abs_err` = sum of
-|truth - call| over the sorted alleles. `al_units` is each allele's length in bp / primary motif length:
-what a pure `(motif)*` over the whole interval holds (tralala's EH structure when it cannot tile per segment).
+compared as unphased multisets against the truth the caller reports in (#87): truth REPCN for REPCN_CALLERS
+(ExpansionHunter, tralala_pack), else `al_units`, each allele's length in bp / primary motif length: what a pure
+`(motif)*` over the whole interval holds, the count every other caller reports. `exact` = the sorted truth == the
+sorted call, `abs_err` = sum of |truth - call| over the sorted alleles; `exact_al_units` always uses `al_units`.
 Per-segment EH calls (`<locus>_<segment>`, IUPAC motifs for multi-unit chains) are compared to truth.json segment units.
 `call --caller longtr|straglr|strkit|trgt` runs a long-read caller instead (`config --reads long`: PBSIM3 HiFi
 and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers report allele lengths, turned
@@ -21,7 +22,7 @@ into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: M
 same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style release) runs on HiFi BAMs only.
 `call --caller vamos|treat|nanorepeat|tandem_genotypes|strdust` (tools/callers_long.py) writes each tool's own
 catalogue from the run's catalogs/ and scores the same way; vamos adds `comp_acc` (per-unit composition).
-Tolerant columns: `within1` (every sorted allele within 1 unit of truth REPCN), `within5pct`/`within10pct`
+Tolerant columns (same truth as `exact`): `within1` (every sorted allele within 1 unit of truth), `within5pct`/`within10pct`
 (within max(1 unit, 5 %/10 % of truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter: every
 truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
 `call --caller gangstr|hipstr|strling|ehdn|scattr|advntr` runs a short-read caller (tools/callers_short.py has
@@ -30,16 +31,23 @@ the catalogue conversions; tools/diverse.py the `diverse` set).
 adapters copy next to the run config; `--snps-per-kb X` adds random flank SNPs (`[emit] snps`).
 `call --background BG.bam` spikes each BAM into a real background first (tools/spike.py: BG reads in the
 simulated windows removed by name, simulated reads merged in); simulate at BG's depth (`config --coverage X`).
+Every row also carries the call's cost and provenance (PROV_COLS): wall_s, cpu_s (the BAM's caller run) and
+max_rss_mb (largest child process so far), caller_sha (sha256 of the caller executable, 12 hex), harness / sim /
+packs (env BENCH_HARNESS, BENCH_SIM, BENCH_PACKS: commits), the run seed and the SLURM job. `--assay amplicon`
+lifts the tralala caller's long-read cap (--max-long-reads 0).
 `summary` aggregates rows per locus (or `--by stratum`): runs, exact-match and tolerant rates, mean abs_err.
 """
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import re
+import resource
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
@@ -50,6 +58,8 @@ import spike  # noqa: E402
 COLS = ["run", "bam", "locus", "chrom", "pos", "truth_repcn", "al_units", "truth_al_bp", "eh_repcn", "eh_repci",
         "exact", "exact_al_units", "abs_err", "within1", "within5pct", "within10pct", "signed_err", "ci_contains",
         "stratum"]
+PROV_COLS = ["wall_s", "cpu_s", "max_rss_mb", "caller_sha", "harness", "sim", "packs", "seed", "job"]
+REPCN_CALLERS = {"expansionhunter", "tralala_pack"}  # report the pack's counted units; the rest report al_units
 # Longer truth allele (bp): fits a 150 bp read with flank, about one read, about one fragment, longer.
 STRATA = [(100, "<=100"), (150, "101-150"), (300, "151-300"), (1000, "301-1000"), (float("inf"), ">1000")]
 
@@ -321,10 +331,11 @@ def tolerant(t, c, ci=None):
     return out
 
 
-def compare(truth, called, segments=None, ci=True):
+def compare(truth, called, segments=None, ci=True, repcn=True):
     """Rows for each truth locus (called may lack it: no call). A locus called per segment
     (VariantIds `<locus>_<segment>` with truth in `segments`) gets one row per segment instead, with the
-    locus's stratum. ci: REPCI holds unit intervals (ExpansionHunter). Pure: no files or tools."""
+    locus's stratum. ci: REPCI holds unit intervals (ExpansionHunter). repcn: score against truth REPCN, else
+    al_units (#87). Pure: no files or tools."""
     rows = []
     for key, (chrom, pos, info, fmt) in sorted(truth.items()):
         band = stratum(max(int(x) for x in fmt["AL"].split(",")))
@@ -348,13 +359,15 @@ def compare(truth, called, segments=None, ci=True):
         u = sorted(round(x / len(motif)) for x in al)
         c = counts(called[key][3].get("REPCN")) if key in called else None
         ok = c is not None and len(c) == len(t)
+        ref = t if repcn else u
         rows.append({"locus": key, "chrom": chrom, "pos": pos, "truth_repcn": fmt["REPCN"],
                      "al_units": "/".join(map(str, u)), "truth_al_bp": fmt["AL"].replace(",", "/"),
                      "eh_repcn": "/".join(map(str, c)) if c else ".",
                      "eh_repci": called[key][3].get("REPCI", ".") if key in called else ".",
-                     "exact": int(ok and c == t), "exact_al_units": int(ok and c == u),
-                     "abs_err": sum(abs(x - y) for x, y in zip(t, c)) if ok else "NA",
-                     **tolerant(t, c, rci(key)), "stratum": band})
+                     "exact": int(ok and c == ref), "exact_al_units": int(ok and c == u),
+                     "abs_err": sum(abs(x - y) for x, y in zip(ref, c)) if ok else "NA",
+                     **tolerant(ref, c, rci(key)), "stratum": band,
+                     "truth_mc": fmt.get("MC", "."), "truth_motifs": info["MOTIFS"]})
     return rows
 
 
@@ -371,8 +384,40 @@ def run_dirs(paths):
             sys.exit(f"bench: {p} is neither a run dir (truth.vcf) nor a sweep dir (sweep.tsv)")
 
 
+def caller_sha(a):
+    """sha256 (12 hex) of the caller's executable as PATH resolves it; NA when it cannot be found."""
+    exe = getattr(a, {"tralala_pack": "tralala_caller"}.get(a.caller, a.caller), None)
+    path = exe and shutil.which(str(exe), path=":".join(p for p in (getattr(a, "tool_path", None),
+                                                                     os.environ.get("PATH", "")) if p))
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12] if path else "NA"
+
+
+def prov(a, d, sha):
+    """The provenance columns of one run dir (cost columns are added per BAM)."""
+    env = os.environ.get
+    job = (f"{env('SLURM_ARRAY_JOB_ID')}_{env('SLURM_ARRAY_TASK_ID')}" if env("SLURM_ARRAY_JOB_ID")
+           else env("SLURM_JOB_ID", "NA"))
+    seed = json.loads((d / "provenance.json").read_text()).get("seed", "NA") if (d / "provenance.json").exists() else "NA"
+    return {"caller_sha": sha, "harness": env("BENCH_HARNESS", "NA"), "sim": env("BENCH_SIM", "NA"),
+            "packs": env("BENCH_PACKS", "NA"), "seed": seed, "job": job}
+
+
+def cost(t0, cpu0):
+    """Wall and child CPU seconds since (t0, cpu0), and the largest child's RSS so far (MB).
+    ponytail: RUSAGE_CHILDREN maxrss never resets, so a run dir's second BAM reports max(first, second);
+    upgrade: one bench call per BAM, or wait4 per tool."""
+    r = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return {"wall_s": f"{time.monotonic() - t0:.1f}", "cpu_s": f"{r.ru_utime + r.ru_stime - cpu0:.1f}",
+            "max_rss_mb": f"{r.ru_maxrss / 1024:.0f}"}
+
+
+def child_cpu():
+    r = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return r.ru_utime + r.ru_stime
+
+
 def call(a):
-    rows = []
+    rows, sha = [], caller_sha(a)
     for d in run_dirs(a.runs):
         bams = [Path(a.real)] if a.real else sorted((d / "reads").glob("*.bam"))
         if a.caller == "trgt":  # a HiFi caller; the rq tag it needs is only meaningful for ccs reads
@@ -386,10 +431,13 @@ def call(a):
             prefix.parent.mkdir(exist_ok=True)
             a.read_flank, a.read_depth = (None, 0) if a.real else callers_long.read_flank(bam, d)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
+            t0, cpu0 = time.monotonic(), child_cpu()
             called = run_caller(a, reads, d, prefix)
-            for row in compare(truth, called, segments, ci=a.caller in {"expansionhunter", *callers_short.CI}):
-                rows.append({"run": str(d), "bam": bam.name, **row, **callers_long.extra(a.caller, called, row)})
-    cols = COLS + callers_long.EXTRA_COLS.get(a.caller, [])
+            res = {**cost(t0, cpu0), **prov(a, d, sha)}
+            for row in compare(truth, called, segments, ci=a.caller in {"expansionhunter", *callers_short.CI},
+                               repcn=a.caller in REPCN_CALLERS):
+                rows.append({"run": str(d), "bam": bam.name, **row, **callers_long.extra(a.caller, called, row), **res})
+    cols = COLS + callers_long.EXTRA_COLS.get(a.caller, []) + PROV_COLS
     text = "\t".join(cols) + "\n" + "".join("\t".join(str(r[c]) for c in cols) + "\n" for r in rows)
     Path(a.tsv).write_text(text) if a.tsv else sys.stdout.write(text)
 
@@ -456,6 +504,8 @@ def main():
     k.add_argument("--real", help="genotype this real BAM/CRAM instead of reads/*.bam (twin runs, tools/twin.py)")
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
     k.add_argument("--threads", type=int, default=4)
+    k.add_argument("--assay", default="wgs", choices=["wgs", "amplicon", "capture", "cas9"],
+                   help="the library kind (amplicon: no long-read cap for the tralala caller)")
     s = sub.add_parser("summary", help="per-locus (or per-stratum) match rates and mean abs error over call TSVs")
     s.add_argument("tsvs", nargs="+")
     s.add_argument("--by", choices=["locus", "stratum"], default="locus")
