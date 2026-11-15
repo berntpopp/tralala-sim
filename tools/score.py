@@ -6,7 +6,8 @@
     python3 -I tools/score.py gq    short.tsv.rows ...                                 # GQ calibration (from --rows)
     python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD.tsv ...] [--sealed]
 
-Every metric is recomputed from the call TSVs' raw columns (bench.py call), so TSVs written by older harness
+A caller spec is NAME or NAME:TAG; TAG reads calls.NAME.TAG.tsv (one arm of a caller, e.g. a build) and labels the
+rows NAME:TAG, scored by NAME's rules. Every metric is recomputed from the call TSVs' raw columns (bench.py call), so TSVs written by older harness
 versions score the same way: truth = truth REPCN for bench.REPCN_CALLERS, else al_units (#87). A genotype whose
 call file is missing (a timeout or a failed caller) is a no-call, never dropped. Per cell: n genotypes, exact,
 within1 (every allele within 1 unit), within10pct (within max(1, 10 %)), each with a 95 % percentile bootstrap CI
@@ -53,8 +54,17 @@ def read_tsv(path):
     return [dict(zip(head, ln.split("\t"))) for ln in lines[1:]]
 
 
+def base(caller):
+    return caller.split(":")[0]
+
+
+def calls_file(d, caller):
+    name, _, tag = caller.partition(":")
+    return Path(d) / f"calls.{name}{'.' + tag if tag else ''}.tsv"
+
+
 def scored(caller, r):
-    t = units(r["truth_repcn"] if caller in REPCN_CALLERS else r["al_units"])
+    t = units(r["truth_repcn"] if base(caller) in REPCN_CALLERS else r["al_units"])
     return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"),
             **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
 
@@ -67,7 +77,7 @@ def short_rows(work, caller):
         meta[f"{r['sweep_dir']}/sweep-{int(r['index']):04d}"] = (r["sweep_dir"], f"sr-{r['arm']}", stratum)
     calls, have = {}, set()
     for sweep in sorted({m[0] for m in meta.values()}):
-        tsv = Path(sweep) / f"calls.{caller}.tsv"
+        tsv = calls_file(sweep, caller)
         if tsv.exists():
             have.add(sweep)
             for r in read_tsv(tsv):
@@ -86,9 +96,9 @@ def short_rows(work, caller):
 def long_rows(work, caller):
     for case in read_tsv(work / "cases.tsv"):
         kind, stratum = case["kind"], case["stratum"]
-        tsv = work / case["case"] / f"calls.{caller}.tsv"
+        tsv = calls_file(work / case["case"], caller)
         rows = read_tsv(tsv) if tsv.exists() else []
-        techs = ("hifi",) if caller == "trgt" else TECHS_LONG[kind]
+        techs = ("hifi",) if base(caller) == "trgt" else TECHS_LONG[kind]
         for tech in techs:
             mine = [r for r in rows if tech in r["bam"]]
             key = (caller, tech, kind, stratum)
@@ -170,7 +180,7 @@ def gates(a):
     short = read_tsv(a.short) if a.short else []
     long = read_tsv(a.long) if a.long else []
     rows = short + long
-    tr = lambda r, c="tralala_caller": r["caller"] == c
+    tr = lambda r, c=None: r["caller"] == (c or a.tralala)
     out = []
     g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
     v1 = {r["stratum"]: (float(r["exact"]), r["exact_ci"]) for r in g1}
@@ -194,7 +204,7 @@ def gates(a):
     m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
     out.append(("3 long +1 share < 2 x -1 share", bool(lr) and p1 < 2 * m1,
                 f"+1 {p1:.3f} vs -1 {m1:.3f} (genotype-weighted)" if lr else "no rows"))
-    pk = [r for r in rows if tr(r, "tralala_pack") and r["stratum"] in a.clean.split(",")]
+    pk = [r for r in rows if tr(r, a.pack) and r["stratum"] in a.clean.split(",")]
     if pk:
         worst = min(pk, key=lambda r: float(r["exact"]))
         out.append(("4 tralala_pack REPCN == truth on clean genotypes", all(float(r["exact"]) == 1 for r in pk),
@@ -226,6 +236,8 @@ def main():
     t.add_argument("--baseline", nargs="*")
     t.add_argument("--clean", default="normal", help="comma list of strata whose genotypes count as clean (gate 4)")
     t.add_argument("--sealed", action="store_true", help="verdict lines only (held-out)")
+    t.add_argument("--tralala", default="tralala_caller", help="the caller spec gates 1-3 judge")
+    t.add_argument("--pack", default="tralala_pack", help="the caller spec gate 4 judges")
     t.set_defaults(fn=gates)
     a = ap.parse_args()
     a.fn(a)

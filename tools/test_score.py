@@ -38,6 +38,11 @@ class ScoreTest(unittest.TestCase):
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "normal")]["exact"], 1)
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "class")]["no_call"], 1)
 
+    def test_tagged_caller_spec(self):
+        self.assertEqual(score.calls_file("/d", "tralala_pack:it0"), Path("/d/calls.tralala_pack.it0.tsv"))
+        r = {"truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "17/26"}
+        self.assertEqual(score.scored("tralala_pack:it0", r)["exact"], 1)
+
     def test_cell_and_gates(self):
         rows = [score.genotype([10, 10], [10, 10])] * 9 + [score.genotype([10, 10], [11, 10])]
         c = score.cell([{**r, "gq": "NA"} for r in rows], random.Random(1))
@@ -51,7 +56,8 @@ class ScoreTest(unittest.TestCase):
             f.write_text("\t".join(score.COLS) + "\n" + line + "\n" + line.replace("normal", "intermediate") + "\n")
             buf = io.StringIO()
             with redirect_stdout(buf):
-                score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True))
+                score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True,
+                                            tralala="tralala_caller", pack="tralala_pack"))
             self.assertIn("gate 1 short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("N/A", buf.getvalue())
 
