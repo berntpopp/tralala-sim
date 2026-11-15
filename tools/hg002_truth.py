@@ -39,13 +39,13 @@ def tabix(path, region):
     return r.stdout.splitlines()
 
 
-def alleles(records, s, e):
+def alleles(records, s, e, pad=PAD):
     """Allele bp over [s, e) from VCF lines (POS 1-based, REF, ALT, GT in column 10)."""
     hap = None
     for v in records:
         f = v.split("\t")
         pos0, ref, alts = int(f[1]) - 1, f[3], f[4].split(",")
-        if pos0 >= e + PAD or pos0 + len(ref) <= s - PAD:
+        if pos0 >= e + pad or pos0 + len(ref) <= s - pad:
             continue
         gt = f[9].split(":")[0].replace("|", "/").split("/")
         hap = hap or [0] * len(gt)
@@ -60,7 +60,7 @@ def truth(a):
         if not any(int(x.split("\t")[1]) <= s and int(x.split("\t")[2]) >= e for x in tabix(a.tier1, f"{c}:{s + 1}-{e}")):
             print(f"hg002_truth: {lid} not inside one Tier1 region, no truth", file=sys.stderr)
             continue
-        print(f"{lid}\t" + ",".join(map(str, alleles(tabix(a.vcf, f"{c}:{s + 1 - PAD}-{e + PAD}"), s, e))))
+        print(f"{lid}\t" + ",".join(map(str, alleles(tabix(a.vcf, f"{c}:{s + 1 - a.pad}-{e + a.pad}"), s, e, a.pad))))
 
 
 def calls(vcf):
@@ -112,6 +112,8 @@ def main():
     t.add_argument("--catalog", required=True)
     t.add_argument("--vcf", required=True)
     t.add_argument("--tier1", required=True)
+    t.add_argument("--pad", type=int, default=PAD, help="count variants within this many bp of the interval (default 5; "
+                   "15 also takes an indel a caller realigns into the repeat from just outside the catalogue edge)")
     t.set_defaults(fn=truth)
     s = sub.add_parser("score")
     s.add_argument("--catalog", required=True)
