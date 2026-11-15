@@ -38,6 +38,18 @@ class ScoreTest(unittest.TestCase):
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "normal")]["exact"], 1)
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "class")]["no_call"], 1)
 
+    def test_long_single_tech_case_scores_only_its_tech(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            (w / "cases.tsv").write_text("case\tkind\tpacks\tstratum\n"
+                                         "A.ont\twgs\tA\texpanded\nB\twgs\tB\texpanded\n")
+            (w / "A.ont" / "out" / "reads").mkdir(parents=True)
+            (w / "A.ont" / "out" / "reads" / "L0.native_ont.bam").write_text("")
+            (w / "B").mkdir()  # no reads kept: both wgs techs, as before
+            keys = [k for k, _ in score.long_rows(w, "longtr")]
+            self.assertEqual(keys, [("longtr", "ont", "wgs", "expanded"),
+                                    ("longtr", "hifi", "wgs", "expanded"), ("longtr", "ont", "wgs", "expanded")])
+
     def test_patched_locus_is_na(self):
         self.assertEqual(score.na("DBQD2_XYLT1", "hg38", "normal"), "na")
         self.assertEqual(score.na("DBQD2_XYLT1", "t2t", "normal"), "normal")
