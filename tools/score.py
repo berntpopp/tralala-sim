@@ -73,8 +73,22 @@ def scored(caller, r):
             **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
 
 
+def plain_rows(work, caller):
+    """A WORK without strata.tsv (twin.py): every sweep of jobs.txt, stratum = the row's bp bin; tech sr-<arm>."""
+    for line in (work / "jobs.txt").read_text().splitlines():
+        cfg = Path(line.split("\t")[0])
+        tsv = calls_file(work / "runs" / cfg.parent.name / cfg.stem, caller)
+        if not tsv.exists():
+            sys.exit(f"score: {tsv} missing (a WORK without strata.tsv cannot count its genotypes)")
+        for r in read_tsv(tsv):
+            yield (caller, f"sr-{cfg.parent.name}", "wgs", r["stratum"]), scored(caller, r)
+
+
 def short_rows(work, caller):
     """(cell key, scored row) per genotype of a diverse WORK; key = (caller, tech, assay, stratum)."""
+    if not (work / "strata.tsv").exists():
+        yield from plain_rows(work, caller)
+        return
     meta = {}
     for r in read_tsv(work / "strata.tsv"):
         stratum = "class" if r["stratum"].startswith("class:") else r["stratum"]
