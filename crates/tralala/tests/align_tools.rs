@@ -184,6 +184,54 @@ fn bwa_mem_places_paired_reads_on_the_reference() {
 }
 
 #[test]
+#[ignore = "needs bwa, samtools; run: make test-external"]
+fn bwa_mem_markdup_only_marks_duplicates() {
+    let dir = setup(
+        "bwamd",
+        "read_len = \"150\", fragment_mean = \"400\", fragment_sd = \"50\", error_rate = \"0.001\", qual = \"30\"",
+    );
+    let key = |r: &common::Rec| {
+        (
+            r.qname.clone(),
+            r.flag & !0x400,
+            r.mapq,
+            r.pos,
+            r.cigar.clone(),
+        )
+    };
+    let plain: BTreeSet<_> = check_bam(&run(&dir, "p", "bwa_mem", 1, 30), "ILLUMINA")
+        .iter()
+        .map(key)
+        .collect();
+    let out = run(&dir, "a", "bwa_mem_markdup", 1, 30);
+    let marked = check_bam(&out, "ILLUMINA");
+    assert_eq!(
+        marked.iter().map(key).collect::<BTreeSet<_>>(),
+        plain,
+        "same reads and placements as bwa_mem"
+    );
+    assert!(
+        marked
+            .iter()
+            .filter(|r| r.flag & 1 != 0)
+            .all(|r| r.tags.iter().any(|t| t.starts_with("ms:i:"))),
+        "fixmate -m ran (ms:i: is fixmate's, bwa writes MC itself)"
+    );
+    let dups = marked.iter().filter(|r| r.flag & 0x400 != 0).count();
+    eprintln!(
+        "bwa_mem_markdup: {dups} of {} records flagged 0x400",
+        marked.len()
+    );
+    assert!(dups > 0, "markdup flagged the seed-7 duplicates");
+    let b = run(&dir, "b", "bwa_mem_markdup", 4, 30);
+    assert_eq!(
+        bam_bytes(&out),
+        bam_bytes(&b),
+        "rerun with -t 4 elsewhere is byte-identical"
+    );
+}
+
+#[test]
 #[ignore = "needs minimap2, samtools; run: make test-external"]
 fn minimap2_shows_the_expanded_allele_as_an_insertion() {
     let dir = setup(

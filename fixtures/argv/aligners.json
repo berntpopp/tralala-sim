@@ -86,6 +86,133 @@
       ]
     }
   },
+  "bwa_mem_markdup": {
+    "paired": {
+      "args": [
+        "bwa",
+        "mem",
+        "-t",
+        "4",
+        "-K",
+        "100000000",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq",
+        "/o/reads/L0.x.R2.fastq"
+      ],
+      "index": [
+        [
+          "bwa",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "samtools",
+          "fixmate",
+          "--no-PG",
+          "-m",
+          "/w/L0.x/aligned.sam",
+          "/w/L0.x/fixmate.bam"
+        ],
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/w/L0.x/sorted.bam",
+          "/w/L0.x/fixmate.bam"
+        ],
+        [
+          "samtools",
+          "markdup",
+          "--no-PG",
+          "-S",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/markdup",
+          "/w/L0.x/sorted.bam",
+          "/o/reads/L0.x.bam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    },
+    "single": {
+      "args": [
+        "bwa",
+        "mem",
+        "-t",
+        "4",
+        "-K",
+        "100000000",
+        "-R",
+        "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA",
+        "-o",
+        "/w/L0.x/aligned.sam",
+        "/w/L0.x/region.fa",
+        "/o/reads/L0.x.R1.fastq"
+      ],
+      "index": [
+        [
+          "bwa",
+          "index",
+          "/w/L0.x/region.fa"
+        ]
+      ],
+      "post": [
+        [
+          "samtools",
+          "fixmate",
+          "--no-PG",
+          "-m",
+          "/w/L0.x/aligned.sam",
+          "/w/L0.x/fixmate.bam"
+        ],
+        [
+          "samtools",
+          "sort",
+          "--no-PG",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/sort",
+          "-o",
+          "/w/L0.x/sorted.bam",
+          "/w/L0.x/fixmate.bam"
+        ],
+        [
+          "samtools",
+          "markdup",
+          "--no-PG",
+          "-S",
+          "-@",
+          "4",
+          "-T",
+          "/w/L0.x/markdup",
+          "/w/L0.x/sorted.bam",
+          "/o/reads/L0.x.bam"
+        ],
+        [
+          "samtools",
+          "index",
+          "/o/reads/L0.x.bam"
+        ]
+      ]
+    }
+  },
   "fake_align": {
     "paired": {
       "args": [

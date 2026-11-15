@@ -1,0 +1,20 @@
+# bwa mem 0.7.18 as bwa_mem.toml, then duplicates MARKED as a real short-read pipeline does
+# (samtools fixmate -m | sort | markdup -S: flag 0x400 on duplicates and their supplementaries, no read removed). Use it for benchmark sets: ReSeq2 writes
+# exact-duplicate fragment families (a negative-binomial copy count per fragment site, ~8-10 % excess copies)
+# without flagging them, while real PCR-free WGS has ~2.6 % duplicates, all flagged (docs/adapters.md, ReSeq2).
+# Caveat (real data too): coordinate markdup also flags distinct pure-repeat pairs that align to one position.
+# bwa's output keeps mates adjacent, so fixmate reads the lifted {sam} directly. samtools runs with --no-PG,
+# so the BAM bytes depend on the reads and reference only.
+id           = "bwa_mem_markdup"
+executable   = "bwa"
+index_format = "bwa"
+determinism  = "exact"
+versions = [{ cmd = ["bwa"], line = "Version:" }, { cmd = ["samtools", "--version"] }]
+index    = [["bwa", "index", "{reference}"]]
+args = ["mem", "-t", "{threads}", "-K", "100000000", "-R", "{read_group}", "-o", "{sam}",
+        "{reference}", "{r1}", "{r2}"]
+post = [["samtools", "fixmate", "--no-PG", "-m", "{sam}", "{out_dir}/fixmate.bam"],
+        ["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{out_dir}/sorted.bam", "{out_dir}/fixmate.bam"],
+        ["samtools", "markdup", "--no-PG", "-S", "-@", "{threads}", "-T", "{out_dir}/markdup", "{out_dir}/sorted.bam", "{output}"],
+        ["samtools", "index", "{output}"]]
+timeout_s = 0

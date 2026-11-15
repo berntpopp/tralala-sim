@@ -66,6 +66,21 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI; origins via `nanosim`: aligned and perfect reads take `[pos, pos + middle)` from their name (`middle` is the reference span; parsed right to left, so the record name may hold `_`; clamped to the haplotype), unaligned reads have no origin; chimeric reads (`--chimeric`) are an error |
 
+**ReSeq2 realism, measured 2026-11-15** (HG002-NovaSeq-PCRfree profile, hg38 loci ± 2 kb; numbers are from the
+benchmark cluster, not CI):
+
+- *Unflagged PCR duplicates.* ReSeq2 draws a negative-binomial copy count per fragment site and writes the copies
+  in a row: 15–19 % of fragments are in an exact-geometry family (8–10 % excess copies), none flagged. Real PCR-free
+  WGS (CHM1/CHM13, ERR1341796) has 2.6 % duplicates, all flagged by markdup. Align with `bwa_mem_markdup` so callers
+  see flagged duplicates as in a real BAM. The frozen benchmark sets (`tools/bench.py --reads short-reseq`, prime3)
+  still align with `bwa_mem`; marked copies of them are built on the benchmark cluster, not in this repo. Coordinate markdup also flags distinct pure-repeat pairs that align to one
+  position (sink-parked in-repeat reads); that happens in real BAMs too.
+- *GC ramp near repeats.* ReSeq2's GC-bias model raises fragment-start density toward GC-rich repeat neighbourhoods
+  (1.25 × uniform at −200 bp at GC-rich loci vs 1.08 at −2 kb). Locus-crossing fragments run 3–6 % above the local
+  density's prediction (real CHM1/CHM13 at the same loci: −2 %), a small pull toward shorter calls at GC-rich
+  repeats. `--noBias` removes it but also every other GC effect and the duplicate families; a 10 kb flank does not
+  change it. Not corrected; `native_basic` is the arm without GC bias.
+
 The ReSeq profile is a statistical model trained by the ReSeq author on public sequencing data
 (ENA PRJEB33197). Its repository has no licence file, so tralala never commits it; CI downloads it
 at a pinned commit and checks its sha256.
@@ -98,8 +113,10 @@ align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }
 
 This writes `reads/L0.reseq2.bam` and `reads/L0.pbsim3_clr.bam`, each with a `.bai`, read group
 `ID:L{lib}.{adapter} SM:<name> PL:ILLUMINA|ONT|PACBIO`. Shipped aligners (`adapters/aligners/`):
-`bwa_mem`, `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`, `minimap2_amplicon` (long-read PCR products: keeps
-read ends aligned past a repeat insertion); `fake_align` is test-only. A new
+`bwa_mem`, `bwa_mem_markdup` (bwa_mem plus `samtools fixmate -m | sort | markdup`: duplicates flagged 0x400,
+no read removed, as a real short-read pipeline does), `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`,
+`minimap2_amplicon` (long-read PCR products: keeps read ends aligned past a repeat insertion); `fake_align` is
+test-only. A new
 aligner is a TOML file (config-schema.md §3a).
 
 - **Region mode (default).** All reads come from the locus ± `flank_bp`, so tralala aligns
