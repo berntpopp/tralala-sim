@@ -39,7 +39,7 @@ sex=female; case $name in *-XY-*) sex=male ;; esac
 for c in $CALLERS; do
   # shellcheck disable=SC2086 # BENCH_ARGS is a list of flags
   /usr/bin/time -v python3 -I "$ROOT/tools/bench.py" call "$d" --caller "$c" --reference "${!ref_var}" --sex "$sex" \
-    --threads 4 ${REAL:+--real "$REAL"} $BENCH_ARGS --tsv "$d/calls.$c${TAG:+.$TAG}${REAL:+.real}.tsv" \
+    --threads 4 ${REAL:+--real "$REAL"} ${TAG:+--tag "$TAG"} $BENCH_ARGS --tsv "$d/calls.$c${TAG:+.$TAG}${REAL:+.real}.tsv" \
     || echo "diverse: $c failed on $d ($build)" >&2
 done
 EOF
