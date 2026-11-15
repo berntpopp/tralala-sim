@@ -10,6 +10,7 @@ class Hg002TruthTest(unittest.TestCase):
         self.assertEqual(h.alleles([ins], 100, 130), [30, 57])
         far = "chr1\t90\t.\tC\tCAG\t.\tPASS\t.\tGT\t1|1"  # 10 bp before: outside the padding
         self.assertEqual(h.alleles([far], 100, 130), [30, 30])
+        self.assertEqual(h.alleles([far], 100, 130, pad=15), [32, 32])  # a wider window takes it
         self.assertEqual(h.alleles(["chrX\t110\t.\tCAG\tC\t.\tPASS\t.\tGT\t1"], 100, 130), [28])  # haploid
 
     def test_judge(self):
