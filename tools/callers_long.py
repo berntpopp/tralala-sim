@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
-EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq"], "tralala_pack": ["gq", "mc_exact"]}
+EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter"], "tralala_pack": ["gq", "mc_exact", "filter"]}
 
 
 def add_args(k):
@@ -51,6 +51,8 @@ def add_args(k):
     k.add_argument("--nanorepeat", default="nanoRepeat.py")
     k.add_argument("--tandem-genotypes", default="tandem-genotypes")
     k.add_argument("--strdust", default="STRdust")
+    k.add_argument("--keep-read-cap", action="store_true",
+                   help="tralala: keep the caller's default --max-long-reads even for --assay amplicon")
     k.add_argument("--packs", type=Path, help="tralala_pack: the pack dir the runs were simulated from (<id>/pack.json)")
     k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
                    "named tralala; install it under another name)")
@@ -64,10 +66,10 @@ def extra(caller, called, row):
     if caller == "vamos":
         return {"comp_acc": fmt.get("COMP_ACC", "NA")}
     if caller == "tralala_caller":
-        return {"gq": fmt.get("GQ", "NA")}
+        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA")}
     if caller == "tralala_pack":
         called_mc = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", ""))
-        return {"gq": fmt.get("GQ", "NA"),
+        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"),
                 "mc_exact": int(called_mc is not None and called_mc == mc_alleles(row["truth_mc"], row["truth_motifs"]))}
     return {}
 
@@ -292,14 +294,29 @@ def bam_of(a, bam, out, ls):
 
 def tralala_common(a):
     return ["--sex", "XY" if a.sex == "male" else "XX", "-t", a.threads,
-            *(["--max-long-reads", 0] if getattr(a, "assay", "wgs") == "amplicon" else [])]
+            *(["--max-long-reads", 0] if getattr(a, "assay", "wgs") == "amplicon"
+              and not getattr(a, "keep_read_cap", False) else [])]
 
 
 def tralala_caller(a, bam, d, out, ls):
     tsv = out / "calls.tsv"
     sh([a.tralala_caller, "call", "-r", bam_of(a, bam, out, ls), "-f", a.reference, "-c", d / "catalogs" / "trgt.bed",
         "--catalog-format", "trgt", *tralala_common(a), "-o", out / "calls.vcf", "--tsv", tsv], a)
-    return tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls}, lambda c: haploid(a, c))
+    return with_filter(tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls},
+                                    lambda c: haploid(a, c)), out / "calls.vcf")
+
+
+def with_filter(calls, vcf):
+    """Copy each record's FILTER (by ID, or INFO TRID) from the caller's VCF into its call."""
+    for ln in vcf.read_text().splitlines() if vcf.exists() else []:
+        if ln.startswith("#"):
+            continue
+        f = ln.split("\t")
+        trid = dict(kv.partition("=")[::2] for kv in f[7].split(";")).get("TRID")
+        for key in (f[2], trid):
+            if key in calls:
+                calls[key][3]["FILTER"] = f[6]
+    return calls
 
 
 def tralala_pack(a, bam, d, out, ls):
@@ -320,8 +337,8 @@ def tralala_pack(a, bam, d, out, ls):
     tsv = out / "calls.tsv"
     sh([a.tralala_caller, "call", "-r", bam_of(a, bam, out, ls), "-f", a.reference, "-p", pk, "-b", build,
         *tralala_common(a), "-o", out / "calls.vcf", "--tsv", tsv], a)
-    return tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls}, lambda c: haploid(a, c),
-                        repcn=True)
+    return with_filter(tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls},
+                                    lambda c: haploid(a, c), repcn=True), out / "calls.vcf")
 
 
 def tralala_rows(text, prim, hap, repcn=False):
