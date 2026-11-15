@@ -118,3 +118,23 @@ of a 5 kb expansion yields more is the #83 calibration question.
 - **Mosaic** (somatic spread, 8 cases): no caller gets more than 3/8 exact.
 - **vamos** reports per-unit composition. Mean composition accuracy is 0.93–0.96 at normal to expanded, 0.77/0.86
   (HiFi/ONT) at 5 kb, 0.63–0.66 on mosaic cases.
+
+## tralala caller (2026-11-15)
+
+The Rust genotyper `tralala` (berntpopp/tralala at ea1372e, 0.1.0; installed as `tralala-caller` because the
+simulator's binary has the same name) on the same cases, `--caller tralala_caller`: `catalogs/trgt.bed`,
+`--sex`, tech, assay and PCR mode left on auto. Exact / within max(1 unit, 2 %):
+
+| Set | normal | intermediate | expanded | very_long | class | extra | mosaic |
+|---|---|---|---|---|---|---|---|
+| WGS HiFi | 0.88 / 0.98 | 0.78 / 0.98 | 0.68 / 0.98 | 0.04 / 0.92 | 0.52 / 0.98 | 0.42 / 1.00 | 0.25 / 0.62 |
+| WGS ONT | 0.91 / 0.97 | 0.87 / 0.96 | 0.79 / 0.98 | 0.13 / 0.96 | 0.60 / 1.00 | 0.42 / 0.92 | 0.50 / 0.62 |
+| Cas9 HiFi | 0.95 / 1.00 | 0.84 / 1.00 | 0.53 / 1.00 | 0.00 / 1.00 | | | |
+| Amplicon HiFi | 0.79 / 0.93 | | 0.29 / 0.93 | 0.00 / 0.29 | | 0.33 / 0.33 | |
+
+On HiFi it matches LongTR and TREAT on exact calls (best on `expanded`, 0.68) and is within 2 % on 0.98 of
+normal to expanded cases, the best of the ten callers. On ONT it trails TREAT and LongTR on exact calls (expanded
+0.79 vs 0.96/0.94, 5 kb 0.13 vs 0.81/0.67) but is within 2 % as often. One ONT `expanded` outlier gives a mean
+signed error of +38 units. On amplicons it is the best on `normal` exact (0.79, LongTR 0.71) and within 2 % on
+13 of 14 `expanded` (the next best is TREAT, 10), and the only caller to size two of seven 5 kb products. Its
+2 no-calls per WGS stratum are XYLT1, the patched pack, as for the others.
