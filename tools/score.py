@@ -35,6 +35,13 @@ from bench import REPCN_CALLERS  # noqa: E402
 B, SEED = 1000, 20261115
 METRICS = ("exact", "within1", "within10pct")
 TECHS_LONG = {"wgs": ("hifi", "ont"), "amplicon": ("hifi",), "cas9": ("hifi",)}
+# Loci whose repeat these builds lack (the pack patches it in): no caller can align to it, so their genotypes go to
+# stratum "na", which no gate reads. ponytail: a fixed list; upgrade: a truth.vcf flag for patched loci, per run.
+NA_LOCI = {"DBQD2_XYLT1": ("hg19", "hg38")}
+
+
+def na(locus, build, stratum):
+    return "na" if build in NA_LOCI.get(locus, ()) else stratum
 
 
 def units(text):
@@ -82,7 +89,7 @@ def plain_rows(work, caller):
         if not tsv.exists():
             sys.exit(f"score: {tsv} missing (a WORK without strata.tsv cannot count its genotypes)")
         for r in read_tsv(tsv):
-            yield (caller, f"sr-{cfg.parent.name}", "wgs", r["stratum"]), scored(caller, r)
+            yield (caller, f"sr-{cfg.parent.name}", "wgs", na(r["locus"], "hg38", r["stratum"])), scored(caller, r)
 
 
 def short_rows(work, caller):
@@ -93,7 +100,8 @@ def short_rows(work, caller):
     meta = {}
     for r in read_tsv(work / "strata.tsv"):
         stratum = "class" if r["stratum"].startswith("class:") else r["stratum"]
-        meta[f"{r['sweep_dir']}/sweep-{int(r['index']):04d}"] = (r["sweep_dir"], f"sr-{r['arm']}", stratum)
+        meta[f"{r['sweep_dir']}/sweep-{int(r['index']):04d}"] = (r["sweep_dir"], f"sr-{r['arm']}",
+                                                               na(r["pack"], r["build"], stratum))
     calls, have = {}, set()
     for sweep in sorted({m[0] for m in meta.values()}):
         tsv = calls_file(sweep, caller)
@@ -115,7 +123,7 @@ def short_rows(work, caller):
 
 def long_rows(work, caller, kinds=None):
     for case in read_tsv(work / "cases.tsv"):
-        kind, stratum = case["kind"], case["stratum"]
+        kind, stratum = case["kind"], na(case["packs"], "hg38", case["stratum"])  # long sets are hg38
         if kinds and kind not in kinds:
             continue
         tsv = calls_file(work / case["case"], caller)
@@ -277,7 +285,7 @@ def gates(a):
         out.append(("2 no cell drops > 0.02 vs baseline", None, "N/A (no --baseline: this run is the baseline)"))
     arms = []
     for arm in (a.tralala, a.pack):
-        lr = [r for r in long if tr(r, arm) and r["plus1"] != "NA"]
+        lr = [r for r in long if tr(r, arm) and r["plus1"] != "NA" and r["stratum"] != "na"]
         n = sum(int(r["n"]) for r in lr) or 1
         p1 = sum(float(r["plus1"]) * int(r["n"]) for r in lr) / n
         m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
