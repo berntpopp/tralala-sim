@@ -5,6 +5,7 @@
     python3 -I tools/score.py long  WORK --callers C1,C2 [--set NAME] > long.tsv     # a tools/sweep_long.py WORK
     python3 -I tools/score.py gq    short.tsv.rows ...                                 # GQ calibration (from --rows)
     python3 -I tools/score.py diff  OLD.rows NEW.rows                                  # changed calls, arm vs arm
+    python3 -I tools/score.py hist|filters ROWS ...                                    # signed errors; FILTER values
     python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD.tsv ...] [--sealed]
 
 A caller spec is NAME or NAME:TAG; TAG reads calls.NAME.TAG.tsv (one arm of a caller, e.g. a build) and labels the
@@ -69,7 +70,7 @@ def calls_file(d, caller):
 def scored(caller, r):
     t = units(r["truth_repcn"] if base(caller) in REPCN_CALLERS else r["al_units"])
     return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"), "id": f"{r['run']}|{r['bam']}|{r['locus']}",
-            "truth": "/".join(map(str, t)), "call": r["eh_repcn"],
+            "truth": "/".join(map(str, t)), "call": r["eh_repcn"], "filter": r.get("filter", "NA"),
             **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
 
 
@@ -173,9 +174,9 @@ def table(a):
         c = cell(cells[key], rng)
         print("\t".join([a.set, *key, *(str(c[k]) for k in COLS[5:])]))
     if a.rows:
-        Path(a.rows).write_text("set\tcaller\ttech\tassay\tstratum\tid\ttruth\tcall\texact\tno_call\tgq\tdiffs\n" + "".join(
+        Path(a.rows).write_text("set\tcaller\ttech\tassay\tstratum\tid\ttruth\tcall\texact\tno_call\tgq\tdiffs\tfilter\n" + "".join(
             f"{a.set}\t" + "\t".join(k) + f"\t{r['id']}\t{r['truth']}\t{r['call']}\t{r['exact']}\t{r['no_call']}\t"
-            f"{r['gq']}\t" + ",".join(map(str, r["diffs"])) + "\n" for k, r in flat))
+            f"{r['gq']}\t" + ",".join(map(str, r["diffs"])) + f"\t{r.get('filter', 'NA')}\n" for k, r in flat))
 
 
 def diff(a):
@@ -193,6 +194,43 @@ def diff(a):
     for (tech, assay, stratum, gid), o, n in changed:
         print("\t".join([tech, assay, stratum, gid, o["truth"], o["call"], n["call"], o["exact"], n["exact"],
                          o["gq"], n["gq"]]))
+
+
+HIST = ("<=-3", "-2", "-1", "0", "+1", "+2", ">=+3")
+
+
+def hist(a):
+    """Signed allele errors per (set, caller, tech, assay) from rows files: a histogram over HIST, and the +1 and -1
+    shares with 95 % bootstrap CIs over genotypes (a genotype's alleles are resampled together)."""
+    per = {}
+    for f in a.rows:
+        for r in read_tsv(f):
+            if r["no_call"] != "1" and r["diffs"]:
+                per.setdefault((r["set"], r["caller"], r["tech"], r["assay"]), []).append(
+                    [int(x) for x in r["diffs"].split(",")])
+    rng = random.Random(SEED)
+    share = lambda gs, v: sum(x == v for g in gs for x in g) / max(1, sum(len(g) for g in gs))
+    print("set\tcaller\ttech\tassay\tgenotypes\talleles\t" + "\t".join(HIST) + "\tplus1\tplus1_ci\tminus1\tminus1_ci")
+    for k, gs in sorted(per.items()):
+        xs = [max(-3, min(3, x)) for g in gs for x in g]
+        res = [[gs[rng.randrange(len(gs))] for _ in gs] for _ in range(B)]
+        ci = {v: sorted(share(s, v) for s in res) for v in (1, -1)}
+        print("\t".join([*k, str(len(gs)), str(len(xs)), *(str(xs.count(v)) for v in range(-3, 4)),
+                         *(f"{share(gs, v):.3f}\t{ci[v][int(0.025 * B)]:.3f}-{ci[v][int(0.975 * B) - 1]:.3f}"
+                           for v in (1, -1))]))
+
+
+def filters(a):
+    """Called genotypes per FILTER value and the share of them that are wrong, per (set, caller, tech, assay)."""
+    per = {}
+    for f in a.rows:
+        for r in read_tsv(f):
+            if r["no_call"] != "1":
+                per.setdefault((r["set"], r["caller"], r["tech"], r["assay"], r.get("filter", "NA")), []).append(
+                    r["exact"] == "0")
+    print("set\tcaller\ttech\tassay\tfilter\tn\twrong\twrong_share")
+    for k, w in sorted(per.items()):
+        print("\t".join([*k, str(len(w)), str(sum(w)), f"{sum(w) / len(w):.3f}"]))
 
 
 GQ_BINS = [(0, 10), (10, 20), (20, 30), (30, 50), (50, 99), (99, 10**9)]
@@ -223,8 +261,8 @@ def gates(a):
     out = []
     g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
     v1 = {r["stratum"]: (float(r["exact"]), r["exact_ci"]) for r in g1}
-    out.append(("1 short reseq2 normal/intermediate exact >= 0.80", bool(v1) and all(v >= 0.80 for v, _ in v1.values()),
-                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "no rows"))
+    out.append(("1 short reseq2 normal/intermediate exact >= 0.80", all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
+                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "N/A (no short rows)"))
     if a.baseline:
         base = {(r["set"], r["caller"], r["tech"], r["assay"], r["stratum"]): r for f in a.baseline for r in read_tsv(f)}
         drops = []
@@ -244,7 +282,7 @@ def gates(a):
         p1 = sum(float(r["plus1"]) * int(r["n"]) for r in lr) / n
         m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
         arms.append((arm, bool(lr) and p1 < 2 * m1, f"{arm} +1 {p1:.3f} vs -1 {m1:.3f}" if lr else f"{arm} no rows"))
-    out.append(("3 long +1 share < 2 x -1 share (both arms)", all(ok for _, ok, _ in arms),
+    out.append(("3 long +1 share < 2 x -1 share (both arms)", all(ok for _, ok, _ in arms) if long else None,
                 "; ".join(d for *_, d in arms) + " (genotype-weighted)"))
     pk = [r for r in rows if tr(r, a.pack) and r["stratum"] in a.clean.split(",")]
     if pk:
@@ -274,6 +312,10 @@ def main():
     d.add_argument("old")
     d.add_argument("new")
     d.set_defaults(fn=diff)
+    for name, fn in (("hist", hist), ("filters", filters)):
+        h = sub.add_parser(name)
+        h.add_argument("rows", nargs="+")
+        h.set_defaults(fn=fn)
     g = sub.add_parser("gq")
     g.add_argument("rows", nargs="+")
     g.set_defaults(fn=gq)
