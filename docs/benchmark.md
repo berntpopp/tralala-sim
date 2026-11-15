@@ -672,7 +672,10 @@ Simulated HiFi loses one repeat unit in about 15 % of reads (real: 2 %). Raising
 `--min-rq` shrinks the tail only by also making the flanks far cleaner than real reads, so the consensus step is the
 suspect. The native HiFi model (`adapters/native_hifi.toml`: per-base indels 0.0006/0.0006, substitutions 0.0003,
 Revio read lengths, plus WGS stutter per_unit 0.002, expand_fraction 0.65) matches real reads: error shares
-0.002 / 0.019 / 0.043 / 0.857 / 0.043 / 0.028 / 0.009 (JSD 0.0007 against real, gate 0.02). Until then, long-read caller changes are also judged on
+0.002 / 0.019 / 0.043 / 0.857 / 0.043 / 0.028 / 0.009 (JSD 0.0007 against real, gate 0.02). Simulated ONT reads
+repeats 1-2 bp short too often (JSD 0.025, a fail); the native ONT model (`adapters/native_ont.toml`: substitutions
+0.003, indels 0.0010/0.0010, 28 kb median reads, WGS stutter per_unit 0.002, expand_fraction 0.6) gives
+0.004 / 0.026 / 0.065 / 0.795 / 0.069 / 0.032 / 0.009 (JSD 0.006; 2026-11-15, 12 grid arms). Until then, long-read caller changes are also judged on
 real HG002 with `tools/hg002_truth.py` (exact, within-1 and false hets per locus against the GIAB truth). Both the
 read span and the truth count variants within 5 bp of the interval: aligners and assemblies left-align an expansion
 onto the base before the repeat.

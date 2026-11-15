@@ -1,0 +1,12 @@
+# Native Oxford Nanopore (R10.4.1 sup): tralala's own reads, calibrated on HG002 ONT (PAW71238 sup, haplotagged CRAM)
+# with tools/realism.py against the GIAB HG002 TR v1.0.1 Tier1 truth (47 loci, one genotype per locus; 2026-11-15).
+# PBSIM3 ONT reads 1-2 bp short in the repeat too often (-2..-1 bp 9.3 % vs real 3.6 %) and 3-5 bp long too rarely
+# (0.5 % vs 3.8 %; JSD 0.025, gate 0.02). With a WGS library `stutter = { per_unit = 0.002, expand_fraction = 0.6 }`
+# this adapter's spanning-read length error matches real reads (JSD 0.006; spread around the mode JSD 0.009), read length
+# median 28.8 vs 28.0 kb (12 grid arms: per_unit 0-0.015, del 0.0008-0.0014).
+# ponytail: flank indel rate 0.0019/bp vs real 0.0023 and less dispersed per read (KS 0.41); indels uniform (no
+# homopolymer context); upgrade: per-read rate distribution and context-dependent indels if a caller is sensitive.
+id       = "native_ont"
+platform = "ont"
+kind     = "native"
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", qual = "20" }
