@@ -34,8 +34,10 @@ class Parse(unittest.TestCase):
         x = realism.parse_read(sam("r", 981, "4S30M6I40M2S"), 1000, 1030)
         self.assertEqual(x["span"], 36)
         self.assertEqual((x["sclip"], x["qlen"]), (6, 82))
-        # a deletion that covers the repeat start still anchors the length
-        self.assertEqual(realism.parse_read(sam("r", 981, "19M5D46M"), 1000, 1030)["span"], 26)
+        # a deletion that covers the repeat start still anchors the length (all 5 bp count: it touches the repeat)
+        self.assertEqual(realism.parse_read(sam("r", 981, "19M5D46M"), 1000, 1030)["span"], 25)
+        # an expansion left-aligned onto the anchor base just before the repeat still counts
+        self.assertEqual(realism.parse_read(sam("r", 981, "19M27I60M"), 1000, 1030)["span"], 57)
         # too little anchor on the right: not spanning
         self.assertIsNone(realism.parse_read(sam("r", 981, "55M"), 1000, 1030)["span"])
 
