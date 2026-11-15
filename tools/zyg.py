@@ -10,7 +10,8 @@ P (pathogenic, contraction_pathogenic), R (risk, reduced_penetrance, premutation
 ranges.bands, else (no bands at all) its class label; a benign class is normal at any length. need(rule) is 1 for monoallelic or a haploid locus, 2 for biallelic.
 affected: P alleles >= need(zygosity_rule); at_risk: P + R alleles >= need(risk_zygosity_rule, default
 zygosity_rule) with at least one R; carrier: biallelic rule, diploid, one P; else unaffected. A call of
-indeterminate (or no call) counts as abstained, not wrong. Prints per stratum: n, agree, abstain, wrong.
+indeterminate (or no call) counts as abstained, not wrong; no calls.vcf at all (caller crash) counts as failed.
+Prints per stratum: n, agree, abstain, wrong, failed.
 """
 import argparse
 import json
@@ -57,13 +58,14 @@ def expected(pack, units, classes):
 
 def vcf_records(path):
     out = {}
-    for ln in Path(path).read_text().splitlines() if Path(path).exists() else []:
+    for ln in Path(path).read_text().splitlines():
         if ln.startswith("#"):
             continue
         f = ln.split("\t")
         info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
-        fmt = dict(zip(f[8].split(":"), f[9].split(":")))
-        out[info.get("TRID", f[2])] = (info, fmt)
+        key = info.get("TRID") or (f[2] if f[2] != "." else None)  # flank SNP / flank_deletion records: ID "."
+        if key:
+            out[key] = (info, dict(zip(f[8].split(":"), f[9].split(":"))))
     return out
 
 
@@ -95,9 +97,14 @@ def main():
     for s in (a.work / "strata.tsv").read_text().splitlines()[1:]:
         sweep_dir, idx, stratum = s.split("\t")[:3]
         d = Path(sweep_dir) / f"sweep-{int(idx):04d}"
+        if not d.is_dir() and (Path(sweep_dir) / "truth.vcf").exists():  # a single-run dir (gate4.py) is its own sweep
+            d = Path(sweep_dir)
+        if not (d / "truth.vcf").exists():
+            sys.exit(f"zyg: {d / 'truth.vcf'} missing")
         truth = vcf_records(d / "truth.vcf")
+        found = sorted((d / "bench").glob(f"*.{a.tag}.tralala_pack/calls.vcf"))
         calls = {}
-        for c in sorted((d / "bench").glob(f"*.{a.tag}.tralala_pack/calls.vcf")):
+        for c in found:
             calls.update(vcf_records(c))
         for lid, (_, fmt) in sorted(truth.items()):
             if lid not in packs:
@@ -105,12 +112,13 @@ def main():
             units = [int(x) for x in fmt["REPCN"].split("/")]
             want = expected(packs[lid], units, classes_of(d / "truth.json", lid, len(units)))
             got = calls.get(lid, ({}, {}))[0].get("STR_ZYG", "no_call")
-            verdict = "agree" if got == want else "abstain" if got in ("indeterminate", "no_call") else "wrong"
+            verdict = ("failed" if not found else "agree" if got == want  # failed: no calls.vcf (caller crash)
+                       else "abstain" if got in ("indeterminate", "no_call") else "wrong")
             table[stratum][verdict] += 1
             rows.append([str(d), lid, stratum, fmt["REPCN"], want, got, verdict])
-    print("stratum\tn\tagree\tabstain\twrong")
+    print("stratum\tn\tagree\tabstain\twrong\tfailed")
     for st, c in sorted(table.items()):
-        print(f"{st}\t{sum(c.values())}\t{c['agree']}\t{c['abstain']}\t{c['wrong']}")
+        print(f"{st}\t{sum(c.values())}\t{c['agree']}\t{c['abstain']}\t{c['wrong']}\t{c['failed']}")
     if a.rows:
         a.rows.write_text("".join("\t".join(r) + "\n" for r in
                                   [["sweep", "locus", "stratum", "truth_repcn", "expected", "called", "verdict"]] + rows))

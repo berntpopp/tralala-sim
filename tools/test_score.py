@@ -122,7 +122,8 @@ class ScoreTest(unittest.TestCase):
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertNotIn("FAIL", buf.getvalue())
 
-    def gate2(self, new, stress=None, base="0.900\t0.880-0.920", sealed=False, bases=("tralala_caller:it0",)):
+    def gate2(self, new, stress=None, base="0.900\t0.880-0.920", sealed=False, bases=("tralala_caller:it0",),
+              tralala="tralala_caller"):
         """gate 2 line for baseline rows (exact/exact_ci = base, one per caller in bases) vs new rows (n, exact, ci
         [, within1, within1_ci])."""
         def tsv(path, rows, caller):
@@ -138,9 +139,39 @@ class ScoreTest(unittest.TestCase):
             buf = io.StringIO()
             with redirect_stdout(buf):
                 score.gates(SimpleNamespace(short=None, long=str(n), baseline=[str(b)], stress=[str(s)] if stress else
-                                            None, clean="normal", sealed=sealed, tralala="tralala_caller",
+                                            None, clean="normal", sealed=sealed, tralala=tralala,
                                             pack="tralala_pack"))
             return next(ln for ln in buf.getvalue().splitlines() if ln.startswith("gate 2"))
+
+    def test_gate2_comparing_nothing_fails(self):
+        # the rows' caller is tralala_caller, --tralala names another arm: no cell is compared, which must not PASS
+        out = self.gate2([("126", "0.500", "0.450-0.550")], tralala="tralala_caller:it1")
+        self.assertIn(": FAIL | no cell of tralala_caller:it1 matches the baseline", out)
+
+    def test_longer_only_caller_is_scored_on_the_longer_allele(self):
+        r = {"run": "r", "bam": "b", "locus": "L", "truth_repcn": "17/26", "al_units": "17/26", "eh_repcn": "26"}
+        self.assertEqual(score.scored("ehdn", r)["exact"], 1)
+        self.assertEqual(score.scored("gangstr", r)["exact"], 0)  # sizes both alleles: one estimate is wrong
+
+    def test_missing_panel_case_misses_every_locus(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            (w / "cases.tsv").write_text("case\tkind\tpacks\tstratum\ncas9.normal\tcas9\tA,B,C\tnormal\n")
+            (w / "cas9.normal").mkdir()
+            rows = [r for _, r in score.long_rows(w, "longtr")]
+            self.assertEqual([r["id"] for r in rows], ["cas9.normal|hifi|A", "cas9.normal|hifi|B", "cas9.normal|hifi|C"])
+            self.assertTrue(all(r["no_call"] for r in rows))
+
+    def test_call_rows_matching_no_stratum_are_an_error(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            sw = w / "runs" / "reseq2" / "hg38-A-XX-30x"
+            sw.mkdir(parents=True)
+            (w / "strata.tsv").write_text(f"sweep_dir\tindex\tstratum\tpack\tbuild\tarm\n{sw}\t0\tnormal\tA\thg38\treseq2\n")
+            (sw / "calls.gangstr.tsv").write_text(HEAD + "/elsewhere/runs/reseq2/hg38-A-XX-30x/sweep-0000\tb\tA\t10/20\t10/20\t10/20\tNA\n")
+            with self.assertRaises(SystemExit) as e:
+                list(score.short_rows(w, "gangstr"))
+            self.assertIn("match no strata.tsv sweep", str(e.exception))
 
     def test_gate2_counted_drop_fails(self):
         out = self.gate2([("126", "0.850", "0.800-0.890")])

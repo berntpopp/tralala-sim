@@ -335,8 +335,8 @@ def table(work, callers):
         label = "class" if f[2].startswith("class:") else f[2]
         for c in callers:
             tsv = Path(sweep) / f"calls.{c}.tsv"
-            if not tsv.is_file():
-                continue
+            if not tsv.is_file():  # a failed caller (bench-diverse logs it and goes on) must not leave the denominator
+                sys.exit(f"callers_short: {tsv} missing; rerun {c} on {sweep} or drop it from the table")
             lines = tsv.read_text().splitlines()
             hdr = lines[0].split("\t")
             for ln in lines[1:]:
@@ -354,7 +354,7 @@ def table(work, callers):
         errs, exp_n, det_exp, norm_n, det_norm = [], 0, 0, 0, 0
         for r, nmax in rs:
             # ExpansionHunter counts per segment like truth REPCN; the others count the interval in primary units
-            t = bench.counts(r["truth_repcn" if key[0] == "expansionhunter" else "al_units"])
+            t = bench.counts(r["truth_repcn" if key[0] in bench.REPCN_CALLERS else "al_units"])
             c = bench.counts(r["eh_repcn"])
             ci = bench.paired_ci({"REPCN": r["eh_repcn"], "REPCI": r["eh_repci"]}) if key[0] in CI | {"expansionhunter"} else None
             if key[0] in LONGER_ONLY and c:  # one size per locus: the expanded (longer) allele

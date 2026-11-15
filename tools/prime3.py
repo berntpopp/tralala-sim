@@ -78,7 +78,10 @@ def write(a):
             sys.exit("prime3: unexpected reseq2.toml layout (id line, or a post step already there)")
         (ad / f"reseq2_{arm}.toml").write_text(text.replace("\n[seed]", f"\npost = {post}\n\n[seed]", 1))
     jobs, rows = [], ["sweep_dir\tindex\tstratum\tpack\tbuild\tarm\tsex\tcoverage\tlengths\tnormal_max"]
-    for path in sorted(Path(a.packs).resolve().glob("*/pack.json")):
+    paths = diverse.pack_files(a.packs)  # colon-separated dirs, as diverse.py / gate4.py
+    if not paths:
+        sys.exit(f"prime3: no */pack.json under --packs {a.packs}")
+    for path in paths:
         p = json.loads(path.read_text())
         st = [s for s in diverse.strata(p) if s[0] in STRATA] if "hg38" in p["builds"] else []
         for arm in ARMS if st else ():

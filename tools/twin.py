@@ -203,7 +203,7 @@ def main():
     ap.add_argument("--reseq-profile", required=True)
     ap.add_argument("--coverage", type=float, default=40.0)
     ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--packs", default=str(Path(__file__).resolve().parent.parent / "packs"))
+    ap.add_argument("--packs", default=":".join(str(Path(__file__).resolve().parent.parent / d) for d in ("packs", "packs-region")))
     a = ap.parse_args()
     work = Path(a.work).resolve()
     adapters = work / "adapters-reseq2"
@@ -211,7 +211,10 @@ def main():
     rows = truth_rows(a.variants, a.negative)
     fa = Fasta(a.fasta)
     jobs, out = [], ["pack\tchrom\tstart0\tend\tstatus\ttruth\tlengths"]
-    for path in sorted(Path(a.packs).glob("*/pack.json")):
+    paths = diverse.pack_files(a.packs)  # colon-separated dirs, as diverse.py / gate4.py
+    if not paths:
+        sys.exit(f"twin: no */pack.json under --packs {a.packs}")
+    for path in paths:
         p = json.loads(path.read_text())
         if "hg38" not in p["builds"]:
             continue

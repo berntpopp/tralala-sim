@@ -38,5 +38,39 @@ class Expected(unittest.TestCase):
         self.assertEqual(zyg.expected(benign, [20, 60], ["default", "ok"]), "unaffected")
 
 
+class Files(unittest.TestCase):
+    def test_records_without_trid_are_skipped(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as t:
+            v = Path(t) / "truth.vcf"
+            v.write_text("##fileformat=VCFv4.2\n"
+                         "chr9\t69037231\t.\tA\tT\t.\tPASS\t.\tGT\t0|1\n"  # flank SNP / flank_deletion record
+                         "chr9\t69037286\tFRDA_FXN\tA\t<STR>\t.\tPASS\tTRID=FRDA_FXN\tGT:REPCN\t1|2:9/99\n")
+            self.assertEqual(list(zyg.vcf_records(v)), ["FRDA_FXN"])
+
+    def test_single_run_dir_and_failed_caller(self):
+        import io, json, sys, tempfile
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as t:
+            w, run, packs = Path(t) / "w", Path(t) / "w" / "runs" / "hd", Path(t) / "packs"
+            run.mkdir(parents=True)
+            (packs / "HD").mkdir(parents=True)
+            (packs / "HD" / "pack.json").write_text(json.dumps({"id": "HD", **HD}))
+            (w / "strata.tsv").write_text(f"sweep_dir\tindex\tstratum\n{run}\t0\tnormal\n")
+            (run / "truth.vcf").write_text("chr4\t1\tHD\tA\t<STR>\t.\tPASS\tTRID=HD\tGT:REPCN\t1|2:20/42\n")
+            (run / "truth.json").write_text(json.dumps([{"locus": "HD", "copy": c, "class": "default", "fraction": 1.0}
+                                                        for c in (1, 2)]))
+            argv, sys.argv = sys.argv, ["zyg", str(w), "--packs", str(packs), "--tag", "itX"]
+            buf = io.StringIO()
+            try:
+                with redirect_stdout(buf):
+                    zyg.main()  # gate4 layout: the run dir is its own sweep; no calls.vcf at all = failed
+            finally:
+                sys.argv = argv
+            self.assertIn("normal\t1\t0\t0\t0\t1", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
