@@ -250,6 +250,9 @@ pub enum Library {
         reads: u64,
         #[serde(default)]
         pcr: Option<PcrParams>,
+        /// Post-PCR size selection (`library::SizeSelect`); absent = none.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        size_select: Option<crate::library::SizeSelect>,
         adapters: Vec<String>,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
@@ -482,8 +485,16 @@ impl RunConfig {
                         "library {i}: coverage {coverage} must be finite and > 0"
                     ));
                 }
-                Library::Amplicon { pcr: Some(pcr), .. } => {
-                    p.extend(pcr.check().into_iter().map(|e| format!("library {i}: {e}")));
+                Library::Amplicon {
+                    pcr, size_select, ..
+                } => {
+                    let errs = pcr.iter().flat_map(PcrParams::check);
+                    let errs = errs.chain(
+                        size_select
+                            .iter()
+                            .flat_map(crate::library::SizeSelect::check),
+                    );
+                    p.extend(errs.map(|e| format!("library {i}: {e}")));
                 }
                 _ => {}
             }
@@ -552,6 +563,30 @@ mod tests {
             ("", "XX", format!("{wgs}-1.0\n"), "coverage -1"),
             ("", "XX", format!("{wgs}nan\n"), "coverage NaN"),
             ("", "XX", format!("{amp}1.5 }}\n"), "pcr: need e_max"),
+            (
+                "",
+                "XX",
+                format!("{amp}0.9 }}\nsize_select = {{ min_bp = 0, below = 0.1 }}\n"),
+                "size_select: min_bp must be > 0",
+            ),
+            (
+                "",
+                "XX",
+                format!("{amp}0.9 }}\nsize_select = {{ min_bp = 9, below = 1.5 }}\n"),
+                "size_select: below 1.5 must be in (0, 1]",
+            ),
+            (
+                "",
+                "XX",
+                format!("{amp}0.9 }}\nsize_select = {{ min_bp = 9, below = 0.0 }}\n"),
+                "size_select: below 0 must be in (0, 1]",
+            ),
+            (
+                "",
+                "XX",
+                format!("{amp}0.9 }}\nsize_select = {{ min_bp = 9, below = nan }}\n"),
+                "size_select: below NaN",
+            ),
             (
                 "",
                 "XX",
