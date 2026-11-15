@@ -538,6 +538,108 @@
         }
       ],
       "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
+    },
+    {
+      "path": "length_model.categories",
+      "action": "override",
+      "value": {
+        "normal": [
+          11,
+          26
+        ],
+        "uncertain_normal_mutable": [
+          27,
+          29
+        ],
+        "premutation": [
+          30,
+          54
+        ],
+        "uncertain_premutation_pathogenic": [
+          55,
+          74
+        ],
+        "pathogenic": [
+          75,
+          11000
+        ]
+      },
+      "reason": "restore the premutation band; base alleles carry TCTG/GCTG interruptions (normal 11-26)",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1466:0003",
+          "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable."
+        }
+      ]
+    },
+    {
+      "path": "motifs.segment_classes",
+      "action": "override",
+      "value": {
+        "uninterrupted": {
+          "segments": [
+            {
+              "id": "cctg",
+              "kind": "repeat",
+              "units": [
+                "CAGG"
+              ],
+              "length": {
+                "dist": "uniform",
+                "min": 11,
+                "max": 29
+              }
+            }
+          ],
+          "bands": [
+            {
+              "label": "normal",
+              "min": 11,
+              "max": 29
+            },
+            {
+              "label": "premutation",
+              "min": 30,
+              "max": 54
+            },
+            {
+              "label": "uncertain",
+              "min": 55,
+              "max": 74
+            },
+            {
+              "label": "pathogenic",
+              "min": 75,
+              "max": null
+            }
+          ]
+        }
+      },
+      "reason": "uninterrupted CCTG tract (pure CAGG in reference orientation): normal to 29; 30 starts the premutation band, the passage's stability boundary (<30 stable), so its <=30 normal and ~30 premutation do not overlap; floor 11 as for interrupted alleles (the passage gives none)",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1466:0003",
+          "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable."
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1466:0048",
+          "note": "CCTG sequence interruptions are routinely found on normal alleles but not pathogenic CCTG expansions"
+        }
+      ]
     }
   ],
   "conflicts": [

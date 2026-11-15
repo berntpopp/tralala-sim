@@ -748,6 +748,137 @@
      "retrieved": "2026-11-13"
     }
    ]
+  },
+  {
+   "path": "length_model.benign_max",
+   "action": "override",
+   "value": 44,
+   "reason": "CAT-interrupted alleles (the base chain) are normal to 44 CAG",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1184:0002",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal"
+    }
+   ]
+  },
+  {
+   "path": "length_model.categories",
+   "action": "override",
+   "value": {
+    "normal": [
+     6,
+     44
+    ],
+    "uncertain": [
+     45,
+     91
+    ]
+   },
+   "reason": "base (CAT-interrupted) alleles: normal <=44, then uncertain (46-70 with CAT reported only with long pure stretches); uninterrupted alleles classify by the pure classes' bands",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1184:0002",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal"
+    }
+   ]
+  },
+  {
+   "path": "motifs.allele_classes",
+   "action": "override",
+   "value": {
+    "pure_mutable_normal": {
+     "orientation": "reference",
+     "segments": [
+      {
+       "unit": "CTG",
+       "length": {
+        "dist": "uniform",
+        "min": 36,
+        "max": 38
+       }
+      }
+     ],
+     "bands": [
+      {
+       "label": "normal",
+       "min": 6,
+       "max": 35
+      },
+      {
+       "label": "intermediate",
+       "min": 36,
+       "max": 38
+      },
+      {
+       "label": "pathogenic",
+       "min": 39,
+       "max": null
+      }
+     ]
+    },
+    "pure": {
+     "orientation": "reference",
+     "significance": "pathogenic",
+     "segments": [
+      {
+       "unit": "CTG",
+       "length": {
+        "dist": "uniform",
+        "min": 39,
+        "max": 91
+       }
+      }
+     ],
+     "bands": [
+      {
+       "label": "normal",
+       "min": 6,
+       "max": 35
+      },
+      {
+       "label": "intermediate",
+       "min": 36,
+       "max": 38
+      },
+      {
+       "label": "pathogenic",
+       "min": 39,
+       "max": null
+      }
+     ]
+    }
+   },
+   "reason": "per-class bands for uninterrupted (pure) alleles",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1184:0002",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal"
+    },
+    {
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages",
+     "id": "NBK1184:0040",
+     "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions."
+    }
+   ]
   }
  ],
  "conflicts": [

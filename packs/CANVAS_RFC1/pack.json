@@ -177,6 +177,35 @@
    "weight": 0
   },
   {
+   "id": "AGGGC_exp",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "AGGGC"
+      ],
+      "start": {
+       "AGGGC": 1.0
+      },
+      "transitions": {
+       "AGGGC": {
+        "AGGGC": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 2000,
+      "min": 1000
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
    "id": "maori_complex",
    "label": "pathogenic",
    "segments": [
@@ -333,35 +362,20 @@
  "provenance": {
   "/allele_classes/0": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -397,35 +411,20 @@
   ],
   "/allele_classes/1": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -457,35 +456,20 @@
   ],
   "/allele_classes/2": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -529,35 +513,20 @@
   ],
   "/allele_classes/3": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -589,35 +558,20 @@
   ],
   "/allele_classes/4": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -665,35 +619,20 @@
   ],
   "/allele_classes/5": [
    {
-    "id": "NBK564656",
-    "note": "0004/0005",
-    "source": "GeneReviews"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -721,35 +660,57 @@
   ],
   "/allele_classes/6": [
    {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "orientation reference",
+    "source": "tralala build_pack"
+   },
+   {
     "id": "NBK564656",
-    "note": "0004/0005",
+    "note": "0004",
     "source": "GeneReviews"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_reference_orientation",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "note": "ref_AAAAG ((AAAAG)9-11) is the reference allele: the pack's base segments",
+    "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/6/weight": [
+   {
+    "note": "no class prior in the draft for EUR: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/7": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "id": "PMID:37450567",
-    "source": "PubMed"
+    "id": "NBK564656:0005",
+    "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:33103729",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32694621",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:32851396",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:30926972",
-    "source": "PubMed"
+    "id": "NBK564656:0043",
+    "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "orientation reference",
@@ -769,7 +730,7 @@
     "source": "tralala curation"
    }
   ],
-  "/allele_classes/6/weight": [
+  "/allele_classes/7/weight": [
    {
     "note": "no class prior in the draft for EUR: weight 0 (only when requested)",
     "source": "tralala build_pack"
@@ -1265,7 +1226,7 @@
   ],
   "/ranges/note": [
    {
-    "note": "draft ranges {'benign_max': 11, 'benign_min': 0, 'pathogenic_max': 4000, 'pathogenic_min': 250} count motif-specific units (AAAAG or ['AAAGG', 'AAAGGG', 'AAGAG', 'AAGGG', 'ACAGG']); a band list over the total of ['body', 'body2', 'body3'] cannot express them",
+    "note": "draft ranges {'benign_max': 11, 'benign_min': 0, 'pathogenic_max': 4000, 'pathogenic_min': 250} count motif-specific units (AAAAG or ['AAAGG', 'AAAGGG', 'AAGAG', 'AAGGG', 'ACAGG', 'AGGGC']); a band list over the total of ['body', 'body2', 'body3'] cannot express them",
     "source": "tralala build_pack"
    },
    {
@@ -1486,7 +1447,8 @@
   "AAAGGG": "AAAGGG",
   "AAGAG": "AAGAG",
   "AAGGG": "AAGGG",
-  "ACAGG": "ACAGG"
+  "ACAGG": "ACAGG",
+  "AGGGC": "AGGGC"
  },
  "version": "0.1.0"
 }

@@ -615,6 +615,73 @@
           "licence": "public domain (NCBI data, no use restrictions; cite ClinVar)"
         }
       ]
+    },
+    {
+      "path": "length_model.categories",
+      "action": "override",
+      "value": {
+        "normal": [
+          4,
+          18
+        ],
+        "questionable": [
+          19,
+          19
+        ],
+        "pathogenic": [
+          20,
+          33
+        ]
+      },
+      "reason": "20 CAG is full penetrance (not reduced penetrance); 19 is of questionable significance",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1140:0002",
+          "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats."
+        }
+      ]
+    },
+    {
+      "path": "length_model.pathogenic_min",
+      "action": "override",
+      "value": 20,
+      "reason": "full penetrance from 20 CAG",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1140:0002",
+          "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats."
+        }
+      ]
+    },
+    {
+      "path": "length_model.intermediate_max",
+      "action": "override",
+      "value": 19,
+      "reason": "only 19 CAG lies between normal and full penetrance",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1140:0002",
+          "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats."
+        }
+      ]
     }
   ],
   "conflicts": [

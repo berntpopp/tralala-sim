@@ -77,7 +77,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | SCA3_ATXN3 | ATXN3 | CTG | interrupted_str | AD | 60 | chr14:92071010-92071052 | 14/14/28 | [SCA3_ATXN3.md](SCA3_ATXN3.md) |
 | SCA4_ZFHX3 | ZFHX3 | CCG | interrupted_str | AD | 44 | chr16:72787694-72787757 | 21/21/22 | [SCA4_ZFHX3.md](SCA4_ZFHX3.md) |
 | SCA51_THAP11 | THAP11 | CAG | interrupted_str | AD | 45 | chr16:67842863-67842950 | 29/29/29 | [SCA51_THAP11.md](SCA51_THAP11.md) |
-| SCA6_CACNA1A | CACNA1A | CTG | pure_str | AD | 21 | chr19:13207858-13207897 | 13/13/13 | [SCA6_CACNA1A.md](SCA6_CACNA1A.md) |
+| SCA6_CACNA1A | CACNA1A | CTG | pure_str | AD | 20 | chr19:13207858-13207897 | 13/13/13 | [SCA6_CACNA1A.md](SCA6_CACNA1A.md) |
 | SCA7_ATXN7 | ATXN7 | CAG | pure_str | AD | 37 | chr3:63912685-63912715 | 10/10/10 | [SCA7_ATXN7.md](SCA7_ATXN7.md) |
 | SCA8_ATXN8OS | ATXN8OS | CTG | complex | AD | 71 | chr13:70139353-70139428 | 25/25/18 | [SCA8_ATXN8OS.md](SCA8_ATXN8OS.md) |
 | SCA_EP400 | EP400 | CAG | interrupted_str | AD | 71 | chr12:132062524-132062611 | 29/29/30 | [SCA_EP400.md](SCA_EP400.md) |

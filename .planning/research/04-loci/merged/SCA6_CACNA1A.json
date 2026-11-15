@@ -2366,65 +2366,94 @@
   "categories": {
    "provenance": [
     {
-     "file": ".planning/research/07-decisions/range-verified.md",
-     "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
      "source": "tralala curation"
     },
     {
-     "id": "PMID:9559993",
-     "note": "The CAG repeat was 21-33 in the disease-associated alleles (n=56), and 4-18 in normal alleles (n=1148). Expanded alleles were stable during transmission, and a significant inverse correlation for CAG repeat number with age at onset was noted.",
-     "source": "primary source (verified quote)",
-     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9559993&rettype=abstract&retmode=text"
-    },
-    {
-     "id": "PMID:9879686",
-     "note": "We concluded that the normal range of CAG repeats in the CACNL1A4 gene is 18 or less, and that the disease range is 20 or more.",
-     "source": "primary source (verified quote)",
-     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9879686&rettype=abstract&retmode=text"
-    },
-    {
-     "id": "PMID:20301319",
-     "note": "The diagnosis of SCA6 rests on the use of molecular genetic testing to detect an abnormal CAG trinucleotide repeat expansion in CACNA1A. Affected individuals have 20 to 33 CAG repeats.",
-     "source": "primary source (verified quote)",
-     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301319&rettype=abstract&retmode=text"
-    },
-    {
-     "id": "PMC13017427",
-     "note": "Notably, one patient with SCA6 was found to be homozygous for a 20-repeat expansion in CACNA1A, a finding consistent with previous reports of pathogenicity at this repeat size.",
-     "source": "primary source (verified quote)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13017427/fullTextXML"
-    },
-    {
-     "id": "PMC11849522",
-     "note": "Regression analysis of cases with \u226523 RUs showed that 96.20% of cases with \u226523 RUs, 90.67% of cases with 22 RUs, 91.15% of cases with 21 RUs, 61.54% of cases with 20 RUs, and 33.33% of cases with 19 RUs fell within the 95% prediction interval for AAO. However, no patients with \u226418 RUs were included.",
-     "source": "primary source (verified quote)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11849522/fullTextXML"
-    },
-    {
-     "id": "PMID:11673601",
-     "note": "The authors studied an Italian family in which one patient carried a fully expanded SCA6 allele with 26-CAG repeats, whereas the other affected family member was homozygous for an intermediate-size allele of 19-CAG repeats. Three family members, heterozygous for the intermediate allele, were clinica",
-     "source": "primary source (verified quote)",
-     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11673601&rettype=abstract&retmode=text"
-    },
-    {
-     "id": "PMC13534756",
-     "note": "Generally, the normal CAG repeat sequence in CACNA1A ranges from 4 to 18 repeats, with 19\u201320 repeats considered to be an intermediate range of uncertain significance (Hatano et al., 2025).",
-     "source": "primary source (verified quote)",
-     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13534756/fullTextXML"
+     "id": "NBK1140:0002",
+     "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats.",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     }
    ],
+   "reason": "20 CAG is full penetrance (not reduced penetrance); 19 is of questionable significance",
+   "replaces": {
+    "provenance": [
+     {
+      "file": ".planning/research/07-decisions/range-verified.md",
+      "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+      "source": "tralala curation"
+     },
+     {
+      "id": "PMID:9559993",
+      "note": "The CAG repeat was 21-33 in the disease-associated alleles (n=56), and 4-18 in normal alleles (n=1148). Expanded alleles were stable during transmission, and a significant inverse correlation for CAG repeat number with age at onset was noted.",
+      "source": "primary source (verified quote)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9559993&rettype=abstract&retmode=text"
+     },
+     {
+      "id": "PMID:9879686",
+      "note": "We concluded that the normal range of CAG repeats in the CACNL1A4 gene is 18 or less, and that the disease range is 20 or more.",
+      "source": "primary source (verified quote)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9879686&rettype=abstract&retmode=text"
+     },
+     {
+      "id": "PMID:20301319",
+      "note": "The diagnosis of SCA6 rests on the use of molecular genetic testing to detect an abnormal CAG trinucleotide repeat expansion in CACNA1A. Affected individuals have 20 to 33 CAG repeats.",
+      "source": "primary source (verified quote)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301319&rettype=abstract&retmode=text"
+     },
+     {
+      "id": "PMC13017427",
+      "note": "Notably, one patient with SCA6 was found to be homozygous for a 20-repeat expansion in CACNA1A, a finding consistent with previous reports of pathogenicity at this repeat size.",
+      "source": "primary source (verified quote)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13017427/fullTextXML"
+     },
+     {
+      "id": "PMC11849522",
+      "note": "Regression analysis of cases with \u226523 RUs showed that 96.20% of cases with \u226523 RUs, 90.67% of cases with 22 RUs, 91.15% of cases with 21 RUs, 61.54% of cases with 20 RUs, and 33.33% of cases with 19 RUs fell within the 95% prediction interval for AAO. However, no patients with \u226418 RUs were included.",
+      "source": "primary source (verified quote)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11849522/fullTextXML"
+     },
+     {
+      "id": "PMID:11673601",
+      "note": "The authors studied an Italian family in which one patient carried a fully expanded SCA6 allele with 26-CAG repeats, whereas the other affected family member was homozygous for an intermediate-size allele of 19-CAG repeats. Three family members, heterozygous for the intermediate allele, were clinica",
+      "source": "primary source (verified quote)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11673601&rettype=abstract&retmode=text"
+     },
+     {
+      "id": "PMC13534756",
+      "note": "Generally, the normal CAG repeat sequence in CACNA1A ranges from 4 to 18 repeats, with 19\u201320 repeats considered to be an intermediate range of uncertain significance (Hatano et al., 2025).",
+      "source": "primary source (verified quote)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13534756/fullTextXML"
+     }
+    ],
+    "value": {
+     "normal": [
+      4,
+      18
+     ],
+     "pathogenic": [
+      21,
+      33
+     ],
+     "reduced_penetrance": [
+      20,
+      20
+     ]
+    }
+   },
    "value": {
     "normal": [
      4,
      18
     ],
     "pathogenic": [
-     21,
+     20,
      33
     ],
-    "reduced_penetrance": [
-     20,
-     20
+    "questionable": [
+     19,
+     19
     ]
    }
   },
@@ -2442,32 +2471,48 @@
    "value": "pure CAG count"
   },
   "intermediate_max": {
-   "confirmed_by": [
+   "provenance": [
     {
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1140:0002",
+     "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats.",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "only 19 CAG lies between normal and full penetrance",
+   "replaces": {
+    "confirmed_by": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "intermediate_max",
+      "file": "data/STRchive-loci.json",
+      "source": "STRchive"
+     },
+     {
+      "id": "NBK1140:diagnosis",
+      "source": "GeneReviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "source": "STRipy (cross-check only)",
+      "url": "https://api.stripy.org/locus/CACNA1A"
+     }
+    ],
+    "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "intermediate_max",
      "file": "data/STRchive-loci.json",
-     "source": "STRchive"
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
     },
-    {
-     "id": "NBK1140:diagnosis",
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages"
-    },
-    {
-     "source": "STRipy (cross-check only)",
-     "url": "https://api.stripy.org/locus/CACNA1A"
-    }
-   ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "intermediate_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    "value": 20
    },
-   "value": 20
+   "value": 19
   },
   "intermediate_min": {
    "confirmed_by": [
@@ -2540,32 +2585,48 @@
    "value": 33
   },
   "pathogenic_min": {
-   "confirmed_by": [
+   "provenance": [
     {
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1140:0002",
+     "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats.",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "full penetrance from 20 CAG",
+   "replaces": {
+    "confirmed_by": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "pathogenic_min",
+      "file": "data/STRchive-loci.json",
+      "source": "STRchive"
+     },
+     {
+      "id": "NBK1140:diagnosis",
+      "source": "GeneReviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "source": "STRipy (cross-check only)",
+      "url": "https://api.stripy.org/locus/CACNA1A"
+     }
+    ],
+    "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "pathogenic_min",
      "file": "data/STRchive-loci.json",
-     "source": "STRchive"
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA6_CACNA1A"
     },
-    {
-     "id": "NBK1140:diagnosis",
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages"
-    },
-    {
-     "source": "STRipy (cross-check only)",
-     "url": "https://api.stripy.org/locus/CACNA1A"
-    }
-   ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA6_CACNA1A"
+    "value": 21
    },
-   "value": 21
+   "value": 20
   },
   "weights": {
    "provenance": [

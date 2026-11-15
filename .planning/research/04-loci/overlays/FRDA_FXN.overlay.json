@@ -486,6 +486,41 @@
         }
       ],
       "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
+    },
+    {
+      "path": "length_model.categories",
+      "action": "override",
+      "value": {
+        "normal": [
+          5,
+          33
+        ],
+        "intermediate": [
+          34,
+          43
+        ],
+        "borderline": [
+          44,
+          65
+        ],
+        "pathogenic": [
+          66,
+          1700
+        ]
+      },
+      "reason": "44-65 is the borderline part of the intermediate (mutable normal) range, not reduced penetrance",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK1281:0003",
+          "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats."
+        }
+      ]
     }
   ],
   "conflicts": [

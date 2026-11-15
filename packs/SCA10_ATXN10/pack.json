@@ -479,45 +479,14 @@
   ],
   "/ranges/bands/0": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "PMID:20931525",
-    "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9528567",
-    "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006).",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML"
-   },
-   {
-    "id": "PMID:39918768",
-    "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:20301354",
-    "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:17420323",
-    "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9460507",
-    "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML"
+    "id": "NBK1175:0001",
+    "note": "Normal alleles. 10-32 ATTCT repeats; standard nomenclature c.1430+54822_54826ATTCT(10_32)",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/1": [
@@ -528,88 +497,26 @@
   ],
   "/ranges/bands/2": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "PMID:20931525",
-    "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9528567",
-    "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006).",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML"
-   },
-   {
-    "id": "PMID:39918768",
-    "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:20301354",
-    "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:17420323",
-    "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9460507",
-    "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML"
+    "id": "NBK1175:0001",
+    "note": "Normal alleles. 10-32 ATTCT repeats; standard nomenclature c.1430+54822_54826ATTCT(10_32)",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/3": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "PMID:20931525",
-    "note": "the range of ATTCT pentanucleotide repeat number on SCA10 locus was 9-32. Of which, the 12 CTA/CTG repeats of SCA8, 9 ATTCT repeats of SCA10, 23 CAG repeats of SCA17 were the shortest normal repeat number",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20931525&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9528567",
-    "note": "In normal individuals, the repeat shows length polymorphism of 9\u201332 tandem ATTCT units, although some large normal alleles (\u226517 repeats) have TTTCT or TTTCT-ATTGT insertions in the 3\u2032 end of the repeat (Matsuura et al., 2006).",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528567/fullTextXML"
-   },
-   {
-    "id": "PMID:39918768",
-    "note": "Healthy individuals carry 9-32 ATTCT repeats, whereas SCA10 patients carry an expansion of 280 repeats and higher. Recently, intermediate alleles (over than 32 repeats) have been identified in healthy Peruvian Indigenous American individuals, with unclear significance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39918768&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:20301354",
-    "note": "Affected individuals have expanded alleles with up to 4,500 ATTCT pentanucleotide repeats; intermediate alleles (280 to 850 repeats) may show reduced penetrance.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20301354&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMID:17420323",
-    "note": "Molecular testing on this patient showed an expansion of approximately 850 ATTCT repeats at the SCA10 locus. Similar SCA10 expansions of approximately 850 repeats were identified in 6 of 8 asymptomatic paternal relatives examined.",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17420323&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC9460507",
-    "note": "While it is known that the pathogenic repeat length for the ATXN10 repeat expansion is >850 repeats, there are significant gaps in our current knowledge about the nature and clinical relevance of repeat composition and repeat interruptions.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9460507/fullTextXML"
+    "id": "NBK1175:0001",
+    "note": "Normal alleles. 10-32 ATTCT repeats; standard nomenclature c.1430+54822_54826ATTCT(10_32)",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 4500",
@@ -731,7 +638,7 @@
    {
     "label": "normal",
     "max": 32,
-    "min": 9
+    "min": 10
    },
    {
     "label": "uncertain",

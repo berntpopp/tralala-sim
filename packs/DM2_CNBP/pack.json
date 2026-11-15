@@ -1,4 +1,56 @@
 {
+ "allele_classes": [
+  {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 29,
+     "min": 11
+    },
+    {
+     "label": "premutation",
+     "max": 54,
+     "min": 30
+    },
+    {
+     "label": "uncertain",
+     "max": 74,
+     "min": 55
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 75
+    }
+   ],
+   "id": "uninterrupted",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "CAGG"
+      ],
+      "start": {
+       "CAGG": 1.0
+      },
+      "transitions": {
+       "CAGG": {
+        "CAGG": 1.0
+       }
+      }
+     },
+     "id": "cctg",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 29,
+      "min": 11
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "assays": {
   "amplicon": [
    {
@@ -74,6 +126,52 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1466:0048",
+    "note": "CCTG sequence interruptions are routinely found on normal alleles but not pathogenic CCTG expansions",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   }
+  ],
+  "/allele_classes/0/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1466:0048",
+    "note": "CCTG sequence interruptions are routinely found on normal alleles but not pathogenic CCTG expansions",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class uninterrupted bands from the draft; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
   "/assays/amplicon": [
    {
     "id": "PMID:22643181",
@@ -507,70 +605,70 @@
   ],
   "/ranges/bands/0": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1466",
-    "note": "11-26 CCTG repeats with any GCTC or TCTG interruptions",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1466/bookXML"
-   },
-   {
-    "id": "PMC3499739",
-    "note": "However, as repeats to 26 CCTG units are considered to be nonpathogenic, whereas disease-associated alleles contain 75 units and more, exact repeat sizing is not routinely performed.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML"
-   },
-   {
-    "id": "PMID:19020295",
-    "note": "We identified three classes of large non-DM2 repeat alleles: 1) up to (CCTG)(24) with two interruptions, 2) up to (CCTG)(32) with up to four interruptions, and 3) uninterrupted (CCTG)(22-33).",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19020295&rettype=abstract&retmode=text"
-   },
-   {
-    "id": "PMC6020772",
-    "note": "However, the clinical significance of the presumed premutation repeat range between 25 and 75 CCTGs is still unclear and subject of discussion.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6020772/fullTextXML"
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/1": [
    {
-    "note": "gap between reported ranges",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "category 'uncertain_normal_mutable' -> uncertain",
     "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/2": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1466",
-    "note": "11-26 CCTG repeats with any GCTC or TCTG interruptions",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/NBK1466/bookXML"
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   }
+  ],
+  "/ranges/bands/3": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "id": "PMC3499739",
-    "note": "However, as repeats to 26 CCTG units are considered to be nonpathogenic, whereas disease-associated alleles contain 75 units and more, exact repeat sizing is not routinely performed.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3499739/fullTextXML"
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
-    "id": "PMID:19020295",
-    "note": "We identified three classes of large non-DM2 repeat alleles: 1) up to (CCTG)(24) with two interruptions, 2) up to (CCTG)(32) with up to four interruptions, and 3) uninterrupted (CCTG)(22-33).",
-    "source": "primary source (verified quote)",
-    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19020295&rettype=abstract&retmode=text"
+    "note": "category 'uncertain_premutation_pathogenic' -> uncertain",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/bands/4": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "id": "PMC6020772",
-    "note": "However, the clinical significance of the presumed premutation repeat range between 25 and 75 CCTGs is still unclear and subject of discussion.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6020772/fullTextXML"
+    "id": "NBK1466:0003",
+    "note": "Normal: <=30 uninterrupted CCTG repeats; 11-26 CCTG repeats with any GCTC or TCTG interruptions. Unknown significance (normal vs mutable). 27-29 CCTG repeats. Mutable normal (premutation) alleles. ~30-54 CCTG repeats. Unknown significance (premutation vs pathogenic). ~55-74 CCTG repeats. Pathogenic. ~75-11,000 CCTG repeats. ... alleles <30 CCTG being stable.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 11000",
@@ -798,7 +896,7 @@
     "tool": "genereviews_search_passages"
    },
    {
-    "note": "reference orientation; the units of the reference parses",
+    "note": "reference orientation; the units of the reference parses and of the allele classes",
     "source": "tralala build_pack"
    }
   ]
@@ -812,8 +910,18 @@
    },
    {
     "label": "uncertain",
-    "max": 74,
+    "max": 29,
     "min": 27
+   },
+   {
+    "label": "premutation",
+    "max": 54,
+    "min": 30
+   },
+   {
+    "label": "uncertain",
+    "max": 74,
+    "min": 55
    },
    {
     "label": "pathogenic",

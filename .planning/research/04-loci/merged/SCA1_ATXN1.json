@@ -1574,32 +1574,48 @@
  },
  "length_model": {
   "benign_max": {
-   "confirmed_by": [
+   "provenance": [
     {
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+     "source": "tralala curation"
+    },
+    {
+     "id": "NBK1184:0002",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
+    }
+   ],
+   "reason": "CAT-interrupted alleles (the base chain) are normal to 44 CAG",
+   "replaces": {
+    "confirmed_by": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "benign_max",
+      "file": "data/STRchive-loci.json",
+      "source": "STRchive"
+     },
+     {
+      "id": "NBK1184:diagnosis",
+      "source": "GeneReviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "source": "STRipy (cross-check only)",
+      "url": "https://api.stripy.org/locus/ATXN1"
+     }
+    ],
+    "provenance": {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "benign_max",
      "file": "data/STRchive-loci.json",
-     "source": "STRchive"
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/SCA1_ATXN1"
     },
-    {
-     "id": "NBK1184:diagnosis",
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages"
-    },
-    {
-     "source": "STRipy (cross-check only)",
-     "url": "https://api.stripy.org/locus/ATXN1"
-    }
-   ],
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/SCA1_ATXN1"
+    "value": 35
    },
-   "value": 35
+   "value": 44
   },
   "benign_min": {
    "confirmed_by": [
@@ -1632,35 +1648,60 @@
   "categories": {
    "provenance": [
     {
-     "id": "NBK1184:diagnosis",
-     "source": "GeneReviews",
-     "tool": "genereviews_search_passages"
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+     "source": "tralala curation"
     },
     {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "details",
-     "file": "data/STRchive-loci.json",
-     "source": "STRchive"
+     "id": "NBK1184:0002",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+     "source": "GeneFoundry/genereviews",
+     "tool": "genereviews_search_passages"
     }
    ],
+   "reason": "base (CAT-interrupted) alleles: normal <=44, then uncertain (46-70 with CAT reported only with long pure stretches); uninterrupted alleles classify by the pure classes' bands",
+   "replaces": {
+    "provenance": [
+     {
+      "id": "NBK1184:diagnosis",
+      "source": "GeneReviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "details",
+      "file": "data/STRchive-loci.json",
+      "source": "STRchive"
+     }
+    ],
+    "value": {
+     "full_penetrance_pure": [
+      39,
+      91
+     ],
+     "intermediate_pure": [
+      36,
+      38
+     ],
+     "normal": [
+      6,
+      35
+     ],
+     "normal_if_cat_interrupted": [
+      36,
+      44
+     ],
+     "rule": "36-44 classify by CAT presence; >=46 with CAT reported pathogenic"
+    }
+   },
    "value": {
-    "full_penetrance_pure": [
-     39,
-     91
-    ],
-    "intermediate_pure": [
-     36,
-     38
-    ],
     "normal": [
      6,
-     35
-    ],
-    "normal_if_cat_interrupted": [
-     36,
      44
     ],
-    "rule": "36-44 classify by CAT presence; >=46 with CAT reported pathogenic"
+    "uncertain": [
+     45,
+     91
+    ]
    }
   },
   "count_convention": {
@@ -2042,35 +2083,102 @@
   "allele_classes": {
    "provenance": [
     {
+     "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+     "source": "tralala curation"
+    },
+    {
      "id": "NBK1184:0002",
-     "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
     },
     {
      "id": "NBK1184:0040",
-     "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+     "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions.",
      "source": "GeneFoundry/genereviews",
      "tool": "genereviews_search_passages"
-    },
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "pathogenic_max",
-     "file": "data/STRchive-loci.json",
-     "note": "pure class upper bound 91",
-     "source": "STRchive"
-    },
-    {
-     "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
-     "source": "tralala curation"
-    },
-    {
-     "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
-     "source": "tralala curation"
     }
    ],
+   "reason": "per-class bands for uninterrupted (pure) alleles",
+   "replaces": {
+    "provenance": [
+     {
+      "id": "NBK1184:0002",
+      "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+      "source": "GeneFoundry/genereviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "id": "NBK1184:0040",
+      "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+      "source": "GeneFoundry/genereviews",
+      "tool": "genereviews_search_passages"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "pathogenic_max",
+      "file": "data/STRchive-loci.json",
+      "note": "pure class upper bound 91",
+      "source": "STRchive"
+     },
+     {
+      "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
+      "source": "tralala curation"
+     },
+     {
+      "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
+      "source": "tralala curation"
+     }
+    ],
+    "value": {
+     "pure": {
+      "orientation": "reference",
+      "segments": [
+       {
+        "length": {
+         "dist": "uniform",
+         "max": 91,
+         "min": 39
+        },
+        "unit": "CTG"
+       }
+      ],
+      "significance": "pathogenic"
+     },
+     "pure_mutable_normal": {
+      "orientation": "reference",
+      "segments": [
+       {
+        "length": {
+         "dist": "uniform",
+         "max": 38,
+         "min": 36
+        },
+        "unit": "CTG"
+       }
+      ]
+     }
+    }
+   },
    "value": {
     "pure": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 35,
+       "min": 6
+      },
+      {
+       "label": "intermediate",
+       "max": 38,
+       "min": 36
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 39
+      }
+     ],
      "orientation": "reference",
      "segments": [
       {
@@ -2085,6 +2193,23 @@
      "significance": "pathogenic"
     },
     "pure_mutable_normal": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 35,
+       "min": 6
+      },
+      {
+       "label": "intermediate",
+       "max": 38,
+       "min": 36
+      },
+      {
+       "label": "pathogenic",
+       "max": null,
+       "min": 39
+      }
+     ],
      "orientation": "reference",
      "segments": [
       {

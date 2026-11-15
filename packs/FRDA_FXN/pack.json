@@ -544,54 +544,54 @@
   ],
   "/ranges/bands/0": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1281",
-    "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    "id": "NBK1281:0003",
+    "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/1": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1281",
-    "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    "id": "NBK1281:0003",
+    "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/2": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1281",
-    "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    "id": "NBK1281:0003",
+    "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "category 'borderline' -> intermediate",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/3": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
     "source": "tralala curation"
    },
    {
-    "id": "NBK1281",
-    "note": "Normal. 5-33 GAA repeats. More than 80%-85% of alleles contain fewer than 12 repeats (referred to as short normal) and approximately 15% have 12-33 repeats (long normal). Normal alleles with more than 27 GAA repeats are rare.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK1281/"
+    "id": "NBK1281:0003",
+    "note": "Intermediate (also considered mutable normal). 34-65 GAA repeats ... Borderline. 44-65 GAA repeats. The shortest repeat length associated with disease ... has not been clearly determined ... Pathogenic (full penetrance). 66 to approximately 1,300 GAA repeats.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 1700",
@@ -721,7 +721,7 @@
     "min": 34
    },
    {
-    "label": "reduced_penetrance",
+    "label": "intermediate",
     "max": 65,
     "min": 44
    },

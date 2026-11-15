@@ -1092,6 +1092,247 @@
         }
       ],
       "note": "forward_primer is the plus-strand (left) primer and reverse_primer is written minus-strand (right), the orientation library::find_amplicon expects; checked in silico on hg19, hg38 and T2T (one site each, product spans the body, inside flank_bp); pcr_bias comes from config"
+    },
+    {
+      "path": "motifs.allele_classes",
+      "action": "override",
+      "value": {
+        "ref_AAAAG": {
+          "segments": [
+            {
+              "unit": "AAAAG",
+              "length": {
+                "dist": "empirical",
+                "support": [
+                  9,
+                  11
+                ],
+                "mode": 11
+              }
+            }
+          ],
+          "significance": "benign",
+          "src": "GeneReviews NBK564656:0004"
+        },
+        "AAAAG_exp": {
+          "segments": [
+            {
+              "unit": "AAAAG",
+              "length": {
+                "dist": "uniform",
+                "min": 15,
+                "max": 200
+              }
+            }
+          ],
+          "significance": "benign",
+          "src": "GeneReviews; STRipy citing Cortese 2019"
+        },
+        "AAAGG_exp": {
+          "segments": [
+            {
+              "unit": "AAAGG",
+              "length": {
+                "dist": "lognormal",
+                "p05": 30,
+                "p95": 1000
+              }
+            }
+          ],
+          "significance": {
+            "by_length": [
+              {
+                "max": 500,
+                "label": "benign"
+              },
+              {
+                "min": 501,
+                "max": 599,
+                "label": "uncertain"
+              },
+              {
+                "min": 600,
+                "label": "pathogenic_reduced_penetrance"
+              }
+            ]
+          },
+          "src": "GeneReviews NBK564656:0004; STRchive details citing PMID:37450567"
+        },
+        "AAAGGG_exp": {
+          "segments": [
+            {
+              "unit": "AAAGGG",
+              "length": {
+                "dist": "lognormal",
+                "p05": 50,
+                "p95": 500,
+                "placeholder": true
+              }
+            }
+          ],
+          "significance": "benign",
+          "src": "GeneReviews; PMID:37450567"
+        },
+        "AAGAG_exp": {
+          "segments": [
+            {
+              "unit": "AAGAG",
+              "length": {
+                "dist": "lognormal",
+                "p05": 50,
+                "p95": 500,
+                "placeholder": true
+              }
+            }
+          ],
+          "significance": "benign",
+          "src": "GeneReviews; PMID:37450567"
+        },
+        "AAGGG_exp": {
+          "segments": [
+            {
+              "unit_chain": {
+                "states": [
+                  "AAGGG",
+                  "AAAGG"
+                ],
+                "start": "AAGGG",
+                "transitions": {
+                  "AAGGG": {
+                    "AAGGG": 0.995,
+                    "AAAGG": 0.005
+                  },
+                  "AAAGG": {
+                    "AAGGG": 0.9,
+                    "AAAGG": 0.1
+                  }
+                },
+                "placeholder": true
+              },
+              "length": {
+                "dist": "lognormal",
+                "p05": 250,
+                "p95": 2000,
+                "max": 4000
+              }
+            }
+          ],
+          "significance": {
+            "by_length": [
+              {
+                "max": 249,
+                "label": "pathogenic_reduced_penetrance"
+              },
+              {
+                "min": 250,
+                "label": "pathogenic"
+              }
+            ]
+          },
+          "alt_threshold": {
+            "source": "STRchive/STRipy",
+            "pathogenic_min": 400
+          },
+          "src": "GeneReviews; Cortese 2019 PMID:30926972"
+        },
+        "ACAGG_exp": {
+          "segments": [
+            {
+              "unit": "ACAGG",
+              "length": {
+                "dist": "normal",
+                "mean": 1000,
+                "sd": 150
+              }
+            }
+          ],
+          "significance": "pathogenic",
+          "population": "East Asia / Pacific",
+          "src": "PMID:33103729; PMID:32694621"
+        },
+        "AGGGC_exp": {
+          "segments": [
+            {
+              "unit": "AGGGC",
+              "length": {
+                "dist": "uniform",
+                "min": 1000,
+                "max": 2000
+              }
+            }
+          ],
+          "significance": "pathogenic",
+          "population": "Europe",
+          "src": "PMID:37450567 (Dominik 2023)",
+          "note": "ponytail: uniform 1000-2000 from '>1,000 repeats', no size distribution reported; upgrade: fit to sized AGGGC alleles when published"
+        },
+        "maori_complex": {
+          "segments": [
+            {
+              "unit": "AAAGG",
+              "length": {
+                "dist": "uniform",
+                "min": 10,
+                "max": 25
+              }
+            },
+            {
+              "unit": "AAGGG",
+              "length": {
+                "dist": "lognormal",
+                "p05": 250,
+                "p95": 2000
+              }
+            },
+            {
+              "unit": "AAAGG",
+              "length": {
+                "dist": "uniform",
+                "min": 4,
+                "max": 6
+              }
+            }
+          ],
+          "significance": "pathogenic",
+          "src": "PMID:32851396 via GeneReviews"
+        },
+        "AGAGG_compound": {
+          "example": "(AAAGG)470(AGAGG)470",
+          "significance": "VUS (1 individual)",
+          "src": "GeneReviews; PMID:37450567"
+        },
+        "AAGGC_compound": {
+          "examples": [
+            "(AAGGC)exp(AAGGG)exp >1000",
+            "(AGGGC)750(AAGGC)150"
+          ],
+          "significance": "VUS",
+          "src": "GeneReviews"
+        },
+        "CAGGG": {
+          "significance": "unclear (STRchive only)",
+          "src": "STRchive pathogenic_motif_reference_orientation"
+        }
+      },
+      "reason": "add the AGGGC_exp pathogenic class",
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK564656:0005",
+          "note": "AGGGC repeat expansion (>1,000 repeats) identified in Europeans (multiple families) [Dominik et al 2023]"
+        },
+        {
+          "source": "GeneFoundry/genereviews",
+          "tool": "genereviews_search_passages",
+          "id": "NBK564656:0043",
+          "note": "Common repeat motifs include non-pathogenic AAAAG & AAAGGG, pathogenic ACAGG & AGGGC"
+        }
+      ]
     }
   ],
   "conflicts": [
