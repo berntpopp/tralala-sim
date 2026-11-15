@@ -3819,6 +3819,40 @@
     ]
    },
    "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0004375"
+   },
+   "date": "2026-11-15",
+   "request_id": "091269cff60f",
+   "result": {
+    "mondo_id": "MONDO:0004375",
+    "mondo_version": "releases/2026-10-06",
+    "name": "end stage renal failure",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
+  },
+  {
+   "arguments": {
+    "fields": [
+     "xrefs.OMIM"
+    ],
+    "term": "MONDO:0005154"
+   },
+   "date": "2026-11-15",
+   "request_id": "6e81c0c84289",
+   "result": {
+    "mondo_id": "MONDO:0005154",
+    "mondo_version": "releases/2026-10-06",
+    "name": "liver disorder",
+    "omim_exact_match": []
+   },
+   "tool": "mondo_get_disease"
   }
  ],
  "mondo_version": "releases/2026-10-06",
