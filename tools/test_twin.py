@@ -41,6 +41,15 @@ class TwinTest(unittest.TestCase):
         two = {"chr4": [(1000, 1030, "AGC", 10, 10, 11, "HET", None), (1030, 1060, "GCA", 10, 9, 10, "HET", None)]}
         self.assertIsNone(twin.match(PACK, two)[0])
 
+    def test_t2t_length_conflict(self):
+        # SCA8 in small: hg38 interval 60 bp, T2T interval 54 bp; a row with T2T count 2 below its reference fits,
+        # one 3 below misplaces CHM13
+        t2t = dict(PACK, builds=dict(PACK["builds"], t2t={"start0": 0, "end": 54}))
+        self.assertIsNone(twin.t2t_length_conflict(t2t, [(1003, 1060, "CTG", 19, 17, 25, "HET", 17)]))
+        self.assertIn("54 bp", twin.t2t_length_conflict(t2t, [(1003, 1060, "CTG", 19, 16, 25, "HET", 16)]))
+        self.assertIsNone(twin.t2t_length_conflict(t2t, [(1003, 1060, "CTG", 19, 16, 25, "MULTI", None)]))
+        self.assertIsNone(twin.t2t_length_conflict(PACK, [(1003, 1060, "CTG", 19, 16, 25, "HET", 16)]))
+
     def test_segment_spans(self):
         self.assertEqual(twin.segment_spans(SEG, FakeFasta()), (SPANS, None))
         patched = dict(SEG, builds={"hg38": dict(SEG["builds"]["hg38"], patches=[{}])})
