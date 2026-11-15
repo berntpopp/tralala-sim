@@ -491,6 +491,16 @@
     "url": "https://strchive.org/loci/GDPAG_GLS"
    },
    {
+    "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMID:41501457",
+    "note": "Hujoel et al. 2026 (Nature): heterozygous highly expanded GLS 5'UTR CAG alleles (around 100-200 repeat units and above) associate with stage 5 CKD (OR 14.0) and liver disease (OR 3.0), 'a dominant (but low penetrance) ... disorder distinct from recessive glutaminase deficiency'. Not encoded as a band: the pack's zygosity is biallelic for GDPAG; a dominant risk disease entry needs per-disease zygosity (v0.3).",
+    "source": "GeneFoundry/pubtator",
+    "tool": "pubtator_search_literature"
+   },
+   {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
     "field": "pathogenic_max",
     "file": "data/STRchive-loci.json",
