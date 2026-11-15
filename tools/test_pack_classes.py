@@ -216,5 +216,20 @@ class FloorNormal(unittest.TestCase):
         self.assertEqual(pack["allele_classes"][1]["bands"][0]["min"], 1)  # not a normal band: untouched
         self.assertIn("reported minimum 15", str(pack["provenance"]["/ranges/bands/0"]))
 
+
+class RiskZygosity(unittest.TestCase):
+    def test_rule(self):
+        ranges = {"bands": [{"label": "normal", "min": 1, "max": 38}, {"label": "risk", "min": 100, "max": None}],
+                  "zygosity_rule": "biallelic"}
+        P = {}
+        self.assertIs(pc.risk_zygosity({"length_model": {}}, ranges, P), ranges)  # absent: unchanged
+        d = {"length_model": {"risk_zygosity_rule": f("monoallelic")}}
+        self.assertEqual(pc.risk_zygosity(d, ranges, P)["risk_zygosity_rule"], "monoallelic")
+        self.assertIn("/ranges/risk_zygosity_rule", P)
+        with self.assertRaisesRegex(pc.BuildError, "monoallelic or biallelic"):
+            pc.risk_zygosity({"length_model": {"risk_zygosity_rule": f("dominant")}}, ranges, {})
+        with self.assertRaisesRegex(pc.BuildError, "without a risk"):
+            pc.risk_zygosity(d, {"bands": ranges["bands"][:1]}, {})
+
 if __name__ == "__main__":
     unittest.main()

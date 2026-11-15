@@ -338,3 +338,17 @@ def floor_normal(pack):
             P[f"{path}/0"] = P.get(f"{path}/0", []) + [note("tralala build_pack", f"normal from {lo} (fewest countable "
                                                           f"units), not the reported minimum {bands[0]['min']}")]
             bands[0]["min"] = lo
+
+
+def risk_zygosity(d, ranges, P):
+    """ranges + risk_zygosity_rule from the optional length_model.risk_zygosity_rule: the zygosity of the
+    risk and reduced_penetrance bands when it differs from the disease's (GLS: AR deficiency, AD CKD risk)."""
+    if "risk_zygosity_rule" not in d["length_model"]:
+        return ranges
+    rz, p = value(d, "length_model.risk_zygosity_rule")
+    if rz not in ("monoallelic", "biallelic"):
+        raise BuildError(f"length_model.risk_zygosity_rule {rz!r}: monoallelic or biallelic")
+    if not any(b["label"] in ("risk", "reduced_penetrance") for b in ranges.get("bands", [])):
+        raise BuildError("length_model.risk_zygosity_rule without a risk or reduced_penetrance band")
+    P["/ranges/risk_zygosity_rule"] = p
+    return {**ranges, "risk_zygosity_rule": rz}

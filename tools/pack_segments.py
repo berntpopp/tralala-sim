@@ -17,7 +17,7 @@ units, else one).
 import re
 from functools import lru_cache
 
-from pack_classes import bounds, class_bands, class_length
+from pack_classes import bounds, class_bands, class_length, risk_zygosity
 from pack_draft import (CHAIN_NOTE, assays, attribution, clinvar, genome_cite, interval, note, overlay_prov,
                         population_chain, population_length, value)
 from pack_seq import BuildError, fit_chain
@@ -352,7 +352,7 @@ def build(oid, d, cls, genomes, builds, P, info, ident, diseases, moi, bands, no
         "count_convention": conv, "unit_orientation": "reference", "builds": blocks, "flank_bp": 1000,
         "units": {u: units[u] for u in sorted(used | cused)}, "segments": seg_out,
         **({"allele_classes": acs} if acs else {}),
-        "ranges": {"bands": bands, "counted_segments": counted, "zygosity_rule": zyg},
+        "ranges": risk_zygosity(d, {"bands": bands, "counted_segments": counted, "zygosity_rule": zyg}, P),
         **({"assays": am} if am else {}), "provenance": P,
     }
     return pack
