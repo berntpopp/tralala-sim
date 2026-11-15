@@ -7,7 +7,10 @@ use super::{
 use crate::rng::Stream;
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
-/// `error_rate`, constant quality. Exact origins, `Determinism::Exact`. No external tool.
+/// `error_rate`, insertions at `ins_rate` and deletions at `del_rate` per base, constant
+/// quality. Single-end read lengths are `read_len` or, with `read_len_sd`, normal around it.
+/// Exact origins (indels never move a read's template span), `Determinism::Exact`. No
+/// external tool. Every rate at 0 draws nothing, so older configs give the same bytes.
 #[derive(Debug, Clone, PartialEq)]
 pub struct NativeBasic {
     pub id: String,
@@ -17,6 +20,13 @@ pub struct NativeBasic {
     pub fragment_sd: u32,
     pub error_rate: f64,
     pub qual: u8,
+    /// Single-end read length sd (0: every read is `read_len`).
+    pub read_len_sd: u32,
+    pub ins_rate: f64,
+    pub del_rate: f64,
+    /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
+    /// needs on `HiFi` reads); empty for none.
+    pub tags: String,
 }
 
 fn param<T: std::str::FromStr>(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<T> {
@@ -24,6 +34,41 @@ fn param<T: std::str::FromStr>(def: &AdapterDef, key: &str, p: &mut Vec<String>)
     v.parse()
         .map_err(|_| p.push(format!("param {key} = {v:?} is not a valid number")))
         .ok()
+}
+
+/// `(error_rate, ins_rate, del_rate)`, each in [0, 1] and summing to at most 1 (0 if absent).
+fn rates(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64, f64) {
+    let mut rate = |key: &str| {
+        let r: f64 = param(def, key, p).unwrap_or(0.0);
+        if !(0.0..=1.0).contains(&r) {
+            p.push(format!("param {key} {r} not in [0, 1]"));
+        }
+        r
+    };
+    let out = (rate("error_rate"), rate("ins_rate"), rate("del_rate"));
+    if out.0 + out.1 + out.2 > 1.0 {
+        p.push("params error_rate + ins_rate + del_rate exceed 1".into());
+    }
+    out
+}
+
+/// The `tags` param: tab-separated SAM tags `XX:T:value` (empty if absent).
+fn tags(def: &AdapterDef, p: &mut Vec<String>) -> String {
+    let tags = def.params.get("tags").cloned().unwrap_or_default();
+    let ok = |t: &str| {
+        let b = t.as_bytes();
+        b.len() > 5
+            && b[2] == b':'
+            && b[4] == b':'
+            && b[..2].iter().all(u8::is_ascii_alphanumeric)
+            && b"AifZHB".contains(&b[3])
+    };
+    if !tags.is_empty() && tags.split('\t').any(|t| !ok(t)) {
+        p.push(format!(
+            "param tags {tags:?}: tab-separated SAM tags XX:T:value expected"
+        ));
+    }
+    tags
 }
 
 impl NativeBasic {
@@ -39,6 +84,10 @@ impl NativeBasic {
             "fragment_sd",
             "error_rate",
             "qual",
+            "read_len_sd",
+            "ins_rate",
+            "del_rate",
+            "tags",
         ];
         for k in def.params.keys().filter(|k| !known.contains(&k.as_str())) {
             p.push(format!("unknown native param {k:?}"));
@@ -52,9 +101,11 @@ impl NativeBasic {
             p.push("param fragment_mean must be positive".into());
         }
         let fragment_sd = param(def, "fragment_sd", &mut p).unwrap_or(0);
-        let error_rate: f64 = param(def, "error_rate", &mut p).unwrap_or(0.0);
-        if !(0.0..=1.0).contains(&error_rate) {
-            p.push(format!("param error_rate {error_rate} not in [0, 1]"));
+        let (error_rate, ins_rate, del_rate) = rates(def, &mut p);
+        let tags = tags(def, &mut p);
+        let read_len_sd: u32 = param(def, "read_len_sd", &mut p).unwrap_or(0);
+        if read_len_sd > 0 && fragment_mean.is_some() {
+            p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
@@ -73,6 +124,10 @@ impl NativeBasic {
             fragment_sd,
             error_rate,
             qual,
+            read_len_sd,
+            ins_rate,
+            del_rate,
+            tags,
         })
     }
 
@@ -106,27 +161,35 @@ impl NativeBasic {
         }
     }
 
-    /// Copy `bases`, substituting each with probability `error_rate` by one of the 3 others.
+    /// Copy `bases`: each is deleted with probability `del_rate`, else substituted with
+    /// probability `error_rate` by one of the 3 others, then followed by a random inserted base
+    /// with probability `ins_rate`. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
-        bases
-            .iter()
-            .map(|&b| {
-                if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
-                    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
-                    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
-                } else {
-                    b
-                }
-            })
-            .collect()
+        let mut out = Vec::with_capacity(bases.len());
+        for &b in bases {
+            if self.del_rate > 0.0 && rng.unit_f64() < self.del_rate {
+                continue;
+            }
+            if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
+                let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
+                out.push(others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]);
+            } else {
+                out.push(b);
+            }
+            if self.ins_rate > 0.0 && rng.unit_f64() < self.ins_rate {
+                out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
+            }
+        }
+        out
     }
 
     fn record(&self, n: u64, bases: &[u8], rng: &mut Stream) -> FastqRecord {
+        let seq = self.with_errors(bases, rng);
         FastqRecord {
             name: format!("nb{n}"),
-            seq: self.with_errors(bases, rng),
-            qual: vec![self.qual + 33; bases.len()],
-            tags: String::new(),
+            qual: vec![self.qual + 33; seq.len()],
+            seq,
+            tags: self.tags.clone(),
         }
     }
 
@@ -140,6 +203,12 @@ impl NativeBasic {
             Some(m) => {
                 let f = rng
                     .normal(f64::from(m), f64::from(self.fragment_sd))
+                    .round();
+                (f.max(1.0) as u64).min(len)
+            }
+            None if self.read_len_sd > 0 => {
+                let f = rng
+                    .normal(f64::from(self.read_len), f64::from(self.read_len_sd))
                     .round();
                 (f.max(1.0) as u64).min(len)
             }
@@ -184,7 +253,11 @@ impl ReadSimulator for NativeBasic {
             let start = rng.below(len - flen + 1);
             let end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
-            let rl = frag.len().min(self.read_len as usize);
+            let rl = if self.read_len_sd > 0 {
+                frag.len()
+            } else {
+                frag.len().min(self.read_len as usize)
+            };
             let plus = rng.below(2) == 0;
             let (head, tail) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
             let (a, b) = if plus {

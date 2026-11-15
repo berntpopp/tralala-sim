@@ -6,6 +6,10 @@ came from.
 
 - **`native_basic`:** built in. Uniform fragments, paired or single-end, substitution errors, fixed
   Phred qualities. Needs no external tool, so it drives the smoke test, CI and golden files.
+  Optional params (all default off, so older configs give the same reads): `ins_rate` / `del_rate`
+  (per-base indels), `read_len_sd` (single-end read lengths normal around `read_len`) and `tags`
+  (SAM tags on every read, e.g. `rq:f:0.999` for HiFi tools). With a WGS library's `stutter` they make
+  a calibratable native HiFi model (#65).
 - **Command adapters:** one TOML file per simulator under `adapters/` (ReSeq2, PBSIM3, ...).
   The file declares the argv template, the outputs to collect, how read origins are recovered and
   the tool's determinism class (`exact`, `sorted_exact`, `none`). Adding a simulator means adding a

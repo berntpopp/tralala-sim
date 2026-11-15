@@ -198,6 +198,10 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         fragment_sd: 20,
         error_rate,
         qual: 30,
+        read_len_sd: 0,
+        ins_rate: 0.0,
+        del_rate: 0.0,
+        tags: String::new(),
     }
 }
 
@@ -210,6 +214,8 @@ fn native_from_def_validates() {
         .unwrap()
     };
     let nb = NativeBasic::from_def(&def("read_len = \"100\"")).unwrap();
+    let hifi = NativeBasic::from_def(&def("read_len = \"100\", tags = \"rq:f:0.999\"")).unwrap();
+    assert_eq!(hifi.tags, "rq:f:0.999");
     assert_eq!((nb.fragment_mean, nb.fragment_sd, nb.qual), (None, 0, 30));
     for bad in [
         "read_len = \"0\"",
@@ -217,9 +223,53 @@ fn native_from_def_validates() {
         "read_len = \"9\", error_rate = \"2\"",
         "read_len = \"9\", qual = \"94\"",
         "read_len = \"9\", foo = \"1\"",
+        "read_len = \"9\", ins_rate = \"-0.1\"",
+        "read_len = \"9\", error_rate = \"0.6\", del_rate = \"0.6\"",
+        "read_len = \"9\", fragment_mean = \"300\", read_len_sd = \"5\"",
+        "read_len = \"9\", tags = \"rq=0.9\"",
     ] {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
+}
+
+#[test]
+fn native_indels_and_read_length_spread() {
+    let seq: Vec<u8> = (0..20_000u32)
+        .map(|i| b"ACGT"[(i * 7 % 13 % 4) as usize])
+        .collect();
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Reads(200),
+        seed: 7,
+        threads: 1,
+    };
+    let mut nb = native(None, 0.0);
+    nb.read_len = 2000;
+    nb.read_len_sd = 500;
+    nb.ins_rate = 0.01;
+    nb.del_rate = 0.01;
+    let a = nb.simulate(&job).unwrap();
+    assert_eq!(a, nb.simulate(&job).unwrap()); // deterministic
+    let spans: Vec<u64> = a
+        .origins
+        .iter()
+        .map(|o| o.unwrap().1 - o.unwrap().0)
+        .collect();
+    assert!(spans.iter().min() < spans.iter().max(), "lengths vary");
+    for (r, span) in a.r1.iter().zip(&spans) {
+        assert_eq!(r.seq.len(), r.qual.len());
+        let d = r.seq.len().abs_diff(us(*span));
+        assert!(
+            d * 20 < us(*span),
+            "indels change length by ~1 %: {d} of {span}"
+        );
+    }
+    assert!(a.r1.iter().zip(&spans).any(|(r, s)| r.seq.len() != us(*s)));
+    // rates of 0 draw nothing: the reads equal the substitution-only model's
+    let (plain, mut zero) = (native(None, 0.01), native(None, 0.01));
+    zero.ins_rate = 0.0;
+    assert_eq!(plain.simulate(&job).unwrap(), zero.simulate(&job).unwrap());
 }
 
 #[test]
