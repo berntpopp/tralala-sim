@@ -5,7 +5,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | File | Contents |
 |---|---|
 | `haplotypes.fa` | every assembled haplotype (flank + allele + flank, reference orientation) |
-| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
+| `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic`, `flank_deletion` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `hap_start`/`hap_end` = the template span (a pair's whole fragment), while `first_unit`/`last_unit`/`variants` come from the sequenced bases only (for a pair, the R1 and R2 ends of the fragment, not the gap between them) and `spans_repeat` = one read or one mate covers every unit from the first to the last plus a flanking base on each side, i.e. the `truth.vcf` locus interval for packs without outer `reference` segments; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, a cas9 off-target molecule or an adaptive-sampling reject, below), and BAM + `.bai` when a library aligns |
@@ -448,7 +448,8 @@ allele attribute in [0, 1], independent of length. It appears as `methylation` o
 `[[locus.haplotype]]` removes `length` (1-200) reference bases from that flank, `distance` (>= 1)
 bases away from the pack interval; the deletion must fit inside `flank_bp` (the left side keeps one
 more base, the VCF padding base). It models a flank indel that knocks out a caller's anchor next to
-the repeat. The haplotype's `truth.json` map splits that flank into two records whose
+the repeat. `side` is in reference orientation (left = lower coordinate), whatever the pack strand.
+The haplotype's `truth.json` row lists the `flank_deletion`, and its map splits that flank into two records whose
 `flank_ref_start0` jumps over the deleted bases, so reads still map back to the genome. `truth.vcf`
 gets the deletion as its own left-padded record (GT `0|1` when one copy carries it); the repeat
 record, REPCN included, is the same as without it. Out-of-range values stop the run.

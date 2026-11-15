@@ -90,6 +90,9 @@ fn left_deletion_cuts_the_flank_only() {
         .filter_map(|m| Some((span(m).0, span(m).1, m["flank_ref_start0"].as_u64()?)))
         .collect();
     assert_eq!(flank[..2], [(0, 245, 1700), (245, 275, 1970)]);
+    let fd = serde_json::json!({"side": "left", "distance": 30, "length": 25});
+    assert_eq!(rows[1]["flank_deletion"], fd);
+    assert!(rows[0].get("flank_deletion").is_none());
     // Gap-free map covering the whole haplotype, so reads still map back.
     for w in map.windows(2) {
         assert_eq!(span(&w[0]).1, span(&w[1]).0);
