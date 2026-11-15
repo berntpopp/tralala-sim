@@ -1603,6 +1603,18 @@
    "value": 11
   },
   "categories": {
+   "confirmed_by": [
+    {
+     "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMID:41501457",
+     "note": "Hujoel et al. 2026 (Nature): FECD risk from long TCF4 CTG18.1 alleles plateaus beyond around 75 repeat units; a risk ceiling, not a separate class, so the reduced_penetrance band (>=50) is unchanged. Blood-derived sizes are somatically mosaic (alleles >=25 units expand with age).",
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_search_literature"
+    }
+   ],
    "provenance": [
     {
      "file": ".planning/research/07-decisions/range-verified.md",
