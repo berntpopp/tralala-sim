@@ -43,6 +43,16 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(score.na("DBQD2_XYLT1", "t2t", "normal"), "normal")
         self.assertEqual(score.na("HD_HTT", "hg38", "normal"), "normal")
 
+    def test_single_run_dir_is_its_own_sweep(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            run = w / "runs" / "sr" / "hg38-A-XX-30x"
+            run.mkdir(parents=True)
+            (w / "strata.tsv").write_text(f"sweep_dir\tindex\tstratum\tpack\tbuild\tarm\n{run}\t0\tclean\tA\thg38\tsr\n")
+            (run / "calls.tralala_pack.tsv").write_text(HEAD + f"{run}\tb\tA\t10/20\t10/20\t10/20\tNA\n")
+            rows = dict(score.short_rows(w, "tralala_pack"))
+            self.assertEqual(rows[("tralala_pack", "sr-sr", "wgs", "clean")]["exact"], 1)
+
     def test_tagged_caller_spec(self):
         self.assertEqual(score.calls_file("/d", "tralala_pack:it0"), Path("/d/calls.tralala_pack.it0.tsv"))
         r = {"run": "r", "bam": "b", "locus": "L", "truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "17/26"}
