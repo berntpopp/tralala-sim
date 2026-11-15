@@ -33,6 +33,21 @@ class Compare(unittest.TestCase):
         self.assertEqual((rows["DM2"]["exact"], rows["DM2"]["abs_err"], rows["DM2"]["al_units"]), (0, 4, "22/22"))
         self.assertEqual(rows["DM2"]["exact_al_units"], 1)
 
+    def test_al_units_scoring_for_interval_callers(self):
+        # #87: a caller reporting the whole interval in primary units is scored on al_units, not truth REPCN
+        rows = {r["locus"]: r for r in bench.compare(parse(TRUTH), parse(EH), repcn=False)}
+        self.assertEqual((rows["DM2"]["exact"], rows["DM2"]["abs_err"], rows["DM2"]["within1"]), (1, 0, 1))
+
+    def test_cost_and_prov_columns(self):
+        import argparse
+        a = argparse.Namespace(caller="tralala_pack", tralala_caller="python3", tool_path=None)
+        self.assertEqual(len(bench.caller_sha(a)), 12)
+        c = bench.cost(0, 0)
+        self.assertEqual(set(c), {"wall_s", "cpu_s", "max_rss_mb"})
+        with tempfile.TemporaryDirectory() as d:
+            p = bench.prov(a, Path(d), "x")
+        self.assertEqual(set(p) | set(c), set(bench.PROV_COLS))
+
     def test_no_call(self):
         (row,) = [r for r in bench.compare(parse(TRUTH), {}) if r["locus"] == "SCA7"]
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), (".", 0, "NA"))

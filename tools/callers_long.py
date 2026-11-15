@@ -25,7 +25,11 @@ primary motif over the whole interval (compared with truth `al_units` by bench.c
   tunable: straglr 1.5.6 wants 50 aligned bp each side (tre.py single_neighbour_size); NanoRepeat maps its anchors
   to the reads with minimap2, which finds no anchor in a ~40 bp flank (a shorter --anchor_len lost C9, SCA17, SCA7).
 - tralala caller (the Rust genotyper, github berntpopp/tralala; short and long reads): catalogs/trgt.bed with
-  --catalog-format trgt, --sex XX|XY, --tech/--assay/--pcr auto; TSV column al_bp = allele bp, comma-separated.
+  --catalog-format trgt, --sex XX|XY, --tech/--assay/--pcr auto, --max-long-reads 0 for `--assay amplicon` (no read
+  cap on deep PCR products); TSV column al_bp = allele bp, comma-separated; `gq` kept.
+- tralala_pack: the same caller on the packs the run was simulated from (-p, --packs DIR/<id>/pack.json, -b the
+  truth build): its REPCN follows each pack's count_convention, so it is scored against truth REPCN (bench
+  REPCN_CALLERS); `mc_exact` compares MC per allele as {motif: units > 0} (the two motif orders differ).
 - STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
   --haploid chrX,chrY for --sex male; FORMAT FRB = full repeat length (bp) per allele.
 """
@@ -37,8 +41,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller")
-EXTRA_COLS = {"vamos": ["comp_acc"]}
+CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
+EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq"], "tralala_pack": ["gq", "mc_exact"]}
 
 
 def add_args(k):
@@ -47,6 +51,7 @@ def add_args(k):
     k.add_argument("--nanorepeat", default="nanoRepeat.py")
     k.add_argument("--tandem-genotypes", default="tandem-genotypes")
     k.add_argument("--strdust", default="STRdust")
+    k.add_argument("--packs", type=Path, help="tralala_pack: the pack dir the runs were simulated from (<id>/pack.json)")
     k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
                    "named tralala; install it under another name)")
     k.add_argument("--tool-path", default="", help="dirs prepended to PATH for these callers (LAST, otter, ...)")
@@ -55,9 +60,25 @@ def add_args(k):
 
 def extra(caller, called, row):
     """Extra TSV columns for one compared row."""
-    if caller != "vamos":
-        return {}
-    return {"comp_acc": called.get(row["locus"], (None, None, {}, {}))[3].get("COMP_ACC", "NA")}
+    fmt = called.get(row["locus"], (None, None, {}, {}))[3]
+    if caller == "vamos":
+        return {"comp_acc": fmt.get("COMP_ACC", "NA")}
+    if caller == "tralala_caller":
+        return {"gq": fmt.get("GQ", "NA")}
+    if caller == "tralala_pack":
+        called_mc = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", ""))
+        return {"gq": fmt.get("GQ", "NA"),
+                "mc_exact": int(called_mc is not None and called_mc == mc_alleles(row["truth_mc"], row["truth_motifs"]))}
+    return {}
+
+
+def mc_alleles(mc, motifs):
+    """MC ('29_0,52_6', motifs 'CTG,CAT') -> sorted alleles as sorted (motif, units > 0) tuples; None if absent."""
+    if mc in ("", ".") or not motifs:
+        return None
+    ms = motifs.split(",")
+    return sorted(tuple(sorted((m, int(n)) for m, n in zip(ms, al.split("_"), strict=True) if int(n)))
+                  for al in mc.split(","))
 
 
 def loci(d):
@@ -127,7 +148,8 @@ def run(a, bam, d, prefix):
     if not ls:
         return {}  # every locus skipped (patched build)
     return {"vamos": vamos, "treat": treat, "nanorepeat": nanorepeat, "tandem_genotypes": tandem_genotypes,
-            "strdust": strdust, "tralala_caller": tralala_caller}[a.caller](a, bam, Path(d), out, ls)
+            "strdust": strdust, "tralala_caller": tralala_caller, "tralala_pack": tralala_pack}[a.caller](
+        a, bam, Path(d), out, ls)
 
 
 def vcf_rows(text):
@@ -257,22 +279,54 @@ def strdust(a, bam, d, out, ls):
     return calls
 
 
+def bam_of(a, bam, out, ls):
+    """The caller reads BAM only: a CRAM becomes the catalogue loci +- 10 kb cut out of it."""
+    if not str(bam).endswith(".cram"):
+        return bam
+    sub = out / "reads.bam"
+    sh(["samtools", "view", "-b", "-T", a.reference, "-o", sub, bam,
+        *(f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls)], a)
+    sh(["samtools", "index", sub], a)
+    return sub
+
+
+def tralala_common(a):
+    return ["--sex", "XY" if a.sex == "male" else "XX", "-t", a.threads,
+            *(["--max-long-reads", 0] if getattr(a, "assay", "wgs") == "amplicon" else [])]
+
+
 def tralala_caller(a, bam, d, out, ls):
     tsv = out / "calls.tsv"
-    if str(bam).endswith(".cram"):  # it reads BAM only: cut the catalogue loci +- 10 kb out of the CRAM
-        sub = out / "reads.bam"
-        sh(["samtools", "view", "-b", "-T", a.reference, "-o", sub, bam,
-            *(f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls)], a)
-        sh(["samtools", "index", sub], a)
-        bam = sub
-    sh([a.tralala_caller, "call", "-r", bam, "-f", a.reference, "-c", d / "catalogs" / "trgt.bed",
-        "--catalog-format", "trgt", "--sex", "XY" if a.sex == "male" else "XX", "-t", a.threads,
-        "-o", out / "calls.vcf", "--tsv", tsv], a)
+    sh([a.tralala_caller, "call", "-r", bam_of(a, bam, out, ls), "-f", a.reference, "-c", d / "catalogs" / "trgt.bed",
+        "--catalog-format", "trgt", *tralala_common(a), "-o", out / "calls.vcf", "--tsv", tsv], a)
     return tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls}, lambda c: haploid(a, c))
 
 
-def tralala_rows(text, prim, hap):
-    """tralala caller TSV -> records: al_bp per allele / primary motif length; '.' (no call) -> no alleles."""
+def tralala_pack(a, bam, d, out, ls):
+    if not a.packs:
+        sys.exit("bench: --caller tralala_pack needs --packs DIR (the packs the runs were simulated from)")
+    build = next((ln.split("=", 1)[1].strip() for ln in (d / "truth.vcf").read_text().splitlines()
+                  if ln.startswith("##tralala_build=")), None)
+    if build is None:
+        sys.exit(f"bench: {d}/truth.vcf has no ##tralala_build header")
+    pk = out / "packs"
+    for i, *_ in ls:
+        src = (a.packs / i / "pack.json").resolve()
+        if not src.is_file():
+            sys.exit(f"bench: no pack {src} for locus {i}")
+        (pk / i).mkdir(parents=True, exist_ok=True)
+        (pk / i / "pack.json").unlink(missing_ok=True)
+        (pk / i / "pack.json").symlink_to(src)
+    tsv = out / "calls.tsv"
+    sh([a.tralala_caller, "call", "-r", bam_of(a, bam, out, ls), "-f", a.reference, "-p", pk, "-b", build,
+        *tralala_common(a), "-o", out / "calls.vcf", "--tsv", tsv], a)
+    return tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls}, lambda c: haploid(a, c),
+                        repcn=True)
+
+
+def tralala_rows(text, prim, hap, repcn=False):
+    """tralala caller TSV -> records: al_bp per allele / primary motif length, or with repcn its REPCN (pack
+    count_convention); '.' (no call) -> no alleles. GQ, MC and motifs are kept for extra()."""
     lines = text.splitlines()
     head = lines[0].split("\t") if lines else []
     calls = {}
@@ -280,8 +334,12 @@ def tralala_rows(text, prim, hap):
         r = dict(zip(head, ln.split("\t")))
         if r["locus"] in prim:
             c, s, p = prim[r["locus"]]
-            bp = [int(x) for x in r["al_bp"].split(",") if x not in (".", "")]
-            calls[r["locus"]] = rec(c, s, [x / len(p) for x in bp], hap(c))
+            if repcn:
+                units = [int(x) for x in re.split(r"[/,]", r["repcn"]) if x not in (".", "")]
+            else:
+                units = [int(x) / len(p) for x in r["al_bp"].split(",") if x not in (".", "")]
+            calls[r["locus"]] = rec(c, s, units, hap(c))
+            calls[r["locus"]][3].update(GQ=r.get("gq", "NA"), MC=r.get("mc", "."), MOTIFS=r.get("motifs", ""))
     return calls
 
 

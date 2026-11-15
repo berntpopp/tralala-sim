@@ -1,0 +1,60 @@
+import io
+import random
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+
+import score
+
+HEAD = "run\tbam\tlocus\ttruth_repcn\tal_units\teh_repcn\tgq\n"
+
+
+class ScoreTest(unittest.TestCase):
+    def test_genotype_metrics(self):
+        g = score.genotype([10, 40], [11, 40])
+        self.assertEqual((g["exact"], g["within1"], g["within10pct"], g["diffs"]), (0, 1, 1, [1, 0]))
+        self.assertEqual(score.genotype([10], None)["no_call"], 1)
+
+    def test_truth_follows_the_caller(self):
+        r = {"truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "24/33"}
+        self.assertEqual(score.scored("tralala_caller", r)["exact"], 1)  # interval units: al_units
+        self.assertEqual(score.scored("tralala_pack", r)["exact"], 0)    # pack REPCN: truth REPCN
+
+    def test_missing_call_file_is_a_no_call(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            sw = w / "runs" / "reseq2" / "hg38-A-XX-30x"
+            sw.mkdir(parents=True)
+            (w / "strata.tsv").write_text(f"sweep_dir\tindex\tstratum\tpack\tbuild\tarm\n{sw}\t0\tnormal\tA\thg38\treseq2\n"
+                                          f"{sw}\t1\tclass:x\tA\thg38\treseq2\n")
+            rows = list(score.short_rows(w, "gangstr"))
+            self.assertEqual([k for k, _ in rows], [("gangstr", "sr-reseq2", "wgs", "normal"),
+                                                    ("gangstr", "sr-reseq2", "wgs", "class")])
+            self.assertTrue(all(r["no_call"] for _, r in rows))
+            (sw / "calls.gangstr.tsv").write_text(HEAD + f"{sw}/sweep-0000\tb\tA\t10/20\t10/20\t10/20\tNA\n")
+            rows = dict(score.short_rows(w, "gangstr"))
+            self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "normal")]["exact"], 1)
+            self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "class")]["no_call"], 1)
+
+    def test_cell_and_gates(self):
+        rows = [score.genotype([10, 10], [10, 10])] * 9 + [score.genotype([10, 10], [11, 10])]
+        c = score.cell([{**r, "gq": "NA"} for r in rows], random.Random(1))
+        self.assertEqual((c["n"], c["exact"], c["plus1"], c["minus1"]), (10, "0.900", "0.050", "0.000"))
+        lo, hi = (float(x) for x in c["exact_ci"].split("-"))
+        self.assertTrue(lo <= 0.9 <= hi)
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "s.tsv"
+            line = "\t".join(["tuning", "tralala_caller", "sr-reseq2", "wgs", "normal", "10", "0.900", "0.8-1",
+                              "1", "1-1", "1", "1-1", "0", "+0.05", "0.05", "0", "NA", "NA", "NA"])
+            f.write_text("\t".join(score.COLS) + "\n" + line + "\n" + line.replace("normal", "intermediate") + "\n")
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True))
+            self.assertIn("gate 1 short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
+            self.assertIn("N/A", buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

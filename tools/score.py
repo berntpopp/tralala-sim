@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Benchmark scoreboard: per caller x tech x assay x stratum metrics with bootstrap CIs, GQ calibration, cost, gates.
+
+    python3 -I tools/score.py short WORK --callers C1,C2 [--set NAME] > short.tsv    # a tools/diverse.py WORK
+    python3 -I tools/score.py long  WORK --callers C1,C2 [--set NAME] > long.tsv     # a tools/sweep_long.py WORK
+    python3 -I tools/score.py gq    short.tsv.rows ...                                 # GQ calibration (from --rows)
+    python3 -I tools/score.py gates --short short.tsv --long long.tsv [--baseline OLD.tsv ...] [--sealed]
+
+Every metric is recomputed from the call TSVs' raw columns (bench.py call), so TSVs written by older harness
+versions score the same way: truth = truth REPCN for bench.REPCN_CALLERS, else al_units (#87). A genotype whose
+call file is missing (a timeout or a failed caller) is a no-call, never dropped. Per cell: n genotypes, exact,
+within1 (every allele within 1 unit), within10pct (within max(1, 10 %)), each with a 95 % percentile bootstrap CI
+over genotypes (1,000 resamples, fixed seed); no-call rate; mean signed error per called allele (bias); the shares
+of alleles off by exactly +1 and -1 unit; median wall_s / cpu_s / max_rss_mb where recorded. `--rows FILE` also
+writes the per-genotype rows (cell keys, exact, gq) for `gq` and for diffing arms.
+Gates (v0.2.0 design 1): 1 short reseq2 normal and intermediate exact >= 0.80 (tralala_caller); 2 no cell drops more
+than 0.02 exact or within1 against --baseline; 3 long +1-unit share < 2 x -1-unit share; 4 tralala_pack exact
+== 1 on every clean genotype (--clean: a stratum list; default normal). --sealed prints one line per gate only
+(held-out sets: no per-stratum detail).
+"""
+import argparse
+import random
+import statistics
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from bench import REPCN_CALLERS  # noqa: E402
+
+B, SEED = 1000, 20261115
+METRICS = ("exact", "within1", "within10pct")
+TECHS_LONG = {"wgs": ("hifi", "ont"), "amplicon": ("hifi",), "cas9": ("hifi",)}
+
+
+def units(text):
+    if text in ("", ".", "NA", None):
+        return None
+    return sorted(int(round(float(x))) for x in text.replace(",", "/").split("/"))
+
+
+def genotype(truth, call):
+    """Metrics of one sorted truth/call pair (call None: no call)."""
+    ok = call is not None and len(call) == len(truth)
+    d = [c - t for c, t in zip(call, truth)] if ok else []
+    return {"exact": int(ok and not any(d)), "within1": int(ok and all(abs(x) <= 1 for x in d)),
+            "within10pct": int(ok and all(abs(x) <= max(1, 0.1 * t) for x, t in zip(d, truth))),
+            "no_call": int(call is None), "diffs": d}
+
+
+def read_tsv(path):
+    lines = Path(path).read_text().splitlines()
+    head = lines[0].split("\t") if lines else []
+    return [dict(zip(head, ln.split("\t"))) for ln in lines[1:]]
+
+
+def scored(caller, r):
+    t = units(r["truth_repcn"] if caller in REPCN_CALLERS else r["al_units"])
+    return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"),
+            **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
+
+
+def short_rows(work, caller):
+    """(cell key, scored row) per genotype of a diverse WORK; key = (caller, tech, assay, stratum)."""
+    meta = {}
+    for r in read_tsv(work / "strata.tsv"):
+        stratum = "class" if r["stratum"].startswith("class:") else r["stratum"]
+        meta[f"{r['sweep_dir']}/sweep-{int(r['index']):04d}"] = (r["sweep_dir"], f"sr-{r['arm']}", stratum)
+    calls, have = {}, set()
+    for sweep in sorted({m[0] for m in meta.values()}):
+        tsv = Path(sweep) / f"calls.{caller}.tsv"
+        if tsv.exists():
+            have.add(sweep)
+            for r in read_tsv(tsv):
+                calls.setdefault(r["run"], []).append(r)
+    for run, (sweep, tech, stratum) in sorted(meta.items()):
+        rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
+        if rs == [None] or sweep not in have:
+            yield (caller, tech, "wgs", stratum), {**genotype([0], None), "gq": "NA"}
+            continue
+        g = [scored(caller, r) for r in rs]
+        yield (caller, tech, "wgs", stratum), {**g[0], **{m: min(x[m] for x in g) for m in METRICS},
+                                               "no_call": max(x["no_call"] for x in g),
+                                               "diffs": [d for x in g for d in x["diffs"]]}
+
+
+def long_rows(work, caller):
+    for case in read_tsv(work / "cases.tsv"):
+        kind, stratum = case["kind"], case["stratum"]
+        tsv = work / case["case"] / f"calls.{caller}.tsv"
+        rows = read_tsv(tsv) if tsv.exists() else []
+        techs = ("hifi",) if caller == "trgt" else TECHS_LONG[kind]
+        for tech in techs:
+            mine = [r for r in rows if tech in r["bam"]]
+            key = (caller, tech, kind, stratum)
+            if not mine:
+                yield key, {**genotype([0], None), "gq": "NA"}
+            for r in mine:
+                yield key, scored(caller, r)
+
+
+def boot(xs, rng):
+    """95 % percentile bootstrap CI of the mean of 0/1 values xs."""
+    n = len(xs)
+    means = sorted(sum(xs[rng.randrange(n)] for _ in range(n)) / n for _ in range(B))
+    return means[int(0.025 * B)], means[int(0.975 * B) - 1]
+
+
+def cell(rows, rng):
+    n = len(rows)
+    out = {"n": n}
+    for m in METRICS:
+        xs = [r[m] for r in rows]
+        lo, hi = boot(xs, rng)
+        out[m], out[f"{m}_ci"] = f"{sum(xs) / n:.3f}", f"{lo:.3f}-{hi:.3f}"
+    d = [x for r in rows for x in r["diffs"]]
+    out["no_call"] = f"{sum(r['no_call'] for r in rows) / n:.3f}"
+    out["signed_err"] = f"{sum(d) / len(d):+.2f}" if d else "NA"
+    out["plus1"] = f"{sum(x == 1 for x in d) / len(d):.3f}" if d else "NA"
+    out["minus1"] = f"{sum(x == -1 for x in d) / len(d):.3f}" if d else "NA"
+    for k in ("wall_s", "cpu_s", "max_rss_mb"):
+        v = [float(r[k]) for r in rows if r.get(k, "NA") not in ("NA", "")]
+        out[k] = f"{statistics.median(v):.1f}" if v else "NA"
+    return out
+
+
+COLS = ["set", "caller", "tech", "assay", "stratum", "n", "exact", "exact_ci", "within1", "within1_ci",
+        "within10pct", "within10pct_ci", "no_call", "signed_err", "plus1", "minus1", "wall_s", "cpu_s", "max_rss_mb"]
+
+
+def table(a):
+    work = a.work.resolve()
+    gen = short_rows if a.kind == "short" else long_rows
+    cells, flat = {}, []
+    for caller in a.callers.split(","):
+        for key, r in gen(work, caller):
+            cells.setdefault(key, []).append(r)
+            flat.append((key, r))
+    rng = random.Random(SEED)
+    print("\t".join(COLS))
+    for key in sorted(cells):
+        c = cell(cells[key], rng)
+        print("\t".join([a.set, *key, *(str(c[k]) for k in COLS[5:])]))
+    if a.rows:
+        Path(a.rows).write_text("set\tcaller\ttech\tassay\tstratum\texact\tno_call\tgq\tdiffs\n" + "".join(
+            f"{a.set}\t" + "\t".join(k) + f"\t{r['exact']}\t{r['no_call']}\t{r['gq']}\t"
+            + ",".join(map(str, r["diffs"])) + "\n" for k, r in flat))
+
+
+GQ_BINS = [(0, 10), (10, 20), (20, 30), (30, 50), (50, 99), (99, 10**9)]
+
+
+def gq(a):
+    """Error rate (1 - exact) per GQ bin over called genotypes, beside the rate the GQ claims (10^(-GQ/10))."""
+    per = {}
+    for f in a.rows:
+        for r in read_tsv(f):
+            if r["no_call"] == "1" or r["gq"] in ("NA", ".", ""):
+                continue
+            g = float(r["gq"])
+            b = next(b for b in GQ_BINS if b[0] <= g < b[1])
+            per.setdefault((r["set"], r["caller"], r["tech"], b), []).append((int(r["exact"]), g))
+    print("set\tcaller\ttech\tgq_bin\tn\terror_rate\tclaimed_error")
+    for (s, c, t, b), xs in sorted(per.items()):
+        err = 1 - sum(e for e, _ in xs) / len(xs)
+        claimed = statistics.mean(10 ** (-g / 10) for _, g in xs)
+        print(f"{s}\t{c}\t{t}\t{b[0]}-{b[1] if b[1] < 10**9 else 'max'}\t{len(xs)}\t{err:.3f}\t{claimed:.4f}")
+
+
+def gates(a):
+    short = read_tsv(a.short) if a.short else []
+    long = read_tsv(a.long) if a.long else []
+    rows = short + long
+    tr = lambda r, c="tralala_caller": r["caller"] == c
+    out = []
+    g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
+    v1 = {r["stratum"]: (float(r["exact"]), r["exact_ci"]) for r in g1}
+    out.append(("1 short reseq2 normal/intermediate exact >= 0.80", bool(v1) and all(v >= 0.80 for v, _ in v1.values()),
+                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "no rows"))
+    if a.baseline:
+        base = {(r["set"], r["caller"], r["tech"], r["assay"], r["stratum"]): r for f in a.baseline for r in read_tsv(f)}
+        drops = []
+        for r in rows:
+            b = base.get((r["set"], r["caller"], r["tech"], r["assay"], r["stratum"]))
+            if b and tr(r):
+                drops += [(float(b[m]) - float(r[m]), m, r["tech"], r["assay"], r["stratum"]) for m in ("exact", "within1")]
+        worst = max(drops, default=None)
+        out.append(("2 no cell drops > 0.02 vs baseline", worst is None or worst[0] <= 0.02,
+                    f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no matching cells"))
+    else:
+        out.append(("2 no cell drops > 0.02 vs baseline", None, "N/A (no --baseline: this run is the baseline)"))
+    lr = [r for r in long if tr(r) and r["plus1"] != "NA"]
+    n = sum(int(r["n"]) for r in lr) or 1
+    p1 = sum(float(r["plus1"]) * int(r["n"]) for r in lr) / n
+    m1 = sum(float(r["minus1"]) * int(r["n"]) for r in lr) / n
+    out.append(("3 long +1 share < 2 x -1 share", bool(lr) and p1 < 2 * m1,
+                f"+1 {p1:.3f} vs -1 {m1:.3f} (genotype-weighted)" if lr else "no rows"))
+    pk = [r for r in rows if tr(r, "tralala_pack") and r["stratum"] in a.clean.split(",")]
+    if pk:
+        worst = min(pk, key=lambda r: float(r["exact"]))
+        out.append(("4 tralala_pack REPCN == truth on clean genotypes", all(float(r["exact"]) == 1 for r in pk),
+                    f"min exact {worst['exact']} ({worst['tech']}/{worst['assay']}/{worst['stratum']}), "
+                    f"{sum(int(r['n']) for r in pk)} genotypes"))
+    else:
+        out.append(("4 tralala_pack REPCN == truth on clean genotypes", None, "N/A (no tralala_pack rows)"))
+    for name, ok, detail in out:
+        verdict = "N/A" if ok is None else ("PASS" if ok else "FAIL")
+        print(f"gate {name}: {verdict}" + ("" if a.sealed and ok is not None else f" | {detail}"))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for kind in ("short", "long"):
+        p = sub.add_parser(kind)
+        p.add_argument("work", type=Path)
+        p.add_argument("--callers", required=True)
+        p.add_argument("--set", default="tuning")
+        p.add_argument("--rows", help="also write per-genotype rows here")
+        p.set_defaults(kind=kind, fn=table)
+    g = sub.add_parser("gq")
+    g.add_argument("rows", nargs="+")
+    g.set_defaults(fn=gq)
+    t = sub.add_parser("gates")
+    t.add_argument("--short")
+    t.add_argument("--long")
+    t.add_argument("--baseline", nargs="*")
+    t.add_argument("--clean", default="normal", help="comma list of strata whose genotypes count as clean (gate 4)")
+    t.add_argument("--sealed", action="store_true", help="verdict lines only (held-out)")
+    t.set_defaults(fn=gates)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()
