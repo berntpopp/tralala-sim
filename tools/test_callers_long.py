@@ -52,6 +52,16 @@ class Phase(unittest.TestCase):
         self.assertEqual(cl.rec("chrX", 5, [34, 40], hap=True)[3]["REPCN"], "34/40")
         self.assertEqual(cl.rec("chr1", 5, [34, 34])[3]["REPCN"], "34/34")
 
+    def test_tralala_rows(self):
+        head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp"
+        text = "\n".join([head, "s\tA\tchr4\t11\t70\tCAG\t2\t1/2\t.\t.\t60,93",
+                          "s\tB\tchrX\t11\t40\tGCC\t1\t1\t.\t.\t.", "s\tZ\tchr1\t1\t9\tA\t2\t.\t.\t.\t5,5"])
+        prim = {"A": ("chr4", 10, "CAG"), "B": ("chrX", 10, "GCC")}
+        calls = cl.tralala_rows(text, prim, lambda c: c == "chrX")
+        self.assertEqual(calls["A"][3]["REPCN"], "20/31")
+        self.assertEqual(calls["B"][3]["REPCN"], ".")
+        self.assertNotIn("Z", calls)  # loci outside the run's catalogue are ignored
+
     def test_hp_tag(self):
         self.assertTrue(cl.hp_tag("tll:20dc781a:SCA7_ATXN7.c2.1:67\t0\tchr3").endswith("\tHP:i:2"))
         self.assertEqual(cl.hp_tag("@HD\tVN:1.6"), "@HD\tVN:1.6")

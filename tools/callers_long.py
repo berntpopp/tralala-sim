@@ -24,6 +24,8 @@ primary motif over the whole interval (compared with truth `al_units` by bench.c
   70, tandem-genotypes --far 100); TREAT's otter skips loci over 200x (-omc), raised above the reads' depth. Not
   tunable: straglr 1.5.6 wants 50 aligned bp each side (tre.py single_neighbour_size); NanoRepeat maps its anchors
   to the reads with minimap2, which finds no anchor in a ~40 bp flank (a shorter --anchor_len lost C9, SCA17, SCA7).
+- tralala caller (the Rust genotyper, github berntpopp/tralala; short and long reads): catalogs/trgt.bed with
+  --catalog-format trgt, --sex XX|XY, --tech/--assay/--pcr auto; TSV column al_bp = allele bp, comma-separated.
 - STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
   --haploid chrX,chrY for --sex male; FORMAT FRB = full repeat length (bp) per allele.
 """
@@ -35,7 +37,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust")
+CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller")
 EXTRA_COLS = {"vamos": ["comp_acc"]}
 
 
@@ -45,6 +47,8 @@ def add_args(k):
     k.add_argument("--nanorepeat", default="nanoRepeat.py")
     k.add_argument("--tandem-genotypes", default="tandem-genotypes")
     k.add_argument("--strdust", default="STRdust")
+    k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
+                   "named tralala; install it under another name)")
     k.add_argument("--tool-path", default="", help="dirs prepended to PATH for these callers (LAST, otter, ...)")
     k.add_argument("--tg-margin", type=int, default=26000, help="tandem-genotypes window: interval +- this many bp")
 
@@ -123,7 +127,7 @@ def run(a, bam, d, prefix):
     if not ls:
         return {}  # every locus skipped (patched build)
     return {"vamos": vamos, "treat": treat, "nanorepeat": nanorepeat, "tandem_genotypes": tandem_genotypes,
-            "strdust": strdust}[a.caller](a, bam, Path(d), out, ls)
+            "strdust": strdust, "tralala_caller": tralala_caller}[a.caller](a, bam, Path(d), out, ls)
 
 
 def vcf_rows(text):
@@ -250,6 +254,34 @@ def strdust(a, bam, d, out, ls):
             c, s, p = prim[f[2]]
             bp = [int(x) for x in fmt.get("FRB", ".").split(",") if x not in (".", "")]
             calls[f[2]] = rec(c, s, [x / len(p) for x in bp], haploid(a, c))
+    return calls
+
+
+def tralala_caller(a, bam, d, out, ls):
+    tsv = out / "calls.tsv"
+    if str(bam).endswith(".cram"):  # it reads BAM only: cut the catalogue loci +- 10 kb out of the CRAM
+        sub = out / "reads.bam"
+        sh(["samtools", "view", "-b", "-T", a.reference, "-o", sub, bam,
+            *(f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls)], a)
+        sh(["samtools", "index", sub], a)
+        bam = sub
+    sh([a.tralala_caller, "call", "-r", bam, "-f", a.reference, "-c", d / "catalogs" / "trgt.bed",
+        "--catalog-format", "trgt", "--sex", "XY" if a.sex == "male" else "XX", "-t", a.threads,
+        "-o", out / "calls.vcf", "--tsv", tsv], a)
+    return tralala_rows(tsv.read_text(), {i: (c, s, p) for i, c, s, e, p, _ in ls}, lambda c: haploid(a, c))
+
+
+def tralala_rows(text, prim, hap):
+    """tralala caller TSV -> records: al_bp per allele / primary motif length; '.' (no call) -> no alleles."""
+    lines = text.splitlines()
+    head = lines[0].split("\t") if lines else []
+    calls = {}
+    for ln in lines[1:]:
+        r = dict(zip(head, ln.split("\t")))
+        if r["locus"] in prim:
+            c, s, p = prim[r["locus"]]
+            bp = [int(x) for x in r["al_bp"].split(",") if x not in (".", "")]
+            calls[r["locus"]] = rec(c, s, [x / len(p) for x in bp], hap(c))
     return calls
 
 
