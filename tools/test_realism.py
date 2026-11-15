@@ -79,6 +79,15 @@ class Features(unittest.TestCase):
         self.assertEqual(scal["fixed_start_frac"], 0.5)  # the 10 spanning reads share start 980
         self.assertGreater(scal["repeat_flank_depth_ratio"], 1)  # 10 reads on the repeat, ~2 per flank base
 
+    def test_signed_length_error_vs_truth(self):
+        # spans 30 (x9) and 33; truth 32/40: errors -2 (x9) and +1; without truth, no error metric
+        cont, cat, scal = realism.locus_features(self.reads(), LOCUS, 1000, None, [32, 40])
+        self.assertEqual(sorted(cont["repeat_len_err_bp"]), [-2] * 9 + [1])
+        self.assertEqual(cat["repeat_len_err_bp_cat"], Counter({2: 9, 4: 1}))
+        self.assertEqual(scal["repeat_len_bias_bp"], -2)
+        self.assertNotIn("repeat_len_err_bp", realism.locus_features(self.reads(), LOCUS, 1000, None)[0])
+        self.assertEqual([realism.bin_of("repeat_len_err_bp", e) for e in (-9, -3, -1, 0, 2, 5, 6)], list(range(7)))
+
     def test_compare_identical_sides_pass(self):
         loci = [LOCUS]
         s = realism.side({"L": self.reads()}, loci, 1000, {"L": None})
