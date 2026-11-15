@@ -558,6 +558,11 @@ pack, HG002 real vs sim (distance KS / W1÷IQR or JSD; floor in brackets):
 | **GC ≥ 0.65** | 1.01 | 1.01 | 1.08 | 1.07 | W1 .130 / .272 / .213: fail in all three |
 | pooled gates passed | | 16 / 26 | 17 / 26 | **18 / 26** | per-locus failing rows 567 / 536 / 536 |
 
+Genome-wide the library's inserts are broad and right-skewed: real HG002 proper pairs (`samtools stats`, chr20:10–15 Mb,
+495,590 pairs) have mean 411, SD 168, median 377, p99 875 bp, and the benchmark's reseq2 BAMs (30 sr/diverse hg38 runs,
+2026-11-15) mean 398, SD 164, median 366, p99 846. native_basic (SD 51) overstates spanning-pair evidence and is an
+upper bound, not a realism arm.
+
 Insert size, the largest gap, is gone with either HG002 profile (per locus 62 / 17 / 15 fails); flank
 errors, soft clips and stutter-like spanning-length noise move to real, 4c closest. GC is the remaining
 cost: 4c fixes the AT-rich bins (< 0.45 both pass, real-like depth), but coverage still sags at GC
