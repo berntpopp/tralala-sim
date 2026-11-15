@@ -298,8 +298,11 @@ def gates(a):
                 "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "N/A (no short rows)"))
     if a.baseline:
         # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
-        bl = {}
+        bl, tags = {}, {}
         for r in (r for f in a.baseline for r in read_tsv(f)):
+            tags.setdefault(base(r["caller"]), set()).add(r["caller"])
+            if len(tags[base(r["caller"])]) > 1:
+                sys.exit(f"gates: baseline has {sorted(tags[base(r['caller'])])}; pass one arm (TAG) per caller")
             k = (r["set"], base(r["caller"]), r["tech"], r["assay"], r["stratum"])
             if k in bl:
                 sys.exit(f"gates: two baseline rows for {'/'.join(k)}; pass one arm per caller")
@@ -308,6 +311,9 @@ def gates(a):
         worst = max(counted, default=None)
         detail = (f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no counted drop")
         detail += f"; {len(excused)} drop(s) > 0.02 excused (n < {N_MIN} or baseline inside the new CI)"
+        if excused:
+            ex = max(excused)
+            detail += f", worst {ex[0]:+.3f} ({ex[1]} {'/'.join(ex[2:])})"
         if a.stress:
             stress, _ = drops([r for f in a.stress for r in read_tsv(f)], bl, tr)
             detail += f"; stress: {len(stress)} cells would fail (report only)"

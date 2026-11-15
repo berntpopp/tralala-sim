@@ -110,22 +110,23 @@ class ScoreTest(unittest.TestCase):
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertNotIn("FAIL", buf.getvalue())
 
-    def gate2(self, new, stress=None, base="0.900\t0.880-0.920"):
-        """gate 2 line for one baseline row (exact/exact_ci = base, caller tagged it0) vs new rows (n, exact, ci)."""
+    def gate2(self, new, stress=None, base="0.900\t0.880-0.920", sealed=False, bases=("tralala_caller:it0",)):
+        """gate 2 line for baseline rows (exact/exact_ci = base, one per caller in bases) vs new rows (n, exact, ci
+        [, within1, within1_ci])."""
         def tsv(path, rows, caller):
             path.write_text("\t".join(score.COLS) + "\n" + "".join("\t".join(
-                ["lr2n", caller, "hifi", "wgs", "normal", n, ex, ci, "1", "1-1", "1", "1-1", "0", "+0", "0", "0", "NA",
-                 "NA", "NA"]) + "\n" for n, ex, ci in rows))
+                ["lr2n", c, "hifi", "wgs", "normal", *(*row, "1", "1-1")[:5], "1", "1-1", "0", "+0", "0", "0", "NA",
+                 "NA", "NA"]) + "\n" for c in caller for row in rows))
         with tempfile.TemporaryDirectory() as t:
             b, n, s = Path(t) / "b", Path(t) / "n", Path(t) / "s"
-            tsv(b, [("126", *base.split("\t"))], "tralala_caller:it0")
-            tsv(n, new, "tralala_caller")
+            tsv(b, [("126", *base.split("\t"))], bases)
+            tsv(n, new, ["tralala_caller"])
             if stress:
-                tsv(s, stress, "tralala_caller")
+                tsv(s, stress, ["tralala_caller"])
             buf = io.StringIO()
             with redirect_stdout(buf):
                 score.gates(SimpleNamespace(short=None, long=str(n), baseline=[str(b)], stress=[str(s)] if stress else
-                                            None, clean="normal", sealed=False, tralala="tralala_caller",
+                                            None, clean="normal", sealed=sealed, tralala="tralala_caller",
                                             pack="tralala_pack"))
             return next(ln for ln in buf.getvalue().splitlines() if ln.startswith("gate 2"))
 
@@ -134,7 +135,8 @@ class ScoreTest(unittest.TestCase):
         self.assertIn(": FAIL | worst drop +0.050 (exact hifi/wgs/normal); 0 drop(s)", out)
 
     def test_gate2_small_n_drop_is_excused(self):
-        self.assertIn(": PASS | no counted drop; 1 drop(s) > 0.02 excused", self.gate2([("19", "0.850", "0.800-0.890")]))
+        self.assertIn(": PASS | no counted drop; 1 drop(s) > 0.02 excused (n < 20 or baseline inside the new CI), "
+                      "worst +0.050 (exact hifi/wgs/normal)", self.gate2([("19", "0.850", "0.800-0.890")]))
 
     def test_gate2_drop_inside_ci_is_excused(self):
         self.assertIn(": PASS | no counted drop; 1 drop(s)", self.gate2([("126", "0.850", "0.780-0.910")]))
@@ -143,6 +145,15 @@ class ScoreTest(unittest.TestCase):
         out = self.gate2([("126", "0.900", "0.860-0.940")], stress=[("126", "0.700", "0.600-0.800")])
         self.assertIn(": PASS | no counted drop; 0 drop(s)", out)
         self.assertIn("stress: 1 cells would fail (report only)", out)
+
+    def test_gate2_two_baseline_tags_exit(self):
+        with self.assertRaises(SystemExit):
+            self.gate2([("126", "0.900", "0.860-0.940")], bases=("tralala_caller:it0", "tralala_caller:it1"))
+
+    def test_gate2_sealed_within1_drop(self):
+        out = self.gate2([("126", "0.900", "0.860-0.940", "0.900", "0.850-0.950")], sealed=True,
+                         stress=[("126", "0.700", "0.600-0.800")])
+        self.assertEqual(out, f"gate {score.GATE2}: FAIL")
 
 
 if __name__ == "__main__":
