@@ -132,6 +132,9 @@ def long_rows(work, caller, kinds=None):
         tsv = calls_file(work / case["case"], caller)
         rows = read_tsv(tsv) if tsv.exists() else []
         techs = ("hifi",) if base(caller) == "trgt" else TECHS_LONG[kind]
+        bams = [b.name for b in (work / case["case"]).glob("**/reads/*.bam")]
+        if bams:  # a single-tech case (native sets: lr2n HiFi, lr2o ONT, lrfd per tech) scores only what was simulated
+            techs = tuple(t for t in techs if any(t in b for b in bams))
         for tech in techs:
             mine = [r for r in rows if tech in r["bam"]]
             key = (caller, tech, kind, stratum)
