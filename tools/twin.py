@@ -97,6 +97,21 @@ def t2t_conflict(r):
     return None
 
 
+def t2t_length_conflict(pack, used):
+    """Why the matched rows misplace CHM13, or None: the CHM13 haplotype the rows give (hg38 interval + each row's
+    T2T - reference repeats) must have the pack's T2T interval length, or the truth set's repeat boundaries are not
+    the pack's (SCA8: a CTG row overlapping the CTA run counts 16 in hg38 but 9 in T2T, whose pure run is 9).
+    Unchecked without a T2T build or a T2T count on every row."""
+    t = pack["builds"].get("t2t")
+    if t is None or any(r[7] is None for r in used):
+        return None
+    b = pack["builds"]["hg38"]
+    got = b["end"] - b["start0"] + sum((r[7] - r[3]) * len(r[2]) for r in used)
+    if got != t["end"] - t["start0"]:
+        return f"truth puts CHM13 at {got} bp, the T2T interval is {t['end'] - t['start0']} bp"
+    return None
+
+
 def match(pack, rows, fa=None):
     """({segment id: [copy 1, copy 2] units}, [truth rows]) or (None, reason). fa: hg38 Fasta, read only
     for packs with several segments."""
@@ -202,6 +217,8 @@ def main():
             continue
         b = p["builds"]["hg38"]
         lens, r = match(p, rows, fa)
+        if lens is not None and t2t_length_conflict(p, r):
+            lens, r = None, t2t_length_conflict(p, r)
         if lens is None:
             out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tskip\t{r}\t.")
             continue
