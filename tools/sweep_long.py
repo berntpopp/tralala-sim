@@ -9,6 +9,8 @@
 `write` reads the spec (strata rules, class cases, cas9 / amplicon subsets, explicit extras; see the spec file)
 and every pack under --packs, and writes WORK/<case>/run.toml plus WORK/cases.tsv (case, kind, packs, stratum,
 class, depth, seed). Seeds are sha256(spec seed / case name), so one case never moves another.
+[cas9] / [amplicon] may set `scales = { <stratum> = [factors] }` (one case per factor, `.x<f>` names) and
+`stutter` (copied into the library; tools/sweeps/lr-native-extra.toml).
 `summary` joins WORK/*/calls.<caller>.tsv to cases.tsv and scores on al_units (allele bp / primary motif length):
 exact, every allele within max(1 unit, 2 %) (`pm1u2pct`), mean signed error (call - al_units, summed over
 alleles), no-calls, and for vamos the mean per-unit composition accuracy (`comp_acc` column of its TSV).
@@ -74,6 +76,23 @@ def inline(v):
     return "{ " + ", ".join(f"{k} = {inline(x)}" for k, x in v.items()) + " }"
 
 
+def scaled(sec, st, n):
+    """[(name suffix, units)] of a cas9 / amplicon stratum: n alone, or one per factor of sec.scales[st]
+    (round(n * f), at least 1; a factor that rounds onto an earlier one's length is dropped)."""
+    fs = (sec.get("scales") or {}).get(st)
+    if not fs:
+        return [("", n)]
+    out = {}
+    for f in fs:
+        out.setdefault(max(1, round(n * f)), f".x{f:g}")
+    return [(sfx, m) for m, sfx in out.items()]
+
+
+def with_stutter(sec, lib):
+    """lib plus the section's optional `stutter` (absent: none, as in tralala)."""
+    return {**lib, "stutter": sec["stutter"]} if "stutter" in sec else lib
+
+
 def case_seed(seed, name):
     return int.from_bytes(hashlib.sha256(f"{seed}/{name}".encode()).digest()[:4], "big") >> 1  # < 2^31
 
@@ -106,14 +125,15 @@ def cases(spec, packs, spec_dir):
             continue
         seg, sx = bench.swept_segment(p), sex_of(p)
         for st, n in strata(p, rules).items():
-            hap = [{"copy": copy_of(p, sx), "lengths": {seg: n}}]
+            hap = lambda m: [{"copy": copy_of(p, sx), "lengths": {seg: m}}]
             for d in wgs["depths"]:
-                yield f"{pid}.{st}.d{d}", "wgs", st, "", d, sx, [(path, flank, hap)], lib_wgs(d)
+                yield f"{pid}.{st}.d{d}", "wgs", st, "", d, sx, [(path, flank, hap(n))], lib_wgs(d)
             assays = (p.get("assays") or {}).get("amplicon") or []
             if assays and st in amp["strata"]:
-                lib = {"kind": "amplicon", "assay": assays[0]["name"], "reads": amp["reads"],
-                       "pcr": amp["pcr"], "adapters": amp["adapters"], "align": amp["align"]}
-                yield f"{pid}.{st}.amplicon", "amplicon", st, "", "", sx, [(path, flank, hap)], lib
+                lib = with_stutter(amp, {"kind": "amplicon", "assay": assays[0]["name"], "reads": amp["reads"],
+                                         "pcr": amp["pcr"], "adapters": amp["adapters"], "align": amp["align"]})
+                for sfx, m in scaled(amp, st, n):
+                    yield f"{pid}.{st}{sfx}.amplicon", "amplicon", st, "", "", sx, [(path, flank, hap(m))], lib
         if spec["classes"]["enabled"]:
             for c in p.get("allele_classes") or []:
                 for d in wgs["depths"]:
@@ -129,23 +149,26 @@ def cases(spec, packs, spec_dir):
                 for d in wgs["depths"]:
                     yield f"{e['pack']}.{e['name']}.d{d}", "wgs", st, cls, d, sx, [(path, flank, haps)], lib_wgs(d)
             else:
-                lib = {"kind": "amplicon", "assay": p["assays"]["amplicon"][0]["name"], "reads": amp["reads"],
-                       "pcr": amp["pcr"], "adapters": amp["adapters"], "align": amp["align"]}
+                lib = with_stutter(amp, {"kind": "amplicon", "assay": p["assays"]["amplicon"][0]["name"],
+                                         "reads": amp["reads"], "pcr": amp["pcr"], "adapters": amp["adapters"],
+                                         "align": amp["align"]})
                 yield f"{e['pack']}.{e['name']}.amplicon", "amplicon", st, cls, "", sx, [(path, flank, haps)], lib
     c9 = spec["cas9"]
     panel = tomllib.loads((spec_dir / c9["loci_from"]).read_text())
     ids = [json.loads(Path(ROOT / loc["pack"]).read_text())["id"] for loc in panel["locus"]]
-    for st in c9["strata"]:
+    for st, f in ((st, f) for st in c9["strata"] for f in (c9.get("scales") or {}).get(st) or [None]):
         loci = []
         for pid in ids:
             path, p = packs[pid]
             n = strata(p, rules).get(st)
             if n is not None:  # XY panel: X-linked loci have copy 1 only
-                loci.append((path, c9["flank_bp"], [{"copy": copy_of(p, "XY"), "lengths": {bench.swept_segment(p): n}}]))
-        lib = {"kind": "cas9", "mode": c9["mode"], "cuts": str((spec_dir / c9["cuts"]).resolve()),
-               "reads": c9["reads_per_locus"] * len(loci), "off_target_fraction": c9["off_target_fraction"],
-               "off_target_length": c9["off_target_length"], "adapters": c9["adapters"], "align": c9["align"]}
-        yield f"cas9.{st}", "cas9", st, "", "", "XY", loci, lib
+                m = n if f is None else max(1, round(n * f))
+                loci.append((path, c9["flank_bp"], [{"copy": copy_of(p, "XY"), "lengths": {bench.swept_segment(p): m}}]))
+        lib = with_stutter(c9, {
+            "kind": "cas9", "mode": c9["mode"], "cuts": str((spec_dir / c9["cuts"]).resolve()),
+            "reads": c9["reads_per_locus"] * len(loci), "off_target_fraction": c9["off_target_fraction"],
+            "off_target_length": c9["off_target_length"], "adapters": c9["adapters"], "align": c9["align"]})
+        yield f"cas9.{st}" + ("" if f is None else f".x{f:g}"), "cas9", st, "", "", "XY", loci, lib
 
 
 def pack_files(packs):
