@@ -29,6 +29,11 @@ class Gate4Test(unittest.TestCase):
             passed, failed, excluded = gate4.verdicts(work, "tralala_pack")
             self.assertEqual((len(passed), len(excluded)), (0, 1))
             self.assertEqual(failed, [("hifi", "A", "10/30", "30/11")])
+            x = work / "runs" / "sr" / "hg38-DBQD2_XYLT1-XX-30x"  # repeat absent from hg38: excluded, not failed
+            x.mkdir()
+            (x / "calls.tralala_pack.tsv").write_text(HEAD + "r\tb\tDBQD2_XYLT1\t13/11\t.\t39/33\t.\n")
+            passed, failed, excluded = gate4.verdicts(work, "tralala_pack")
+            self.assertEqual((len(failed), len(excluded)), (1, 2))
 
 
 if __name__ == "__main__":

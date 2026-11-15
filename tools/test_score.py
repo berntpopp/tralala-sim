@@ -38,6 +38,11 @@ class ScoreTest(unittest.TestCase):
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "normal")]["exact"], 1)
             self.assertEqual(rows[("gangstr", "sr-reseq2", "wgs", "class")]["no_call"], 1)
 
+    def test_patched_locus_is_na(self):
+        self.assertEqual(score.na("DBQD2_XYLT1", "hg38", "normal"), "na")
+        self.assertEqual(score.na("DBQD2_XYLT1", "t2t", "normal"), "normal")
+        self.assertEqual(score.na("HD_HTT", "hg38", "normal"), "normal")
+
     def test_tagged_caller_spec(self):
         self.assertEqual(score.calls_file("/d", "tralala_pack:it0"), Path("/d/calls.tralala_pack.it0.tsv"))
         r = {"run": "r", "bam": "b", "locus": "L", "truth_repcn": "17/26", "al_units": "24/33", "eh_repcn": "17/26"}
