@@ -514,6 +514,16 @@
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML"
    },
    {
+    "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMID:41501457",
+    "note": "Hujoel et al. 2026 (Nature): FECD risk from long TCF4 CTG18.1 alleles plateaus beyond around 75 repeat units; a risk ceiling, not a separate class, so the reduced_penetrance band (>=50) is unchanged. Blood-derived sizes are somatically mosaic (alleles >=25 units expand with age).",
+    "source": "GeneFoundry/pubtator",
+    "tool": "pubtator_search_literature"
+   },
+   {
     "note": "normal from 1 (fewest countable units), not the reported minimum 11",
     "source": "tralala build_pack"
    }
@@ -559,6 +569,16 @@
     "note": "Regardless of subtle variability in designated expansion thresholds used by ourselves and others (ranging from \u226540 to \u226550 repeats), the highest frequencies of CTG18.1 expansions have consistently been reported in predominantly Caucasian FECD populations including those in the United States (62\u201379%)",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7988464/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMID:41501457",
+    "note": "Hujoel et al. 2026 (Nature): FECD risk from long TCF4 CTG18.1 alleles plateaus beyond around 75 repeat units; a risk ceiling, not a separate class, so the reduced_penetrance band (>=50) is unchanged. Blood-derived sizes are somatically mosaic (alleles >=25 units expand with age).",
+    "source": "GeneFoundry/pubtator",
+    "tool": "pubtator_search_literature"
    },
    {
     "note": "open-ended top band; categories end at 2600",
