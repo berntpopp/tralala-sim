@@ -313,6 +313,14 @@ pub struct Duplicate {
     pub copies: u32,
 }
 
+/// How many alleles in a band make the genotype affected (`ranges.zygosity_rule`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Zygosity {
+    Monoallelic,
+    Biallelic,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Ranges {
@@ -321,7 +329,11 @@ pub struct Ranges {
     #[serde(default)]
     pub counted_segments: Vec<String>,
     #[serde(default)]
-    pub zygosity_rule: Option<String>,
+    pub zygosity_rule: Option<Zygosity>,
+    /// Zygosity for `risk` and `reduced_penetrance` bands (e.g. a dominant risk on an AR locus);
+    /// absent means `zygosity_rule`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub risk_zygosity_rule: Option<Zygosity>,
     #[serde(default)]
     pub bands: Vec<Band>,
 }
