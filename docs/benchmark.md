@@ -649,3 +649,23 @@ amplicon, Cas9). Tables and discussion: [benchmark-long.md](benchmark-long.md). 
 within max(1 unit, 2 %)): at `expanded`, LongTR 0.94 / 0.98, TREAT 0.96 / 0.98, STRdust 0.79 / 0.98; at 5 kb,
 TREAT 0.81 / 0.94, LongTR 0.67 / 0.92. HiFi is lower on exact calls (more in-repeat stutter in the PBSIM3
 model, #65). NanoRepeat does not finish 5 kb alleles within 90 min. Most callers fail on amplicon reads (open, #84).
+
+## HiFi length realism and the real-data check (2026-11-15, issue #65)
+
+`tools/realism.py --truth-real/--truth-sim` scores each spanning read's repeat length against the sample's truth
+alleles (signed bp error). On the frozen long-read set (63 loci, one genotype each) against HG002 (GIAB TR v1.0.1
+Tier1 truth, 47 loci), the share of reads by error is:
+
+| reads | ≤ −6 bp | −5..−3 | −2..−1 | 0 | +1..+2 | +3..+5 | ≥ +6 |
+|---|---|---|---|---|---|---|---|
+| real HiFi (Revio 48x) | 0.002 | 0.016 | 0.044 | 0.846 | 0.048 | 0.029 | 0.014 |
+| simulated HiFi (PBSIM3 + ccs) | 0.036 | 0.119 | 0.051 | 0.721 | 0.023 | 0.038 | 0.012 |
+| real ONT (R10.4.1 sup) | 0.008 | 0.027 | 0.036 | 0.840 | 0.045 | 0.038 | 0.007 |
+| simulated ONT (PBSIM3 QSHMM) | 0.016 | 0.011 | 0.093 | 0.801 | 0.066 | 0.005 | 0.008 |
+
+Simulated HiFi loses one repeat unit in about 15 % of reads (real: 2 %). Raising PBSIM3's accuracy or ccs's
+`--min-rq` shrinks the tail only by also making the flanks far cleaner than real reads, so the consensus step is the
+suspect; a HiFi model fix is being validated on this metric. Until then, long-read caller changes are also judged on
+real HG002 with `tools/hg002_truth.py` (exact, within-1 and false hets per locus against the GIAB truth). Both the
+read span and the truth count variants within 5 bp of the interval: aligners and assemblies left-align an expansion
+onto the base before the repeat.
