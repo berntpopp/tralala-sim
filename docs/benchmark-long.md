@@ -77,8 +77,21 @@ see only the short allele. The `minimap2_amplicon` aligner (map-ont `--end-bonus
 20000,100000`) is now used for amplicon runs in `lr-diverse.toml`. On 8 re-simulated cases it recovers the long
 allele for LongTR (DM1 expanded 4/4 → 5/74, SCA1 27/28 → 28/58, SCA3 29/30 → 30/50, FGF14 no call → 103/104),
 STRdust, TREAT and STRkit. FMR1 302 CGG (100 bp CGG-rich flank) stays clipped for LongTR. RFC1 5 kb AAGGG
-(15 bp flanks) maps to chrX, and MUC1 (6 bp flank) stays uncalled. The full 38-run set has not yet been
-re-simulated with the new aligner.
+(15 bp flanks) maps to chrX, and MUC1 (6 bp flank) stays uncalled.
+
+Full 38-run set re-simulated with `minimap2_amplicon` and the flank-aware settings (exact / within 2 %):
+
+| Stratum | n | LongTR | TRGT | STRdust | TREAT | vamos | tandem-genotypes | STRkit | straglr | NanoRepeat |
+|---|---|---|---|---|---|---|---|---|---|---|
+| normal | 14 | 0.71 / 0.86 | 0.36 / 0.93 | 0.64 / 1.00 | 0.57 / 1.00 | 0.00 / 0.50 | 0.21 / 0.79 | 0.14 / 0.71 | 0.21 / 0.36 | 0.31 / 0.46 |
+| expanded | 14 | 0.36 / 0.57 | 0.00 / 0.57 | 0.14 / 0.29 | 0.07 / 0.71 | 0.00 / 0.29 | 0.00 / 0.64 | 0.00 / 0.50 | 0.00 / 0.14 | 0.00 / 0.42 |
+| very_long (5 kb) | 7 | 0 / 0 | 0 / 0.14 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0.14 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+(NanoRepeat n is 13/12/5: it failed on six FMR1/FGF14 cases.) `normal` is now usable for most callers; TREAT and
+STRdust are within 2 % on every case. At 5 kb every caller reports two short alleles, and that is the PCR model
+working as set: with `e_max 0.95, alpha 5e-5` over 25 cycles the 5 kb product is about 5 % of reads (DM1 25 of
+474, FGF14 31 of 469), and no caller reports an allele with that little support. Whether real long-range PCR
+of a 5 kb expansion yields more is the #83 calibration question.
 
 ## Findings
 
