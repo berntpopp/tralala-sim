@@ -9,7 +9,9 @@ came from.
   Optional params (all default off, so older configs give the same reads): `ins_rate` / `del_rate`
   (per-base indels), `read_len_sd` (single-end read lengths normal around `read_len`) and `tags`
   (SAM tags on every read, e.g. `rq:f:0.999` for HiFi tools). With a WGS library's `stutter` they make
-  a calibratable native HiFi model (#65).
+  a calibratable native HiFi model (#65): `adapters/native_hifi.toml` with a WGS library
+  `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` matches HG002 Revio spanning-read length errors
+  (docs/benchmark.md) where PBSIM3 + ccs cannot.
 - **Command adapters:** one TOML file per simulator under `adapters/` (ReSeq2, PBSIM3, ...).
   The file declares the argv template, the outputs to collect, how read origins are recovered and
   the tool's determinism class (`exact`, `sorted_exact`, `none`). Adding a simulator means adding a

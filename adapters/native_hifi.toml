@@ -1,0 +1,12 @@
+# Native PacBio HiFi (#65): tralala's own reads, calibrated on HG002 Revio 48x (GIAB v3 alignment) with tools/realism.py
+# against the GIAB HG002 TR v1.0.1 Tier1 truth (47 loci, one genotype per locus; 2026-11-15). PBSIM3 + ccs could not be
+# fitted at any accuracy / min_rq / pass_num: ccs drops a repeat unit in ~15 % of reads (real ~2 %), and single-pass
+# ERRHMM ignores accuracy. With a WGS library `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` this adapter's
+# spanning-read length error matches real reads (JSD 0.0007 vs real split-half floor ~0.002; gate 0.02), spread around
+# the mode JSD 0.0004, flank indel rate median 0.00113 vs real 0.00119, read length median 18.4 vs 17.2 kb.
+# ponytail: one sample; per-read flank indel rate is less dispersed than real (KS 0.35) and indels are uniform (no
+# homopolymer context); upgrade: a per-read rate distribution and context-dependent indels if a caller is sensitive.
+id       = "native_hifi"
+platform = "pacbio"
+kind     = "native"
+params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.0006", del_rate = "0.0006", qual = "30", tags = "rq:f:0.999" }

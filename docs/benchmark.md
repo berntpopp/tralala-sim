@@ -665,7 +665,9 @@ Tier1 truth, 47 loci), the share of reads by error is:
 
 Simulated HiFi loses one repeat unit in about 15 % of reads (real: 2 %). Raising PBSIM3's accuracy or ccs's
 `--min-rq` shrinks the tail only by also making the flanks far cleaner than real reads, so the consensus step is the
-suspect; a HiFi model fix is being validated on this metric. Until then, long-read caller changes are also judged on
+suspect. The native HiFi model (`adapters/native_hifi.toml`: per-base indels 0.0006/0.0006, substitutions 0.0003,
+Revio read lengths, plus WGS stutter per_unit 0.002, expand_fraction 0.65) matches real reads: error shares
+0.002 / 0.019 / 0.043 / 0.857 / 0.043 / 0.028 / 0.009 (JSD 0.0007 against real, gate 0.02). Until then, long-read caller changes are also judged on
 real HG002 with `tools/hg002_truth.py` (exact, within-1 and false hets per locus against the GIAB truth). Both the
 read span and the truth count variants within 5 bp of the interval: aligners and assemblies left-align an expansion
 onto the base before the repeat.
