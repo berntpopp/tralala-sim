@@ -79,6 +79,12 @@ pub fn pcr_counts(
     total: u64,
     params: &PcrParams,
 ) -> Vec<u64> {
+    largest_remainder(&pcr_weights(lengths, fractions, params), total)
+}
+
+/// The unnormalised PCR weights behind [`pcr_counts`], relative to the fastest-growing product.
+#[must_use]
+pub fn pcr_weights(lengths: &[usize], fractions: &[f64], params: &PcrParams) -> Vec<f64> {
     #[expect(
         clippy::cast_precision_loss,
         reason = "amplicon lengths are far below 2^53"
@@ -91,12 +97,47 @@ pub fn pcr_counts(
         .collect();
     // Work relative to the largest growth so many cycles cannot overflow.
     let top = log_growth.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-    let w: Vec<f64> = fractions
+    fractions
         .iter()
         .zip(&log_growth)
         .map(|(f, g)| f * (g - top).exp())
-        .collect();
-    largest_remainder(&w, total)
+        .collect()
+}
+
+/// Post-PCR size selection (beads or gel): products shorter than `min_bp` keep `below` of
+/// their weight. Renormalisation happens in [`largest_remainder`].
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SizeSelect {
+    pub min_bp: usize,
+    pub below: f64,
+}
+
+impl SizeSelect {
+    /// Problems: `min_bp` > 0 and `below` in (0, 1] (0 could leave a locus with no product).
+    #[must_use]
+    pub fn check(&self) -> Vec<String> {
+        let mut p = Vec::new();
+        if self.min_bp == 0 {
+            p.push("size_select: min_bp must be > 0".into());
+        }
+        if !(self.below > 0.0 && self.below <= 1.0) {
+            p.push(format!(
+                "size_select: below {} must be in (0, 1]",
+                self.below
+            ));
+        }
+        p
+    }
+
+    /// Scale the weight of every product shorter than `min_bp` by `below`.
+    pub fn apply(&self, lengths: &[usize], weights: &mut [f64]) {
+        for (w, &l) in weights.iter_mut().zip(lengths) {
+            if l < self.min_bp {
+                *w *= self.below;
+            }
+        }
+    }
 }
 
 /// Split `total` proportionally to non-negative `weights`, by largest remainder so the counts
@@ -586,5 +627,58 @@ mod tests {
             10
         );
         assert_eq!(pcr_counts(&[1, 2], &[0.0, 0.0], 10, &p), vec![0, 0]);
+    }
+
+    #[test]
+    fn size_select_scales_short_products() {
+        let p = PcrParams {
+            e_max: 0.95,
+            alpha: 5e-5,
+            cycles: 25,
+        };
+        let lens = [1000, 6000];
+        let w = pcr_weights(&lens, &[0.5, 0.5], &p);
+        let before = largest_remainder(&w, 1000);
+        assert_eq!(before, pcr_counts(&lens, &[0.5, 0.5], 1000, &p));
+        assert!(
+            before[1] < 100,
+            "expanded allele is a few percent: {before:?}"
+        );
+        let sel = |min_bp, below| {
+            let mut v = w.clone();
+            SizeSelect { min_bp, below }.apply(&lens, &mut v);
+            v
+        };
+        // Short product scaled, long untouched; counts renormalise to the total.
+        let after = sel(2000, 0.05);
+        assert_eq!(after, vec![w[0] * 0.05, w[1]]);
+        let c = largest_remainder(&after, 1000);
+        assert_eq!(c.iter().sum::<u64>(), 1000);
+        assert!(c[1] > before[1] * 5, "{c:?} vs {before:?}");
+        // Exactly min_bp is kept; below = 1 is a no-op; apply itself still scales by 0.
+        assert_eq!(sel(1000, 0.0), w);
+        assert_eq!(sel(1001, 0.0), vec![0.0, w[1]]);
+        assert_eq!(largest_remainder(&sel(1001, 0.0), 10), vec![0, 10]);
+        assert_eq!(sel(9000, 1.0), w);
+        let bad = SizeSelect {
+            min_bp: 0,
+            below: -0.1,
+        }
+        .check();
+        assert_eq!(bad.len(), 2, "{bad:?}");
+        let good = SizeSelect {
+            min_bp: 1,
+            below: 1e-9,
+        };
+        assert_eq!(
+            SizeSelect {
+                min_bp: 1,
+                below: 0.0
+            }
+            .check()
+            .len(),
+            1
+        );
+        assert_eq!(good.check(), Vec::<String>::new());
     }
 }
