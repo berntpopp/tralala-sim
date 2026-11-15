@@ -10,7 +10,9 @@
 and every pack under --packs, and writes WORK/<case>/run.toml plus WORK/cases.tsv (case, kind, packs, stratum,
 class, depth, seed). Seeds are sha256(spec seed / case name), so one case never moves another.
 [cas9] / [amplicon] may set `scales = { <stratum> = [factors] }` (one case per factor, `.x<f>` names) and
-`stutter` (copied into the library; tools/sweeps/lr-native-extra.toml).
+`stutter` (copied into the library; tools/sweeps/lr-native-extra.toml). An optional [flank_deletion] writes WGS cases
+whose swept copy carries a `flank_deletion` per (locus, side, length, platform); [cas9] and [amplicon] are then
+optional (tools/sweeps/lr-flank-indel.toml).
 `summary` joins WORK/*/calls.<caller>.tsv to cases.tsv and scores on al_units (allele bp / primary motif length):
 exact, every allele within max(1 unit, 2 %) (`pm1u2pct`), mean signed error (call - al_units, summed over
 alleles), no-calls, and for vamos the mean per-unit composition accuracy (`comp_acc` column of its TSV).
@@ -140,7 +142,7 @@ def cases(spec, packs, spec_dir):
     def copy_of(p, sex):  # the copy a single-allele case varies: 1 in XY X-linked, else 2
         return 1 if sex == "XY" and p["chrom_class"] == "X" else 2
 
-    amp = spec["amplicon"]
+    amp = spec.get("amplicon", {"strata": []})
     for pid, (path, p) in sorted(packs.items()):
         if build not in p["builds"] or pid in rules["skip"]:
             continue
@@ -174,7 +176,25 @@ def cases(spec, packs, spec_dir):
                                          "reads": amp["reads"], "pcr": amp["pcr"], "adapters": amp["adapters"],
                                          "align": amp["align"]})
                 yield f"{e['pack']}.{e['name']}.amplicon", "amplicon", st, cls, "", sx, [(path, flank, haps)], lib
-    c9 = spec["cas9"]
+    fd = spec.get("flank_deletion")
+    for pid in fd["loci"] if fd else []:
+        path, p = packs[pid]
+        bands, sx = strata_bands(p, rules), sex_of(p)
+        st = next((s for s in fd["strata"] if s in bands), None)
+        if st is None:
+            sys.exit(f"sweep_long: {pid} has none of the flank_deletion strata {fd['strata']}")
+        for side in fd["sides"]:
+            for n in fd["lengths"]:
+                hap = [{"copy": copy_of(p, sx), "lengths": {bench.swept_segment(p): bands[st][0]},
+                        "flank_deletion": {"side": side, "distance": fd["distance"], "length": n}}]
+                for pl in fd["platform"]:
+                    lib = {**lib_wgs(fd["depth"]), "adapters": pl["adapters"], "align": pl["align"],
+                           "stutter": pl["stutter"]}
+                    yield (f"{pid}.{st}.fdel-{side}{n}.{pl['name']}", "wgs", st, "", fd["depth"], sx,
+                           [(path, flank, hap)], lib)
+    c9 = spec.get("cas9")
+    if not c9:
+        return
     panel = tomllib.loads((spec_dir / c9["loci_from"]).read_text())
     ids = [json.loads(Path(ROOT / loc["pack"]).read_text())["id"] for loc in panel["locus"]]
     for st in c9["strata"]:  # per locus the lengths scales_of keeps; one run per scale over the loci that kept it

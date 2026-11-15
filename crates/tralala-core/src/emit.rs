@@ -33,6 +33,8 @@ pub struct LocusTruth<'a> {
     pub chrom_len: u64,
     /// Reference bases `[start0 - 1, end)`: the VCF padding base, then the pack interval.
     pub ref_padded: &'a [u8],
+    /// The reference flanks `[left, right]` around the pack interval.
+    pub flanks: [&'a [u8]; 2],
     /// Each haplotype component with its allele (the bases between the flanks, reference
     /// orientation).
     pub haps: &'a [(&'a Haplotype, &'a [u8])],
@@ -228,7 +230,8 @@ pub fn truth_vcf(
         if let Some(rec) = vcf_record(l, has_meth)? {
             recs.push((l.chrom, interval(l)?.0, rec));
         }
-        recs.extend(snv_records(l)?.into_iter().map(|(p, r)| (l.chrom, p, r)));
+        let more = snv_records(l)?.into_iter().chain(deletion::records(l)?);
+        recs.extend(more.map(|(p, r)| (l.chrom, p, r)));
     }
     recs.sort_by_key(|r| (r.0, r.1));
     for (_, _, rec) in recs {
@@ -689,6 +692,7 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
     ]))
 }
 
+mod deletion;
 mod literal;
 use literal::class_edits_literal;
 

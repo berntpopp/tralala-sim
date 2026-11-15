@@ -74,6 +74,7 @@ fn targets(pack: &Pack, g15: &Value) -> Vec<(String, Target)> {
             fraction: 1.0,
             methylation: None,
             somatic: None,
+            flank_deletion: None,
         };
         let haps = resolve(pack, &sample, &[spec], 7).expect("resolve");
         let refs = RefSlices {

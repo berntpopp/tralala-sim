@@ -131,6 +131,53 @@ pub struct HaplotypeSpec {
     /// Expand this spec into a somatic length distribution of mosaic components.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub somatic: Option<Somatic>,
+    /// Delete `length` reference bases from one flank, `distance` bp from the repeat edge.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flank_deletion: Option<FlankDeletion>,
+}
+
+/// `flank_deletion = { side, distance, length }`: a flank deletion on this haplotype (truth.vcf
+/// gets it as its own record, so the repeat record is unchanged).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FlankDeletion {
+    pub side: FlankSide,
+    /// Bases kept between the repeat edge and the deletion, >= 1.
+    pub distance: u64,
+    /// Deleted bases, 1..=200.
+    pub length: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FlankSide {
+    Left,
+    Right,
+}
+
+impl FlankDeletion {
+    /// The deleted `[lo, hi)` within a flank of `flank_len` bases. The left flank keeps one base
+    /// before the deletion for the VCF padding base.
+    pub fn span(&self, flank_len: usize) -> crate::Result<(usize, usize)> {
+        let (d, n) = (
+            usize::try_from(self.distance).unwrap_or(usize::MAX),
+            usize::try_from(self.length).unwrap_or(usize::MAX),
+        );
+        let room = match self.side {
+            FlankSide::Left => flank_len.saturating_sub(1),
+            FlankSide::Right => flank_len,
+        };
+        if !(1..=200).contains(&n) || d == 0 || d.saturating_add(n) > room {
+            return Err(crate::Error::InvalidConfig(vec![format!(
+                "flank_deletion {self:?}: need length 1..=200, distance >= 1 and distance + \
+                 length within the {flank_len} bp flank (left: {room})"
+            )]));
+        }
+        Ok(match self.side {
+            FlankSide::Left => (flank_len - d - n, flank_len - d),
+            FlankSide::Right => (d, d + n),
+        })
+    }
 }
 
 /// `somatic = { segment, sd, components, shift }`: `components` equal-fraction components whose

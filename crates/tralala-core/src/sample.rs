@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::Error;
-use crate::config::{HaplotypeSpec, Sample, Somatic};
+use crate::config::{FlankDeletion, HaplotypeSpec, Sample, Somatic};
 use crate::grammar::{ChainSampler, sample_length};
 use crate::pack::{ChromClass, LengthModel, Pack, Segment};
 use crate::rng::Stream;
@@ -49,6 +49,7 @@ pub struct Haplotype {
     pub methylation: Option<f64>,
     /// The somatic distribution this component was drawn from, if any.
     pub somatic: Option<Somatic>,
+    pub flank_deletion: Option<FlankDeletion>,
 }
 
 fn config_err(msg: String) -> Error {
@@ -144,6 +145,7 @@ pub fn resolve(
                 fraction: 1.0,
                 methylation: None,
                 somatic: None,
+                flank_deletion: None,
             };
             out.push(resolve_one(pack, &spec, master_seed, copy, 1)?);
         }
@@ -423,6 +425,7 @@ fn resolve_one(
         segments,
         methylation,
         somatic: spec.somatic.clone(),
+        flank_deletion: spec.flank_deletion,
     })
 }
 

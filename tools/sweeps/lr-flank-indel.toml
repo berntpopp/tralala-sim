@@ -1,0 +1,47 @@
+# Long-read stress set: the expanded allele carries a 25 / 50 bp deletion 30 bp from the repeat edge, left or right
+# (tools/sweep_long.py). A real PureTarget FXN sample has a ~45 bp flank deletion that broke a caller's anchor probe;
+# this asks which callers still size the repeat when an anchor next to it is gone. truth.vcf has the deletion as its
+# own record, so REPCN is the same as without it.
+#   python3 -I tools/sweep_long.py write tools/sweeps/lr-flank-indel.toml --fasta hg38.fa --out WORK
+# 8 loci x 2 sides x 2 lengths x 2 platforms = 64 WGS cases.
+seed     = 20261115
+build    = "hg38"
+flank_bp = 25000
+
+# No plain WGS strata cases; [flank_deletion] writes this set's cases (no [cas9] / [amplicon]).
+[wgs]
+depths   = []
+adapters = ["native_hifi"]
+align    = { native_hifi = "minimap2_hifi" }
+
+# lr-native-extra's rules.
+[strata]
+very_long_bp     = 5000
+very_long_min_bp = 300
+very_long_packs  = ["DM1_DMPK", "FRDA_FXN", "CANVAS_RFC1"]
+skip             = []
+
+[classes]
+enabled = false
+
+[flank_deletion]
+loci     = ["FRDA_FXN", "FXS_FMR1", "DM1_DMPK", "FTDALS1_C9orf72", "HD_HTT", "SCA1_ATXN1", "CANVAS_RFC1",
+            "SCA27B_FGF14"]
+strata   = ["expanded", "very_long"] # the first one a locus has
+sides    = ["left", "right"]
+lengths  = [25, 50]
+distance = 30
+depth    = 30
+
+# The HG002-calibrated WGS stutter of each native adapter stands in for its repeat-length noise.
+[[flank_deletion.platform]]
+name     = "hifi"
+adapters = ["native_hifi"]
+align    = { native_hifi = "minimap2_hifi" }
+stutter  = { per_unit = 0.002, expand_fraction = 0.65 }
+
+[[flank_deletion.platform]]
+name     = "ont"
+adapters = ["native_ont"]
+align    = { native_ont = "minimap2_ont" }
+stutter  = { per_unit = 0.002, expand_fraction = 0.6 }
