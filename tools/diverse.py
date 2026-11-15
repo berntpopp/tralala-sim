@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bench  # noqa: E402
+from sweep_long import pack_files  # noqa: E402
 
 SEED = 20261113
 READ = 150
@@ -189,7 +190,7 @@ def plan(packs, builds):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("work")
-    ap.add_argument("--packs", default=str(Path(__file__).resolve().parent.parent / "packs"))
+    ap.add_argument("--packs", default=":".join(str(Path(__file__).resolve().parent.parent / d) for d in ("packs", "packs-region")))
     ap.add_argument("--fasta", action="append", required=True, help="BUILD=FASTA (hg38 required)")
     ap.add_argument("--reseq-profile", required=True)
     a = ap.parse_args()
@@ -200,7 +201,7 @@ def main():
     adapters = work / "adapters-reseq2"
     bench.reseq_adapters(a.reseq_profile, adapters)
     jobs, rows = [], ["sweep_dir\tindex\tstratum\tpack\tbuild\tarm\tsex\tcoverage\tlengths\tnormal_max"]
-    for arm, build, sex, cov, path, p, st in plan(sorted(Path(a.packs).glob("*/pack.json")), sorted(fasta)):
+    for arm, build, sex, cov, path, p, st in plan(pack_files(a.packs), sorted(fasta)):
         if not st:
             continue
         name = f"{build}-{p['id']}-{sex}-{cov}x"

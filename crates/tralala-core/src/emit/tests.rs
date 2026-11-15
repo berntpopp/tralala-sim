@@ -366,7 +366,9 @@ fn eh_regions_multi_state_chains() {
         "chr\t45422678\t45422801\tID=CCD_RUNX2;MOTIFS=GCD,CAR;STRUC=(CAR)nGAG(GCD)n\n"
     );
     // Two tracts with the 84 bp reference gap as a literal between them.
-    let arx = pack(include_str!("../../../../packs/REGION_ARX/pack.json"));
+    let arx = pack(include_str!(
+        "../../../../packs-region/REGION_ARX/pack.json"
+    ));
     let gap =
         "CCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGT";
     let body = format!(

@@ -55,7 +55,7 @@ def add_args(k):
                    help="tralala: keep the caller's default --max-long-reads even for --assay amplicon")
     k.add_argument("--tralala-cram", action="store_true",
                    help="tralala: pass a CRAM input as is (a caller built with CRAM support), not cut to a BAM")
-    k.add_argument("--packs", type=Path, help="tralala_pack: the pack dir the runs were simulated from (<id>/pack.json)")
+    k.add_argument("--packs", help="tralala_pack: the pack dir(s) the runs were simulated from, colon-separated (<id>/pack.json)")
     k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
                    "named tralala; install it under another name)")
     k.add_argument("--tool-path", default="", help="dirs prepended to PATH for these callers (LAST, otter, ...)")
@@ -353,7 +353,8 @@ def tralala_pack(a, bam, d, out, ls):
         sys.exit(f"bench: {d}/truth.vcf has no ##tralala_build header")
     pk = out / "packs"
     for i, *_ in ls:
-        src = (a.packs / i / "pack.json").resolve()
+        src = next((p for p in (Path(d) / i / "pack.json" for d in str(a.packs).split(":")) if p.is_file()),
+                   Path(str(a.packs).split(":")[0]) / i / "pack.json").resolve()
         if not src.is_file():
             sys.exit(f"bench: no pack {src} for locus {i}")
         (pk / i).mkdir(parents=True, exist_ok=True)
