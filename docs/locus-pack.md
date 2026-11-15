@@ -63,6 +63,10 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   ordered by `min`, never overlaps, and only its last band may be open-ended (`max: null`). An allele
   class may carry its own `bands` (same shape), e.g. SCA1 `pure` (uninterrupted CAG): normal ≤35,
   intermediate 36-38, pathogenic ≥39, while CAT-interrupted alleles use `ranges.bands`.
+- **Zygosity:** `ranges.zygosity_rule` (`monoallelic` or `biallelic`) says how many alleles in a band make
+  the genotype affected. The optional `ranges.risk_zygosity_rule` overrides it for `risk` and
+  `reduced_penetrance` bands, for a locus with a recessive disease and a dominant risk (e.g. a GLS
+  heterozygous expansion as a risk, biallelic ≥680 as glutaminase deficiency); absent means `zygosity_rule`.
 - **Precedence (#86)** for classifying an allele, from its counted units (`ranges.counted_segments`):
   1. The allele's class has `bands`: they classify it, and `ranges.bands` are not used for it.
   2. Otherwise `ranges.bands` classify it.
