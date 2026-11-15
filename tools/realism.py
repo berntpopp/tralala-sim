@@ -30,6 +30,7 @@ MD = re.compile(r"(\d+)|(\^[A-Z]+)|([A-Z])")
 SKIP = 0x4 | 0x100 | 0x800 | 0x400 | 0x200  # unmapped, secondary, supplementary, duplicate, QC fail
 NEAR = 50  # bp around the repeat that still counts as `repeat` class; also the fixed-end tolerance
 ANCHOR = 10  # ref bases a spanning read must align on each side of the repeat
+PAD = 5  # the span is read over the repeat +- PAD (minus 2 PAD): aligners left-align an expansion onto the anchor base
 GC_BIN = 100  # flank bin size for the GC-depth relation
 CATS = {
     "mapq": ["0", "1-19", "20-39", "40-59", "60+"],
@@ -65,12 +66,12 @@ def parse_read(line, rs, re_):
         return None
     pos = int(f[3]) - 1
     r, q, qlen, sclip, blocks, ins, dels, xpos = pos, 0, 0, 0, [], [], [], []
-    q_at = {}  # query offset of the first base aligned at or after ref rs / re_
+    q_at = {}  # query offset of the first base aligned at or after ref rs - PAD / re_ + PAD
     has_eqx = False
     for n, op in CIGAR.findall(f[5]):
         n = int(n)
         if op in "M=X":
-            for x in (rs, re_):
+            for x in (rs - PAD, re_ + PAD):
                 if x not in q_at and x < r + n:
                     q_at[x] = q + max(0, x - r)
             blocks.append((r, r + n))
@@ -82,7 +83,7 @@ def parse_read(line, rs, re_):
             ins.append(r)
             q, qlen = q + n, qlen + n
         elif op in "DN":
-            for x in (rs, re_):
+            for x in (rs - PAD, re_ + PAD):
                 if x not in q_at and x < r + n:
                     q_at[x] = q
             if op == "D":
@@ -109,8 +110,8 @@ def parse_read(line, rs, re_):
         elif t.startswith("NM:i:"):
             nm = int(t[5:])
     span = None
-    if pos <= rs - ANCHOR and r >= re_ + ANCHOR and rs in q_at and re_ in q_at:
-        span = q_at[re_] - q_at[rs]
+    if pos <= rs - PAD - ANCHOR and r >= re_ + PAD + ANCHOR and rs - PAD in q_at and re_ + PAD in q_at:
+        span = q_at[re_ + PAD] - q_at[rs - PAD] - 2 * PAD
     return {"name": f[0], "flag": flag, "pos": pos, "end": r, "mapq": int(f[4]), "tlen": abs(int(f[8])),
             "qlen": qlen, "sclip": sclip, "blocks": blocks, "ins": ins, "dels": dels, "mm": mm_pos, "nm": nm,
             "span": span}
