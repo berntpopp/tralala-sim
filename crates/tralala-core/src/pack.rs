@@ -45,6 +45,9 @@ pub struct Pack {
     pub variant_rules: Vec<VariantRule>,
     #[serde(default)]
     pub paralogs: Vec<Paralog>,
+    /// Paralog or pseudogene sequences a caller masks (`k`-mers); data only, never read by the simulator.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub decoy_sequences: Vec<String>,
     #[serde(default)]
     pub assays: Assays,
     #[serde(default)]
@@ -290,6 +293,10 @@ pub struct AlleleClass {
     /// A block duplication applied when the structure is resolved (before variants and SNPs).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub duplicate: Option<Duplicate>,
+    /// Classification bands for alleles of this class; they replace `ranges.bands` (precedence:
+    /// `docs/locus-pack.md`). Truth labels only, never sampling.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bands: Vec<Band>,
 }
 
 /// `copies` extra copies of units `start..=end` (1-based, of the source array) of the `array`
@@ -445,6 +452,7 @@ pub struct Report {
     pub warnings: Vec<String>,
 }
 
+mod classify;
 mod reference;
 mod structure;
 mod validate;

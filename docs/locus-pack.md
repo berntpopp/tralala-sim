@@ -55,7 +55,21 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   one record over its whole interval (ponytail; upgrade: one record per tract).
 - **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
-  `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`.
+  `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`. A band list is
+  ordered by `min`, never overlaps, and only its last band may be open-ended (`max: null`). An allele
+  class may carry its own `bands` (same shape), e.g. SCA1 `pure` (uninterrupted CAG): normal ≤35,
+  intermediate 36-38, pathogenic ≥39, while CAT-interrupted alleles use `ranges.bands`.
+- **Precedence (#86)** for classifying an allele, from its counted units (`ranges.counted_segments`):
+  1. The allele's class has `bands`: they classify it, and `ranges.bands` are not used for it.
+  2. Otherwise `ranges.bands` classify it.
+  3. Either way, a class `label` of `benign` demotes the allele to normal at any length (FRDA
+     `gaagga_nonpathogenic`). `pathogenic`, `uncertain` and `risk` labels never promote: with bands, a
+     20-CAG HTT allele of class `loss_of_interruption` is normal.
+  4. No bands at all (motif-gated packs, e.g. CANVAS_RFC1, FAME*): the class `label` classifies the allele;
+     the reference allele (no class) and an unlabelled class are normal.
+  Bands and labels are truth labels for callers and reports; the simulator never samples from them.
+- **Decoys:** `decoy_sequences` (ACGT) are paralog or pseudogene sequences a caller masks as k-mers (e.g. CELP
+  for CEL); data only, the simulator never reads them.
 - **Builds:** each build (hg19, hg38, T2T-CHM13, or any other) has its own coordinate block
   (0-based, half-open), reference-allele description and optional patches. Patches must lie inside
   the locus interval, which the sampled segments replace: they record what a build lacks (XYLT1 in

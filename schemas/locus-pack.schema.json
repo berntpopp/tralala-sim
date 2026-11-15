@@ -82,7 +82,9 @@
         "properties": {
           "id": {"type": "string"},
           "weight": {"type": "number", "minimum": 0},
-          "label": {"enum": ["benign", "pathogenic", "uncertain", "risk"]},
+          "label": {"enum": ["benign", "pathogenic", "uncertain", "risk"],
+                    "description": "Class significance. With length bands (ranges.bands or this class's bands) only benign counts: it demotes the allele to normal at any length; pathogenic, uncertain and risk never promote. Without any bands the label classifies the allele (docs/locus-pack.md, Precedence)."},
+          "bands": {"$ref": "#/$defs/bands", "description": "Bands for alleles of this class; they replace ranges.bands for them (docs/locus-pack.md, Precedence)"},
           "methylation": {"type": "number", "minimum": 0, "maximum": 1, "description": "Default fraction of CpGs methylated for haplotypes of this class"},
           "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}},
           "duplicate": {"type": "object", "additionalProperties": false, "required": ["segment", "start", "end", "copies"],
@@ -99,20 +101,7 @@
         "note": {"type": "string"},
         "counted_segments": {"type": "array", "items": {"type": "string"}},
         "zygosity_rule": {"enum": ["monoallelic", "biallelic"]},
-        "bands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["label", "min", "max"],
-            "properties": {
-              "label": {"enum": ["normal", "intermediate", "premutation", "reduced_penetrance", "uncertain", "pathogenic", "risk", "contraction_pathogenic"]},
-              "min": {"type": "integer", "minimum": 0},
-              "max": {"type": ["integer", "null"], "minimum": 0},
-              "phenotype": {"type": "string"}
-            }
-          }
-        }
+        "bands": {"$ref": "#/$defs/bands"}
       }
     },
     "variants": {
@@ -161,6 +150,8 @@
         }
       }
     },
+    "decoy_sequences": {"type": "array", "items": {"$ref": "#/$defs/dna"},
+                        "description": "Paralog or pseudogene sequences a caller masks as k-mers; never read by the simulator"},
     "paralogs": {
       "type": "array",
       "items": {
@@ -213,6 +204,21 @@
   },
   "$defs": {
     "dna": {"type": "string", "pattern": "^[ACGT]+$"},
+    "bands": {
+      "type": "array",
+      "description": "Copy-number bands ordered by min, not overlapping; only the last may be open-ended (max null)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "min", "max"],
+        "properties": {
+          "label": {"enum": ["normal", "intermediate", "premutation", "reduced_penetrance", "uncertain", "pathogenic", "risk", "contraction_pathogenic"]},
+          "min": {"type": "integer", "minimum": 0},
+          "max": {"type": ["integer", "null"], "minimum": 0},
+          "phenotype": {"type": "string"}
+        }
+      }
+    },
     "weights": {
       "type": "object",
       "minProperties": 1,
