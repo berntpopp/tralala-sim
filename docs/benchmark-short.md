@@ -290,3 +290,30 @@ three simulated replicates (23/23 for 23/28).
 adVNTR on ADTKD_MUC1 (diverse set): `RU count lower bounds: 3/3` with no spanning reads. A 150 bp read
 cannot span a VNTR of about 4 kb with 60 bp units, so adVNTR reports a lower bound, not a genotype. This is a
 limit of short reads, not a setup error.
+
+## tralala caller (2026-11-15)
+
+The Rust genotyper `tralala` (berntpopp/tralala at ea1372e, 0.1.0) as `--caller tralala_caller`
+(`catalogs/trgt.bed`, `--sex`, tech/assay/PCR auto; CRAM cut to the loci first, it reads BAM only).
+
+Diverse set, ReSeq2 arm, hg38, exact / within 10 % (per allele row of `callers_short.py table`):
+
+| Stratum | ExpansionHunter | GangSTR | HipSTR | STRling | ScatTR | tralala |
+|---|---|---|---|---|---|---|
+| normal | 0.88 / 0.94 | 0.54 / 0.63 | 0.42 / 0.43 | 0.00 / 0.02 | 0.05 / 0.14 | 0.62 / 0.69 |
+| intermediate | 0.87 / 0.91 | 0.48 / 0.64 | 0.41 / 0.41 | 0.00 / 0.05 | 0.02 / 0.16 | 0.69 / 0.72 |
+| exp_in_read | 0.92 / 0.96 | 0.35 / 0.49 | 0.25 / 0.25 | 0.01 / 0.12 | 0.00 / 0.04 | 0.59 / 0.69 |
+| beyond_2x | 0.07 / 0.37 | 0 / 0 | 0 / 0 | 0.01 / 0.08 | 0.01 / 0.30 | 0.01 / 0.33 |
+| beyond_5x | 0.07 / 0.07 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0.18 | 0.01 / 0.25 |
+| very_long | 0.07 / 0.07 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0.15 | 0.02 / 0.15 |
+| class | 0.31 / 0.31 | 0.04 / 0.17 | 0.04 / 0.04 | 0 / 0 | 0 / 0.12 | 0.17 / 0.38 |
+
+Expansion detection (an expanded allele called above the normal band): 383/389, as GangSTR (ExpansionHunter
+385/391); normal genotypes called normal 72/73. Beyond the read length it sizes better than ExpansionHunter
+(within 10 % on 0.25 of `beyond_5x`, EH 0.07).
+
+Twin60 (CHM1–CHM13, 20 loci): sim 46/60 exact, real 33/60 (11/20 loci; ExpansionHunter 17/21). The misses
+have one pattern: a homozygous or near-normal locus gets a spurious long second allele with low GQ (1–4), no
+in-repeat (IRR) reads and a wide CI, e.g. SCA2 22/22 called 22/38, EPM1 3/3 called 3/6, FRAXG 15/16 called 15/31.
+That allele seems to come from spanning-pair evidence alone; with it fixed (or GQ-filtered) its exact rate on
+normal loci should approach ExpansionHunter's. Not verified.
