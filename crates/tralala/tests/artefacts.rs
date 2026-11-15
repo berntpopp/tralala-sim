@@ -221,3 +221,34 @@ fn artefact_rates_are_validated() {
     let (o, _) = run("key", "stutter = { rate = 0.1 }\n", 1);
     assert!(!o.status.success(), "unknown stutter key accepted");
 }
+
+#[test]
+fn size_select_is_wired_and_checked() {
+    // Every product is short, so a uniform scale leaves the split, and the reads, unchanged.
+    let plain = ok("ss_plain", "", 1);
+    let scaled = ok(
+        "ss_half",
+        "size_select = { min_bp = 1000000, below = 0.5 }\n",
+        1,
+    );
+    // Read ids carry the config fingerprint; every other column must match.
+    let tail =
+        |o: &Path| -> Vec<Vec<String>> { rows(o).into_iter().map(|r| r[1..].to_vec()).collect() };
+    assert_eq!(tail(&plain), tail(&scaled));
+    let (o, _) = run(
+        "ss_all",
+        "size_select = { min_bp = 1000000, below = 0.0 }\n",
+        1,
+    );
+    let e = String::from_utf8_lossy(&o.stderr);
+    assert!(
+        !o.status.success() && e.contains("removes every product"),
+        "{e}"
+    );
+    let (o, _) = run("ss_bad", "size_select = { min_bp = 0, below = 2.0 }\n", 1);
+    let e = String::from_utf8_lossy(&o.stderr);
+    assert!(
+        e.contains("min_bp must be > 0") && e.contains("below 2 must be"),
+        "{e}"
+    );
+}

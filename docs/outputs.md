@@ -317,6 +317,7 @@ reads        = 2000
 adapters     = ["pbsim3_clr"]
 stutter      = { per_unit = 0.005, expand_fraction = 0.1 }  # expand_fraction defaults to 0.1
 chimera_rate = 0.01
+size_select  = { min_bp = 1000, below = 0.05 }               # optional, absent = none
 ```
 
 An amplicon library first locates the assay's primers on each haplotype: the forward primer and
@@ -325,6 +326,13 @@ the reverse site downstream, or the run stops. Reads are split across haplotypes
 using largest remainder, ties to the lower index (MucOneUp rounds half to even, so an exact tie
 such as 101 reads over two equal alleles gives 51/50 here and 50/51 there; see
 `fixtures/parity/README.md`).
+
+`size_select` models post-PCR size selection (beads or gel): after the PCR weights are computed,
+every product shorter than `min_bp` (> 0) keeps `below` (in [0, 1]) of its weight, and the reads
+are split by the renormalised weights; a product of exactly `min_bp` is kept whole. Labs do this
+to enrich expanded alleles: Mangin et al. 2021 (DM1, HiFi; PMC7962047) removed the normal-allele
+product with AMPure beads. Without it, the PCR length bias leaves a 6 kb allele at a few percent
+of reads. A selection that removes every product of a locus stops the run.
 
 Packs with a published primer pair (`assays.amplicon[].name`, cited in the pack provenance):
 ADTKD_MUC1 (`wenzel2018_lr_pcr`), FXS_FMR1 (`fu1991_c_f`), CANVAS_RFC1 (`cortese2019_flanking`),

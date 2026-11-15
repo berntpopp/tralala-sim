@@ -278,6 +278,24 @@ fn repeat_ids(pack: &Pack) -> BTreeSet<&str> {
         .collect()
 }
 
+/// PCR read split per product, after the optional size selection.
+fn amplicon_counts(
+    lens: &[usize],
+    fractions: &[f64],
+    reads: u64,
+    pcr: &tralala_core::pack::PcrParams,
+    size_select: Option<&library::SizeSelect>,
+) -> Res<Vec<u64>> {
+    let mut weights = library::pcr_weights(lens, fractions, pcr);
+    if let Some(s) = size_select {
+        s.apply(lens, &mut weights);
+        if reads > 0 && weights.iter().all(|&w| w <= 0.0) {
+            return Err(format!("size_select {s:?} removes every product"));
+        }
+    }
+    Ok(library::largest_remainder(&weights, reads))
+}
+
 /// Library `li`'s jobs. Amplicon artefacts (streams `artefact/{li}/...`) follow their parent.
 pub(super) fn library_jobs<'a>(
     lib: &Library,
@@ -289,7 +307,11 @@ pub(super) fn library_jobs<'a>(
     match lib {
         Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, beds.probes.get(&li)),
         Library::Amplicon {
-            assay, reads, pcr, ..
+            assay,
+            reads,
+            pcr,
+            size_select,
+            ..
         } => {
             let l = loci
                 .iter()
@@ -320,7 +342,8 @@ pub(super) fn library_jobs<'a>(
                 .map_err(ctx(&l.pack.id))?;
             let lens: Vec<usize> = spans.iter().map(|(s, e)| e - s).collect();
             let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
-            let counts = library::pcr_counts(&lens, &fractions, *reads, &params);
+            let counts = amplicon_counts(&lens, &fractions, *reads, &params, size_select.as_ref())
+                .map_err(|e| format!("library {assay}: {e} of {}", l.pack.id))?;
             let products = Products {
                 haps: &l.asm,
                 spans: &spans,
