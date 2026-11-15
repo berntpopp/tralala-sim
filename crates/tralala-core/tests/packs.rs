@@ -130,6 +130,18 @@ fn missing_ranges_provenance() {
 }
 
 #[test]
+fn risk_zygosity_rule_parses_and_rejects_unknown() {
+    let mut v: Value = serde_json::from_str(&pack_text("GDPAG_GLS")).unwrap();
+    v["ranges"]["risk_zygosity_rule"] = json!("monoallelic");
+    assert!(Pack::from_json(&v.to_string()).is_ok());
+    v["ranges"]["risk_zygosity_rule"] = json!("dominant");
+    match Pack::from_json(&v.to_string()) {
+        Err(Error::Json(e)) => assert!(e.to_string().contains("unknown variant `dominant`"), "{e}"),
+        other => panic!("expected a JSON error, got {other:?}"),
+    }
+}
+
+#[test]
 fn bad_build_interval() {
     rejects(
         |v| v["builds"]["hg38"]["start0"] = v["builds"]["hg38"]["end"].clone(),

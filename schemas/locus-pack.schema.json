@@ -101,6 +101,7 @@
         "note": {"type": "string"},
         "counted_segments": {"type": "array", "items": {"type": "string"}},
         "zygosity_rule": {"enum": ["monoallelic", "biallelic"]},
+        "risk_zygosity_rule": {"enum": ["monoallelic", "biallelic"], "description": "zygosity for risk and reduced_penetrance bands; absent means zygosity_rule"},
         "bands": {"$ref": "#/$defs/bands"}
       }
     },
