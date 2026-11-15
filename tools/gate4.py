@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+import score as sc  # noqa: E402  -- aliased: gate4.score is the subcommand
 from sweep_long import case_seed  # noqa: E402
 
 SEED, ANCHOR = 20261116, 20
@@ -98,9 +99,11 @@ def verdicts(work, caller):
                 continue
             for r in rows:
                 truth, call = r["truth_repcn"], r["eh_repcn"]
-                if max(int(x) for x in r["truth_al_bp"].split("/")) > longest:
+                if sc.na(pack, d.name.split("-", 1)[0], "") == "na":
+                    excluded.append((tech, pack, truth, "repeat absent from this build's reference (patched pack)"))
+                elif max(int(x) for x in r["truth_al_bp"].split("/")) > longest:
                     excluded.append((tech, pack, truth, f"allele {r['truth_al_bp']} bp > {longest}"))
-                elif sorted(call.split("/")) == sorted(truth.split("/")) and call != ".":
+                elif sc.scored(caller, r)["exact"]:  # pack arm: truth REPCN; catalogue arm: al_units (#87)
                     passed.append((tech, pack, truth, call))
                 else:
                     failed.append((tech, pack, truth, call))
