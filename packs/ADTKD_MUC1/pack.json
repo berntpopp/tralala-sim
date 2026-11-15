@@ -424,7 +424,7 @@
     "commit": "e85ccdf",
     "file": "config.json",
     "lines": "197-502",
-    "note": "converted to {start, del_len, ins}; equivalence checked per unit; Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC)",
+    "note": "converted to {start, del_len, ins}; equivalence checked per unit; Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC); dupC allowed in every unit with the 7-C tract at 53-59 (5,B,D,K,M,N,O,P,Q,R,W,X; MucOneUp: X only), Kirby 2013 PMID:23396133 and Saei 2023 PMID:37456840 Table S3 (dupC called in motifs 5 and W); ins25bp start 31 equals Saei Table S3 J/A/N POS 30 T>T+25 (reverse-complement motif coordinates)",
     "source": "MucOneUp"
    }
   ]
@@ -834,6 +834,17 @@
   },
   "dupC": {
    "allowed_units": [
+    "5",
+    "B",
+    "D",
+    "K",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "W",
     "X"
    ],
    "citation": "Kirby et al. 2013, PMID:23396133, 10.1038/ng.2543",
