@@ -107,8 +107,9 @@ def short_rows(work, caller):
         tsv = calls_file(sweep, caller)
         if tsv.exists():
             have.add(sweep)
-            for r in read_tsv(tsv):
-                calls.setdefault(r["run"], []).append(r)
+            for r in read_tsv(tsv):  # a single-run sweep dir (gate4.py) names itself, not <dir>/sweep-0000
+                run = r["run"] if r["run"] in meta else f"{r['run']}/sweep-0000"
+                calls.setdefault(run, []).append(r)
     for run, (sweep, tech, stratum) in sorted(meta.items()):
         rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
         if rs == [None] or sweep not in have:
