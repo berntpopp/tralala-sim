@@ -130,12 +130,14 @@ fn variant_strictness() {
         matches!(dup, Err(Error::Variant { .. })),
         "duplicate target"
     );
-    let three = with(vec![
+    // Units 5, X and X carry the 7-C tract that dupC needs.
+    let four = with(vec![
+        place("dupC", None),
         place("dupC", None),
         place("dupC", None),
         place("dupC", None),
     ]);
-    assert!(three.is_err(), "only two X units");
+    assert!(four.is_err(), "only three 7-C units");
     assert!(with(vec![place("nope", None)]).is_err());
     assert!(with(vec![place("ins16bp", None)]).is_ok(), "C at unit 6");
 }

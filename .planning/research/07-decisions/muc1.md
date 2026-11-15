@@ -159,3 +159,24 @@ Consequence for packs and assay profiles: cite 0.39 as "MucOneUp preprint SM1 (T
 5. **Grammar:** Vrbacká alleles with no V (X→6) and replaced terminal units (`7'`, `aO`, `aS`, `bD`) break the fixed suffix. Should the suffix become a fitted sub-chain, or should these alleles be rejected with an error?
 6. **#18:** is there a citable source for the 1,043-exome penalty derivation, the 1.4 ratio and the NanoSim 0.325 factor, for example an unpublished CerKiD analysis or a planned v2 supplement? Or should packs cite them as "MucOneUp docs @commit"?
 7. **Rule 5:** confirm that committing fitted aggregates (pmf and matrix) derived from patient structures is acceptable, while the per-allele strings stay out of the repo.
+
+---
+
+## v0.2.0 design 4.3: dupC units and ins25bp start (2026-11-15)
+
+Checked against Saei et al. 2023 (iScience, PMID:37456840, PMC10338300), Table S3 (`mmc4.xlsx`), whose
+Kestrel rows give motif, POS, REF and ALT in reverse-complement motif coordinates. Motifs were matched to pack
+units by sequence.
+
+- **dupC units: widened to every unit with the 7-C tract at 53-59** (5, B, D, K, M, N, O, P, Q, R, W, X;
+  MucOneUp allows X only). dupC is the extra C of that tract (Kirby 2013, PMID:23396133), and Table S3
+  assigns dupC calls to many such motifs, W among them (16 rows) and 5. Kestrel's motif assignment is a best k-mer
+  match, so the table does not limit the set; the sequence rule does. **W is included**: it has the same tract
+  and Table S3 calls dupC in it. Port correction 4 (`tools/port_muconeup.py`).
+- **ins25bp: start 31 stays; the caller fork's `ins25bp_saei` (start 30) is wrong.** Table S3 reports the
+  25-bp insertion as motif J (5 rows), A and N at POS 30, `T` > `T` + `GTGTCCGGAGCCCGGGGCCGGCCTG`.
+  Applying that record to the reverse-complemented unit and converting back gives exactly the pack edit
+  `{start: 31, del_len: 0, ins: CAGGCCGGCCCCGGGCTCCGGACAC}` on J, A and N; start 30 gives a different
+  sequence. The fork likely took the reverse-complement POS as the coding start.
+- `allowed_units` of ins25bp (A, B, J, K, N, S, X) is left as is: the paper attests J, A and N, and does not
+  rule out the others (builder's call, design 4.3: the sim copy is canonical).

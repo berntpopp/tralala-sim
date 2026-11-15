@@ -9,7 +9,7 @@ types (spec: .planning/research/01-muconeup.md section 2.3) to one generic form:
 The script proves the conversion by applying both semantics to every catalogued variant on every
 allowed unit and requiring identical output. It exits non-zero on any difference.
 
-Three explicit corrections to the MucOneUp data (user-approved; evidence in
+Four explicit corrections to the MucOneUp data (user-approved; evidence in
 .planning/research/07-decisions/muc1.md, issues #1, #3, #19):
   1. Unit L gets A, not G, at position 49 (Wenzel 2018 Fig. 5). Parity fixtures keep MucOneUp's L.
   2. The default VNTR length model is a two-component normal mixture fitted by EM to the 37
@@ -17,6 +17,8 @@ Three explicit corrections to the MucOneUp data (user-approved; evidence in
      stays available as the weight-0 allele class `muconeup_parity` (select it with
      `class = "muconeup_parity"` on a `[[locus.haplotype]]`).
   3. Olinger 2020 is PMID 32450155, not 32647000.
+  4. dupC may sit in every unit with the 7-C tract at 53-59, not only X (v0.2.0 design 4.3; Kirby 2013,
+     PMID:23396133; Saei 2023 Table S3, PMID:37456840).
 """
 import json
 import math
@@ -81,6 +83,13 @@ def olinger(citation):
     """Correction 3 (#19): MucOneUp cites Olinger 2020 with PMID 32647000 (an unrelated paper)."""
     return citation and re.sub(r"Olinger et al\. 2020, PMID:(32647000|32450155)",
                                "Olinger et al. 2020, Kidney Int 98(3):717-731, PMID:32450155", citation)
+
+# Correction 4 (v0.2.0 design 4.3): dupC is the extra C of the 7-C tract at 53-59 (Kirby 2013), so every unit
+# carrying that tract may take it; MucOneUp allows X only. Saei 2023 Table S3 calls dupC in motif 5 and W, too.
+C7 = sorted(u for u, s in units.items() if s[52:59] == "C" * 7 and s[51] != "C" and s[59] != "C")
+if "X" not in C7 or cfg["mutations"]["dupC"]["allowed_repeats"] != ["X"]:
+    raise SystemExit(f"dupC: expected MucOneUp allowed_repeats [X] and X in the C7 units, got {C7}")
+cfg["mutations"]["dupC"]["allowed_repeats"] = C7
 
 variants, checked = {}, 0
 for name, v in sorted(cfg["mutations"].items()):
@@ -228,7 +237,11 @@ pack = {
         "/ranges": [{"source": "GeneReviews", "id": "NBK153723",
                      "note": "ADTKD-MUC1 is frameshift-driven; VNTR length is not diagnostic"}],
         "/variants": src("197-502", "converted to {start, del_len, ins}; equivalence checked per unit; "
-                         "Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC)"),
+                         "Olinger 2020 PMID corrected from 32647000 to 32450155 (Europe PMC); "
+                         "dupC allowed in every unit with the 7-C tract at 53-59 (" + ",".join(C7) + "; MucOneUp: X "
+                         "only), Kirby 2013 PMID:23396133 and Saei 2023 PMID:37456840 Table S3 (dupC called in motifs "
+                         "5 and W); ins25bp start 31 equals Saei Table S3 J/A/N POS 30 T>T+25 (reverse-complement "
+                         "motif coordinates)"),
         "/variant_rules": [{"source": "04-loci/MUC1.md", "note": "net +1 (mod 3) indel in any unit"}],
         "/assays/amplicon": src("540-551", "PMID 29520014"),
         "/modules/snapshot": src("582-630"),
