@@ -1,7 +1,8 @@
 """Read realism: compare a real and a simulated BAM/CRAM over the repeat loci of a BED, per locus and pooled.
 
     python3 -I tools/realism.py --bed loci.bed --real HG002.bam --sim a.bam --sim b.bam \
-        [--real2 other_real.bam] [--reference hg38.fa] [--window 1500] [--tsv out.tsv]
+        [--real2 other_real.bam] [--reference hg38.fa] [--window 1500] [--tsv out.tsv] \
+        [--truth-real real.tsv --truth-sim sim.tsv]
 
 BED: chrom, start0, end (the repeat interval), name. Each locus is read as start0 - window .. end + window with
 `samtools view` (primary alignments only: unmapped, secondary, supplementary, duplicate and QC-fail records are
@@ -36,6 +37,7 @@ CATS = {
     "mismatches_per_read": ["0", "1", "2", ">=3"],
     "indels_per_read": ["0", "1", ">=2"],
     "repeat_len_dev_bp": ["0", "1-2", "3-5", ">=6"],
+    "repeat_len_err_bp": ["<=-6", "-5..-3", "-2..-1", "0", "+1..+2", "+3..+5", ">=+6"],
     "gc_bin": ["<0.35", "0.35-0.45", "0.45-0.55", "0.55-0.65", ">=0.65"],
 }
 
@@ -170,13 +172,15 @@ def bin_of(metric, v):
         return 0 if v == 0 else 1 if v < 20 else 2 if v < 40 else 3 if v < 60 else 4
     if metric == "gc_bin":
         return min(4, max(0, int((v - 0.25) / 0.1)))
+    if metric == "repeat_len_err_bp":  # signed: a biased length shows here, not in the spread around the mode
+        return sum(v >= e for e in (-5, -2, 0, 1, 3, 6))
     edges = {"mismatches_per_read": (1, 2, 3), "indels_per_read": (1, 2), "repeat_len_dev_bp": (1, 3, 6)}[metric]
     return sum(v >= e for e in edges)
 
 
-def locus_features(reads, locus, window, gc):
+def locus_features(reads, locus, window, gc, truth=None):
     """Continuous metrics -> {metric: [values]}, categorical -> {metric: Counter(bin)}, per-locus scalars ->
-    {metric: value}."""
+    {metric: value}. truth: the sample's allele lengths (bp over the BED interval), for the signed length error."""
     chrom, rs, re_, _ = locus
     cont, cat, scal = defaultdict(list), defaultdict(Counter), {}
     lo, hi = rs - window, re_ + window
@@ -222,6 +226,12 @@ def locus_features(reads, locus, window, gc):
             d = min(abs(s - m) for m in modes)
             cont["repeat_len_dev_bp"].append(d)
             cat["repeat_len_dev_bp_cat"][bin_of("repeat_len_dev_bp", d)] += 1
+    if spans and truth:
+        errs = [min((s - t for t in truth), key=abs) for s in spans]
+        cont["repeat_len_err_bp"].extend(errs)
+        for e in errs:
+            cat["repeat_len_err_bp_cat"][bin_of("repeat_len_err_bp", e)] += 1
+        scal["repeat_len_bias_bp"] = median(errs)
     for i in range(1, len(depth)):
         depth[i] += depth[i - 1]
     bins = flank_bins(locus, window)
@@ -294,13 +304,13 @@ def cat_labels(metric):
     raise KeyError(metric)
 
 
-def side(reads_by_locus, loci, window, gcs):
+def side(reads_by_locus, loci, window, gcs, truths=None):
     """Features of one sample: {scope: (cont, cat, scal)} for each locus and `pooled` (scalars pooled into a
     continuous across-locus distribution)."""
     out = {}
     pc, pk, ps = defaultdict(list), defaultdict(Counter), defaultdict(list)
     for locus in loci:
-        c, k, s = locus_features(reads_by_locus[locus[3]], locus, window, gcs[locus[3]])
+        c, k, s = locus_features(reads_by_locus[locus[3]], locus, window, gcs[locus[3]], (truths or {}).get(locus[3]))
         out[locus[3]] = (c, k, s)
         for m, v in c.items():
             pc[m].extend(v)
@@ -378,19 +388,25 @@ def main(argv=None):
     ap.add_argument("--reference", help="FASTA (CRAM decoding and the GC-depth relation)")
     ap.add_argument("--window", type=int, default=1500, help="flank bp each side of the repeat (default 1500)")
     ap.add_argument("--tsv", help="write every row here (default: stdout)")
+    for side_ in ("real", "sim"):
+        ap.add_argument(f"--truth-{side_}", help=f"TSV: BED name, {side_} sample's allele lengths in bp over the BED "
+                        "interval (comma list); adds the signed per-read length error vs the nearer allele")
     a = ap.parse_args(argv)
+    tr = lambda f: {ln.split("\t")[0]: [int(x) for x in ln.split("\t")[1].split(",")]  # noqa: E731
+                    for ln in open(f).read().splitlines() if ln and not ln.startswith("#")} if f else None
     loci = parse_bed(a.bed)
     if len({x[3] for x in loci}) != len(loci):
         sys.exit("realism: BED names must be unique")
     gcs = {x[3]: gc_of(a.reference, x, a.window) for x in loci}
     get = lambda paths: {x[3]: fetch(paths, x, a.window, a.reference) for x in loci}  # noqa: E731
     real_reads, sim_reads = get(a.real), get(a.sim)
-    real, sim = side(real_reads, loci, a.window, gcs), side(sim_reads, loci, a.window, gcs)
+    t_real = tr(a.truth_real)
+    real, sim = side(real_reads, loci, a.window, gcs, t_real), side(sim_reads, loci, a.window, gcs, tr(a.truth_sim))
     if a.real2:
-        fa, fb = real, side(get(a.real2), loci, a.window, gcs)
+        fa, fb = real, side(get(a.real2), loci, a.window, gcs, t_real)
     else:  # split-half floor; both mates of a pair land in the same half
         half = lambda h: {k: [x for x in v if zlib.crc32(x["name"].encode()) % 2 == h] for k, v in real_reads.items()}  # noqa: E731
-        fa, fb = side(half(0), loci, a.window, gcs), side(half(1), loci, a.window, gcs)
+        fa, fb = side(half(0), loci, a.window, gcs, t_real), side(half(1), loci, a.window, gcs, t_real)
     rows = compare(real, sim, fa, fb, ["pooled"] + [x[3] for x in loci])
     n_real, n_sim = sum(map(len, real_reads.values())), sum(map(len, sim_reads.values()))
     on = [("pooled", "on_target_frac", "scalar", 1, 1, f"{n_real / max(1, mapped_reads(a.real)):.4g}",
