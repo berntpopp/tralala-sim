@@ -39,8 +39,9 @@ def tabix(path, region):
     return r.stdout.splitlines()
 
 
-def alleles(records, s, e, pad=PAD):
-    """Allele bp over [s, e) from VCF lines (POS 1-based, REF, ALT, GT in column 10)."""
+def alleles(records, s, e, pad=PAD, ploidy=2):
+    """Allele bp over [s, e) from VCF lines (POS 1-based, REF, ALT, GT in column 10); with no variant nearby, `ploidy`
+    reference alleles (1 on a haploid contig: chrX/chrY of a male sample)."""
     hap = None
     for v in records:
         f = v.split("\t")
@@ -52,7 +53,7 @@ def alleles(records, s, e, pad=PAD):
         for i, g in enumerate(gt[:len(hap)]):
             if g not in (".", "0"):
                 hap[i] += len(alts[int(g) - 1]) - len(ref)
-    return sorted(e - s + d for d in (hap or [0, 0]))
+    return sorted(e - s + d for d in (hap or [0] * ploidy))
 
 
 def truth(a):
@@ -60,7 +61,9 @@ def truth(a):
         if not any(int(x.split("\t")[1]) <= s and int(x.split("\t")[2]) >= e for x in tabix(a.tier1, f"{c}:{s + 1}-{e}")):
             print(f"hg002_truth: {lid} not inside one Tier1 region, no truth", file=sys.stderr)
             continue
-        print(f"{lid}\t" + ",".join(map(str, alleles(tabix(a.vcf, f"{c}:{s + 1 - a.pad}-{e + a.pad}"), s, e, a.pad))))
+        # ponytail: a whole haploid contig, PARs included; upgrade: PAR intervals per build
+        ploidy = 1 if c in a.haploid.split(",") else 2
+        print(f"{lid}\t" + ",".join(map(str, alleles(tabix(a.vcf, f"{c}:{s + 1 - a.pad}-{e + a.pad}"), s, e, a.pad, ploidy))))
 
 
 def calls(vcf):
@@ -112,6 +115,7 @@ def main():
     t.add_argument("--catalog", required=True)
     t.add_argument("--vcf", required=True)
     t.add_argument("--tier1", required=True)
+    t.add_argument("--haploid", default="chrX,chrY", help="contigs with one copy (HG002 is male; default chrX,chrY)")
     t.add_argument("--pad", type=int, default=PAD, help="count variants within this many bp of the interval (default 5; "
                    "15 also takes an indel a caller realigns into the repeat from just outside the catalogue edge)")
     t.set_defaults(fn=truth)
