@@ -1,6 +1,23 @@
 {
  "allele_classes": [
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 35,
+     "min": 6
+    },
+    {
+     "label": "intermediate",
+     "max": 38,
+     "min": 36
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 39
+    }
+   ],
    "id": "pure",
    "label": "pathogenic",
    "segments": [
@@ -30,6 +47,23 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 35,
+     "min": 6
+    },
+    {
+     "label": "intermediate",
+     "max": 38,
+     "min": 36
+    },
+    {
+     "label": "pathogenic",
+     "max": null,
+     "min": 39
+    }
+   ],
    "id": "pure_mutable_normal",
    "segments": [
     {
@@ -137,34 +171,45 @@
  "provenance": {
   "/allele_classes/0": [
    {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
     "id": "NBK1184:0002",
-    "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
    },
    {
     "id": "NBK1184:0040",
-    "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+    "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions.",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "note": "pure class upper bound 91",
-    "source": "STRchive"
-   },
-   {
-    "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
-    "source": "tralala curation"
-   },
-   {
-    "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
-    "source": "tralala curation"
-   },
-   {
     "note": "orientation reference",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1184:0002",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1184:0040",
+    "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class pure bands from the draft class map; they replace ranges.bands for its alleles",
     "source": "tralala build_pack"
    }
   ],
@@ -176,31 +221,20 @@
   ],
   "/allele_classes/1": [
    {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
     "id": "NBK1184:0002",
-    "note": "36-44 CAG are normal if CAT-interrupted; without CAT 36-38 are mutable normal and >=39 full penetrance; 39-44 must be uninterrupted to be abnormal",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
    },
    {
     "id": "NBK1184:0040",
-    "note": "normal alleles 6-44 CAG interrupted by one to three CAT; mutable normal 36-38 without CAT, not associated with symptoms",
+    "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions.",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_max",
-    "file": "data/STRchive-loci.json",
-    "note": "pure class upper bound 91",
-    "source": "STRchive"
-   },
-   {
-    "note": "issue #54: pure (uninterrupted) CAG tracts as opt-in classes, body as a pure CTG self-loop in reference orientation (gene CAG); bands cannot express purity, the class label can; CAT-interrupted 36-44 (normal) stays with the fitted default chain",
-    "source": "tralala curation"
-   },
-   {
-    "note": "pure_mutable_normal has no class label: GeneReviews NBK1184:0002 calls pure 36-38 intermediate (mutable normal), which class labels cannot say; the length bands classify it (intermediate 36-38)",
-    "source": "tralala curation"
    },
    {
     "note": "orientation reference",
@@ -208,6 +242,28 @@
    },
    {
     "note": "no significance in the draft: no class label; the length bands classify",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1/bands": [
+   {
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1184:0002",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "id": "NBK1184:0040",
+    "note": "Mutable normal (intermediate) alleles have 36-38 CAG repeats without CAT interruptions.",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "class pure_mutable_normal bands from the draft class map; they replace ranges.bands for its alleles",
     "source": "tralala build_pack"
    }
   ],
@@ -676,56 +732,29 @@
   ],
   "/ranges/bands/0": [
    {
-    "id": "NBK1184:diagnosis",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "details",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
+    "id": "NBK1184:0002",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/1": [
    {
-    "id": "NBK1184:diagnosis",
-    "source": "GeneReviews",
+    "note": "v0.2.0 design 4.2 (GeneReviews alignment), 2026-11-15",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK1184:0002",
+    "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
+    "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "details",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "note": "category 'intermediate_pure' -> intermediate",
-    "source": "tralala build_pack"
-   }
-  ],
-  "/ranges/bands/2": [
-   {
-    "id": "NBK1184:diagnosis",
-    "source": "GeneReviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "details",
-    "file": "data/STRchive-loci.json",
-    "source": "STRchive"
-   },
-   {
-    "note": "category 'full_penetrance_pure' -> pathogenic",
-    "source": "tralala build_pack"
-   },
-   {
-    "note": "open-ended; reported pathogenic_max 91",
-    "source": "tralala build_pack"
-   },
-   {
-    "note": "STRchive evidence level Definitive",
+    "note": "open-ended top band; categories end at 91",
     "source": "tralala build_pack"
    }
   ],
@@ -882,18 +911,13 @@
   "bands": [
    {
     "label": "normal",
-    "max": 35,
+    "max": 44,
     "min": 6
    },
    {
-    "label": "intermediate",
-    "max": 38,
-    "min": 36
-   },
-   {
-    "label": "pathogenic",
+    "label": "uncertain",
     "max": null,
-    "min": 39
+    "min": 45
    }
   ],
   "counted_segments": [
