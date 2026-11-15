@@ -137,6 +137,44 @@ fn both_ends_reads_stay_between_the_cuts_and_truth_is_untouched() {
 }
 
 #[test]
+fn stutter_carves_molecules_and_keeps_truth_and_threads() {
+    let (_, cuts) = guides();
+    let st = "stutter = { per_unit = 0.02 }\n";
+    let (plain, one, four) = (
+        ok("st0", &lib("both_ends", ""), 1),
+        ok("st1", &lib("both_ends", st), 1),
+        ok("st4", &lib("both_ends", st), 4),
+    );
+    for f in ["haplotypes.fa", "truth.json"] {
+        assert_eq!(
+            fs::read(plain.join(f)).unwrap(),
+            fs::read(one.join(f)).unwrap()
+        );
+    }
+    let f = "reads/L0.native_basic.manifest.tsv";
+    assert_eq!(
+        fs::read(one.join(f)).unwrap(),
+        fs::read(four.join(f)).unwrap()
+    );
+    let r = rows(&one);
+    assert_eq!(r.len(), 400);
+    let left = (cuts[0] - 1700) as u64;
+    let minus = r
+        .iter()
+        .filter(|x| x[10].starts_with("stutter:-1:"))
+        .count();
+    let plus = r
+        .iter()
+        .filter(|x| x[10].starts_with("stutter:+1:"))
+        .count();
+    // 8 and 18 aag units at 2 % per unit: about 15 % and 30 % of each haplotype's reads.
+    assert!(minus + plus > 40 && minus > 3 * plus, "{minus} {plus}");
+    // The left cut sits 5' of the repeat, so a stutter molecule starts at the same offset.
+    assert!(r.iter().all(|x| x[3].parse::<u64>().unwrap() >= left));
+    assert!(rows(&plain).iter().all(|x| x[10] == "."));
+}
+
+#[test]
 fn one_end_with_off_target_is_independent_of_threads() {
     let l = lib(
         "one_end",

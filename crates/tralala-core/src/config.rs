@@ -241,6 +241,14 @@ pub enum Library {
         adapters: Vec<String>,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         align: BTreeMap<String, String>,
+        /// Stutter variants of each haplotype's molecules (`artefact::Stutter` or a preset name),
+        /// as in `wgs`; library stage only, never in the truth.
+        #[serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "stutter_form"
+        )]
+        stutter: Option<Stutter>,
     },
 }
 
@@ -352,11 +360,14 @@ impl Library {
     }
 
     /// Molecule artefacts, when an amplicon library sets `stutter` or `chimera_rate`, or a WGS
-    /// library sets `stutter`.
+    /// or cas9 library sets `stutter`.
     #[must_use]
     pub fn artefacts(&self) -> Option<Artefacts> {
         match self {
             Self::Wgs {
+                stutter: Some(s), ..
+            }
+            | Self::Cas9 {
                 stutter: Some(s), ..
             } => Some(Artefacts {
                 stutter: Some(*s),

@@ -362,6 +362,10 @@ fn hap_cuts(
 ///
 /// ponytail: `guides` gives one guide pair for all loci of the run (use `cuts` for multi-locus
 /// panels); upgrade: guide pairs per pack.
+#[expect(
+    clippy::too_many_lines,
+    reason = "one pass builds the clean and stutter molecules of each haplotype"
+)]
 fn cas9_jobs<'a>(
     lib: &Library,
     li: usize,
@@ -403,11 +407,46 @@ fn cas9_jobs<'a>(
     let counts = library::largest_remainder(&weights, on_reads);
     let mut jobs = Vec::new();
     for ((idx, l, a, _), n) in haps.into_iter().zip(counts) {
+        // Stutter carves each haplotype's on-target reads like an amplicon parent's (same
+        // `artefact/{li}/{hap}/...` streams); no `stutter` keeps every read clean.
+        let (clean, mols) = match lib.artefacts() {
+            Some(art) => {
+                let products = Products {
+                    haps: std::slice::from_ref(a),
+                    spans: &[(0, a.sequence.len())],
+                    counts: &[n],
+                    repeats: &repeat_ids(&l.pack),
+                };
+                art.carve(&products, seed, &format!("artefact/{li}"))
+                    .map_err(ctx(&l.pack.id))?
+                    .remove(0)
+            }
+            None => (n, Vec::new()),
+        };
         let cuts = hap_cuts(guides.as_ref(), cut_beds, idx, l, a)?;
         let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", a.name));
-        let pieces =
-            cas9::molecules(a.sequence.len(), cuts, &design, n, &mut rng).map_err(ctx(&a.name))?;
-        let templates = pieces_to_templates(a, pieces);
+        let pieces = cas9::molecules(a.sequence.len(), cuts, &design, clean, &mut rng)
+            .map_err(ctx(&a.name))?;
+        let mut templates = pieces_to_templates(a, pieces);
+        // A stutter molecule is cut at the BED / guide sites mapped onto its own sequence.
+        for mol in mols {
+            let cuts = hap_cuts(guides.as_ref(), cut_beds, idx, l, &mol.asm)?;
+            let mut rng = Stream::new(seed, &format!("cas9/{li}/{}", mol.asm.name));
+            let pieces =
+                cas9::molecules(mol.asm.sequence.len(), cuts, &design, mol.reads, &mut rng)
+                    .map_err(ctx(&mol.asm.name))?;
+            let artefact = Some((mol.parent, mol.label));
+            // ponytail: one Assembled clone per stutter read; upgrade: Rc-shared molecule in Template
+            templates.extend(
+                pieces_to_templates(&mol.asm, pieces)
+                    .into_iter()
+                    .map(|t| Template {
+                        asm: Cow::Owned(t.asm.into_owned()),
+                        artefact: artefact.clone(),
+                        ..t
+                    }),
+            );
+        }
         if !templates.is_empty() {
             jobs.push(template_job(Cow::Borrowed(a), templates));
         }
