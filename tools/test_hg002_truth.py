@@ -12,6 +12,7 @@ class Hg002TruthTest(unittest.TestCase):
         self.assertEqual(h.alleles([far], 100, 130), [30, 30])
         self.assertEqual(h.alleles([far], 100, 130, pad=15), [32, 32])  # a wider window takes it
         self.assertEqual(h.alleles(["chrX\t110\t.\tCAG\tC\t.\tPASS\t.\tGT\t1"], 100, 130), [28])  # haploid
+        self.assertEqual(h.alleles([], 100, 130, ploidy=1), [30])  # a male chrX locus with no variant: one allele
 
     def test_judge(self):
         self.assertEqual(h.judge([30, 30], [30, 31], 3), (1, 1, 0, 0))  # within L/2 is exact

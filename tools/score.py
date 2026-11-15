@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
 from bench import REPCN_CALLERS  # noqa: E402
+from callers_short import LONGER_ONLY  # noqa: E402
 
 B, SEED = 1000, 20261115
 METRICS = ("exact", "within1", "within10pct")
@@ -77,8 +78,10 @@ def calls_file(d, caller):
 
 
 def scored(caller, r):
-    t = units(r["truth_repcn"] if base(caller) in REPCN_CALLERS else r["al_units"])
-    return {**genotype(t, units(r["eh_repcn"])), "gq": r.get("gq", "NA"), "id": f"{r['run']}|{r['bam']}|{r['locus']}",
+    t, c = units(r["truth_repcn"] if base(caller) in REPCN_CALLERS else r["al_units"]), units(r["eh_repcn"])
+    if base(caller) in LONGER_ONLY and t and c:  # one size per locus (EHdn, STRling, ScatTR): the longer allele
+        t, c = t[-1:], c[-1:]
+    return {**genotype(t, c), "gq": r.get("gq", "NA"), "id": f"{r['run']}|{r['bam']}|{r['locus']}",
             "truth": "/".join(map(str, t)), "call": r["eh_repcn"], "filter": r.get("filter", "NA"),
             **{k: r.get(k, "NA") for k in ("wall_s", "cpu_s", "max_rss_mb")}}
 
@@ -112,6 +115,8 @@ def short_rows(work, caller):
             for r in read_tsv(tsv):  # a single-run sweep dir (gate4.py) names itself, not <dir>/sweep-0000
                 run = r["run"] if r["run"] in meta else f"{r['run']}/sweep-0000"
                 calls.setdefault(run, []).append(r)
+    if stray := sorted(set(calls) - set(meta)):  # e.g. strata.tsv on a symlinked path, calls on the realpath
+        sys.exit(f"score: {len(stray)} call row run(s) match no strata.tsv sweep, e.g. {stray[0]}")
     for run, (sweep, tech, stratum) in sorted(meta.items()):
         rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
         if rs == [None] or sweep not in have:
@@ -138,9 +143,10 @@ def long_rows(work, caller, kinds=None):
         for tech in techs:
             mine = [r for r in rows if tech in r["bam"]]
             key = (caller, tech, kind, stratum)
-            if not mine:
-                yield key, {**genotype([0], None), "gq": "NA", "id": f"{case['case']}|{tech}", "truth": "?",
-                            "call": "missing"}
+            if not mine:  # a failed panel (cas9) case misses every locus it holds
+                for locus in case["packs"].split(","):
+                    yield key, {**genotype([0], None), "gq": "NA", "id": f"{case['case']}|{tech}|{locus}",
+                                "truth": "?", "call": "missing"}
             for r in mine:
                 yield key, scored(caller, r)
 
@@ -274,11 +280,12 @@ GATE2 = "2 no cell (n >= 20, baseline outside new 95 % CI) drops > 0.02 vs basel
 def drops(rows, bl, tr):
     """(counted, excused) exact/within1 drops > 0.02 of rows vs baseline bl; counted needs n >= N_MIN and the baseline
     value outside the row's CI. Each item: (drop, metric, tech, assay, stratum)."""
-    counted, excused = [], []
+    counted, excused, compared = [], [], 0
     for r in rows:
         b = bl.get((r["set"], base(r["caller"]), r["tech"], r["assay"], r["stratum"]))
         if not (b and tr(r)):
             continue
+        compared += 1
         for m in ("exact", "within1"):
             d = float(b[m]) - float(r[m])
             if d <= 0.02:
@@ -286,7 +293,7 @@ def drops(rows, bl, tr):
             lo, hi = (float(x) for x in r[f"{m}_ci"].split("-"))
             item = (d, m, r["tech"], r["assay"], r["stratum"])
             (counted if int(r["n"]) >= N_MIN and not lo <= float(b[m]) <= hi else excused).append(item)
-    return counted, excused
+    return counted, excused, compared
 
 
 def gates(a):
@@ -298,7 +305,7 @@ def gates(a):
     g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
     v1 = {r["stratum"]: (float(r["exact"]), r["exact_ci"]) for r in g1}
     out.append(("1 short reseq2 normal/intermediate exact >= 0.80", all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
-                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or "N/A (no short rows)"))
+                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or f"N/A (no short rows for {a.tralala})"))
     if a.baseline:
         # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
         bl, tags = {}, {}
@@ -310,7 +317,7 @@ def gates(a):
             if k in bl:
                 sys.exit(f"gates: two baseline rows for {'/'.join(k)}; pass one arm per caller")
             bl[k] = r
-        counted, excused = drops(rows, bl, tr)
+        counted, excused, compared = drops(rows, bl, tr)
         worst = max(counted, default=None)
         detail = (f"worst drop {worst[0]:+.3f} ({worst[1]} {'/'.join(worst[2:])})" if worst else "no counted drop")
         detail += f"; {len(excused)} drop(s) > 0.02 excused (n < {N_MIN} or baseline inside the new CI)"
@@ -318,9 +325,12 @@ def gates(a):
             ex = max(excused)
             detail += f", worst {ex[0]:+.3f} ({ex[1]} {'/'.join(ex[2:])})"
         if a.stress:
-            stress, _ = drops([r for f in a.stress for r in read_tsv(f)], bl, tr)
+            stress, _, _ = drops([r for f in a.stress for r in read_tsv(f)], bl, tr)
             detail += f"; stress: {len(stress)} cells would fail (report only)"
-        out.append((GATE2, not counted, detail))
+        if not compared:  # caller/tag or set label matches no baseline cell: nothing was checked
+            detail = f"no cell of {a.tralala} matches the baseline (check --tralala and --set labels)" + (
+                detail[detail.index("; stress:"):] if "; stress:" in detail else "")
+        out.append((GATE2, bool(compared) and not counted, detail))
     else:
         out.append((GATE2, None, "N/A (no --baseline: this run is the baseline)"))
     arms = []
