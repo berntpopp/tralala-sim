@@ -37,7 +37,7 @@ for spec in $CALLERS; do
   [ -f "$out" ] && continue
   # shellcheck disable=SC2086 # BENCH_ARGS is a list of flags
   /usr/bin/time -v timeout "${CALLER_TIMEOUT:-0}" python3 -I "$ROOT/tools/bench.py" call "$d/out" --caller "$c" \
-    --sex "$sex" --assay "$kind" --reference "$REF" --threads 4 $BENCH_ARGS --tsv "$out.part" \
+    --sex "$sex" --assay "$kind" --reference "$REF" --threads 4 ${tag:+--tag "$tag"} $BENCH_ARGS --tsv "$out.part" \
     && mv "$out.part" "$out" || { rm -f "$out.part"; echo "CALLER_FAIL $case $spec" >&2; }
 done
 EOF

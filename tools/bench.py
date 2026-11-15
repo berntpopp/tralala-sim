@@ -427,7 +427,8 @@ def call(a):
         truth = records(d / "truth.vcf")
         segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
-            prefix = d / "bench" / (("real." if a.real else "") + bam.stem + (".spike" if a.background else ""))
+            prefix = d / "bench" / (("real." if a.real else "") + bam.stem + (".spike" if a.background else "")
+                                    + (f".{a.tag}" if a.tag else ""))
             prefix.parent.mkdir(exist_ok=True)
             a.read_flank, a.read_depth = (None, 0) if a.real else callers_long.read_flank(bam, d)
             reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
@@ -504,6 +505,8 @@ def main():
     k.add_argument("--real", help="genotype this real BAM/CRAM instead of reads/*.bam (twin runs, tools/twin.py)")
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
     k.add_argument("--threads", type=int, default=4)
+    k.add_argument("--tag", help="arm tag: keeps this arm's work files apart (bench/<bam>.<tag>.*), so arms of one "
+                   "caller may run at the same time on one run dir")
     k.add_argument("--assay", default="wgs", choices=["wgs", "amplicon", "capture", "cas9"],
                    help="the library kind (amplicon: no long-read cap for the tralala caller)")
     s = sub.add_parser("summary", help="per-locus (or per-stratum) match rates and mean abs error over call TSVs")
