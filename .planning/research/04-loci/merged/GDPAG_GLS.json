@@ -343,6 +343,37 @@
   }
  },
  "disease": {
+  "additional": {
+   "provenance": [
+    {
+     "note": "maintainer decision 2026-11-15 (v0.3 per-disease zygosity; relayed by the caller session): dominant low-penetrance CKD/liver risk from about 100 units; research-grade threshold, low penetrance; GLS pLoF SNVs show no such effect (not loss of function)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMID:41501457",
+     "note": "Hujoel et al. 2026, Nature 650:920, doi:10.1038/s41586-025-09886-z (UK Biobank + All of Us): expanded GLS 5'UTR repeats associate with stage 5 CKD (OR 14.0, 5.7-34.3) and liver diseases (OR 3.0, 1.5-5.9)",
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_get_publication_passages"
+    },
+    {
+     "note": "'chronic kidney disease stage 5' -> MONDO:0004375 end stage renal failure (exact synonym 'chronic kidney disease, stage 5', request 1f740c64c0a5); 'liver disease' -> MONDO:0005154 liver disorder (request 1be898cc1c61)",
+     "source": "GeneFoundry/mondo",
+     "tool": "mondo_resolve_disease"
+    }
+   ],
+   "value": [
+    {
+     "association": "risk",
+     "inheritance": "AD",
+     "mondo": "MONDO:0004375"
+    },
+    {
+     "association": "risk",
+     "inheritance": "AD",
+     "mondo": "MONDO:0005154"
+    }
+   ]
+  },
   "age_onset": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -782,6 +813,42 @@
    },
    "value": 5
   },
+  "categories": {
+   "provenance": [
+    {
+     "note": "maintainer decision 2026-11-15 (v0.3 per-disease zygosity; relayed by the caller session): dominant low-penetrance CKD/liver risk from about 100 units; research-grade threshold, low penetrance; GLS pLoF SNVs show no such effect (not loss of function)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMID:41501457",
+     "note": "Hujoel et al. 2026, Nature 650:920, doi:10.1038/s41586-025-09886-z (UK Biobank + All of Us): expanded GLS 5'UTR repeats associate with stage 5 CKD (OR 14.0, 5.7-34.3) and liver diseases (OR 3.0, 1.5-5.9)",
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_get_publication_passages"
+    },
+    {
+     "note": "normal 5-38 and pathogenic >=680 as STRchive benign/pathogenic (seed commit 84a798a3); 39-99 the remaining gap",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "normal": [
+     5,
+     38
+    ],
+    "pathogenic": [
+     680,
+     1500
+    ],
+    "risk": [
+     100,
+     679
+    ],
+    "uncertain": [
+     39,
+     99
+    ]
+   }
+  },
   "kind": {
    "provenance": [
     {
@@ -810,12 +877,12 @@
   "pathogenic_min": {
    "confirmed_by": [
     {
-     "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged",
+     "note": "maintainer decision 2026-11-15 on issue #90 (GeneFoundry review work/tmp/packreview/review_issue90.md): note only, bands and zygosity unchanged; superseded the same day once per-disease zygosity existed (length_model.categories risk 100-679, length_model.risk_zygosity_rule monoallelic, disease.additional)",
      "source": "tralala curation"
     },
     {
      "id": "PMID:41501457",
-     "note": "Hujoel et al. 2026 (Nature): heterozygous highly expanded GLS 5'UTR CAG alleles (around 100-200 repeat units and above) associate with stage 5 CKD (OR 14.0) and liver disease (OR 3.0), 'a dominant (but low penetrance) ... disorder distinct from recessive glutaminase deficiency'. Not encoded as a band: the pack's zygosity is biallelic for GDPAG; a dominant risk disease entry needs per-disease zygosity (v0.3).",
+     "note": "Hujoel et al. 2026 (Nature): heterozygous highly expanded GLS 5'UTR CAG alleles (around 100-200 repeat units and above) associate with stage 5 CKD (OR 14.0) and liver disease (OR 3.0), 'a dominant (but low penetrance) ... disorder distinct from recessive glutaminase deficiency'. Encoded as the risk band 100-679 with risk_zygosity_rule monoallelic; GDPAG stays biallelic.",
      "source": "GeneFoundry/pubtator",
      "tool": "pubtator_search_literature"
     }
@@ -829,6 +896,21 @@
     "url": "https://strchive.org/loci/GDPAG_GLS"
    },
    "value": 680
+  },
+  "risk_zygosity_rule": {
+   "provenance": [
+    {
+     "note": "maintainer decision 2026-11-15 (v0.3 per-disease zygosity; relayed by the caller session): dominant low-penetrance CKD/liver risk from about 100 units; research-grade threshold, low penetrance; GLS pLoF SNVs show no such effect (not loss of function)",
+     "source": "tralala curation"
+    },
+    {
+     "id": "PMID:41501457",
+     "note": "Hujoel et al. 2026, Nature 650:920, doi:10.1038/s41586-025-09886-z (UK Biobank + All of Us): expanded GLS 5'UTR repeats associate with stage 5 CKD (OR 14.0, 5.7-34.3) and liver diseases (OR 3.0, 1.5-5.9)",
+     "source": "GeneFoundry/pubtator",
+     "tool": "pubtator_get_publication_passages"
+    }
+   ],
+   "value": "monoallelic"
   },
   "weights": {
    "provenance": [
