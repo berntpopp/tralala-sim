@@ -447,6 +447,10 @@
     "note": "Genetic analysis revealed that the condition is caused by an 18-bp in-frame duplication within a cryptic trinucleotide repeat sequence encoding an 18-residue polyalanine tract in the homeoboxgene ( HOX) A13. This mutation expands the stretch with six extra alanine residues.",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12073020&rettype=abstract&retmode=text"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 8",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -621,7 +625,7 @@
    {
     "label": "normal",
     "max": 18,
-    "min": 8
+    "min": 1
    },
    {
     "label": "uncertain",

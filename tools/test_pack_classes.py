@@ -118,6 +118,11 @@ class MotifReplacementBuilder(Genome):
         self.assertTrue(any("none not built: sequence unknown" in i for i in info))
         self.assertIn("EUR only", str(pack["provenance"]["/allele_classes/1/weight"]))
         self.assertEqual(bp.dump(pack), bp.dump(self.build(copy.deepcopy(d))[0]))  # deterministic
+        d["motifs"]["allele_classes"]["value"]["exp"]["bands"] = [{"label": "uncertain", "min": 1, "max": 49},
+                                                                  {"label": "pathogenic", "min": 50, "max": None}]
+        pack = self.build(d)[0]  # every non-benign class banded: the default (reference) allele gets a base band
+        self.assertEqual(pack["ranges"]["bands"], [{"label": "normal", "min": 5, "max": 30}])
+        self.assertEqual(pack["allele_classes"][0]["bands"][1], {"label": "pathogenic", "min": 50, "max": None})
 
     def test_single_motif_classes_keep_bands(self):
         d = mr_draft({"exp": {"significance": "pathogenic", "segments": [
@@ -194,6 +199,22 @@ class ClassBands(unittest.TestCase):
                     [b[1], b[0]], [{"label": "normal", "min": 6, "max": 40}, b[1]]):
             with self.assertRaises(pc.BuildError):
                 pc.class_bands({"bands": bad}, "x")
+
+
+class FloorNormal(unittest.TestCase):
+    def test_lowest_normal_band_starts_at_the_fewest_countable_units(self):
+        rep = lambda i: {"id": i, "kind": "repeat"}  # noqa: E731
+        pack = {"segments": [rep("cta"), rep("ctg"), {"id": "sp", "kind": "fixed", "sequence": "CAGCAA", "unit_bp": 3}],
+                "ranges": {"counted_segments": ["cta", "ctg", "sp"],
+                           "bands": [{"label": "normal", "min": 15, "max": 50}, {"label": "pathogenic", "min": 71, "max": None}]},
+                "allele_classes": [{"id": "c", "segments": [rep("ctg")], "bands": [{"label": "normal", "min": 11, "max": 29}]},
+                                   {"id": "k", "segments": [], "bands": [{"label": "contraction_pathogenic", "min": 1, "max": 3}]}],
+                "provenance": {}}
+        pc.floor_normal(pack)
+        self.assertEqual(pack["ranges"]["bands"][0]["min"], 4)  # 1 + 1 + 2 fixed units
+        self.assertEqual(pack["allele_classes"][0]["bands"][0]["min"], 4)
+        self.assertEqual(pack["allele_classes"][1]["bands"][0]["min"], 1)  # not a normal band: untouched
+        self.assertIn("reported minimum 15", str(pack["provenance"]["/ranges/bands/0"]))
 
 if __name__ == "__main__":
     unittest.main()

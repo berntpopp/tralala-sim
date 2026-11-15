@@ -450,6 +450,10 @@
     "note": "cross-check only",
     "source": "STRipy",
     "url": "https://api.stripy.org/locus/HOXA13_2"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 12",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -633,7 +637,7 @@
    {
     "label": "normal",
     "max": 12,
-    "min": 12
+    "min": 1
    },
    {
     "label": "uncertain",

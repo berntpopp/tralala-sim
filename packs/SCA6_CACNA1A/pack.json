@@ -518,6 +518,10 @@
     "note": "Normal alleles. <=18 CAG repeats ... Full-penetrance alleles. 20-33 CAG repeats ... Asymptomatic individuals bearing an expansion of (CAG)20 or greater are expected to develop symptoms ... Alleles of questionable significance. 19 CAG repeats.",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 4",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -656,7 +660,7 @@
    {
     "label": "normal",
     "max": 18,
-    "min": 4
+    "min": 1
    },
    {
     "label": "uncertain",

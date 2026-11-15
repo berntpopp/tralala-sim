@@ -284,7 +284,7 @@ def base_length(d, blocks, P):
     return {"kind": "uniform", "min": ns[0], "max": ns[-1]}
 
 
-def class_ranges(d, classes, unit, ids, zyg, P):
+def class_ranges(d, classes, unit, ids, zyg, P, base_len):
     """Ranges without bands: the draft's length ranges count other motifs than the counted segments."""
     lm = d["length_model"]
     told = {k: lm[k]["value"] for k in sorted(lm) if re.fullmatch(r"(benign|intermediate|pathogenic)_(min|max)", k)
@@ -294,5 +294,47 @@ def class_ranges(d, classes, unit, ids, zyg, P):
                               f"({unit} or {units}); a band list over the total of {ids} cannot express them")] + \
         [q for k in told for q in value(d, f"length_model.{k}")[1]]
     P["/ranges/counted_segments"] = [note("tralala build_pack", "every segment id: the total units of the allele")]
+    ref = value(d, "motifs.reference_class")[0] if "reference_class" in d["motifs"] else None
+    sig = value(d, "motifs.allele_classes")[0].get(ref, {}).get("significance") if ref else None
+    # The reference class is the default allele: its label becomes the base band, but only when every non-benign
+    # class has its own bands; a base band would otherwise classify (and so unlabel) such a class by length (#86).
+    if isinstance(sig, str) and all(c.get("bands") or c.get("label") == "benign" for c in classes):
+        lo, hi = bounds(base_len)
+        label = label_of(sig)
+        P["/ranges/bands/0"] = [note("tralala build_pack", f"default allele = reference class {ref} ({sig}), "
+                                     f"over the default length {lo}-{hi}")] + value(d, "motifs.allele_classes")[1]
+        return {"note": "motif-gated: allele classes classify by their label or their own bands; the default "
+                        "(reference) allele by ranges.bands",
+                "bands": [{"label": "normal" if label == "benign" else label, "min": lo, "max": hi}],
+                "counted_segments": ids, "zygosity_rule": zyg}
     return {"note": "motif-gated: classify by allele class label (allele_classes[].label); no length bands",
             "counted_segments": ids, "zygosity_rule": zyg}
+
+
+def counted_floor(segs, ids):
+    """Fewest units an allele of these segments can count: 1 per repeat (the sampler's floor), a fixed segment's
+    own units (unit_bp; 1 without it, 0 when empty), an array's units."""
+    def units(x):
+        if x["kind"] == "repeat":
+            return 1
+        if x["kind"] == "array":
+            return len(x["units"])
+        seq = x.get("sequence", "")
+        return len(seq) // x["unit_bp"] if x.get("unit_bp") else int(bool(seq))
+    return sum(units(segs[i]) for i in ids if i in segs and segs[i]["kind"] != "reference")
+
+
+def floor_normal(pack):
+    """Lowest band `normal` starts at the fewest units the counted segments can hold (maintainer decision
+    2026-11-15): a literature minimum is an observed size, not a threshold, and a shorter call must not be unlabelled."""
+    ids, P = pack["ranges"]["counted_segments"], pack["provenance"]
+    base = {x["id"]: x for x in pack["segments"]}
+    sets = [("/ranges/bands", pack["ranges"].get("bands"), base)] + [
+        (f"/allele_classes/{i}/bands", c.get("bands"), {**base, **{x["id"]: x for x in c["segments"]}})
+        for i, c in enumerate(pack.get("allele_classes", []))]
+    for path, bands, segs in sets:
+        lo = counted_floor(segs, ids)
+        if bands and bands[0]["label"] == "normal" and lo < bands[0]["min"]:
+            P[f"{path}/0"] = P.get(f"{path}/0", []) + [note("tralala build_pack", f"normal from {lo} (fewest countable "
+                                                          f"units), not the reported minimum {bands[0]['min']}")]
+            bands[0]["min"] = lo

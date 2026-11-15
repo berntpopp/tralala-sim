@@ -758,6 +758,10 @@
    {
     "note": "issue #51: bands per GeneReviews NBK1275:0034. ALS risk alleles 30-32 overlap the normal band, so they are a second disease entry (disease.additional), not a band",
     "source": "tralala maintainer decision"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 14",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -992,7 +996,7 @@
    {
     "label": "normal",
     "max": 31,
-    "min": 14
+    "min": 1
    },
    {
     "label": "uncertain",

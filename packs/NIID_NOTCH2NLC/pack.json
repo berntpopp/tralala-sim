@@ -613,6 +613,10 @@
     "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 4",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -934,7 +938,7 @@
    {
     "label": "normal",
     "max": 40,
-    "min": 4
+    "min": 1
    },
    {
     "label": "uncertain",

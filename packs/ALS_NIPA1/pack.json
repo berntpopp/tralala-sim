@@ -508,6 +508,10 @@
     "note": "Analysis of the SPG3A coding sequence, being sequence variations in SPG4/spastin (S44L and P45Q) and SPG6/nipa1([GCG]5-11) genes were performed for the proband, his affected son, his unaffected parents and unaffected brother. One hundred normal individuals were selected as controls.",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17285536&rettype=abstract&retmode=text"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 5",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -670,7 +674,7 @@
    {
     "label": "normal",
     "max": 8,
-    "min": 5
+    "min": 1
    },
    {
     "label": "uncertain",

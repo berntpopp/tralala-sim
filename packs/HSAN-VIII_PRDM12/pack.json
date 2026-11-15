@@ -499,6 +499,10 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/HSAN-VIII_PRDM12"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 7",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -670,7 +674,7 @@
    {
     "label": "normal",
     "max": 14,
-    "min": 7
+    "min": 1
    },
    {
     "label": "uncertain",

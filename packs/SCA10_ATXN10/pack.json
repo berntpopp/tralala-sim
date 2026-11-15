@@ -487,6 +487,10 @@
     "note": "Normal alleles. 10-32 ATTCT repeats; standard nomenclature c.1430+54822_54826ATTCT(10_32)",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 10",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -638,7 +642,7 @@
    {
     "label": "normal",
     "max": 32,
-    "min": 10
+    "min": 1
    },
    {
     "label": "uncertain",

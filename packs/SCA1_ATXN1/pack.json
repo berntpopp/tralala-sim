@@ -5,7 +5,7 @@
     {
      "label": "normal",
      "max": 35,
-     "min": 6
+     "min": 1
     },
     {
      "label": "intermediate",
@@ -51,7 +51,7 @@
     {
      "label": "normal",
      "max": 35,
-     "min": 6
+     "min": 1
     },
     {
      "label": "intermediate",
@@ -213,6 +213,12 @@
     "source": "tralala build_pack"
    }
   ],
+  "/allele_classes/0/bands/0": [
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
+   }
+  ],
   "/allele_classes/0/weight": [
    {
     "note": "no class prior in the draft: weight 0 (only when requested)",
@@ -264,6 +270,12 @@
    },
    {
     "note": "class pure_mutable_normal bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1/bands/0": [
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
     "source": "tralala build_pack"
    }
   ],
@@ -740,6 +752,10 @@
     "note": "Normal alleles: 6-35 CAG repeats ... 36-44 CAG repeats ... considered normal if they have CAT interruptions; if they do not, they may be in the mutable normal (36-38 CAG repeats) or full-penetrance (>39 CAG repeats) range. ... 39-44 CAG repeat alleles must be uninterrupted by CAT repeats to be considered abnormal",
     "source": "GeneFoundry/genereviews",
     "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -912,7 +928,7 @@
    {
     "label": "normal",
     "max": 44,
-    "min": 6
+    "min": 1
    },
    {
     "label": "uncertain",

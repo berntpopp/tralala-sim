@@ -459,6 +459,10 @@
     "note": "Other notable signals we identified (Figure 3, Supplementary Figure 7) include expansions of a CGG repeat in the 5\u2019UTR of CBL (estimated frequency ~1 per 6,000) associated with increased blood platelet levels (p=1.1\u00d710\u221214).",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11560504/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -622,7 +626,7 @@
    {
     "label": "normal",
     "max": 52,
-    "min": 6
+    "min": 1
    },
    {
     "label": "uncertain",

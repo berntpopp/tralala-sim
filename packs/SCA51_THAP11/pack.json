@@ -496,6 +496,10 @@
     "note": "20-38",
     "source": "STRipy",
     "url": "https://api.stripy.org/locus/THAP11"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 20",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -672,7 +676,7 @@
    {
     "label": "normal",
     "max": 38,
-    "min": 20
+    "min": 1
    },
    {
     "label": "uncertain",

@@ -455,6 +455,10 @@
     "id": "PanelApp Australia panel 3597 'Repeat Disorders' v1.16",
     "source": "GeneFoundry/panelapp",
     "tool": "panelapp_get_panel_genes"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -612,7 +616,7 @@
    {
     "label": "normal",
     "max": 16,
-    "min": 6
+    "min": 1
    },
    {
     "label": "uncertain",

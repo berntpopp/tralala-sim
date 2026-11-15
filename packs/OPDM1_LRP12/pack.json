@@ -489,6 +489,10 @@
     "note": "Sixty-five Japanese patients with OPDM (40 men [62%]; mean [SD] age at onset, 41.0 [10.1] years) from 59 families with CGG repeat expansions in LRP12 were identified. This represents the most common OPDM subtype among all patients in Japan with genetically diagnosed OPDM. The expansions ranged from ",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34047774&rettype=abstract&retmode=text"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 2",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -714,7 +718,7 @@
    {
     "label": "normal",
     "max": 41,
-    "min": 2
+    "min": 1
    },
    {
     "label": "uncertain",

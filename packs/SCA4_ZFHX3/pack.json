@@ -496,12 +496,61 @@
     "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK610215:0006",
+    "note": "Normal: Fewer than 31 GGC repeats ... Intermediate: Range from 31 to 41 GGC repeats ... insufficient evidence that intermediate repeats are pathogenic ... Pathogenic (high penetrance): 42 or more",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 11",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
    {
-    "note": "gap between reported ranges",
-    "source": "tralala build_pack"
+    "file": ".planning/research/07-decisions/range-verified.md",
+    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMC10806739",
+    "note": "(A) In the vast majority of non-expanded alleles, the repeat region consists of exactly 18 GGC units, two GGT units, and a single AGT interruption; we report the total repeat length as 21 for these alleles.",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10806739/fullTextXML"
+   },
+   {
+    "id": "PMC11957069",
+    "note": "In the CARD dataset, ZFHX3 GGC repeat lengths ranged from 11 to 24 in the NABEC cohort and from 18 to 23 in the HBCC cohort. Similarly, in the 1000G dataset, repeat lengths ranged from 18 to 29 (Figure 4).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11957069/fullTextXML"
+   },
+   {
+    "id": "PMC13602291",
+    "note": "EH agreed with the results of the PCR assay (Pearson's correlation r = 0.99, P = 5.33E\u201008), successfully identifying an expanded allele in the ZFHX3 gene is all three members of Family 1, with repeat sizes of 46 for I\u20101 (51 repeats using PCR analysis), 49 for II\u20101 (54 repeats using PCR), and 54 for ",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13602291/fullTextXML"
+   },
+   {
+    "id": "PMC11377680",
+    "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
+    "source": "primary source (verified quote)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK610215:0006",
+    "note": "Normal: Fewer than 31 GGC repeats ... Intermediate: Range from 31 to 41 GGC repeats ... insufficient evidence that intermediate repeats are pathogenic ... Pathogenic (high penetrance): 42 or more",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    }
   ],
   "/ranges/bands/2": [
@@ -533,6 +582,16 @@
     "note": "The largest expansion in our cohort is composed by 68 GGC triplets in patient 8 (Table 2) with an AOO of 16 years, the shortest pathological repeat in our collective turned out to be 44 repeats with an AOO of about 60 years, respectively (Table 2; P9).",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11377680/fullTextXML"
+   },
+   {
+    "note": "maintainer decision 2026-11-15 (pack review: two GeneFoundry reviews + one adversarial review, work/tmp/packreview/recommendation.md)",
+    "source": "tralala curation"
+   },
+   {
+    "id": "NBK610215:0006",
+    "note": "Normal: Fewer than 31 GGC repeats ... Intermediate: Range from 31 to 41 GGC repeats ... insufficient evidence that intermediate repeats are pathogenic ... Pathogenic (high penetrance): 42 or more",
+    "source": "GeneFoundry/genereviews",
+    "tool": "genereviews_search_passages"
    },
    {
     "note": "open-ended; reported pathogenic_max 74",
@@ -673,18 +732,18 @@
   "bands": [
    {
     "label": "normal",
-    "max": 31,
-    "min": 11
+    "max": 30,
+    "min": 1
    },
    {
     "label": "uncertain",
-    "max": 43,
-    "min": 32
+    "max": 41,
+    "min": 31
    },
    {
     "label": "pathogenic",
     "max": null,
-    "min": 44
+    "min": 42
    }
   ],
   "counted_segments": [

@@ -610,6 +610,10 @@
     "note": "The diagnosis of GAA-FGF14-related ataxia is established in a symptomatic individual with a compatible phenotype by the identification of a heterozygous (GAA)>300 repeat expansion in intron 1 of FGF14 by molecular genetic testing. Due to reduced penetrance of FGF14 (GAA)250-300 repeat expansions,",
     "source": "primary source (verified quote)",
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38271551&rettype=abstract&retmode=text"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -793,7 +797,7 @@
    {
     "label": "normal",
     "max": 199,
-    "min": 6
+    "min": 1
    },
    {
     "label": "uncertain",

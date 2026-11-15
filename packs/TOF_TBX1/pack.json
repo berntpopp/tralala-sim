@@ -434,6 +434,10 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/TOF_TBX1"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 15",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -587,7 +591,7 @@
    {
     "label": "normal",
     "max": 15,
-    "min": 15
+    "min": 1
    },
    {
     "label": "uncertain",

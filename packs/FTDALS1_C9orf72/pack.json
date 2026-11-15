@@ -611,6 +611,10 @@
     "note": "The nature of the repeat-primed PCR assay means that it can detect a maximum of ~60 repeats, and thus the repeat length in a sample carrying the expansion could be far greater than the estimation provided by this technique.",
     "source": "primary source (verified quote)",
     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3200438/fullTextXML"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 2",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -741,7 +745,7 @@
    {
     "label": "normal",
     "max": 24,
-    "min": 2
+    "min": 1
    },
    {
     "label": "uncertain",

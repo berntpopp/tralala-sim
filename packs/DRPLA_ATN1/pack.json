@@ -549,6 +549,10 @@
     "field": "details",
     "file": "data/STRchive-loci.json",
     "source": "STRchive"
+   },
+   {
+    "note": "normal from 1 (fewest countable units), not the reported minimum 6",
+    "source": "tralala build_pack"
    }
   ],
   "/ranges/bands/1": [
@@ -723,7 +727,7 @@
    {
     "label": "normal",
     "max": 35,
-    "min": 6
+    "min": 1
    },
    {
     "label": "reduced_penetrance",
