@@ -27,6 +27,7 @@ fn spec(copy: u32) -> HaplotypeSpec {
         fraction: 1.0,
         methylation: None,
         somatic: None,
+        flank_deletion: None,
     }
 }
 fn place(name: &str, unit: Option<u32>) -> VariantPlacement {

@@ -202,8 +202,10 @@ fn wgs_jobs<'a>(
     for l in loci {
         let fractions: Vec<f64> = l.haps.iter().map(|h| h.fraction).collect();
         let cov = library::wgs_coverages(*coverage, l.copies, &fractions);
-        let flanks = (l.flank5.len() as u64, l.flank3.len() as u64);
-        let target = |a: &Assembled| Some((flanks.0, a.sequence.len() as u64 - flanks.1));
+        let target = |a: &Assembled, h| {
+            let (s, e) = a.body(h, (l.flank5.len(), l.flank3.len()));
+            Some((s as u64, e as u64))
+        };
         let probes = |a: &Assembled, chrom: &str, repeat| {
             bed.map(|b| hap_spans(&a.map, b.get(chrom).map_or(&[], Vec::as_slice), repeat))
                 .unwrap_or_default()
@@ -226,7 +228,7 @@ fn wgs_jobs<'a>(
         };
         #[expect(clippy::cast_precision_loss, reason = "shares are at most 10^6")]
         let share = |n: u64| n as f64 / SHARES as f64;
-        for ((a, c), (clean, mols)) in l.asm.iter().zip(cov).zip(carved) {
+        for (((a, c), (clean, mols)), h) in l.asm.iter().zip(cov).zip(carved).zip(&l.haps) {
             jobs.push(Job {
                 asm: Cow::Borrowed(a),
                 offset: 0,
@@ -234,11 +236,11 @@ fn wgs_jobs<'a>(
                 quantity: Quantity::Coverage(c * share(clean) * m),
                 artefact: None,
                 templates: Vec::new(),
-                target: target(a),
+                target: target(a, h),
                 probes: probes(a, &l.chrom, repeat),
             });
             jobs.extend(mols.into_iter().map(|mol| Job {
-                target: target(&mol.asm),
+                target: target(&mol.asm, h),
                 probes: probes(&mol.asm, &l.chrom, repeat),
                 offset: mol.offset,
                 len: mol.len,

@@ -441,3 +441,14 @@ allele attribute in [0, 1], independent of length. It appears as `methylation` o
 `somatic` expands one spec into equal-fraction components drawn around a base length (see
 `.planning/design/config-schema.md`). Each component is an ordinary `truth.json` row
 (`{pack}.c{copy}.{k}`) and also lists the `somatic` parameters it was drawn from.
+
+## Flank deletions
+
+`flank_deletion = { side = "left" | "right", distance = 30, length = 45 }` on a
+`[[locus.haplotype]]` removes `length` (1-200) reference bases from that flank, `distance` (>= 1)
+bases away from the pack interval; the deletion must fit inside `flank_bp` (the left side keeps one
+more base, the VCF padding base). It models a flank indel that knocks out a caller's anchor next to
+the repeat. The haplotype's `truth.json` map splits that flank into two records whose
+`flank_ref_start0` jumps over the deleted bases, so reads still map back to the genome. `truth.vcf`
+gets the deletion as its own left-padded record (GT `0|1` when one copy carries it); the repeat
+record, REPCN included, is the same as without it. Out-of-range values stop the run.

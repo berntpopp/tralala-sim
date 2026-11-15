@@ -103,5 +103,26 @@ class Scales(unittest.TestCase):
                 self.assertGreaterEqual(geno[("cas9", st)], 30, st)
 
 
+class FlankDeletion(unittest.TestCase):
+    def test_flank_indel_cases(self):
+        spec = Path(__file__).resolve().parent / "sweeps" / "lr-flank-indel.toml"
+        with tempfile.TemporaryDirectory() as d:
+            args = type("A", (), {"spec": spec, "fasta": "/x/hg38.fa", "out": d, "packs": f"{sweep_long.ROOT / 'packs'}"})
+            sweep_long.write(args)
+            rows = [r.split("\t") for r in (Path(d) / "cases.tsv").read_text().splitlines()[1:]]
+            self.assertEqual(len(rows), 64)
+            self.assertEqual(len({r[2] for r in rows}), 8)
+            seen = set()
+            for r in rows:
+                self.assertIn(r[3], ("expanded", "very_long"))
+                cfg = tomllib.loads((Path(d) / r[0] / "run.toml").read_text())
+                (h,) = cfg["locus"][0]["haplotype"]
+                fd, lib = h["flank_deletion"], cfg["library"][0]
+                self.assertEqual(fd["distance"], 30)
+                seen.add((fd["side"], fd["length"], lib["adapters"][0], lib["stutter"]["expand_fraction"]))
+            self.assertEqual(len(seen), 8)
+            self.assertIn(("right", 50, "native_ont", 0.6), seen)
+
+
 if __name__ == "__main__":
     unittest.main()

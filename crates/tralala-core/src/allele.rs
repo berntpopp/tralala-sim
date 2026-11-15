@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use crate::config::{FlankDeletion, FlankSide};
 use crate::pack::{Edit, Orientation, Pack, Segment, Span, Strand};
 use crate::sample::Haplotype;
 
@@ -64,6 +65,21 @@ pub struct Assembled {
     pub sequence: Vec<u8>,
     /// Sorted, gap-free, covering the whole sequence.
     pub map: Vec<MapRecord>,
+}
+
+impl Assembled {
+    /// `[start, end)` of the pack interval, assembled from `h` with reference flanks of
+    /// `(left, right)` bases: the flanks less `h`'s `flank_deletion`.
+    #[must_use]
+    pub fn body(&self, h: &Haplotype, (left, right): (usize, usize)) -> (usize, usize) {
+        let cut = |side| {
+            h.flank_deletion
+                .filter(|d| d.side == side)
+                .map_or(0, |d| usize::try_from(d.length).unwrap_or(0))
+        };
+        let end = self.sequence.len() - (right - cut(FlankSide::Right));
+        (left - cut(FlankSide::Left), end)
+    }
 }
 
 pub(crate) fn revcomp(seq: &[u8]) -> crate::Result<Vec<u8>> {
@@ -194,16 +210,32 @@ pub fn assemble(
             }
         }
     }
-    if !flank5.is_empty() {
+    let del = haplotype.flank_deletion;
+    let mut left = flank_parts(flank5, flank5_start0, del, FlankSide::Left)?;
+    left.append(&mut parts);
+    left.extend(flank_parts(flank3, b.end, del, FlankSide::Right)?);
+    Ok(concat(&haplotype.name, left))
+}
+
+/// A flank as map parts: one, or two around a `side` deletion with a `ref_start0` jump.
+fn flank_parts(
+    flank: &[u8],
+    start0: u64,
+    del: Option<FlankDeletion>,
+    side: FlankSide,
+) -> crate::Result<Vec<(Vec<u8>, MapKind, bool)>> {
+    let del = del.filter(|d| d.side == side).map(|d| d.span(flank.len()));
+    let (lo, hi) = del.transpose()?.unwrap_or((flank.len(), flank.len()));
+    let part = |a: usize, b: usize| {
         let kind = MapKind::Flank {
-            ref_start0: flank5_start0,
+            ref_start0: start0 + a as u64,
         };
-        parts.insert(0, (flank5.to_vec(), kind, true));
-    }
-    if !flank3.is_empty() {
-        parts.push((flank3.to_vec(), MapKind::Flank { ref_start0: b.end }, true));
-    }
-    Ok(concat(&haplotype.name, parts))
+        (flank[a..b].to_vec(), kind, true)
+    };
+    Ok([part(0, lo), part(hi, flank.len())]
+        .into_iter()
+        .filter(|p| !p.0.is_empty())
+        .collect())
 }
 
 /// Join the parts into one sequence with its gap-free coordinate map.
@@ -302,6 +334,7 @@ mod tests {
 
             methylation: None,
             somatic: None,
+            flank_deletion: None,
         }
     }
 

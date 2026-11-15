@@ -159,6 +159,7 @@ fn spec(class: &str, variants: Vec<VariantPlacement>) -> HaplotypeSpec {
         fraction: 1.0,
         methylation: None,
         somatic: None,
+        flank_deletion: None,
     }
 }
 

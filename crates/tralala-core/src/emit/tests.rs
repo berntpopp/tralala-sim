@@ -50,6 +50,7 @@ fn hap(copy: u32, fraction: f64, units: &[&str]) -> Haplotype {
 
         methylation: None,
         somatic: None,
+        flank_deletion: None,
     }
 }
 
@@ -80,6 +81,7 @@ fn vcf_record_and_catalogs() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"aCTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &[],
     };
@@ -122,6 +124,7 @@ fn haploid_and_absent_copies() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"ACTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &[],
     };
@@ -168,6 +171,7 @@ fn flank_snps_are_phased_snv_records() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"ACTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &snps,
     };
@@ -200,6 +204,7 @@ fn padding_base_snp_is_in_the_repeat_record() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"ACTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &snps,
     };
@@ -239,6 +244,7 @@ fn somatic_copy_reports_median_and_meth_field() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"ACTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &[],
     };
@@ -273,6 +279,7 @@ fn cats_of(p: &Pack, build: &str, body: &str) -> BTreeMap<&'static str, String> 
         chrom: "chr",
         chrom_len: 1 << 30,
         ref_padded: padded.as_bytes(),
+        flanks: [&[], &[]],
         haps: &[],
         snps: &[],
     };
@@ -337,6 +344,7 @@ fn eh_regions_per_segment() {
         chrom: "chr",
         chrom_len: 1 << 30,
         ref_padded: padded.as_bytes(),
+        flanks: [&[], &[]],
         haps: &[(&lost, b"CAG".as_slice())],
         snps: &[],
     };
@@ -430,6 +438,7 @@ fn patched_build_is_skipped_in_catalogs() {
         chrom: "c",
         chrom_len: 100,
         ref_padded: b"aCTGCTG",
+        flanks: [&[], &[]],
         haps: &haps,
         snps: &[],
     };

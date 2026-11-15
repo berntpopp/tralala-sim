@@ -22,10 +22,8 @@ pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp
                 .iter()
                 .zip(&l.asm)
                 .map(|(h, a)| {
-                    (
-                        h,
-                        &a.sequence[l.flank5.len()..a.sequence.len() - l.flank3.len()],
-                    )
+                    let (s, e) = a.body(h, (l.flank5.len(), l.flank3.len()));
+                    (h, &a.sequence[s..e])
                 })
                 .collect()
         })
@@ -49,6 +47,7 @@ pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp
             chrom: &l.chrom,
             chrom_len: l.chrom_len,
             ref_padded: &l.ref_padded,
+            flanks: [&l.flank5, &l.flank3],
             haps,
             snps,
         })
