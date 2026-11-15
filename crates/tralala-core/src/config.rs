@@ -573,7 +573,13 @@ mod tests {
                 "",
                 "XX",
                 format!("{amp}0.9 }}\nsize_select = {{ min_bp = 9, below = 1.5 }}\n"),
-                "size_select: below 1.5 must be in [0, 1]",
+                "size_select: below 1.5 must be in (0, 1]",
+            ),
+            (
+                "",
+                "XX",
+                format!("{amp}0.9 }}\nsize_select = {{ min_bp = 9, below = 0.0 }}\n"),
+                "size_select: below 0 must be in (0, 1]",
             ),
             (
                 "",

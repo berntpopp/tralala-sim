@@ -235,20 +235,20 @@ fn size_select_is_wired_and_checked() {
     let tail =
         |o: &Path| -> Vec<Vec<String>> { rows(o).into_iter().map(|r| r[1..].to_vec()).collect() };
     assert_eq!(tail(&plain), tail(&scaled));
-    let (o, _) = run(
-        "ss_all",
-        "size_select = { min_bp = 1000000, below = 0.0 }\n",
+    // Primer-to-primer products are 618 bp (copy 1, aag 8) and 648 bp (copy 2, aag 18).
+    let long = ok(
+        "ss_long",
+        "size_select = { min_bp = 630, below = 1e-6 }\n",
         1,
     );
-    let e = String::from_utf8_lossy(&o.stderr);
-    assert!(
-        !o.status.success() && e.contains("removes every product"),
-        "{e}"
-    );
+    let r = rows(&long);
+    assert_eq!(r.len(), 2000);
+    let c2 = r.iter().filter(|r| r[1].contains(".c2.")).count();
+    assert!(c2 >= 1999, "{c2} of 2000 from the long product");
     let (o, _) = run("ss_bad", "size_select = { min_bp = 0, below = 2.0 }\n", 1);
     let e = String::from_utf8_lossy(&o.stderr);
     assert!(
-        e.contains("min_bp must be > 0") && e.contains("below 2 must be"),
+        e.contains("min_bp must be > 0") && e.contains("below 2 must be in (0, 1]"),
         "{e}"
     );
 }

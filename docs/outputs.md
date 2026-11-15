@@ -328,11 +328,11 @@ such as 101 reads over two equal alleles gives 51/50 here and 50/51 there; see
 `fixtures/parity/README.md`).
 
 `size_select` models post-PCR size selection (beads or gel): after the PCR weights are computed,
-every product shorter than `min_bp` (> 0) keeps `below` (in [0, 1]) of its weight, and the reads
-are split by the renormalised weights; a product of exactly `min_bp` is kept whole. Labs do this
-to enrich expanded alleles: Mangin et al. 2021 (DM1, HiFi; PMC7962047) removed the normal-allele
-product with AMPure beads. Without it, the PCR length bias leaves a 6 kb allele at a few percent
-of reads. A selection that removes every product of a locus stops the run.
+every product (primer to primer) shorter than `min_bp` (> 0) keeps `below` (in (0, 1]) of its
+weight, and the reads are split by the renormalised weights; a product of exactly `min_bp` is kept
+whole. Labs do this to enrich expanded alleles: Mangin et al. 2021 (DM1, HiFi; PMC7962047) removed
+the normal-allele product with AMPure beads. Without it, the PCR length bias with these PCR
+parameters (`e_max 0.95, alpha 5e-5, 25 cycles`) leaves a 6 kb allele at a few percent of reads.
 
 Packs with a published primer pair (`assays.amplicon[].name`, cited in the pack provenance):
 ADTKD_MUC1 (`wenzel2018_lr_pcr`), FXS_FMR1 (`fu1991_c_f`), CANVAS_RFC1 (`cortese2019_flanking`),

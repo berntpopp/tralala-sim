@@ -114,16 +114,16 @@ pub struct SizeSelect {
 }
 
 impl SizeSelect {
-    /// Problems: `min_bp` > 0 and `below` in [0, 1].
+    /// Problems: `min_bp` > 0 and `below` in (0, 1] (0 could leave a locus with no product).
     #[must_use]
     pub fn check(&self) -> Vec<String> {
         let mut p = Vec::new();
         if self.min_bp == 0 {
             p.push("size_select: min_bp must be > 0".into());
         }
-        if !(0.0..=1.0).contains(&self.below) {
+        if !(self.below > 0.0 && self.below <= 1.0) {
             p.push(format!(
-                "size_select: below {} must be in [0, 1]",
+                "size_select: below {} must be in (0, 1]",
                 self.below
             ));
         }
@@ -655,7 +655,7 @@ mod tests {
         let c = largest_remainder(&after, 1000);
         assert_eq!(c.iter().sum::<u64>(), 1000);
         assert!(c[1] > before[1] * 5, "{c:?} vs {before:?}");
-        // Exactly min_bp is kept; below = 1 is a no-op; below = 0 drops the short product.
+        // Exactly min_bp is kept; below = 1 is a no-op; apply itself still scales by 0.
         assert_eq!(sel(1000, 0.0), w);
         assert_eq!(sel(1001, 0.0), vec![0.0, w[1]]);
         assert_eq!(largest_remainder(&sel(1001, 0.0), 10), vec![0, 10]);
@@ -668,8 +668,17 @@ mod tests {
         assert_eq!(bad.len(), 2, "{bad:?}");
         let good = SizeSelect {
             min_bp: 1,
-            below: 0.0,
+            below: 1e-9,
         };
+        assert_eq!(
+            SizeSelect {
+                min_bp: 1,
+                below: 0.0
+            }
+            .check()
+            .len(),
+            1
+        );
         assert_eq!(good.check(), Vec::<String>::new());
     }
 }
