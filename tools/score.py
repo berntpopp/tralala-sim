@@ -98,9 +98,11 @@ def short_rows(work, caller):
                                                "diffs": [d for x in g for d in x["diffs"]]}
 
 
-def long_rows(work, caller):
+def long_rows(work, caller, kinds=None):
     for case in read_tsv(work / "cases.tsv"):
         kind, stratum = case["kind"], case["stratum"]
+        if kinds and kind not in kinds:
+            continue
         tsv = calls_file(work / case["case"], caller)
         rows = read_tsv(tsv) if tsv.exists() else []
         techs = ("hifi",) if base(caller) == "trgt" else TECHS_LONG[kind]
@@ -148,7 +150,7 @@ def table(a):
     gen = short_rows if a.kind == "short" else long_rows
     cells, flat = {}, []
     for caller in a.callers.split(","):
-        for key, r in gen(work, caller):
+        for key, r in (gen(work, caller, a.kinds.split(",")) if a.kind == "long" and a.kinds else gen(work, caller)):
             cells.setdefault(key, []).append(r)
             flat.append((key, r))
     rng = random.Random(SEED)
@@ -252,6 +254,7 @@ def main():
         p.add_argument("--callers", required=True)
         p.add_argument("--set", default="tuning")
         p.add_argument("--rows", help="also write per-genotype rows here")
+        p.add_argument("--kinds", help="long: only cases of these kinds (comma list, e.g. wgs,cas9)")
         p.set_defaults(kind=kind, fn=table)
     d = sub.add_parser("diff")
     d.add_argument("old")
