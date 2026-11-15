@@ -53,6 +53,8 @@ def add_args(k):
     k.add_argument("--strdust", default="STRdust")
     k.add_argument("--keep-read-cap", action="store_true",
                    help="tralala: keep the caller's default --max-long-reads even for --assay amplicon")
+    k.add_argument("--tralala-cram", action="store_true",
+                   help="tralala: pass a CRAM input as is (a caller built with CRAM support), not cut to a BAM")
     k.add_argument("--packs", type=Path, help="tralala_pack: the pack dir the runs were simulated from (<id>/pack.json)")
     k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
                    "named tralala; install it under another name)")
@@ -296,7 +298,7 @@ def mate_regions(sam, pad=1000):
 def bam_of(a, bam, out, ls):
     """The caller reads BAM only: a CRAM becomes every record of every read with a record in the catalogue loci
     +- 10 kb (mates and supplementaries kept, unaltered, as in the full file the other callers read)."""
-    if not str(bam).endswith(".cram"):
+    if not str(bam).endswith(".cram") or getattr(a, "tralala_cram", False):
         return bam
     sub, names = out / "reads.bam", out / "reads.qnames"
     regs = {f"{c}:{max(1, s - 10000)}-{e + 10000}" for _, c, s, e, _, _ in ls}

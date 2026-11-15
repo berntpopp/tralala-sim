@@ -43,6 +43,14 @@ class Composition(unittest.TestCase):
         self.assertEqual(cl.comp_acc([list("AB")], [list("CDEFG")]), 0.0)  # floored
 
 
+class DirectCram(unittest.TestCase):
+    def test_cram_passes_through_with_the_flag(self):
+        from types import SimpleNamespace
+        a = SimpleNamespace(tralala_cram=True, reference="r.fa", tool_path="")
+        self.assertEqual(cl.bam_of(a, Path("x.cram"), Path("/nonexistent"), []), Path("x.cram"))
+        self.assertEqual(cl.bam_of(SimpleNamespace(), Path("x.bam"), Path("/nonexistent"), []), Path("x.bam"))
+
+
 class MateRegions(unittest.TestCase):
     def test_mates_and_supplementaries(self):
         sam = ("r1\t65\tchr9\t100\t60\t150M\t=\t5000\t0\tA\tI\n"
