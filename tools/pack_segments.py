@@ -17,7 +17,7 @@ units, else one).
 import re
 from functools import lru_cache
 
-from pack_classes import bounds, class_length
+from pack_classes import bounds, class_bands, class_length
 from pack_draft import (CHAIN_NOTE, assays, attribution, clinvar, genome_cite, interval, note, overlay_prov,
                         population_chain, population_length, value)
 from pack_seq import BuildError, fit_chain
@@ -269,8 +269,8 @@ def classes(d, segs, units, P):
     acs, pa = value(d, "motifs.segment_classes")
     by_id, out, used = {s["id"]: s for s in segs}, [], set()
     for i, (cid, c) in enumerate(sorted(acs.items())):
-        if not set(c) <= {"label", "segments"} or not c.get("segments"):
-            raise BuildError(f"motifs.segment_classes.{cid}: label? and segments")
+        if not set(c) <= {"label", "segments", "bands"} or not c.get("segments"):
+            raise BuildError(f"motifs.segment_classes.{cid}: label?, bands? and segments")
         repl = []
         for s in c["segments"]:
             base = by_id.get(s.get("id"))
@@ -288,8 +288,13 @@ def classes(d, segs, units, P):
             repl.append({"id": s["id"], "kind": "repeat", "length": length,
                          "chain": {"start": {u: 1.0}, "transitions": {u: {u: 1.0}}, "end_states": [u]}})
             used.add(u)
-        out.append({"id": cid, "weight": 0, **({"label": c["label"]} if "label" in c else {}), "segments": repl})
+        bands = class_bands(c, f"motifs.segment_classes.{cid}")
+        out.append({"id": cid, "weight": 0, **({"label": c["label"]} if "label" in c else {}), "segments": repl,
+                    **({"bands": bands} if bands else {})})
         P[f"/allele_classes/{i}"] = pa
+        if bands:
+            P[f"/allele_classes/{i}/bands"] = pa + [note("tralala build_pack", f"class {cid} bands from the draft; "
+                                                        "they replace ranges.bands for its alleles")]
         P[f"/allele_classes/{i}/weight"] = [note("tralala build_pack", "no class prior: weight 0 (only when requested)")]
     return out, used
 

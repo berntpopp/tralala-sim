@@ -60,14 +60,14 @@ class OneClass(unittest.TestCase):
     doc = {"CTG", "TTG"}
 
     def test_gene_orientation_minus_strand(self):  # reversed, reverse-complemented
-        segs, label, _ = pc.one_class("c", TWO_BLOCK, "-", 0, 3, self.doc, "x")
+        segs, label, *_ = pc.one_class("c", TWO_BLOCK, "-", 0, 3, self.doc, "x")
         self.assertEqual([(s["id"], list(s["chain"]["start"]), s["length"]["min"]) for s in segs],
                          [("body", ["TTG"], 2), ("body2", ["CTG"], 40)])
         self.assertEqual(label, "pathogenic")
         self.assertEqual(segs[1]["chain"]["transitions"], {"CTG": {"CTG": 1.0}})
 
     def test_rotation_to_reference_phase(self):
-        segs, _, notes = pc.one_class("c", dict(TWO_BLOCK, orientation="reference"), "+", 1, 3, {"CAG", "CAA"}, "x")
+        segs, _, notes, _ = pc.one_class("c", dict(TWO_BLOCK, orientation="reference"), "+", 1, 3, {"CAG", "CAA"}, "x")
         self.assertEqual([list(s["chain"]["start"]) for s in segs], [["AGC"], ["AAC"]])
         self.assertTrue(any("rotated" in n for n in notes))
 
@@ -85,7 +85,7 @@ class OneClass(unittest.TestCase):
         c = {"significance": "pathogenic", "segments": [{"unit_chain": {"placeholder": True, "start": "CTG",
                                                                          "transitions": {"CTG": {"TTG": 0.1}}},
                                                           "length": {"dist": "uniform", "min": 5, "max": 9}}]}
-        segs, _, notes = pc.one_class("c", c, "-", 0, 3, self.doc, "x")
+        segs, _, notes, _ = pc.one_class("c", c, "-", 0, 3, self.doc, "x")
         self.assertEqual(segs[0]["chain"]["end_states"], ["CTG"])
         self.assertTrue(any("not used" in n for n in notes))
 
@@ -146,7 +146,7 @@ class RemainingLength(unittest.TestCase):
     base = {"kind": "uniform", "min": 5, "max": 30}
 
     def test_rest_keeps_total_in_base(self):
-        segs, label, notes = pc.one_class("c", {"segments": [NINE, ONE, REST]}, "+", 0, 3, {"CTG", "TTG"}, "x",
+        segs, label, notes, _ = pc.one_class("c", {"segments": [NINE, ONE, REST]}, "+", 0, 3, {"CTG", "TTG"}, "x",
                                           self.base, banded=True)
         self.assertEqual(segs[2]["length"], {"kind": "uniform", "min": 1, "max": 19})  # 11 + 19 = 30
         self.assertIsNone(label)
@@ -183,6 +183,17 @@ class InterruptedClasses(Genome):
         d["motifs"]["allele_classes"] = f([{"class": "free text"}])  # free-text lists are not built
         self.assertNotIn("allele_classes", self.build(d)[0])
 
+
+
+class ClassBands(unittest.TestCase):
+    def test_bands_copied_and_checked(self):
+        b = [{"label": "normal", "min": 6, "max": 35}, {"label": "pathogenic", "min": 39, "max": None}]
+        self.assertEqual(pc.class_bands({"bands": b}, "x"), b)
+        self.assertEqual(pc.class_bands({}, "x"), [])
+        for bad in ([{"label": "benign", "min": 1, "max": 2}], [{"label": "normal", "min": 5, "max": 2}],
+                    [b[1], b[0]], [{"label": "normal", "min": 6, "max": 40}, b[1]]):
+            with self.assertRaises(pc.BuildError):
+                pc.class_bands({"bands": bad}, "x")
 
 if __name__ == "__main__":
     unittest.main()

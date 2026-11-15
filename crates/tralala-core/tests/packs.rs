@@ -88,6 +88,38 @@ fn dead_end_end_states() {
 }
 
 #[test]
+fn class_bands_parse_and_are_checked() {
+    let (pack, _) = Pack::from_json(&pack_text("SCA1_ATXN1")).unwrap();
+    let pure = pack.allele_classes.iter().find(|c| c.id == "pure").unwrap();
+    let bands: Vec<_> = pure
+        .bands
+        .iter()
+        .map(|b| (b.label.as_str(), b.min, b.max))
+        .collect();
+    assert_eq!(
+        bands,
+        [
+            ("normal", 6, Some(35)),
+            ("intermediate", 36, Some(38)),
+            ("pathogenic", 39, None)
+        ]
+    );
+    rejects(
+        |v| {
+            v["allele_classes"][0]["bands"] = json!([
+                {"label": "normal", "min": 6, "max": 30},
+                {"label": "pathogenic", "min": 30, "max": null}
+            ]);
+        },
+        "allele_classes/0/bands/1: min 30 not above the previous band's max 30",
+    );
+    rejects(
+        |v| v["decoy_sequences"] = json!(["ACGN"]),
+        "decoy_sequences/0: non-ACGT",
+    );
+}
+
+#[test]
 fn missing_ranges_provenance() {
     rejects(
         |v| {

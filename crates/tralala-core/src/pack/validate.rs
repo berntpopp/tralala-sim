@@ -43,6 +43,7 @@ impl Pack {
             ));
         }
         self.check_variants(&reach_all, &mut r);
+        self.check_bands(&mut r);
         self.check_provenance(&mut r);
         r
     }
@@ -412,7 +413,7 @@ fn check_edit_bounds(name: &str, unit: &str, len: usize, edits: &[Edit], r: &mut
     }
 }
 
-fn dna(path: &str, seq: &str, allow_empty: bool, r: &mut Report) {
+pub(super) fn dna(path: &str, seq: &str, allow_empty: bool, r: &mut Report) {
     if seq.is_empty() && !allow_empty {
         r.errors.push(format!("{path}: empty DNA sequence"));
     } else if let Some(c) = seq.chars().find(|c| !matches!(c, 'A' | 'C' | 'G' | 'T')) {

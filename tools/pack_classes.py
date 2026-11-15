@@ -106,6 +106,24 @@ def bounds(length):
     return length["min"], length["max"]
 
 
+BAND_LABELS = {"normal", "intermediate", "premutation", "reduced_penetrance", "uncertain", "pathogenic", "risk",
+               "contraction_pathogenic"}
+
+
+def class_bands(c, where):
+    """A draft class's own `bands` ([{label, min, max}], max null = open, ordered, not overlapping) -> pack bands
+    for alleles of that class (they replace ranges.bands; docs/locus-pack.md, Precedence); [] when absent."""
+    bands = c.get("bands") or []
+    for i, b in enumerate(bands):
+        if set(b) != {"label", "min", "max"} or b["label"] not in BAND_LABELS or not isinstance(b["min"], int) \
+                or not (b["max"] is None or isinstance(b["max"], int) and b["max"] >= b["min"]):
+            raise BuildError(f"{where}/bands/{i}: {b!r} is not a band (label, min, max >= min or null)")
+    for i, (x, y) in enumerate(zip(bands, bands[1:])):
+        if x["max"] is None or x["max"] >= y["min"]:
+            raise BuildError(f"{where}/bands/{i + 1}: bands must be ordered, not overlapping, open only at the end")
+    return [dict(b) for b in bands]
+
+
 def class_label(c, segs, where, banded=False):
     """Class label from the draft significance; by_length rules keep a label only when the class's whole
     sampled range falls in one rule interval, else uncertain. No significance: no label (banded packs only)."""
@@ -183,7 +201,7 @@ def one_class(cid, c, strand, r, k, doc, where, base=None, banded=False):
     if rest:
         notes.append(remaining_length(segs, rest, base, where))
     label, ln = class_label(c, segs, where, banded)
-    return segs, label, notes + ln
+    return segs, label, notes + ln, class_bands(c, where)
 
 
 def class_priors(d, ids, ref, stopped):
@@ -242,8 +260,12 @@ def motif_classes(d, unit, motif, strand, P, info, base=None, banded=False):
         pri, pcp = value(d, "motifs.class_priors")
         cond = [note("tralala build_pack", COND_NOTE.format(pri=json.dumps(pri, sort_keys=True)))] + pcp
     out, used = [], set()
-    for i, (cid, (segs, label, notes)) in enumerate(built.items()):
-        out.append({"id": cid, "weight": weights.get(cid, 0), **({"label": label} if label else {}), "segments": segs})
+    for i, (cid, (segs, label, notes, bands)) in enumerate(built.items()):
+        out.append({"id": cid, "weight": weights.get(cid, 0), **({"label": label} if label else {}), "segments": segs,
+                    **({"bands": bands} if bands else {})})
+        if bands:
+            P[f"/allele_classes/{i}/bands"] = pac + [note("tralala build_pack", f"class {cid} bands from the draft "
+                                                         "class map; they replace ranges.bands for its alleles")]
         used |= {u for s in segs for u in s["chain"]["start"]}
         P[f"/allele_classes/{i}"] = pac + [note("tralala build_pack", n) for n in notes]
         P[f"/allele_classes/{i}/weight"] = pw if cid in weights else \

@@ -43,7 +43,10 @@ CATEGORY_LABEL = {"normal": "normal", "intermediate": "intermediate", "pathogeni
                   "full_penetrance": "pathogenic", "intermediate_reduced_penetrance": "reduced_penetrance",
                   "intermediate_incomplete_penetrance": "reduced_penetrance", "full_penetrance_pure": "pathogenic",
                   "intermediate_pure": "intermediate", "premutation": "premutation",
-                  "contraction_pathogenic": "contraction_pathogenic", "risk": "risk"}
+                  "contraction_pathogenic": "contraction_pathogenic", "risk": "risk",
+                  # a second band of one label needs its own key (v0.2.0 design 4.2: DM2, FRDA)
+                  "uncertain_normal_mutable": "uncertain", "uncertain_premutation_pathogenic": "uncertain",
+                  "borderline": "intermediate"}
 # Conditional or overlapping categories a band list cannot express; left out and reported.
 CATEGORY_DROP = {"rule", "sex_rule", "normal_if_cat_interrupted", "als_risk_tag", "recessive_homozygous"}
 # Loci held back by maintainer decision: no pack until the reason is resolved.
