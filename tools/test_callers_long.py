@@ -43,6 +43,15 @@ class Composition(unittest.TestCase):
         self.assertEqual(cl.comp_acc([list("AB")], [list("CDEFG")]), 0.0)  # floored
 
 
+class MateRegions(unittest.TestCase):
+    def test_mates_and_supplementaries(self):
+        sam = ("r1\t65\tchr9\t100\t60\t150M\t=\t5000\t0\tA\tI\n"
+               "r2\t2113\tchr9\t69000000\t0\t92M58S\tchr9\t112525919\t0\tA\tI\tSA:Z:chr2,700,+,58M92S,0,0;\n"
+               "r3\t4\t*\t0\t0\t*\t*\t0\t0\tA\tI\n")
+        self.assertEqual(cl.mate_regions(sam, pad=100),
+                         {"chr9:4900-5100", "chr9:112525819-112526019", "chr2:600-800"})
+
+
 class Phase(unittest.TestCase):
     def test_nanorepeat_three_alleles(self):
         row = "chr9\t1\t19\tGAA\t3\t130\t9\tAllele_Repeat_Size;Allele_Num_Support_Reads|9;17|58;1|130;19".split("\t")
