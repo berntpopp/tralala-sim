@@ -105,6 +105,9 @@ class Phase(unittest.TestCase):
         self.assertEqual(cl.mosaic(f("36"), row, al_units=True),  # al space: truth 34 + 2 = 36
                          {"mosaic_repcn": "36", "truth_mosaic": "36", "mosaic_hit": "hit"})
         self.assertEqual(cl.mosaic({}, row, al_units=False)["mosaic_hit"], "miss")
+        uneven = {"truth_mosaic": "30", "al_units": "12/40", "truth_repcn": "10/35"}  # offsets 2 (short), 5 (long)
+        self.assertEqual(cl.mosaic(f("32"), uneven, al_units=True)["mosaic_hit"], "hit")  # from the short allele
+        self.assertEqual(cl.mosaic(f("35"), uneven, al_units=True)["mosaic_hit"], "hit")  # from the long allele
         clean = {"truth_mosaic": ".", "al_units": "19/19", "truth_repcn": "19/19"}
         self.assertEqual(cl.mosaic(f("40"), clean, al_units=False)["mosaic_hit"], "fp")
         self.assertEqual(cl.mosaic({}, clean, al_units=True)["mosaic_hit"], "NA")

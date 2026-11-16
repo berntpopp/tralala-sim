@@ -85,14 +85,16 @@ def mosaic(fmt, row, al_units):
     """Mosaic flag columns: the call's INFO MOSAIC_REPCN, the truth's (truth.vcf INFO MOSAIC_REPCN, counted units)
     and mosaic_hit: hit (some call within 1 unit of some truth component), miss (truth mosaic, no such call), fp (a
     flag on a locus without a truth mosaic), NA (neither). al_units: the caller arm is scored in allele units, so the
-    truth components shift by the GT's long allele (al_units - REPCN, e.g. HTT's uncounted CAA CAG)."""
+    truth components shift by either GT allele's al_units - REPCN offset (e.g. HTT's uncounted CAA CAG)."""
     num = lambda s: [int(x) for x in str(s).split(",") if x.lstrip("-").isdigit()]  # noqa: E731
     called, truth = num(fmt.get("MOSAIC_REPCN", ".")), num(row.get("truth_mosaic", "."))
-    if al_units and truth:
+    shifts = [0]
+    if al_units and truth:  # the component's parent allele is unknown: accept either allele's offset
         u, t = num(row["al_units"].replace("/", ",")), num(row["truth_repcn"].replace("/", ","))
-        truth = [x + max(u) - max(t) for x in truth] if u and t else truth
-    hit = ("hit" if any(abs(c - x) <= 1 for c in called for x in truth) else "miss") if truth else (
+        shifts = sorted({a - b for a, b in zip(sorted(u), sorted(t))}, reverse=True) if u and len(u) == len(t) else [0]
+    hit = ("hit" if any(abs(c - x - o) <= 1 for c in called for x in truth for o in shifts) else "miss") if truth else (
         "fp" if called else "NA")
+    truth = [x + shifts[0] for x in truth]  # shown in the long allele's units
     return {"mosaic_repcn": ",".join(map(str, called)) or ".", "truth_mosaic": ",".join(map(str, truth)) or ".",
             "mosaic_hit": hit}
 
