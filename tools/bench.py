@@ -424,7 +424,7 @@ def child_cpu():
 
 
 def call(a):
-    if getattr(a, "background_extra", None) and not a.background:
+    if a.background_extra and not a.background:
         sys.exit("bench: --background-extra needs --background")
     rows, sha = [], caller_sha(a)
     for d in run_dirs(a.runs):
@@ -440,7 +440,8 @@ def call(a):
                                     + (f".{a.tag}" if a.tag else ""))
             prefix.parent.mkdir(exist_ok=True)
             a.read_flank, a.read_depth = (None, 0) if a.real else callers_long.read_flank(bam, d)
-            reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth, getattr(a, "background_extra", None)) if a.background else bam
+            reads = (spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth, a.background_extra)
+                     if a.background else bam)
             t0, cpu0 = time.monotonic(), child_cpu()
             called = run_caller(a, reads, d, prefix)
             res = {**cost(t0, cpu0), **prov(a, d, sha)}

@@ -187,7 +187,8 @@ def spike(run_dir, bam, background, reference, prefix, threads, records, extra=N
     """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM. With `extra` (a
     BED), also copy those regions whole and the background around every mate outside the copied regions, of the
     simulated reads and of the background reads near a locus (two hops): the reads a caller sees that rescues mates
-    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD."""
+    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD. A BED contig the
+    background lacks is a hard error."""
     d = Path(run_dir)
     eh = json.loads((d / "catalogs" / "expansionhunter.json").read_text())
     if "OfftargetRegions" in json.dumps(eh):
@@ -198,18 +199,25 @@ def spike(run_dir, bam, background, reference, prefix, threads, records, extra=N
     bed = Path(f"{prefix}.bed")
     near = [(c, max(0, s - PAD), e + PAD) for c, s, e in wins]
     sim_hdr, sim = split(sam([bam]))
-    regions = near + (read_bed(extra) + mate_windows(sim, near + read_bed(extra)) if extra else [])
-    for hop in range(2 if extra else 1):  # hop 2: mates of background reads near a locus
-        bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
-        bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
-        more = mate_windows([ln for ln in bg if overlaps(ln.split("\t", 11), near)], regions) if extra else []
-        if not more:
-            break
-        regions += more
+    ex = read_bed(extra) if extra else []
+    regions = near + ex
+    if extra:  # outside mates of the simulated reads, then of the background reads near (not in) a locus window
+        bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in near))
+        _, around = split(sam(["-T", reference, "-P", "-L", bed, background]))
+        regions += mate_windows(sim, regions)
+        regions += mate_windows([ln for ln in around if overlaps(f := ln.split("\t", 11), near)
+                                 and not overlaps(f, wins)], regions)
+    bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
+    # ponytail: the whole subset is held in Python (~3x its SAM text); upgrade: stream to samtools sort if pileups bite
+    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
+    missing = sorted({c for c, _, _ in ex if c not in sq(bg_hdr)})
+    if missing:  # samtools skips an unknown region with a warning only
+        sys.exit(f"spike: --background-extra contig(s) not in the background: {', '.join(missing)}")
     check_headers(sq(bg_hdr), sq(sim_hdr), wins)
     kept = drop_windows(bg, wins)
+    local = [ln for ln in kept if overlaps(ln.split("\t", 11), near)] if extra else kept  # depth needs +- 5 kb only
     for c, s, e in wins:  # coverage of the background next to the window vs the simulated flank
-        bg_dp = (depth(kept, c, max(0, s - 5000), s) + depth(kept, c, e, e + 5000)) / 2
+        bg_dp = (depth(local, c, max(0, s - 5000), s) + depth(local, c, e, e + 5000)) / 2
         probes = [(a, b) for mc, a, b in mids if mc == c and s <= a and b <= e and a < b]
         if not probes:  # paralog windows have no flank record
             continue
