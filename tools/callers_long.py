@@ -30,6 +30,8 @@ primary motif over the whole interval (compared with truth `al_units` by bench.c
 - tralala_pack: the same caller on the packs the run was simulated from (-p, --packs DIR/<id>/pack.json, -b the
   truth build): its REPCN follows each pack's count_convention, so it is scored against truth REPCN (bench
   REPCN_CALLERS); `mc_exact` compares MC per allele as {motif: units > 0} (the two motif orders differ).
+- Both tralala arms add mosaic_repcn (the call's INFO MOSAIC_REPCN), truth_mosaic (truth.vcf INFO MOSAIC_REPCN; the
+  caller arm shifted into allele units) and mosaic_hit: hit (within 1 unit), miss, fp (flag, no truth mosaic) or NA.
 - STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
   --haploid chrX,chrY for --sex male; FORMAT FRB = full repeat length (bp) per allele.
 """
@@ -42,7 +44,9 @@ import sys
 from pathlib import Path
 
 CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
-EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter"], "tralala_pack": ["gq", "mc_exact", "filter"]}
+MOSAIC_COLS = ["mosaic_repcn", "truth_mosaic", "mosaic_hit"]
+EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter", *MOSAIC_COLS],
+              "tralala_pack": ["gq", "mc_exact", "filter", *MOSAIC_COLS]}
 
 
 def add_args(k):
@@ -68,12 +72,29 @@ def extra(caller, called, row):
     if caller == "vamos":
         return {"comp_acc": fmt.get("COMP_ACC", "NA")}
     if caller == "tralala_caller":
-        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA")}
+        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"), **mosaic(fmt, row, al_units=True)}
     if caller == "tralala_pack":
         called_mc = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", ""))
         return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"),
-                "mc_exact": int(called_mc is not None and called_mc == mc_alleles(row["truth_mc"], row["truth_motifs"]))}
+                "mc_exact": int(called_mc is not None and called_mc == mc_alleles(row["truth_mc"], row["truth_motifs"])),
+                **mosaic(fmt, row, al_units=False)}
     return {}
+
+
+def mosaic(fmt, row, al_units):
+    """Mosaic flag columns: the call's INFO MOSAIC_REPCN, the truth's (truth.vcf INFO MOSAIC_REPCN, counted units)
+    and mosaic_hit: hit (some call within 1 unit of some truth component), miss (truth mosaic, no such call), fp (a
+    flag on a locus without a truth mosaic), NA (neither). al_units: the caller arm is scored in allele units, so the
+    truth components shift by the GT's long allele (al_units - REPCN, e.g. HTT's uncounted CAA CAG)."""
+    num = lambda s: [int(x) for x in str(s).split(",") if x.lstrip("-").isdigit()]  # noqa: E731
+    called, truth = num(fmt.get("MOSAIC_REPCN", ".")), num(row.get("truth_mosaic", "."))
+    if al_units and truth:
+        u, t = num(row["al_units"].replace("/", ",")), num(row["truth_repcn"].replace("/", ","))
+        truth = [x + max(u) - max(t) for x in truth] if u and t else truth
+    hit = ("hit" if any(abs(c - x) <= 1 for c in called for x in truth) else "miss") if truth else (
+        "fp" if called else "NA")
+    return {"mosaic_repcn": ",".join(map(str, called)) or ".", "truth_mosaic": ",".join(map(str, truth)) or ".",
+            "mosaic_hit": hit}
 
 
 def mc_alleles(mc, motifs):
@@ -332,15 +353,17 @@ def tralala_caller(a, bam, d, out, ls):
 
 
 def with_filter(calls, vcf):
-    """Copy each record's FILTER (by ID, or INFO TRID) from the caller's VCF into its call."""
+    """Copy each record's FILTER and INFO MOSAIC_REPCN (by ID, or INFO TRID) from the caller's VCF into its call."""
     for ln in vcf.read_text().splitlines() if vcf.exists() else []:
         if ln.startswith("#"):
             continue
         f = ln.split("\t")
-        trid = dict(kv.partition("=")[::2] for kv in f[7].split(";")).get("TRID")
-        for key in (f[2], trid):
+        info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
+        for key in (f[2], info.get("TRID")):
             if key in calls:
                 calls[key][3]["FILTER"] = f[6]
+                if "MOSAIC_REPCN" in info:
+                    calls[key][3]["MOSAIC_REPCN"] = info["MOSAIC_REPCN"]
     return calls
 
 

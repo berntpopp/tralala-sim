@@ -87,13 +87,27 @@ class Phase(unittest.TestCase):
         calls = cl.tralala_rows(text, {"A": ("chr6", 10, "CTG")}, lambda c: False, repcn=True)
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
-        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1, "filter": "NA"})
+        no_mos = {"mosaic_repcn": ".", "truth_mosaic": ".", "mosaic_hit": "NA"}
+        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1, "filter": "NA", **no_mos})
         self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
-        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA"})
+        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA", **no_mos})
         with tempfile.TemporaryDirectory() as t:
             vcf = Path(t) / "c.vcf"
-            vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A\n")
+            vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A;MOSAIC_REPCN=57;MOSAIC_FRAC=0.12\n")
             self.assertEqual(cl.with_filter(calls, vcf)["A"][3]["FILTER"], "LowSupport")
+            self.assertEqual(calls["A"][3]["MOSAIC_REPCN"], "57")
+
+    def test_mosaic_flag_columns(self):
+        f = lambda m: {"MOSAIC_REPCN": m} if m else {}  # noqa: E731
+        row = {"truth_mosaic": "34", "al_units": "21/21", "truth_repcn": "19/19"}  # al_units = REPCN + 2 here
+        self.assertEqual(cl.mosaic(f("35"), row, al_units=False)["mosaic_hit"], "hit")  # REPCN space: 35 vs 34
+        self.assertEqual(cl.mosaic(f("37"), row, al_units=False)["mosaic_hit"], "miss")
+        self.assertEqual(cl.mosaic(f("36"), row, al_units=True),  # al space: truth 34 + 2 = 36
+                         {"mosaic_repcn": "36", "truth_mosaic": "36", "mosaic_hit": "hit"})
+        self.assertEqual(cl.mosaic({}, row, al_units=False)["mosaic_hit"], "miss")
+        clean = {"truth_mosaic": ".", "al_units": "19/19", "truth_repcn": "19/19"}
+        self.assertEqual(cl.mosaic(f("40"), clean, al_units=False)["mosaic_hit"], "fp")
+        self.assertEqual(cl.mosaic({}, clean, al_units=True)["mosaic_hit"], "NA")
 
     def test_amplicon_lifts_read_cap(self):
         import argparse
