@@ -284,8 +284,9 @@ def straglr_loci(cat, prefix):
 
 
 def counts(text):
-    """'10/38' -> [10, 38]; '.' or missing -> None."""
-    return None if text in (None, "", ".") else sorted(int(x) for x in text.split("/"))
+    """'10/38' -> [10, 38]; '.', missing or any allele missing ('./.', '12/.') -> None (no call)."""
+    parts = [] if text in (None, "", ".") else text.split("/")
+    return None if not parts or "." in parts else sorted(int(x) for x in parts)
 
 
 def segment_truth(haps):
@@ -328,7 +329,7 @@ def tolerant(t, c, ci=None):
     within = lambda p: int(ok and all(abs(x - y) <= max(1, p * y) for x, y in zip(c, t)))
     out = {"within1": within(0), "within5pct": within(0.05), "within10pct": within(0.10),
            "signed_err": sum(x - y for x, y in zip(c, t)) if ok else "NA", "ci_contains": ""}
-    if ci is not None and ci not in ("", "."):
+    if c is not None and ci is not None and ci not in ("", "."):  # a no-call may carry REPCI './.'
         iv = [tuple(int(x) for x in s.split("-")) for s in ci.split("/")]  # in sorted-call order (paired_ci)
         out["ci_contains"] = int(len(iv) == len(t) and all(lo <= x <= hi for x, (lo, hi) in zip(t, iv)))
     return out

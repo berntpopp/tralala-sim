@@ -52,6 +52,13 @@ class Compare(unittest.TestCase):
         (row,) = [r for r in bench.compare(parse(TRUTH), {}) if r["locus"] == "SCA7"]
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), (".", 0, "NA"))
 
+    def test_partial_genotype_is_no_call(self):
+        # Low-coverage ExpansionHunter: a missing allele ('12/.', './.') is a no-call, not a crash.
+        self.assertEqual([bench.counts(t) for t in ("./.", "12/.", "./12", "12/10")], [None, None, None, [10, 12]])
+        for repcn, repci in (("12/.", "12-12/."), ("./.", "./.")):
+            eh = EH.replace("10/38:10-10/38-38", f"{repcn}:{repci}")
+            (row,) = [r for r in bench.compare(parse(TRUTH), parse(eh)) if r["locus"] == "SCA7"]
+            self.assertEqual((row["eh_repcn"], row["exact"], row["ci_contains"]), (".", 0, ""))
 
     def test_per_segment_join(self):
         # HTT-style EH output: one record per VariantId, joined to truth.json segments.
