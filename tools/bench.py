@@ -103,7 +103,8 @@ LIBRARY = {"short": 'adapters = ["native_basic"]\nalign    = { native_basic = "b
            "long": 'adapters = ["pbsim3_hifi", "pbsim3_ont"]\n'
                    'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }',
            # ReSeq2 2 x 150 bp: `config --reseq-profile` writes the profile paths into an adapters copy.
-           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem" }'}
+           # ReSeq2 writes unflagged exact-duplicate families (docs/adapters.md): mark them as a real pipeline does
+           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem_markdup" }'}
 ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
 
 
