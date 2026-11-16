@@ -62,7 +62,7 @@ def apply(seed, ov):
         node[leaf] = {"value": f["value"], "provenance": f["provenance"],
                       **({"replaces": node.get(leaf), "reason": f["reason"]}
                          if f["action"] == "override" else {})}
-    for k in ("conflicts", "model", "reference_alleles", "gaps", "unverified"):
+    for k in ("conflicts", "model", "reference_alleles", "gaps", "unverified", "paralogs"):
         if k in ov:
             pack[k] = ov[k]
     pack["schema"] = "tralala-locus-draft/1"
