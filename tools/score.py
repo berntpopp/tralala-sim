@@ -17,7 +17,11 @@ over genotypes (1,000 resamples, fixed seed); no-call rate; mean signed error pe
 of alleles off by exactly +1 and -1 unit; median wall_s / cpu_s / max_rss_mb where recorded. `--rows FILE` also
 writes the per-genotype rows (cell keys, genotype id, truth, call, exact, gq) for `gq` and `diff` (the genotypes
 whose call changed between two arms, e.g. a caller build and the one below it).
-Gates: 1 per stratum (short reseq2 normal, intermediate; tralala_caller) exact >= EH exact - 0.02 OR >= 0.80, EH = the
+Gates: 1 per stratum (short reseq2 normal_cmp, intermediate_cmp: the genotypes whose truth REPCN equals their whole-
+interval allele units, so EH's catalogue region and the tralala caller's interval agree; user decision 2026-11-16 after
+the v3_ehonly pack; the other genotypes form non-gating normal_seg / intermediate_seg cells, and an "info gate 1" line
+judges all genotypes for one cycle) exact >= EH exact - 0.02 OR
+>= 0.80, EH = the
 --eh caller's row of the same set and stratum in --short (user decision 2026-11-16, benchmark v3; a stratum with no EH
 row is judged on >= 0.80 alone and says so); a line "legacy gate 1 (v0.2.0)" prints the >= 0.80 rule after the gates for one cycle; 2 no cell drops more
 than 0.02 exact or within1 against --baseline, counting only cells with n >= 20 whose baseline value lies outside the
@@ -120,15 +124,38 @@ def short_rows(work, caller):
     if stray := sorted(set(calls) - set(meta)):  # e.g. strata.tsv on a symlinked path, calls on the realpath
         sys.exit(f"score: {len(stray)} call row run(s) match no strata.tsv sweep, e.g. {stray[0]}")
     for run, (sweep, tech, stratum) in sorted(meta.items()):
+        # gate 1 compares callers on the genotypes where EH's counted region is the whole interval (_cmp cells)
+        cmp = stratum in CMP_STRATA and comparable(Path(run))
         rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
         if rs == [None] or sweep not in have:
-            yield (caller, tech, "wgs", stratum), {**genotype([0], None), "gq": "NA", "id": run, "truth": "?",
-                                                   "call": "missing"}
-            continue
-        g = [scored(caller, r) for r in rs]
-        yield (caller, tech, "wgs", stratum), {**g[0], **{m: min(x[m] for x in g) for m in METRICS},
-                                               "no_call": max(x["no_call"] for x in g),
-                                               "diffs": [d for x in g for d in x["diffs"]]}
+            row = {**genotype([0], None), "gq": "NA", "id": run, "truth": "?", "call": "missing"}
+        else:
+            g = [scored(caller, r) for r in rs]
+            row = {**g[0], **{m: min(x[m] for x in g) for m in METRICS}, "no_call": max(x["no_call"] for x in g),
+                   "diffs": [d for x in g for d in x["diffs"]]}
+        yield (caller, tech, "wgs", stratum), row
+        if stratum in CMP_STRATA:  # _cmp gates; _seg (EH scores one segment of the interval) is reported, never gates
+            yield (caller, tech, "wgs", f"{stratum}_{'cmp' if cmp else 'seg'}"), row
+
+
+CMP_STRATA = ("normal", "intermediate")
+G1_STRATA = tuple(f"{x}_cmp" for x in CMP_STRATA)
+
+
+def comparable(sweep):
+    """True when every repeat record of the sweep's truth.vcf has REPCN == round(AL / motif length) per allele: EH (scored
+    on REPCN over its catalogue region) and the tralala caller (allele units over the whole interval) then judge the
+    same thing. Multi-segment loci (SCA17, RUNX2, DM2, HTT, ...) are not; they stay in the plain strata only."""
+    recs = [ln.split("\t") for ln in (sweep / "truth.vcf").read_text().splitlines()
+            if not ln.startswith("#") and "TRID=" in ln] if (sweep / "truth.vcf").exists() else []
+    for f in recs:
+        info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
+        fmt = dict(zip(f[8].split(":"), f[9].split(":")))
+        L = len(info["MOTIFS"].split(",")[0])
+        units_al = sorted(round(int(x) / L) for x in fmt["AL"].split(","))
+        if sorted(int(x) for x in fmt["REPCN"].split("/")) != units_al:
+            return False
+    return bool(recs)
 
 
 def long_rows(work, caller, kinds=None):
@@ -304,30 +331,36 @@ def gates(a):
     rows = short + long
     tr = lambda r, c=None: r["caller"] == (c or a.tralala)
     out = []
-    g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
-    v1 = {(r["set"], r["stratum"]): (float(r["exact"]), r["exact_ci"]) for r in g1}
     ehs = getattr(a, "eh", "expansionhunter")  # a TAG in --eh must match exactly; a bare name matches any TAG
-    eh = {}
-    for r in short:
-        if r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate") and (
-                r["caller"] == ehs if ":" in ehs else base(r["caller"]) == ehs):
-            k = (r["set"], r["stratum"])
-            if k in eh:
-                sys.exit(f"gates: two {ehs} rows for {'/'.join(k)}; pass one EH TAG with --eh")
-            eh[k] = float(r["exact"])
     na1 = f"N/A (no short rows for {a.tralala})"
-    missing = sorted(set(eh) - set(v1))  # EH judged a stratum the caller has no row for: never a silent pass
-    def ok1(k, v):
-        return v >= 0.80 or (k in eh and v >= eh[k] - 0.02)
-    d1 = "; ".join(f"{k[1]} {v:.3f} [{ci}] EH " + (f"{eh[k]:.3f}" if k in eh else "none (>= 0.80 only)")
-                   for k, (v, ci) in sorted(v1.items()))
-    if missing:
-        d1 += "; no caller row for " + ", ".join("/".join(k) for k in missing)
-    out.append(("1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80",
-                (all(ok1(k, v) for k, (v, _) in v1.items()) and not missing) if v1 else None, d1 or na1))
-    legacy = ("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80",
-              all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
-              "; ".join(f"{k[1]} {v:.3f} [{ci}]" for k, (v, ci) in sorted(v1.items())) or na1)
+
+    def gate1(strata, rule_eh):
+        """(verdict, detail) over the reseq2 cells of `strata`; rule_eh: >= EH - 0.02 or >= 0.80, else >= 0.80."""
+        v1 = {(r["set"], r["stratum"]): (float(r["exact"]), f"{r['exact_ci']}] n={r['n']}") for r in short
+              if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in strata}
+        eh = {}
+        for r in short:
+            if r["tech"] == "sr-reseq2" and r["stratum"] in strata and (
+                    r["caller"] == ehs if ":" in ehs else base(r["caller"]) == ehs):
+                k = (r["set"], r["stratum"])
+                if k in eh:
+                    sys.exit(f"gates: two {ehs} rows for {'/'.join(k)}; pass one EH TAG with --eh")
+                eh[k] = float(r["exact"])
+        if not rule_eh:
+            return (all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
+                    "; ".join(f"{k[1]} {v:.3f} [{ci}" for k, (v, ci) in sorted(v1.items())) or na1)
+        missing = sorted(set(eh) - set(v1))  # EH judged a stratum the caller has no row for: never a silent pass
+        ok1 = lambda k, v: v >= 0.80 or (k in eh and v >= eh[k] - 0.02)  # noqa: E731
+        d1 = "; ".join(f"{k[1]} {v:.3f} [{ci} EH " + (f"{eh[k]:.3f}" if k in eh else "none (>= 0.80 only)")
+                       for k, (v, ci) in sorted(v1.items()))
+        if missing:
+            d1 += "; no caller row for " + ", ".join("/".join(k) for k in missing)
+        return (all(ok1(k, v) for k, (v, _) in v1.items()) and not missing) if v1 else None, d1 or na1
+
+    out = [("1 short reseq2 normal/intermediate (comparable genotypes) exact >= EH - 0.02 or >= 0.80",
+            *gate1(G1_STRATA, True))]
+    info = ("info gate 1 on all genotypes (incl. multi-segment loci where EH scores one segment)", *gate1(CMP_STRATA, True))
+    legacy = ("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80", *gate1(CMP_STRATA, False))
     if a.baseline:
         # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
         bl, tags = {}, {}
@@ -375,8 +408,8 @@ def gates(a):
     for name, ok, detail in out:
         verdict = "N/A" if ok is None else ("PASS" if ok else "FAIL")
         print(f"gate {name}: {verdict}" + ("" if a.sealed and ok is not None else f" | {detail}"))
-    name, ok, detail = legacy  # not "gate ...": scripts grepping ^gate see only the live rule
-    print(f"{name}: {'N/A' if ok is None else ('PASS' if ok else 'FAIL')}" + ("" if a.sealed and ok is not None else f" | {detail}"))
+    for name, ok, detail in (info, legacy):  # not "gate ...": scripts grepping ^gate see only the live rule
+        print(f"{name}: {'N/A' if ok is None else ('PASS' if ok else 'FAIL')}" + ("" if a.sealed and ok is not None else f" | {detail}"))
 
 
 def main():

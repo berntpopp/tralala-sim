@@ -31,6 +31,7 @@ class ScoreTest(unittest.TestCase):
                                           f"{sw}\t1\tclass:x\tA\thg38\treseq2\n")
             rows = list(score.short_rows(w, "gangstr"))
             self.assertEqual([k for k, _ in rows], [("gangstr", "sr-reseq2", "wgs", "normal"),
+                                                    ("gangstr", "sr-reseq2", "wgs", "normal_seg"),  # no truth.vcf
                                                     ("gangstr", "sr-reseq2", "wgs", "class")])
             self.assertTrue(all(r["no_call"] for _, r in rows))
             (sw / "calls.gangstr.tsv").write_text(HEAD + f"{sw}/sweep-0000\tb\tA\t10/20\t10/20\t10/20\tNA\n")
@@ -109,12 +110,13 @@ class ScoreTest(unittest.TestCase):
             f = Path(t) / "s.tsv"
             line = "\t".join(["tuning", "tralala_caller", "sr-reseq2", "wgs", "normal", "10", "0.900", "0.8-1",
                               "1", "1-1", "1", "1-1", "0", "+0.05", "0.05", "0", "NA", "NA", "NA"])
-            f.write_text("\t".join(score.COLS) + "\n" + line + "\n" + line.replace("normal", "intermediate") + "\n")
+            body = [line, line.replace("normal", "intermediate")]
+            f.write_text("\t".join(score.COLS) + "\n" + "".join(x + "\n" for x in body + [b.replace("\tnormal\t", "\tnormal_cmp\t").replace("\tintermediate\t", "\tintermediate_cmp\t") for b in body]))
             buf = io.StringIO()
             with redirect_stdout(buf):
                 score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True,
                                             tralala="tralala_caller", pack="tralala_pack"))
-            self.assertIn("gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80: PASS\n", buf.getvalue())
+            self.assertIn("gate 1 short reseq2 normal/intermediate (comparable genotypes) exact >= EH - 0.02 or >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("N/A", buf.getvalue())
             buf = io.StringIO()
@@ -129,26 +131,40 @@ class ScoreTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as t:
                 f = Path(t) / "s.tsv"
                 f.write_text("\t".join(score.COLS) + "\n" + "".join("\t".join(
-                    ["v3", c, "sr-reseq2", "wgs", st, "100", ex, "0.7-0.9", "1", "1-1", "1", "1-1", "0", "+0", "0", "0",
+                    ["v3", c, "sr-reseq2", "wgs", st + "_cmp", "100", ex, "0.7-0.9", "1", "1-1", "1", "1-1", "0", "+0", "0", "0",
                      "NA", "NA", "NA"]) + "\n" for c, st, ex in stratum_rows))
                 buf = io.StringIO()
                 with redirect_stdout(buf):
                     score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=False,
                                                 tralala="tralala_caller:R45", pack="tralala_pack:R45"))
                 return {ln.split(":")[0]: ln for ln in buf.getvalue().splitlines() if "gate 1" in ln}
+        G1 = "gate 1 short reseq2 normal/intermediate (comparable genotypes) exact >= EH - 0.02 or >= 0.80"
         g = run([("tralala_caller:R45", "normal", "0.790"), ("expansionhunter", "normal", "0.800")])
-        self.assertIn(": PASS | normal 0.790 [0.7-0.9] EH 0.800", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
-        self.assertIn(": FAIL", g["legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80"])
+        self.assertIn(": PASS | normal_cmp 0.790 [0.7-0.9] n=100 EH 0.800", g[G1])
+        self.assertIn("N/A", g["legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80"])  # plain strata absent
         g = run([("tralala_caller:R45", "normal", "0.750"), ("expansionhunter", "normal", "0.800")])
-        self.assertIn(": FAIL", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        self.assertIn(": FAIL", g[G1])
         g = run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter", "normal", "0.800"),
                  ("expansionhunter", "intermediate", "0.800")])  # EH judged intermediate, the caller has no row
-        self.assertIn(": FAIL", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
-        self.assertIn("no caller row for v3/intermediate", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        self.assertIn(": FAIL", g[G1])
+        self.assertIn("no caller row for v3/intermediate_cmp", g[G1])
         with self.assertRaises(SystemExit):
             run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter:a", "normal", "0.8"), ("expansionhunter:b", "normal", "0.7")])
         g = run([("tralala_caller:R45", "normal", "0.790")])
-        self.assertIn(": FAIL | normal 0.790 [0.7-0.9] EH none (>= 0.80 only)", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        self.assertIn(": FAIL | normal_cmp 0.790 [0.7-0.9] n=100 EH none (>= 0.80 only)", g[G1])
+
+    def test_comparable_genotypes(self):
+        """EH's region == the whole interval when truth REPCN equals round(AL / motif length) per allele."""
+        hdr = "##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n"
+        rec = "c\t10\tL\tA\t.\t.\tPASS\tTRID=L;END=20;MOTIFS=CAG\tGT:AL:MC:REPCN\t0|1:{al}:x:{cn}\n"
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "truth.vcf").write_text(hdr + rec.format(al="57,102", cn="19/34"))
+            self.assertTrue(score.comparable(d))
+            (d / "truth.vcf").write_text(hdr + rec.format(al="72,111", cn="13/26"))  # HTT-like: uncounted units
+            self.assertFalse(score.comparable(d))
+            (d / "truth.vcf").write_text(hdr)
+            self.assertFalse(score.comparable(d))
 
     def gate2(self, new, stress=None, base="0.900\t0.880-0.920", sealed=False, bases=("tralala_caller:it0",),
               tralala="tralala_caller"):
