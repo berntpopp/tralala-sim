@@ -3,6 +3,7 @@
     python3 -I -m unittest discover -s tools
 """
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -183,6 +184,9 @@ class Config(unittest.TestCase):
             self.assertIn('align    = { reseq2 = "bwa_mem" }', text)
             toml = (Path(d) / "adapters" / "reseq2.toml").read_text()
             self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf", read_len = "151" }}', toml)
+            adapter = tomllib.loads(toml)  # what tralala validates: read_len_param names a length > 0
+            self.assertGreater(int(adapter["params"][adapter["read_len_param"]]), 0)
+            self.assertIs(adapter["skip_rounded_zero"], True)
             self.assertTrue((Path(d) / "adapters" / "aligners" / "bwa_mem.toml").is_file())
 
 

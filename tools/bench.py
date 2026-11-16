@@ -108,7 +108,8 @@ ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
 
 
 def reseq_adapters(profile, dest):
-    """Copy adapters/ to dest with reseq2's params set to profile and profile + '.ipf' (both must exist)."""
+    """Copy adapters/ to dest with reseq2's params set to profile and profile + '.ipf' (both must exist). read_len
+    stays the shipped 151 (NovaSeq); docs/adapters.md says why that is safe for profiles up to 151 bp."""
     prof = Path(profile).resolve()
     for f in (prof, Path(f"{prof}.ipf")):
         if not f.is_file():
