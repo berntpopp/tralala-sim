@@ -372,7 +372,8 @@ def compare(truth, called, segments=None, ci=True, repcn=True):
                      "exact": int(ok and c == ref), "exact_al_units": int(ok and c == u),
                      "abs_err": sum(abs(x - y) for x, y in zip(ref, c)) if ok else "NA",
                      **tolerant(ref, c, rci(key)), "stratum": band,
-                     "truth_mc": fmt.get("MC", "."), "truth_motifs": info["MOTIFS"]})
+                     "truth_mc": fmt.get("MC", "."), "truth_motifs": info["MOTIFS"],
+                     "truth_mosaic": info.get("MOSAIC_REPCN", ".")})
     return rows
 
 
