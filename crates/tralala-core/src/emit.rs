@@ -186,8 +186,10 @@ fn interval(l: &LocusTruth<'_>) -> crate::Result<(u64, u64)> {
 /// the component with the largest fraction (the first on ties, or the median-length draw of a somatic copy). A `METH` FORMAT field is
 /// added only when some GT component carries a methylation level, so other runs keep their bytes.
 ///
-/// ponytail: mosaic minor components are not in the VCF (they are in truth.json); no MS/AP
-/// fields; one record per locus, not per EH `VariantId`. upgrade: when a benchmark needs them.
+/// Explicit mosaic components outside GT go to INFO `MOSAIC_REPCN` / `MOSAIC_FRAC` (header lines only
+/// when a run has one, so other runs keep their bytes).
+///
+/// ponytail: somatic draws are not listed (truth.json has them); no MS/AP fields; one record per locus, not per EH `VariantId`. upgrade: when a benchmark needs them.
 pub fn truth_vcf(
     loci: &[LocusTruth<'_>],
     sample: &str,
@@ -219,6 +221,15 @@ pub fn truth_vcf(
             .iter()
             .any(|(h, _)| h.methylation.is_some());
     }
+    if loci
+        .iter()
+        .any(|l| gt_components(l).is_ok_and(|g| !mosaic(l, &g).is_empty()))
+    {
+        out.push_str(concat!(
+            "##INFO=<ID=MOSAIC_REPCN,Number=.,Type=Integer,Description=\"Counted repeat units (REPCN convention) of each mosaic component not in GT\">\n",
+            "##INFO=<ID=MOSAIC_FRAC,Number=.,Type=Float,Description=\"Share of the sample's molecules at the locus per MOSAIC_REPCN component (fraction within its copy / copies)\">\n",
+        ));
+    }
     if has_meth {
         out.push_str("##FORMAT=<ID=METH,Number=.,Type=Float,Description=\"Fraction of CpGs methylated per allele, in GT order (. = not set)\">\n");
     }
@@ -230,7 +241,7 @@ pub fn truth_vcf(
         if let Some(rec) = vcf_record(l, has_meth)? {
             recs.push((l.chrom, interval(l)?.0, rec));
         }
-        let more = snv_records(l)?.into_iter().chain(deletion::records(l)?);
+        let more = snv::records(l)?.into_iter().chain(deletion::records(l)?);
         recs.extend(more.map(|(p, r)| (l.chrom, p, r)));
     }
     recs.sort_by_key(|r| (r.0, r.1));
@@ -238,6 +249,18 @@ pub fn truth_vcf(
         out.push_str(&rec);
     }
     Ok(out)
+}
+
+/// Explicit mosaic components that GT does not report, as (counted units, share of the sample's
+/// molecules), in `haps` order. Somatic draws are a length spread, not a mosaic call: left out.
+fn mosaic(l: &LocusTruth<'_>, gt: &[(&Haplotype, &[u8])]) -> Vec<(usize, f64)> {
+    #[expect(clippy::cast_precision_loss, reason = "copy count is 1..=4")]
+    let copies = gt.len() as f64;
+    l.haps
+        .iter()
+        .filter(|(h, _)| h.somatic.is_none() && !gt.iter().any(|(g, _)| std::ptr::eq(*g, *h)))
+        .map(|(h, _)| (repcn(l.pack, h), h.fraction / copies))
+        .collect()
 }
 
 /// Per copy (1, 2, ...), the component with the largest fraction. On ties the first, unless all
@@ -262,55 +285,6 @@ fn gt_components<'a>(l: &LocusTruth<'a>) -> crate::Result<Vec<(&'a Haplotype, &'
                 .ok_or_else(|| bad(l.pack, format!("copy {c} has no haplotype")))
         })
         .collect()
-}
-
-/// Flank SNPs of the GT components as phased SNV records `(POS, line)`, one per position. SNPs
-/// in a `reference` segment lie inside the pack interval, so they are already in the locus allele;
-/// a SNP on the padding base (`POS = start0`) is in the repeat record's ALT.
-fn snv_records(l: &LocusTruth<'_>) -> crate::Result<Vec<(u64, String)>> {
-    let gt_haps = gt_components(l)?;
-    let (start0, end) = interval(l)?;
-    let mut at: BTreeMap<u64, (u8, Vec<u8>)> = BTreeMap::new();
-    for (ci, (h, _)) in gt_haps.iter().enumerate() {
-        for (_, s) in l.snps.iter().filter(|(n, _)| *n == h.name) {
-            if let Target::Flank { ref_pos } = s.target
-                && (ref_pos < start0 || ref_pos > end)
-            {
-                let e = at
-                    .entry(ref_pos)
-                    .or_insert_with(|| (s.ref_base, vec![s.ref_base; gt_haps.len()]));
-                e.1[ci] = s.alt;
-            }
-        }
-    }
-    Ok(at
-        .into_iter()
-        .map(|(pos, (r, per_copy))| {
-            let mut alts: Vec<u8> = Vec::new();
-            let gt: Vec<String> = per_copy
-                .iter()
-                .map(|&b| {
-                    if b == r {
-                        return "0".to_string();
-                    }
-                    let i = alts.iter().position(|&a| a == b).unwrap_or_else(|| {
-                        alts.push(b);
-                        alts.len() - 1
-                    });
-                    (i + 1).to_string()
-                })
-                .collect();
-            let alt: Vec<String> = alts.iter().map(|&a| char::from(a).to_string()).collect();
-            let line = format!(
-                "{}\t{pos}\t.\t{}\t{}\t.\tPASS\t.\tGT\t{}\n",
-                l.chrom,
-                char::from(r),
-                alt.join(","),
-                gt.join("|")
-            );
-            (pos, line)
-        })
-        .collect())
 }
 
 /// One locus line, or `None` when the sample carries no copy (e.g. chrY in XX).
@@ -371,8 +345,22 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     } else {
         alts.join(",")
     };
+    let mos = mosaic(l, &gt_haps);
+    let mos = if mos.is_empty() {
+        String::new()
+    } else {
+        let (cn, fr): (Vec<String>, Vec<String>) = mos
+            .iter()
+            .map(|(c, f)| (c.to_string(), ((f * 1e4).round() / 1e4).to_string()))
+            .unzip();
+        format!(
+            ";MOSAIC_REPCN={};MOSAIC_FRAC={}",
+            cn.join(","),
+            fr.join(",")
+        )
+    };
     Ok(Some(format!(
-        "{}\t{start0}\t{id}\t{full_ref}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>\tGT:AL:MC:REPCN{meth_key}\t{}:{}:{}:{}{meth_val}\n",
+        "{}\t{start0}\t{id}\t{full_ref}\t{alt}\t.\tPASS\tTRID={id};END={end};MOTIFS={};STRUC=<TR>{mos}\tGT:AL:MC:REPCN{meth_key}\t{}:{}:{}:{}{meth_val}\n",
         l.chrom,
         motifs.join(","),
         gt.join("|"),
@@ -694,6 +682,7 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
 
 mod deletion;
 mod literal;
+mod snv;
 use literal::class_edits_literal;
 
 #[cfg(test)]
