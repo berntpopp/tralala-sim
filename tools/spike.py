@@ -10,11 +10,14 @@ whole genome: ExpansionHunter in seeking mode (the default) reads the locus ± -
 (1000 bp) plus catalogue OfftargetRegions, and their mates. tralala catalogues are `Repeat` entries without
 OfftargetRegions, so the subset holds every read EH looks at and the call equals the one on a full merge.
 ponytail: subset merge, equivalent only for seeking-mode callers reading locus ± < PAD and no OfftargetRegions
-(checked: an EH catalogue with OfftargetRegions is a hard error); upgrade: full-genome merge
+(checked: an EH catalogue with OfftargetRegions is a hard error). `--background-extra BED` widens it for callers that
+rescue mates and sweep sink tracts (tralala-caller): the BED regions whole plus mate +- MATE_PAD windows, two hops;
+still not a full merge (a mate window's own mates are not followed further); upgrade: full-genome merge
 (`samtools merge` of background-minus-windows and the simulated BAM) for streaming mode or genome-wide tools.
 """
 import json
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +25,7 @@ from pathlib import Path
 PAD = 10_000  # background copied around each window; > EH's 1000 bp region extension + a fragment
 CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
 SKIP_DEPTH = 0x904 | 0x400 | 0x200  # unmapped, secondary, supplementary, duplicate, QC fail
+MATE_PAD = 1000  # --background-extra: background copied around each outside mate (a caller's 2 kb rescue window)
 
 
 def windows(truth_haps, truth_vcf_records, provenance):
@@ -79,6 +83,40 @@ def drop_windows(sam_lines, wins):
     recs = [ln.split("\t", 11) for ln in sam_lines]
     gone = {f[0] for f in recs if overlaps(f, wins)}
     return [ln for ln, f in zip(sam_lines, recs) if f[0] not in gone]
+
+
+def read_bed(path):
+    """BED -> [(chrom, start0, end)]; blank and # lines skipped, a malformed line is a hard error."""
+    out = []
+    for i, ln in enumerate(Path(path).read_text().splitlines(), 1):
+        if not ln.strip() or ln.startswith(("#", "track", "browser")):
+            continue
+        f = ln.split("\t")
+        try:
+            c, a, b = f[0], int(f[1]), int(f[2])
+        except (IndexError, ValueError):
+            sys.exit(f"spike: {path}:{i}: not a BED line: {ln!r}")
+        if a < 0 or b <= a:
+            sys.exit(f"spike: {path}:{i}: empty or negative interval {c}:{a}-{b}")
+        out.append((c, a, b))
+    return out
+
+
+def mate_windows(sam_lines, regions):
+    """Paired records whose mapped mate lies outside every region -> [(chrom, start0, end)] of mate pos +- MATE_PAD
+    (sorted, unique): the background a caller reads when it rescues those mates."""
+    by = {}
+    for c, a, b in regions:
+        by.setdefault(c, []).append((a, b))
+    out = set()
+    for ln in sam_lines:
+        f = ln.split("\t", 8)
+        if int(f[1]) & 0x9 != 0x1:  # unpaired, or mate unmapped
+            continue
+        c, p = (f[2] if f[6] == "=" else f[6]), int(f[7]) - 1
+        if c != "*" and p >= 0 and not any(a <= p < b for a, b in by.get(c, ())):
+            out.add((c, max(0, p - MATE_PAD), p + MATE_PAD))
+    return sorted(out)
 
 
 def sq(header_lines):
@@ -146,8 +184,13 @@ def sam(args):
                           check=True).stdout
 
 
-def spike(run_dir, bam, background, reference, prefix, threads, records):
-    """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM."""
+def spike(run_dir, bam, background, reference, prefix, threads, records, extra=None):
+    """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM. With `extra` (a
+    BED), also copy those regions whole and the background around every mate outside the copied regions, of the
+    simulated reads and of the background reads near a locus (two hops): the reads a caller sees that rescues mates
+    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD; those are streamed by
+    samtools (minus every read name already in the locus subset) and merged. A BED contig the background lacks is a
+    hard error."""
     d = Path(run_dir)
     eh = json.loads((d / "catalogs" / "expansionhunter.json").read_text())
     if "OfftargetRegions" in json.dumps(eh):
@@ -156,9 +199,10 @@ def spike(run_dir, bam, background, reference, prefix, threads, records):
     wins = windows(haps, records, json.loads((d / "provenance.json").read_text()))
     mids = flank_mids(haps, records)
     bed = Path(f"{prefix}.bed")
-    bed.write_text("".join(f"{c}\t{max(0, s - PAD)}\t{e + PAD}\n" for c, s, e in wins))
-    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
+    near = [(c, max(0, s - PAD), e + PAD) for c, s, e in wins]
+    bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(near))))
     sim_hdr, sim = split(sam([bam]))
+    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))  # locus +- PAD: small, held in Python
     check_headers(sq(bg_hdr), sq(sim_hdr), wins)
     kept = drop_windows(bg, wins)
     for c, s, e in wins:  # coverage of the background next to the window vs the simulated flank
@@ -172,9 +216,34 @@ def spike(run_dir, bam, background, reference, prefix, threads, records):
                   f"(> 20 %; simulate with `bench.py config --coverage {bg_dp:.0f}`)", file=sys.stderr)
     sample = (d / "truth.vcf").read_text().split("\n#CHROM")[1].split("\n")[0].split("\t")[-1]
     text = "".join(merged_header(bg_hdr, sim_hdr, sample) + [set_rg(ln) for ln in kept + sim])
-    out = f"{prefix}.bam"
+    out, n_extra = f"{prefix}.bam", 0
     subprocess.run(["samtools", "sort", "-@", str(threads), "-o", out, "-"], input=text, text=True, check=True)
+    if extra:  # pileups can be millions of reads: samtools streams them, Python sees only names and small sets
+        ex = read_bed(extra)
+        missing = sorted({c for c, _, _ in ex if c not in sq(bg_hdr)})
+        if missing:  # samtools skips an unknown region with a warning only
+            sys.exit(f"spike: --background-extra contig(s) not in the background: {', '.join(missing)}")
+        regions = ex + mate_windows(sim, near + ex)
+        regions += mate_windows([ln for ln in kept if overlaps(ln.split("\t", 11), near)], near + regions)
+        xbed, names, xbam = Path(f"{prefix}.extra.bed"), Path(f"{prefix}.names"), f"{prefix}.extra.bam"
+        xbed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
+        names.write_text("".join(sorted({ln.split("\t", 1)[0] + "\n" for ln in bg})))  # already placed or dropped
+        rg = f"@RG\\tID:spike\\tSM:{sample}"
+        q = shlex.quote
+        sh = (f"samtools view -u -P -T {q(str(reference))} -L {q(str(xbed))} -N {q('^' + str(names))}"
+              f" {q(str(background))}"
+              f" | samtools addreplacerg -u -m overwrite_all -r {q(rg)} -"
+              f" | samtools sort -@ {threads} -o {q(xbam)} -")
+        subprocess.run(["bash", "-o", "pipefail", "-c", sh], check=True)
+        n_extra = int(subprocess.run(["samtools", "view", "-c", xbam], capture_output=True, text=True,
+                                     check=True).stdout)
+        both = f"{prefix}.merged.bam"  # merge translates contigs by name; a re-sort restores the order
+        subprocess.run(["bash", "-o", "pipefail", "-c", f"samtools merge -u -c -p -o - {q(out)} {q(xbam)}"
+                        f" | samtools sort -@ {threads} -o {q(both)} -"], check=True)
+        Path(both).replace(out)
+        for f in (xbam, names):
+            Path(f).unlink()
     subprocess.run(["samtools", "index", out], check=True)
     print(f"spike: {bam}: {len(bg) - len(kept)} of {len(bg)} background records removed, {len(sim)} simulated "
-          f"added -> {out}", file=sys.stderr)
+          f"added, {n_extra} extra-region records -> {out}", file=sys.stderr)
     return out
