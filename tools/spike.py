@@ -10,7 +10,9 @@ whole genome: ExpansionHunter in seeking mode (the default) reads the locus ± -
 (1000 bp) plus catalogue OfftargetRegions, and their mates. tralala catalogues are `Repeat` entries without
 OfftargetRegions, so the subset holds every read EH looks at and the call equals the one on a full merge.
 ponytail: subset merge, equivalent only for seeking-mode callers reading locus ± < PAD and no OfftargetRegions
-(checked: an EH catalogue with OfftargetRegions is a hard error); upgrade: full-genome merge
+(checked: an EH catalogue with OfftargetRegions is a hard error). `--background-extra BED` widens it for callers that
+rescue mates and sweep sink tracts (tralala-caller): the BED regions whole plus mate +- MATE_PAD windows, two hops;
+still not a full merge (a mate window's own mates are not followed further); upgrade: full-genome merge
 (`samtools merge` of background-minus-windows and the simulated BAM) for streaming mode or genome-wide tools.
 """
 import json
@@ -22,6 +24,7 @@ from pathlib import Path
 PAD = 10_000  # background copied around each window; > EH's 1000 bp region extension + a fragment
 CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
 SKIP_DEPTH = 0x904 | 0x400 | 0x200  # unmapped, secondary, supplementary, duplicate, QC fail
+MATE_PAD = 1000  # --background-extra: background copied around each outside mate (a caller's 2 kb rescue window)
 
 
 def windows(truth_haps, truth_vcf_records, provenance):
@@ -79,6 +82,40 @@ def drop_windows(sam_lines, wins):
     recs = [ln.split("\t", 11) for ln in sam_lines]
     gone = {f[0] for f in recs if overlaps(f, wins)}
     return [ln for ln, f in zip(sam_lines, recs) if f[0] not in gone]
+
+
+def read_bed(path):
+    """BED -> [(chrom, start0, end)]; blank and # lines skipped, a malformed line is a hard error."""
+    out = []
+    for i, ln in enumerate(Path(path).read_text().splitlines(), 1):
+        if not ln.strip() or ln.startswith(("#", "track", "browser")):
+            continue
+        f = ln.split("\t")
+        try:
+            c, a, b = f[0], int(f[1]), int(f[2])
+        except (IndexError, ValueError):
+            sys.exit(f"spike: {path}:{i}: not a BED line: {ln!r}")
+        if a < 0 or b <= a:
+            sys.exit(f"spike: {path}:{i}: empty or negative interval {c}:{a}-{b}")
+        out.append((c, a, b))
+    return out
+
+
+def mate_windows(sam_lines, regions):
+    """Paired records whose mapped mate lies outside every region -> [(chrom, start0, end)] of mate pos +- MATE_PAD
+    (sorted, unique): the background a caller reads when it rescues those mates."""
+    by = {}
+    for c, a, b in regions:
+        by.setdefault(c, []).append((a, b))
+    out = set()
+    for ln in sam_lines:
+        f = ln.split("\t", 8)
+        if int(f[1]) & 0x9 != 0x1:  # unpaired, or mate unmapped
+            continue
+        c, p = (f[2] if f[6] == "=" else f[6]), int(f[7]) - 1
+        if c != "*" and p >= 0 and not any(a <= p < b for a, b in by.get(c, ())):
+            out.add((c, max(0, p - MATE_PAD), p + MATE_PAD))
+    return sorted(out)
 
 
 def sq(header_lines):
@@ -146,8 +183,11 @@ def sam(args):
                           check=True).stdout
 
 
-def spike(run_dir, bam, background, reference, prefix, threads, records):
-    """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM."""
+def spike(run_dir, bam, background, reference, prefix, threads, records, extra=None):
+    """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM. With `extra` (a
+    BED), also copy those regions whole and the background around every mate outside the copied regions, of the
+    simulated reads and of the background reads near a locus (two hops): the reads a caller sees that rescues mates
+    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD."""
     d = Path(run_dir)
     eh = json.loads((d / "catalogs" / "expansionhunter.json").read_text())
     if "OfftargetRegions" in json.dumps(eh):
@@ -156,9 +196,16 @@ def spike(run_dir, bam, background, reference, prefix, threads, records):
     wins = windows(haps, records, json.loads((d / "provenance.json").read_text()))
     mids = flank_mids(haps, records)
     bed = Path(f"{prefix}.bed")
-    bed.write_text("".join(f"{c}\t{max(0, s - PAD)}\t{e + PAD}\n" for c, s, e in wins))
-    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
+    near = [(c, max(0, s - PAD), e + PAD) for c, s, e in wins]
     sim_hdr, sim = split(sam([bam]))
+    regions = near + (read_bed(extra) + mate_windows(sim, near + read_bed(extra)) if extra else [])
+    for hop in range(2 if extra else 1):  # hop 2: mates of background reads near a locus
+        bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
+        bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
+        more = mate_windows([ln for ln in bg if overlaps(ln.split("\t", 11), near)], regions) if extra else []
+        if not more:
+            break
+        regions += more
     check_headers(sq(bg_hdr), sq(sim_hdr), wins)
     kept = drop_windows(bg, wins)
     for c, s, e in wins:  # coverage of the background next to the window vs the simulated flank

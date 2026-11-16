@@ -60,6 +60,14 @@ entries without off-target regions, so EH sees the same reads as on a full merge
 (ExpansionHunter Denovo, which collects IRRs anywhere) or a region extension beyond 10 kb; those
 need the full merge (the ponytail in `spike.py`).
 
+`--background-extra BED` widens the subset for callers that rescue mates and sweep sink tracts
+(tralala-caller): the BED regions are copied whole (for example the caller's sink BED, chrM and known
+pileups such as decoys, rDNA and HSat), plus the background ± 1 kb around every mate outside the
+copied regions, for the simulated reads and for the background reads near a locus (two hops). An
+expansion's in-repeat reads then align, and their mates land, where bwa puts them in a real genome,
+next to real pileups and unrelated pure repeats of the same motif. Without it, a mate-rescue guard or
+a sink sweep never meets a pileup on simulated data.
+
 A consequence: with `flank_bp` (2000) larger than EH's extension plus a read, every read EH looks at
 comes from the simulation, so EH calls cannot change. Real reads only reach EH when the flank is
 shorter than ~1.2 kb or a caller looks further. The real-background effects that remain are reads
