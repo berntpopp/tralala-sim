@@ -17,6 +17,7 @@ still not a full merge (a mate window's own mates are not followed further); upg
 """
 import json
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -187,8 +188,9 @@ def spike(run_dir, bam, background, reference, prefix, threads, records, extra=N
     """Merge `bam` (one library of run_dir) into `background` -> path of the indexed spike BAM. With `extra` (a
     BED), also copy those regions whole and the background around every mate outside the copied regions, of the
     simulated reads and of the background reads near a locus (two hops): the reads a caller sees that rescues mates
-    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD. A BED contig the
-    background lacks is a hard error."""
+    and sweeps sink tracts (pileups in chrM, decoys, satellites), not only the locus +- PAD; those are streamed by
+    samtools (minus every read name already in the locus subset) and merged. A BED contig the background lacks is a
+    hard error."""
     d = Path(run_dir)
     eh = json.loads((d / "catalogs" / "expansionhunter.json").read_text())
     if "OfftargetRegions" in json.dumps(eh):
@@ -198,26 +200,13 @@ def spike(run_dir, bam, background, reference, prefix, threads, records, extra=N
     mids = flank_mids(haps, records)
     bed = Path(f"{prefix}.bed")
     near = [(c, max(0, s - PAD), e + PAD) for c, s, e in wins]
+    bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(near))))
     sim_hdr, sim = split(sam([bam]))
-    ex = read_bed(extra) if extra else []
-    regions = near + ex
-    if extra:  # outside mates of the simulated reads, then of the background reads near (not in) a locus window
-        bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in near))
-        _, around = split(sam(["-T", reference, "-P", "-L", bed, background]))
-        regions += mate_windows(sim, regions)
-        regions += mate_windows([ln for ln in around if overlaps(f := ln.split("\t", 11), near)
-                                 and not overlaps(f, wins)], regions)
-    bed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
-    # ponytail: the whole subset is held in Python (~3x its SAM text); upgrade: stream to samtools sort if pileups bite
-    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))
-    missing = sorted({c for c, _, _ in ex if c not in sq(bg_hdr)})
-    if missing:  # samtools skips an unknown region with a warning only
-        sys.exit(f"spike: --background-extra contig(s) not in the background: {', '.join(missing)}")
+    bg_hdr, bg = split(sam(["-T", reference, "-P", "-L", bed, background]))  # locus +- PAD: small, held in Python
     check_headers(sq(bg_hdr), sq(sim_hdr), wins)
     kept = drop_windows(bg, wins)
-    local = [ln for ln in kept if overlaps(ln.split("\t", 11), near)] if extra else kept  # depth needs +- 5 kb only
     for c, s, e in wins:  # coverage of the background next to the window vs the simulated flank
-        bg_dp = (depth(local, c, max(0, s - 5000), s) + depth(local, c, e, e + 5000)) / 2
+        bg_dp = (depth(kept, c, max(0, s - 5000), s) + depth(kept, c, e, e + 5000)) / 2
         probes = [(a, b) for mc, a, b in mids if mc == c and s <= a and b <= e and a < b]
         if not probes:  # paralog windows have no flank record
             continue
@@ -227,9 +216,34 @@ def spike(run_dir, bam, background, reference, prefix, threads, records, extra=N
                   f"(> 20 %; simulate with `bench.py config --coverage {bg_dp:.0f}`)", file=sys.stderr)
     sample = (d / "truth.vcf").read_text().split("\n#CHROM")[1].split("\n")[0].split("\t")[-1]
     text = "".join(merged_header(bg_hdr, sim_hdr, sample) + [set_rg(ln) for ln in kept + sim])
-    out = f"{prefix}.bam"
+    out, n_extra = f"{prefix}.bam", 0
     subprocess.run(["samtools", "sort", "-@", str(threads), "-o", out, "-"], input=text, text=True, check=True)
+    if extra:  # pileups can be millions of reads: samtools streams them, Python sees only names and small sets
+        ex = read_bed(extra)
+        missing = sorted({c for c, _, _ in ex if c not in sq(bg_hdr)})
+        if missing:  # samtools skips an unknown region with a warning only
+            sys.exit(f"spike: --background-extra contig(s) not in the background: {', '.join(missing)}")
+        regions = ex + mate_windows(sim, near + ex)
+        regions += mate_windows([ln for ln in kept if overlaps(ln.split("\t", 11), near)], near + regions)
+        xbed, names, xbam = Path(f"{prefix}.extra.bed"), Path(f"{prefix}.names"), f"{prefix}.extra.bam"
+        xbed.write_text("".join(f"{c}\t{s}\t{e}\n" for c, s, e in sorted(set(regions))))
+        names.write_text("".join(sorted({ln.split("\t", 1)[0] + "\n" for ln in bg})))  # already placed or dropped
+        rg = f"@RG\\tID:spike\\tSM:{sample}"
+        q = shlex.quote
+        sh = (f"samtools view -u -P -T {q(str(reference))} -L {q(str(xbed))} -N {q('^' + str(names))}"
+              f" {q(str(background))}"
+              f" | samtools addreplacerg -u -m overwrite_all -r {q(rg)} -"
+              f" | samtools sort -@ {threads} -o {q(xbam)} -")
+        subprocess.run(["bash", "-o", "pipefail", "-c", sh], check=True)
+        n_extra = int(subprocess.run(["samtools", "view", "-c", xbam], capture_output=True, text=True,
+                                     check=True).stdout)
+        both = f"{prefix}.merged.bam"  # merge translates contigs by name; a re-sort restores the order
+        subprocess.run(["bash", "-o", "pipefail", "-c", f"samtools merge -u -c -p -o - {q(out)} {q(xbam)}"
+                        f" | samtools sort -@ {threads} -o {q(both)} -"], check=True)
+        Path(both).replace(out)
+        for f in (xbam, names):
+            Path(f).unlink()
     subprocess.run(["samtools", "index", out], check=True)
     print(f"spike: {bam}: {len(bg) - len(kept)} of {len(bg)} background records removed, {len(sim)} simulated "
-          f"added -> {out}", file=sys.stderr)
+          f"added, {n_extra} extra-region records -> {out}", file=sys.stderr)
     return out
