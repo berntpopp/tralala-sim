@@ -114,13 +114,35 @@ class ScoreTest(unittest.TestCase):
             with redirect_stdout(buf):
                 score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True,
                                             tralala="tralala_caller", pack="tralala_pack"))
-            self.assertIn("gate 1 short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
+            self.assertIn("gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80: PASS\n", buf.getvalue())
+            self.assertIn("gate 1-legacy short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("N/A", buf.getvalue())
             buf = io.StringIO()
             with redirect_stdout(buf):  # a rung with no short and no long set: N/A, never FAIL
                 score.gates(SimpleNamespace(short=None, long=None, baseline=None, clean="normal", sealed=True,
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertNotIn("FAIL", buf.getvalue())
+
+    def test_gate1_eh_relative(self):
+        """0.79 fails the 0.80 bar but passes against EH 0.80 (>= 0.78); 0.75 fails against EH 0.80; no EH row: 0.80 only."""
+        def run(stratum_rows):
+            with tempfile.TemporaryDirectory() as t:
+                f = Path(t) / "s.tsv"
+                f.write_text("\t".join(score.COLS) + "\n" + "".join("\t".join(
+                    ["v3", c, "sr-reseq2", "wgs", st, "100", ex, "0.7-0.9", "1", "1-1", "1", "1-1", "0", "+0", "0", "0",
+                     "NA", "NA", "NA"]) + "\n" for c, st, ex in stratum_rows))
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=False,
+                                                tralala="tralala_caller:R45", pack="tralala_pack:R45"))
+                return {ln.split(":")[0]: ln for ln in buf.getvalue().splitlines() if ln.startswith("gate 1")}
+        g = run([("tralala_caller:R45", "normal", "0.790"), ("expansionhunter", "normal", "0.800")])
+        self.assertIn(": PASS | normal 0.790 [0.7-0.9] EH 0.800", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        self.assertIn(": FAIL", g["gate 1-legacy short reseq2 normal/intermediate exact >= 0.80"])
+        g = run([("tralala_caller:R45", "normal", "0.750"), ("expansionhunter", "normal", "0.800")])
+        self.assertIn(": FAIL", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        g = run([("tralala_caller:R45", "normal", "0.790")])
+        self.assertIn(": FAIL | normal 0.790 [0.7-0.9] EH none (>= 0.80 only)", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
 
     def gate2(self, new, stress=None, base="0.900\t0.880-0.920", sealed=False, bases=("tralala_caller:it0",),
               tralala="tralala_caller"):

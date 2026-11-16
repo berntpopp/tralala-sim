@@ -17,7 +17,9 @@ over genotypes (1,000 resamples, fixed seed); no-call rate; mean signed error pe
 of alleles off by exactly +1 and -1 unit; median wall_s / cpu_s / max_rss_mb where recorded. `--rows FILE` also
 writes the per-genotype rows (cell keys, genotype id, truth, call, exact, gq) for `gq` and `diff` (the genotypes
 whose call changed between two arms, e.g. a caller build and the one below it).
-Gates (v0.2.0 design 1): 1 short reseq2 normal and intermediate exact >= 0.80 (tralala_caller); 2 no cell drops more
+Gates: 1 per stratum (short reseq2 normal, intermediate; tralala_caller) exact >= EH exact - 0.02 OR >= 0.80, EH = the
+--eh caller's row of the same set and stratum in --short (user decision 2026-11-16, benchmark v3; a stratum with no EH
+row is judged on >= 0.80 alone and says so); "1-legacy" prints the v0.2.0 rule (>= 0.80) alongside; 2 no cell drops more
 than 0.02 exact or within1 against --baseline, counting only cells with n >= 20 whose baseline value lies outside the
 new 95 % CI (baseline rows match by caller NAME, any TAG); gating long rows come only from --long (native sets lr2n,
 lr2o), and --stress FILE (repeatable, e.g. PBSIM3 lr2) is reported, never gates; 3 long +1-unit share < 2 x -1-unit share, for --tralala AND --pack
@@ -303,9 +305,19 @@ def gates(a):
     tr = lambda r, c=None: r["caller"] == (c or a.tralala)
     out = []
     g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
-    v1 = {r["stratum"]: (float(r["exact"]), r["exact_ci"]) for r in g1}
-    out.append(("1 short reseq2 normal/intermediate exact >= 0.80", all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
-                "; ".join(f"{s} {v:.3f} [{ci}]" for s, (v, ci) in sorted(v1.items())) or f"N/A (no short rows for {a.tralala})"))
+    v1 = {(r["set"], r["stratum"]): (float(r["exact"]), r["exact_ci"]) for r in g1}
+    eh = {(r["set"], r["stratum"]): float(r["exact"]) for r in short
+          if base(r["caller"]) == base(getattr(a, "eh", "expansionhunter")) and r["tech"] == "sr-reseq2"}
+    na1 = f"N/A (no short rows for {a.tralala})"
+    def ok1(k, v):
+        return v >= 0.80 or (k in eh and v >= eh[k] - 0.02)
+    out.append(("1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80",
+                all(ok1(k, v) for k, (v, _) in v1.items()) if v1 else None,
+                "; ".join(f"{k[1]} {v:.3f} [{ci}] EH " + (f"{eh[k]:.3f}" if k in eh else "none (>= 0.80 only)")
+                          for k, (v, ci) in sorted(v1.items())) or na1))
+    out.append(("1-legacy short reseq2 normal/intermediate exact >= 0.80",
+                all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
+                "; ".join(f"{k[1]} {v:.3f} [{ci}]" for k, (v, ci) in sorted(v1.items())) or na1))
     if a.baseline:
         # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
         bl, tags = {}, {}
@@ -386,6 +398,7 @@ def main():
     t.add_argument("--sealed", action="store_true", help="verdict lines only (held-out)")
     t.add_argument("--tralala", default="tralala_caller", help="the caller spec gates 1-3 judge")
     t.add_argument("--pack", default="tralala_pack", help="the caller spec gate 4 judges")
+    t.add_argument("--eh", default="expansionhunter", help="the caller whose --short rows set gate 1's EH - 0.02 bar")
     t.set_defaults(fn=gates)
     a = ap.parse_args()
     a.fn(a)
