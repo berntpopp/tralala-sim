@@ -140,8 +140,8 @@ class ScoreTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as t:
                 f = Path(t) / "s.tsv"
                 f.write_text("\t".join(score.COLS) + "\n" + "".join("\t".join(
-                    ["v3", c, "sr-reseq2", "wgs", st + "_cmp", "100", ex, "0.7-0.9", "1", "1-1", "1", "1-1", "0", "+0", "0", "0",
-                     "NA", "NA", "NA"]) + "\n" for c, st, ex in stratum_rows))
+                    ["v3", c, "sr-reseq2", "wgs", st + "_cmp", "100", ex, "0.7-0.9", "1", "1-1", "1", "1-1", nc, "+0", "0", "0",
+                     "NA", "NA", "NA"]) + "\n" for c, st, ex, nc in (r + ("0",) * (4 - len(r)) for r in stratum_rows)))
                 buf = io.StringIO()
                 with redirect_stdout(buf):
                     score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=False,
@@ -170,6 +170,10 @@ class ScoreTest(unittest.TestCase):
             self.assertIn(": FAIL | no normal_cmp/intermediate_cmp cells", buf.getvalue())
         g = run([("tralala_caller:R45", "normal", "0.790")])
         self.assertIn(": FAIL | normal_cmp 0.790 [0.7-0.9] n=100 EH none (>= 0.80 only)", g[G1])
+        g = run([("tralala_caller:R45", "normal", "0.000", "1.000"), ("expansionhunter", "normal", "0.000", "1.000")])
+        self.assertIn(": FAIL | no calls (no_call 1.000) in expansionhunter normal_cmp, tralala_caller:R45 normal_cmp", g[G1])
+        g = run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter", "normal", "0.000", "1.000")])
+        self.assertIn(": FAIL | no calls", g[G1])  # an empty EH cell would lower the bar to 0
 
     def test_comparable_genotypes(self):
         """EH's region == the whole interval when truth REPCN equals round(AL / motif length) per allele."""
