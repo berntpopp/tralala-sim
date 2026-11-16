@@ -125,7 +125,7 @@ def short_rows(work, caller):
         sys.exit(f"score: {len(stray)} call row run(s) match no strata.tsv sweep, e.g. {stray[0]}")
     for run, (sweep, tech, stratum) in sorted(meta.items()):
         # gate 1 compares callers on the genotypes where EH's counted region is the whole interval (_cmp cells)
-        cmp = stratum in CMP_STRATA and comparable(Path(run))
+        cmp = stratum in CMP_STRATA and comparable(Path(run) if (Path(run) / "truth.vcf").exists() else Path(sweep))
         rs = calls.get(run) or [None]  # a per-segment caller has several rows per genotype; all must be right
         if rs == [None] or sweep not in have:
             row = {**genotype([0], None), "gq": "NA", "id": run, "truth": "?", "call": "missing"}
@@ -146,8 +146,10 @@ def comparable(sweep):
     """True when every repeat record of the sweep's truth.vcf has REPCN == round(AL / motif length) per allele: EH (scored
     on REPCN over its catalogue region) and the tralala caller (allele units over the whole interval) then judge the
     same thing. Multi-segment loci (SCA17, RUNX2, DM2, HTT, ...) are not; they stay in the plain strata only."""
+    if not (sweep / "truth.vcf").exists():  # never a silent _seg: gate 1 would lose the genotype unnoticed
+        sys.exit(f"score: {sweep}/truth.vcf missing; gate 1's comparable cells need each sweep's truth")
     recs = [ln.split("\t") for ln in (sweep / "truth.vcf").read_text().splitlines()
-            if not ln.startswith("#") and "TRID=" in ln] if (sweep / "truth.vcf").exists() else []
+            if not ln.startswith("#") and "TRID=" in ln]
     for f in recs:
         info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
         fmt = dict(zip(f[8].split(":"), f[9].split(":")))
@@ -216,7 +218,8 @@ def table(a):
     for caller in a.callers.split(","):
         for key, r in (gen(work, caller, a.kinds.split(",")) if a.kind == "long" and a.kinds else gen(work, caller)):
             cells.setdefault(key, []).append(r)
-            flat.append((key, r))
+            if not key[3].endswith(("_cmp", "_seg")):  # --rows/hist/gq/diff: each genotype once (its plain stratum)
+                flat.append((key, r))
     rng = random.Random(SEED)
     print("\t".join(COLS))
     for key in sorted(cells):
@@ -357,8 +360,10 @@ def gates(a):
             d1 += "; no caller row for " + ", ".join("/".join(k) for k in missing)
         return (all(ok1(k, v) for k, (v, _) in v1.items()) and not missing) if v1 else None, d1 or na1
 
-    out = [("1 short reseq2 normal/intermediate (comparable genotypes) exact >= EH - 0.02 or >= 0.80",
-            *gate1(G1_STRATA, True))]
+    g1 = gate1(G1_STRATA, True)
+    if g1[0] is None and any(tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in CMP_STRATA for r in short):
+        g1 = (False, "no normal_cmp/intermediate_cmp cells for the caller: --short was scored before 0ce223b; rescore it")
+    out = [("1 short reseq2 normal/intermediate (comparable genotypes) exact >= EH - 0.02 or >= 0.80", *g1)]
     info = ("info gate 1 on all genotypes (incl. multi-segment loci where EH scores one segment)", *gate1(CMP_STRATA, True))
     legacy = ("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80", *gate1(CMP_STRATA, False))
     if a.baseline:

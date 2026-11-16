@@ -29,9 +29,14 @@ class ScoreTest(unittest.TestCase):
             sw.mkdir(parents=True)
             (w / "strata.tsv").write_text(f"sweep_dir\tindex\tstratum\tpack\tbuild\tarm\n{sw}\t0\tnormal\tA\thg38\treseq2\n"
                                           f"{sw}\t1\tclass:x\tA\thg38\treseq2\n")
+            with self.assertRaises(SystemExit):  # a normal sweep without truth.vcf: never a silent _seg
+                list(score.short_rows(w, "gangstr"))
+            (sw / "sweep-0000").mkdir()
+            (sw / "sweep-0000" / "truth.vcf").write_text(
+                "#CHROM\n" "c\t10\tA\tA\t.\t.\tPASS\tTRID=A;MOTIFS=CAG\tGT:AL:MC:REPCN\t0|1:30,60:x:10/20\n")
             rows = list(score.short_rows(w, "gangstr"))
             self.assertEqual([k for k, _ in rows], [("gangstr", "sr-reseq2", "wgs", "normal"),
-                                                    ("gangstr", "sr-reseq2", "wgs", "normal_seg"),  # no truth.vcf
+                                                    ("gangstr", "sr-reseq2", "wgs", "normal_cmp"),
                                                     ("gangstr", "sr-reseq2", "wgs", "class")])
             self.assertTrue(all(r["no_call"] for _, r in rows))
             (sw / "calls.gangstr.tsv").write_text(HEAD + f"{sw}/sweep-0000\tb\tA\t10/20\t10/20\t10/20\tNA\n")
@@ -150,6 +155,15 @@ class ScoreTest(unittest.TestCase):
         self.assertIn("no caller row for v3/intermediate_cmp", g[G1])
         with self.assertRaises(SystemExit):
             run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter:a", "normal", "0.8"), ("expansionhunter:b", "normal", "0.7")])
+        with tempfile.TemporaryDirectory() as t:  # an old --short (plain strata only): FAIL, not a silent N/A
+            f = Path(t) / "s.tsv"
+            f.write_text("\t".join(score.COLS) + "\n" + "\t".join(["v3", "tralala_caller:R45", "sr-reseq2", "wgs", "normal",
+                         "100", "0.900", "0.8-1", "1", "1-1", "1", "1-1", "0", "+0", "0", "0", "NA", "NA", "NA"]) + "\n")
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=False,
+                                            tralala="tralala_caller:R45", pack="tralala_pack:R45"))
+            self.assertIn(": FAIL | no normal_cmp/intermediate_cmp cells", buf.getvalue())
         g = run([("tralala_caller:R45", "normal", "0.790")])
         self.assertIn(": FAIL | normal_cmp 0.790 [0.7-0.9] n=100 EH none (>= 0.80 only)", g[G1])
 
