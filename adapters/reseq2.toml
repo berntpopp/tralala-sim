@@ -19,9 +19,11 @@ quantity    = ["coverage", "reads"]
 # stats: a .reseq profile, e.g. Hs-Nova-TruSeq.reseq from github.com/schmeing/ReSeq-profiles
 # (no licence file; downloaded, never committed); ipf: its fitted .ipf, shipped alongside.
 # read_len: the profile's read length (NovaSeq 2x151). ReSeq2 takes it from the profile; tralala
-# uses it to skip a job that rounds to 0 read pairs ("Aiming for 0 read pairs" dies with SIGFPE).
+# uses it only to skip a job that rounds to 0 read pairs ("Aiming for 0 read pairs" dies with
+# SIGFPE). Safe for any profile up to 151 bp: a shorter one only skips a few more near-zero jobs.
 params      = { stats = "/models/reseq2/profile.reseq", ipf = "/models/reseq2/profile.reseq.ipf", read_len = "151" }
 read_len_param = "read_len"
+skip_rounded_zero = true
 timeout_s   = 0
 
 [seed]

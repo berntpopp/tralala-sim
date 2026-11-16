@@ -28,7 +28,7 @@ use origins::{
 };
 #[cfg(test)]
 use origins::{parse_maf, parse_sam};
-use quantity::expected_reads;
+use quantity::expects_zero;
 pub(crate) use quantity::tool_quantity;
 
 /// A `kind = "command"` adapter bound to a working directory.
@@ -431,23 +431,24 @@ impl ReadSimulator for CommandAdapter {
         // takes coverage 0 as "the profile's coverage".
         let len = job.sequence.len();
         let (passed, _) = tool_quantity(&self.def, job.quantity, len).map_err(|e| self.err(e))?;
-        if expected_reads(&self.def, passed, len) == Some(0) {
-            let determinism = self
-                .def
-                .seed
-                .as_ref()
-                .map_or(Determinism::None, |s| s.determinism);
-            return Ok(empty_templates(determinism, self.version()?).reads);
-        }
-        let (out_dir, input) = self.prepare(job)?;
-        let values = self.values(job, &out_dir, &input)?;
-        let argv = self.render(&values)?;
         let outputs = self
             .def
             .outputs
             .as_ref()
             .ok_or_else(|| self.err("no [outputs]"))?;
+        let determinism = self
+            .def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism);
         let tool_version = self.version()?;
+        if expects_zero(&self.def, passed, len) {
+            let paired = outputs.reads.len() > 1;
+            return Ok(empty_templates(determinism, tool_version, paired).reads);
+        }
+        let (out_dir, input) = self.prepare(job)?;
+        let values = self.values(job, &out_dir, &input)?;
+        let argv = self.render(&values)?;
         let post_argv = self.render_post(&values)?;
         self.run(&argv, &out_dir, "tralala")?;
         for (i, a) in post_argv.iter().enumerate() {
@@ -455,11 +456,6 @@ impl ReadSimulator for CommandAdapter {
         }
         let (mut r1, mut r2) = self.collect_fastq(&outputs.reads, &values)?;
         let mut origins = self.origins(&r1, &values, job.sequence.len() as u64)?;
-        let determinism = self
-            .def
-            .seed
-            .as_ref()
-            .map_or(Determinism::None, |s| s.determinism);
         if determinism == Determinism::SortedExact {
             let mut empty = Vec::new();
             sort_by_name(&mut r1, &mut r2, &mut origins, &mut empty);
@@ -490,8 +486,17 @@ impl ReadSimulator for CommandAdapter {
             .as_ref()
             .map_or(Determinism::None, |s| s.determinism);
         let tool_version = self.version()?;
+        let read_pats = if tpl.reads.is_empty() {
+            &outputs.reads
+        } else {
+            &tpl.reads
+        };
         if job.templates.is_empty() {
-            return Ok(empty_templates(determinism, tool_version));
+            return Ok(empty_templates(
+                determinism,
+                tool_version,
+                read_pats.len() > 1,
+            ));
         }
         let mut rng = tralala_core::rng::Stream::new(job.seed, "template_strand");
         let strands: Vec<char> = (0..job.templates.len())
@@ -505,11 +510,6 @@ impl ReadSimulator for CommandAdapter {
         for (i, a) in post_argv.iter().enumerate() {
             self.run(a, &out_dir, &format!("tralala.post{i}"))?;
         }
-        let read_pats = if tpl.reads.is_empty() {
-            &outputs.reads
-        } else {
-            &tpl.reads
-        };
         let (mut r1, mut r2) = self.collect_fastq(read_pats, &values)?;
         let truth = tpl.truth.as_deref().or(outputs.truth.as_deref());
         let recs = self.truth_records(&r1, truth, &values)?;
@@ -556,11 +556,12 @@ impl CommandAdapter {
     }
 }
 
-const fn empty_templates(determinism: Determinism, tool_version: String) -> SimTemplates {
+/// No reads, shaped like the adapter's output (`r2` empty, not absent, for paired adapters).
+fn empty_templates(determinism: Determinism, tool_version: String, paired: bool) -> SimTemplates {
     SimTemplates {
         reads: SimReads {
             r1: Vec::new(),
-            r2: None,
+            r2: paired.then(Vec::new),
             origins: Vec::new(),
             determinism,
             tool_version,
