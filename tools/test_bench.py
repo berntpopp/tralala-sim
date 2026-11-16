@@ -3,6 +3,7 @@
     python3 -I -m unittest discover -s tools
 """
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -52,6 +53,13 @@ class Compare(unittest.TestCase):
         (row,) = [r for r in bench.compare(parse(TRUTH), {}) if r["locus"] == "SCA7"]
         self.assertEqual((row["eh_repcn"], row["exact"], row["abs_err"]), (".", 0, "NA"))
 
+    def test_partial_genotype_is_no_call(self):
+        # Low-coverage ExpansionHunter: a missing allele ('12/.', './.') is a no-call, not a crash.
+        self.assertEqual([bench.counts(t) for t in ("./.", "12/.", "./12", "12/10")], [None, None, None, [10, 12]])
+        for repcn, repci in (("12/.", "12-12/."), ("./.", "./.")):
+            eh = EH.replace("10/38:10-10/38-38", f"{repcn}:{repci}")
+            (row,) = [r for r in bench.compare(parse(TRUTH), parse(eh)) if r["locus"] == "SCA7"]
+            self.assertEqual((row["eh_repcn"], row["exact"], row["ci_contains"]), (".", 0, ""))
 
     def test_per_segment_join(self):
         # HTT-style EH output: one record per VariantId, joined to truth.json segments.
@@ -175,7 +183,10 @@ class Config(unittest.TestCase):
             text = self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
             self.assertIn('align    = { reseq2 = "bwa_mem" }', text)
             toml = (Path(d) / "adapters" / "reseq2.toml").read_text()
-            self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf" }}', toml)
+            self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf", read_len = "151" }}', toml)
+            adapter = tomllib.loads(toml)  # what tralala validates: read_len_param names a length > 0
+            self.assertGreater(int(adapter["params"][adapter["read_len_param"]]), 0)
+            self.assertIs(adapter["skip_rounded_zero"], True)
             self.assertTrue((Path(d) / "adapters" / "aligners" / "bwa_mem.toml").is_file())
 
 

@@ -108,14 +108,18 @@ ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
 
 
 def reseq_adapters(profile, dest):
-    """Copy adapters/ to dest with reseq2's params set to profile and profile + '.ipf' (both must exist)."""
+    """Copy adapters/ to dest with reseq2's params set to profile and profile + '.ipf' (both must exist). read_len
+    stays the shipped 151 (NovaSeq); docs/adapters.md says why that is safe for profiles up to 151 bp."""
     prof = Path(profile).resolve()
     for f in (prof, Path(f"{prof}.ipf")):
         if not f.is_file():
             sys.exit(f"bench: ReSeq2 profile file {f} not found (need the .reseq and its .ipf next to it)")
     shutil.copytree(ADAPTERS, dest, dirs_exist_ok=True)
     toml = dest / "reseq2.toml"
-    line = f"params = {{ stats = {json.dumps(str(prof))}, ipf = {json.dumps(f'{prof}.ipf')} }}"
+    keep = re.search(r'read_len = "\d+"', toml.read_text())  # read_len_param needs it
+    if not keep:
+        sys.exit(f"bench: {toml} has no read_len param")
+    line = f"params = {{ stats = {json.dumps(str(prof))}, ipf = {json.dumps(f'{prof}.ipf')}, {keep[0]} }}"
     text, n = re.subn(r"(?m)^params\s*=.*$", lambda _: line, toml.read_text())  # lambda: no \ escapes
     if n != 1:
         sys.exit(f"bench: {toml} has {n} params lines, expected 1")
@@ -281,8 +285,9 @@ def straglr_loci(cat, prefix):
 
 
 def counts(text):
-    """'10/38' -> [10, 38]; '.' or missing -> None."""
-    return None if text in (None, "", ".") else sorted(int(x) for x in text.split("/"))
+    """'10/38' -> [10, 38]; '.', missing or any allele missing ('./.', '12/.') -> None (no call)."""
+    parts = [] if text in (None, "", ".") else text.split("/")
+    return None if not parts or "." in parts else sorted(int(x) for x in parts)
 
 
 def segment_truth(haps):
@@ -325,7 +330,7 @@ def tolerant(t, c, ci=None):
     within = lambda p: int(ok and all(abs(x - y) <= max(1, p * y) for x, y in zip(c, t)))
     out = {"within1": within(0), "within5pct": within(0.05), "within10pct": within(0.10),
            "signed_err": sum(x - y for x, y in zip(c, t)) if ok else "NA", "ci_contains": ""}
-    if ci is not None and ci not in ("", "."):
+    if c is not None and ci is not None and ci not in ("", "."):  # a no-call may carry REPCI './.'
         iv = [tuple(int(x) for x in s.split("-")) for s in ci.split("/")]  # in sorted-call order (paired_ci)
         out["ci_contains"] = int(len(iv) == len(t) and all(lo <= x <= hi for x, (lo, hi) in zip(t, iv)))
     return out

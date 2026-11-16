@@ -207,18 +207,24 @@ paralogs = true                                 # background reads from the pack
   `haplotypes.fa`, `truth.*` and the catalogues stay byte-identical to a run without stutter.
   Limits (`ponytail`) as for amplicon stutter: one slipped unit per haplotype and direction,
   ±1-unit slips only, one rate for every motif (no per-period or per-locus stutter).
-- **Presets** (provisional, to be fitted on sim-vs-real twins, #59). A preset is its values: the
-  fingerprint and reads equal those of the explicit form. An unknown name is an error.
+- **Presets.** A preset is its values: the fingerprint and reads equal those of the explicit
+  form. An unknown name is an error.
 
   | key | `pcr` | `pcr_free` |
   |---|---|---|
-  | `stutter` | `per_unit = 0.004` (~4 % at 10 units, ~8 % at 20) | `per_unit = 0.0005` |
+  | `stutter` | `per_unit = 0.004`, `expand_fraction = 0.1` (~4 % at 10 units, ~8 % at 20) | `per_unit = 0.002`, `expand_fraction = 0.35` |
   | `gc` | `[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]` | `[[0.7, 1.0], [1.0, 0.5]]` |
 
-  Both stutter presets keep `expand_fraction = 0.1`. Sources: HipSTR (Willems et al. 2017, Nat
-  Methods) learns in-frame stutter of a few percent per locus in PCR WGS; PCR-free libraries have
-  up to 9x fewer STR errors (Fungtammasan et al. 2015, Genome Res 25:736), so `pcr_free` is 8x
-  lower. ExpansionHunter (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC)
+  Sources: HipSTR (Willems et al. 2017, Nat Methods) learns in-frame stutter of a few percent per
+  locus in PCR WGS, contraction-biased. `pcr_free` stutter is measured: HG002 NovaSeq PCR-free 30x
+  at GIAB TR v1.0.1 Tier1 loci where HG002 equals the reference (pure 2–6 bp STRs of 30–120 bp,
+  22.8k spanning reads). The MLE of `1 − (1 − p)^n` over per-read whole-unit length errors is
+  `p = 0.0025` with 34 % gains (+297/−575 reads); by motif 2-mers 0.0028, 3-mers 0.0016, 4–6-mers
+  0.0026; ±1-unit rates 1.6 % at 30–60 bp, 5.4 % at 60–90 bp, 6.1 % at 90–120 bp. The preset rounds
+  to 0.002 and 0.35. It includes sequencing and alignment whole-unit error, which a simulated
+  library should reproduce on top of a read simulator that adds almost none (ReSeq2: 0.03–0.16 %
+  ±1 unit). Limit (`ponytail`): one rate for every motif length.
+  ExpansionHunter (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC)
   in only 1 of 12 PCR-amplified WGS samples while HTT (67 % GC) was unaffected and PCR-free
   samples covered FMR1: `gc = "pcr"` is flat to GC 0.7 and steep above; the `pcr_free` drop to 0.5
   is a conservative guess, not a measured value.

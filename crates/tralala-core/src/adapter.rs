@@ -125,6 +125,11 @@ pub struct AdapterDef {
     /// when the job's quantity is not in `quantity`. Left out of the fingerprint when unset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub read_len_param: Option<String>,
+    /// Skip (zero reads, tool not run) a job whose coverage rounds to 0 reads with the
+    /// `read_len_param` length, for tools that fail on it (ReSeq2). Needs `read_len_param`.
+    /// Otherwise only an exactly-zero quantity is skipped. Left out of the fingerprint when false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub skip_rounded_zero: bool,
     #[serde(default)]
     pub timeout_s: u64,
     #[serde(default)]
@@ -265,6 +270,9 @@ impl AdapterDef {
                     "read_len_param {k:?} must name a params entry with a length > 0"
                 ));
             }
+        }
+        if self.skip_rounded_zero && self.read_len_param.is_none() {
+            p.push("skip_rounded_zero needs read_len_param".into());
         }
         match self.kind {
             AdapterKind::Native => {

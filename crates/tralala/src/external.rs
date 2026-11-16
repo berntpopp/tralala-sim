@@ -20,6 +20,7 @@ use crate::io::{read_fastq, write_fasta};
 
 mod cmd;
 mod origins;
+mod quantity;
 pub(crate) use cmd::Cmd;
 use origins::{
     Origin, RecordOrigin, maf_records, map_template_span, mate_key, parse_sam_records, revcomp,
@@ -27,6 +28,8 @@ use origins::{
 };
 #[cfg(test)]
 use origins::{parse_maf, parse_sam};
+use quantity::expects_zero;
+pub(crate) use quantity::tool_quantity;
 
 /// A `kind = "command"` adapter bound to a working directory.
 #[derive(Debug, Clone)]
@@ -424,15 +427,28 @@ impl ReadSimulator for CommandAdapter {
     }
 
     fn simulate(&self, job: &HaploidJob<'_>) -> Result<SimReads> {
-        let (out_dir, input) = self.prepare(job)?;
-        let values = self.values(job, &out_dir, &input)?;
-        let argv = self.render(&values)?;
+        // A zero expectation is zero reads, not a tool run: ReSeq2 dies on "0 read pairs" and
+        // takes coverage 0 as "the profile's coverage".
+        let len = job.sequence.len();
+        let (passed, _) = tool_quantity(&self.def, job.quantity, len).map_err(|e| self.err(e))?;
         let outputs = self
             .def
             .outputs
             .as_ref()
             .ok_or_else(|| self.err("no [outputs]"))?;
+        let determinism = self
+            .def
+            .seed
+            .as_ref()
+            .map_or(Determinism::None, |s| s.determinism);
         let tool_version = self.version()?;
+        if expects_zero(&self.def, passed, len) {
+            let paired = outputs.reads.len() > 1;
+            return Ok(empty_templates(determinism, tool_version, paired).reads);
+        }
+        let (out_dir, input) = self.prepare(job)?;
+        let values = self.values(job, &out_dir, &input)?;
+        let argv = self.render(&values)?;
         let post_argv = self.render_post(&values)?;
         self.run(&argv, &out_dir, "tralala")?;
         for (i, a) in post_argv.iter().enumerate() {
@@ -440,11 +456,6 @@ impl ReadSimulator for CommandAdapter {
         }
         let (mut r1, mut r2) = self.collect_fastq(&outputs.reads, &values)?;
         let mut origins = self.origins(&r1, &values, job.sequence.len() as u64)?;
-        let determinism = self
-            .def
-            .seed
-            .as_ref()
-            .map_or(Determinism::None, |s| s.determinism);
         if determinism == Determinism::SortedExact {
             let mut empty = Vec::new();
             sort_by_name(&mut r1, &mut r2, &mut origins, &mut empty);
@@ -475,8 +486,17 @@ impl ReadSimulator for CommandAdapter {
             .as_ref()
             .map_or(Determinism::None, |s| s.determinism);
         let tool_version = self.version()?;
+        let read_pats = if tpl.reads.is_empty() {
+            &outputs.reads
+        } else {
+            &tpl.reads
+        };
         if job.templates.is_empty() {
-            return Ok(empty_templates(determinism, tool_version));
+            return Ok(empty_templates(
+                determinism,
+                tool_version,
+                read_pats.len() > 1,
+            ));
         }
         let mut rng = tralala_core::rng::Stream::new(job.seed, "template_strand");
         let strands: Vec<char> = (0..job.templates.len())
@@ -490,11 +510,6 @@ impl ReadSimulator for CommandAdapter {
         for (i, a) in post_argv.iter().enumerate() {
             self.run(a, &out_dir, &format!("tralala.post{i}"))?;
         }
-        let read_pats = if tpl.reads.is_empty() {
-            &outputs.reads
-        } else {
-            &tpl.reads
-        };
         let (mut r1, mut r2) = self.collect_fastq(read_pats, &values)?;
         let truth = tpl.truth.as_deref().or(outputs.truth.as_deref());
         let recs = self.truth_records(&r1, truth, &values)?;
@@ -541,11 +556,12 @@ impl CommandAdapter {
     }
 }
 
-const fn empty_templates(determinism: Determinism, tool_version: String) -> SimTemplates {
+/// No reads, shaped like the adapter's output (`r2` empty, not absent, for paired adapters).
+fn empty_templates(determinism: Determinism, tool_version: String, paired: bool) -> SimTemplates {
     SimTemplates {
         reads: SimReads {
             r1: Vec::new(),
-            r2: None,
+            r2: paired.then(Vec::new),
             origins: Vec::new(),
             determinism,
             tool_version,
@@ -571,59 +587,6 @@ fn sort_by_name(
     }
     *r2 = r2.as_deref().map(pick);
     *r1 = pick(r1);
-}
-
-/// The quantity passed to the tool for a job over `len` bases, and the bases per read used when
-/// it had to be converted (`None` = passed as requested). A read is a pair for paired adapters.
-/// coverage = reads * bases / len; reads = ceil(coverage * len / bases), as `NativeBasic` counts.
-#[expect(
-    clippy::cast_precision_loss,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "coverage is checked finite and >= 0; counts and lengths fit f64 exactly below 2^53"
-)]
-pub(crate) fn tool_quantity(
-    def: &AdapterDef,
-    q: Quantity,
-    len: usize,
-) -> std::result::Result<(Quantity, Option<u64>), String> {
-    let accepts = |k: &str| def.quantity.iter().any(|x| x == k);
-    if matches!(q, Quantity::Coverage(_)) && accepts("coverage")
-        || matches!(q, Quantity::Reads(_)) && accepts("reads")
-    {
-        return Ok((q, None));
-    }
-    // A read cannot be longer than its haplotype: long reads on a short amplicon are clipped to it,
-    // so converting with the declared mean alone overshoots the read count by mean/len.
-    // ponytail: reads that start near a haplotype end are clipped too (len a few times the read
-    // length still overshoots a little); upgrade: the expected clipped length under the length model.
-    let not_accepted = format!("quantity {q:?} not accepted (accepts {:?})", def.quantity);
-    let read_len = def
-        .read_len_param
-        .as_ref()
-        .and_then(|k| def.params.get(k))
-        .and_then(|v| v.parse::<u64>().ok())
-        .ok_or_else(|| {
-            format!(
-                "{not_accepted}; to convert, set read_len_param to a params key holding the \
-                 mean read length in bases"
-            )
-        })?;
-    if len == 0 {
-        return Err(format!(
-            "{not_accepted}; cannot convert for an empty haplotype"
-        ));
-    }
-    let paired = def.outputs.as_ref().is_some_and(|o| o.reads.len() == 2);
-    let bases = read_len.min(len as u64) * if paired { 2 } else { 1 };
-    let passed = match q {
-        Quantity::Reads(n) => Quantity::Coverage(n as f64 * bases as f64 / len as f64),
-        Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
-            Quantity::Reads((c * len as f64 / bases as f64).ceil() as u64)
-        }
-        Quantity::Coverage(c) => return Err(format!("invalid coverage {c}")),
-    };
-    Ok((passed, Some(bases)))
 }
 
 /// `*` matches any run of characters (including none); everything else is literal.
