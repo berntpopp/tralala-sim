@@ -175,7 +175,7 @@ class Config(unittest.TestCase):
             text = self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
             self.assertIn('align    = { reseq2 = "bwa_mem" }', text)
             toml = (Path(d) / "adapters" / "reseq2.toml").read_text()
-            self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf" }}', toml)
+            self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf", read_len = "151" }}', toml)
             self.assertTrue((Path(d) / "adapters" / "aligners" / "bwa_mem.toml").is_file())
 
 

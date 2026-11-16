@@ -20,6 +20,7 @@ use crate::io::{read_fastq, write_fasta};
 
 mod cmd;
 mod origins;
+mod quantity;
 pub(crate) use cmd::Cmd;
 use origins::{
     Origin, RecordOrigin, maf_records, map_template_span, mate_key, parse_sam_records, revcomp,
@@ -27,6 +28,8 @@ use origins::{
 };
 #[cfg(test)]
 use origins::{parse_maf, parse_sam};
+use quantity::expected_reads;
+pub(crate) use quantity::tool_quantity;
 
 /// A `kind = "command"` adapter bound to a working directory.
 #[derive(Debug, Clone)]
@@ -424,6 +427,18 @@ impl ReadSimulator for CommandAdapter {
     }
 
     fn simulate(&self, job: &HaploidJob<'_>) -> Result<SimReads> {
+        // A zero expectation is zero reads, not a tool run: ReSeq2 dies on "0 read pairs" and
+        // takes coverage 0 as "the profile's coverage".
+        let len = job.sequence.len();
+        let (passed, _) = tool_quantity(&self.def, job.quantity, len).map_err(|e| self.err(e))?;
+        if expected_reads(&self.def, passed, len) == Some(0) {
+            let determinism = self
+                .def
+                .seed
+                .as_ref()
+                .map_or(Determinism::None, |s| s.determinism);
+            return Ok(empty_templates(determinism, self.version()?).reads);
+        }
         let (out_dir, input) = self.prepare(job)?;
         let values = self.values(job, &out_dir, &input)?;
         let argv = self.render(&values)?;
@@ -571,59 +586,6 @@ fn sort_by_name(
     }
     *r2 = r2.as_deref().map(pick);
     *r1 = pick(r1);
-}
-
-/// The quantity passed to the tool for a job over `len` bases, and the bases per read used when
-/// it had to be converted (`None` = passed as requested). A read is a pair for paired adapters.
-/// coverage = reads * bases / len; reads = ceil(coverage * len / bases), as `NativeBasic` counts.
-#[expect(
-    clippy::cast_precision_loss,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "coverage is checked finite and >= 0; counts and lengths fit f64 exactly below 2^53"
-)]
-pub(crate) fn tool_quantity(
-    def: &AdapterDef,
-    q: Quantity,
-    len: usize,
-) -> std::result::Result<(Quantity, Option<u64>), String> {
-    let accepts = |k: &str| def.quantity.iter().any(|x| x == k);
-    if matches!(q, Quantity::Coverage(_)) && accepts("coverage")
-        || matches!(q, Quantity::Reads(_)) && accepts("reads")
-    {
-        return Ok((q, None));
-    }
-    // A read cannot be longer than its haplotype: long reads on a short amplicon are clipped to it,
-    // so converting with the declared mean alone overshoots the read count by mean/len.
-    // ponytail: reads that start near a haplotype end are clipped too (len a few times the read
-    // length still overshoots a little); upgrade: the expected clipped length under the length model.
-    let not_accepted = format!("quantity {q:?} not accepted (accepts {:?})", def.quantity);
-    let read_len = def
-        .read_len_param
-        .as_ref()
-        .and_then(|k| def.params.get(k))
-        .and_then(|v| v.parse::<u64>().ok())
-        .ok_or_else(|| {
-            format!(
-                "{not_accepted}; to convert, set read_len_param to a params key holding the \
-                 mean read length in bases"
-            )
-        })?;
-    if len == 0 {
-        return Err(format!(
-            "{not_accepted}; cannot convert for an empty haplotype"
-        ));
-    }
-    let paired = def.outputs.as_ref().is_some_and(|o| o.reads.len() == 2);
-    let bases = read_len.min(len as u64) * if paired { 2 } else { 1 };
-    let passed = match q {
-        Quantity::Reads(n) => Quantity::Coverage(n as f64 * bases as f64 / len as f64),
-        Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
-            Quantity::Reads((c * len as f64 / bases as f64).ceil() as u64)
-        }
-        Quantity::Coverage(c) => return Err(format!("invalid coverage {c}")),
-    };
-    Ok((passed, Some(bases)))
 }
 
 /// `*` matches any run of characters (including none); everything else is literal.

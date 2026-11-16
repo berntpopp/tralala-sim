@@ -24,6 +24,11 @@ came from.
   `bases` = read length (single-end) or twice it (paired, one read = one pair), and records
   requested and passed values in `provenance.json` (`reads[].conversions`). Without it, such a job
   stops with an error.
+- **Zero-read jobs:** a job whose expected read count is 0 yields no reads and does not run the
+  tool (its provenance `argv` is empty). Expected reads are the passed read count, or for a passed
+  coverage `round(coverage × hap_len / bases)` to nearest (as ReSeq2 rounds), known only when
+  `read_len_param` is set. Small stutter variant jobs reach this; ReSeq2 dies on 0 read pairs
+  (SIGFPE), so `reseq2.toml` declares `read_len = "151"`. A tool failure is still an error.
 - **Multi-record templates (`[template]`, for `cas9`):** `cas9` libraries send all molecules of a
   haplotype (and all genome-wide off-target molecules) as one multi-record FASTA (`>t0`, `>t1`, ...)
   per job. Command adapters declare `[template]` (`args`, optional `post`, `reads`, `truth`; PBSIM3

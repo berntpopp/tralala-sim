@@ -326,6 +326,27 @@ fn sorted_exact_sorts_by_name() {
     assert_eq!(parsed, out.origins);
 }
 
+#[test]
+fn zero_expected_reads_skip_the_tool() {
+    // A job that rounds to 0 reads yields none without running the tool (here one that fails).
+    let (s, w) = (seq(), TempDir::new("zero"));
+    let mut a = fake(|d| d.args.push("--fail".into()), &w);
+    a.def.read_len_param = Some("read_len".into());
+    // 0.08 * 300 / 50 = 0.48 rounds to 0; 0.09 -> 0.54 rounds to 1 and runs the (failing) tool.
+    for q in [Quantity::Reads(0), Quantity::Coverage(0.08)] {
+        let out = a.simulate(&job(&s, q)).unwrap();
+        let empty = out.r1.is_empty() && out.r2.is_none() && out.origins.is_empty();
+        assert!(empty && out.argv.is_empty() && out.post_argv.is_empty());
+        assert_eq!(out.determinism, Determinism::Exact);
+        assert_eq!(out.tool_version, "fake-sim 1.0");
+    }
+    assert_eq!(
+        expected_reads(&a.def, Quantity::Coverage(0.09), 300),
+        Some(1)
+    );
+    assert!(a.simulate(&job(&s, Quantity::Coverage(0.09))).is_err());
+}
+
 /// Turn the fake adapter into `sh -c <script>` with a gz output glob.
 fn sh(args: &[&str], timeout_s: u64) -> impl Fn(&mut AdapterDef) + use<> {
     let args: Vec<String> = args.iter().map(|a| (*a).to_string()).collect();

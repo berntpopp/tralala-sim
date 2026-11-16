@@ -115,7 +115,10 @@ def reseq_adapters(profile, dest):
             sys.exit(f"bench: ReSeq2 profile file {f} not found (need the .reseq and its .ipf next to it)")
     shutil.copytree(ADAPTERS, dest, dirs_exist_ok=True)
     toml = dest / "reseq2.toml"
-    line = f"params = {{ stats = {json.dumps(str(prof))}, ipf = {json.dumps(f'{prof}.ipf')} }}"
+    keep = re.search(r'read_len = "\d+"', toml.read_text())  # read_len_param needs it
+    if not keep:
+        sys.exit(f"bench: {toml} has no read_len param")
+    line = f"params = {{ stats = {json.dumps(str(prof))}, ipf = {json.dumps(f'{prof}.ipf')}, {keep[0]} }}"
     text, n = re.subn(r"(?m)^params\s*=.*$", lambda _: line, toml.read_text())  # lambda: no \ escapes
     if n != 1:
         sys.exit(f"bench: {toml} has {n} params lines, expected 1")
