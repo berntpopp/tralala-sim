@@ -66,7 +66,8 @@ shorter than ~1.2 kb or a caller looks further. The real-background effects that
 from elsewhere mismapped into the window, which the method removes along with the window's own
 reads (an EHdn-style limit), and a coverage step at the window edges.
 
-`--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem" }`). It needs
+`--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem_markdup" }`: ReSeq2's
+duplicate families flagged 0x400, as in a real pipeline; sets frozen before 2026-11-16, v1-v3, used `bwa_mem`). It needs
 `--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
 `<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
 --adapters` takes (`scripts/bench-slurm.sh` picks it up when present). `--snps-per-kb X`

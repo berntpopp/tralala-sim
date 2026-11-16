@@ -181,7 +181,7 @@ class Config(unittest.TestCase):
                 self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
             Path(f"{prof}.ipf").write_text("")
             text = self.run_config(d, ("reads", "short-reseq"), ("reseq_profile", str(prof)))
-            self.assertIn('align    = { reseq2 = "bwa_mem" }', text)
+            self.assertIn('align    = { reseq2 = "bwa_mem_markdup" }', text)
             toml = (Path(d) / "adapters" / "reseq2.toml").read_text()
             self.assertIn(f'params = {{ stats = "{prof.resolve()}", ipf = "{prof.resolve()}.ipf", read_len = "151" }}', toml)
             adapter = tomllib.loads(toml)  # what tralala validates: read_len_param names a length > 0
