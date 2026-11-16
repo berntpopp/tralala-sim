@@ -90,10 +90,12 @@ fn vcf_record_and_catalogs() {
     assert_eq!(lines[1], "##tralala_build=b");
     assert_eq!(lines[2], "##contig=<ID=c,length=100>");
     assert!(lines[lines.len() - 2].ends_with("FORMAT\tS1"));
-    // REF uppercased; h1 equals REF (index 0); the mosaic 0.3 component is left out.
+    // REF uppercased; h1 equals REF (index 0); the mosaic 0.3 component is not in GT but in
+    // MOSAIC_REPCN / MOSAIC_FRAC (0.3 of copy 2 = 0.15 of the sample).
+    assert!(vcf.contains("##INFO=<ID=MOSAIC_REPCN,") && vcf.contains("##INFO=<ID=MOSAIC_FRAC,"));
     assert_eq!(
         *lines.last().expect("record"),
-        "c\t10\tT_G\tACTGCTG\tACTGTTGCTG\t.\tPASS\tTRID=T_G;END=16;MOTIFS=TTG,CTG;STRUC=<TR>\tGT:AL:MC:REPCN\t0|1:6,9:0_2,1_2:2/3"
+        "c\t10\tT_G\tACTGCTG\tACTGTTGCTG\t.\tPASS\tTRID=T_G;END=16;MOTIFS=TTG,CTG;STRUC=<TR>;MOSAIC_REPCN=1;MOSAIC_FRAC=0.15\tGT:AL:MC:REPCN\t0|1:6,9:0_2,1_2:2/3"
     );
 
     let cats = catalogs(&[l]).expect("catalogs");
@@ -250,6 +252,10 @@ fn somatic_copy_reports_median_and_meth_field() {
     };
     let vcf = truth_vcf(&[l], "S", &[]).expect("vcf");
     assert!(vcf.contains("##FORMAT=<ID=METH,"));
+    assert!(
+        !vcf.contains("MOSAIC"),
+        "somatic draws are not mosaic components"
+    );
     // Copy 2: the median-length draw (2 units), not the first (3 units).
     assert!(
         vcf.lines()
