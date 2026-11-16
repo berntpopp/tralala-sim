@@ -158,10 +158,11 @@ def comparable(sweep):
         units_al = sorted(round(int(x) / L) for x in fmt["AL"].split(","))
         if sorted(int(x) for x in fmt["REPCN"].split("/")) != units_al:
             return False
-    return bool(recs) and same_interval(sweep)
+    ids = {dict(kv.partition("=")[::2] for kv in f[7].split(";"))["TRID"] for f in recs}
+    return bool(recs) and same_interval(sweep, ids)
 
 
-def same_interval(sweep):
+def same_interval(sweep, ids):
     """True when every EH catalogue entry is one region equal (contig, start, end; tolerance 0) to the TRGT catalogue
     interval of the same locus: REPCN == allele units can hold by coincidence over different stretches (CJD_PRNP: EH
     chr20:4699397-4699469, tralala 4699370-4699493)."""
@@ -172,11 +173,12 @@ def same_interval(sweep):
     for ln in (cat / "trgt.bed").read_text().splitlines():
         f = ln.split("\t")
         trgt[dict(kv.split("=", 1) for kv in f[3].split(";") if "=" in kv)["ID"]] = f"{f[0]}:{f[1]}-{f[2]}"
+    eh = {}
     for e in json.loads((cat / "expansionhunter.json").read_text()):
         rr = e["ReferenceRegion"]
-        if isinstance(rr, list) or trgt.get(e["LocusId"]) != rr:
-            return False
-    return True
+        eh[e["LocusId"]] = rr[0] if isinstance(rr, list) and len(rr) == 1 else rr
+    # every truth locus needs both entries (a skipped/patched locus has none: never comparable by default)
+    return all(i in trgt and isinstance(eh.get(i), str) and eh[i] == trgt[i] for i in ids)
 
 
 def long_rows(work, caller, kinds=None):

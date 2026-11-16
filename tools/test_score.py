@@ -187,6 +187,10 @@ class ScoreTest(unittest.TestCase):
             self.assertFalse(score.comparable(d))
             eh(["c:9-14", "c:15-20"])  # multi-region EH entry
             self.assertFalse(score.comparable(d))
+            eh(["c:9-20"])  # a one-region list equal to the interval counts
+            self.assertTrue(score.comparable(d))
+            (d / "catalogs" / "expansionhunter.json").write_text("[]")  # locus skipped in the catalogues
+            self.assertFalse(score.comparable(d))
             eh("c:9-20")
             (d / "truth.vcf").write_text(hdr + rec.format(al="72,111", cn="13/26"))  # HTT-like: uncounted units
             self.assertFalse(score.comparable(d))
