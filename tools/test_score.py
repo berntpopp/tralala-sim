@@ -115,7 +115,7 @@ class ScoreTest(unittest.TestCase):
                 score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=True,
                                             tralala="tralala_caller", pack="tralala_pack"))
             self.assertIn("gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80: PASS\n", buf.getvalue())
-            self.assertIn("gate 1-legacy short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
+            self.assertIn("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80: PASS\n", buf.getvalue())
             self.assertIn("N/A", buf.getvalue())
             buf = io.StringIO()
             with redirect_stdout(buf):  # a rung with no short and no long set: N/A, never FAIL
@@ -135,12 +135,18 @@ class ScoreTest(unittest.TestCase):
                 with redirect_stdout(buf):
                     score.gates(SimpleNamespace(short=str(f), long=None, baseline=None, clean="normal", sealed=False,
                                                 tralala="tralala_caller:R45", pack="tralala_pack:R45"))
-                return {ln.split(":")[0]: ln for ln in buf.getvalue().splitlines() if ln.startswith("gate 1")}
+                return {ln.split(":")[0]: ln for ln in buf.getvalue().splitlines() if "gate 1" in ln}
         g = run([("tralala_caller:R45", "normal", "0.790"), ("expansionhunter", "normal", "0.800")])
         self.assertIn(": PASS | normal 0.790 [0.7-0.9] EH 0.800", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
-        self.assertIn(": FAIL", g["gate 1-legacy short reseq2 normal/intermediate exact >= 0.80"])
+        self.assertIn(": FAIL", g["legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80"])
         g = run([("tralala_caller:R45", "normal", "0.750"), ("expansionhunter", "normal", "0.800")])
         self.assertIn(": FAIL", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        g = run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter", "normal", "0.800"),
+                 ("expansionhunter", "intermediate", "0.800")])  # EH judged intermediate, the caller has no row
+        self.assertIn(": FAIL", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        self.assertIn("no caller row for v3/intermediate", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
+        with self.assertRaises(SystemExit):
+            run([("tralala_caller:R45", "normal", "0.900"), ("expansionhunter:a", "normal", "0.8"), ("expansionhunter:b", "normal", "0.7")])
         g = run([("tralala_caller:R45", "normal", "0.790")])
         self.assertIn(": FAIL | normal 0.790 [0.7-0.9] EH none (>= 0.80 only)", g["gate 1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80"])
 

@@ -19,7 +19,7 @@ writes the per-genotype rows (cell keys, genotype id, truth, call, exact, gq) fo
 whose call changed between two arms, e.g. a caller build and the one below it).
 Gates: 1 per stratum (short reseq2 normal, intermediate; tralala_caller) exact >= EH exact - 0.02 OR >= 0.80, EH = the
 --eh caller's row of the same set and stratum in --short (user decision 2026-11-16, benchmark v3; a stratum with no EH
-row is judged on >= 0.80 alone and says so); "1-legacy" prints the v0.2.0 rule (>= 0.80) alongside; 2 no cell drops more
+row is judged on >= 0.80 alone and says so); a line "legacy gate 1 (v0.2.0)" prints the >= 0.80 rule after the gates for one cycle; 2 no cell drops more
 than 0.02 exact or within1 against --baseline, counting only cells with n >= 20 whose baseline value lies outside the
 new 95 % CI (baseline rows match by caller NAME, any TAG); gating long rows come only from --long (native sets lr2n,
 lr2o), and --stress FILE (repeatable, e.g. PBSIM3 lr2) is reported, never gates; 3 long +1-unit share < 2 x -1-unit share, for --tralala AND --pack
@@ -306,18 +306,28 @@ def gates(a):
     out = []
     g1 = [r for r in short if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate")]
     v1 = {(r["set"], r["stratum"]): (float(r["exact"]), r["exact_ci"]) for r in g1}
-    eh = {(r["set"], r["stratum"]): float(r["exact"]) for r in short
-          if base(r["caller"]) == base(getattr(a, "eh", "expansionhunter")) and r["tech"] == "sr-reseq2"}
+    ehs = getattr(a, "eh", "expansionhunter")  # a TAG in --eh must match exactly; a bare name matches any TAG
+    eh = {}
+    for r in short:
+        if r["tech"] == "sr-reseq2" and r["stratum"] in ("normal", "intermediate") and (
+                r["caller"] == ehs if ":" in ehs else base(r["caller"]) == ehs):
+            k = (r["set"], r["stratum"])
+            if k in eh:
+                sys.exit(f"gates: two {ehs} rows for {'/'.join(k)}; pass one EH TAG with --eh")
+            eh[k] = float(r["exact"])
     na1 = f"N/A (no short rows for {a.tralala})"
+    missing = sorted(set(eh) - set(v1))  # EH judged a stratum the caller has no row for: never a silent pass
     def ok1(k, v):
         return v >= 0.80 or (k in eh and v >= eh[k] - 0.02)
+    d1 = "; ".join(f"{k[1]} {v:.3f} [{ci}] EH " + (f"{eh[k]:.3f}" if k in eh else "none (>= 0.80 only)")
+                   for k, (v, ci) in sorted(v1.items()))
+    if missing:
+        d1 += "; no caller row for " + ", ".join("/".join(k) for k in missing)
     out.append(("1 short reseq2 normal/intermediate exact >= EH - 0.02 or >= 0.80",
-                all(ok1(k, v) for k, (v, _) in v1.items()) if v1 else None,
-                "; ".join(f"{k[1]} {v:.3f} [{ci}] EH " + (f"{eh[k]:.3f}" if k in eh else "none (>= 0.80 only)")
-                          for k, (v, ci) in sorted(v1.items())) or na1))
-    out.append(("1-legacy short reseq2 normal/intermediate exact >= 0.80",
-                all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
-                "; ".join(f"{k[1]} {v:.3f} [{ci}]" for k, (v, ci) in sorted(v1.items())) or na1))
+                (all(ok1(k, v) for k, (v, _) in v1.items()) and not missing) if v1 else None, d1 or na1))
+    legacy = ("legacy gate 1 (v0.2.0) short reseq2 normal/intermediate exact >= 0.80",
+              all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
+              "; ".join(f"{k[1]} {v:.3f} [{ci}]" for k, (v, ci) in sorted(v1.items())) or na1)
     if a.baseline:
         # keyed by caller NAME (TAG dropped): baseline rows carry e.g. tralala_caller:it0, the rung's rows another TAG
         bl, tags = {}, {}
@@ -365,6 +375,8 @@ def gates(a):
     for name, ok, detail in out:
         verdict = "N/A" if ok is None else ("PASS" if ok else "FAIL")
         print(f"gate {name}: {verdict}" + ("" if a.sealed and ok is not None else f" | {detail}"))
+    name, ok, detail = legacy  # not "gate ...": scripts grepping ^gate see only the live rule
+    print(f"{name}: {'N/A' if ok is None else ('PASS' if ok else 'FAIL')}" + ("" if a.sealed and ok is not None else f" | {detail}"))
 
 
 def main():
