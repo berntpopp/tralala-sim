@@ -424,6 +424,8 @@ def child_cpu():
 
 
 def call(a):
+    if a.background_extra and not a.background:
+        sys.exit("bench: --background-extra needs --background")
     rows, sha = [], caller_sha(a)
     for d in run_dirs(a.runs):
         bams = [Path(a.real)] if a.real else sorted((d / "reads").glob("*.bam"))
@@ -438,7 +440,8 @@ def call(a):
                                     + (f".{a.tag}" if a.tag else ""))
             prefix.parent.mkdir(exist_ok=True)
             a.read_flank, a.read_depth = (None, 0) if a.real else callers_long.read_flank(bam, d)
-            reads = spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth) if a.background else bam
+            reads = (spike.spike(d, bam, a.background, a.reference, prefix, a.threads, truth, a.background_extra)
+                     if a.background else bam)
             t0, cpu0 = time.monotonic(), child_cpu()
             called = run_caller(a, reads, d, prefix)
             res = {**cost(t0, cpu0), **prov(a, d, sha)}
@@ -511,6 +514,8 @@ def main():
     k.add_argument("--sex", default="female", choices=["female", "male"])
     k.add_argument("--real", help="genotype this real BAM/CRAM instead of reads/*.bam (twin runs, tools/twin.py)")
     k.add_argument("--background", help="real BAM/CRAM (same reference) to spike the simulated reads into (spike.py)")
+    k.add_argument("--background-extra", help="with --background: BED of regions copied whole (sink tracts, chrM, "
+                   "pileups) plus the background around every outside mate (spike.py), for mate-rescuing callers")
     k.add_argument("--threads", type=int, default=4)
     k.add_argument("--tag", help="arm tag: keeps this arm's work files apart (bench/<bam>.<tag>.*), so arms of one "
                    "caller may run at the same time on one run dir")

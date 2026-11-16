@@ -1,5 +1,6 @@
 """Unit tests for tools/spike.py (windows, header check, removal by name), no tools or data needed."""
 import unittest
+from pathlib import Path
 
 import spike
 
@@ -15,6 +16,24 @@ def rec(name, chrom, pos, cigar="10M", flag=0):
 
 
 class Spike(unittest.TestCase):
+    def test_mate_windows(self):
+        """Mates outside the regions -> mate pos +- MATE_PAD; inside, unpaired, mate-unmapped: none."""
+        def r(flag, rnext, pnext):
+            return f"q\t{flag}\tchr1\t100\t60\t10M\t{rnext}\t{pnext}\t0\tA\tI\n"
+        regs = [("chr1", 0, 5000)]
+        self.assertEqual(spike.mate_windows([r(1, "=", 200), r(0, "chrM", 9000), r(9, "chrM", 9000),
+                                             r(1, "chrM", 9000), r(1, "=", 5001), r(1, "*", 0)], regs),
+                         [("chr1", 4000, 6000), ("chrM", 7999, 9999)])
+
+    def test_read_bed(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".bed", delete=False) as f:
+            f.write("# x\nchrM\t0\t16569\n\nchr3\t93469360\t93471673\tAATGG\n")
+        self.assertEqual(spike.read_bed(f.name), [("chrM", 0, 16569), ("chr3", 93469360, 93471673)])
+        Path(f.name).write_text("chr1\t10\t5\n")
+        with self.assertRaises(SystemExit):
+            spike.read_bed(f.name)
+
     def test_windows(self):
         self.assertEqual(spike.windows(HAPS, {"L": ("chr1", "1000", {}, {})}, PROV),
                          [("chr1", 1000, 1660), ("chr2", 50, 900)])
