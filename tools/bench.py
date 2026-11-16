@@ -430,7 +430,7 @@ def call(a):
         if a.caller == "trgt":  # a HiFi caller; the rq tag it needs is only meaningful for ccs reads
             bams = [b for b in bams if "hifi" in b.name]
         if not bams:
-            sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"bwa_mem\" }}`")
+            sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"<aligner>\" }}` (e.g. bwa_mem_markdup)")
         truth = records(d / "truth.vcf")
         segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
