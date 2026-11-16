@@ -1,4 +1,5 @@
 import io
+import json
 import random
 import tempfile
 import unittest
@@ -32,6 +33,9 @@ class ScoreTest(unittest.TestCase):
             with self.assertRaises(SystemExit):  # a normal sweep without truth.vcf: never a silent _seg
                 list(score.short_rows(w, "gangstr"))
             (sw / "sweep-0000").mkdir()
+            (sw / "sweep-0000" / "catalogs").mkdir()
+            (sw / "sweep-0000" / "catalogs" / "trgt.bed").write_text("c\t9\t20\tID=A;MOTIFS=CAG\n")
+            (sw / "sweep-0000" / "catalogs" / "expansionhunter.json").write_text('[{"LocusId": "A", "ReferenceRegion": "c:9-20"}]')
             (sw / "sweep-0000" / "truth.vcf").write_text(
                 "#CHROM\n" "c\t10\tA\tA\t.\t.\tPASS\tTRID=A;MOTIFS=CAG\tGT:AL:MC:REPCN\t0|1:30,60:x:10/20\n")
             rows = list(score.short_rows(w, "gangstr"))
@@ -173,8 +177,21 @@ class ScoreTest(unittest.TestCase):
         rec = "c\t10\tL\tA\t.\t.\tPASS\tTRID=L;END=20;MOTIFS=CAG\tGT:AL:MC:REPCN\t0|1:{al}:x:{cn}\n"
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)
+            (d / "catalogs").mkdir()
+            (d / "catalogs" / "trgt.bed").write_text("c\t9\t20\tID=L;MOTIFS=CAG;STRUC=(CAG)n\n")
+            eh = lambda rr: (d / "catalogs" / "expansionhunter.json").write_text(json.dumps([{"LocusId": "L", "ReferenceRegion": rr}]))  # noqa: E731
+            eh("c:9-20")
             (d / "truth.vcf").write_text(hdr + rec.format(al="57,102", cn="19/34"))
             self.assertTrue(score.comparable(d))
+            eh("c:12-20")  # same REPCN, but EH measures a different stretch (CJD_PRNP)
+            self.assertFalse(score.comparable(d))
+            eh(["c:9-14", "c:15-20"])  # multi-region EH entry
+            self.assertFalse(score.comparable(d))
+            eh(["c:9-20"])  # a one-region list equal to the interval counts
+            self.assertTrue(score.comparable(d))
+            (d / "catalogs" / "expansionhunter.json").write_text("[]")  # locus skipped in the catalogues
+            self.assertFalse(score.comparable(d))
+            eh("c:9-20")
             (d / "truth.vcf").write_text(hdr + rec.format(al="72,111", cn="13/26"))  # HTT-like: uncounted units
             self.assertFalse(score.comparable(d))
             (d / "truth.vcf").write_text(hdr)
