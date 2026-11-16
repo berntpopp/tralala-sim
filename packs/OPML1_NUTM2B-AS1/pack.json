@@ -55,6 +55,29 @@
   "strand": "+"
  },
  "licence": "CC-BY-4.0",
+ "paralogs": [
+  {
+   "build": "hg19",
+   "chrom": "chr10",
+   "end": 89102203,
+   "note": "minimap2 asm20 of locus +-2 kb vs hg19, 1.48 % divergence",
+   "start0": 89102182
+  },
+  {
+   "build": "hg38",
+   "chrom": "chr10",
+   "end": 87342446,
+   "note": "asm20, 1.48 %",
+   "start0": 87342425
+  },
+  {
+   "build": "t2t",
+   "chrom": "chr10",
+   "end": 88226052,
+   "note": "asm20, 1.59 %",
+   "start0": 88226022
+  }
+ ],
  "provenance": {
   "/builds/hg19": [
    {
@@ -408,6 +431,23 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/OPML1_NUTM2B-AS1"
+   }
+  ],
+  "/paralogs": [
+   {
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "paralogous copies on hg19: minimap2 2.31 -c -x asm20 -N 50 -p 0.5 of the locus +-2 kb against the whole hg19 FASTA, hits covering >= 90 % of the query; each entry is the hit's equivalent of the TR interval (ungapped approximation); expected mismapping targets by alignment similarity",
+    "source": "hg19 reference sequence"
+   },
+   {
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/analysisSet/hg38.analysisSet.fa.gz",
+    "note": "paralogous copies on hg38: minimap2 2.31 -c -x asm20 -N 50 -p 0.5 of the locus +-2 kb against the whole hg38 FASTA, hits covering >= 90 % of the query; each entry is the hit's equivalent of the TR interval (ungapped approximation); expected mismapping targets by alignment similarity",
+    "source": "hg38 reference sequence"
+   },
+   {
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "paralogous copies on t2t: minimap2 2.31 -c -x asm20 -N 50 -p 0.5 of the locus +-2 kb against the whole t2t FASTA, hits covering >= 90 % of the query; each entry is the hit's equivalent of the TR interval (ungapped approximation); expected mismapping targets by alignment similarity",
+    "source": "t2t reference sequence"
    }
   ],
   "/ranges/bands/0": [

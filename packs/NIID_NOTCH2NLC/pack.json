@@ -60,6 +60,64 @@
   "strand": "+"
  },
  "licence": "CC-BY-4.0",
+ "paralogs": [
+  {
+   "build": "hg38",
+   "chrom": "chr1",
+   "end": 148679572,
+   "note": "NOTCH2NLB (gene per this overlay's curated coordinates.paralogs); minimap2 asm20 of locus +-2 kb vs hg38, 0.53 % divergence, - strand",
+   "start0": 148679533
+  },
+  {
+   "build": "hg38",
+   "chrom": "chr1",
+   "end": 146228830,
+   "note": "NOTCH2NLA (gene per this overlay's curated coordinates.paralogs); asm20, 0.68 %, - strand",
+   "start0": 146228791
+  },
+  {
+   "build": "hg38",
+   "chrom": "chr1",
+   "end": 120069466,
+   "note": "NOTCH2 (gene per this overlay's curated coordinates.paralogs); asm20, 0.93 %, - strand",
+   "start0": 120069427
+  },
+  {
+   "build": "hg38",
+   "chrom": "chr1",
+   "end": 120724147,
+   "note": "NOTCH2NLR (gene per this overlay's curated coordinates.paralogs); asm20, 1.16 %, + strand",
+   "start0": 120724108
+  },
+  {
+   "build": "t2t",
+   "chrom": "chr1",
+   "end": 145345703,
+   "note": "NOTCH2NLA (gene per this overlay's curated coordinates.paralogs); asm20 of locus +-2 kb vs T2T-CHM13, 0.65 %, - strand",
+   "start0": 145345661
+  },
+  {
+   "build": "t2t",
+   "chrom": "chr1",
+   "end": 146108760,
+   "note": "NOTCH2NLB (gene per this overlay's curated coordinates.paralogs); asm20, 0.68 %, + strand",
+   "start0": 146108718
+  },
+  {
+   "build": "t2t",
+   "chrom": "chr1",
+   "end": 120082724,
+   "note": "NOTCH2 (gene per this overlay's curated coordinates.paralogs); asm20, 0.91 %, - strand",
+   "start0": 120082682
+  },
+  {
+   "build": "t2t",
+   "chrom": "chr1",
+   "end": 120737372,
+   "note": "NOTCH2NLR (gene per this overlay's curated coordinates.paralogs); asm20, 1.13 %, + strand",
+   "start0": 120737330
+  }
+ ],
  "provenance": {
   "/builds": [
    {
@@ -564,6 +622,18 @@
     "licence": "CC-BY-4.0",
     "source": "STRchive",
     "url": "https://strchive.org/loci/NIID_NOTCH2NLC"
+   }
+  ],
+  "/paralogs": [
+   {
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/analysisSet/hg38.analysisSet.fa.gz",
+    "note": "paralogous copies on hg38: minimap2 2.31 -c -x asm20 -N 50 -p 0.5 of the locus +-2 kb against the whole hg38 FASTA, hits covering >= 90 % of the query; each entry is the hit's equivalent of the TR interval (ungapped approximation); expected mismapping targets by alignment similarity; measured for hg38: about 40 % of the locus's simulated reads mismap to these copies (tralala-bench iter004/flankdepth.sh, 2026-11-16)",
+    "source": "hg38 reference sequence"
+   },
+   {
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "paralogous copies on t2t: minimap2 2.31 -c -x asm20 -N 50 -p 0.5 of the locus +-2 kb against the whole t2t FASTA, hits covering >= 90 % of the query; each entry is the hit's equivalent of the TR interval (ungapped approximation); expected mismapping targets by alignment similarity",
+    "source": "t2t reference sequence"
    }
   ],
   "/ranges/bands/0": [

@@ -668,6 +668,8 @@ def main():
             draft = json.loads((a.drafts / f"{oid}.json").read_text())
             pack, (kept, dropped), info = build_pack(oid, draft, genomes, a.builds.split(","), lk)
             floor_normal(pack)
+            if par := draft.get("paralogs"):  # curated in the overlay (pack_merge copies it): background copies for `paralogs = true`
+                pack["paralogs"], pack["provenance"]["/paralogs"] = par["entries"], par["provenance"]
         except (BuildError, FileNotFoundError) as e:
             print(f"{oid}: ERROR: {e}")
             bad += 1
