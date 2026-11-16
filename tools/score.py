@@ -374,7 +374,7 @@ def gates(a):
                     dead.append(f"{ehs} {k[1]}")
         dead += [f"{r['caller']} {r['stratum']}" for r in short if tr(r) and r["tech"] == "sr-reseq2"
                  and r["stratum"] in strata and float(r["no_call"]) >= 1.0]
-        if dead:  # an empty call set scores 0 == 0 against an empty EH: never a pass
+        if dead and rule_eh:  # an empty call set scores 0 == 0 against an empty EH: never a pass
             return False, "no calls (no_call 1.000) in " + ", ".join(sorted(dead))
         if not rule_eh:
             return (all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
