@@ -95,6 +95,14 @@ fn validation_rejects_bad_templates() {
     ));
     assert!(p[0].contains("read_len_param \"l\""), "{p:?}");
     let p = problems(&FAKE.replace(
+        "kind = \"command\"",
+        "kind = \"command\"\nskip_rounded_zero = true",
+    ));
+    assert!(
+        p.contains(&"skip_rounded_zero needs read_len_param".to_string()),
+        "{p:?}"
+    );
+    let p = problems(&FAKE.replace(
         "kind = \"haplotype_only\"",
         "kind = \"haplotype_only\"\ndescending_is_reverse = true",
     ));

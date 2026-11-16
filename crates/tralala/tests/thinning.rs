@@ -272,10 +272,19 @@ fn presets_parse_and_unknown_names_are_errors() {
         fs::read(explicit.join(f)).unwrap()
     );
     assert!(rows(&out).iter().any(|r| r[10] != "."));
-    ok(
+    let free = ok(
         "preset_free",
         "stutter = \"pcr_free\"\ngc = \"pcr_free\"\n",
         1,
+    );
+    let free_explicit = ok(
+        "explicit_free",
+        "stutter = { per_unit = 0.002, expand_fraction = 0.35 }\ngc = [[0.7, 1.0], [1.0, 0.5]]\n",
+        1,
+    );
+    assert_eq!(
+        fs::read(free.join(f)).unwrap(),
+        fs::read(free_explicit.join(f)).unwrap()
     );
     for (tag, lib, want) in [
         (

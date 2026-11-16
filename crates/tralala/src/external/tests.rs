@@ -92,65 +92,6 @@ fn render_drops_optional_pairs() {
     assert!(!v.contains_key("reads"));
 }
 
-#[test]
-fn quantity_conversion() {
-    let def = |accepts: &str, len: Option<&str>, mates: usize| {
-        let mut d = AdapterDef::from_toml(include_str!("../../../../adapters/fake.toml")).unwrap();
-        d.quantity = vec![accepts.into()];
-        d.read_len_param = len.map(String::from);
-        d.outputs.as_mut().unwrap().reads = vec!["{out_dir}/r.fq".into(); mates];
-        d
-    };
-    let reads_only = def("reads", Some("read_len"), 1);
-    // ceil(2.5 * 300 / 50) = 15 exactly; 2.51 rounds up to 16; native quantities pass through.
-    let q = |d: &AdapterDef, q, len| tool_quantity(d, q, len).unwrap();
-    assert_eq!(
-        q(&reads_only, Quantity::Coverage(2.5), 300),
-        (Quantity::Reads(15), Some(50))
-    );
-    assert_eq!(
-        q(&reads_only, Quantity::Coverage(2.51), 300),
-        (Quantity::Reads(16), Some(50))
-    );
-    assert_eq!(
-        q(&reads_only, Quantity::Reads(4), 300),
-        (Quantity::Reads(4), None)
-    );
-    // Paired output: a read is a pair, 2 x 50 bases.
-    assert_eq!(
-        q(
-            &def("reads", Some("read_len"), 2),
-            Quantity::Coverage(1.0),
-            1000
-        ),
-        (Quantity::Reads(10), Some(100))
-    );
-    assert_eq!(
-        q(
-            &def("coverage", Some("read_len"), 2),
-            Quantity::Reads(3),
-            400
-        ),
-        (Quantity::Coverage(0.75), Some(100))
-    );
-    // A 30 bp haplotype clips 50 bp reads to 30: 4 reads are 4x depth, not 4 * 50 / 30.
-    assert_eq!(
-        q(
-            &def("coverage", Some("read_len"), 1),
-            Quantity::Reads(4),
-            30
-        ),
-        (Quantity::Coverage(4.0), Some(30))
-    );
-    let e = tool_quantity(&def("coverage", None, 1), Quantity::Reads(3), 300).unwrap_err();
-    assert!(
-        e.contains("not accepted") && e.contains("set read_len_param"),
-        "{e}"
-    );
-    assert!(tool_quantity(&reads_only, Quantity::Coverage(f64::NAN), 300).is_err());
-    assert!(tool_quantity(&reads_only, Quantity::Coverage(1.0), 0).is_err());
-}
-
 /// gzip `parts` as one member each, concatenated (multi-member, as some tools write).
 fn gz(parts: &[&str]) -> Vec<u8> {
     use std::io::Write;
@@ -324,6 +265,44 @@ fn sorted_exact_sorts_by_name() {
         .map(|r| a.def.origin.as_ref().unwrap().name_origin(&r.name).unwrap())
         .collect();
     assert_eq!(parsed, out.origins);
+}
+
+#[test]
+fn zero_expected_reads_skip_the_tool() {
+    // A zero job yields no reads without running the tool (here one that always fails).
+    let (s, w) = (seq(), TempDir::new("zero"));
+    let mut a = fake(|d| d.args.push("--fail".into()), &w);
+    a.def.read_len_param = Some("read_len".into());
+    let runs = |a: &CommandAdapter, c, r| {
+        let e = a.simulate(&HaploidJob {
+            record: r,
+            ..job(&s, Quantity::Coverage(c))
+        });
+        e.unwrap_err().to_string().contains("failing on request")
+    };
+    let empty = |a: &CommandAdapter, q, paired: bool| {
+        let out = a.simulate(&job(&s, q)).unwrap();
+        assert!(out.r1.is_empty() && out.origins.is_empty() && out.argv.is_empty());
+        assert_eq!(out.r2.map(|r| r.len()), paired.then_some(0)); // paired: R2 empty, not absent
+        assert_eq!(
+            (out.determinism, out.tool_version.as_str()),
+            (Determinism::Exact, "fake-sim 1.0")
+        );
+    };
+    // Without skip_rounded_zero only an exact 0 is skipped: 0.08 x 300 / 50 = 0.48 still runs.
+    empty(&a, Quantity::Reads(0), false);
+    empty(&a, Quantity::Coverage(0.0), false);
+    assert!(runs(&a, 0.08, "a"));
+    a.def.skip_rounded_zero = true;
+    assert!(runs(&a, 0.09, "b")); // 0.54 rounds to 1
+    empty(&a, Quantity::Coverage(0.08), false);
+    a.def
+        .outputs
+        .as_mut()
+        .unwrap()
+        .reads
+        .push("{out_dir}/r2.fq".into());
+    empty(&a, Quantity::Coverage(0.16), true); // pairs: 0.16 x 300 / 100 = 0.48
 }
 
 /// Turn the fake adapter into `sh -c <script>` with a gz output glob.

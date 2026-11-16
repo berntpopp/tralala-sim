@@ -39,21 +39,28 @@ impl Stutter {
     ///
     /// `pcr`: `HipSTR` (Willems et al. 2017, Nat Methods 14:590) learns per-locus stutter in PCR
     /// WGS with in-frame stutter probabilities of a few percent; 0.004 per unit gives ~4 % at 10
-    /// units and ~8 % at 20. `pcr_free`: PCR-free libraries have up to 9x fewer STR errors
-    /// (Fungtammasan et al. 2015, Genome Res 25:736), so 0.0005 (8x fewer, conservative).
-    /// Both keep the contraction-biased default `expand_fraction` (`HipSTR`: −1 stutter dominates).
+    /// units and ~8 % at 20, with the contraction-biased default `expand_fraction`
+    /// (`HipSTR`: −1 stutter dominates). `pcr_free`: measured on GIAB TR v1.0.1 Tier1 loci where
+    /// HG002 equals the reference (pure 2–6 bp STRs of 30–120 bp, 22.8k spanning reads of HG002
+    /// `NovaSeq` PCR-free 30x): the MLE of `1 - (1 - p)^n` over per-read whole-unit length errors is
+    /// p = 0.0025 with 34 % gains (2-mers 0.0028, 3-mers 0.0016, 4–6-mers 0.0026), so 0.002 and
+    /// 0.35. It includes sequencing and alignment whole-unit error, which a simulated library
+    /// should reproduce on top of a read simulator that adds almost none (`ReSeq2`: 0.03–0.16 %
+    /// ±1 unit).
     #[must_use]
     pub fn preset(name: &str) -> Option<Self> {
-        // ponytail: provisional, fit on twin data (#59); upgrade: fitted presets
-        let per_unit = match name {
-            "pcr" => 0.004,
-            "pcr_free" => 0.0005,
-            _ => return None,
-        };
-        Some(Self {
-            per_unit,
-            expand_fraction: expand_default(),
-        })
+        // ponytail: one rate for all motif lengths; upgrade: per-motif-length rates
+        match name {
+            "pcr" => Some(Self {
+                per_unit: 0.004,
+                expand_fraction: expand_default(),
+            }),
+            "pcr_free" => Some(Self {
+                per_unit: 0.002,
+                expand_fraction: 0.35,
+            }),
+            _ => None,
+        }
     }
 }
 
