@@ -362,7 +362,7 @@ def gates(a):
         """(verdict, detail) over the reseq2 cells of `strata`; rule_eh: >= EH - 0.02 or >= 0.80, else >= 0.80."""
         v1 = {(r["set"], r["stratum"]): (float(r["exact"]), f"{r['exact_ci']}] n={r['n']}") for r in short
               if tr(r) and r["tech"] == "sr-reseq2" and r["stratum"] in strata}
-        eh = {}
+        eh, dead = {}, []
         for r in short:
             if r["tech"] == "sr-reseq2" and r["stratum"] in strata and (
                     r["caller"] == ehs if ":" in ehs else base(r["caller"]) == ehs):
@@ -370,6 +370,12 @@ def gates(a):
                 if k in eh:
                     sys.exit(f"gates: two {ehs} rows for {'/'.join(k)}; pass one EH TAG with --eh")
                 eh[k] = float(r["exact"])
+                if float(r["no_call"]) >= 1.0:
+                    dead.append(f"{ehs} {k[1]}")
+        dead += [f"{r['caller']} {r['stratum']}" for r in short if tr(r) and r["tech"] == "sr-reseq2"
+                 and r["stratum"] in strata and float(r["no_call"]) >= 1.0]
+        if dead and rule_eh:  # an empty call set scores 0 == 0 against an empty EH: never a pass
+            return False, "no calls (no_call 1.000) in " + ", ".join(sorted(dead))
         if not rule_eh:
             return (all(v >= 0.80 for v, _ in v1.values()) if v1 else None,
                     "; ".join(f"{k[1]} {v:.3f} [{ci}" for k, (v, ci) in sorted(v1.items())) or na1)
