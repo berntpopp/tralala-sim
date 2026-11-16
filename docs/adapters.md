@@ -80,8 +80,8 @@ benchmark cluster, not CI):
 - *Unflagged PCR duplicates.* ReSeq2 draws a negative-binomial copy count per fragment site and writes the copies
   in a row: 15–19 % of fragments are in an exact-geometry family (8–10 % excess copies), none flagged. Real PCR-free
   WGS (CHM1/CHM13, ERR1341796) has 2.6 % duplicates, all flagged by markdup. Align with `bwa_mem_markdup` so callers
-  see flagged duplicates as in a real BAM. The frozen benchmark sets (`tools/bench.py --reads short-reseq`, prime3)
-  still align with `bwa_mem`; marked copies of them are built on the benchmark cluster, not in this repo. Coordinate markdup also flags distinct pure-repeat pairs that align to one
+  see flagged duplicates as in a real BAM. `tools/bench.py --reads short-reseq` and prime3 do so from 2026-11-16; sets
+  frozen before that (v1, v2, v3) use `bwa_mem`, and v3m is v3 with its ReSeq2 BAMs marked the same way. Coordinate markdup also flags distinct pure-repeat pairs that align to one
   position (sink-parked in-repeat reads); that happens in real BAMs too.
 - *GC ramp near repeats.* ReSeq2's GC-bias model raises fragment-start density toward GC-rich repeat neighbourhoods
   (1.25 × uniform at −200 bp at GC-rich loci vs 1.08 at −2 kb). Locus-crossing fragments run 3–6 % above the local

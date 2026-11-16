@@ -29,7 +29,7 @@ import diverse  # noqa: E402
 SEED = 20261117
 ARMS = {"mild": (0.25, 0.15), "harsh": (0.70, 0.30)}  # (bad-tail read fraction, tail substitution rate)
 STRATA = ("normal", "intermediate", "beyond_2x")
-LIB = 'adapters = ["reseq2_{arm}"]\nalign    = {{ reseq2_{arm} = "bwa_mem" }}'
+LIB = 'adapters = ["reseq2_{arm}"]\nalign    = {{ reseq2_{arm} = "bwa_mem_markdup" }}'  # ReSeq2 dups flagged
 
 
 def degrade_read(seq, rng, frac, sub):

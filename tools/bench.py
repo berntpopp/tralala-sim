@@ -103,7 +103,8 @@ LIBRARY = {"short": 'adapters = ["native_basic"]\nalign    = { native_basic = "b
            "long": 'adapters = ["pbsim3_hifi", "pbsim3_ont"]\n'
                    'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }',
            # ReSeq2 2 x 150 bp: `config --reseq-profile` writes the profile paths into an adapters copy.
-           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem" }'}
+           # ReSeq2 writes unflagged exact-duplicate families (docs/adapters.md): mark them as a real pipeline does
+           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem_markdup" }'}
 ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
 
 
@@ -429,7 +430,7 @@ def call(a):
         if a.caller == "trgt":  # a HiFi caller; the rq tag it needs is only meaningful for ccs reads
             bams = [b for b in bams if "hifi" in b.name]
         if not bams:
-            sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"bwa_mem\" }}`")
+            sys.exit(f"bench: {d}/reads has no BAM; the library needs `align = {{ <adapter> = \"<aligner>\" }}` (e.g. bwa_mem_markdup)")
         truth = records(d / "truth.vcf")
         segments = segment_truth(json.loads((d / "truth.json").read_text()))
         for bam in bams:
