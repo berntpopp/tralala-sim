@@ -129,7 +129,14 @@ aligner is a TOML file (config-schema.md §3a).
   aligner's preset (declared as `mmi = ...` or found as `<fasta>.<preset>.mmi` / `<fasta>.mmi`; its
   header is checked). A missing index is an error that prints the build command; tralala never
   indexes a whole genome. Use it when off-target mismapping matters (paralogs such as NOTCH2NLC,
-  GOLGA8A): region mode cannot place a read outside the region.
+  GOLGA8A): region mode cannot place a read outside the region. Genome mode also exposes a limit of
+  short-flank amplicons: the DM2_CNBP `emqn_nijmegen_lr_pcr` product has about 35 bp of genome past
+  the repeat on each side, too few minimizers to anchor a multi-kb CCTG read. With 500 to 2000 CCTG
+  units every expanded-allele read lands on a CCAG-rich tract at hg38 chr17:81808408 (MAPQ 0 to 5),
+  under `minimap2_amplicon`, plain `map-ont` and `map-hifi` alike, while the normal allele maps to
+  chr3 at MAPQ 60. A caller that reads only the locus then sees a homozygous normal genotype. Real
+  data from this assay aligned to the whole genome does the same, so this is not a simulator
+  artefact. Use region mode to measure the caller apart from the aligner.
 - **Determinism.** BAM and `.bai` bytes are identical across reruns, thread counts and output
   directories: tralala drops the aligner's `@PG` lines (argv with paths and `-t`), samtools runs
   with `--no-PG`, bwa with a fixed `-K`. Provenance has every step's argv and tool versions under
