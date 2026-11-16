@@ -32,6 +32,7 @@ lr2o), and --stress FILE (repeatable, e.g. PBSIM3 lr2) is reported, never gates;
 (held-out sets: no per-stratum detail).
 """
 import argparse
+import json
 import random
 import statistics
 import sys
@@ -157,7 +158,25 @@ def comparable(sweep):
         units_al = sorted(round(int(x) / L) for x in fmt["AL"].split(","))
         if sorted(int(x) for x in fmt["REPCN"].split("/")) != units_al:
             return False
-    return bool(recs)
+    return bool(recs) and same_interval(sweep)
+
+
+def same_interval(sweep):
+    """True when every EH catalogue entry is one region equal (contig, start, end; tolerance 0) to the TRGT catalogue
+    interval of the same locus: REPCN == allele units can hold by coincidence over different stretches (CJD_PRNP: EH
+    chr20:4699397-4699469, tralala 4699370-4699493)."""
+    cat = sweep / "catalogs"
+    if not (cat / "trgt.bed").exists() or not (cat / "expansionhunter.json").exists():
+        sys.exit(f"score: {cat} lacks trgt.bed or expansionhunter.json; gate 1 needs both to compare intervals")
+    trgt = {}
+    for ln in (cat / "trgt.bed").read_text().splitlines():
+        f = ln.split("\t")
+        trgt[dict(kv.split("=", 1) for kv in f[3].split(";") if "=" in kv)["ID"]] = f"{f[0]}:{f[1]}-{f[2]}"
+    for e in json.loads((cat / "expansionhunter.json").read_text()):
+        rr = e["ReferenceRegion"]
+        if isinstance(rr, list) or trgt.get(e["LocusId"]) != rr:
+            return False
+    return True
 
 
 def long_rows(work, caller, kinds=None):
