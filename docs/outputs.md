@@ -82,7 +82,7 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
 - Flank SNPs (above) add `GT`-only SNV records, sorted with the repeat records by position.
 - A copy with mosaic components reports its largest component in GT. The other explicit components
   are in INFO `MOSAIC_REPCN` (counted units, REPCN convention) and `MOSAIC_FRAC` (their share of the
-  sample's molecules at the locus: fraction within the copy / number of copies), in config order;
+  sample's molecules at the locus: fraction within the copy / number of copies, 6 decimals), in config order;
   both header lines appear only when a run has such a component. `truth.json` has every component.
   A somatic copy (equal fractions) reports its median-length draw (the lower median for an even
   count), not its first draw and not the base length, which no simulated molecule need carry.

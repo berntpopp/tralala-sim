@@ -351,7 +351,7 @@ fn vcf_record(l: &LocusTruth<'_>, meth: bool) -> crate::Result<Option<String>> {
     } else {
         let (cn, fr): (Vec<String>, Vec<String>) = mos
             .iter()
-            .map(|(c, f)| (c.to_string(), ((f * 1e4).round() / 1e4).to_string()))
+            .map(|(c, f)| (c.to_string(), ((f * 1e6).round() / 1e6).to_string()))
             .unzip();
         format!(
             ";MOSAIC_REPCN={};MOSAIC_FRAC={}",
