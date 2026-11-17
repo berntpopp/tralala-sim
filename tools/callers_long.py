@@ -82,10 +82,11 @@ def extra(caller, called, row):
 
 def mc(fmt, row):
     """Per-motif unit counts (MC) vs truth: mc_exact = 1 when each allele's {motif: units > 0} equals the truth's (both
-    arms; the caller arm reads the TRGT catalogue's motifs, the same MOTIFS as truth.vcf), plus both MC strings."""
-    called = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", ""))
-    return {"mc_exact": int(called is not None and called == mc_alleles(row["truth_mc"], row["truth_motifs"])),
-            "mc": fmt.get("MC", ".") or ".", "truth_mc": row.get("truth_mc", ".")}
+    arms; the caller arm reads the TRGT catalogue's motifs, the same MOTIFS as truth.vcf), plus both in one form
+    ('29CTG/6CAT+52CTG': alleles sorted, motif-named, zero counts dropped) so they compare by eye."""
+    called, truth = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", "")), mc_alleles(row["truth_mc"], row["truth_motifs"])
+    show = lambda als: "/".join("+".join(f"{n}{m}" for m, n in a) or "0" for a in als) if als else "."  # noqa: E731
+    return {"mc_exact": int(called is not None and called == truth), "mc": show(called), "truth_mc": show(truth)}
 
 
 def mosaic(fmt, row, al_units):

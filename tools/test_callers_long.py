@@ -88,7 +88,7 @@ class Phase(unittest.TestCase):
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
         no_mos = {"mosaic_repcn": ".", "truth_mosaic": ".", "mosaic_hit": "NA"}
-        mc = {"mc_exact": 1, "mc": "0_29,6_52", "truth_mc": "29_0,52_6"}
+        mc = {"mc_exact": 1, "mc": "6CAT+52CTG/29CTG", "truth_mc": "6CAT+52CTG/29CTG"}
         self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
         self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
         self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
