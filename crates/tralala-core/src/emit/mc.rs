@@ -10,7 +10,11 @@ use crate::sample::Haplotype;
 ///
 /// ponytail: pieces only when all motifs share one length and the unit is at most 4 motifs long
 /// (longer spacers stay uncounted); upgrade: an edit-distance motif decomposition like TRGT's HMM.
-pub(super) fn motif_counts(l: &LocusTruth<'_>, motifs: &[String], h: &Haplotype) -> crate::Result<String> {
+pub(super) fn motif_counts(
+    l: &LocusTruth<'_>,
+    motifs: &[String],
+    h: &Haplotype,
+) -> crate::Result<String> {
     let mut n = vec![0_usize; motifs.len()];
     let len = motifs.first().map_or(0, String::len);
     let same_len = len > 0 && motifs.iter().all(|m| m.len() == len);
@@ -38,4 +42,3 @@ pub(super) fn motif_counts(l: &LocusTruth<'_>, motifs: &[String], h: &Haplotype)
         .collect::<Vec<_>>()
         .join("_"))
 }
-
