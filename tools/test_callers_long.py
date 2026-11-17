@@ -88,12 +88,17 @@ class Phase(unittest.TestCase):
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
         no_mos = {"mosaic_repcn": ".", "truth_mosaic": ".", "mosaic_hit": "NA"}
-        mc = {"mc_exact": 1, "mc": "6CAT+52CTG/29CTG", "truth_mc": "6CAT+52CTG/29CTG"}
+        mc = {"mc_exact": 1, "mc_unknown": 0, "mc": "6CAT+52CTG/29CTG", "truth_mc": "6CAT+52CTG/29CTG"}
         self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
         self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
         self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
         wrong = {**row, "truth_mc": "29_0,41_17"}  # right length split wrongly between motifs (SCA37-like)
         self.assertEqual(cl.extra("tralala_caller", calls, wrong)["mc_exact"], 0)
+        for raw in (".", "0_29,."):  # "don't know", whole or per allele: unknown, not exact, no crash
+            calls["A"][3]["MC"] = raw
+            got = cl.extra("tralala_caller", calls, row)
+            self.assertEqual((got["mc_exact"], got["mc_unknown"], got["mc"]), (0, 1, "."))
+        self.assertEqual(cl.extra("tralala_caller", {}, row)["mc_unknown"], 0)  # no call at all is not "unknown"
         with tempfile.TemporaryDirectory() as t:
             vcf = Path(t) / "c.vcf"
             vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A;MOSAIC_REPCN=57;MOSAIC_FRAC=0.12\n")
