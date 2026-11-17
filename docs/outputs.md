@@ -74,7 +74,9 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
 - `GT` is phased, copy 1 first; a haploid copy (X in XY) gives `1` or `0`. Allele-level fields
   follow GT order:
   - `AL`: allele length in bp without the padding base;
-  - `MC`: repeat units per motif, `_`-joined in `MOTIFS` order;
+  - `MC`: repeat units per motif, `_`-joined in `MOTIFS` order, in TRGT's nearest-motif convention: an
+    interruption or short fixed segment (up to 4 motif lengths) is cut into motif-length pieces counted
+    under their nearest motif (fewest mismatches), so `(CAG)nCAACAGCCGCCA(CCG)n` adds 2 + 2;
   - `REPCN`: counted units under the pack's `count_convention` (`ranges.counted_segments`, else
     every repeat segment), `/`-joined like ExpansionHunter;
   - `METH` (only when some reported allele has a methylation level): the fraction of CpG sites

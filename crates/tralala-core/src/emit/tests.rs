@@ -458,3 +458,28 @@ fn patched_build_is_skipped_in_catalogs() {
             .contains("TRID=T_G")
     );
 }
+
+#[test]
+fn mc_counts_interruptions_under_the_nearest_motif() {
+    // TRGT convention: a short fixed segment between codon repeats is cut into motif-length pieces,
+    // each counted under its nearest motif; a piece that matches no motif exactly goes to the
+    // closest one. The pack is reverse-oriented: CAG/CAA are CTG/TTG on the reference.
+    let p = pack(false);
+    let mut h = hap(1, 1.0, &["CAG", "CAG"]);
+    h.segments[1].units[0].sequence = "CAGCAT".into(); // ref ATGCTG: ATG ~ TTG (1 mismatch), CTG
+    let haps = [(&h, b"ATGCTGCTGCTG".as_slice())];
+    let l = LocusTruth {
+        pack: &p,
+        build: "b",
+        chrom: "c",
+        chrom_len: 100,
+        ref_padded: b"aCTGCTG",
+        flanks: [&[], &[]],
+        haps: &haps,
+        snps: &[],
+    };
+    let motifs = vec!["TTG".to_string(), "CTG".to_string()];
+    assert_eq!(motif_counts(&l, &motifs, &h).expect("mc"), "1_3");
+    let plain = hap(1, 1.0, &["CAG", "CAG"]); // fixed "GG": not a whole number of motifs, uncounted
+    assert_eq!(motif_counts(&l, &motifs, &plain).expect("mc"), "0_2");
+}
