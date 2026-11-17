@@ -9,7 +9,8 @@ genotype), WORK/jobs.txt (one config per line, the SLURM array input) and WORK/s
 sweep dir, index, stratum, pack, build, arm, sex, coverage, the copy lengths and the pack's normal maximum,
 above which a truth allele counts as expanded). Everything is fixed by the packs and SEED, so a
 rerun writes the same files. Arms: `reseq2` (HG002 ReSeq2 profile, every set) and `native` (native_basic
-control, hg38 main set only). Units below are of the swept segment (bench.swept_segment); L = its unit bp.
+control, hg38 main set only). Random flank SNPs default to SNPS_PER_KB per kb (`--snps-per-kb 0` writes
+the v3 configs). Units below are of the swept segment (bench.swept_segment); L = its unit bp.
 
 Strata (copy 1 at the normal mid unless said otherwise; a stratum is left out when the pack cannot hold it):
   normal         copy 2 at the normal maximum
@@ -37,6 +38,7 @@ import bench  # noqa: E402
 from sweep_long import pack_files  # noqa: E402
 
 SEED = 20261113
+SNPS_PER_KB = 1.5  # flank SNV density vs the reference, ~real genomes (maintainer decision 2026-11-17)
 READ = 150
 # ponytail: subsets are fixed lists (common expansion loci across motif sizes); upgrade: a --subset flag.
 COVERAGE_PACKS = ["SCA7_ATXN7", "SCA1_ATXN1", "FXS_FMR1", "FTDALS1_C9orf72", "HD_HTT", "DM1_DMPK",
@@ -66,11 +68,16 @@ flank_bp = 2000
 kind     = "wgs"
 coverage = {coverage}
 {library}
-
+{emit}
 [sweep]
 "locus.0.haplotype" = [
 {points}]
 """
+
+
+def emit_block(per_kb):
+    """The `[emit]` random flank SNP block for RUN; empty at 0 so the config matches the v3 sets."""
+    return f'\n[emit]\nsnps = {{ random_per_kb = {per_kb}, region = "flanks" }}\n' if per_kb else ""
 
 
 def unit_bp(pack, seg):
@@ -193,7 +200,12 @@ def main():
     ap.add_argument("--packs", default=":".join(str(Path(__file__).resolve().parent.parent / d) for d in ("packs", "packs-region")))
     ap.add_argument("--fasta", action="append", required=True, help="BUILD=FASTA (hg38 required)")
     ap.add_argument("--reseq-profile", required=True)
+    ap.add_argument("--snps-per-kb", type=float, default=SNPS_PER_KB,
+                    help=f"random flank SNPs per kb (default {SNPS_PER_KB}; 0 = none, the v3 sets)")
     a = ap.parse_args()
+    if a.snps_per_kb < 0:
+        sys.exit("diverse: --snps-per-kb must be >= 0")
+    emit = emit_block(a.snps_per_kb)
     fasta = dict(f.split("=", 1) for f in a.fasta)
     if "hg38" not in fasta:
         sys.exit("diverse: --fasta hg38=... is required")
@@ -209,7 +221,7 @@ def main():
         cfg.parent.mkdir(parents=True, exist_ok=True)
         lib = bench.LIBRARY["short-reseq" if arm == "reseq2" else "short"]
         cfg.write_text(RUN.format(seed=SEED, out=out, build=build, fasta=Path(fasta[build]).absolute(), sex=sex,
-                                  pack=path.resolve(), coverage=float(cov), library=lib,
+                                  pack=path.resolve(), coverage=float(cov), library=lib, emit=emit,
                                   points="".join(f"  {toml_value(h)},\n" for _, h in st)))
         jobs.append(f"{cfg}\t{adapters if arm == 'reseq2' else Path(bench.ADAPTERS)}")
         for i, (label, haps) in enumerate(st):

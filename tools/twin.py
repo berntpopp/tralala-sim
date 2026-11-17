@@ -241,7 +241,7 @@ def main():
         cfg.parent.mkdir(parents=True, exist_ok=True)
         cfg.write_text(diverse.RUN.format(seed=SEED, out=work / "runs" / "twin" / f"hg38-{p['id']}", build="hg38",
                                           fasta=Path(a.fasta).absolute(), sex="XX", pack=path.resolve(),
-                                          coverage=a.coverage, library=bench.LIBRARY["short-reseq"],
+                                          coverage=a.coverage, library=bench.LIBRARY["short-reseq"], emit="",
                                           points=f"  {diverse.toml_value(haps)},\n" * a.reps))
         jobs.append(f"{cfg}\t{adapters}")
         out.append(f"{p['id']}\t{b['chrom']}\t{b['start0']}\t{b['end']}\tok\t"
