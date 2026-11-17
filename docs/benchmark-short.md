@@ -317,3 +317,24 @@ have one pattern: a homozygous or near-normal locus gets a spurious long second 
 in-repeat (IRR) reads and a wide CI, e.g. SCA2 22/22 called 22/38, EPM1 3/3 called 3/6, FRAXG 15/16 called 15/31.
 That allele seems to come from spanning-pair evidence alone; with it fixed (or GQ-filtered) its exact rate on
 normal loci should approach ExpansionHunter's. Not verified.
+
+## Clinical status and gate 5 (expanded alleles, 2026-11-17)
+
+`tools/status.py SET CALLER:TAG ...` reports, on the reseq2 arm, clinical-band accuracy of the long allele (the
+pack's `ranges.bands`), missed and false pathogenic counts, and on the expanded strata (`exp_in_read`, `beyond_2x`,
+`beyond_5x`, `very_long`, `hom_expanded`) within 10 % and CI-contains-truth. tralala intervals come from the
+sweep VCF `REPCI`. Sealed sets print one pooled line.
+
+Gate 5 (user decision 2026-11-17): an expanded call is ok when it is within 10 % of truth or its CI contains truth,
+and its clinical band is right. `status.py --gate SET BASE NEW` prints FAIL (exit code 0, like `score.py gates`) when an expanded stratum with n >= 20 drops
+by more than 0.02 and the baseline lies outside the new 95 % bootstrap CI (gate 2's rule); sealed sets print the
+verdict only. An empty new run, or no stratum shared with the baseline, is a FAIL. Exact size stays the measure elsewhere: long expansions are almost never sized exactly from short reads.
+
+v4 at caller rung R93 (tralala `c96916b`), ok share of expanded calls:
+
+| Set | tralala | ExpansionHunter |
+|---|---|---|
+| tune | 319/388 = 0.82 | 198/424 = 0.47 |
+| heldout (sealed, pooled) | 329/388 = 0.85 | 211/424 = 0.50 |
+
+ExpansionHunter has more rows because it reports some compound loci once per catalog entry; compare shares.
