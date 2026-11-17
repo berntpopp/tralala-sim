@@ -4,8 +4,8 @@ use super::{LocusTruth, orient_seq, oriented};
 use crate::sample::Haplotype;
 
 /// Units per motif, `_`-joined in `motifs` order, in TRGT's nearest-motif convention: a repeat unit
-/// that is a motif counts as that motif; any other unit (an interruption inside a repeat, or a short
-/// fixed segment such as `CAACAGCCGCCA` between two codon repeats) is cut into motif-length pieces, each counted under
+/// that is a motif counts as that motif; any other unit (a short fixed or choice segment, or a
+/// non-motif unit such as `CAACAGCCGCCA` between two codon repeats) is cut into motif-length pieces, each counted under
 /// its nearest motif (fewest mismatches, first on ties), as TRGT's documented two-codon example `17_9,24_9` does.
 ///
 /// ponytail: pieces only when all motifs share one length and the unit is at most 4 motifs long
