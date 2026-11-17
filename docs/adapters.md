@@ -88,6 +88,16 @@ benchmark cluster, not CI):
   density's prediction (real CHM1/CHM13 at the same loci: −2 %), a small pull toward shorter calls at GC-rich
   repeats. `--noBias` removes it but also every other GC effect and the duplicate families; a 10 kb flank does not
   change it. Not corrected; `native_basic` is the arm without GC bias.
+- *Fragment-GC inflation at high GC* (measured 2026-11-17, #59). Against real HG002 (observed/expected fragments per
+  0.05 GC bin), ReSeq2 gives 1.21–1.43 × at fragment GC 0.60–0.85, where real HG002 gives 1.16 falling to 0.85. Long
+  GC-rich expansions (C9orf72, FMR1) come out about 10 % short in the raw sim, but correcting this curve did not fix
+  that, so how much it contributes is not settled. Leaving `gc` unset turns off only tralala's thinning, not ReSeq2's
+  own curve. Not corrected: the benchmark gate brackets it with four GC variants of a 1000 × cell instead.
+- *Split GC-rich codon runs* (measured 2026-11-17, #129), on enclosing reads over the repeat at 13 GC-rich codon
+  loci. A run that a read error splits short (< 0.8 × the shorter of the two most common run lengths) occurs 25.5
+  times per 10 kb of tract in the sim, against 6.3 in real HG002 (NovaSeq, the profile's own sample) and 22.5 in
+  real CHM1/CHM13 (HiSeq X). So the profile is about 4 × noisier than its sample, at the level of the older
+  instrument. Not corrected; treat it as stress. Callers must not let one split read make a second allele.
 
 The ReSeq profile is a statistical model trained by the ReSeq author on public sequencing data
 (ENA PRJEB33197). Its repository has no licence file, so tralala never commits it; CI downloads it
