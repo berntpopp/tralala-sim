@@ -99,6 +99,9 @@ class Phase(unittest.TestCase):
             got = cl.extra("tralala_caller", calls, row)
             self.assertEqual((got["mc_exact"], got["mc_unknown"], got["mc"]), (0, 1, "."))
         self.assertEqual(cl.extra("tralala_caller", {}, row)["mc_unknown"], 0)  # no call at all is not "unknown"
+        nocall = cl.tralala_rows("\n".join([head, "s\tA\tchr6\t11\t70\tCAT,CTG\t2\t.\t.\t.\t.\t.\tdefault\t."]),
+                                 {"A": ("chr6", 10, "CTG")}, lambda c: False, repcn=True)
+        self.assertEqual(cl.extra("tralala_caller", nocall, row)["mc_unknown"], 0)  # a present no-call row neither
         with tempfile.TemporaryDirectory() as t:
             vcf = Path(t) / "c.vcf"
             vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A;MOSAIC_REPCN=57;MOSAIC_FRAC=0.12\n")

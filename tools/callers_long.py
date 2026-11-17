@@ -88,9 +88,10 @@ def mc(fmt, row):
     called, truth = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", "")), mc_alleles(row["truth_mc"], row["truth_motifs"])
     show = lambda als: "/".join("+".join(f"{n}{m}" for m, n in a) or "0" for a in als) if als else "."  # noqa: E731
     raw = fmt.get("MC", ".") or "."
-    unknown = int(bool(fmt) and "." in raw.split(","))  # a call whose MC (or an allele's) is ".": "don't know", not wrong
+    called_any = fmt.get("REPCN", ".") not in (".", "")  # a no-call row also carries REPCN/MC, as "."
+    unknown = int(called_any and "." in raw.split(","))  # a call whose MC (or an allele's) is ".": "don't know"
     return {"mc_exact": int(called is not None and called == truth), "mc_unknown": unknown,
-            "mc": "." if unknown else show(called), "truth_mc": show(truth)}
+            "mc": show(called), "truth_mc": show(truth)}
 
 
 def mosaic(fmt, row, al_units):
