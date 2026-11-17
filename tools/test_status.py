@@ -82,6 +82,62 @@ class Status(unittest.TestCase):
             run([str(s), "expansionhunter:-"])
         self.assertIn("not in", str(e.exception.code))
 
+    def arm(self, s, tag, rows, ci):
+        """Add a tralala_caller arm TAG to set s: rows (truth, al, call, within10) per existing sweep, VCF REPCI ci."""
+        c = s / "runs" / "reseq2" / "c"
+        lines = []
+        for i, (row, x) in enumerate(zip(rows, ci, strict=True)):
+            r = c / f"sweep-{i:04d}"
+            d = r / "bench" / f"L0.reseq2.{tag}.tralala_caller"
+            d.mkdir(parents=True)
+            (d / "calls.vcf").write_text(f"#h\nchr1\t1\t.\tA\t<STR>\t.\tPASS\tTRID=L;END=2\tGT:REPCN:REPCI\t0/1:x:{x}\n")
+            lines.append("\t".join([str(r), "L", *row, "0"]))
+        (c / f"calls.tralala_caller.{tag}.tsv").write_text("\t".join(HEAD) + "\n" + "\n".join(lines) + "\n")
+
+    def test_gate5_drop_counted_excused_and_sealed(self):
+        # 30 expanded rows (truth 5/40 pathogenic). Baseline T: all within 10 % -> ok 30/30. N: 20 rows fall to a normal
+        # band call 5/20 with no CI -> ok 10/30, a counted drop (n >= 20, baseline 1.0 outside the new CI) -> FAIL.
+        good, bad = ["5/40", "5/40", "5/40", "1"], ["5/40", "5/40", "5/20", "0"]
+        for name in ("s", "mos_ho"):
+            s = self.build(name, [good + ["0"]] * 30, ["5-5/40-40"] * 30)
+            self.arm(s, "N", [bad] * 20 + [good] * 10, ["5-5/20-20"] * 30)
+            got = run(["--gate", str(s), "tralala_caller:T", "tralala_caller:N"])
+            self.assertTrue(got.startswith("gate 5 expanded"), got)
+            if name == "s":
+                self.assertIn(": FAIL | new 10/30 vs baseline 30/30; 1 strata compared; worst counted drop +0.667 (beyond_2x n=30", got)
+            else:
+                self.assertTrue(got.rstrip().endswith(": FAIL"), got)  # sealed: verdict only
+        self.assertIn(": PASS | new 30/30 vs baseline 30/30; 1 strata compared; no drop > 0.02",
+                      run(["--gate", str(Path(self.tmp.name) / "s"), "tralala_caller:T", "tralala_caller:T"]))
+
+    def test_gate5_small_stratum_is_excused(self):
+        good, bad = ["5/40", "5/40", "5/40", "1"], ["5/40", "5/40", "5/20", "0"]
+        s = self.build("s", [good + ["0"]] * 10, ["5-5/40-40"] * 10)
+        self.arm(s, "N", [bad] * 10, ["5-5/20-20"] * 10)
+        got = run(["--gate", str(s), "tralala_caller:T", "tralala_caller:N"])
+        self.assertIn(": PASS | new 0/10 vs baseline 10/10; 1 strata compared; worst excused drop +1.000 (beyond_2x n=10", got)
+
+    def test_gate5_small_drop_passes_and_empty_new_run_fails(self):
+        good, bad = ["5/40", "5/40", "5/40", "1"], ["5/40", "5/40", "5/20", "0"]
+        s = self.build("s", [good + ["0"]] * 100, ["5-5/40-40"] * 100)
+        self.arm(s, "N", [bad] + [good] * 99, ["5-5/20-20"] + ["5-5/40-40"] * 99)  # drop 0.01 <= 0.02
+        self.assertIn(": PASS | new 99/100 vs baseline 100/100; 1 strata compared; no drop > 0.02",
+                      run(["--gate", str(s), "tralala_caller:T", "tralala_caller:N"]))
+        c = s / "runs" / "reseq2" / "c"
+        (c / "calls.tralala_caller.E.tsv").write_text("\t".join(HEAD) + "\n")  # a crashed run: header only
+        self.assertIn(": FAIL | no expanded stratum matches the baseline",
+                      run(["--gate", str(s), "tralala_caller:T", "tralala_caller:E"]))
+
+    def test_ci_contains_rescues_a_call_outside_10_pct(self):
+        # truth 5/40, call 5/48 (20 % off, within10 "0") but REPCI 35-50 holds truth al 40 and the band is right: ok.
+        s = self.build("s", [["5/40", "5/40", "5/48", "0", "0"]], ("5-5/35-50",))
+        self.assertIn("w10 0/1 ci 1/1 ok 1/1", run([str(s), "tralala_caller:T"]))
+
+    def test_band_wrong_but_within10_is_not_ok(self):
+        # truth 5/31 (pathogenic, min 31), call 5/30 (normal): within 10 % and CI holds truth, but the band is wrong.
+        s = self.build("s", [["5/31", "5/31", "5/30", "1", "1"]], ("5-5/29-32",))
+        self.assertIn("ok 0/1", run([str(s), "tralala_caller:T"]))
+
     def test_sealed_prints_pooled_only(self):
         s = self.build("mos_ho", [["5/40", "6/42", "6/44", "1", "0"], ["5/20", "5/20", "5/35", "0", "0"]])
         got = run([str(s), "tralala_caller:T"])
