@@ -479,10 +479,10 @@ fn mc_counts_interruptions_under_the_nearest_motif() {
         snps: &[],
     };
     let motifs = vec!["TTG".to_string(), "CTG".to_string()];
-    assert_eq!(super::mc::motif_counts(&l, &motifs, &h).expect("mc"), "1_3");
+    assert_eq!(motif_counts(&l, &motifs, &h).expect("mc"), "1_3");
     let plain = hap(1, 1.0, &["CAG", "CAG"]); // fixed "GG": not a whole number of motifs, uncounted
     assert_eq!(
-        super::mc::motif_counts(&l, &motifs, &plain).expect("mc"),
+        motif_counts(&l, &motifs, &plain).expect("mc"),
         "0_2"
     );
 }
