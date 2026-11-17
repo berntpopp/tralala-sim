@@ -29,7 +29,9 @@ primary motif over the whole interval (compared with truth `al_units` by bench.c
   cap on deep PCR products); TSV column al_bp = allele bp, comma-separated; `gq` kept.
 - tralala_pack: the same caller on the packs the run was simulated from (-p, --packs DIR/<id>/pack.json, -b the
   truth build): its REPCN follows each pack's count_convention, so it is scored against truth REPCN (bench
-  REPCN_CALLERS); `mc_exact` compares MC per allele as {motif: units > 0} (the two motif orders differ).
+  REPCN_CALLERS).
+- Both tralala arms add `mc_exact` (MC per allele as {motif: units > 0} vs truth MC; the two motif orders differ)
+  and the call's and truth's MC strings (`mc`, `truth_mc`).
 - Both tralala arms add mosaic_repcn (the call's INFO MOSAIC_REPCN), truth_mosaic (truth.vcf INFO MOSAIC_REPCN; the
   caller arm shifted into allele units) and mosaic_hit: hit (within 1 unit), miss, fp (flag, no truth mosaic) or NA.
 - STRdust 1.3.1 (the genotyper behind pathSTR): catalogs/trgt.bed as is, --unphased ward (no HP tags),
@@ -45,8 +47,9 @@ from pathlib import Path
 
 CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
 MOSAIC_COLS = ["mosaic_repcn", "truth_mosaic", "mosaic_hit"]
-EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter", *MOSAIC_COLS],
-              "tralala_pack": ["gq", "mc_exact", "filter", *MOSAIC_COLS]}
+MC_COLS = ["mc_exact", "mc", "truth_mc"]
+EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter", *MC_COLS, *MOSAIC_COLS],
+              "tralala_pack": ["gq", "filter", *MC_COLS, *MOSAIC_COLS]}
 
 
 def add_args(k):
@@ -71,14 +74,19 @@ def extra(caller, called, row):
     fmt = called.get(row["locus"], (None, None, {}, {}))[3]
     if caller == "vamos":
         return {"comp_acc": fmt.get("COMP_ACC", "NA")}
-    if caller == "tralala_caller":
-        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"), **mosaic(fmt, row, al_units=True)}
-    if caller == "tralala_pack":
-        called_mc = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", ""))
-        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"),
-                "mc_exact": int(called_mc is not None and called_mc == mc_alleles(row["truth_mc"], row["truth_motifs"])),
-                **mosaic(fmt, row, al_units=False)}
+    if caller in ("tralala_caller", "tralala_pack"):
+        return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"), **mc(fmt, row),
+                **mosaic(fmt, row, al_units=caller == "tralala_caller")}
     return {}
+
+
+def mc(fmt, row):
+    """Per-motif unit counts (MC) vs truth: mc_exact = 1 when each allele's {motif: units > 0} equals the truth's (both
+    arms; the caller arm reads the TRGT catalogue's motifs, the same MOTIFS as truth.vcf), plus both in one form
+    ('29CTG/6CAT+52CTG': alleles sorted, motif-named, zero counts dropped) so they compare by eye."""
+    called, truth = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", "")), mc_alleles(row["truth_mc"], row["truth_motifs"])
+    show = lambda als: "/".join("+".join(f"{n}{m}" for m, n in a) or "0" for a in als) if als else "."  # noqa: E731
+    return {"mc_exact": int(called is not None and called == truth), "mc": show(called), "truth_mc": show(truth)}
 
 
 def mosaic(fmt, row, al_units):

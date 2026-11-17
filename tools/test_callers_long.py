@@ -88,9 +88,12 @@ class Phase(unittest.TestCase):
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
         no_mos = {"mosaic_repcn": ".", "truth_mosaic": ".", "mosaic_hit": "NA"}
-        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "mc_exact": 1, "filter": "NA", **no_mos})
+        mc = {"mc_exact": 1, "mc": "6CAT+52CTG/29CTG", "truth_mc": "6CAT+52CTG/29CTG"}
+        self.assertEqual(cl.extra("tralala_pack", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
         self.assertEqual(cl.extra("tralala_pack", {}, row)["mc_exact"], 0)  # no call
-        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA", **no_mos})
+        self.assertEqual(cl.extra("tralala_caller", calls, row), {"gq": "42", "filter": "NA", **mc, **no_mos})
+        wrong = {**row, "truth_mc": "29_0,41_17"}  # right length split wrongly between motifs (SCA37-like)
+        self.assertEqual(cl.extra("tralala_caller", calls, wrong)["mc_exact"], 0)
         with tempfile.TemporaryDirectory() as t:
             vcf = Path(t) / "c.vcf"
             vcf.write_text("#h\nchr6\t11\tA\tN\t<STR>\t.\tLowSupport\tTRID=A;MOSAIC_REPCN=57;MOSAIC_FRAC=0.12\n")
