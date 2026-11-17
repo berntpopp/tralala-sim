@@ -403,7 +403,12 @@ fn reseq2_reads_trace_to_their_haplotype() {
     let stats = need_env("TRALALA_RESEQ2_PROFILE");
     let ipf = need_env("TRALALA_RESEQ2_IPF");
     let dir = adapters_dir("reseq2");
-    adapter_with(&dir, "reseq2", &format!("stats = {stats:?}, ipf = {ipf:?}"));
+    // read_len: required with read_len_param (adapters/reseq2.toml); NovaSeq 2x151 profile.
+    adapter_with(
+        &dir,
+        "reseq2",
+        &format!("stats = {stats:?}, ipf = {ipf:?}, read_len = \"151\""),
+    );
     let a = run("rs-a", &dir, "reseq2", 1);
     let t = check_traceable(&a, "reseq2");
     assert!(

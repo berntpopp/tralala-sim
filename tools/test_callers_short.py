@@ -119,6 +119,18 @@ class Diverse(unittest.TestCase):
         self.assertEqual(diverse.toml_value([{"copy": 2, "lengths": {"b": 9}, "class": "x-y"}]),
                          '[{ copy = 2, lengths = { b = 9 }, class = "x-y" }]')
 
+    def test_flank_snps(self):
+        import diverse
+        import tomllib
+        kw = dict(seed=1, out="o", build="hg38", fasta="f.fa", sex="XX", pack="p.json", coverage=30.0,
+                  library='adapters = ["reseq2"]', points="  [],\n")
+        v3 = diverse.RUN.format(emit=diverse.emit_block(0), **kw)
+        self.assertNotIn("[emit]", v3)
+        self.assertIn('adapters = ["reseq2"]\n\n[sweep]', v3)  # 0 keeps the v3 config text
+        cfg = tomllib.loads(diverse.RUN.format(emit=diverse.emit_block(diverse.SNPS_PER_KB), **kw))
+        self.assertEqual(cfg["emit"]["snps"], {"random_per_kb": 1.5, "region": "flanks"})
+        self.assertEqual(cfg["library"][0]["coverage"], 30.0)  # [emit] does not swallow the library table
+
 
 if __name__ == "__main__":
     unittest.main()
