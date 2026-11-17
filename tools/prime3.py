@@ -89,7 +89,7 @@ def write(a):
             cfg, out = work / "configs" / arm / f"{name}.toml", work / "runs" / arm / name
             cfg.parent.mkdir(parents=True, exist_ok=True)
             cfg.write_text(diverse.RUN.format(seed=a.seed, out=out, build="hg38", fasta=Path(a.fasta).resolve(),
-                                              sex="XX", pack=path, coverage=30.0, library=LIB.format(arm=arm),
+                                              sex="XX", pack=path, coverage=30.0, library=LIB.format(arm=arm), emit="",
                                               points="".join(f"  {diverse.toml_value(h)},\n" for _, h in st)))
             jobs.append(f"{cfg}\t{ad}")
             for i, (label, haps) in enumerate(st):
