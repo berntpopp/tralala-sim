@@ -47,7 +47,7 @@ from pathlib import Path
 
 CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
 MOSAIC_COLS = ["mosaic_repcn", "truth_mosaic", "mosaic_hit"]
-MC_COLS = ["mc_exact", "mc", "truth_mc"]
+MC_COLS = ["mc_exact", "mc_unknown", "mc", "truth_mc"]
 EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter", *MC_COLS, *MOSAIC_COLS],
               "tralala_pack": ["gq", "filter", *MC_COLS, *MOSAIC_COLS]}
 
@@ -82,11 +82,16 @@ def extra(caller, called, row):
 
 def mc(fmt, row):
     """Per-motif unit counts (MC) vs truth: mc_exact = 1 when each allele's {motif: units > 0} equals the truth's (both
-    arms; the caller arm reads the TRGT catalogue's motifs, the same MOTIFS as truth.vcf), plus both in one form
+    arms; the caller arm reads the TRGT catalogue's motifs, the same MOTIFS as truth.vcf), mc_unknown = 1 when the
+    call says it cannot split (MC ".", or an allele "."; never counted as exact or as an error), plus both in one form
     ('29CTG/6CAT+52CTG': alleles sorted, motif-named, zero counts dropped) so they compare by eye."""
     called, truth = mc_alleles(fmt.get("MC", "."), fmt.get("MOTIFS", "")), mc_alleles(row["truth_mc"], row["truth_motifs"])
     show = lambda als: "/".join("+".join(f"{n}{m}" for m, n in a) or "0" for a in als) if als else "."  # noqa: E731
-    return {"mc_exact": int(called is not None and called == truth), "mc": show(called), "truth_mc": show(truth)}
+    raw = fmt.get("MC", ".") or "."
+    called_any = fmt.get("REPCN", ".") not in (".", "")  # a no-call row also carries REPCN/MC, as "."
+    unknown = int(called_any and "." in raw.split(","))  # a call whose MC (or an allele's) is ".": "don't know"
+    return {"mc_exact": int(called is not None and called == truth), "mc_unknown": unknown,
+            "mc": show(called), "truth_mc": show(truth)}
 
 
 def mosaic(fmt, row, al_units):
@@ -109,7 +114,7 @@ def mosaic(fmt, row, al_units):
 
 def mc_alleles(mc, motifs):
     """MC ('29_0,52_6', motifs 'CTG,CAT') -> sorted alleles as sorted (motif, units > 0) tuples; None if absent."""
-    if mc in ("", ".") or not motifs:
+    if mc in ("", ".") or not motifs or "." in mc.split(","):  # "." (or a "." allele): the caller cannot split
         return None
     ms = motifs.split(",")
     return sorted(tuple(sorted((m, int(n)) for m, n in zip(ms, al.split("_"), strict=True) if int(n)))
