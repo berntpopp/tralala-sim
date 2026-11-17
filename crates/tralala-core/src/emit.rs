@@ -22,6 +22,7 @@ use crate::allele::revcomp;
 use crate::pack::{Orientation, Pack, Segment, Strand};
 use crate::sample::Haplotype;
 use crate::snp::{Snp, Target};
+use mc::motif_counts;
 
 /// One locus as the run resolved it.
 #[derive(Debug, Clone, Copy)]
@@ -72,11 +73,16 @@ fn chain_symbols(seg: &Segment) -> Vec<&str> {
 }
 
 /// Symbol → motif in reference orientation for this build.
-fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
+pub(super) fn oriented(pack: &Pack, build: &str, symbol: &str) -> crate::Result<String> {
     let seq = pack
         .units
         .get(symbol)
         .ok_or_else(|| bad(pack, format!("unit {symbol:?} is not in units")))?;
+    orient_seq(pack, build, seq)
+}
+
+/// A sequence in pack `unit_orientation`, turned into reference orientation.
+pub(super) fn orient_seq(pack: &Pack, build: &str, seq: &str) -> crate::Result<String> {
     let reverse = pack.builds.get(build).is_some_and(|b| b.reverse);
     let gene_minus =
         pack.unit_orientation == Orientation::Gene && pack.identity.strand == Strand::Minus;
@@ -145,26 +151,6 @@ fn repcn(pack: &Pack, h: &Haplotype) -> usize {
         .filter(|s| counted.map_or(s.repeat, |c| c.contains(&s.id)))
         .map(|s| s.units.len())
         .sum()
-}
-
-/// Units of repeat segments per motif, `_`-joined in `motifs` order.
-fn motif_counts(l: &LocusTruth<'_>, motifs: &[String], h: &Haplotype) -> crate::Result<String> {
-    let mut n = vec![0_usize; motifs.len()];
-    for u in h
-        .segments
-        .iter()
-        .filter(|s| s.repeat)
-        .flat_map(|s| &s.units)
-    {
-        let m = oriented(l.pack, l.build, &u.symbol)?;
-        if let Some(i) = motifs.iter().position(|x| *x == m) {
-            n[i] += 1;
-        }
-    }
-    Ok(n.iter()
-        .map(ToString::to_string)
-        .collect::<Vec<_>>()
-        .join("_"))
 }
 
 /// Loci sorted by (contig, start), the order of every emitted file.
@@ -682,6 +668,7 @@ pub fn catalogs(loci: &[LocusTruth<'_>]) -> crate::Result<BTreeMap<&'static str,
 
 mod deletion;
 mod literal;
+mod mc;
 mod snv;
 use literal::class_edits_literal;
 
