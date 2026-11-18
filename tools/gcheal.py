@@ -60,10 +60,8 @@ def records(path):
             yield h[1:].split()[0], s, q
 
 
-def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
-    sweep, out = Path(sweep), Path(out)
-    if out.resolve() == (sweep / "reads").resolve():
-        raise SystemExit("gcheal: OUT_DIR is the sweep's own reads/; write the healed copy elsewhere")
+def haplotypes(sweep, locus):
+    """{hap: sequence} and {hap: (tract start, end)} for the locus haplotypes of a sweep (hard error when none)."""
     hs, cur = {}, None
     for line in open(sweep / "haplotypes.fa"):
         if line.startswith(">"):
@@ -79,10 +77,11 @@ def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
             tr[h["haplotype"]] = (u[0]["hap"][0], u[-1]["hap"][1])
     if not tr:
         raise SystemExit(f"gcheal: no {locus} haplotype in {sweep}/truth.json")
-    if need_gc_run and not any(gc_run(hs[h][max(0, a - RUN_BP + 1):b + RUN_BP - 1]) for h, (a, b) in tr.items()):
-        for mate in ("R1", "R2"):  # a stale healed copy must not outlive a skip
-            (out / f"L0.reseq2.{mate}.fastq").unlink(missing_ok=True)
-        return {"cross": 0, "cross_share": 0.0, "flank": 0, "flank_share": 0.0, "p": 0.0, "healed": 0, "skipped": True}
+    return hs, tr
+
+
+def fragments(sweep, hs, tr):
+    """{read_id: (hap, start, end, strand)} of body and PCR stutter molecules; adds stutter haplotypes to hs and tr."""
     frag = {}
     for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t"):
         mol = m.get("molecule", ".")
@@ -104,6 +103,19 @@ def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
                 a, b = tr[m["hap"]]
                 tr[h] = (a, b + len(hs[h]) - len(hs[m["hap"]]))  # stutter adds or drops whole units inside the tract
         frag[m["read_id"]] = (h, int(m["hap_start"]), int(m["hap_end"]), m["strand"])
+    return frag
+
+
+def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
+    sweep, out = Path(sweep), Path(out)
+    if out.resolve() == (sweep / "reads").resolve():
+        raise SystemExit("gcheal: OUT_DIR is the sweep's own reads/; write the healed copy elsewhere")
+    hs, tr = haplotypes(sweep, locus)
+    if need_gc_run and not any(gc_run(hs[h][max(0, a - RUN_BP + 1):b + RUN_BP - 1]) for h, (a, b) in tr.items()):
+        for mate in ("R1", "R2"):  # a stale healed copy must not outlive a skip
+            (out / f"L0.reseq2.{mate}.fastq").unlink(missing_ok=True)
+        return {"cross": 0, "cross_share": 0.0, "flank": 0, "flank_share": 0.0, "p": 0.0, "healed": 0, "skipped": True}
+    frag = fragments(sweep, hs, tr)
     reads = {mate: list(records(sweep / "reads" / f"L0.reseq2.{mate}.fastq")) for mate in ("R1", "R2")}
     if len(reads["R1"]) != len(reads["R2"]) or any(len(x[1]) != len(x[2]) for rs in reads.values() for x in rs):
         raise SystemExit(f"gcheal: R1/R2 FASTQs of {sweep} differ in record count or a sequence/quality length")
