@@ -114,6 +114,28 @@ class GcHeal(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 gcheal.heal(Path(t) / "sw", "L", Path(t) / "sw" / "reads")
 
+    def test_reads_option_chains_a_prior_step(self):
+        with tempfile.TemporaryDirectory() as t:
+            d, src = Path(t) / "sw", Path(t) / "prior"
+            sweep(d)
+            src.mkdir()
+            for mate in ("R1", "R2"):  # an earlier step dropped the healthy pair r2
+                ls = (d / "reads" / f"L0.reseq2.{mate}.fastq").read_text().splitlines()
+                keep = [ls[i:i + 4] for i in range(0, len(ls), 4) if ls[i] != "@r2"]
+                (src / f"L0.reseq2.{mate}.fastq").write_text("".join("\n".join(r) + "\n" for r in keep))
+            r = gcheal.heal(d, "L", Path(t) / "o", sub=0.0, reads=src)
+            self.assertEqual(r["healed"], 2)
+            out = (Path(t) / "o" / "L0.reseq2.R1.fastq").read_text()
+            self.assertNotIn("@r2\n", out)
+            self.assertIn("@r3\n", out)
+            with self.assertRaises(SystemExit):  # never overwrite the source being read
+                gcheal.heal(d, "L", src, reads=src)
+            again = gcheal.heal(d, "L", Path(t) / "o2", sub=0.0, reads=Path(t) / "o")  # one step's output feeds the next
+            self.assertEqual(again["healed"], 0)  # already healed: nothing damaged is left
+            self.assertEqual((Path(t) / "o2" / "L0.reseq2.R1.fastq").read_text(), out)
+            with self.assertRaises(SystemExit):  # a skipped step wrote no FASTQs: a clear error, not a traceback
+                gcheal.heal(d, "L", Path(t) / "o3", reads=Path(t) / "empty")
+
     def test_edit_distance_and_unknown_locus(self):
         self.assertEqual([gcheal.lev("ACGT", x) for x in ("ACGT", "AGGT", "ACT", "AACGT")], [0, 1, 1, 1])
         with tempfile.TemporaryDirectory() as t:
