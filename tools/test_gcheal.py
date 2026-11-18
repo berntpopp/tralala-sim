@@ -76,6 +76,31 @@ class GcHeal(unittest.TestCase):
             self.assertTrue(buf.getvalue().startswith("skipped:"))  # the cluster driver keys on this line
             self.assertFalse(gcheal.heal(Path(t) / "at", "L", Path(t) / "o3")["skipped"])  # gate off: heals as before
 
+    def test_stutter_molecule_is_read_on_its_stutter_haplotype(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "sw"
+            hap = sweep(d)
+            st = hap[:400] + "GCG" * 41 + hap[520:]  # +1 unit stutter haplotype, as the run writes it under work/
+            w = d / "work" / "reseq2" / "L.c1.1.stutter_plus"
+            w.mkdir(parents=True)
+            (w / "L.c1.1.stutter_plus.fa").write_text(f">L.c1.1.stutter_plus\n{st}\n")
+            man = (d / "reads" / "L0.reseq2.manifest.tsv").read_text().splitlines()
+            man = [man[0] + "\torig_name\tmolecule"] + [x + "\t.\t." for x in man[1:]]
+            bad = "".join("A" if i % 7 == 0 else c for i, c in enumerate(st[385:536]))
+            man.append("rs\tL.c1.1\t385\t700\t+\tx:1:L.c1.1.stutter_plus:2:0\tstutter:+1:body:1")
+            (d / "reads" / "L0.reseq2.manifest.tsv").write_text("\n".join(man) + "\n")
+            comp = str.maketrans("ACGTN", "TGCAN")
+            for mate, seq in (("R1", bad), ("R2", st[700 - 151:700].translate(comp)[::-1])):
+                with open(d / "reads" / f"L0.reseq2.{mate}.fastq", "a") as fh:
+                    fh.write(f"@rs\n{seq}\n+\n{'I' * 151}\n")
+            r = gcheal.heal(d, "L", Path(t) / "o", sub=0.0)
+            self.assertEqual(r["healed"], 3)  # the two body reads and the stutter read
+            out = (Path(t) / "o" / "L0.reseq2.R1.fastq").read_text().splitlines()
+            self.assertEqual(out[-3], st[385:536])  # redrawn from the stutter haplotype, not the base one
+            (w / "L.c1.1.stutter_plus.fa").unlink()
+            with self.assertRaises(SystemExit):
+                gcheal.heal(d, "L", Path(t) / "o2")
+
     def test_refuses_own_reads_dir(self):
         with tempfile.TemporaryDirectory() as t:
             sweep(Path(t) / "sw")

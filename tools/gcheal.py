@@ -10,6 +10,8 @@ read is redrawn, with probability p = max(0, 1 - flank_share / cross_share) for 
 substitutions at --sub; the name and quality string are kept, so only the damage changes. Each read draws from its own
 RNG seeded by SHA-256 of its name and mate (names carry the run id), never from processing order, so the output is
 deterministic. 'Crossing' uses the locus tract from truth.json, as the prototype did, not a separate GC-run scan.
+PCR stutter molecules (manifest molecule 'stutter:...') are read against their stutter haplotype, which the run keeps as
+work/reseq2/<hap>/<hap>.fa; their share grows with allele length (about 65 % of a 500-unit allele's fragments).
 With --gc-run the sweep is healed only when a GC run (a window of >= 30 bp with G+C >= 0.8, as the proposal defines it)
 overlaps a locus haplotype tract; otherwise nothing is written and the sweep's own reads stay the record.
 Hard errors: no locus haplotype, no crossing or no flank reads, mismatched FASTQs, or OUT_DIR = the sweep's reads/.
@@ -81,9 +83,22 @@ def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
         for mate in ("R1", "R2"):  # a stale healed copy must not outlive a skip
             (out / f"L0.reseq2.{mate}.fastq").unlink(missing_ok=True)
         return {"cross": 0, "cross_share": 0.0, "flank": 0, "flank_share": 0.0, "p": 0.0, "healed": 0, "skipped": True}
-    frag = {m["read_id"]: (m["hap"], int(m["hap_start"]), int(m["hap_end"]), m["strand"])
-            for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t")
-            if m["hap"] in tr and m["hap_start"] != "." and m.get("molecule", ".") == "."}  # skip adapter-only and chimeras
+    frag = {}
+    for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t"):
+        mol = m.get("molecule", ".")
+        if m["hap"] not in tr or m["hap_start"] == "." or not (mol == "." or mol.startswith("stutter:")):
+            continue  # skip adapter-only and chimeras
+        h = m["hap"]
+        if mol != ".":  # a PCR stutter molecule: its coordinates are on the stutter haplotype the run wrote under work/
+            h = m["orig_name"].split(":")[2]
+            if h not in hs:
+                fa = sweep / "work" / "reseq2" / h / f"{h}.fa"
+                if not fa.is_file():
+                    raise SystemExit(f"gcheal: stutter molecule {m['read_id']} needs {fa}, which is missing")
+                hs[h] = "".join(ln.strip() for ln in open(fa) if not ln.startswith(">"))
+                a, b = tr[m["hap"]]
+                tr[h] = (a, b + len(hs[h]) - len(hs[m["hap"]]))  # stutter adds or drops whole units inside the tract
+        frag[m["read_id"]] = (h, int(m["hap_start"]), int(m["hap_end"]), m["strand"])
     reads = {mate: list(records(sweep / "reads" / f"L0.reseq2.{mate}.fastq")) for mate in ("R1", "R2")}
     if len(reads["R1"]) != len(reads["R2"]) or any(len(x[1]) != len(x[2]) for rs in reads.values() for x in rs):
         raise SystemExit(f"gcheal: R1/R2 FASTQs of {sweep} differ in record count or a sequence/quality length")
