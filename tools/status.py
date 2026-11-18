@@ -29,7 +29,7 @@ from score import N_MIN, SEED, boot  # noqa: E402
 EXPANDED = {"exp_in_read", "beyond_2x", "beyond_5x", "very_long", "hom_expanded"}
 GATE5 = ("5 expanded alleles (within 10 % or CI contains truth, and band correct): no stratum (n >= 20, baseline "
          "outside new 95 % CI) drops > 0.02 vs baseline")
-BANDS = {}  # pack bands per config dir
+BANDS, BENIGN = {}, {}  # pack bands and benign allele-class ids per config dir
 
 
 def bands(set_dir, cfg):
@@ -37,6 +37,7 @@ def bands(set_dir, cfg):
         t = (Path(set_dir) / "configs" / cfg.parent.name / f"{cfg.name}.toml").read_text()
         p = json.loads(Path(re.search(r'(?m)^pack\s*=\s*"([^"]+)"', t).group(1)).read_text())
         BANDS[cfg] = (p.get("ranges") or {}).get("bands") or []
+        BENIGN[cfg] = {c["id"] for c in p.get("allele_classes") or [] if c.get("label") == "benign"}
     return BANDS[cfg]
 
 
@@ -99,15 +100,20 @@ def report(set_dir, spec):
             except ValueError:
                 ca = None  # no call, or a call with a different allele count than truth (bench.tolerant: not ok)
             tb, cb = band(bs, max(tr)), band(bs, max(ca)) if ca else "no_call"
+            if r["run"] not in strata:
+                sys.exit(f"status: {r['run']} not in {S}/strata.tsv")
+            st = strata[r["run"]]
+            # a benign allele class (e.g. an interrupted repeat) is judged by its label, not its count (user decision
+            # 2026-11-18): right unless the call is in the pathogenic band
+            benign = st.startswith("class:") and st[6:] in BENIGN[Path(f).parent]
+            if benign:
+                tb = "benign"
             per[tb][0] += 1
-            per[tb][1] += tb == cb
+            per[tb][1] += cb != "pathogenic" if benign else tb == cb
             crit["missed"] += tb == "pathogenic" and cb != "pathogenic"
             crit["false"] += tb != "pathogenic" and cb == "pathogenic"
             crit["truth_path"] += tb == "pathogenic"
             crit["truth_not"] += tb != "pathogenic"
-            if r["run"] not in strata:
-                sys.exit(f"status: {r['run']} not in {S}/strata.tsv")
-            st = strata[r["run"]]
             if st in EXPANDED:
                 e = exp["ALL" if shut else st]
                 w10 = r.get("within10pct") == "1"
