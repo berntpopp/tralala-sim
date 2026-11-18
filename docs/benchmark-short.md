@@ -356,15 +356,37 @@ FASTQs.
 
 Baselines at caller R99 (tralala `71bc726`):
 
-| Set | gate 1, tralala (EH) intermediate / normal | gate 5 ok, tralala | gate 5 ok, EH | tralala PASS right / wrong |
+| Set | gate 1, tralala (EH) intermediate / normal | gate 5 ok, tralala | gate 5 ok, EH | tralala PASS right / wrong, all arms |
 |---|---|---|---|---|
 | tune | 0.845 (0.817) / 0.862 (0.874) | 326/388 = 0.84 | 206/424 = 0.49 | 375 / 2 |
 | heldout (sealed, pooled) | PASS | 330/388 = 0.85 | 205/424 = 0.48 | 374 / 3 |
 
 Gate 1 is the exact share on comparable normal and intermediate genotypes (>= EH - 0.02 or >= 0.80). PASS is FILTER
-PASS at GQ >= 15; a PASS call is right when its allele units are exact. On v5 tune R99 has 2 wrong PASS calls, both ±1
-just above the GQ floor (GQ 15 and 18); v4 tune had 7, but on other seeds, so this is not an A/B. The matched A/B is the
-gcab cell (`docs/proposals/gc-run-damage.md`): GC-rich wrong PASS 2 -> 0, no right PASS lost.
+PASS at GQ >= 15 (10 for long reads); a PASS call is right when its allele units are exact. The PASS column counts
+tralala_caller over both arms of the set. On v5 tune R99 has 0 wrong PASS calls on the reseq2 arm (215 right); its 2
+wrong calls are ±1 on the native long-read arm (FXS, GLS). v4 tune had 7 wrong on short reads, but on other seeds, so
+this is not an A/B. The matched A/B is the gcab cell (`docs/proposals/gc-run-damage.md`): GC-rich wrong PASS 2 -> 0, no
+right PASS lost.
+
+### v5.1: stutter molecules healed too (2026-11-18)
+
+v5.0 missed ReSeq2's PCR stutter molecules (manifest `molecule = stutter:...`), whose share grows with allele length:
+about 65 % of the fragments of a 500-unit TBX1 allele. `gcheal` reads them on their stutter haplotype since #139. v5.1
+is the reseq2 arm of v5.0, with the same genotypes and raw reads, healed again with that version (`HEAL.txt` records
+its sha). v5.0 stays frozen; v5.1 is the reference for caller rungs from R103 on.
+
+- **R99, v5.0 -> v5.1 (A/B, tralala_caller, reseq2 arm):** PASS calls are unchanged (tune 215 right, 0 wrong). Exact
+  calls over all 618 tune rows go 244 -> 245. Gate 5 ok goes 326 -> 324 (tune) and 330 -> 331 (heldout, pooled).
+  GC-rich long alleles grow modestly, e.g. the called size of a 500-unit TBX1 allele goes 222 -> 257. The stutter
+  damage was real but minor.
+- **Most of the GC-rich long-allele undersizing came from the caller.** Its pool of in-repeat (IRR) read pairs dropped
+  clean reads that mix several alanine (GCN) codons. This was found by comparing truth IRR pairs with the caller's
+  counts, and fixed in R103 (tralala `e21190b`).
+
+| v5.1 | gate 1 verdict, R99 and R103 | gate 5 ok, R99 -> R103 | PASS right / wrong, R103 (reseq2 arm) |
+|---|---|---|---|
+| tune | PASS | 324 -> 333 / 388 | 215 / 0 |
+| heldout (sealed) | PASS | 331 -> 338 / 388 | 217 / 2 |
 
 ## Targeted acceptance cells (2026-11-17/18)
 
