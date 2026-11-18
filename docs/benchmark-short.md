@@ -323,7 +323,9 @@ normal loci should approach ExpansionHunter's. Not verified.
 `tools/status.py SET CALLER:TAG ...` reports, on the reseq2 arm, clinical-band accuracy of the long allele (the
 pack's `ranges.bands`), missed and false pathogenic counts, and on the expanded strata (`exp_in_read`, `beyond_2x`,
 `beyond_5x`, `very_long`, `hom_expanded`) within 10 % and CI-contains-truth. tralala intervals come from the
-sweep VCF `REPCI`. Sealed sets print one pooled line.
+sweep VCF `REPCI`. Sealed sets print one pooled line. A benign allele class (pack `allele_classes` label `benign`, e.g. FRDA's
+interrupted GAAGGA allele) is judged by its label, not its count (user decision 2026-11-18): the row is right unless the
+call lands in the pathogenic band, which also counts as a false pathogenic.
 
 Gate 5 (user decision 2026-11-17): an expanded call is ok when it is within 10 % of truth or its CI contains truth,
 and its clinical band is right. `status.py --gate SET BASE NEW` prints FAIL (exit code 0, like `score.py gates`) when an expanded stratum with n >= 20 drops
