@@ -53,6 +53,7 @@ class Status(unittest.TestCase):
         (s / "runs" / "reseq2" / "c" / "sweep-0001" / "catalogs" / "skipped.tsv").write_text("L\tpatched_build\n")
         got = run([str(s), "tralala_caller:T"])
         self.assertIn("pathogenic:1/1 | missed_path 0/1 false_path 0/0 (rows not in the run catalogue: 1, loci L)", got)
+        self.assertNotIn("not in the run catalogue", run([str(s), "tralala_pack:T"]))  # pack mode is still scored
 
     def test_benign_class_is_judged_by_label(self):
         # An interrupted benign class: truth 5/40 counts into the pathogenic band, but its label is benign. Row 1 calls
