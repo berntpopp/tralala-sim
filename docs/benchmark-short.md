@@ -389,6 +389,33 @@ its sha). v5.0 stays frozen; v5.1 is the reference for caller rungs from R103 on
 | tune | PASS | 324 -> 333 / 388 | 215 / 0 |
 | heldout (sealed) | PASS | 331 -> 338 / 388 | 217 / 2 |
 
+### v5.2: GC-rich fragment ends thinned (2026-11-18)
+
+ReSeq2 also places about 27 % too many fragment ends inside repeat tracts with G+C >= 0.85 (#142). The measure is
+read-start density per bp in the tract over its flanks: 1.19 in the sim, against 0.91 (HG002) and 0.94 (CHM1/CHM13) in
+real 30x data. `tools/gcthin.py` drops each fragment (stutter molecules included) with an end in a locus tract whose
+G+C, on the base haplotype, is >= 0.85, with p = 0.23 decided per read name. AT-rich and mid-GC tracts sit within the
+real spread and are left alone; real AT-rich tracts genuinely over-start (1.3-1.5), which is a caller matter.
+
+v5.2 is v5.1 (tune and the sealed held-out set) with gcthin run on every reseq2 sweep (user decision: two real samples
+are enough calibration for a default). It is a new set, so v5.0 and v5.1 stay frozen; v5.2 is the reference for caller
+rungs from R108 on.
+
+- **What is thinned:** 269 of 618 sweeps per set have such a tract; about 2.5k fragments are dropped per set. gcthin
+  reads the GC-healed FASTQs, and the cell's aligner reruns on the thinned ones. `HEAL.txt` records both tools' shas.
+- **Check:** after thinning, the GC >= 0.85 ratio is 0.96, within the pooled-bin noise (about ±10 %) of the real
+  0.91-0.94.
+- **Effect (R103, v5.1 -> v5.2 tune):** GC-rich expansions get fewer in-repeat pairs and are sized lower (e.g. the
+  called size of a 500-unit TBX1 allele goes 329 -> 248). Gate 5 ok drops 333 -> 315 of 388; PASS right 215 -> 214,
+  wrong 0. This is the realistic difficulty, not a caller regression.
+
+Baselines on v5.2 (reseq2 arm):
+
+| v5.2 | gate 1 verdict, R103 | gate 5 ok, R103 | gate 5 ok, EH (same run) | PASS right / wrong, R103 |
+|---|---|---|---|---|
+| tune | PASS | 315 / 388 | 205 / 424 | 214 / 0 |
+| heldout (sealed, pooled) | PASS | 317 / 388 | 201 / 424 | 216 / 2 |
+
 ## Targeted acceptance cells (2026-11-17/18)
 
 Small cells that each test one failure mode. The generators are cluster scripts (bih-hpc `bin2/`); each takes the v4 tune
