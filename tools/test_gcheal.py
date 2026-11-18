@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import random
 import tempfile
@@ -60,6 +62,7 @@ class GcHeal(unittest.TestCase):
         self.assertEqual([gcheal.gc_run(x) for x in ("GC" * 15, "GC" * 14, "GCGCA" * 6, "GCAAA" * 6 + "GC" * 15)],
                          [True, False, True, True])
         self.assertFalse(gcheal.gc_run("GGCAA" * 6))  # G+C 0.6 < 0.8
+        self.assertFalse(gcheal.gc_run("GC" * 11 + "GA" + "AAAAAA"))  # 23 of 30: just under 0.8
         with tempfile.TemporaryDirectory() as t:
             sweep(Path(t) / "gc")
             self.assertFalse(gcheal.heal(Path(t) / "gc", "L", Path(t) / "o1", need_gc_run=True)["skipped"])
@@ -67,6 +70,10 @@ class GcHeal(unittest.TestCase):
             r = gcheal.heal(Path(t) / "at", "L", Path(t) / "o2", need_gc_run=True)
             self.assertEqual((r["skipped"], r["healed"]), (True, 0))
             self.assertFalse((Path(t) / "o2").exists())  # nothing written: the sweep's own reads stay the record
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                gcheal.main([str(Path(t) / "at"), "L", str(Path(t) / "o2"), "--gc-run"])
+            self.assertTrue(buf.getvalue().startswith("skipped:"))  # the cluster driver keys on this line
             self.assertFalse(gcheal.heal(Path(t) / "at", "L", Path(t) / "o3")["skipped"])  # gate off: heals as before
 
     def test_refuses_own_reads_dir(self):

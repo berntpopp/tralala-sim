@@ -10,8 +10,8 @@ read is redrawn, with probability p = max(0, 1 - flank_share / cross_share) for 
 substitutions at --sub; the name and quality string are kept, so only the damage changes. Each read draws from its own
 RNG seeded by SHA-256 of its name and mate (names carry the run id), never from processing order, so the output is
 deterministic. 'Crossing' uses the locus tract from truth.json, as the prototype did, not a separate GC-run scan.
-With --gc-run the sweep is healed only when a locus haplotype tract holds a GC run (a window of >= 30 bp with G+C >= 0.8,
-as the proposal defines it); otherwise nothing is written and the sweep's own reads stay the record.
+With --gc-run the sweep is healed only when a GC run (a window of >= 30 bp with G+C >= 0.8, as the proposal defines it)
+overlaps a locus haplotype tract; otherwise nothing is written and the sweep's own reads stay the record.
 Hard errors: no locus haplotype, no crossing or no flank reads, mismatched FASTQs, or OUT_DIR = the sweep's reads/.
 Writes OUT_DIR/L0.reseq2.R1.fastq and R2.fastq (realign them with the cell's aligner) and prints the counts.
 """
@@ -77,7 +77,9 @@ def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
             tr[h["haplotype"]] = (u[0]["hap"][0], u[-1]["hap"][1])
     if not tr:
         raise SystemExit(f"gcheal: no {locus} haplotype in {sweep}/truth.json")
-    if need_gc_run and not any(gc_run(hs[h][a:b]) for h, (a, b) in tr.items()):
+    if need_gc_run and not any(gc_run(hs[h][max(0, a - RUN_BP + 1):b + RUN_BP - 1]) for h, (a, b) in tr.items()):
+        for mate in ("R1", "R2"):  # a stale healed copy must not outlive a skip
+            (out / f"L0.reseq2.{mate}.fastq").unlink(missing_ok=True)
         return {"cross": 0, "cross_share": 0.0, "flank": 0, "flank_share": 0.0, "p": 0.0, "healed": 0, "skipped": True}
     frag = {m["read_id"]: (m["hap"], int(m["hap_start"]), int(m["hap_end"]), m["strand"])
             for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t")
@@ -132,11 +134,11 @@ def main(argv=None):
     for name in ("sweep", "locus", "out"):
         ap.add_argument(name)
     ap.add_argument("--sub", type=float, default=0.002, help="substitution rate of a redrawn read")
-    ap.add_argument("--gc-run", action="store_true", help="heal only when a locus tract holds a GC run; else write nothing")
+    ap.add_argument("--gc-run", action="store_true", help="heal only when a GC run overlaps a locus tract; else write nothing")
     a = ap.parse_args(argv)
     r = heal(a.sweep, a.locus, a.out, a.sub, a.gc_run)
     if r["skipped"]:
-        print("skipped: no GC run in a locus tract")
+        print("skipped: no GC run overlaps a locus tract")
         return
     print(f"cross {r['cross']} damaged {r['cross_share']:.3f}\tflank {r['flank']} damaged {r['flank_share']:.3f}\tp {r['p']:.3f}\thealed {r['healed']}")
 
