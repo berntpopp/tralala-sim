@@ -326,7 +326,8 @@ pack's `ranges.bands`), missed and false pathogenic counts, and on the expanded 
 sweep VCF `REPCI`. Sealed sets print one pooled line. A benign allele class (pack `allele_classes` label `benign`, e.g. FRDA's
 interrupted GAAGGA allele) is judged by its label, not its count (user decision 2026-11-18): the row is right unless the
 call lands in the pathogenic band, which also counts as a false pathogenic. Only pack-mode calls (`tralala_pack`) are scored on these rows; catalogue-mode callers
-cannot see allele classes, so their rows are counted apart.
+cannot see allele classes, so their rows are counted apart. Loci a run's own catalogue skipped (`catalogs/skipped.tsv`, e.g. XYLT1 on a patched
+build) are likewise counted apart for catalogue-mode callers and named in the output.
 
 Gate 5 (user decision 2026-11-17): an expanded call is ok when it is within 10 % of truth or its CI contains truth,
 and its clinical band is right. `status.py --gate SET BASE NEW` prints FAIL (exit code 0, like `score.py gates`) when an expanded stratum with n >= 20 drops
