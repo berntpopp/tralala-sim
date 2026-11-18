@@ -409,6 +409,12 @@ rungs from R108 on.
   reads the GC-healed FASTQs, and the cell's aligner reruns on the thinned ones. `HEAL.txt` records both tools' shas.
 - **Multi-locus sweeps:** both tools take `--reads DIR`, so heal and thin chain one locus after another (each step
   reads the previous step's FASTQs; the manifest is always the sweep's own), then the aligner runs once.
+- **Referee audits:** `tools/collapse.py SET BASE NEW` lists het -> hom call changes between two caller tags (LOST = a
+  true het collapsed, LOST_EXP = an expansion collapsed to normal, FIXED = a false het removed; sealed sets: counts only).
+  `tools/irrtruth.py LOCUS SWEEP...` counts the truth in-repeat fragments (paired, anchored) of the locus's longest
+  haplotype, stutter molecules included, to set against a caller's IRR counts. `tools/poolsrc.py SWEEP CAG,GCA,...`
+  attributes read pairs whose mates are both repeat of a motif family to their source locus: the check for pool leaks
+  in multi-locus BAMs (an expanded GCN tract feeding the CAG pool of an expanded HTT, 2026-11-19).
 - **Check:** after thinning, the GC >= 0.85 ratio is 0.96, within the pooled-bin noise (about ±10 %) of the real
   0.91-0.94.
 - **Effect (R103, v5.1 -> v5.2 tune):** GC-rich expansions get fewer in-repeat pairs and are sized lower (e.g. the
