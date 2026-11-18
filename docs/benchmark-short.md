@@ -407,6 +407,8 @@ rungs from R108 on.
 
 - **What is thinned:** 269 of 618 sweeps per set have such a tract; about 2.5k fragments are dropped per set. gcthin
   reads the GC-healed FASTQs, and the cell's aligner reruns on the thinned ones. `HEAL.txt` records both tools' shas.
+- **Multi-locus sweeps:** both tools take `--reads DIR`, so heal and thin chain one locus after another (each step
+  reads the previous step's FASTQs; the manifest is always the sweep's own), then the aligner runs once.
 - **Check:** after thinning, the GC >= 0.85 ratio is 0.96, within the pooled-bin noise (about ±10 %) of the real
   0.91-0.94.
 - **Effect (R103, v5.1 -> v5.2 tune):** GC-rich expansions get fewer in-repeat pairs and are sized lower (e.g. the
