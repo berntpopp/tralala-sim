@@ -40,6 +40,48 @@ class GcThin(unittest.TestCase):
             self.assertIn("r0\t", man)
             self.assertEqual(gcthin.thin(d, "L", Path(t) / "none", p=0.0)["dropped"], 0)
 
+    def test_end_in_tract_and_stutter_fragments(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "sw"
+            hap = sweep(d)
+            st = hap[:400] + "GCG" * 41 + hap[520:]  # +1 unit stutter haplotype: tract [400, 523)
+            w = d / "work" / "reseq2" / "L.c1.1.stutter_plus"
+            w.mkdir(parents=True)
+            (w / "L.c1.1.stutter_plus.fa").write_text(f">L.c1.1.stutter_plus\n{st}\n")
+            man = (d / "reads" / "L0.reseq2.manifest.tsv").read_text().rstrip("\n").split("\n")
+            man = [man[0] + "\torig_name\tmolecule"] + [x + "\t.\t." for x in man[1:]]
+            comp = str.maketrans("ACGTN", "TGCAN")
+            # e: body fragment whose END alone is in the tract (- strand); s: stutter fragment ending at 522, inside only
+            # the shifted stutter tract
+            for n, h, seq_of, s0, e0, strand, orig, mol in (
+                    ("e", "L.c1.1", hap, 250, 500, "-", ".", "."),
+                    ("s", "L.c1.1", st, 270, 522, "+", "tll1_1:271:L.c1.1.stutter_plus:522:0", "stutter:+1:body:1")):
+                man.append(f"{n}\t{h}\t{s0}\t{e0}\t{strand}\t{orig}\t{mol}")
+                start, end = seq_of[s0:s0 + 151], seq_of[e0 - 151:e0].translate(comp)[::-1]
+                r1, r2 = (start, end) if strand == "+" else (end, start)
+                for mate, seq in (("R1", r1), ("R2", r2)):
+                    with open(d / "reads" / f"L0.reseq2.{mate}.fastq", "a") as fh:
+                        fh.write(f"@{n}\n{seq}\n+\n{'I' * 151}\n")
+            (d / "reads" / "L0.reseq2.manifest.tsv").write_text("\n".join(man) + "\n")
+            r = gcthin.thin(d, "L", Path(t) / "o", p=1.0)
+            self.assertEqual((r["in_tract"], r["dropped"]), (2, 2))
+            self.assertNotIn("@s", names(Path(t) / "o" / "L0.reseq2.R1.fastq"))
+            self.assertNotIn("@e", names(Path(t) / "o" / "L0.reseq2.R1.fastq"))
+
+    def test_reads_that_disagree_with_the_manifest_are_an_error(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "sw"
+            sweep(d)
+            add_tract_fragments(d)
+            other = Path(t) / "other"
+            other.mkdir()
+            for mate in ("R1", "R2"):  # another run's reads: none of the names to drop is there
+                (other / f"L0.reseq2.{mate}.fastq").write_text("@x\nACGT\n+\nIIII\n")
+            with self.assertRaises(SystemExit):
+                gcthin.thin(d, "L", Path(t) / "o", reads=other, p=1.0)
+            with self.assertRaises(SystemExit):
+                gcthin.thin(d, "L", Path(t) / "o2", reads=Path(t) / "missing", p=1.0)
+
     def test_deterministic_partial_drop_and_skip(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t) / "sw"
@@ -53,9 +95,11 @@ class GcThin(unittest.TestCase):
                 self.assertEqual((Path(t) / "a" / f).read_bytes(), (Path(t) / "b" / f).read_bytes())
             at = Path(t) / "at"
             sweep(at, unit_seq="CAA")
+            (Path(t) / "o").mkdir()
+            (Path(t) / "o" / "L0.reseq2.R1.fastq").write_text("stale")
             r = gcthin.thin(at, "L", Path(t) / "o")
             self.assertTrue(r["skipped"])
-            self.assertFalse((Path(t) / "o").exists())
+            self.assertFalse((Path(t) / "o" / "L0.reseq2.R1.fastq").exists())  # a stale copy does not outlive a skip
             with self.assertRaises(SystemExit):
                 gcthin.thin(d, "L", d / "reads")
 

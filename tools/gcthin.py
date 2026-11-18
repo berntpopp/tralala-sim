@@ -35,7 +35,12 @@ def thin(sweep, locus, out, reads=None, p=P_DROP, gc_min=GC_MIN):
     hs, tr = haplotypes(sweep, locus)
     rich = {h for h, (a, b) in tr.items() if gc(hs[h][a:b]) >= gc_min}
     if not rich:
+        for f in ("L0.reseq2.R1.fastq", "L0.reseq2.R2.fastq", "L0.reseq2.manifest.tsv"):  # no stale copy outlives a skip
+            (out / f).unlink(missing_ok=True)
         return {"fragments": 0, "in_tract": 0, "dropped": 0, "skipped": True}
+    for mate in ("R1", "R2"):
+        if not (src / f"L0.reseq2.{mate}.fastq").is_file():
+            raise SystemExit(f"gcthin: {src / f'L0.reseq2.{mate}.fastq'} is missing (a skipped gcheal writes none)")
     base = dict(tr)
     frag = fragments(sweep, hs, tr)
     drop, n_in = set(), 0
@@ -49,14 +54,23 @@ def thin(sweep, locus, out, reads=None, p=P_DROP, gc_min=GC_MIN):
             if random.Random(int(hashlib.sha256(f"{name}/thin".encode()).hexdigest()[:16], 16)).random() < p:
                 drop.add(name)
     out.mkdir(parents=True, exist_ok=True)
+    order = {}
     for mate in ("R1", "R2"):
+        order[mate], gone = [], 0
         with open(out / f"L0.reseq2.{mate}.fastq", "w") as fh:
             for name, seq, qual in records(src / f"L0.reseq2.{mate}.fastq"):
-                if name not in drop:
+                order[mate].append(name)
+                if name in drop:
+                    gone += 1
+                else:
                     fh.write(f"@{name}\n{seq}\n+\n{qual}\n")
-    with open(sweep / "reads" / "L0.reseq2.manifest.tsv") as fi, open(out / "L0.reseq2.manifest.tsv", "w") as fo:
-        rd = csv.reader(fi, delimiter="\t")
-        wr = csv.writer(fo, delimiter="\t", lineterminator="\n")
+        if gone != len(drop):
+            raise SystemExit(f"gcthin: {src} {mate} holds {gone} of the {len(drop)} reads to drop; reads and manifest disagree")
+    if order["R1"] != order["R2"]:
+        raise SystemExit(f"gcthin: R1/R2 FASTQs in {src} differ in read names or order")
+    with open(sweep / "reads" / "L0.reseq2.manifest.tsv") as src_man, open(out / "L0.reseq2.manifest.tsv", "w") as dst_man:
+        rd = csv.reader(src_man, delimiter="\t")
+        wr = csv.writer(dst_man, delimiter="\t", lineterminator="\n")
         wr.writerow(next(rd))
         for row in rd:
             if row[0] not in drop:
