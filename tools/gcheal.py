@@ -2,7 +2,7 @@
 """gcheal: remove ReSeq2's excess in-tract damage at GC-rich repeat tracts from one sweep (issue #129, route B of
 docs/proposals/gc-run-damage.md). Opt-in post-processing for new cells only; frozen sets are never rewritten.
 
-    python3 -I tools/gcheal.py SWEEP_DIR LOCUS OUT_DIR [--sub 0.002]
+    python3 -I tools/gcheal.py SWEEP_DIR LOCUS OUT_DIR [--reads DIR] [--sub 0.002] [--gc-run]
 
 A read is *damaged* when it has >= 10 edits against its true haplotype window (banded edit distance, band 12). Reads whose
 haplotype window overlaps the locus tract are 'crossing'; reads >= 20 bp clear of it are 'flank'. Each damaged crossing
@@ -13,8 +13,10 @@ deterministic. 'Crossing' uses the locus tract from truth.json, as the prototype
 PCR stutter molecules (manifest molecule 'stutter:...') are read against their stutter haplotype, which the run keeps as
 work/reseq2/<hap>/<hap>.fa; their share grows with allele length (about 65 % of a 500-unit allele's fragments).
 With --gc-run the sweep is healed only when a GC run (a window of >= 30 bp with G+C >= 0.8, as the proposal defines it)
-overlaps a locus haplotype tract; otherwise nothing is written and the sweep's own reads stay the record.
-Hard errors: no locus haplotype, no crossing or no flank reads, mismatched FASTQs, or OUT_DIR = the sweep's reads/.
+overlaps a locus haplotype tract; otherwise nothing is written and the source reads (--reads, default reads/) stay the record.
+Reads come from --reads (default the sweep's reads/), so the steps of a multi-locus sweep chain one locus after another;
+the manifest is always the sweep's own, and reads an earlier step dropped are simply absent.
+Hard errors: no locus haplotype, no crossing or no flank reads, mismatched FASTQs, or OUT_DIR = a source reads directory.
 Writes OUT_DIR/L0.reseq2.R1.fastq and R2.fastq (realign them with the cell's aligner) and prints the counts.
 """
 import argparse
@@ -106,19 +108,23 @@ def fragments(sweep, hs, tr):
     return frag
 
 
-def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
+def heal(sweep, locus, out, sub=0.002, need_gc_run=False, reads=None):
     sweep, out = Path(sweep), Path(out)
-    if out.resolve() == (sweep / "reads").resolve():
-        raise SystemExit("gcheal: OUT_DIR is the sweep's own reads/; write the healed copy elsewhere")
+    src = Path(reads) if reads else sweep / "reads"
+    if out.resolve() in (src.resolve(), (sweep / "reads").resolve()):
+        raise SystemExit("gcheal: OUT_DIR is a source reads directory; write the healed copy elsewhere")
     hs, tr = haplotypes(sweep, locus)
     if need_gc_run and not any(gc_run(hs[h][max(0, a - RUN_BP + 1):b + RUN_BP - 1]) for h, (a, b) in tr.items()):
         for mate in ("R1", "R2"):  # a stale healed copy must not outlive a skip
             (out / f"L0.reseq2.{mate}.fastq").unlink(missing_ok=True)
         return {"cross": 0, "cross_share": 0.0, "flank": 0, "flank_share": 0.0, "p": 0.0, "healed": 0, "skipped": True}
+    for mate in ("R1", "R2"):
+        if not (src / f"L0.reseq2.{mate}.fastq").is_file():
+            raise SystemExit(f"gcheal: {src / f'L0.reseq2.{mate}.fastq'} is missing (a skipped step writes none)")
     frag = fragments(sweep, hs, tr)
-    reads = {mate: list(records(sweep / "reads" / f"L0.reseq2.{mate}.fastq")) for mate in ("R1", "R2")}
+    reads = {mate: list(records(src / f"L0.reseq2.{mate}.fastq")) for mate in ("R1", "R2")}
     if len(reads["R1"]) != len(reads["R2"]) or any(len(x[1]) != len(x[2]) for rs in reads.values() for x in rs):
-        raise SystemExit(f"gcheal: R1/R2 FASTQs of {sweep} differ in record count or a sequence/quality length")
+        raise SystemExit(f"gcheal: R1/R2 FASTQs in {src} differ in record count or a sequence/quality length")
     damaged, cross, flank = {}, [], []
     for mate, rs in reads.items():
         for k, (name, seq, _) in enumerate(rs):
@@ -165,10 +171,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("sweep", "locus", "out"):
         ap.add_argument(name)
+    ap.add_argument("--reads", help="FASTQ source directory (default: SWEEP_DIR/reads)")
     ap.add_argument("--sub", type=float, default=0.002, help="substitution rate of a redrawn read")
     ap.add_argument("--gc-run", action="store_true", help="heal only when a GC run overlaps a locus tract; else write nothing")
     a = ap.parse_args(argv)
-    r = heal(a.sweep, a.locus, a.out, a.sub, a.gc_run)
+    r = heal(a.sweep, a.locus, a.out, a.sub, a.gc_run, a.reads)
     if r["skipped"]:
         print("skipped: no GC run overlaps a locus tract")
         return
