@@ -16,9 +16,11 @@ import argparse
 import csv
 import hashlib
 import random
+import sys
 from pathlib import Path
 
-from gcheal import fragments, haplotypes, records
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I drops the script's own directory
+from gcheal import fragments, haplotypes, records  # noqa: E402
 
 P_DROP, GC_MIN = round(1 - 0.92 / 1.19, 2), 0.85
 

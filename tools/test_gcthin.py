@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -81,6 +83,17 @@ class GcThin(unittest.TestCase):
                 gcthin.thin(d, "L", Path(t) / "o", reads=other, p=1.0)
             with self.assertRaises(SystemExit):
                 gcthin.thin(d, "L", Path(t) / "o2", reads=Path(t) / "missing", p=1.0)
+
+    def test_cli_runs_isolated(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "sw"
+            sweep(d)
+            add_tract_fragments(d)
+            tool = Path(gcthin.__file__).resolve()
+            r = subprocess.run([sys.executable, "-I", str(tool), str(d), "L", str(Path(t) / "o"), "--p", "1"],
+                               capture_output=True, text=True, cwd=t)  # as documented: python3 -I, from another directory
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("dropped 40", r.stdout)
 
     def test_deterministic_partial_drop_and_skip(self):
         with tempfile.TemporaryDirectory() as t:
