@@ -338,3 +338,32 @@ v4 at caller rung R93 (tralala `c96916b`), ok share of expanded calls:
 | heldout (sealed, pooled) | 329/388 = 0.85 | 211/424 = 0.50 |
 
 ExpansionHunter has more rows because it reports some compound loci once per catalog entry; compare shares.
+
+## Targeted acceptance cells (2026-11-17/18)
+
+Small cells that each test one failure mode. The generators are cluster scripts (<HPC_HOST> `bin2/`); each takes the v4 tune
+30x config of a locus as its template (v4 library, reseq2) and rewrites only the seed, coverage and `locus.0.haplotype`
+sweep; seeds are the base plus the config index. Calls are ExpansionHunter plus the caller builds under test. The v4
+ReSeq2 reads are 2 x 151 bp, so a read with 12 bp of flank on each side encloses at most 127 bp; the cell designs use
+150/unit as their nominal read-length point. Sealed cells (path part `_ho`) report gate lines or pooled counts only.
+
+| Cell | Design | Seeds | Tests |
+|---|---|---|---|
+| `deep_ho` (sealed) | 9 loci (SCA3, DRPLA, FRAXE, FXS, C9, FRDA, DM1, SCA10, SCA36), long allele = 150/unit + {-4..+6}, 100x and 300x, 3 seeds (594 sweeps) | 20262900+ | high-depth GQ calibration near the read length |
+| `deepedge` | open twin of `deep_ho` (same 9 loci and design, fresh seeds) | 20263100+ | sizing vs ExpansionHunter at the read-length edge, per locus and distance |
+| `mosfrac` | 5 loci, copy 2 a mosaic of a longer clone at cell fraction 0.05, 0.1, 0.25, 0.5, 0.75 and 1.0 (a germline het), 30x and 100x, 3 seeds (180 sweeps) | 20263300+ | minority clones called as germline hets; truth is the modal genotype (f = 0.5 is a tie) |
+| `drplaseeds` | DRPLA only, as `deepedge`, 300x, 10 seeds (110 sweeps) | 20263500+ | resolves 3-seed noise on one deepedge cell |
+| `grossedge` | C9 13/{22..26} and FXS 24/{38..44}, 30x, 10 seeds (120 sweeps) | 20263700+ | gross wrong PASS at the read edge (het called hom; unenclosed long sized short) |
+
+Findings that shaped the caller work:
+
+- deepedge: almost no long allele there is enclosed (at most 127 bp fits; only the hexamer loci's -4 point, 126 bp, does),
+  so it measures flanking/IRR sizing. Truth-placement checks found the simulator's anchored in-repeat fragments
+  geometric (no GC-specific dropout) and 97-100 % of their in-repeat mates mapped to off-target tracts, nearly all inside the caller's sink list
+  (those scripts took 150 bp reads, a 1 bp shift at the read edge that does not change the result).
+- mosfrac: at 30x a 25 % clone is not separable from a germline het (the caller's mosaic-vs-het log-likelihood gap,
+  summed over all fragment classes, is about 3 nats, inside the germline-het range); at 100x it is. ExpansionHunter
+  reports the 25 % clone as a het in 10-13 of 15 cases.
+- drplaseeds: with 10 seeds the deepedge DRPLA 300x "regression" reversed (exact 66/110 -> 73/110, ExpansionHunter 62/110).
+- grossedge: the two gross rows it targets did not recur (0/50 C9 and 0/70 FXS wrong PASS; 95 % upper bounds about
+  1 in 17 and 1 in 23); at C9 24-26 units ExpansionHunter's extra exact calls carry 4-7 unit CIs, as wide as its wrong ones.
