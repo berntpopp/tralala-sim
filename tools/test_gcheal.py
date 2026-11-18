@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import random
 import tempfile
@@ -7,13 +9,13 @@ from pathlib import Path
 import gcheal
 
 
-def sweep(d):
+def sweep(d, unit_seq="GCG"):
     rng = random.Random(1)
     flank = lambda n: "".join(rng.choice("ACGT") for _ in range(n))  # noqa: E731
-    hap = flank(400) + "GCG" * 40 + flank(400)  # tract [400, 520)
+    hap = flank(400) + unit_seq * 40 + flank(400)  # tract [400, 520)
     (d / "reads").mkdir(parents=True)
     (d / "haplotypes.fa").write_text(f">L.c1.1\n{hap}\n")
-    unit = [{"hap": [400 + 3 * i, 403 + 3 * i], "symbol": "GCG"} for i in range(40)]
+    unit = [{"hap": [400 + 3 * i, 403 + 3 * i], "symbol": unit_seq} for i in range(40)]
     (d / "truth.json").write_text(json.dumps([{"locus": "L", "haplotype": "L.c1.1", "map": [{"hap": [0, 400]}] + unit}]))
     man, r1, r2 = ["read_id\thap\thap_start\thap_end\tstrand"], [], []
     damage = lambda s: "".join("A" if i % 7 == 0 else c for i, c in enumerate(s))  # noqa: E731 - about 22 edits
@@ -55,6 +57,24 @@ class GcHeal(unittest.TestCase):
             for mate in ("R1", "R2"):
                 self.assertEqual((Path(t) / "o2" / f"L0.reseq2.{mate}.fastq").read_bytes(),
                                  (Path(t) / "o3" / f"L0.reseq2.{mate}.fastq").read_bytes())
+
+    def test_gc_run_gate(self):
+        self.assertEqual([gcheal.gc_run(x) for x in ("GC" * 15, "GC" * 14, "GCGCA" * 6, "GCAAA" * 6 + "GC" * 15)],
+                         [True, False, True, True])
+        self.assertFalse(gcheal.gc_run("GGCAA" * 6))  # G+C 0.6 < 0.8
+        self.assertFalse(gcheal.gc_run("GC" * 11 + "GA" + "AAAAAA"))  # 23 of 30: just under 0.8
+        with tempfile.TemporaryDirectory() as t:
+            sweep(Path(t) / "gc")
+            self.assertFalse(gcheal.heal(Path(t) / "gc", "L", Path(t) / "o1", need_gc_run=True)["skipped"])
+            sweep(Path(t) / "at", unit_seq="CAA")
+            r = gcheal.heal(Path(t) / "at", "L", Path(t) / "o2", need_gc_run=True)
+            self.assertEqual((r["skipped"], r["healed"]), (True, 0))
+            self.assertFalse((Path(t) / "o2").exists())  # nothing written: the sweep's own reads stay the record
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                gcheal.main([str(Path(t) / "at"), "L", str(Path(t) / "o2"), "--gc-run"])
+            self.assertTrue(buf.getvalue().startswith("skipped:"))  # the cluster driver keys on this line
+            self.assertFalse(gcheal.heal(Path(t) / "at", "L", Path(t) / "o3")["skipped"])  # gate off: heals as before
 
     def test_refuses_own_reads_dir(self):
         with tempfile.TemporaryDirectory() as t:
