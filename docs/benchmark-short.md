@@ -362,11 +362,12 @@ Baselines at caller R99 (tralala `71bc726`):
 | heldout (sealed, pooled) | PASS | 330/388 = 0.85 | 205/424 = 0.48 | 374 / 3 |
 
 Gate 1 is the exact share on comparable normal and intermediate genotypes (>= EH - 0.02 or >= 0.80). PASS is FILTER
-PASS at GQ >= 15 (10 for long reads); a PASS call is right when its allele units are exact. The PASS column counts
-tralala_caller over both arms of the set. On v5 tune R99 has 0 wrong PASS calls on the reseq2 arm (215 right); its 2
-wrong calls are ±1 on the native long-read arm (FXS, GLS). v4 tune had 7 wrong on short reads, but on other seeds, so
-this is not an A/B. The matched A/B is the gcab cell (`docs/proposals/gc-run-damage.md`): GC-rich wrong PASS 2 -> 0, no
-right PASS lost.
+PASS at GQ >= 15; a PASS call is right when its allele units are exact. The PASS column counts
+tralala_caller over both arms of the set (reseq2 and the native_basic short-read control). On v5 tune R99 has 0 wrong
+PASS calls on the reseq2 arm (215 right). Its 2 wrong calls are ±1 on the native_basic arm (FXS 24/41 called 24/42 at
+GQ 15, GLS 21/40 called 21/39 at GQ 18): the long allele was enclosable but got no enclosing read in either sweep. v4
+tune had 7, but on other seeds, so this is not an A/B. The matched A/B is the gcab cell
+(`docs/proposals/gc-run-damage.md`): GC-rich wrong PASS 2 -> 0, no right PASS lost.
 
 ### v5.1: stutter molecules healed too (2026-11-18)
 
