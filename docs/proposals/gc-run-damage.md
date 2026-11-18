@@ -33,4 +33,17 @@ Removing only the excess in-tract damage changes caller conclusions. In an A/B c
 - The share of reads with NM >= 10 near GCN loci matches HG002 within about 1 point.
 - The A/B cell reproduces the prototype result: GCN +-1 wrong PASS calls fall and no right PASS calls are lost.
 
-The prototype scripts used for the measurements and the A/B cell are cluster scripts: `hapedits.py`, `tractdmg.py`, `badreads.py`, `gcheal.py` and `gcab.sh`.
+The prototype scripts (`hapedits.py`, `tractdmg.py`, `badreads.py`, `gcheal.py`, `gcab.sh`) are benchmark-cluster scripts, outside this repo; route B ports `gcheal.py`.
+
+## Specification (to settle before implementation)
+
+- **Metric:** a read is *damaged* when it has >= 10 edits against its true haplotype window (banded edit distance), the same metric as the measurement above. The target is that GCN-crossing reads are damaged at the flank rate of the same sweep, within 2 points. In-repo tests use this metric only. HG002 checks are a sanity check outside the repo.
+- **GC run:** maximal runs on the *haplotype* sequence, never on read bases, so the model cannot feed back on its own errors. A run is a window of at least 30 bp with G+C >= 0.8, found by a sliding window. A read *crosses* a run when its haplotype window overlaps at least 1 bp of it. The decision is per read; mates are decided independently.
+- **Route A, native:** add burst damage with p = min(p_max, a * (L - 30) / 100) for run length L >= 30 bp. A burst places k edits (Poisson, mean 25) uniformly inside the overlapped run, with substitutions and 1-3 bp indels in a configured ratio. Parameters are adapter TOML keys; locus names never appear in code.
+- **Route B, ReSeq2 post-processing:** heal the excess instead. A damaged crossing read is redrawn from its haplotype window, keeping its name and quality string, with probability p = max(0, 1 - flank_share / cross_share) estimated per sweep. This is the route the prototype used. It needs no new error model, but it depends on the ReSeq2 manifest for read origin.
+- **Determinism:** each read draws from its own stream, derived with `derive_seed` from the job seed and the read name, never from processing order. This matters because ReSeq2 output is `sorted_exact`.
+- **In-repo tests:**
+  - a unit test of the GC-run finder on synthetic sequence;
+  - option off: output byte-identical to today;
+  - option on: identical bytes at different `-j`;
+  - on a synthetic GC tract, the damaged share matches the configured rate (route A) or the flank share (route B).
