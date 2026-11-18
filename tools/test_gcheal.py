@@ -86,17 +86,24 @@ class GcHeal(unittest.TestCase):
             (w / "L.c1.1.stutter_plus.fa").write_text(f">L.c1.1.stutter_plus\n{st}\n")
             man = (d / "reads" / "L0.reseq2.manifest.tsv").read_text().splitlines()
             man = [man[0] + "\torig_name\tmolecule"] + [x + "\t.\t." for x in man[1:]]
-            bad = "".join("A" if i % 7 == 0 else c for i, c in enumerate(st[385:536]))
-            man.append("rs\tL.c1.1\t385\t700\t+\tx:1:L.c1.1.stutter_plus:2:0\tstutter:+1:body:1")
-            (d / "reads" / "L0.reseq2.manifest.tsv").write_text("\n".join(man) + "\n")
+            damage = lambda x: "".join("A" if i % 7 == 0 else c for i, c in enumerate(x))  # noqa: E731
             comp = str.maketrans("ACGTN", "TGCAN")
-            for mate, seq in (("R1", bad), ("R2", st[700 - 151:700].translate(comp)[::-1])):
-                with open(d / "reads" / f"L0.reseq2.{mate}.fastq", "a") as fh:
-                    fh.write(f"@rs\n{seq}\n+\n{'I' * 151}\n")
+            # rs crosses the tract either way; rt starts at 521, inside the stutter tract [400, 523) only
+            for n, s0, e0 in (("rs", 385, 700), ("rt", 521, 800)):
+                man.append(f"{n}\tL.c1.1\t{s0}\t{e0}\t+\ttll1_1:{s0 + 1}:L.c1.1.stutter_plus:{e0}:0\tstutter:+1:body:1")
+                for mate, seq in (("R1", damage(st[s0:s0 + 151])), ("R2", st[e0 - 151:e0].translate(comp)[::-1])):
+                    with open(d / "reads" / f"L0.reseq2.{mate}.fastq", "a") as fh:
+                        fh.write(f"@{n}\n{seq}\n+\n{'I' * 151}\n")
+            (d / "reads" / "L0.reseq2.manifest.tsv").write_text("\n".join(man) + "\n")
             r = gcheal.heal(d, "L", Path(t) / "o", sub=0.0)
-            self.assertEqual(r["healed"], 3)  # the two body reads and the stutter read
+            self.assertEqual(r["healed"], 4)  # the two body reads and both stutter reads (rt needs the moved tract end)
             out = (Path(t) / "o" / "L0.reseq2.R1.fastq").read_text().splitlines()
-            self.assertEqual(out[-3], st[385:536])  # redrawn from the stutter haplotype, not the base one
+            self.assertEqual(out[-7], st[385:536])  # redrawn from the stutter haplotype, not the base one
+            bad_coord = (d / "reads" / "L0.reseq2.manifest.tsv").read_text().replace("tll1_1:386:", "tll1_1:390:")
+            (d / "reads" / "L0.reseq2.manifest.tsv").write_text(bad_coord)
+            with self.assertRaises(SystemExit):  # orig_name disagreeing with the coordinates is a hard error
+                gcheal.heal(d, "L", Path(t) / "o3")
+            (d / "reads" / "L0.reseq2.manifest.tsv").write_text(bad_coord.replace("tll1_1:390:", "tll1_1:386:"))
             (w / "L.c1.1.stutter_plus.fa").unlink()
             with self.assertRaises(SystemExit):
                 gcheal.heal(d, "L", Path(t) / "o2")

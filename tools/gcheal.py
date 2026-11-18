@@ -90,7 +90,12 @@ def heal(sweep, locus, out, sub=0.002, need_gc_run=False):
             continue  # skip adapter-only and chimeras
         h = m["hap"]
         if mol != ".":  # a PCR stutter molecule: its coordinates are on the stutter haplotype the run wrote under work/
-            h = m["orig_name"].split(":")[2]
+            f = m["orig_name"].split(":")
+            if (len(f) < 4 or m["hap"] + ".stutter_" not in f[2] or not f[1].isdigit() or not f[3].isdigit()
+                    or (min(int(f[1]), int(f[3])) - 1, max(int(f[1]), int(f[3]))) != (int(m["hap_start"]), int(m["hap_end"]))):
+                raise SystemExit(f"gcheal: stutter row {m['read_id']}: orig_name {m['orig_name']} does not match its hap "
+                                 f"and coordinates (offset or amplicon sweeps are not supported)")
+            h = f[2]
             if h not in hs:
                 fa = sweep / "work" / "reseq2" / h / f"{h}.fa"
                 if not fa.is_file():
