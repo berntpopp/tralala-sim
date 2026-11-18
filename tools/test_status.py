@@ -47,6 +47,13 @@ class Status(unittest.TestCase):
             (c / t).write_text("\t".join(HEAD) + "\n" + "\n".join(lines) + "\n")
         return s
 
+    def test_locus_skipped_by_the_run_catalogue_is_reported_apart(self):
+        s = self.build("s", [["5/40", "6/42", "6/44", "1", "0"], ["5/20", "5/20", "5/35", "0", "0"]])
+        (s / "runs" / "reseq2" / "c" / "sweep-0001" / "catalogs").mkdir()
+        (s / "runs" / "reseq2" / "c" / "sweep-0001" / "catalogs" / "skipped.tsv").write_text("L\tpatched_build\n")
+        got = run([str(s), "tralala_caller:T"])
+        self.assertIn("pathogenic:1/1 | missed_path 0/1 false_path 0/0 (rows not in the run catalogue: 1, loci L)", got)
+
     def test_benign_class_is_judged_by_label(self):
         # An interrupted benign class: truth 5/40 counts into the pathogenic band, but its label is benign. Row 1 calls
         # 5/35 (pathogenic band): wrong, and a false pathogenic. Row 2 calls 5/20 (normal band): right.

@@ -84,6 +84,7 @@ def report(set_dir, spec):
         sys.exit(f"status: no {fn} under {S}/runs/reseq2/*")
     per, crit = collections.defaultdict(lambda: [0, 0]), collections.Counter()
     exp, shut = collections.defaultdict(lambda: [0, 0, 0]), sealed(S)
+    uncat = set()  # loci the run catalogue skipped, named so a catalogue regression stays visible
     good = collections.defaultdict(list)  # gate 5: per expanded stratum, 1 = (within10 or ci) and band correct
     for f in files:
         bs = bands(S, Path(f).parent)
@@ -105,6 +106,12 @@ def report(set_dir, spec):
             st = strata[r["run"]]
             # a benign allele class (e.g. an interrupted repeat) is judged by its label, not its count (user decision
             # 2026-11-18): right unless the call is in the pathogenic band
+            skipped = Path(r["run"]) / "catalogs" / "skipped.tsv"  # loci the run's own catalogue left out (e.g. patched builds)
+            if caller != "tralala_pack" and skipped.is_file() and any(
+                    ln.split("\t")[0] == r["locus"] for ln in skipped.read_text().splitlines()):
+                crit["not_in_catalogue"] += 1  # a catalogue-mode caller cannot call it: structural, reported apart
+                uncat.add(r["locus"])
+                continue
             benign = st.startswith("class:") and st[6:] in BENIGN[Path(f).parent]
             if benign and caller != "tralala_pack":  # catalogue-mode callers cannot see pack classes: reported apart
                 crit["benign_class_rows_not_scored"] += 1
@@ -129,6 +136,8 @@ def report(set_dir, spec):
                 e[2] += ci
                 good["ALL" if shut else st].append(int((w10 or ci) and tb == cb))
     crit_s = f"missed_path {crit['missed']}/{crit['truth_path']} false_path {crit['false']}/{crit['truth_not']}"
+    if crit["not_in_catalogue"]:
+        crit_s += f" (rows not in the run catalogue: {crit['not_in_catalogue']}, loci {','.join(sorted(uncat))})"
     if crit["benign_class_rows_not_scored"]:
         crit_s += f" (benign-class rows not scored for {caller}: {crit['benign_class_rows_not_scored']})"
     g = sum(sum(v) for v in good.values())
