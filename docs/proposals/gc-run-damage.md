@@ -1,6 +1,6 @@
 # Proposal: realistic in-tract damage at GC-rich repeat tracts (issue #129)
 
-Status: proposed (2026-11-18). Not implemented.
+Status: route B implemented (`tools/gcheal.py`, #136, #137) and on by default in v5 (`docs/benchmark-short.md`); route A not implemented.
 
 ## Problem
 
