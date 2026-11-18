@@ -339,6 +339,33 @@ v4 at caller rung R93 (tralala `c96916b`), ok share of expanded calls:
 
 ExpansionHunter has more rows because it reports some compound loci once per catalog entry; compare shares.
 
+## v5: GC heal by default (2026-11-18)
+
+v5 is the benchmark of record for caller rungs from R99 on. v4 and every existing cell stay frozen. It is the v4 design
+(v3 genotypes, `bwa_mem_markdup`, flank SNPs at 1.5/kb) on fresh seeds: tune base 20261801, and a sealed held-out
+seed. It adds one step per reseq2 sweep: `tools/gcheal.py --gc-run` (issue #129, route B of
+`docs/proposals/gc-run-damage.md`; user decision), then the cell's own aligner rerun on the healed
+FASTQs.
+
+- **What is healed:** only sweeps where a GC run (>= 30 bp, G+C >= 0.8) overlaps the locus tract. That is 389 of 618
+  reseq2 sweeps per set, about 1.4k reads redrawn. The rest keep the simulator's BAM.
+- **Checks:** rerunning the aligner on unhealed reads reproduces the simulator's BAM records byte for byte (hg38 and
+  hg19). So in a healed sweep the heal is the only change.
+- **Per-cell switch:** a stress cell can turn the heal off. `HEAL.txt` holds `off`, or the gcheal path and sha that ran. Healed
+  sweeps keep their raw reads in `reads/raw/`.
+
+Baselines at caller R99 (tralala `71bc726`):
+
+| Set | gate 1, tralala (EH) intermediate / normal | gate 5 ok, tralala | gate 5 ok, EH | tralala PASS right / wrong |
+|---|---|---|---|---|
+| tune | 0.845 (0.817) / 0.862 (0.874) | 326/388 = 0.84 | 206/424 = 0.49 | 375 / 2 |
+| heldout (sealed, pooled) | PASS | 330/388 = 0.85 | 205/424 = 0.48 | 374 / 3 |
+
+Gate 1 is the exact share on comparable normal and intermediate genotypes (>= EH - 0.02 or >= 0.80). PASS is FILTER
+PASS at GQ >= 15; a PASS call is right when its allele units are exact. On v5 tune R99 has 2 wrong PASS calls, both ±1
+just above the GQ floor (GQ 15 and 18); v4 tune had 7, but on other seeds, so this is not an A/B. The matched A/B is the
+gcab cell (`docs/proposals/gc-run-damage.md`): GC-rich wrong PASS 2 -> 0, no right PASS lost.
+
 ## Targeted acceptance cells (2026-11-17/18)
 
 Small cells that each test one failure mode. The generators are cluster scripts (<HPC_HOST> `bin2/`); each takes the v4 tune
