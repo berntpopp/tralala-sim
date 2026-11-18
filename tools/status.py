@@ -106,6 +106,9 @@ def report(set_dir, spec):
             # a benign allele class (e.g. an interrupted repeat) is judged by its label, not its count (user decision
             # 2026-11-18): right unless the call is in the pathogenic band
             benign = st.startswith("class:") and st[6:] in BENIGN[Path(f).parent]
+            if benign and caller != "tralala_pack":  # catalogue-mode callers cannot see pack classes: reported apart
+                crit["benign_class_rows_not_scored"] += 1
+                continue
             if benign:
                 tb = "benign"
             per[tb][0] += 1
@@ -126,6 +129,8 @@ def report(set_dir, spec):
                 e[2] += ci
                 good["ALL" if shut else st].append(int((w10 or ci) and tb == cb))
     crit_s = f"missed_path {crit['missed']}/{crit['truth_path']} false_path {crit['false']}/{crit['truth_not']}"
+    if crit["benign_class_rows_not_scored"]:
+        crit_s += f" (benign-class rows not scored for {caller}: {crit['benign_class_rows_not_scored']})"
     g = sum(sum(v) for v in good.values())
     if shut:
         n, ok, a = sum(v[0] for v in per.values()), sum(v[1] for v in per.values()), exp["ALL"]

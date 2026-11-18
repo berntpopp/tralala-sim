@@ -43,7 +43,7 @@ class Status(unittest.TestCase):
             d.mkdir(parents=True)
             (d / "calls.vcf").write_text("#h\nchr1\t1\t.\tA\t<STR>\t.\tPASS\tTRID=L;END=2\tGT:REPCN:REPCI\t" f"0/1:x:{ci}\n")
             lines.append("\t".join([str(r), "L", *row]))
-        for t in ("calls.tralala_caller.T.tsv", "calls.expansionhunter.tsv"):
+        for t in ("calls.tralala_caller.T.tsv", "calls.tralala_pack.T.tsv", "calls.expansionhunter.tsv"):
             (c / t).write_text("\t".join(HEAD) + "\n" + "\n".join(lines) + "\n")
         return s
 
@@ -52,8 +52,11 @@ class Status(unittest.TestCase):
         # 5/35 (pathogenic band): wrong, and a false pathogenic. Row 2 calls 5/20 (normal band): right.
         s = self.build("s", [["5/40", "5/40", "5/35", "0", "0"], ["5/40", "5/40", "5/20", "0", "0"]],
                        stratum="class:ib", classes=[{"id": "ib", "label": "benign"}])
-        got = run([str(s), "tralala_caller:T"])
-        self.assertIn("tralala_caller:T           benign:1/2 | missed_path 0/0 false_path 1/2", got)
+        got = run([str(s), "tralala_caller:T"])  # catalogue mode cannot see classes: the rows are reported apart
+        self.assertIn("tralala_caller:T            | missed_path 0/0 false_path 0/0 (benign-class rows not scored for "
+                      "tralala_caller: 2)", got)
+        got = run([str(s), "tralala_pack:T"])  # pack mode detects classes: judged by label
+        self.assertIn("tralala_pack:T             benign:1/2 | missed_path 0/0 false_path 1/2", got)
 
     def test_bands_offset_and_vcf_ci(self):
         # Row 1: truth 5/40 pathogenic, caller al_units 6/42 (offset +1/+2), call 6/44 -> pack 5/42, band correct; the VCF
