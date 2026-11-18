@@ -22,19 +22,20 @@ class Status(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         status.BANDS.clear()
+        status.BENIGN.clear()
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def build(self, name, rows, vcf_ci=("5-5/40-.", "5-5/20-25")):
+    def build(self, name, rows, vcf_ci=("5-5/40-.", "5-5/20-25"), stratum="beyond_2x", classes=()):
         s = Path(self.tmp.name) / name
         pack = Path(self.tmp.name) / "pack.json"
-        pack.write_text(json.dumps({"ranges": {"bands": BANDS}}))
+        pack.write_text(json.dumps({"ranges": {"bands": BANDS}, "allele_classes": list(classes)}))
         (s / "configs" / "reseq2").mkdir(parents=True)
         (s / "configs" / "reseq2" / "c.toml").write_text(f'pack = "{pack}"\n')
         c = s / "runs" / "reseq2" / "c"
         c.mkdir(parents=True)
-        (s / "strata.tsv").write_text("sweep_dir\tindex\tstratum\n" + "".join(f"{c}\t{i}\tbeyond_2x\n" for i in range(len(rows))))
+        (s / "strata.tsv").write_text("sweep_dir\tindex\tstratum\n" + "".join(f"{c}\t{i}\t{stratum}\n" for i in range(len(rows))))
         lines = []
         for i, (row, ci) in enumerate(zip(rows, vcf_ci)):
             r = c / f"sweep-{i:04d}"
@@ -45,6 +46,14 @@ class Status(unittest.TestCase):
         for t in ("calls.tralala_caller.T.tsv", "calls.expansionhunter.tsv"):
             (c / t).write_text("\t".join(HEAD) + "\n" + "\n".join(lines) + "\n")
         return s
+
+    def test_benign_class_is_judged_by_label(self):
+        # An interrupted benign class: truth 5/40 counts into the pathogenic band, but its label is benign. Row 1 calls
+        # 5/35 (pathogenic band): wrong, and a false pathogenic. Row 2 calls 5/20 (normal band): right.
+        s = self.build("s", [["5/40", "5/40", "5/35", "0", "0"], ["5/40", "5/40", "5/20", "0", "0"]],
+                       stratum="class:ib", classes=[{"id": "ib", "label": "benign"}])
+        got = run([str(s), "tralala_caller:T"])
+        self.assertIn("tralala_caller:T           benign:1/2 | missed_path 0/0 false_path 1/2", got)
 
     def test_bands_offset_and_vcf_ci(self):
         # Row 1: truth 5/40 pathogenic, caller al_units 6/42 (offset +1/+2), call 6/44 -> pack 5/42, band correct; the VCF
