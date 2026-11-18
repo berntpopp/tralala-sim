@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""gcheal: remove ReSeq2's excess in-tract damage at GC-rich repeat tracts from one sweep (issue #129, route B of
+docs/proposals/gc-run-damage.md). Opt-in post-processing for new cells only; frozen sets are never rewritten.
+
+    python3 -I tools/gcheal.py SWEEP_DIR LOCUS OUT_DIR [--sub 0.002]
+
+A read is *damaged* when it has >= 10 edits against its true haplotype window (banded edit distance, band 12). Reads whose
+haplotype window overlaps the locus tract are 'crossing'; reads >= 20 bp clear of it are 'flank'. Each damaged crossing
+read is redrawn, with probability p = max(0, 1 - flank_share / cross_share) for this sweep, as its haplotype window with
+substitutions at --sub; the name and quality string are kept, so only the damage changes. Each read draws from its own
+RNG seeded by SHA-256 of its name and mate (names carry the run id), never from processing order, so the output is
+deterministic. 'Crossing' uses the locus tract from truth.json, as the prototype did, not a separate GC-run scan.
+Hard errors: no locus haplotype, no crossing or no flank reads, mismatched FASTQs, or OUT_DIR = the sweep's reads/.
+Writes OUT_DIR/L0.reseq2.R1.fastq and R2.fastq (realign them with the cell's aligner) and prints the counts.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import random
+from pathlib import Path
+
+RL, BAND, DAMAGED = 151, 12, 10
+COMP = str.maketrans("ACGTN", "TGCAN")
+
+
+def lev(a, b, band=BAND):
+    """Banded Levenshtein distance; band + 1 when the true distance exceeds the band."""
+    inf = band + 1
+    prev = {j: j for j in range(0, min(len(b), band) + 1)}
+    for i in range(1, len(a) + 1):
+        cur = {}
+        for j in range(max(0, i - band), min(len(b), i + band) + 1):
+            if j == 0:
+                cur[j] = i
+                continue
+            cur[j] = min(prev.get(j, inf) + 1, cur.get(j - 1, inf) + 1, prev.get(j - 1, inf) + (a[i - 1] != b[j - 1]))
+        prev = cur
+    return min(prev.get(len(b), inf), inf)
+
+
+def records(path):
+    with open(path) as fh:
+        while True:
+            h = fh.readline()
+            if not h:
+                return
+            s, _, q = fh.readline().rstrip("\n"), fh.readline(), fh.readline().rstrip("\n")
+            yield h[1:].split()[0], s, q
+
+
+def heal(sweep, locus, out, sub=0.002):
+    sweep, out = Path(sweep), Path(out)
+    if out.resolve() == (sweep / "reads").resolve():
+        raise SystemExit("gcheal: OUT_DIR is the sweep's own reads/; write the healed copy elsewhere")
+    hs, cur = {}, None
+    for line in open(sweep / "haplotypes.fa"):
+        if line.startswith(">"):
+            cur = line[1:].strip()
+            hs[cur] = []
+        else:
+            hs[cur].append(line.strip())
+    hs = {k: "".join(v) for k, v in hs.items()}
+    tr = {}
+    for h in json.load(open(sweep / "truth.json")):
+        u = [m for m in h["map"] if "symbol" in m] if h["locus"] == locus else []
+        if u:
+            tr[h["haplotype"]] = (u[0]["hap"][0], u[-1]["hap"][1])
+    if not tr:
+        raise SystemExit(f"gcheal: no {locus} haplotype in {sweep}/truth.json")
+    frag = {m["read_id"]: (m["hap"], int(m["hap_start"]), int(m["hap_end"]), m["strand"])
+            for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t")
+            if m["hap"] in tr and m["hap_start"] != "." and m.get("molecule", ".") == "."}  # skip adapter-only and chimeras
+    reads = {mate: list(records(sweep / "reads" / f"L0.reseq2.{mate}.fastq")) for mate in ("R1", "R2")}
+    if len(reads["R1"]) != len(reads["R2"]) or any(len(x[1]) != len(x[2]) for rs in reads.values() for x in rs):
+        raise SystemExit(f"gcheal: R1/R2 FASTQs of {sweep} differ in record count or a sequence/quality length")
+    damaged, cross, flank = {}, [], []
+    for mate, rs in reads.items():
+        for k, (name, seq, _) in enumerate(rs):
+            if name not in frag:
+                continue
+            h, s, e, strand = frag[name]
+            if e - s < len(seq):  # fragment shorter than the read: the tail is adapter, not haplotype
+                continue
+            start = (mate == "R1") == (strand == "+")  # the read at the fragment start
+            a0, a1 = (s, s + len(seq)) if start else (e - len(seq), e)
+            win = hs[h][a0:a1]
+            if len(win) != len(seq):  # window cut by the haplotype end: its edit distance is not read damage
+                continue
+            d = lev(seq if start else seq.translate(COMP)[::-1], win)
+            ts, te = tr[h]
+            if a0 < te and a1 > ts:
+                cross.append(d)
+                if d >= DAMAGED:
+                    damaged[(mate, k)] = (win, start)
+            elif a1 < ts - 20 or a0 > te + 20:
+                flank.append(d)
+    if not cross or not flank:
+        raise SystemExit(f"gcheal: {sweep} has {len(cross)} crossing and {len(flank)} flank reads of {locus}; need both")
+    share = lambda v: sum(x >= DAMAGED for x in v) / len(v)  # noqa: E731
+    p = max(0.0, 1 - share(flank) / share(cross)) if share(cross) else 0.0  # no damaged crossing read: nothing to heal
+    out.mkdir(parents=True, exist_ok=True)
+    healed = 0
+    for mate, rs in reads.items():
+        with open(out / f"L0.reseq2.{mate}.fastq", "w") as fh:
+            for k, (name, seq, qual) in enumerate(rs):
+                if (mate, k) in damaged:
+                    rng = random.Random(int(hashlib.sha256(f"{name}/{mate}".encode()).hexdigest()[:16], 16))
+                    if rng.random() < p:
+                        win, start = damaged[(mate, k)]
+                        new = "".join(rng.choice([b for b in "ACGT" if b != c]) if rng.random() < sub else c for c in win)
+                        seq = new if start else new.translate(COMP)[::-1]
+                        healed += 1
+                fh.write(f"@{name}\n{seq}\n+\n{qual}\n")
+    return {"cross": len(cross), "cross_share": share(cross), "flank": len(flank), "flank_share": share(flank), "p": p, "healed": healed}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for name in ("sweep", "locus", "out"):
+        ap.add_argument(name)
+    ap.add_argument("--sub", type=float, default=0.002, help="substitution rate of a redrawn read")
+    a = ap.parse_args(argv)
+    r = heal(a.sweep, a.locus, a.out, a.sub)
+    print(f"cross {r['cross']} damaged {r['cross_share']:.3f}\tflank {r['flank']} damaged {r['flank_share']:.3f}\tp {r['p']:.3f}\thealed {r['healed']}")
+
+
+if __name__ == "__main__":
+    main()
