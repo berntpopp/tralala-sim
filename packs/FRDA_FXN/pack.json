@@ -26,7 +26,7 @@
      }
     }
    ],
-   "weight": 0
+   "weight": 0.001
   }
  ],
  "assays": {
@@ -128,6 +128,10 @@
    }
   ],
   "/allele_classes/0/weight": [
+   {
+    "note": "user decision 2026-11-18 supersedes #54: a small nonzero prior so callers in pack mode can detect the benign interrupted class; its band comes from the label (benign), not the count",
+    "source": "tralala maintainer decision"
+   },
    {
     "note": "no class prior in the draft: weight 0 (only when requested)",
     "source": "tralala build_pack"
