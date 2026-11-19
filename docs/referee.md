@@ -26,10 +26,10 @@ Referee tools. In git: `tools/collapse.py`, `irrtruth.py`, `poolsrc.py`, `mcchec
 
 | Tool | sha256 (first 12) | What it checks |
 |---|---|---|
-| `expcard.py` | 2f5e119b0371 | expansion-only scorecard vs EH: band, missed/false pathogenic, signed/abs error, w10/CI, PASS |
+| `expcard.py` | 2f5e119b0371 (archived cluster copy) | expansion-only scorecard vs EH; reviewed version in git since #157 |
 | `leakbase.py` | 85e881583d2e | multi-locus pool leaks (inflated/zeroed normal loci, HTT paired IRR vs truth) |
-| `colid.py` | a28936e21f49 | which `calls.tsv` columns differ between two tags |
-| `thinchk.py` | ad7baaecf006 | every GQ/flag change is a THIN_PM1 ±1 het capped to 15 |
+| `colid.py` | a28936e21f49 (archived) | calls.tsv column identity; reviewed version in git since #157 |
+| `thinchk.py` | ad7baaecf006 (archived) | GQ-cap audit; reviewed version in git since #157 |
 | `rungref.sh`, `battery.sh` | b17c222a98f4, 1cf4af4fc8ba | build + call + batteries (gates 1, 2, 5) per caller SHA |
 | `cramid.sh` | 8f08d85b0439 | BAM / CRAM 3.0 / CRAM 3.1 byte identity between two caller builds |
 | `readerr.py`, `offone.py`, `spantruth.py` | e6d283c52a8b, d99f19819a52, bcce6f1a3608 | read-level realism audits (±1-unit errors, read classes) |
