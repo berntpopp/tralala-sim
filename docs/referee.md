@@ -13,16 +13,24 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
   expanded alleles called in the truth's clinical band): tralala band 367/389, missed 11, false 1, median |err| 0.13,
   PASS wrong 0; ExpansionHunter band 324, missed 48, median |err| 0.36 (v5.2: 372/8/0/0.12 vs EH 325/47/0.37). The
   extra misses are in the `other` motif class.
-- **Capture-exome cell** `C/tralala-exome2` (referee set for caller ws-13; exome is not for clinical use until it
-  passes). 13 loci (C9orf72, both ARX, HOXA13-I/III, PHOX2B, FAME1_SAMD12, RCPS_EIF4A3, FECD3_TCF4, HTT, FMR1, FRAXE,
-  FRAXG), 40 pack-drawn controls each plus expansions; ReSeq2 2x151, 150x on target. Targets are RefSeq curated CDS
-  (34.6 Mb; the Twist Exome 2.0 BED is not redistributable) plus the C9orf72 and TCF4 repeats ±200 bp, which real
-  Twist exomes cover. Its GC curve is fitted to private real-exome aggregates (not in git) and drops sharply at high
-  fragment GC; the curve lives in the cell configs on the cluster. `background` (#166) adds native reads at
-  ExpansionHunter's four main C9orf72 off-target sinks (chr5:177.37 Mb, chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1
-  kb). Scored by `C/bin2/exscore.py` (per locus: controls wrong / inconclusive / no_call; expansions flagged or not).
-  Acceptance (user): wrong + inconclusive <= 2 % of covered controls per locus; every capture-detectable carrier
-  flagged; a no-call at an uncovered locus is correct.
+- **Capture-exome cell** `C/tralala-exome3` (referee set for caller ws-13/ws-14; exome is not for clinical use until
+  it passes; supersedes `tralala-exome2`). 13 loci (C9orf72, both ARX, HOXA13-I/III, PHOX2B, FAME1_SAMD12,
+  RCPS_EIF4A3, FECD3_TCF4, HTT, FMR1, FRAXE, FRAXG), 40 pack-drawn controls each plus expansions (EIF4A3 carriers use
+  class `c_expanded`, #168); ReSeq2 2x151. Targets are RefSeq curated CDS (34.6 Mb; the Twist Exome 2.0 BED is not
+  redistributable) plus the C9orf72, TCF4 and FRAXG repeats ±200 bp, which real Twist exomes cover; `off_target`
+  0.003. Fitted to private real-exome aggregates (not in git): an `insert` curve (#170) reshapes ReSeq2's long
+  PCR-free inserts toward exome inserts, a per-locus `span_weight = { tract = w }` (#171) removes fragments that
+  contain a whole GC-rich tract (no fragment-GC curve could reproduce the observed loss), and per-locus coverage
+  restores the observed depth next to each repeat; reads near the repeat and enclosing/spanning reads then match the
+  real medians within about 1.3x at every locus. The fitted values live in `C/bin2/exfit3.py`. `background` (#166)
+  adds native reads at ExpansionHunter's four main C9orf72 off-target sinks (chr5:177.37 Mb, chrX:53.63 Mb,
+  chrX:154.34 and 154.39 Mb, ±1 kb). Scored by `C/bin2/exscore.py` (per locus: controls wrong / inconclusive /
+  no_call; expansions flagged or not). Acceptance (user): wrong + inconclusive <= 2 % of covered controls per locus;
+  every capture-detectable carrier flagged; a no-call at an uncovered locus is correct.
+- **FAME cell** `C/tralala-fame` (referee set for caller ws-15, motif-gated class detection): FAME1_SAMD12,
+  FAME3_MARCHF6, FAME8_RAI1 at 30x ReSeq2 WGS; per locus 4 pack-drawn normals, 4 insertion-class carriers and 4 benign
+  default-class expansions of 150-700 units, which length alone cannot tell from carriers. Target: normals and benign
+  expansions unaffected, carriers affected.
 - **ONT panel cells** `C/ontpanel/` (adaptive-sampling panel, `native_ont_panel`, issue #162; PRs #163-#165): C9orf72
   92-1457 units (spanning, single-spanning and censored-only), FMR1 52/58/190/210, HTT 35/37/41, DMPK 48/52.
 
