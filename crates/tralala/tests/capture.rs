@@ -156,3 +156,48 @@ fn bad_probes_are_hard_errors() {
     let missing = "probes = { bed = \"/nonexistent/x.bed\", off_target = 0.2 }\n";
     assert!(err("missing", "", missing).contains("/nonexistent/x.bed"));
 }
+
+/// `(hap, hap_start, hap_end)` of every read.
+fn haps(out: &Path) -> Vec<(String, u64, u64)> {
+    rows(out)
+        .into_iter()
+        .map(|(h, s, e)| (h.split(':').next().unwrap().to_owned(), s, e))
+        .collect()
+}
+
+#[test]
+fn background_bed_adds_reference_reads_per_interval() {
+    // chrT [4000, 4800) lies past the toy locus window (3' flank ends at 3560).
+    let bed = "chrT\t4000\t4400\nchrT\t4400\t4800\n";
+    let lib = "background = \"BED\"\n";
+    let plain = haps(&ok("bg-plain", bed, "", 1));
+    let out = ok("bg", bed, lib, 1);
+    let with = haps(&out);
+    let is_bg = |r: &&(String, u64, u64)| r.0.starts_with("background");
+    let bg: Vec<_> = with.iter().filter(is_bg).collect();
+    // The two touching intervals merge into one haplotype `background1` of 800 bp.
+    assert!(bg.len() > 50, "{}", bg.len());
+    assert!(
+        bg.iter()
+            .all(|r| r.0 == "background1" && r.2 <= 800 && r.1 < r.2)
+    );
+    // The locus reads are those of the run without a background.
+    let locus: Vec<_> = with.iter().filter(|r| !is_bg(r)).collect();
+    assert_eq!(locus, plain.iter().collect::<Vec<_>>());
+    let prov: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("provenance.json")).unwrap()).unwrap();
+    let inputs = &prov["inputs"];
+    assert!(inputs["background/0"].as_str().is_some(), "{prov}");
+    let iv = &inputs["background/0/background1"];
+    assert_eq!(iv["chrom"], "chrT");
+    assert_eq!(
+        (iv["start0"].as_u64(), iv["end"].as_u64()),
+        (Some(4000), Some(4800))
+    );
+    // Background haplotypes carry no allele.
+    let truth = fs::read_to_string(out.join("truth.json")).unwrap();
+    assert!(!truth.contains("background"));
+    // Bad backgrounds are hard errors.
+    assert!(err("bg-contig", "chrZ\t1\t9\n", lib).contains("\"chrZ\" is not in"));
+    assert!(err("bg-empty", "chrT\t5\t5\n", lib).contains("background: line 1"));
+}

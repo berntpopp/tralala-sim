@@ -138,9 +138,10 @@ fn check_one_library(
             ..
         } if *off_target_fraction > 0.0
     );
-    if (lib.paralogs() || cas9_off) && !align.is_empty() && !genome {
+    let background = lib.paralogs() || lib.background().is_some() || cas9_off;
+    if background && !align.is_empty() && !genome {
         return Err(format!(
-            "config: library {i}: paralogs or cas9 off-target reads with align need \
+            "config: library {i}: paralogs, background or cas9 off-target reads with align need \
              [reference.{build}] align = \"genome\" (region mode covers only the loci)"
         ));
     }
@@ -169,7 +170,7 @@ pub(super) struct Job<'a> {
     /// Multi-record template molecules (`cas9`); empty for single-haplotype jobs.
     pub(super) templates: Vec<Template<'a>>,
     /// The locus interval on `asm` (between the flanks) for adaptive sampling; `None` for
-    /// background haplotypes (paralogs) and non-WGS jobs.
+    /// background haplotypes (paralogs, `background`) and non-WGS jobs.
     pub(super) target: Option<(u64, u64)>,
     /// Probe spans on `asm` (`capture::hap_spans`); empty without `probes`.
     pub(super) probes: Vec<(u64, u64)>,
@@ -293,6 +294,31 @@ fn amplicon_counts(
     library::largest_remainder(&weights, reads)
 }
 
+/// Genome `background`: one haploid job per interval at the library coverage (× `M` as in
+/// [`wgs_jobs`]), like a paralog: thinned, never stuttered, always off-target when adaptive.
+fn background_jobs<'a>(lib: &Library, li: usize, beds: &'a super::probes::Beds) -> Vec<Job<'a>> {
+    let Library::Wgs { coverage, .. } = lib else {
+        return Vec::new();
+    };
+    let m = lib.thinning().map_or(1.0, |t| t.max_weight())
+        * lib.adaptive().map_or(1.0, |a| a.enrichment);
+    let bed = beds.probes.get(&li);
+    let bg = beds.background.get(&li).into_iter().flatten();
+    bg.map(|(chrom, p)| Job {
+        probes: bed
+            .map(|b| hap_spans(&p.map, b.get(chrom).map_or(&[], Vec::as_slice), None))
+            .unwrap_or_default(),
+        asm: Cow::Borrowed(p),
+        offset: 0,
+        len: p.sequence.len(),
+        quantity: Quantity::Coverage(coverage * m),
+        artefact: None,
+        templates: Vec::new(),
+        target: None,
+    })
+    .collect()
+}
+
 /// Library `li`'s jobs. Amplicon artefacts (streams `artefact/{li}/...`) follow their parent.
 pub(super) fn library_jobs<'a>(
     lib: &Library,
@@ -302,7 +328,11 @@ pub(super) fn library_jobs<'a>(
     beds: &'a super::probes::Beds,
 ) -> Res<Vec<Job<'a>>> {
     match lib {
-        Library::Wgs { .. } => wgs_jobs(lib, li, seed, loci, beds.probes.get(&li)),
+        Library::Wgs { .. } => {
+            let mut jobs = wgs_jobs(lib, li, seed, loci, beds.probes.get(&li))?;
+            jobs.extend(background_jobs(lib, li, beds));
+            Ok(jobs)
+        }
         Library::Amplicon {
             assay,
             reads,
