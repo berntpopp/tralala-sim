@@ -324,7 +324,7 @@ fn bad_thinning_and_paralog_configs_are_errors() {
     assert!(err("seg", "capture = { nope = 0.5 }\n", None).contains("capture.nope"));
     assert!(err("neg", "capture = { aag = -1.0 }\n", None).contains("finite and >= 0"));
     assert!(err("gc", "gc = [[0.5, 1.0], [0.2, 1.0]]\n", None).contains("strictly increasing"));
-    assert!(err("ins", "insert = [[0.0, 1.0]]\n", None).contains("insert[0]: length"));
+    assert!(err("ins-len", "insert = [[0.0, 1.0]]\n", None).contains("insert[0]: length"));
     assert!(err("ins0", "insert = [[100.0, 0.0]]\n", None).contains("insert: at least one"));
     let e = err(
         "align",
