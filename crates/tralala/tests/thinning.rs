@@ -469,42 +469,44 @@ fn span_weight_tract_follows_a_flank_deletion() {
     let go = |tag, lib| {
         let (o, out) = run_with(tag, del, lib, 1, None);
         assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
-        tract_counts(&out)
+        (tract_counts(&out), out)
     };
-    let (whole, _, _, blind) = go("span-fdel-plain", "");
+    let ((whole, _, _, blind), plain) = go("span-fdel-plain", "");
     assert!(whole > 10 && blind > 3, "{whole} whole, {blind} blind");
-    let (whole, part, _, blind) = go("span-fdel", "span_weight = { tract = 0.0 }\n");
+    let ((whole, part, _, blind), span) = go("span-fdel", "span_weight = { tract = 0.0 }\n");
     assert_eq!(whole, 0);
     // Templates missing only the shifted tract start do not contain the tract: they are kept.
     assert!(part > 0 && blind > 3, "{part} partial, {blind} blind");
+    // M = 1, so the same reads are simulated and thinning drops exactly the templates that
+    // contain their haplotype's tract: every other template survives, on both copies.
+    let kept: Vec<String> = rows(&span).into_iter().map(|r| r[2].clone()).collect();
+    assert_eq!(kept, outside_tract(&plain));
+    assert!(
+        rows(&span).iter().any(|r| r[1].contains(".c2.")),
+        "copy 2 lost every read"
+    );
+}
+
+/// Simulator names of a stutter-free run's templates that do not contain their haplotype's tract.
+fn outside_tract(out: &Path) -> Vec<String> {
+    let (tract, _) = tracts(out);
+    rows(out)
+        .into_iter()
+        .filter(|r| {
+            let (start, end, _) = tract[r[1].as_str()];
+            let (s, e): (i64, i64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+            !(s <= start && e >= end)
+        })
+        .map(|r| r[2].clone())
+        .collect()
 }
 
 /// (templates containing the whole tract, templates overlapping it partially, the first count
 /// on stutter molecules, partial templates that contain `[300, tract end)`, i.e. the tract as a
-/// flank-deletion-blind 300 bp flank would place it). The tract of a haplotype is its map's
-/// non-flank records. A stutter row's coordinates are on its molecule: the tract end ± one unit
-/// of the slipped segment (`stutter:<sign>:<segment>:<index>`).
+/// flank-deletion-blind 300 bp flank would place it). A stutter row's coordinates are on its
+/// molecule: the tract end ± one unit of the slipped segment (`stutter:<sign>:<segment>:<index>`).
 fn tract_counts(out: &Path) -> (usize, usize, usize, usize) {
-    let truth: Value =
-        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
-    let (mut tract, mut unit) = (BTreeMap::new(), BTreeMap::new());
-    for h in truth.as_array().unwrap() {
-        let name = h["haplotype"].as_str().unwrap().to_string();
-        let (mut a, mut b) = (i64::MAX, 0);
-        for m in h["map"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .filter(|m| m.get("flank_ref_start0").is_none())
-        {
-            let (s, e) = (m["hap"][0].as_i64().unwrap(), m["hap"][1].as_i64().unwrap());
-            (a, b) = (a.min(s), b.max(e));
-            if let Some(seg) = m.get("segment") {
-                unit.insert(seg.as_str().unwrap().to_string(), e - s);
-            }
-        }
-        tract.insert(name, (a, b, h["length_bp"].as_i64().unwrap()));
-    }
+    let (tract, unit) = tracts(out);
     let (mut whole, mut part, mut stutter, mut blind) = (0, 0, 0, 0);
     for r in rows(out) {
         let (start, mut end, mut len) = tract[r[1].as_str()];
@@ -526,4 +528,31 @@ fn tract_counts(out: &Path) -> (usize, usize, usize, usize) {
         }
     }
     (whole, part, stutter, blind)
+}
+
+/// Per haplotype `(tract start, tract end, length)`, the tract being its map's non-flank
+/// records, and per segment its unit length, from `truth.json`.
+#[expect(clippy::type_complexity, reason = "two plain lookup tables")]
+fn tracts(out: &Path) -> (BTreeMap<String, (i64, i64, i64)>, BTreeMap<String, i64>) {
+    let truth: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
+    let (mut tract, mut unit) = (BTreeMap::new(), BTreeMap::new());
+    for h in truth.as_array().unwrap() {
+        let name = h["haplotype"].as_str().unwrap().to_string();
+        let (mut a, mut b) = (i64::MAX, 0);
+        for m in h["map"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|m| m.get("flank_ref_start0").is_none())
+        {
+            let (s, e) = (m["hap"][0].as_i64().unwrap(), m["hap"][1].as_i64().unwrap());
+            (a, b) = (a.min(s), b.max(e));
+            if let Some(seg) = m.get("segment") {
+                unit.insert(seg.as_str().unwrap().to_string(), e - s);
+            }
+        }
+        tract.insert(name, (a, b, h["length_bp"].as_i64().unwrap()));
+    }
+    (tract, unit)
 }
