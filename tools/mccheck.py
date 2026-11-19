@@ -42,11 +42,17 @@ def main(base, new, sets):
                 if ".stutter_" not in t["haplotype"]:
                     truth[t["locus"]].append(collections.Counter(u for g in t["segments"] for u in g["chain"]))
             rows = collections.defaultdict(dict)
-            for tag in (base, new):
-                calls = sorted(sw.glob(f"bench/*.{tag}.tralala_pack/calls.tsv"))
-                if len(calls) != 1:
-                    raise SystemExit(f"mccheck: {sw}: expected one calls.tsv for {tag}, found {len(calls)}")
-                for r in csv.DictReader(calls[0].read_text().splitlines(), delimiter="\t"):
+            calls = {tag: sorted(sw.glob(f"bench/*.{tag}.tralala_pack/calls.tsv")) for tag in (base, new)}
+            if not any(calls.values()):  # skipped only when the run's catalogue left out every truth locus
+                sk = sw / "catalogs" / "skipped.tsv"
+                left_out = {ln.split("\t")[0] for ln in sk.read_text().splitlines()} if sk.is_file() else set()
+                if set(truth) <= left_out:
+                    continue
+                raise SystemExit(f"mccheck: {sw}: no calls.tsv for {base} or {new} and its loci are not catalogue-skipped")
+            for tag, found in calls.items():
+                if len(found) != 1:
+                    raise SystemExit(f"mccheck: {sw}: expected one calls.tsv for {tag}, found {len(found)}")
+                for r in csv.DictReader(found[0].read_text().splitlines(), delimiter="\t"):
                     rows[r["locus"]][tag] = r
             for loc, by in rows.items():
                 if loc not in truth or all(by[t]["mc"] in (".", "") for t in by):
