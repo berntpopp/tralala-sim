@@ -231,6 +231,10 @@ pub enum Library {
         /// at the ends; multiplies the thinning weight (`library::Thinning`).
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         insert: Vec<[f64; 2]>,
+        /// Weight per segment id of a template containing a whole instance of that segment
+        /// (first unit start to last unit end); multiplies the thinning weight.
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        span_weight: BTreeMap<String, f64>,
         /// Stutter variants of each haplotype (`artefact::Stutter` or a preset name); library
         /// stage only, never in the truth.
         #[serde(
@@ -397,8 +401,8 @@ impl Library {
         }
     }
 
-    /// Capture/GC/insert/probe read thinning, when a WGS library sets `capture`, `gc`,
-    /// `insert` or `probes`.
+    /// Capture/GC/insert/span/probe read thinning, when a WGS library sets `capture`, `gc`,
+    /// `insert`, `span_weight` or `probes`.
     #[must_use]
     pub fn thinning(&self) -> Option<crate::library::Thinning<'_>> {
         match self {
@@ -406,17 +410,20 @@ impl Library {
                 capture,
                 gc,
                 insert,
+                span_weight,
                 probes,
                 ..
             } if !capture.is_empty()
                 || !gc.is_empty()
                 || !insert.is_empty()
+                || !span_weight.is_empty()
                 || probes.is_some() =>
             {
                 Some(crate::library::Thinning {
                     capture,
                     gc,
                     insert,
+                    span_weight,
                     probes: probes.as_ref(),
                 })
             }

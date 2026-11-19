@@ -118,8 +118,8 @@ fn check_one_library(
         });
         if let Some(id) = blind {
             return Err(format!(
-                "config: library {i}: capture/gc/insert thinning and adaptive sampling need read \
-                 origins, but adapter {id} only knows the haplotype"
+                "config: library {i}: capture/gc/insert/span_weight thinning and adaptive \
+                 sampling need read origins, but adapter {id} only knows the haplotype"
             ));
         }
     }
