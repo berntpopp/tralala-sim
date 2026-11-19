@@ -6,25 +6,27 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
 
 ## Unreleased — set of record changes after v0.4.0
 
-- **v5.3 tune is the tune set of record** (user decision, 2026-11-19), replacing v5.2 tune for verdicts. It is the
-  raw v5 tune processed with `gcheal --gc-run` per locus, then `gcbias --curve hg002 --ref` (#154, #160, #167), at
-  `C/tralala-v5.3/tune`; built by `C/bin2/multi53.sh` (one array task per config). v5.2 tune/heldout stay as
-  continuity rows; heldout is not yet reprocessed. Baseline R120 (`it4P14a`) on v5.3 tune, `expcard.py`: tralala band
-  367/389, missed 11, false 1, median |err| 0.13, PASS wrong 0; ExpansionHunter band 324, missed 48, median |err| 0.36
-  (v5.2: 372/8/0/0.12 vs EH 325/47/0.37). The extra misses are in the `other` motif class.
+- **v5.3 tune is the tune set of record** (user decision, 2026-11-19), replacing v5.2 tune for verdicts. It is the raw
+  v5 tune processed with `gcheal --gc-run` per locus, then `gcbias --curve hg002 --ref` (issue #154; PRs #160, #167),
+  at `C/tralala-v5.3/tune`; built by `C/bin2/multi53.sh` (one array task per config). v5.2 tune/heldout stay as
+  continuity rows; heldout is not yet reprocessed. Baseline R120 (`it4P14a`) on v5.3 tune, `expcard.py` (band =
+  expanded alleles called in the truth's clinical band): tralala band 367/389, missed 11, false 1, median |err| 0.13,
+  PASS wrong 0; ExpansionHunter band 324, missed 48, median |err| 0.36 (v5.2: 372/8/0/0.12 vs EH 325/47/0.37). The
+  extra misses are in the `other` motif class.
 - **Capture-exome cell** `C/tralala-exome2` (referee set for caller ws-13; exome is not for clinical use until it
   passes). 13 loci (C9orf72, both ARX, HOXA13-I/III, PHOX2B, FAME1_SAMD12, RCPS_EIF4A3, FECD3_TCF4, HTT, FMR1, FRAXE,
   FRAXG), 40 pack-drawn controls each plus expansions; ReSeq2 2x151, 150x on target. Targets are RefSeq curated CDS
   (34.6 Mb; the Twist Exome 2.0 BED is not redistributable) plus the C9orf72 and TCF4 repeats ±200 bp, which real
-  Twist exomes cover. The GC curve `[[0.5,1],[0.70,0.75],[0.75,0.6],[0.78,0.4],[0.81,0.06],[0.85,0.02],[1.0,0.01]]`
-  is fitted to the ratio of enclosing to overlapping reads per locus in real Twist exomes (private aggregates, not
-  in git), which drops sharply between fragment GC 0.77 and 0.81. `background` (#166) adds native reads at ExpansionHunter's four main
-  C9orf72 off-target sinks (chr5:177.37 Mb, chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1 kb). Scored by
-  `C/bin2/exscore.py` (per locus: controls wrong / inconclusive / no_call; expansions flagged or not). Acceptance
-  (user): wrong + inconclusive <= 2 % of covered controls per locus; every capture-detectable carrier flagged; a
-  no-call at an uncovered locus is correct.
-- **ONT panel cells** `C/ontpanel/` (adaptive-sampling panel, `native_ont_panel`, #162-#165): C9orf72 92-1457 units
-  (spanning, single-spanning and censored-only), FMR1 52/58/190/210, HTT 35/37/41, DMPK 48/52.
+  Twist exomes cover. Its GC curve is fitted to private real-exome aggregates (not in git) and drops sharply at high
+  fragment GC; the curve lives in the cell configs on the cluster. `background` (#166) adds native reads at
+  ExpansionHunter's four main C9orf72 off-target sinks (chr5:177.37 Mb, chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1
+  kb). Scored by `C/bin2/exscore.py` (per locus: controls wrong / inconclusive / no_call; expansions flagged or not).
+  Acceptance (user): wrong + inconclusive <= 2 % of covered controls per locus; every capture-detectable carrier
+  flagged; a no-call at an uncovered locus is correct.
+- **ONT panel cells** `C/ontpanel/` (adaptive-sampling panel, `native_ont_panel`, issue #162; PRs #163-#165): C9orf72
+  92-1457 units (spanning, single-spanning and censored-only), FMR1 52/58/190/210, HTT 35/37/41, DMPK 48/52.
+
+## v0.4.0 — judged caller v0.3.0
 
 Caller v0.3.0 = integration `0895a98`; its calls equal R120 (`20e0176`, tag `it4P14a`). GC tract efficiency
 (`gc_dropout.tract_efficiency`) ships off by default; its on-state was judged as `it4P15b` (287fdb4).
