@@ -21,6 +21,17 @@ fn root() -> PathBuf {
 /// Toy run (`native_basic` only, 200x) with `lib` appended to its library table, `threads`, and
 /// `adapters` (default the shipped ones).
 fn run(tag: &str, lib: &str, threads: u32, adapters: Option<&Path>) -> (Output, PathBuf) {
+    run_with(tag, "", lib, threads, adapters)
+}
+
+/// [`run`] with `copy2` added to the second copy's table (e.g. a `flank_deletion`).
+fn run_with(
+    tag: &str,
+    copy2: &str,
+    lib: &str,
+    threads: u32,
+    adapters: Option<&Path>,
+) -> (Output, PathBuf) {
     let dir = std::env::temp_dir().join(format!("tralala-thin-{tag}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
@@ -36,6 +47,10 @@ fn run(tag: &str, lib: &str, threads: u32, adapters: Option<&Path>) -> (Output, 
         .replace(
             "adapters = [\"native_basic\", \"fake\"]",
             "adapters = [\"native_basic\"]",
+        )
+        .replace(
+            "lengths = { aag = 18 }",
+            &format!("lengths = {{ aag = 18 }}\n  {copy2}"),
         )
         + lib;
     assert!(text.contains("adapters = [\"native_basic\"]"));
@@ -434,56 +449,81 @@ fn span_weight_zero_drops_templates_containing_the_whole_segment() {
     // `tract` = the locus interval between the 300 bp flanks: no kept template contains it,
     // also on a stutter molecule, whose tract is one unit shorter or longer than its parent's.
     let st = "stutter = { per_unit = 0.05 }\n";
-    let (plain, _, stutter) = tract_counts(&ok("span-tract-plain", st, 1));
+    let (plain, _, stutter, _) = tract_counts(&ok("span-tract-plain", st, 1));
     assert!(
         plain > 10 && stutter > 3,
         "{plain} whole, {stutter} on stutter molecules"
     );
     let lib = format!("{st}span_weight = {{ tract = 0.0 }}\n");
-    let (whole, part, _) = tract_counts(&ok("span-tract", &lib, 1));
+    let (whole, part, _, _) = tract_counts(&ok("span-tract", &lib, 1));
     assert_eq!(whole, 0);
     assert!(part > 0, "{part}");
     assert!(err("span-seg", "span_weight = { nope = 0.5 }\n", None).contains("span_weight.nope"));
     assert!(err("span-neg", "span_weight = { aag = -1.0 }\n", None).contains("finite and >= 0"));
 }
 
+#[test]
+fn span_weight_tract_follows_a_flank_deletion() {
+    // Copy 2 loses 50 bases of its 300 bp 5' flank, so its tract starts at 250, not 300.
+    let del = "flank_deletion = { side = \"left\", distance = 30, length = 50 }";
+    let go = |tag, lib| {
+        let (o, out) = run_with(tag, del, lib, 1, None);
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        tract_counts(&out)
+    };
+    let (whole, _, _, blind) = go("span-fdel-plain", "");
+    assert!(whole > 10 && blind > 3, "{whole} whole, {blind} blind");
+    let (whole, part, _, blind) = go("span-fdel", "span_weight = { tract = 0.0 }\n");
+    assert_eq!(whole, 0);
+    // Templates missing only the shifted tract start do not contain the tract: they are kept.
+    assert!(part > 0 && blind > 3, "{part} partial, {blind} blind");
+}
+
 /// (templates containing the whole tract, templates overlapping it partially, the first count
-/// on stutter molecules). A stutter row's coordinates are on its molecule: parent length ± one unit of the
-/// slipped segment (`stutter:<sign>:<segment>:<index>`).
-fn tract_counts(out: &Path) -> (usize, usize, usize) {
+/// on stutter molecules, partial templates that contain `[300, tract end)`, i.e. the tract as a
+/// flank-deletion-blind 300 bp flank would place it). The tract of a haplotype is its map's
+/// non-flank records. A stutter row's coordinates are on its molecule: the tract end ± one unit
+/// of the slipped segment (`stutter:<sign>:<segment>:<index>`).
+fn tract_counts(out: &Path) -> (usize, usize, usize, usize) {
     let truth: Value =
         serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
-    let (mut len, mut unit) = (BTreeMap::new(), BTreeMap::new());
+    let (mut tract, mut unit) = (BTreeMap::new(), BTreeMap::new());
     for h in truth.as_array().unwrap() {
         let name = h["haplotype"].as_str().unwrap().to_string();
-        len.insert(name, h["length_bp"].as_i64().unwrap());
+        let (mut a, mut b) = (i64::MAX, 0);
         for m in h["map"]
             .as_array()
             .unwrap()
             .iter()
-            .filter(|m| m.get("segment").is_some())
+            .filter(|m| m.get("flank_ref_start0").is_none())
         {
-            let span = m["hap"][1].as_i64().unwrap() - m["hap"][0].as_i64().unwrap();
-            unit.insert(m["segment"].as_str().unwrap().to_string(), span);
+            let (s, e) = (m["hap"][0].as_i64().unwrap(), m["hap"][1].as_i64().unwrap());
+            (a, b) = (a.min(s), b.max(e));
+            if let Some(seg) = m.get("segment") {
+                unit.insert(seg.as_str().unwrap().to_string(), e - s);
+            }
         }
+        tract.insert(name, (a, b, h["length_bp"].as_i64().unwrap()));
     }
-    let (mut whole, mut part, mut stutter) = (0, 0, 0);
+    let (mut whole, mut part, mut stutter, mut blind) = (0, 0, 0, 0);
     for r in rows(out) {
-        let mut l = len[r[1].as_str()];
+        let (start, mut end, mut len) = tract[r[1].as_str()];
         let slipped = r[10] != ".";
         if slipped {
             let f: Vec<&str> = r[10].split(':').collect();
             assert_eq!(f[0], "stutter", "{}", r[10]);
-            l += f[1].parse::<i64>().unwrap() * unit[f[2]];
+            let d = f[1].parse::<i64>().unwrap() * unit[f[2]];
+            (end, len) = (end + d, len + d);
         }
         let (s, e): (i64, i64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
-        assert!(e <= l, "{}: end {e} past molecule length {l}", r[0]);
-        if s <= 300 && e >= l - 300 {
+        assert!(e <= len, "{}: end {e} past molecule length {len}", r[0]);
+        if s <= start && e >= end {
             whole += 1;
             stutter += usize::from(slipped);
-        } else if s < l - 300 && e > 300 {
+        } else if s < end && e > start {
             part += 1;
+            blind += usize::from(s <= 300 && e >= end);
         }
     }
-    (whole, part, stutter)
+    (whole, part, stutter, blind)
 }
