@@ -78,6 +78,9 @@ def thin(sweep, locus, out, reads=None, p=P_DROP, gc_min=GC_MIN):
             raise SystemExit(f"gcthin: {src / f'L0.reseq2.{mate}.fastq'} is missing (a skipped gcheal writes none)")
     base = dict(tr)
     frag = fragments(sweep, hs, tr)
+    with open(manifest(src, sweep)) as fh:  # only reads still in src: an earlier gcbias/gcthin step may have dropped some
+        present = {ln.split("\t", 1)[0] for ln in fh}
+    frag = {k: v for k, v in frag.items() if k in present}
     drop, n_in = set(), 0
     for name, (h, s, e, _) in frag.items():
         b = next((x for x in base if h == x or x + ".stutter_" in h), None)
