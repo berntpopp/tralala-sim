@@ -6,10 +6,10 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
 
 ## Unreleased — set of record changes after v0.4.0
 
-- **v5.4 tune is the tune set of record** (user decision, 2026-11-20), replacing v5.3, which stays as a continuity
+- **v5.4 tune is the tune set of record** (user decision, 2026-11-19), replacing v5.3, which stays as a continuity
   row. v5.3 dropped gcthin and put ~17 % too many fragment ends inside GC >= 0.85 tracts (read-start density
   tract/flank 1.11 vs 0.91 in real HG002, real three-sample mean 0.95; #142). v5.4 = v5.3 + gcthin (p 0.14) after
-  gcbias (`C/bin2/multi53.sh` with `THIN_P=0.14`; gcthin chaining fix #179), at `C/tralala-v5.4/tune`: 0.98. Baseline
+  gcbias (`C/bin2/multi53.sh` with `THIN_P=0.14`; gcthin chaining fix #179), at `C/tralala-v5.4/tune` (GC >= 0.85 tract/flank now 0.98, real mean 0.95; tune only, heldout not reprocessed — the fresh sealed v6 set uses the v5.3 processing). Baseline
   caller 7d8875f (`it4P21a`): band 370/389, missed 9, false 0, PASS wrong 0; ExpansionHunter band 322, missed 50.
   GC-polyAla median |err| is 0.15 (0.10 on v5.3): realistic in-tract evidence is scarcer.
 - **EIF4A3 policy** (user decision): tune expansions built from unit A (default class, not a biological RCPS allele;
