@@ -185,7 +185,7 @@ pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
 
 /// Capture + GC + insert-length + probe read thinning of a WGS library (`Thinning`).
 mod thinning;
-pub use thinning::Thinning;
+pub use thinning::{HapSpans, TRACT, Thinning};
 
 const fn one_f64() -> f64 {
     1.0

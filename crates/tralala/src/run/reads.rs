@@ -121,7 +121,7 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
         if thin.is_some_and(|t| {
             !t.keep(
                 &job.asm,
-                &job.probes,
+                (&job.probes, job.target),
                 span.map(|(s, e, _)| (s, e)),
                 &mut rng,
             )

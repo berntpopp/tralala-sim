@@ -73,13 +73,18 @@ pub(super) fn load_paralogs(
 
 /// Library checks that need the packs and adapters (all hard errors).
 pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> Res<()> {
-    let segments: BTreeSet<&str> = loci
-        .iter()
-        .flat_map(|l| {
-            let classes = l.pack.allele_classes.iter().flat_map(|c| &c.segments);
-            l.pack.segments.iter().chain(classes).map(Segment::id)
-        })
-        .collect();
+    // `reference` segments are map flanks without units: thinning keys cannot name them.
+    let ids = |reference: bool| -> BTreeSet<&str> {
+        loci.iter()
+            .flat_map(|l| {
+                let classes = l.pack.allele_classes.iter().flat_map(|c| &c.segments);
+                l.pack.segments.iter().chain(classes)
+            })
+            .filter(|s| matches!(s, Segment::Reference { .. }) == reference)
+            .map(Segment::id)
+            .collect()
+    };
+    let (reference, segments) = (ids(true), ids(false));
     let problems = cfg.artefact_problems();
     if !problems.is_empty() {
         return Err(format!("config: {}", problems.join("; ")));
@@ -89,7 +94,13 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
         .get(&cfg.sample.build)
         .is_some_and(|r| r.align == AlignTo::Genome);
     for (i, lib) in cfg.library.iter().enumerate() {
-        check_one_library(lib, i, &cfg.sample.build, genome, (&segments, sims))?;
+        check_one_library(
+            lib,
+            i,
+            &cfg.sample.build,
+            genome,
+            (&segments, &reference, sims),
+        )?;
     }
     Ok(())
 }
@@ -99,11 +110,11 @@ fn check_one_library(
     i: usize,
     build: &str,
     genome: bool,
-    (segments, sims): (&BTreeSet<&str>, &Sims),
+    (segments, reference, sims): (&BTreeSet<&str>, &BTreeSet<&str>, &Sims),
 ) -> Res<()> {
     let (adapters, align) = lib.adapters();
     if let Some(t) = lib.thinning() {
-        let problems = t.check(segments);
+        let problems = t.check(segments, reference);
         if !problems.is_empty() {
             return Err(format!("config: library {i}: {}", problems.join("; ")));
         }

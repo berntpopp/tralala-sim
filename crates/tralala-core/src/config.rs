@@ -231,8 +231,8 @@ pub enum Library {
         /// at the ends; multiplies the thinning weight (`library::Thinning`).
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         insert: Vec<[f64; 2]>,
-        /// Weight per segment id of a template containing a whole instance of that segment
-        /// (first unit start to last unit end); multiplies the thinning weight.
+        /// Weight per segment id (or `tract`, the locus interval between the flanks) of a
+        /// template containing a whole instance of it; multiplies the thinning weight.
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         span_weight: BTreeMap<String, f64>,
         /// Stutter variants of each haplotype (`artefact::Stutter` or a preset name); library
