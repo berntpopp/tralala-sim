@@ -7,7 +7,7 @@ came from.
 - **`native_basic`:** built in. Uniform fragments, paired or single-end, substitution errors, fixed
   Phred qualities. Needs no external tool, so it drives the smoke test, CI and golden files.
   Optional params (all default off, so older configs give the same reads): `ins_rate` / `del_rate`
-  (per-base indels), `read_len_sd` (single-end read lengths normal around `read_len`), `gc_run_stall` (per-bp stop probability of a single-end read inside G/C runs >= 12 bp; ONT pore stalls) and `tags`
+  (per-base indels), `read_len_sd` (single-end read lengths normal around `read_len`), `gc_run_stall` (per-bp stop probability of a single-end read inside G/C runs >= 12 bp; ONT pore stalls), `end_junk` (probability of a soft-clippable random end of 10-25 % of the read) and `tags`
   (SAM tags on every read, e.g. `rq:f:0.999` for HiFi tools). With a WGS library's `stutter` they make
   a calibratable native HiFi model (#65): `adapters/native_hifi.toml` with a WGS library
   `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` matches HG002 Revio spanning-read length errors

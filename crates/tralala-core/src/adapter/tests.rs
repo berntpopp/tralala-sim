@@ -210,6 +210,7 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         ins_rate: 0.0,
         del_rate: 0.0,
         gc_run_stall: 0.0,
+        end_junk: 0.0,
         tags: String::new(),
     }
 }
@@ -536,4 +537,55 @@ fn native_gc_run_stall_stops_reads_inside_gc_runs() {
         ))
     };
     assert!(NativeBasic::from_def(&def("0.001").unwrap()).is_err()); // needs read_len_sd (single-end spread)
+}
+
+#[test]
+fn native_end_junk_adds_clippable_ends_only_when_set() {
+    let seq: Vec<u8> = b"ACGTTGCA".repeat(2000);
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Reads(300),
+        seed: 5,
+        threads: 1,
+    };
+    let mut nb = native(None, 0.0);
+    nb.read_len = 3000;
+    nb.read_len_sd = 500;
+    let off = nb.simulate(&job).unwrap();
+    for (r, o) in off.r1.iter().zip(&off.origins) {
+        let (s, e, _) = o.unwrap();
+        assert_eq!(r.seq.len() as u64, e - s);
+    }
+    nb.end_junk = 0.5;
+    let on = nb.simulate(&job).unwrap();
+    assert_eq!(on, nb.simulate(&job).unwrap()); // deterministic
+    let longer = on
+        .r1
+        .iter()
+        .zip(&on.origins)
+        .filter(|(r, o)| {
+            let (s, e, _) = o.unwrap();
+            r.seq.len() as u64 > e - s
+        })
+        .count();
+    assert!(
+        (100..200).contains(&longer),
+        "about half carry junk: {longer}"
+    );
+    for (r, o) in on.r1.iter().zip(&on.origins) {
+        let (s, e, _) = o.unwrap();
+        let span = e - s;
+        assert!(r.seq.len() as u64 * 100 <= span * 126 && r.qual.len() == r.seq.len());
+        let want = &seq[usize::try_from(s).unwrap()..usize::try_from(e).unwrap()];
+        let want = if o.unwrap().2 == '+' {
+            want.to_vec()
+        } else {
+            revcomp(want)
+        };
+        assert!(
+            r.seq.starts_with(&want),
+            "template first, junk only at the 3' end"
+        );
+    }
 }

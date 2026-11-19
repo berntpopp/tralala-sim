@@ -152,5 +152,5 @@ existing `adaptive = { buffer_bp, reject_len, enrichment }` block. Validated as 
 1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read length alone gives:
 the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 bp, single-end reads only) models pore
 stalls, and the panel adapter sets 0.002. With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
-a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Not modelled:
-soft-clipped adapter/chimera ends (11-19 % of real reads).
+a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` 0.15.
+(real: 11-19 % of reads > 10 % clipped).

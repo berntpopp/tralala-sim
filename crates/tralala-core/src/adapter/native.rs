@@ -27,6 +27,9 @@ pub struct NativeBasic {
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `GC_RUN_BP` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
+    /// Probability that a single-end read carries random non-template sequence (10-25 % of its
+    /// length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
+    pub end_junk: f64,
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
@@ -74,6 +77,21 @@ fn tags(def: &AdapterDef, p: &mut Vec<String>) -> String {
     tags
 }
 
+/// Every param a `kind = "native"` adapter may set.
+const KNOWN: &[&str] = &[
+    "read_len",
+    "fragment_mean",
+    "fragment_sd",
+    "error_rate",
+    "qual",
+    "read_len_sd",
+    "ins_rate",
+    "del_rate",
+    "tags",
+    "gc_run_stall",
+    "end_junk",
+];
+
 impl NativeBasic {
     /// Build from a `kind = "native"` adapter's params (`read_len`, `fragment_mean`, ...).
     pub fn from_def(def: &AdapterDef) -> crate::Result<Self> {
@@ -81,19 +99,7 @@ impl NativeBasic {
         if def.kind != AdapterKind::Native {
             p.push("NativeBasic needs kind = \"native\"".into());
         }
-        let known = [
-            "read_len",
-            "fragment_mean",
-            "fragment_sd",
-            "error_rate",
-            "qual",
-            "read_len_sd",
-            "ins_rate",
-            "del_rate",
-            "tags",
-            "gc_run_stall",
-        ];
-        for k in def.params.keys().filter(|k| !known.contains(&k.as_str())) {
+        for k in def.params.keys().filter(|k| !KNOWN.contains(&k.as_str())) {
             p.push(format!("unknown native param {k:?}"));
         }
         let read_len: u32 = param(def, "read_len", &mut p).unwrap_or(0);
@@ -111,7 +117,8 @@ impl NativeBasic {
         if read_len_sd > 0 && fragment_mean.is_some() {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
-        let gc_run_stall = stall_param(def, fragment_mean.is_none() && read_len_sd > 0, &mut p);
+        let (gc_run_stall, end_junk) =
+            probs(def, fragment_mean.is_none() && read_len_sd > 0, &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -133,6 +140,7 @@ impl NativeBasic {
             ins_rate,
             del_rate,
             gc_run_stall,
+            end_junk,
             tags,
         })
     }
@@ -190,7 +198,14 @@ impl NativeBasic {
     }
 
     fn record(&self, n: u64, bases: &[u8], rng: &mut Stream) -> FastqRecord {
-        let seq = self.with_errors(bases, rng);
+        let mut seq = self.with_errors(bases, rng);
+        if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
+            // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
+            // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
+            let junk_len =
+                (seq.len() * (10 + usize::try_from(rng.below(16)).unwrap_or(0))).div_euclid(100); // 10-25 %
+            seq.extend((0..junk_len).map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]));
+        }
         FastqRecord {
             name: format!("nb{n}"),
             qual: vec![self.qual + 33; seq.len()],
@@ -253,14 +268,24 @@ impl NativeBasic {
     }
 }
 
-/// `gc_run_stall`: a per-bp probability in [0, 1), only for single-end reads with `read_len_sd`.
-fn stall_param(def: &AdapterDef, single_spread: bool, p: &mut Vec<String>) -> f64 {
-    let v: f64 = param(def, "gc_run_stall", p).unwrap_or(0.0);
+/// `gc_run_stall` and `end_junk` (single-end reads with a length spread only).
+fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
+    (
+        stall_param(def, "gc_run_stall", se, p),
+        stall_param(def, "end_junk", se, p),
+    )
+}
+
+/// A probability param (`gc_run_stall`, `end_junk`) in [0, 1), only for single-end reads with `read_len_sd`.
+fn stall_param(def: &AdapterDef, key: &str, single_spread: bool, p: &mut Vec<String>) -> f64 {
+    let v: f64 = param(def, key, p).unwrap_or(0.0);
     if !(0.0..1.0).contains(&v) {
-        p.push("param gc_run_stall must be in [0, 1)".into());
+        p.push(format!("param {key} must be in [0, 1)"));
     }
     if v > 0.0 && !single_spread {
-        p.push("param gc_run_stall is for single-end reads with read_len_sd".into());
+        p.push(format!(
+            "param {key} is for single-end reads with read_len_sd"
+        ));
     }
     v
 }
