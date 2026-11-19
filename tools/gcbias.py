@@ -2,7 +2,7 @@
 """gcbias: reweight a sweep's fragments to a real fragment-GC coverage curve (issue #154). Opt-in post-processing for
 new cells only; frozen sets are never rewritten.
 
-    python3 -I tools/gcbias.py SWEEP_DIR OUT_DIR [--reads DIR] [--curve hg002|chm]
+    python3 -I tools/gcbias.py SWEEP_DIR OUT_DIR [--reads DIR] [--curve hg002|chm] [--ref FASTA]
 
 ReSeq2 (HG002 profile) shows no high-GC dropout on tralala's locus haplotypes: on the same 69 locus windows, aligned
 proper-pair fragments at fragment GC 0.75-0.90 are 1.1-1.4x expected, against 0.74-0.97 in real HG002 (NovaSeq,
@@ -45,18 +45,14 @@ def weight(curve, g):
 
 
 def reference_hap(sweep, h, ref):
-    """A paralog/background haplotype: its reference interval from provenance.json inputs ("paralog/{h}" or
-    "background/{lib}/{h}"), fetched from ref and checked against the recorded SHA-256."""
+    """A paralog/background haplotype of library 0 (the L0 reads gcbias reads): its reference interval from
+    provenance.json inputs ("paralog/{h}" or "background/0/{h}"), fetched from ref and checked against the SHA-256."""
     inputs = json.loads((sweep / "provenance.json").read_text()).get("inputs", {}) if (sweep / "provenance.json").is_file() else {}
-    hits = {json.dumps(v, sort_keys=True): v for k, v in inputs.items()
-            if isinstance(v, dict) and k.split("/")[0] in ("paralog", "background") and k.split("/")[-1] == h}
-    if not hits:
+    v = inputs.get(f"paralog/{h}") or inputs.get(f"background/0/{h}")
+    if v is None:
         raise SystemExit(f"gcbias: {sweep}: haplotype {h} is not in haplotypes.fa nor a paralog/background input")
-    if len(hits) > 1:
-        raise SystemExit(f"gcbias: {sweep}: haplotype {h} names {len(hits)} different reference intervals")
     if ref is None:
         raise SystemExit(f"gcbias: {sweep}: haplotype {h} is reference-only; pass --ref FASTA")
-    v = next(iter(hits.values()))
     seq = Fasta(ref).fetch(v["chrom"], v["start0"], v["end"])
     if hashlib.sha256(seq.encode()).hexdigest() != v["sha256"]:
         raise SystemExit(f"gcbias: {sweep}: {ref} at {v['chrom']}:{v['start0']}-{v['end']} does not match {h}'s SHA-256")

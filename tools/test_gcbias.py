@@ -102,16 +102,22 @@ class GcBias(unittest.TestCase):
             (Path(t) / "r.fa").write_text(">chr1\n" + "".join(g[i:i + 60] + "\n" for i in range(0, len(g), 60)))
             (Path(t) / "r.fa.fai").write_text(f"chr1\t{len(g)}\t6\t60\t61\n")
             par = {"chrom": "chr1", "start0": 600, "end": 1200, "sha256": hashlib.sha256(g[600:].encode()).hexdigest()}
-            (sw / "provenance.json").write_text(json.dumps({"inputs": {"paralog/P.paralog1": par}}))
+            bg = {"chrom": "chr1", "start0": 0, "end": 600, "sha256": hashlib.sha256(g[:600].encode()).hexdigest()}
+            # library 1's background1 is another interval: only library 0's (the L0 reads) may be used
+            other = dict(bg, start0=100, end=700)
+            (sw / "provenance.json").write_text(json.dumps({"inputs": {"paralog/P.paralog1": par, "background/0/background1": bg,
+                                                                        "background/1/background1": other}}))
             man = sw / "reads" / "L0.reseq2.manifest.tsv"
-            man.write_text(man.read_text() + "".join(f"p{i}\tP.paralog1\t.\t{i}\t{i + 300}\t+\t.\n" for i in range(50)))
+            man.write_text(man.read_text() + "".join(f"p{i}\tP.paralog1\t.\t{i}\t{i + 300}\t+\t.\n" for i in range(50))
+                           + "".join(f"b{i}\tbackground1\t.\t{i}\t{i + 300}\t+\t.\n" for i in range(10)))
             for mate in ("R1", "R2"):
                 f = sw / "reads" / f"L0.reseq2.{mate}.fastq"
-                f.write_text(f.read_text() + "".join(f"@p{i}\nACGT\n+\nIIII\n" for i in range(50)))
+                f.write_text(f.read_text() + "".join(f"@{x}\nACGT\n+\nIIII\n" for x in [f"p{i}" for i in range(50)] + [f"b{i}" for i in range(10)]))
             with self.assertRaises(SystemExit):
                 reweight(sw, Path(t) / "a")  # reference-only: needs --ref
             r = reweight(sw, Path(t) / "b", ref=Path(t) / "r.fa")
             self.assertEqual(r["bins"][19][1], 50)  # the paralog's 50 pure-GC fragments, weighted from the reference
+            self.assertEqual(r["bins"][0][1], 50 + 10)  # 50 AT stutter molecules + background1 (library 0, the AT half)
             par["sha256"] = "0" * 64
             (sw / "provenance.json").write_text(json.dumps({"inputs": {"paralog/P.paralog1": par}}))
             with self.assertRaises(SystemExit):
