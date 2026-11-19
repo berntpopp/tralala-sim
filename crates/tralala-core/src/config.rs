@@ -244,6 +244,10 @@ pub enum Library {
         /// Probe-based hybrid capture (`crate::capture::Probes`).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         probes: Option<crate::capture::Probes>,
+        /// BED of genome background intervals, each simulated as a reference haplotype
+        /// `background{k}` at the library coverage (off-target sinks for exomes and panels).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        background: Option<String>,
     },
     Amplicon {
         assay: String,
@@ -449,6 +453,15 @@ impl Library {
     pub const fn paralogs(&self) -> bool {
         matches!(self, Self::Wgs { paralogs: true, .. })
     }
+
+    /// The library's genome background BED, when a WGS library sets `background`.
+    #[must_use]
+    pub fn background(&self) -> Option<&str> {
+        match self {
+            Self::Wgs { background, .. } => background.as_deref(),
+            _ => None,
+        }
+    }
 }
 
 impl RunConfig {
@@ -597,5 +610,21 @@ mod tests {
             let e = cfg(threads, sex, &extra).expect_err(needle).to_string();
             assert!(e.contains(needle), "{needle:?} not in {e}");
         }
+    }
+
+    #[test]
+    fn wgs_background_parses_and_round_trips() {
+        let base = "[run]\nseed = 1\nout_dir = \"o\"\n[reference.b]\nfasta = \"f\"\n\
+            [sample]\nbuild = \"b\"\nsex = \"XX\"\n[[locus]]\npack = \"p\"\n\
+            [[library]]\nkind = \"wgs\"\nadapters = [\"a\"]\ncoverage = 30.0\n";
+        let plain = RunConfig::from_toml(base).expect("valid");
+        assert_eq!(plain.library[0].background(), None);
+        let text = toml::to_string(&plain).expect("serialise");
+        assert!(!text.contains("background"), "{text}");
+        let cfg =
+            RunConfig::from_toml(&format!("{base}background = \"sinks.bed\"\n")).expect("valid");
+        assert_eq!(cfg.library[0].background(), Some("sinks.bed"));
+        let again = RunConfig::from_toml(&toml::to_string(&cfg).expect("serialise"));
+        assert_eq!(again.expect("round trip"), cfg);
     }
 }

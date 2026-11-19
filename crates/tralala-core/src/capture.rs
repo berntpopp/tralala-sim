@@ -113,7 +113,16 @@ pub(crate) fn parse_bed_raw(text: &str, what: &str) -> crate::Result<Bed> {
 /// Parse a BED: `chrom start end [...]`, tab-separated; blank, `#`, `track` and `browser` lines
 /// are skipped. Malformed lines and `start >= end` are errors naming the line.
 pub fn parse_bed(text: &str) -> crate::Result<Bed> {
-    let mut bed = parse_bed_raw(text, "probes")?;
+    parse_bed_merged(text, "probes")
+}
+
+/// [`parse_bed`] for a `wgs` library's genome `background` BED (errors name `background`).
+pub fn parse_background(text: &str) -> crate::Result<Bed> {
+    parse_bed_merged(text, "background")
+}
+
+fn parse_bed_merged(text: &str, what: &str) -> crate::Result<Bed> {
+    let mut bed = parse_bed_raw(text, what)?;
     for v in bed.values_mut() {
         let mut merged: Vec<(u64, u64)> = Vec::with_capacity(v.len());
         for &(s, e) in v.iter() {
