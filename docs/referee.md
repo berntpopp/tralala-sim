@@ -33,6 +33,29 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
   class (`pathogenic_canonical`, `pathogenic_small_insertion`, `pathogenic`) and 4 benign default-class expansions of
   150-700 units, which length alone cannot tell from carriers. Target: normals and benign expansions unaffected,
   carriers affected.
+- **Fresh sealed held-out set v6** `C/tralala-v6.3/heldout` (issue #159; created 2026-11-19): the v3 heldout design
+  (all strata) on fresh read seeds, with every repeat length of 5 or more units jittered by a secret seed (±2 units
+  below 50, ±15 % at 50 or more), so no tuned caller has seen these genotypes; raw sim `C/tralala-v6/heldout` (sim
+  e941956), then the v5.3 processing (`gcheal --gc-run`, `gcbias --curve hg002 --ref`). Generator `C/bin2/v6make.py`;
+  the seed is in `C/tralala-v6/SEALED.txt` (mode 600) and is never shared; the read seeds are withheld too. Scored
+  once, at the next caller release, counts only. Counts-only reference for caller 7d8875f (`it4P21a`), taken when the
+  set was built: tralala band 357/375, missed 7, false 5, median |err| 0.12, PASS wrong 0; ExpansionHunter band 315,
+  missed 42. The v5.2 heldout, gated on every rung, becomes a tuning set (`tune2`).
+- **Low-quality stress cell** `C/tralala-lowq` (issue #156): the v5 tune reseq2 configs on fresh seeds, simulated with
+  a ReSeq2 profile trained on CHM1/CHM13 HiSeq X (ERR1341796, older chemistry, lower base quality; `C/adapters-chm`).
+  Baseline 7d8875f: tralala band 368/389, missed 11, false 2, PASS wrong 0; ExpansionHunter band 310. Gate like gcab:
+  no new wrong PASS.
+- **FAME/motif-gated cells** (caller ws-15) beside `C/tralala-fame`: `tralala-fame2` (SCA37_DAB1 normals, carriers and
+  benign long AAAAT expansions; FAME3 carriers with only 5-8 TTCAT units), `tralala-fame3x` (one BAM with FAME1,
+  FAME3, FAME8 and SCA37 for MAPQ-0 cross-mapping; a plain default-class minority; 2-5 % pathogenic-class minorities,
+  which must never be called affected), `tralala-fame4` (FAME3 short-insertion carriers on a harsh ONT profile,
+  `native_ont_panel_stall` (the `native_ont_panel` parameters without `end_junk`: ~1 % substitutions, 0.5 %
+  insertions, 1 % deletions, `gc_run_stall` 0.002; cluster copy at `C/ontpanel/adapters`); CANVAS_RFC1 benign, carrier
+  and biallelic genotypes on the three arms below plus `native_ont_panel_stall`), `tralala-fame5` (carriers at 15x and
+  10x). Arms: ReSeq2 30x, native_hifi 30x, native_ont 30x. Scored by `C/bin2/famescore.py TAG`: a carrier called
+  unaffected is a false negative, a normal, benign or minority genotype called affected a false positive; target 0 of
+  each. Multi-locus sweep keys combine as a cartesian product, so each fame3x cross-mapping config holds 81 replicate
+  sweeps.
 - **ONT panel cells** `C/ontpanel/` (adaptive-sampling panel, `native_ont_panel`, issue #162; PRs #163-#165): C9orf72
   92-1457 units (spanning, single-spanning and censored-only), FMR1 52/58/190/210, HTT 35/37/41, DMPK 48/52.
 
