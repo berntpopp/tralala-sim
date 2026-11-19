@@ -254,16 +254,7 @@ fn wgs_jobs<'a>(
         // ponytail: a paralog takes the locus copy number and is one haploid job at the library
         // coverage (the total over all copies); upgrade: a chrom_class per paralog.
         let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
-        jobs.extend(background.map(|(chrom, p)| Job {
-            probes: probes(p, chrom, None),
-            asm: Cow::Borrowed(p),
-            offset: 0,
-            len: p.sequence.len(),
-            quantity: Quantity::Coverage(coverage * m),
-            artefact: None,
-            templates: Vec::new(),
-            target: None,
-        }));
+        jobs.extend(background.map(|(chrom, p)| reference_job(chrom, p, bed, coverage * m)));
     }
     Ok(jobs)
 }
@@ -303,20 +294,28 @@ fn background_jobs<'a>(lib: &Library, li: usize, beds: &'a super::probes::Beds) 
     let m = lib.thinning().map_or(1.0, |t| t.max_weight())
         * lib.adaptive().map_or(1.0, |a| a.enrichment);
     let bed = beds.probes.get(&li);
+    // ponytail: background ignores the sample sex (an interval on a contig the sample lacks
+    // still gets reads); upgrade: a chrom_class per interval, as for loci.
     let bg = beds.background.get(&li).into_iter().flatten();
-    bg.map(|(chrom, p)| Job {
+    bg.map(|(chrom, p)| reference_job(chrom, p, bed, coverage * m))
+        .collect()
+}
+
+/// A whole reference haplotype (paralog or `background`) on `chrom` as one haploid job at
+/// `coverage`: no locus target, no artefact, probe spans mapped 1:1.
+fn reference_job<'a>(chrom: &str, p: &'a Assembled, bed: Option<&Bed>, coverage: f64) -> Job<'a> {
+    Job {
         probes: bed
             .map(|b| hap_spans(&p.map, b.get(chrom).map_or(&[], Vec::as_slice), None))
             .unwrap_or_default(),
         asm: Cow::Borrowed(p),
         offset: 0,
         len: p.sequence.len(),
-        quantity: Quantity::Coverage(coverage * m),
+        quantity: Quantity::Coverage(coverage),
         artefact: None,
         templates: Vec::new(),
         target: None,
-    })
-    .collect()
+    }
 }
 
 /// Library `li`'s jobs. Amplicon artefacts (streams `artefact/{li}/...`) follow their parent.

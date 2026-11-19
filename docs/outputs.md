@@ -296,11 +296,16 @@ gc       = "pcr"                       # optional
   `hap` = `background{k}` (not in `truth.json`); the reference position is
   `inputs["background/{library}/background{k}"].start0` in `provenance.json` plus `hap_start`, on
   its `chrom`. `inputs["background/{library}"]` is the BED's SHA-256. With `align`, the build's
-  reference must use `align = "genome"`. Without `background`, runs are unchanged.
+  reference must use `align = "genome"`. An interval overlapping a locus window (the repeat ±
+  its flanks) is an error, as are more than 1,000 merged intervals. Background ignores the sample
+  sex: an interval on a contig the sample lacks (chrY in an XX sample) still gets reads. Without
+  `background`, runs are unchanged.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
-  `background` intervals only, at most 1 Mb per library. Upgrade: per-probe efficiency from a
-  fitted twin, and a whole-genome background (spike-in, `--background`).
+  `background` intervals only, at most 1 Mb per library; each background interval is one job
+  whose fragments stop at its ends, so very short islands lose edge coverage. Upgrade: per-probe
+  efficiency from a fitted twin, padding each interval by the fragment length, and a whole-genome
+  background (spike-in, `--background`).
 
 ## Adaptive sampling (`wgs` libraries)
 

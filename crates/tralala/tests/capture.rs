@@ -200,4 +200,10 @@ fn background_bed_adds_reference_reads_per_interval() {
     // Bad backgrounds are hard errors.
     assert!(err("bg-contig", "chrZ\t1\t9\n", lib).contains("\"chrZ\" is not in"));
     assert!(err("bg-empty", "chrT\t5\t5\n", lib).contains("background: line 1"));
+    // chrT [3500, 3600) overlaps the toy locus window (3' flank ends at 3560).
+    let e = err("bg-locus", "chrT\t3500\t3600\n", lib);
+    assert!(
+        e.contains("chrT:3500-3600 overlaps") && e.contains("TOY_STR"),
+        "{e}"
+    );
 }

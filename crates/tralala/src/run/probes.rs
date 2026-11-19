@@ -35,7 +35,7 @@ pub(super) fn load(
     let mut background = BTreeMap::new();
     for (i, lib) in cfg.library.iter().enumerate() {
         if let Some(path) = lib.background() {
-            background.insert(i, load_background(cfg, i, path, inputs)?);
+            background.insert(i, load_background(cfg, (i, path), loci, inputs)?);
         }
         match lib {
             Library::Wgs {
@@ -77,17 +77,21 @@ pub(super) fn load(
     })
 }
 
-/// ponytail: at most 1 Mb of background per library, held in memory and simulated whole;
-/// upgrade: stream large backgrounds (a whole exome off-target BED) in chunks.
+/// ponytail: at most 1 Mb and 1,000 merged intervals of background per library, held in memory;
+/// each interval is one simulator job whose fragments cannot extend past its ends, so very short
+/// islands lose edge coverage. Upgrade: stream large backgrounds in chunks, and pad each interval
+/// by the fragment length.
 const MAX_BACKGROUND_BP: u64 = 1_000_000;
+const MAX_BACKGROUND_INTERVALS: usize = 1_000;
 
-/// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes `background{k}`, each
-/// with a single flank record onto the reference; records `inputs["background/{i}"]` (the BED's
-/// SHA-256) and `inputs["background/{i}/background{k}"]` (chrom, interval, sequence SHA-256).
+/// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
+/// `background{k}`, each with a single flank record onto the reference; records
+/// `inputs["background/{i}"]` (the BED's SHA-256) and `inputs["background/{i}/background{k}"]`
+/// (chrom, interval, sequence SHA-256). An interval overlapping a locus window is an error.
 fn load_background(
     cfg: &RunConfig,
-    i: usize,
-    path: &str,
+    (i, path): (usize, &str),
+    loci: &[Locus],
     inputs: &mut BTreeMap<String, Value>,
 ) -> Res<Vec<(String, Assembled)>> {
     let (text, bed) = read_checked(cfg, path, parse_background)?;
@@ -96,6 +100,28 @@ fn load_background(
         return Err(format!(
             "{path}: background covers {total} bp, more than the {MAX_BACKGROUND_BP} bp limit"
         ));
+    }
+    let n = bed.values().map(Vec::len).sum::<usize>();
+    if n > MAX_BACKGROUND_INTERVALS {
+        return Err(format!(
+            "{path}: background has {n} merged intervals, more than the \
+             {MAX_BACKGROUND_INTERVALS} limit"
+        ));
+    }
+    // A background over a locus window would add a reference-allele copy of the locus.
+    for l in loci {
+        let b = &l.pack.builds[&l.build];
+        let (ws, we) = (
+            b.start0.saturating_sub(l.flank5.len() as u64),
+            b.end + l.flank3.len() as u64,
+        );
+        let ivs = bed.get(&l.chrom).map_or(&[][..], Vec::as_slice);
+        if let Some((s, e)) = ivs.iter().find(|&&(s, e)| s < we && ws < e) {
+            return Err(format!(
+                "{path}: background {}:{s}-{e} overlaps the window {ws}-{we} of locus {}",
+                l.chrom, l.pack.id
+            ));
+        }
     }
     inputs.insert(
         format!("background/{i}"),
