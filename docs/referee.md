@@ -25,7 +25,7 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
   per-locus coverage restores the observed depth next to each repeat; reads near the repeat and enclosing/spanning
   reads then match the real medians within about 1.3x at every locus. The fitted values live in `C/bin2/exfit3.py`.
   `background` (#166) adds native reads at ExpansionHunter's four main C9orf72 off-target sinks (chr5:177.37 Mb,
-  chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1 kb). Scored by `C/bin2/exscore.py` (per locus: controls wrong /
+  chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1 kb). Scored by `tools/exscore.py CELL TAG --packs DIR` (per locus: controls wrong /
   inconclusive / no_call; expansions flagged or not). Acceptance (user): wrong + inconclusive <= 2 % of covered
   controls per locus; every capture-detectable carrier flagged; a no-call at an uncovered locus is correct.
 - **FAME cell** `C/tralala-fame` (referee set for caller ws-15, motif-gated class detection): FAME1_SAMD12,
@@ -52,7 +52,7 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
   `native_ont_panel_stall` (the `native_ont_panel` parameters without `end_junk`: ~1 % substitutions, 0.5 %
   insertions, 1 % deletions, `gc_run_stall` 0.002; cluster copy at `C/ontpanel/adapters`); CANVAS_RFC1 benign, carrier
   and biallelic genotypes on the three arms below plus `native_ont_panel_stall`), `tralala-fame5` (carriers at 15x and
-  10x). Arms: ReSeq2 30x, native_hifi 30x, native_ont 30x. Scored by `C/bin2/famescore.py TAG`: a carrier called
+  10x). Arms: ReSeq2 30x, native_hifi 30x, native_ont 30x. Scored by `tools/famescore.py TAG --packs DIR CELL...`: a carrier called
   unaffected is a false negative, a normal, benign or minority genotype called affected a false positive; target 0 of
   each. Multi-locus sweep keys combine as a cartesian product, so each fame3x cross-mapping config holds 81 replicate
   sweeps.
@@ -77,7 +77,7 @@ Simulator `44acfb4`, harness `8256c36`, packs `d18bc1f+pr115par`, ReSeq2 HG002 p
 | multi3 | `tralala-multi3`, `-multi3-52` | 20264201.. (12) | GAA design: SCA27B/FRDA expanded both ways |
 
 Referee tools. In git: `tools/collapse.py`, `irrtruth.py`, `poolsrc.py`, `mccheck.py`, `status.py`, `gcheal.py`,
-`gcthin.py`. Cluster-only, archived read-only at `C/bin2/referee-v0.4.0/` with `SHA256SUMS`:
+`gcthin.py`, `exscore.py`, `famescore.py`. Cluster-only, archived read-only at `C/bin2/referee-v0.4.0/` with `SHA256SUMS`:
 
 | Tool | sha256 (first 12) | What it checks |
 |---|---|---|
