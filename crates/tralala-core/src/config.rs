@@ -227,6 +227,10 @@ pub enum Library {
             deserialize_with = "gc_form"
         )]
         gc: Vec<[f64; 2]>,
+        /// Insert-length curve `[[template_length_bp, weight], ...]`, piecewise linear, clamped
+        /// at the ends; multiplies the thinning weight (`library::Thinning`).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        insert: Vec<[f64; 2]>,
         /// Stutter variants of each haplotype (`artefact::Stutter` or a preset name); library
         /// stage only, never in the truth.
         #[serde(
@@ -393,19 +397,26 @@ impl Library {
         }
     }
 
-    /// Capture/GC/probe read thinning, when a WGS library sets `capture`, `gc` or `probes`.
+    /// Capture/GC/insert/probe read thinning, when a WGS library sets `capture`, `gc`,
+    /// `insert` or `probes`.
     #[must_use]
     pub fn thinning(&self) -> Option<crate::library::Thinning<'_>> {
         match self {
             Self::Wgs {
                 capture,
                 gc,
+                insert,
                 probes,
                 ..
-            } if !capture.is_empty() || !gc.is_empty() || probes.is_some() => {
+            } if !capture.is_empty()
+                || !gc.is_empty()
+                || !insert.is_empty()
+                || probes.is_some() =>
+            {
                 Some(crate::library::Thinning {
                     capture,
                     gc,
+                    insert,
                     probes: probes.as_ref(),
                 })
             }

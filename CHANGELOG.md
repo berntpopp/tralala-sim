@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Generated with git-clif
 ### Features
 
 - `wgs` libraries: optional `background = "<bed>"` simulates native reference reads at chosen genome intervals (haplotypes `background{k}`, at most 1 Mb per library), e.g. off-target sinks for exome and panel runs.
+- `wgs` libraries: optional `insert = [[length_bp, weight], ...]`, a piecewise linear insert-length curve multiplied into the thinning weight (capture × gc × insert), so exome and panel cells can shift the adapter's template lengths shorter.
 
 ## [0.4.0] - 2026-11-19
 

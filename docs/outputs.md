@@ -198,6 +198,7 @@ coverage = 30.0
 adapters = ["native_basic"]
 capture  = { flank = 1.0, aag = 0.3 }          # segment id or `flank` -> relative weight; unlisted = 1
 gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points; or "pcr" / "pcr_free"
+insert   = [[150, 1.0], [300, 1.0], [600, 0.1]] # [template length bp, weight], linear between points
 stutter  = "pcr"                                # or "pcr_free", or { per_unit = 0.004, expand_fraction = 0.1 }
 paralogs = true                                 # background reads from the packs' paralogs[]
 ```
@@ -236,12 +237,18 @@ paralogs = true                                 # background reads from the pack
 
 - **Thinning.** Each template gets a weight: the capture weights of the parts it overlaps,
   averaged by bp (`flank` covers the flanks and `reference` segments), times the GC curve at its
-  GC fraction. The adapter simulates `coverage × M` (`M` = the largest possible weight, 1 for pure
+  GC fraction, times the `insert` curve at its length (`hap_end − hap_start`, the same span the GC
+  fraction is taken on): weight = capture × gc × insert. Both curves are clamped at their end
+  points; `insert` lengths must be finite, >= 1 and strictly increasing, weights finite and >= 0
+  with at least one > 0. No presets. The adapter simulates `coverage × M` (`M` = the largest possible weight, 1 for pure
   dropout) and a template is kept with probability `weight / M`, so a part of weight 1 keeps the
   library coverage. Mates share the decision. Templates without an origin (ReSeq2 adapter dimers)
   are always kept; an adapter with `origin.kind = "haplotype_only"` cannot be thinned (error).
   Only kept reads get names and manifest rows, numbered densely. Same seed and config, same kept
   reads, for any `--threads`.
+  Limit (`ponytail`): `insert` thins the adapter's own length distribution (e.g. the ReSeq2
+  PCR-free profile, median ~450 bp), so it can only remove length mass the adapter produced, not
+  add shorter fragments; upgrade: adapter-native insert parameters.
 - **Paralogs.** Each `paralogs[]` entry of the sample build ± the locus `flank_bp` becomes one
   background job at the library coverage. Its reads have `hap` = `{pack}.paralog{i}` in the
   manifest, a name that is not in `truth.json` (they carry no allele), and `hap_start`/`hap_end`
