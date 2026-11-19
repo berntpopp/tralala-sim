@@ -118,7 +118,8 @@ def zsweep(cell, cfg, loc, repcn, zyg, haps, idx=0, arm="reseq2", tag="T"):
     STR_ZYG, "nofile": no calls.vcf)."""
     sw = cell / "runs" / arm / cfg / f"sweep-{idx:04d}"
     sw.mkdir(parents=True)
-    (sw / "truth.vcf").write_text(f"#h\nchr1\t1\t{loc}\tA\t<STR>\t.\tPASS\tTRID={loc}\tGT:REPCN\t1|2:{repcn}\n")
+    (sw / "truth.vcf").write_text("#h\nchr1\t5\t.\tA\tT\t.\tPASS\t.\tGT\t0|1\n"  # flank SNP: no TRID
+                                  f"chr1\t1\t{loc}\tA\t<STR>\t.\tPASS\tTRID={loc}\tGT:REPCN\t1|2:{repcn}\n")
     (sw / "truth.json").write_text(json.dumps([{"locus": loc, "copy": c, "class": k, "fraction": f} for c, k, f in haps]))
     if zyg == "empty":  # a calls.vcf without this locus's record
         d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"

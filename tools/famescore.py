@@ -55,12 +55,12 @@ def main():
                 continue
             arm, cov = sw.parent.parent.name, coverage(sw.parent.name)
             tj = json.loads((sw / "truth.json").read_text())
-            truth = {f[2]: f for f in records(sw / "truth.vcf")}
+            truth = zyg.vcf_records(sw / "truth.vcf")  # keyed by TRID; flank SNP records skipped
             calls = {}
             for f in records(v):
                 i = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
                 calls[i.get("TRID")] = i.get("STR_ZYG", "no_call")
-            for loc, t in truth.items():
+            for loc, (_, fmt) in truth.items():
                 if loc not in packs:
                     pf = a.packs / loc / "pack.json"
                     if not pf.is_file():
@@ -70,7 +70,7 @@ def main():
                 lab = {c["id"]: c.get("label") for c in pk.get("allele_classes", [])}
                 hs = [h for h in tj if h["locus"] == loc]
                 patho = [h for h in hs if lab.get(h["class"]) == "pathogenic"]
-                u = [int(x) for x in dict(zip(t[8].split(":"), t[9].split(":")))["REPCN"].split("/")]
+                u = [int(x) for x in fmt["REPCN"].split("/")]
                 if patho and max(h["fraction"] for h in patho) >= 0.5:
                     kind = "carrier"
                     want = zyg.expected(pk, u, zyg.classes_of(sw / "truth.json", loc, len(u)))

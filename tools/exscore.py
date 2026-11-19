@@ -4,7 +4,7 @@
     python3 -I tools/exscore.py CELL TAG --packs DIR [--arm reseq2]
 
 Reads CELL/runs/ARM/*/sweep-*/bench/L0.reseq2.TAG.tralala_pack/calls.vcf (INFO STR_ZYG) against the sweep's truth.vcf
-(REPCN) and truth.json (allele class per copy, zyg.classes_of); a truth locus without a call record is no_call; the expected status is zyg.expected with DIR/<locus>/pack.json.
+(REPCN, records keyed by TRID as zyg.vcf_records) and truth.json (allele class per copy, zyg.classes_of); a truth locus without a call record is no_call; the expected status is zyg.expected with DIR/<locus>/pack.json.
 Controls (expected unaffected) are split by the call into wrong (affected / at_risk / carrier), inconclusive and
 no_call; expanded sweeps (expected not unaffected) are FLAGGED, NOCALL or MISSED (called unaffected). Acceptance
 (user, 2026-11-19): STR_ZYG != unaffected in <= 2 % of controls per locus; every capture-detectable carrier flagged.
@@ -56,9 +56,7 @@ def main():
         for f in records(v):
             info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
             calls[info.get("TRID")] = (info.get("STR_ZYG", "no_call"), f[6])
-        for t in records(sw / "truth.vcf"):
-            loc = t[2]
-            fmt = dict(zip(t[8].split(":"), t[9].split(":")))
+        for loc, (_, fmt) in zyg.vcf_records(sw / "truth.vcf").items():  # keyed by TRID; flank SNP records skipped
             units = [int(x) for x in fmt["REPCN"].split("/")]
             classes = zyg.classes_of(sw / "truth.json", loc, len(units))
             got, filt = calls.get(loc, ("no_call", "."))  # no record in an existing calls.vcf: no call, as zyg.py
