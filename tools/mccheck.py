@@ -1,0 +1,83 @@
+"""mccheck: a caller's MC (per-motif unit counts, in the order of its `motifs` column) against the truth chains, at
+compound loci (2-8 motifs). Allele order is ignored. Prints the rows whose MC changes BASE -> NEW with truth, then
+alleles exact per tag. Rows whose truth chains use other symbols (segment or VNTR names) are skipped. Sealed sets
+(a path part with _ho or heldout) print the per-tag counts only.
+    python3 -I tools/mccheck.py BASE NEW SET...   (SET/runs/*/*/sweep-*/bench/*.TAG.tralala_pack/calls.tsv)"""
+import collections
+import csv
+import json
+import sys
+from pathlib import Path
+
+
+def alleles(mc, n, where):
+    """MC alleles as count tuples; a whole-allele '.' is a no-call. Junk or a wrong field count is a hard error."""
+    out = []
+    for a in mc.split(","):
+        if a == ".":
+            out.append(None)
+            continue
+        try:
+            v = tuple(int(x) for x in a.split("_"))
+        except ValueError:
+            raise SystemExit(f"mccheck: {where}: bad MC token {a!r}") from None
+        if len(v) != n:
+            raise SystemExit(f"mccheck: {where}: MC allele {a!r} has {len(v)} fields, motifs has {n}")
+        out.append(v)
+    return out
+
+
+def exact(called, truth):
+    """Called alleles matching a truth allele, as a multiset overlap (allele order and hom truth need no pairing)."""
+    return sum((collections.Counter(called) & collections.Counter(truth)).values())
+
+
+def main(base, new, sets):
+    score = {t: collections.Counter() for t in (base, new)}
+    for s in map(Path, sets):
+        sealed = any("_ho" in x or "heldout" in x for x in s.resolve().parts)
+        for sw in sorted(s.glob("runs/*/*/sweep-*")):
+            truth = collections.defaultdict(list)
+            for t in json.loads((sw / "truth.json").read_text()):
+                if ".stutter_" not in t["haplotype"]:
+                    truth[t["locus"]].append(collections.Counter(u for g in t["segments"] for u in g["chain"]))
+            rows = collections.defaultdict(dict)
+            for tag in (base, new):
+                calls = sorted(sw.glob(f"bench/*.{tag}.tralala_pack/calls.tsv"))
+                if len(calls) != 1:
+                    raise SystemExit(f"mccheck: {sw}: expected one calls.tsv for {tag}, found {len(calls)}")
+                for r in csv.DictReader(calls[0].read_text().splitlines(), delimiter="\t"):
+                    rows[r["locus"]][tag] = r
+            for loc, by in rows.items():
+                if loc not in truth or all(by[t]["mc"] in (".", "") for t in by):
+                    continue
+                if not 2 <= len(next(iter(by.values()))["motifs"].split(",")) <= 8:  # compound loci only
+                    continue
+                if len(by) < 2:  # a compound locus one tag stopped (or started) emitting is a result, not a skip
+                    for tag in {base, new} - set(by):
+                        score[tag]["missing"] += 1
+                    continue
+                if by[base]["motifs"] != by[new]["motifs"]:
+                    raise SystemExit(f"mccheck: {sw} {loc}: motifs differ between {base} and {new}; compare within one pack")
+                motifs = by[new]["motifs"].split(",")
+                tv = sorted(tuple(c[m] for m in motifs) for c in truth[loc])
+                if not any(map(any, tv)):
+                    continue
+                got = {}
+                for tag in (base, new):
+                    ok = exact(alleles(by[tag]["mc"], len(motifs), f"{sw} {loc} {tag}"), tv)
+                    score[tag]["rows"] += 1
+                    score[tag]["exact"] += ok
+                    score[tag]["alleles"] += len(tv)
+                    got[tag] = (by[tag]["mc"], ok)
+                if got[base][0] != got[new][0] and not sealed:
+                    print(f"{s.name}/{sw.parent.name}\t{loc}\ttruth {','.join('_'.join(map(str, v)) for v in tv)}"
+                          f"\t{base} {got[base][0]} ({got[base][1]}/{len(tv)})\t{new} {got[new][0]} ({got[new][1]}/{len(tv)})")
+    for tag, c in score.items():
+        print(f"{tag}: compound rows {c['rows']} alleles exact {c['exact']}/{c['alleles']} missing rows {c['missing']}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        raise SystemExit(__doc__)
+    main(sys.argv[1], sys.argv[2], sys.argv[3:])

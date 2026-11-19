@@ -99,5 +99,44 @@ class Audits(unittest.TestCase):
                 self.assertEqual("LOST_EXP\tL2" in out, name == "open")  # sealed sets print counts only
 
 
+    def test_mccheck_scores_mc_against_truth_chains(self):
+        head = "sample\tlocus\tmotifs\tmc\n"
+        # L: B fixes the second allele (allele order reversed); M: the right allele sorts after a wrong one (12_3 < 17_7);
+        # N: a half no-call in A; S: a simple locus B drops (not compound: not counted); D: a compound locus B drops
+        calls = {"A": ["s\tL\tCAG,CAA\t9_1,9_1", "s\tV\tX,Y\t1_1,1_1", "s\tM\tCAG,CAA\t12_3,17_7", "s\tN\tCAG,CAA\t8_2,.",
+                       "s\tS\tCAG\t7,7", "s\tD\tCAG,CAA\t9_1,8_2"],
+                 "B": ["s\tL\tCAG,CAA\t9_1,8_2", "s\tV\tX,Y\t1_1,2_1", "s\tM\tCAG,CAA\t12_3,17_7", "s\tN\tCAG,CAA\t8_2,9_1"]}
+        chain = lambda n, m: ["CAG"] * n + ["CAA"] * m  # noqa: E731
+        truth = [{"locus": "L", "haplotype": "L.c1.1", "segments": [{"chain": chain(8, 2)}]},
+                 {"locus": "L", "haplotype": "L.c2.1", "segments": [{"chain": chain(9, 1)}]},
+                 {"locus": "L", "haplotype": "L.c2.1.stutter_minus", "segments": [{"chain": chain(7, 1)}]},
+                 {"locus": "V", "haplotype": "V.c1.1", "segments": [{"chain": ["seg"]}]},
+                 {"locus": "M", "haplotype": "M.c1.1", "segments": [{"chain": chain(17, 7)}]},
+                 {"locus": "M", "haplotype": "M.c2.1", "segments": [{"chain": chain(40, 1)}]},
+                 {"locus": "S", "haplotype": "S.c1.1", "segments": [{"chain": ["CAG"] * 7}]}]
+        truth += [dict(x, locus=loc, haplotype=x["haplotype"].replace("L.", loc + ".")) for loc in "ND" for x in truth[:2]]
+        for name in ("open", "heldout"):
+            with tempfile.TemporaryDirectory() as t:
+                sw = Path(t) / name / "runs" / "reseq2" / "cfg" / "sweep-0000"
+                sw.mkdir(parents=True)
+                (sw / "truth.json").write_text(json.dumps(truth))
+                for tag, rows in calls.items():
+                    d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+                    d.mkdir(parents=True)
+                    (d / "calls.tsv").write_text(head + "\n".join(rows) + "\n")
+                r = run("mccheck.py", "A", "B", Path(t) / name)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                # V skipped (truth symbols are not motifs); M 1/2 each; N: A 1/2, B 2/2; D missing in B only
+                self.assertIn("A: compound rows 3 alleles exact 3/6 missing rows 0", r.stdout)  # D unscored: no B row to pair
+                self.assertIn("B: compound rows 3 alleles exact 5/6 missing rows 1", r.stdout)
+                self.assertEqual("truth 8_2,9_1\tA 9_1,9_1 (1/2)\tB 9_1,8_2 (2/2)" in r.stdout, name == "open")
+                bad = sw / "bench" / "L0.reseq2.B.tralala_pack" / "calls.tsv"
+                for junk in ("s\tL\tCAG,CAA\t9_x,8_2", "s\tL\tCAG,CAA\t9,8_2", "s\tL\tCAA,CAG\t1_9,2_8"):
+                    bad.write_text(head + junk + "\n")
+                    r = run("mccheck.py", "A", "B", Path(t) / name)
+                    self.assertNotEqual(r.returncode, 0, junk)  # bad token, wrong field count, motif order changed
+                    self.assertIn("mccheck:", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
