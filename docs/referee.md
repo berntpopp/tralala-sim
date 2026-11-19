@@ -1,0 +1,51 @@
+# Referee state
+
+The simulated benchmark state each tralala-sim release used to judge a caller release. The cells live on the cluster
+(not in git: they are large, and some derive from real-data calibration); this page pins them so a verdict can be
+reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-bench`, `C` = the unmirrored data tree.
+
+## v0.4.0 — judged caller v0.3.0
+
+Caller v0.3.0 = integration `0895a98`; its calls equal R120 (`20e0176`, tag `it4P14a`). GC tract efficiency
+(`gc_dropout.tract_efficiency`) ships off by default; its on-state was judged as `it4P15b` (287fdb4).
+
+Simulator `44acfb4`, harness `8256c36`, packs `d18bc1f+pr115par`, ReSeq2 HG002 profile, hg38 (plus hg19/T2T rows in v5.2).
+
+| Cell | Path (`C/`) | Seeds | Contents |
+|---|---|---|---|
+| v5.2 tune / heldout | `tralala-v5.2/{tune,heldout}` | v5.2 set seeds (`SEALED.txt`) | single-locus, all packs, GC heal + thin; heldout sealed |
+| long | `tralala-long` | per config | long expansions, 72 configs |
+| lowdepth | `tralala-lowdepth` | per config | 5x and 8x |
+| gcab A/B | `tralala-gcab/{A,B}` | per config | GC-curve variants (the 4-variant GC gate) |
+| multi | `tralala-multi`, `-multi52` | 20264001.. (4) | 70 loci per BAM, raw / v5.2 processing |
+| multi2 | `tralala-multi2`, `-multi2-52` | 20264101.. (12) | as multi, 12 seeds |
+| multi3 | `tralala-multi3`, `-multi3-52` | 20264201.. (12) | GAA design: SCA27B/FRDA expanded both ways |
+
+Referee tools. In git: `tools/collapse.py`, `irrtruth.py`, `poolsrc.py`, `mccheck.py`, `status.py`, `gcheal.py`,
+`gcthin.py`. Cluster-only, archived read-only at `C/bin2/referee-v0.4.0/` with `SHA256SUMS`:
+
+| Tool | sha256 (first 12) | What it checks |
+|---|---|---|
+| `expcard.py` | 2f5e119b0371 | expansion-only scorecard vs EH: band, missed/false pathogenic, signed/abs error, w10/CI, PASS |
+| `leakbase.py` | 85e881583d2e | multi-locus pool leaks (inflated/zeroed normal loci, HTT paired IRR vs truth) |
+| `colid.py` | a28936e21f49 | which `calls.tsv` columns differ between two tags |
+| `thinchk.py` | ad7baaecf006 | every GQ/flag change is a THIN_PM1 ±1 het capped to 15 |
+| `rungref.sh`, `battery.sh` | b17c222a98f4, 1cf4af4fc8ba | build + call + batteries (gates 1, 2, 5) per caller SHA |
+| `cramid.sh` | 8f08d85b0439 | BAM / CRAM 3.0 / CRAM 3.1 byte identity between two caller builds |
+| `readerr.py`, `offone.py`, `spantruth.py` | e6d283c52a8b, d99f19819a52, bcce6f1a3608 | read-level realism audits (±1-unit errors, read classes) |
+
+Verdicts against this state: R113–R120 accepted; multi-locus caller wrong PASS 7 → 3, expanded-allele band right
+1471/1680 vs ExpansionHunter 1210/1638 (median |err| 0.12 vs 0.45).
+
+### Realism caveats
+
+- **In-tract GC above 0.9.** Fragments lying wholly inside a GC >= 0.9 repeat tract (expanded polyalanine, CGG,
+  GGGGCC) get their coverage from ReSeq2's fragment-GC model, learned on real HG002 but with few real fragments at that
+  GC: it is an extrapolation. `gcthin` is calibrated on real read-start density (0.91-0.94 in HG002/CHM) only over
+  short normal-length tracts. Any caller setting fitted to in-tract efficiency at GC > 0.9 is sim-calibrated until a real
+  sample with such an expansion is measured; this is why caller v0.3.0 ships GC tract efficiency off by default.
+- **±1-unit read errors.** ReSeq2 adds or drops a whole unit in about 2 % of reads at A-rich pentamers (FAME1, RAI1);
+  real data there was too thin (6 reads) to say whether that is high. At GC/CAG 3-mers the ±1 reads come from the
+  `pcr_free` stutter preset fitted on HG002, not from read errors.
+- **Pool split.** Two same-motif loci both past the read length share pure in-repeat pairs; no read feature separates
+  them (SCA27B/FRDA audit), so multi-locus cells test honest uncertainty, not a recoverable split.

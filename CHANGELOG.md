@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-19
+
+Referee state for caller v0.3.0: `docs/referee.md`.
+
+### Features
+
+- Benchmark gates and reports: gate 1 like-for-like per stratum, gate 2 (n >= 20, CI reading), gate 5 for expanded alleles, `status.py` clinical-band report, `flagaudit.py`, scoreboard with call cost and provenance.
+- Opt-in ReSeq2 GC repair for new cells: `gcheal.py` (in-tract GC damage, #129) and `gcthin.py` (excess fragment ends in GC-rich tracts, #142), chainable per locus with `--reads`.
+- Referee audits: `collapse.py`, `irrtruth.py`, `poolsrc.py`, `mccheck.py`.
+- Read models: `native_hifi` (HG002 Revio) and `native_ont` (R10.4.1); `bwa_mem_markdup` aligner; random flank SNPs at 1.5/kb; per-haplotype flank deletions; Cas9 stutter.
+- Truth: MOSAIC_REPCN / MOSAIC_FRAC; MC scoring and unknown-MC handling.
+- Packs: band amendments from GeneReviews and the maintainer, allele-class bands and decoys, risk-zygosity rule (GLS), FRDA GAAGGA class prior, HPRC r2 fits, paralogs for NOTCH2NLC and NUTM2B-AS1.
+- Benchmark callers and sets: tralala caller arms, short- and long-read callers, CHM13 twins, HG002 GIAB check, held-out sets.
+
+### Fixes
+
+- Harness audit: no silent passes or drops; CRAM cut keeps mates and supplementaries; catalogue-skipped loci reported apart.
+- `pcr_free` stutter preset fitted on HG002; zero-read external jobs; partial EH genotypes as no-calls.
+
 ## [0.3.0] - 2026-11-12
 
 ### Features
