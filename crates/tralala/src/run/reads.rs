@@ -99,8 +99,8 @@ type Sinks<'s> = (
     &'s mut Vec<ManifestRow>,
 );
 
-/// Thin one haplotype's templates (capture/GC/probes, stream `thin/{lib}/{adapter}/{hap}`; mates share
-/// the decision), cut adaptive-sampling rejects (stream `adaptive/{lib}/{adapter}/{hap}`), then
+/// Thin one haplotype's templates (capture/GC/insert/probes, stream `thin/{lib}/{adapter}/{hap}`;
+/// mates share the decision), cut adaptive-sampling rejects (stream `adaptive/{lib}/{adapter}/{hap}`), then
 /// rename the kept reads `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
 fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
     let mates = out.r2.unwrap_or_default();
