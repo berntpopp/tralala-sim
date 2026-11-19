@@ -113,5 +113,99 @@ class Expcard(unittest.TestCase):
             self.assertNotIn("CAG/CTG", total)  # no per-class lines once a sealed set is pooled in
 
 
+def zsweep(cell, cfg, loc, repcn, zyg, haps, idx=0, arm="reseq2", tag="T"):
+    """A pack-mode sweep: truth.vcf REPCN, truth.json (copy, class, fraction) and a calls.vcf with STR_ZYG (None: no
+    STR_ZYG, "nofile": no calls.vcf)."""
+    sw = cell / "runs" / arm / cfg / f"sweep-{idx:04d}"
+    sw.mkdir(parents=True)
+    (sw / "truth.vcf").write_text("#h\nchr1\t5\t.\tA\tT\t.\tPASS\t.\tGT\t0|1\n"  # flank SNP: no TRID
+                                  f"chr1\t1\t{loc}\tA\t<STR>\t.\tPASS\tTRID={loc}\tGT:REPCN\t1|2:{repcn}\n")
+    (sw / "truth.json").write_text(json.dumps([{"locus": loc, "copy": c, "class": k, "fraction": f} for c, k, f in haps]))
+    if zyg == "empty":  # a calls.vcf without this locus's record
+        d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+        d.mkdir(parents=True)
+        (d / "calls.vcf").write_text("#h\n")
+    elif zyg != "nofile":
+        d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+        d.mkdir(parents=True)
+        z = "" if zyg is None else f";STR_ZYG={zyg}"
+        (d / "calls.vcf").write_text(f"#h\nchr1\t1\t.\tA\t<STR>\t.\tLowQ\tTRID={loc}{z}\tGT:REPCN\t0/1:{repcn}\n")
+
+
+def zpacks(root):
+    for loc in ("L", "M", "N"):
+        (root / loc).mkdir(parents=True)
+        (root / loc / "pack.json").write_text(json.dumps({
+            "id": loc, "ranges": {"zygosity_rule": "monoallelic", "bands": [{"min": 0, "max": 30, "label": "normal"},
+                                                                          {"min": 31, "max": None, "label": "pathogenic"}]},
+            "allele_classes": [{"id": "ins", "label": "pathogenic"}]}))
+    return root
+
+
+D2 = [(1, "default", 1.0), (2, "default", 1.0)]
+
+
+class Exscore(unittest.TestCase):
+    def test_controls_split_and_missed_expansion(self):
+        with tempfile.TemporaryDirectory() as t:
+            packs = zpacks(Path(t) / "packs")
+            for name in ("ex", "ex_ho"):
+                cell = Path(t) / name
+                for i, z in enumerate(("unaffected", "affected", "inconclusive", None, "nofile")):
+                    zsweep(cell, "c", "L", "10/12", z, D2, i)
+                zsweep(cell, "e", "L", "10/50", "unaffected", D2)  # expanded, called unaffected
+                zsweep(cell, "m", "M", "10/60", "affected", D2)  # a locus with an expansion only
+                zsweep(cell, "n", "N", "10/12", "empty", D2)  # no record: no_call
+                zsweep(cell, "n", "N", "10/12", "indeterminate", D2, 1)  # pre-50bf84f word for inconclusive
+                r = run("exscore.py", cell, "T", "--packs", packs)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("(missing calls: 1)", r.stdout)
+                self.assertIn("L\t4\t75.0\twrong 25.0% inconclusive 25.0% no_call 25.0%", r.stdout)
+                self.assertIn("M\t0\t0.0\t", r.stdout)  # 0 controls, not 1
+                self.assertIn("N\t2\t100.0\twrong 0.0% inconclusive 50.0% no_call 50.0%", r.stdout)
+                if name == "ex":
+                    self.assertIn("expanded 10/50 truth affected call unaffected LowQ MISSED", r.stdout)
+                    self.assertIn("expanded 10/60 truth affected call affected LowQ FLAGGED", r.stdout)
+                else:  # sealed: counts only
+                    self.assertNotIn("10/50", r.stdout)
+                    self.assertIn("expanded 1 FLAGGED 0 NOCALL 0 MISSED 1", r.stdout)
+            self.assertIn("no sweeps", run("exscore.py", Path(t) / "ex", "T", "--packs", packs, "--arm", "ont").stderr)
+            self.assertIn("no pack", run("exscore.py", Path(t) / "ex", "T", "--packs", Path(t)).stderr)
+
+
+class Famescore(unittest.TestCase):
+    def test_fn_fp_rare_and_low_coverage_tolerance(self):
+        with tempfile.TemporaryDirectory() as t:
+            packs = zpacks(Path(t) / "packs")
+            carrier = [(1, "default", 1.0), (2, "ins", 1.0)]
+            for name in ("fame", "fame_ho"):
+                cell = Path(t) / name
+                zsweep(cell, "fn-30x-0", "L", "10/50", "unaffected", carrier)  # FN
+                zsweep(cell, "fp-30x-0", "L", "10/12", "affected", D2)  # normal called affected: FP
+                zsweep(cell, "rare-30x-0", "L", "10/12", "affected",  # pathogenic class only at 3 %
+                       [(1, "default", 1.0), (2, "default", 0.97), (2, "ins", 0.03)])
+                zsweep(cell, "lo-10x-0", "L", "10/50", "inconclusive", carrier)  # tolerated at 10x
+                zsweep(cell, "hi-30x-0", "L", "10/50", "inconclusive", carrier)  # not at 30x
+                zsweep(cell, "ok-30x-0", "L", "10/50", "affected", carrier)
+                zsweep(cell, "empty-30x-0", "L", "10/50", "empty", carrier)  # no record: no_call, an abstain at 30x
+                zsweep(cell, "hap-30x-0", "L", "50", "unaffected", [(1, "ins", 1.0)])  # haploid carrier: FN
+                zsweep(cell, "split-10x-0", "L", "10/50", "indeterminate",  # split copy; old abstain word: tol
+                       [(1, "default", 1.0), (2, "default", 0.4), (2, "ins", 0.6)])
+                zsweep(cell, "gone-30x-0", "L", "10/50", "nofile", carrier)
+            r = run("famescore.py", "T", "--packs", packs, Path(t) / "fame", Path(t) / "fame_ho")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            for cell in ("fame", "fame_ho"):
+                for kind, res, n in (("carrier", "FN", 2), ("normal", "FP", 1), ("rare", "FP", 1),
+                                     ("carrier", "tol", 2), ("carrier", "abstain", 2), ("carrier", "ok", 1)):
+                    self.assertIn(f"{cell}\treseq2\tL\t{kind}\t{res}\t{n}", r.stdout)
+            self.assertIn("# T: missing 2 FN 4 FP 4 abstain 4 ok 2 tol 4", r.stdout)
+            self.assertIn("FN fame/reseq2 fn-30x-0/sweep-0000 L truth 10/50 want affected got unaffected", r.stdout)
+            self.assertIn("FP fame/reseq2 rare-30x-0/sweep-0000", r.stdout)
+            self.assertNotIn("empty-30x-0", r.stdout)  # abstain is not listed
+            self.assertIn("FN fame/reseq2 hap-30x-0/sweep-0000 L truth 50 want affected got unaffected", r.stdout)
+            self.assertNotIn("fame_ho/", r.stdout)  # sealed: counts only
+            self.assertIn("no pack", run("famescore.py", "T", "--packs", Path(t), Path(t) / "fame").stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
