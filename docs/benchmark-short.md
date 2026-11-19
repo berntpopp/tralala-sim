@@ -423,6 +423,23 @@ rungs from R108 on.
   called size of a 500-unit TBX1 allele goes 329 -> 248). Gate 5 ok drops 333 -> 315 of 388; PASS right 215 -> 214,
   wrong 0. This is the realistic difficulty, not a caller regression.
 
+### Fragment-GC curve (#154, 2026-11-19)
+
+gcthin fixes fragment ends inside GC-rich tracts, but ReSeq2's coverage of GC-rich fragments as a whole is still too
+high. Observed/expected aligned proper-pair fragments per fragment-GC bin, on the same 69 locus windows:
+
+| fragment GC | sim (multi2 x 12, raw) | HG002 NovaSeq | CHM1/CHM13 HiSeq X |
+|---|---|---|---|
+| 0.70-0.75 | 1.32 | 1.14 | 0.85 |
+| 0.75-0.80 | 1.37 | 0.97 | 0.76 |
+| 0.80-0.85 | 1.21 | 0.74 | 0.54 |
+| 0.85-0.90 | 1.06 | 0.77 | 0.64 |
+
+Real genomes hold almost no fragments at GC >= 0.90 (0-10 in 50 Mb), so that range cannot be calibrated on real data.
+`tools/gcbias.py SWEEP OUT [--reads DIR] [--curve hg002|chm]` keeps each fragment with w = real/sim of its GC bin (made
+non-increasing, 1 below 0.50; GC >= 0.90 holds the 0.85-0.90 weight), deterministic per read name. It chains after
+gcheal like gcthin. Opt-in; existing sets are unchanged.
+
 Baselines on v5.2 (reseq2 arm):
 
 | v5.2 | gate 1 verdict, R103 | gate 5 ok, R103 | gate 5 ok, EH (same run) | PASS right / wrong, R103 |
