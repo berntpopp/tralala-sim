@@ -13,7 +13,8 @@ came from.
   `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` matches HG002 Revio spanning-read length errors
   (docs/benchmark.md) where PBSIM3 + ccs cannot. `adapters/native_ont.toml` with
   `stutter = { per_unit = 0.002, expand_fraction = 0.6 }` does the same for HG002 ONT R10.4.1 sup reads,
-  where PBSIM3 ONT reads repeats 1-2 bp short too often.
+  where PBSIM3 ONT reads repeats 1-2 bp short too often. `adapters/native_ont_panel.toml` with a wgs library's
+  `adaptive` block models R10.4.1 adaptive-sampling panel reads (docs/benchmark-long.md).
 - **Command adapters:** one TOML file per simulator under `adapters/` (ReSeq2, PBSIM3, ...).
   The file declares the argv template, the outputs to collect, how read origins are recovered and
   the tool's determinism class (`exact`, `sorted_exact`, `none`). Adding a simulator means adding a
