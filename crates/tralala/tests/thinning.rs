@@ -431,26 +431,59 @@ fn span_weight_zero_drops_templates_containing_the_whole_segment() {
     let (whole, part) = count(&ok("span-zero", "span_weight = { aag = 0.0 }\n", 1));
     assert_eq!(whole, 0);
     assert!(part > 0, "{part}");
-    // `tract` = the locus interval between the 300 bp flanks: no kept template contains it.
-    let out = ok("span-tract", "span_weight = { tract = 0.0 }\n", 1);
-    let ext = aag_extents(&out);
-    let truth: Value =
-        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
-    let len: BTreeMap<String, u64> = truth
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|h| {
-            let name = h["haplotype"].as_str().unwrap().to_string();
-            (name, h["length_bp"].as_u64().unwrap())
-        })
-        .collect();
-    let tract = rows(&out);
-    assert!(!tract.is_empty() && ext.len() == len.len());
-    assert!(tract.iter().all(|r| {
-        let (s, e): (u64, u64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
-        !(s <= 300 && e >= len[r[1].as_str()] - 300)
-    }));
+    // `tract` = the locus interval between the 300 bp flanks: no kept template contains it,
+    // also on a stutter molecule, whose tract is one unit shorter or longer than its parent's.
+    let st = "stutter = { per_unit = 0.05 }\n";
+    let (plain, _, stutter) = tract_counts(&ok("span-tract-plain", st, 1));
+    assert!(
+        plain > 10 && stutter > 3,
+        "{plain} whole, {stutter} on stutter molecules"
+    );
+    let lib = format!("{st}span_weight = {{ tract = 0.0 }}\n");
+    let (whole, part, _) = tract_counts(&ok("span-tract", &lib, 1));
+    assert_eq!(whole, 0);
+    assert!(part > 0, "{part}");
     assert!(err("span-seg", "span_weight = { nope = 0.5 }\n", None).contains("span_weight.nope"));
     assert!(err("span-neg", "span_weight = { aag = -1.0 }\n", None).contains("finite and >= 0"));
+}
+
+/// (templates containing the whole tract, templates overlapping it partially, the first count
+/// on stutter molecules). A stutter row's coordinates are on its molecule: parent length ± one unit of the
+/// slipped segment (`stutter:<sign>:<segment>:<index>`).
+fn tract_counts(out: &Path) -> (usize, usize, usize) {
+    let truth: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
+    let (mut len, mut unit) = (BTreeMap::new(), BTreeMap::new());
+    for h in truth.as_array().unwrap() {
+        let name = h["haplotype"].as_str().unwrap().to_string();
+        len.insert(name, h["length_bp"].as_i64().unwrap());
+        for m in h["map"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|m| m.get("segment").is_some())
+        {
+            let span = m["hap"][1].as_i64().unwrap() - m["hap"][0].as_i64().unwrap();
+            unit.insert(m["segment"].as_str().unwrap().to_string(), span);
+        }
+    }
+    let (mut whole, mut part, mut stutter) = (0, 0, 0);
+    for r in rows(out) {
+        let mut l = len[r[1].as_str()];
+        let slipped = r[10] != ".";
+        if slipped {
+            let f: Vec<&str> = r[10].split(':').collect();
+            assert_eq!(f[0], "stutter", "{}", r[10]);
+            l += f[1].parse::<i64>().unwrap() * unit[f[2]];
+        }
+        let (s, e): (i64, i64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+        assert!(e <= l, "{}: end {e} past molecule length {l}", r[0]);
+        if s <= 300 && e >= l - 300 {
+            whole += 1;
+            stutter += usize::from(slipped);
+        } else if s < l - 300 && e > 300 {
+            part += 1;
+        }
+    }
+    (whole, part, stutter)
 }
