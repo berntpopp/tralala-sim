@@ -149,5 +149,8 @@ inside the repeat (censored reads), the main evidence on real data, which `nativ
 existing `adaptive = { buffer_bp, reject_len, enrichment }` block. Validated as shipped on C9orf72 (coverage 6,
 `adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0 }`): read length q10/50/90
 2.2-2.7 / 6.3-6.4 / 10.1-10.3 kb, mismatches and deletions 1.0 %, 16-25 reads at the tract (real 18-38), and at a
-1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Not modelled: soft-clipped adapter/chimera ends
-(11-19 % of real reads).
+1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read length alone gives:
+the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 bp, single-end reads only) models pore
+stalls, and the panel adapter sets 0.002. With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
+a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Not modelled:
+soft-clipped adapter/chimera ends (11-19 % of real reads).

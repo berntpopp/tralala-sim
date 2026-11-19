@@ -5,9 +5,12 @@
 # `adaptive = { ... }` block, which ejects off-target reads early (coverage x enrichment is the on-target depth: real
 # panels show 18-38 reads at a locus, e.g. coverage 6 with enrichment 5). ins_rate is set below the measured 0.7-1.2 %: aligned
 # insertions in the sim come out about 0.2 % above ins_rate (stutter and aligner placement; the model itself is uniform).
+# gc_run_stall: reads stop inside G/C runs >= 12 bp at 0.2 % per bp (pore stalls); fitted so a 144-unit C9orf72
+# allele keeps a few spanning reads and a 400-unit one keeps almost none, as on real panels (one spanning read, 8-9
+# censored, per expanded allele).
 # ponytail: no soft-clipped (adapter/chimera) ends, which 11-19 % of real panel reads carry; upgrade: an end-junk
 # rate in the native adapter.
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "5900", read_len_sd = "3500", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }
+params   = { read_len = "5900", read_len_sd = "3500", gc_run_stall = "0.002", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }

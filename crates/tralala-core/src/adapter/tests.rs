@@ -209,6 +209,7 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         read_len_sd: 0,
         ins_rate: 0.0,
         del_rate: 0.0,
+        gc_run_stall: 0.0,
         tags: String::new(),
     }
 }
@@ -473,4 +474,66 @@ fn template_spec_validation_and_native_templates() {
     assert_eq!(out.templates, [0, 1]);
     assert_eq!(out.reads.origins[0].unwrap().1, 12);
     assert_eq!(out.reads.origins[1].unwrap().1, 16);
+}
+
+#[test]
+fn native_gc_run_stall_stops_reads_inside_gc_runs() {
+    // 4 kb AT flank, a 3 kb GGGGCC tract, 4 kb AT flank
+    let mut seq = b"ATTA".repeat(1000);
+    seq.extend(b"GGGGCC".repeat(500));
+    seq.extend(b"TAAT".repeat(1000));
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Reads(400),
+        seed: 3,
+        threads: 1,
+    };
+    let mut nb = native(None, 0.0);
+    nb.read_len = 9000;
+    nb.read_len_sd = 1;
+    let off = nb.simulate(&job).unwrap();
+    nb.gc_run_stall = 0.002;
+    let on = nb.simulate(&job).unwrap();
+    assert_eq!(on, nb.simulate(&job).unwrap()); // deterministic
+    let (t0, t1) = (4000u64, 7000u64);
+    let spans = |r: &SimReads| {
+        r.origins
+            .iter()
+            .filter(|o| {
+                let (s, e, _) = o.unwrap();
+                s < t0 && e > t1
+            })
+            .count()
+    };
+    assert!(
+        spans(&on) * 3 < spans(&off),
+        "stalls cut spanning reads: {} vs {}",
+        spans(&on),
+        spans(&off)
+    );
+    for (r, o) in on.r1.iter().zip(&on.origins) {
+        let (s, e, strand) = o.unwrap();
+        assert_eq!(r.seq.len() as u64, e - s); // the origin follows the cut
+        let want = &seq[usize::try_from(s).unwrap()..usize::try_from(e).unwrap()];
+        assert_eq!(
+            r.seq,
+            if strand == '+' {
+                want.to_vec()
+            } else {
+                revcomp(want)
+            }
+        ); // right end kept
+        if e - s < 8000 {
+            // a stalled read ends inside the tract, at its 3' end (end on +, start on -)
+            let stop = if strand == '+' { e } else { s };
+            assert!((t0..=t1).contains(&stop), "stalled at {stop} ({strand})");
+        }
+    }
+    let def = |v: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"x\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"100\", gc_run_stall = \"{v}\" }}\n"
+        ))
+    };
+    assert!(NativeBasic::from_def(&def("0.001").unwrap()).is_err()); // needs read_len_sd (single-end spread)
 }

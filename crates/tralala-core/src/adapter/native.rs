@@ -24,6 +24,9 @@ pub struct NativeBasic {
     pub read_len_sd: u32,
     pub ins_rate: f64,
     pub del_rate: f64,
+    /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
+    /// `GC_RUN_BP` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
+    pub gc_run_stall: f64,
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
@@ -88,6 +91,7 @@ impl NativeBasic {
             "ins_rate",
             "del_rate",
             "tags",
+            "gc_run_stall",
         ];
         for k in def.params.keys().filter(|k| !known.contains(&k.as_str())) {
             p.push(format!("unknown native param {k:?}"));
@@ -107,6 +111,7 @@ impl NativeBasic {
         if read_len_sd > 0 && fragment_mean.is_some() {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
+        let gc_run_stall = stall_param(def, fragment_mean.is_none() && read_len_sd > 0, &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -127,6 +132,7 @@ impl NativeBasic {
             read_len_sd,
             ins_rate,
             del_rate,
+            gc_run_stall,
             tags,
         })
     }
@@ -193,6 +199,36 @@ impl NativeBasic {
         }
     }
 
+    /// The part of a fragment the read covers and its length: single-end reads with a length spread
+    /// read the whole fragment, others `read_len`; with `gc_run_stall` a single-end read may stop
+    /// early in a G/C run, and its origin follows the cut.
+    fn read_part<'a>(
+        &self,
+        frag: &'a [u8],
+        plus: bool,
+        (start, end): (&mut u64, &mut u64),
+        rng: &mut Stream,
+    ) -> (&'a [u8], usize) {
+        if self.gc_run_stall > 0.0 {
+            let keep = stall_len(frag, plus, self.gc_run_stall, rng);
+            (*start, *end) = stalled_origin(*start, *end, keep, plus);
+            return (
+                if plus {
+                    &frag[..keep]
+                } else {
+                    &frag[frag.len() - keep..]
+                },
+                keep,
+            );
+        }
+        let rl = if self.read_len_sd > 0 {
+            frag.len()
+        } else {
+            frag.len().min(self.read_len as usize)
+        };
+        (frag, rl)
+    }
+
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
@@ -215,6 +251,59 @@ impl NativeBasic {
             None => u64::from(self.read_len).min(len),
         }
     }
+}
+
+/// `gc_run_stall`: a per-bp probability in [0, 1), only for single-end reads with `read_len_sd`.
+fn stall_param(def: &AdapterDef, single_spread: bool, p: &mut Vec<String>) -> f64 {
+    let v: f64 = param(def, "gc_run_stall", p).unwrap_or(0.0);
+    if !(0.0..1.0).contains(&v) {
+        p.push("param gc_run_stall must be in [0, 1)".into());
+    }
+    if v > 0.0 && !single_spread {
+        p.push("param gc_run_stall is for single-end reads with read_len_sd".into());
+    }
+    v
+}
+
+/// A read stalled after `keep` bases is sequenced from its 5' end (start on +, end on -).
+fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
+    let keep = keep as u64;
+    if plus {
+        (start, start + keep)
+    } else {
+        (end - keep, end)
+    }
+}
+
+/// G/C runs at least this long can stall a read (`gc_run_stall`).
+const GC_RUN_BP: usize = 12;
+
+/// Bases kept from a single-end read's 5' end when it may stall: the number of G/C-run bases it
+/// gets through is geometric with per-bp stop probability `p`; past that many run bases it stops.
+/// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
+/// per-motif stall rate.
+fn stall_len(frag: &[u8], plus: bool, p: f64, rng: &mut Stream) -> usize {
+    let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
+    let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
+    let mut in_run = vec![false; frag.len()];
+    let mut i = 0;
+    while i < frag.len() {
+        let j = i + frag[i..].iter().take_while(|b| gc(b)).count();
+        if j - i >= GC_RUN_BP {
+            in_run[i..j].iter_mut().for_each(|x| *x = true);
+        }
+        i = j.max(i + 1);
+    }
+    let mut used = 0.0;
+    for k in 0..frag.len() {
+        if in_run[if plus { k } else { frag.len() - 1 - k }] {
+            if used >= budget {
+                return k.max(1);
+            }
+            used += 1.0;
+        }
+    }
+    frag.len()
 }
 
 /// Reverse complement of uppercase ACGT (anything else becomes `N`).
@@ -250,15 +339,11 @@ impl ReadSimulator for NativeBasic {
         for i in 1..=n {
             // Uniform start over the positions where the whole fragment fits (no 3' pileup).
             let flen = self.fragment_len(&mut rng, len);
-            let start = rng.below(len - flen + 1);
-            let end = start + flen;
+            let mut start = rng.below(len - flen + 1);
+            let mut end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
-            let rl = if self.read_len_sd > 0 {
-                frag.len()
-            } else {
-                frag.len().min(self.read_len as usize)
-            };
             let plus = rng.below(2) == 0;
+            let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
             let (head, tail) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
             let (a, b) = if plus {
                 (head.to_vec(), tail)
@@ -291,8 +376,13 @@ impl ReadSimulator for NativeBasic {
             if seq.is_empty() {
                 return Err(self.sim_err(format!("template t{idx} in {} is empty", job.record)));
             }
-            let rl = seq.len().min(self.read_len as usize);
+            let mut rl = seq.len().min(self.read_len as usize);
             let plus = rng.below(2) == 0;
+            let (mut s0, mut e0) = (0u64, seq.len() as u64);
+            if self.gc_run_stall > 0.0 {
+                rl = stall_len(seq, plus, self.gc_run_stall, &mut rng);
+                (s0, e0) = stalled_origin(s0, e0, rl, plus);
+            }
             let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));
             let (a, b) = if plus {
                 (head.to_vec(), tail)
@@ -304,7 +394,7 @@ impl ReadSimulator for NativeBasic {
             if paired {
                 r2.push(self.record(n, &b, &mut rng));
             }
-            origins.push(Some((0, seq.len() as u64, if plus { '+' } else { '-' })));
+            origins.push(Some((s0, e0, if plus { '+' } else { '-' })));
             templates.push(idx);
         }
         Ok(SimTemplates {
