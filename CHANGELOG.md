@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Features
+
+- `wgs` libraries: optional `background = "<bed>"` simulates native reference reads at chosen genome intervals (haplotypes `background{k}`, at most 1 Mb per library), e.g. off-target sinks for exome and panel runs.
+
 ## [0.4.0] - 2026-11-19
 
 Referee state for caller v0.3.0: `docs/referee.md`.

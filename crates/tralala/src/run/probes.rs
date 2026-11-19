@@ -1,21 +1,25 @@
-//! Library BED inputs: `probes = { bed, ... }` on `wgs` and `cuts = "<bed>"` on `cas9`.
+//! Library BED inputs: `probes = { bed, ... }` and `background = "<bed>"` on `wgs`,
+//! `cuts = "<bed>"` on `cas9`.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use serde_json::Value;
-use tralala_core::capture::{Bed, parse_bed};
+use serde_json::{Value, json};
+use tralala_core::allele::{Assembled, MapKind, MapRecord};
+use tralala_core::capture::{Bed, parse_background, parse_bed};
 use tralala_core::cas9::{locus_cuts, parse_cuts};
 use tralala_core::config::{Library, RunConfig};
 use tralala_core::fingerprint::sha256_hex;
 
 use super::{Locus, Res, ctx};
-use crate::io::read_fai;
+use crate::io::{fetch, read_fai};
 
 /// Parsed library BEDs and sampled Cas9 genome-wide off-target windows.
 pub(super) struct Beds {
     pub(super) probes: BTreeMap<usize, Bed>,
+    /// Per `wgs` library: its `background` intervals as reference haplotypes, each with its contig.
+    pub(super) background: BTreeMap<usize, Vec<(String, Assembled)>>,
     pub(super) cuts: BTreeMap<usize, Vec<(u64, u64)>>,
     pub(super) off_targets: super::offtarget::OffTargets,
 }
@@ -28,7 +32,11 @@ pub(super) fn load(
     inputs: &mut BTreeMap<String, Value>,
 ) -> Res<Beds> {
     let (mut probes, mut cuts) = (BTreeMap::new(), BTreeMap::new());
+    let mut background = BTreeMap::new();
     for (i, lib) in cfg.library.iter().enumerate() {
+        if let Some(path) = lib.background() {
+            background.insert(i, load_background(cfg, (i, path), loci, inputs)?);
+        }
         match lib {
             Library::Wgs {
                 probes: Some(p), ..
@@ -63,9 +71,89 @@ pub(super) fn load(
     let off_targets = super::offtarget::load(cfg, inputs)?;
     Ok(Beds {
         probes,
+        background,
         cuts,
         off_targets,
     })
+}
+
+/// ponytail: at most 1 Mb and 1,000 merged intervals of background per library, held in memory;
+/// each interval is one simulator job whose fragments cannot extend past its ends, so very short
+/// islands lose edge coverage. Upgrade: stream large backgrounds in chunks, and pad each interval
+/// by the fragment length.
+const MAX_BACKGROUND_BP: u64 = 1_000_000;
+const MAX_BACKGROUND_INTERVALS: usize = 1_000;
+
+/// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
+/// `background{k}`, each with a single flank record onto the reference; records
+/// `inputs["background/{i}"]` (the BED's SHA-256) and `inputs["background/{i}/background{k}"]`
+/// (chrom, interval, sequence SHA-256). An interval overlapping a locus window is an error.
+fn load_background(
+    cfg: &RunConfig,
+    (i, path): (usize, &str),
+    loci: &[Locus],
+    inputs: &mut BTreeMap<String, Value>,
+) -> Res<Vec<(String, Assembled)>> {
+    let (text, bed) = read_checked(cfg, path, parse_background)?;
+    let total: u64 = bed.values().flatten().map(|(s, e)| e - s).sum();
+    if total > MAX_BACKGROUND_BP {
+        return Err(format!(
+            "{path}: background covers {total} bp, more than the {MAX_BACKGROUND_BP} bp limit"
+        ));
+    }
+    let n = bed.values().map(Vec::len).sum::<usize>();
+    if n > MAX_BACKGROUND_INTERVALS {
+        return Err(format!(
+            "{path}: background has {n} merged intervals, more than the \
+             {MAX_BACKGROUND_INTERVALS} limit"
+        ));
+    }
+    // A background over a locus window would add a reference-allele copy of the locus.
+    for l in loci {
+        let b = &l.pack.builds[&l.build];
+        let (ws, we) = (
+            b.start0.saturating_sub(l.flank5.len() as u64),
+            b.end + l.flank3.len() as u64,
+        );
+        let ivs = bed.get(&l.chrom).map_or(&[][..], Vec::as_slice);
+        if let Some((s, e)) = ivs.iter().find(|&&(s, e)| s < we && ws < e) {
+            return Err(format!(
+                "{path}: background {}:{s}-{e} overlaps the window {ws}-{we} of locus {}",
+                l.chrom, l.pack.id
+            ));
+        }
+    }
+    inputs.insert(
+        format!("background/{i}"),
+        Value::String(sha256_hex(text.as_bytes())),
+    );
+    let fasta = &cfg.reference[&cfg.sample.build].fasta;
+    let fai = format!("{fasta}.fai");
+    let ivs = bed
+        .iter()
+        .flat_map(|(c, v)| v.iter().map(move |iv| (c, *iv)));
+    let mut haps = Vec::new();
+    for (k, (chrom, (a, b))) in ivs.enumerate() {
+        let name = format!("background{}", k + 1);
+        let sequence = fetch(Path::new(fasta), Path::new(&fai), chrom, a, b)
+            .map_err(ctx(format!("{path}: {name}: {fasta}:{chrom}:{a}-{b}")))?;
+        inputs.insert(
+            format!("background/{i}/{name}"),
+            json!({ "chrom": chrom, "start0": a, "end": b, "sha256": sha256_hex(&sequence) }),
+        );
+        let map = vec![MapRecord {
+            hap_start: 0,
+            hap_end: b - a,
+            kind: MapKind::Flank { ref_start0: a },
+        }];
+        let hap = Assembled {
+            name,
+            sequence,
+            map,
+        };
+        haps.push((chrom.clone(), hap));
+    }
+    Ok(haps)
 }
 
 fn read_checked(
