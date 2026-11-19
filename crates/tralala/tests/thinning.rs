@@ -387,3 +387,70 @@ fn insert_curve_drops_long_templates() {
         n(&plain)
     );
 }
+
+/// `aag` extent `[first unit start, last unit end)` per haplotype, from `truth.json`.
+fn aag_extents(out: &Path) -> BTreeMap<String, (u64, u64)> {
+    let truth: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
+    let mut ext = BTreeMap::new();
+    for h in truth.as_array().unwrap() {
+        let units: Vec<&Value> = h["map"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|m| m["segment"] == "aag")
+            .collect();
+        let at = |m: &Value, i: usize| m["hap"][i].as_u64().unwrap();
+        let (first, last) = (units.first().unwrap(), units.last().unwrap());
+        ext.insert(
+            h["haplotype"].as_str().unwrap().to_string(),
+            (at(first, 0), at(last, 1)),
+        );
+    }
+    ext
+}
+
+#[test]
+fn span_weight_zero_drops_templates_containing_the_whole_segment() {
+    let count = |out: &Path| {
+        let ext = aag_extents(out);
+        let (mut whole, mut part) = (0, 0);
+        for r in rows(out) {
+            let (s, e): (u64, u64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+            let (a, b) = ext[r[1].as_str()];
+            if s <= a && e >= b {
+                whole += 1;
+            } else if s < b && e > a {
+                part += 1;
+            }
+        }
+        (whole, part)
+    };
+    let (whole, _) = count(&ok("span-plain", "", 1));
+    assert!(whole > 10, "{whole}");
+    let (whole, part) = count(&ok("span-zero", "span_weight = { aag = 0.0 }\n", 1));
+    assert_eq!(whole, 0);
+    assert!(part > 0, "{part}");
+    // `tract` = the locus interval between the 300 bp flanks: no kept template contains it.
+    let out = ok("span-tract", "span_weight = { tract = 0.0 }\n", 1);
+    let ext = aag_extents(&out);
+    let truth: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
+    let len: BTreeMap<String, u64> = truth
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|h| {
+            let name = h["haplotype"].as_str().unwrap().to_string();
+            (name, h["length_bp"].as_u64().unwrap())
+        })
+        .collect();
+    let tract = rows(&out);
+    assert!(!tract.is_empty() && ext.len() == len.len());
+    assert!(tract.iter().all(|r| {
+        let (s, e): (u64, u64) = (r[3].parse().unwrap(), r[4].parse().unwrap());
+        !(s <= 300 && e >= len[r[1].as_str()] - 300)
+    }));
+    assert!(err("span-seg", "span_weight = { nope = 0.5 }\n", None).contains("span_weight.nope"));
+    assert!(err("span-neg", "span_weight = { aag = -1.0 }\n", None).contains("finite and >= 0"));
+}

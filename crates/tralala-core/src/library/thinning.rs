@@ -1,4 +1,4 @@
-//! Capture + GC + insert-length read thinning of a WGS library.
+//! Capture + GC + insert-length + span read thinning of a WGS library.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -22,27 +22,56 @@ pub struct Thinning<'a> {
     pub gc: &'a [[f64; 2]],
     /// `[template_length_bp, weight]` points, strictly increasing in length; empty = no effect.
     pub insert: &'a [[f64; 2]],
+    /// Segment id, or [`TRACT`], → weight of a template that contains a whole instance of the
+    /// segment (or the whole locus interval between the flanks).
+    ///
+    /// ponytail: one weight per key for every haplotype, independent of the contained tract's
+    /// length or GC; upgrade: weight as a function of the contained tract's GC/length.
+    pub span_weight: &'a BTreeMap<String, f64>,
     /// Hybrid capture: off-target templates kept at `off_target` (`crate::capture`).
     pub probes: Option<&'a crate::capture::Probes>,
 }
 
+/// A haplotype's probe spans (`capture::hap_spans`) and its locus interval between the flanks
+/// (`None` for background haplotypes).
+pub type HapSpans<'a> = (&'a [(u64, u64)], Option<(u64, u64)>);
+
+/// The reserved `span_weight` key for the whole locus interval between the flanks.
+pub const TRACT: &str = "tract";
+
 impl Thinning<'_> {
     /// Config problems: weights finite and >= 0, GC points strictly increasing in [0, 1],
     /// insert points strictly increasing, finite and >= 1 bp with some weight > 0, capture keys
-    /// `flank` or a segment id of the run's packs.
+    /// `flank` or a unit-bearing segment id of the run's packs (`segments`), `span_weight` keys
+    /// [`TRACT`] or such an id; ids only of `reference` segments (no units) are errors, and so is
+    /// a pack segment named `tract` while `span_weight` is set.
     #[must_use]
-    pub fn check(&self, segments: &BTreeSet<&str>) -> Vec<String> {
+    pub fn check(&self, segments: &BTreeSet<&str>, reference: &BTreeSet<&str>) -> Vec<String> {
         let bad_w = |w: f64| !(w.is_finite() && w >= 0.0);
         let mut p = Vec::new();
-        for (k, &w) in self.capture {
-            if bad_w(w) {
-                p.push(format!("capture.{k}: weight must be finite and >= 0"));
+        let why = |k: &str, alt: &str| {
+            if reference.contains(k) {
+                format!("a `reference` segment has no units, use {alt}")
+            } else {
+                format!("not {alt} or a segment id of the run's packs")
             }
-            if k != "flank" && !segments.contains(k.as_str()) {
-                p.push(format!(
-                    "capture.{k}: not `flank` or a segment id of the run's packs"
-                ));
-            }
+        };
+        Self::check_weights(
+            "capture",
+            self.capture,
+            |k| k == "flank" || segments.contains(k),
+            |k| why(k, "`flank`"),
+            &mut p,
+        );
+        Self::check_weights(
+            "span_weight",
+            self.span_weight,
+            |k| k == TRACT || segments.contains(k),
+            |k| why(k, "`tract`"),
+            &mut p,
+        );
+        if !self.span_weight.is_empty() && (segments.contains(TRACT) || reference.contains(TRACT)) {
+            p.push("span_weight: a pack segment is named `tract`, the reserved key".into());
         }
         for (i, &[x, w]) in self.gc.iter().enumerate() {
             if bad_w(w) {
@@ -75,13 +104,77 @@ impl Thinning<'_> {
         p
     }
 
-    /// The largest weight any template can get: the oversimulation factor.
+    /// Problems of a `key -> weight` table: weights finite and >= 0, keys accepted by `ok`.
+    fn check_weights(
+        name: &str,
+        table: &BTreeMap<String, f64>,
+        ok: impl Fn(&str) -> bool,
+        why: impl Fn(&str) -> String,
+        p: &mut Vec<String>,
+    ) {
+        for (k, &w) in table {
+            if !(w.is_finite() && w >= 0.0) {
+                p.push(format!("{name}.{k}: weight must be finite and >= 0"));
+            }
+            if !ok(k) {
+                p.push(format!("{name}.{k}: {}", why(k)));
+            }
+        }
+    }
+
+    /// The largest weight any template can get: the oversimulation factor. Span weights
+    /// multiply when a template contains several segments, so their part is the product of
+    /// every weight above 1.
     #[must_use]
     pub fn max_weight(&self) -> f64 {
         let cap = self.capture.values().copied().fold(1.0, f64::max);
         let gc = self.gc.iter().map(|p| p[1]).reduce(f64::max).unwrap_or(1.0);
         let ins = self.insert.iter().map(|p| p[1]).reduce(f64::max);
-        cap * gc * ins.unwrap_or(1.0)
+        let span: f64 = self.span_weight.values().map(|w| w.max(1.0)).product();
+        cap * gc * ins.unwrap_or(1.0) * span
+    }
+
+    /// Product of the `span_weight`s of the segment instances (maximal runs of map records of
+    /// one segment) lying wholly inside `[start, end)`, times the [`TRACT`] weight when `tract`
+    /// (the locus interval) is non-empty and inside it. A 0-unit instance has no records, so it
+    /// is never contained.
+    fn span_factor(
+        &self,
+        hap: &Assembled,
+        tract: Option<(u64, u64)>,
+        first: usize,
+        (start, end): (u64, u64),
+    ) -> f64 {
+        let map = &hap.map;
+        let whole = |(s, e): (u64, u64)| s < e && start <= s && e <= end;
+        let mut factor = match (self.span_weight.get(TRACT), tract) {
+            (Some(&w), Some(t)) if whole(t) => w,
+            _ => 1.0,
+        };
+        let seg = |j: usize| match &map[j].kind {
+            MapKind::Unit { segment, .. } => Some(segment.as_str()),
+            MapKind::Flank { .. } => None,
+        };
+        let mut j = first;
+        while j < map.len() && map[j].hap_start < end {
+            let Some((key, &weight)) = seg(j).and_then(|k| self.span_weight.get_key_value(k))
+            else {
+                j += 1;
+                continue;
+            };
+            let key = Some(key.as_str());
+            let opens = j == 0 || seg(j - 1) != key;
+            let mut last = j;
+            while last + 1 < map.len() && seg(last + 1) == key && map[last + 1].hap_start < end {
+                last += 1;
+            }
+            let closes = last + 1 == map.len() || seg(last + 1) != key;
+            if opens && closes && whole((map[j].hap_start, map[last].hap_end)) {
+                factor *= weight;
+            }
+            j = last + 1;
+        }
+        factor
     }
 
     /// Curve value at `x`: linear between points, the end values outside them, 1 when empty.
@@ -102,7 +195,9 @@ impl Thinning<'_> {
     }
 
     /// Weight of a template on `[start, end)` of `hap`: the capture weight averaged by bp over
-    /// the map records it overlaps, times the GC weight of its bases, times the insert weight of
+    /// the map records it overlaps, times the `span_weight` of each segment instance it wholly
+    /// contains (and of the locus interval `tract`, `None` for background haplotypes), times the
+    /// GC weight of its bases, times the insert weight of
     /// its length `end - start`, times the probe weight given the haplotype's probe `spans`
     /// (`capture::hap_spans`; ignored without `probes`).
     #[must_use]
@@ -110,7 +205,13 @@ impl Thinning<'_> {
         clippy::cast_precision_loss,
         reason = "haplotype lengths are far below 2^53"
     )]
-    pub fn weight(&self, hap: &Assembled, spans: &[(u64, u64)], start: u64, end: u64) -> f64 {
+    pub fn weight(
+        &self,
+        hap: &Assembled,
+        (spans, tract): HapSpans<'_>,
+        start: u64,
+        end: u64,
+    ) -> f64 {
         let (mut sum, mut bp) = (0.0, 0u64);
         let first = hap.map.partition_point(|r| r.hap_end <= start);
         for r in hap.map[first..].iter().take_while(|r| r.hap_start < end) {
@@ -123,6 +224,9 @@ impl Thinning<'_> {
             bp += o;
         }
         let mut cap = if bp == 0 { 1.0 } else { sum / bp as f64 };
+        if !self.span_weight.is_empty() {
+            cap *= self.span_factor(hap, tract, first, (start, end));
+        }
         if !self.insert.is_empty() {
             cap *= Self::curve(self.insert, end.saturating_sub(start) as f64);
         }
@@ -144,7 +248,7 @@ impl Thinning<'_> {
     pub fn keep(
         &self,
         hap: &Assembled,
-        spans: &[(u64, u64)],
+        (spans, tract): HapSpans<'_>,
         span: Option<(u64, u64)>,
         rng: &mut Stream,
     ) -> bool {
@@ -152,7 +256,7 @@ impl Thinning<'_> {
             return true;
         };
         let m = self.max_weight();
-        m > 0.0 && rng.unit_f64() * m < self.weight(hap, spans, start, end)
+        m > 0.0 && rng.unit_f64() * m < self.weight(hap, (spans, tract), start, end)
     }
 }
 
@@ -196,13 +300,14 @@ mod tests {
             capture: &capture,
             gc: &[],
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
         let h = hap();
-        assert!((t.weight(&h, &[], 0, 100) - 1.0).abs() < 1e-12);
-        assert!((t.weight(&h, &[], 100, 150) - 0.2).abs() < 1e-12);
+        assert!((t.weight(&h, (&[], None), 0, 100) - 1.0).abs() < 1e-12);
+        assert!((t.weight(&h, (&[], None), 100, 150) - 0.2).abs() < 1e-12);
         // 50 bp flank + 50 bp repeat: the bp-weighted mean, not the min or product.
-        assert!((t.weight(&h, &[], 50, 150) - 0.6).abs() < 1e-12);
+        assert!((t.weight(&h, (&[], None), 50, 150) - 0.6).abs() < 1e-12);
         assert!((t.max_weight() - 1.0).abs() < 1e-12);
         let gc = [[0.0, 0.5], [0.5, 1.0], [1.0, 0.2]];
         let none = BTreeMap::new();
@@ -210,21 +315,23 @@ mod tests {
             capture: &none,
             gc: &gc,
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
-        assert!((g.weight(&h, &[], 100, 150) - 0.5).abs() < 1e-12); // GC 0
-        assert!((g.weight(&h, &[], 0, 100) - 0.2).abs() < 1e-12); // GC 1, soft-masked too
-        assert!((g.weight(&h, &[], 75, 125) - 1.0).abs() < 1e-12); // GC 0.5
-        assert!((g.weight(&h, &[], 50, 150) - 1.0).abs() < 1e-12);
-        assert!((g.weight(&h, &[], 90, 140) - 0.7).abs() < 1e-12); // GC 0.2: 0.5 + 0.5 * 0.2 / 0.5
+        assert!((g.weight(&h, (&[], None), 100, 150) - 0.5).abs() < 1e-12); // GC 0
+        assert!((g.weight(&h, (&[], None), 0, 100) - 0.2).abs() < 1e-12); // GC 1, soft-masked too
+        assert!((g.weight(&h, (&[], None), 75, 125) - 1.0).abs() < 1e-12); // GC 0.5
+        assert!((g.weight(&h, (&[], None), 50, 150) - 1.0).abs() < 1e-12);
+        assert!((g.weight(&h, (&[], None), 90, 140) - 0.7).abs() < 1e-12); // GC 0.2: 0.5 + 0.5 * 0.2 / 0.5
         let one = [[0.3, 0.7]];
         let flat = Thinning {
             capture: &none,
             gc: &one,
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
-        assert!((flat.weight(&h, &[], 0, 10) - 0.7).abs() < 1e-12);
+        assert!((flat.weight(&h, (&[], None), 0, 10) - 0.7).abs() < 1e-12);
         assert!((flat.max_weight() - 0.7).abs() < 1e-12);
     }
 
@@ -235,6 +342,7 @@ mod tests {
             capture: &capture,
             gc: &[],
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
         assert!((t.max_weight() - 2.0).abs() < 1e-12);
@@ -242,7 +350,7 @@ mod tests {
         let draws = |span| {
             let mut rng = Stream::new(7, "thin/0/a/h");
             (0..20_000)
-                .map(|_| t.keep(&h, &[], span, &mut rng))
+                .map(|_| t.keep(&h, (&[], None), span, &mut rng))
                 .collect::<Vec<_>>()
         };
         let rep = draws(Some((100, 150)));
@@ -260,10 +368,11 @@ mod tests {
             capture: &zero,
             gc: &[],
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
         let mut rng = Stream::new(7, "x");
-        assert!(!z.keep(&h, &[], Some((100, 150)), &mut rng));
+        assert!(!z.keep(&h, (&[], None), Some((100, 150)), &mut rng));
     }
 
     #[test]
@@ -279,9 +388,10 @@ mod tests {
             capture: &capture,
             gc: &gc,
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         }
-        .check(&segs);
+        .check(&segs, &BTreeSet::new());
         assert_eq!(p.len(), 7, "{p:?}");
         let ok = BTreeMap::from([("rep".to_string(), 0.3), ("flank".to_string(), 1.0)]);
         let good = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]];
@@ -289,9 +399,10 @@ mod tests {
             capture: &ok,
             gc: &good,
             insert: &[],
+            span_weight: &BTreeMap::new(),
             probes: None,
         };
-        assert_eq!(fine.check(&segs), Vec::<String>::new());
+        assert_eq!(fine.check(&segs, &BTreeSet::new()), Vec::<String>::new());
     }
 
     #[test]
@@ -301,33 +412,145 @@ mod tests {
             capture: &none,
             gc: &[],
             insert,
+            span_weight: &none,
             probes: None,
         };
         let h = hap();
         let t = thin(&[[100.0, 1.0], [200.0, 0.0]]);
-        assert!((t.weight(&h, &[], 0, 50) - 1.0).abs() < 1e-12); // clamped below
-        assert!((t.weight(&h, &[], 0, 150) - 0.5).abs() < 1e-12); // interpolated
-        assert!(t.weight(&h, &[], 0, 250).abs() < 1e-12); // clamped above
+        assert!((t.weight(&h, (&[], None), 0, 50) - 1.0).abs() < 1e-12); // clamped below
+        assert!((t.weight(&h, (&[], None), 0, 150) - 0.5).abs() < 1e-12); // interpolated
+        assert!(t.weight(&h, (&[], None), 0, 250).abs() < 1e-12); // clamped above
         assert!((t.max_weight() - 1.0).abs() < 1e-12);
         assert!((thin(&[[100.0, 2.0], [200.0, 0.5]]).max_weight() - 2.0).abs() < 1e-12);
         let segs = BTreeSet::new();
-        assert_eq!(t.check(&segs), Vec::<String>::new());
+        assert_eq!(t.check(&segs, &BTreeSet::new()), Vec::<String>::new());
         let bad = [[0.5, 1.0], [0.5, 0.0], [f64::NAN, 1.0], [300.0, -1.0]];
         assert_eq!(
-            thin(&bad).check(&segs).len(),
+            thin(&bad).check(&segs, &BTreeSet::new()).len(),
             4,
             "{:?}",
-            thin(&bad).check(&segs)
+            thin(&bad).check(&segs, &BTreeSet::new())
         );
-        let zero = thin(&[[100.0, 0.0], [200.0, 0.0]]).check(&segs);
+        let zero = thin(&[[100.0, 0.0], [200.0, 0.0]]).check(&segs, &BTreeSet::new());
         assert_eq!(
             zero,
             vec!["insert: at least one weight must be > 0".to_string()]
         );
-        let unsorted = thin(&[[200.0, 1.0], [100.0, 1.0]]).check(&segs);
+        let unsorted = thin(&[[200.0, 1.0], [100.0, 1.0]]).check(&segs, &BTreeSet::new());
         assert_eq!(
             unsorted,
             vec!["insert[1]: lengths must be strictly increasing".to_string()]
+        );
+    }
+
+    #[test]
+    fn span_weight_hits_only_templates_containing_the_whole_segment() {
+        let none = BTreeMap::new();
+        let sw = BTreeMap::from([("rep".to_string(), 0.1), ("gap".to_string(), 0.0)]);
+        let t = Thinning {
+            capture: &none,
+            gc: &[],
+            insert: &[],
+            span_weight: &sw,
+            probes: None,
+        };
+        let h = hap(); // rep on [100, 150); no `gap` records (a 0-unit instance)
+        assert!((t.weight(&h, (&[], None), 100, 150) - 0.1).abs() < 1e-12); // exactly the tract
+        assert!((t.weight(&h, (&[], None), 0, 250) - 0.1).abs() < 1e-12); // enclosing
+        assert!((t.weight(&h, (&[], None), 101, 250) - 1.0).abs() < 1e-12); // misses the first unit
+        assert!((t.weight(&h, (&[], None), 0, 149) - 1.0).abs() < 1e-12); // misses the last unit
+        assert!((t.weight(&h, (&[], None), 120, 130) - 1.0).abs() < 1e-12); // inside only
+        assert!((t.weight(&h, (&[], None), 0, 100) - 1.0).abs() < 1e-12); // adjacent left
+        assert!((t.weight(&h, (&[], None), 150, 250) - 1.0).abs() < 1e-12); // adjacent right
+        assert!((t.max_weight() - 1.0).abs() < 1e-12);
+        let big = BTreeMap::from([("rep".to_string(), 3.0)]);
+        assert!(
+            (Thinning {
+                span_weight: &big,
+                ..t
+            }
+            .max_weight()
+                - 3.0)
+                .abs()
+                < 1e-12
+        );
+        let segs = BTreeSet::from(["rep", "gap"]);
+        assert_eq!(t.check(&segs, &BTreeSet::new()), Vec::<String>::new());
+        let bad = BTreeMap::from([("rep".to_string(), -0.5), ("nope".to_string(), f64::NAN)]);
+        let p = Thinning {
+            span_weight: &bad,
+            ..t
+        }
+        .check(&segs, &BTreeSet::new());
+        assert_eq!(p.len(), 3, "{p:?}");
+        assert!(
+            p.iter()
+                .any(|m| m.contains("span_weight.nope: not `tract` or a segment id"))
+        );
+    }
+
+    #[test]
+    fn span_weights_multiply_and_tract_covers_the_locus_interval() {
+        // `hap()` with units [125, 150) relabelled `ccg`: `rep` [100, 125) then `ccg` [125, 150).
+        let mut h = hap();
+        for r in &mut h.map {
+            if let MapKind::Unit { segment, .. } = &mut r.kind
+                && r.hap_start >= 125
+            {
+                *segment = "ccg".into();
+            }
+        }
+        let none = BTreeMap::new();
+        let sw = BTreeMap::from([
+            ("rep".to_string(), 2.0),
+            ("ccg".to_string(), 2.0),
+            (TRACT.to_string(), 0.5),
+        ]);
+        let t = Thinning {
+            capture: &none,
+            gc: &[],
+            insert: &[],
+            span_weight: &sw,
+            probes: None,
+        };
+        let w = |s, e| t.weight(&h, (&[], None), s, e);
+        assert!((w(100, 150) - 4.0).abs() < 1e-12); // both segments
+        assert!((w(100, 149) - 2.0).abs() < 1e-12); // `rep` only
+        assert!((w(101, 150) - 2.0).abs() < 1e-12); // `ccg` only
+        let only = BTreeMap::from([("rep".to_string(), 2.0), ("ccg".to_string(), 2.0)]);
+        let doubled = Thinning {
+            span_weight: &only,
+            ..t
+        };
+        assert!((doubled.max_weight() - 4.0).abs() < 1e-12);
+        // `tract` = the locus interval [100, 150): the whole interval, not one base short.
+        let wt = |s, e| t.weight(&h, (&[], Some((100, 150))), s, e);
+        assert!((wt(0, 250) - 4.0 * 0.5).abs() < 1e-12);
+        assert!((wt(99, 150) - 4.0 * 0.5).abs() < 1e-12);
+        assert!((wt(101, 250) - 2.0).abs() < 1e-12); // misses the first locus base
+        assert!((wt(0, 149) - 2.0).abs() < 1e-12); // misses the last locus base
+        let segs = BTreeSet::from(["rep", "ccg"]);
+        assert_eq!(
+            t.check(&segs, &BTreeSet::from(["gap"])),
+            Vec::<String>::new()
+        );
+        // A `reference` segment id is a hard error in both tables; so is a segment named `tract`.
+        let gap_keys = BTreeMap::from([("gap".to_string(), 0.5)]);
+        let refs = Thinning {
+            capture: &gap_keys,
+            span_weight: &gap_keys,
+            ..t
+        }
+        .check(&segs, &BTreeSet::from(["gap"]));
+        assert_eq!(refs.len(), 2, "{refs:?}");
+        assert!(
+            refs.iter()
+                .all(|m| m.contains("`reference` segment has no units"))
+        );
+        let clash = t.check(&BTreeSet::from(["rep", "ccg", TRACT]), &BTreeSet::new());
+        assert!(
+            clash.iter().any(|m| m.contains("named `tract`")),
+            "{clash:?}"
         );
     }
 }
