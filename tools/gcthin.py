@@ -29,6 +29,39 @@ def gc(seq):
     return sum(c in "GCgc" for c in seq) / max(1, len(seq))
 
 
+def manifest(src, sweep):
+    """The manifest of the reads in src: a thinning step's own (gcthin/gcbias output), else the sweep's (gcheal keeps
+    every read, so its output has none)."""
+    own = Path(src) / "L0.reseq2.manifest.tsv"
+    return own if own.is_file() else Path(sweep) / "reads" / "L0.reseq2.manifest.tsv"
+
+
+def write_kept(src, sweep, out, drop, tool):
+    """Copy src's R1/R2 FASTQs and the sweep's manifest to out without the read pairs in drop (shared with gcbias)."""
+    out.mkdir(parents=True, exist_ok=True)
+    order = {}
+    for mate in ("R1", "R2"):
+        order[mate], gone = [], 0
+        with open(out / f"L0.reseq2.{mate}.fastq", "w") as fh:
+            for name, seq, qual in records(src / f"L0.reseq2.{mate}.fastq"):
+                order[mate].append(name)
+                if name in drop:
+                    gone += 1
+                else:
+                    fh.write(f"@{name}\n{seq}\n+\n{qual}\n")
+        if gone != len(drop):
+            raise SystemExit(f"{tool}: {src} {mate} holds {gone} of the {len(drop)} reads to drop; reads and manifest disagree")
+    if order["R1"] != order["R2"]:
+        raise SystemExit(f"{tool}: R1/R2 FASTQs in {src} differ in read names or order")
+    with open(manifest(src, sweep)) as src_man, open(out / "L0.reseq2.manifest.tsv", "w") as dst_man:
+        rd = csv.reader(src_man, delimiter="\t")
+        wr = csv.writer(dst_man, delimiter="\t", lineterminator="\n")
+        wr.writerow(next(rd))
+        for row in rd:
+            if row[0] not in drop:
+                wr.writerow(row)
+
+
 def thin(sweep, locus, out, reads=None, p=P_DROP, gc_min=GC_MIN):
     sweep, out = Path(sweep), Path(out)
     src = Path(reads) if reads else sweep / "reads"
@@ -55,28 +88,7 @@ def thin(sweep, locus, out, reads=None, p=P_DROP, gc_min=GC_MIN):
             n_in += 1
             if random.Random(int(hashlib.sha256(f"{name}/thin".encode()).hexdigest()[:16], 16)).random() < p:
                 drop.add(name)
-    out.mkdir(parents=True, exist_ok=True)
-    order = {}
-    for mate in ("R1", "R2"):
-        order[mate], gone = [], 0
-        with open(out / f"L0.reseq2.{mate}.fastq", "w") as fh:
-            for name, seq, qual in records(src / f"L0.reseq2.{mate}.fastq"):
-                order[mate].append(name)
-                if name in drop:
-                    gone += 1
-                else:
-                    fh.write(f"@{name}\n{seq}\n+\n{qual}\n")
-        if gone != len(drop):
-            raise SystemExit(f"gcthin: {src} {mate} holds {gone} of the {len(drop)} reads to drop; reads and manifest disagree")
-    if order["R1"] != order["R2"]:
-        raise SystemExit(f"gcthin: R1/R2 FASTQs in {src} differ in read names or order")
-    with open(sweep / "reads" / "L0.reseq2.manifest.tsv") as src_man, open(out / "L0.reseq2.manifest.tsv", "w") as dst_man:
-        rd = csv.reader(src_man, delimiter="\t")
-        wr = csv.writer(dst_man, delimiter="\t", lineterminator="\n")
-        wr.writerow(next(rd))
-        for row in rd:
-            if row[0] not in drop:
-                wr.writerow(row)
+    write_kept(src, sweep, out, drop, "gcthin")
     return {"fragments": len(frag), "in_tract": n_in, "dropped": len(drop), "skipped": False}
 
 
