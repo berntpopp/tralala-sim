@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -130,6 +131,18 @@ class Audits(unittest.TestCase):
                 self.assertIn("A: compound rows 3 alleles exact 3/6 missing rows 0", r.stdout)  # D unscored: no B row to pair
                 self.assertIn("B: compound rows 3 alleles exact 5/6 missing rows 1", r.stdout)
                 self.assertEqual("truth 8_2,9_1\tA 9_1,9_1 (1/2)\tB 9_1,8_2 (2/2)" in r.stdout, name == "open")
+                skipped = sw.parent.parent / "cfg2" / "sweep-0000"  # a catalogue-skipped sweep: no calls under either tag
+                skipped.mkdir(parents=True)
+                (skipped / "truth.json").write_text(json.dumps(truth))
+                self.assertIn("not catalogue-skipped", run("mccheck.py", "A", "B", Path(t) / name).stderr)  # crash looks alike
+                (skipped / "catalogs").mkdir()
+                (skipped / "catalogs" / "skipped.tsv").write_text("id\treason\n" + "".join(f"{x}\tpatched_build\n" for x in "LVMSND"))
+                self.assertEqual(run("mccheck.py", "A", "B", Path(t) / name).stdout, r.stdout)
+                one = skipped / "bench" / "L0.reseq2.A.tralala_pack"
+                one.mkdir(parents=True)
+                (one / "calls.tsv").write_text(head)
+                self.assertIn("found 0", run("mccheck.py", "A", "B", Path(t) / name).stderr)  # one tag only: hard error
+                shutil.rmtree(skipped.parent)
                 bad = sw / "bench" / "L0.reseq2.B.tralala_pack" / "calls.tsv"
                 for junk in ("s\tL\tCAG,CAA\t9_x,8_2", "s\tL\tCAG,CAA\t9,8_2", "s\tL\tCAA,CAG\t1_9,2_8"):
                     bad.write_text(head + junk + "\n")
