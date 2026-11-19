@@ -10,7 +10,10 @@ use crate::rng::Stream;
 /// probability `weight / max_weight()`, so a part of weight 1 keeps the library coverage.
 ///
 /// ponytail: `insert` thins the adapter's own length distribution, so it can only remove length
-/// mass the adapter produced; upgrade: adapter-native insert parameters.
+/// mass the adapter produced; upgrade: adapter-native insert parameters. Origins cut by the native
+/// ONT `gc_run_stall` give the stalled read length, not the molecule length, to both the `insert`
+/// and `gc` curves, so do not combine `insert` with `gc_run_stall` cells; upgrade: weigh the
+/// pre-stall molecule span.
 #[derive(Debug, Clone, Copy)]
 pub struct Thinning<'a> {
     /// Segment id or `flank` → weight; unlisted parts weigh 1.

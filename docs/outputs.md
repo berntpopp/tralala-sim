@@ -240,15 +240,20 @@ paralogs = true                                 # background reads from the pack
   GC fraction, times the `insert` curve at its length (`hap_end − hap_start`, the same span the GC
   fraction is taken on): weight = capture × gc × insert. Both curves are clamped at their end
   points; `insert` lengths must be finite, >= 1 and strictly increasing, weights finite and >= 0
-  with at least one > 0. No presets. The adapter simulates `coverage × M` (`M` = the largest possible weight, 1 for pure
-  dropout) and a template is kept with probability `weight / M`, so a part of weight 1 keeps the
-  library coverage. Mates share the decision. Templates without an origin (ReSeq2 adapter dimers)
+  with at least one > 0. No presets. For a single-end adapter without a fragment or length spread
+  the template length is the read length, so `insert` acts as a flat scale. The adapter simulates
+  `coverage × M` (`M` = the largest possible weight, 1 for pure dropout) and a template is kept with probability `weight / M`, so a part of weight 1 keeps the
+  library coverage. `M` is the product of the `capture`, `gc` and `insert` maxima, so keep their
+  peaks near 1: a large `M` only costs simulation time. Mates share the decision. Templates without an origin (ReSeq2 adapter dimers)
   are always kept; an adapter with `origin.kind = "haplotype_only"` cannot be thinned (error).
   Only kept reads get names and manifest rows, numbered densely. Same seed and config, same kept
   reads, for any `--threads`.
   Limit (`ponytail`): `insert` thins the adapter's own length distribution (e.g. the ReSeq2
   PCR-free profile, median ~450 bp), so it can only remove length mass the adapter produced, not
-  add shorter fragments; upgrade: adapter-native insert parameters.
+  add shorter fragments; upgrade: adapter-native insert parameters. Origins cut by the native ONT
+  `gc_run_stall` give the stalled read length, not the molecule length, to both the `insert` and
+  `gc` curves: do not combine `insert` with `gc_run_stall` cells (upgrade: weigh the pre-stall
+  molecule span).
 - **Paralogs.** Each `paralogs[]` entry of the sample build ± the locus `flank_bp` becomes one
   background job at the library coverage. Its reads have `hap` = `{pack}.paralog{i}` in the
   manifest, a name that is not in `truth.json` (they carry no allele), and `hap_start`/`hap_end`
