@@ -138,3 +138,16 @@ normal to expanded cases, the best of the ten callers. On ONT it trails TREAT an
 signed error of +38 units. On amplicons it is the best on `normal` exact (0.79, LongTR 0.71) and within 2 % on
 13 of 14 `expanded` (the next best is TREAT, 10), and the only caller to size two of seven 5 kb products. Its
 2 no-calls per WGS stratum are XYLT1, the patched pack, as for the others.
+
+## ONT adaptive-sampling panels (#162, 2026-11-19)
+
+Real ONT R10.4.1 adaptive-sampling panel reads (pooled aggregates over 7 samples at C9orf72, RFC1, FMR1, HTT and DMPK)
+are far shorter and noisier than `native_ont` (HG002 sup WGS): read length q50 about 6 kb against 25-31 kb, and about
+1 % each of mismatches, insertions and deletions against 0.3 / 0.1 / 0.1 %. Short reads matter at expansions: they end
+inside the repeat (censored reads), the main evidence on real data, which `native_ont` WGS cells almost never produce.
+`adapters/native_ont_panel.toml` carries the panel read length and error rates; combine it with the wgs library's
+existing `adaptive = { buffer_bp, reject_len, enrichment }` block. Validated as shipped on C9orf72 (coverage 6,
+`adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0 }`): read length q10/50/90
+2.2-2.7 / 6.3-6.4 / 10.1-10.3 kb, mismatches and deletions 1.0 %, 16-25 reads at the tract (real 18-38), and at a
+1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Not modelled: soft-clipped adapter/chimera ends
+(11-19 % of real reads).
