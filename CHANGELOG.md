@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Generated with git-clif
 
 - `wgs` libraries: optional `background = "<bed>"` simulates native reference reads at chosen genome intervals (haplotypes `background{k}`, at most 1 Mb per library), e.g. off-target sinks for exome and panel runs.
 - `wgs` libraries: optional `insert = [[length_bp, weight], ...]`, a piecewise linear insert-length curve multiplied into the thinning weight (capture × gc × insert), so exome and panel cells can shift the adapter's template lengths shorter.
+- `wgs` libraries: optional `span_weight = { <segment id or tract> = weight, ... }` multiplies the thinning weight of templates that contain a whole segment instance, or with `tract` the whole locus interval between the flanks (capture × gc × insert × span_weight), e.g. for GC-rich tracts that capture libraries rarely enclose. `capture` and `span_weight` keys naming only `reference` segments are now errors.
 
 ## [0.4.0] - 2026-11-19
 
