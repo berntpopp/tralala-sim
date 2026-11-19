@@ -84,6 +84,17 @@ class GcThin(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 gcthin.thin(d, "L", Path(t) / "o2", reads=Path(t) / "missing", p=1.0)
 
+    def test_chains_after_a_thinning_step(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "sw"
+            sweep(d)
+            add_tract_fragments(d)
+            first = gcthin.thin(d, "L", Path(t) / "a", p=0.5)  # a prior step (gcbias/gcthin) that removed some reads
+            assert 0 < first["dropped"] < first["in_tract"]
+            second = gcthin.thin(d, "L", Path(t) / "b", reads=Path(t) / "a", p=1.0)  # must not try to drop gone reads
+            self.assertEqual(second["dropped"], first["in_tract"] - first["dropped"])
+            self.assertFalse(any(n.startswith("t") for n in names(Path(t) / "b" / "L0.reseq2.R1.fastq")))
+
     def test_cli_runs_isolated(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t) / "sw"
