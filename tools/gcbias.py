@@ -13,19 +13,23 @@ so that range keeps the 0.85-0.90 weight instead of extrapolating. Drops are dec
 SHA-256 of its read name, so the output is deterministic. Reads come from --reads (default the sweep's reads/, e.g.
 gcheal.py's output to chain the two). Writes OUT_DIR/L0.reseq2.R1.fastq, R2.fastq and manifest.tsv without the dropped
 pairs, and prints kept/total per GC bin. Chimeras and reads without an origin are kept unweighted. Chained after
-gcthin, it reads gcthin's manifest from --reads.
+gcthin, it reads gcthin's manifest from --reads. Reference-only background haplotypes (pack paralogs, `background` BED
+intervals) are not in haplotypes.fa: their interval comes from provenance.json inputs and their sequence from --ref,
+checked against the recorded SHA-256.
 """
 import argparse
 import bisect
 import collections
 import csv
 import hashlib
+import json
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I drops the script's own directory
 from gcthin import gc, manifest, write_kept  # noqa: E402
+from pack_seq import Fasta  # noqa: E402
 
 # keep weight from each bin's lower GC edge upward (bins 0.05 wide); measured 2026-11-19 (#154), sim = multi2 x 12 raw
 CURVES = {
@@ -40,7 +44,26 @@ def weight(curve, g):
     return 1.0 if i < 0 else curve[i][1]
 
 
-def reweight(sweep, out, reads=None, curve="hg002"):
+def reference_hap(sweep, h, ref):
+    """A paralog/background haplotype: its reference interval from provenance.json inputs ("paralog/{h}" or
+    "background/{lib}/{h}"), fetched from ref and checked against the recorded SHA-256."""
+    inputs = json.loads((sweep / "provenance.json").read_text()).get("inputs", {}) if (sweep / "provenance.json").is_file() else {}
+    hits = {json.dumps(v, sort_keys=True): v for k, v in inputs.items()
+            if isinstance(v, dict) and k.split("/")[0] in ("paralog", "background") and k.split("/")[-1] == h}
+    if not hits:
+        raise SystemExit(f"gcbias: {sweep}: haplotype {h} is not in haplotypes.fa nor a paralog/background input")
+    if len(hits) > 1:
+        raise SystemExit(f"gcbias: {sweep}: haplotype {h} names {len(hits)} different reference intervals")
+    if ref is None:
+        raise SystemExit(f"gcbias: {sweep}: haplotype {h} is reference-only; pass --ref FASTA")
+    v = next(iter(hits.values()))
+    seq = Fasta(ref).fetch(v["chrom"], v["start0"], v["end"])
+    if hashlib.sha256(seq.encode()).hexdigest() != v["sha256"]:
+        raise SystemExit(f"gcbias: {sweep}: {ref} at {v['chrom']}:{v['start0']}-{v['end']} does not match {h}'s SHA-256")
+    return seq
+
+
+def reweight(sweep, out, reads=None, curve="hg002", ref=None):
     sweep, out = Path(sweep), Path(out)
     src = Path(reads) if reads else sweep / "reads"
     if out.resolve() in (src.resolve(), (sweep / "reads").resolve()):
@@ -77,7 +100,7 @@ def reweight(sweep, out, reads=None, curve="hg002"):
                     raise SystemExit(f"gcbias: stutter molecule {rid} needs {fa}, which is missing")
                 seqs[h] = "".join(ln.strip().upper() for ln in open(fa) if not ln.startswith(">"))
         if h not in seqs:
-            raise SystemExit(f"gcbias: {sweep}: haplotype {h} of read {rid} is not in haplotypes.fa")
+            seqs[h] = reference_hap(sweep, h, ref)
         s, e = int(r[col["hap_start"]]), int(r[col["hap_end"]])
         g = gc(seqs[h][s:e])
         b = min(19, int(g * 20))
@@ -96,8 +119,9 @@ def main(argv=None):
     ap.add_argument("out")
     ap.add_argument("--reads", help="FASTQ source directory (default: SWEEP_DIR/reads)")
     ap.add_argument("--curve", default="hg002", help="real fragment-GC curve: hg002 (NovaSeq) or chm (HiSeq X, low end)")
+    ap.add_argument("--ref", help="reference FASTA (with .fai) for paralog/background reads")
     a = ap.parse_args(argv)
-    r = reweight(a.sweep, a.out, a.reads, a.curve)
+    r = reweight(a.sweep, a.out, a.reads, a.curve, a.ref)
     print(f"fragments {r['fragments']}\tdropped {r['dropped']}\tunweighted (chimera / no origin) {r['unweighted']}")
     for b in sorted(r["bins"]):
         k, n = r["bins"][b]

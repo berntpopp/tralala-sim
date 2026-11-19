@@ -93,6 +93,30 @@ class GcBias(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("not in haplotypes.fa", r.stderr)
 
+    def test_reference_only_haplotypes_come_from_ref(self):
+        import hashlib, json
+        with tempfile.TemporaryDirectory() as t:
+            sw = Path(t) / "sw"
+            sweep(sw, n=50)
+            g = "AT" * 300 + "GC" * 300  # chr1; the paralog is its GC-rich half
+            (Path(t) / "r.fa").write_text(">chr1\n" + "".join(g[i:i + 60] + "\n" for i in range(0, len(g), 60)))
+            (Path(t) / "r.fa.fai").write_text(f"chr1\t{len(g)}\t6\t60\t61\n")
+            par = {"chrom": "chr1", "start0": 600, "end": 1200, "sha256": hashlib.sha256(g[600:].encode()).hexdigest()}
+            (sw / "provenance.json").write_text(json.dumps({"inputs": {"paralog/P.paralog1": par}}))
+            man = sw / "reads" / "L0.reseq2.manifest.tsv"
+            man.write_text(man.read_text() + "".join(f"p{i}\tP.paralog1\t.\t{i}\t{i + 300}\t+\t.\n" for i in range(50)))
+            for mate in ("R1", "R2"):
+                f = sw / "reads" / f"L0.reseq2.{mate}.fastq"
+                f.write_text(f.read_text() + "".join(f"@p{i}\nACGT\n+\nIIII\n" for i in range(50)))
+            with self.assertRaises(SystemExit):
+                reweight(sw, Path(t) / "a")  # reference-only: needs --ref
+            r = reweight(sw, Path(t) / "b", ref=Path(t) / "r.fa")
+            self.assertEqual(r["bins"][19][1], 50)  # the paralog's 50 pure-GC fragments, weighted from the reference
+            par["sha256"] = "0" * 64
+            (sw / "provenance.json").write_text(json.dumps({"inputs": {"paralog/P.paralog1": par}}))
+            with self.assertRaises(SystemExit):
+                reweight(sw, Path(t) / "c", ref=Path(t) / "r.fa")  # the reference does not match the recorded sequence
+
 
 if __name__ == "__main__":
     unittest.main()
