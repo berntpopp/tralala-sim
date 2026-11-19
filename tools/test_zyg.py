@@ -70,6 +70,18 @@ class Files(unittest.TestCase):
             finally:
                 sys.argv = argv
             self.assertIn("normal\t1\t0\t0\t0\t1", buf.getvalue())
+            out = run / "bench" / "x.itX.tralala_pack"
+            out.mkdir(parents=True)
+            for word in ("inconclusive", "indeterminate"):  # the caller renamed indeterminate -> inconclusive (50bf84f)
+                (out / "calls.vcf").write_text(f"chr4\t1\t.\tA\t<STR>\t.\tPASS\tTRID=HD;STR_ZYG={word}\tGT:REPCN\t0/1:20/42\n")
+                argv, sys.argv = sys.argv, ["zyg", str(w), "--packs", str(packs), "--tag", "itX"]
+                buf = io.StringIO()
+                try:
+                    with redirect_stdout(buf):
+                        zyg.main()
+                finally:
+                    sys.argv = argv
+                self.assertIn("normal\t1\t0\t1\t0\t0", buf.getvalue(), word)  # abstained, not wrong
 
 
 if __name__ == "__main__":

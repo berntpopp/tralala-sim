@@ -10,7 +10,7 @@ P (pathogenic, contraction_pathogenic), R (risk, reduced_penetrance, premutation
 ranges.bands, else (no bands at all) its class label; a benign class is normal at any length. need(rule) is 1 for monoallelic or a haploid locus, 2 for biallelic.
 affected: P alleles >= need(zygosity_rule); at_risk: P + R alleles >= need(risk_zygosity_rule, default
 zygosity_rule) with at least one R; carrier: biallelic rule, diploid, one P; else unaffected. A call of
-indeterminate (or no call) counts as abstained, not wrong; no calls.vcf at all (caller crash) counts as failed.
+inconclusive (indeterminate before caller 50bf84f) or no call counts as abstained, not wrong; no calls.vcf at all (caller crash) counts as failed.
 Prints per stratum: n, agree, abstain, wrong, failed.
 """
 import argparse
@@ -18,6 +18,8 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ABSTAIN = ("inconclusive", "indeterminate", "no_call")  # caller STR_ZYG; "indeterminate" before the rename (caller 50bf84f)
 
 P_LABELS = {"pathogenic", "contraction_pathogenic"}
 R_LABELS = {"risk", "reduced_penetrance", "premutation"}  # premutation counts as at_risk (tralala #32)
@@ -113,7 +115,7 @@ def main():
             want = expected(packs[lid], units, classes_of(d / "truth.json", lid, len(units)))
             got = calls.get(lid, ({}, {}))[0].get("STR_ZYG", "no_call")
             verdict = ("failed" if not found else "agree" if got == want  # failed: no calls.vcf (caller crash)
-                       else "abstain" if got in ("indeterminate", "no_call") else "wrong")
+                       else "abstain" if got in ABSTAIN else "wrong")
             table[stratum][verdict] += 1
             rows.append([str(d), lid, stratum, fmt["REPCN"], want, got, verdict])
     print("stratum\tn\tagree\tabstain\twrong\tfailed")
