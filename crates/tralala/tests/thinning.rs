@@ -309,6 +309,8 @@ fn bad_thinning_and_paralog_configs_are_errors() {
     assert!(err("seg", "capture = { nope = 0.5 }\n", None).contains("capture.nope"));
     assert!(err("neg", "capture = { aag = -1.0 }\n", None).contains("finite and >= 0"));
     assert!(err("gc", "gc = [[0.5, 1.0], [0.2, 1.0]]\n", None).contains("strictly increasing"));
+    assert!(err("ins", "insert = [[0.0, 1.0]]\n", None).contains("insert[0]: length"));
+    assert!(err("ins0", "insert = [[100.0, 0.0]]\n", None).contains("insert: at least one"));
     let e = err(
         "align",
         "paralogs = true\nalign = { native_basic = \"bwa_mem\" }\n",
@@ -349,4 +351,39 @@ fn bad_thinning_and_paralog_configs_are_errors() {
     fs::write(adapters.join("native_basic.toml"), blind).unwrap();
     let e = err("blind", "capture = { flank = 0.5 }\n", Some(&adapters));
     assert!(e.contains("only knows the haplotype"), "{e}");
+}
+
+#[test]
+fn insert_curve_drops_long_templates() {
+    // native_basic with a wide fragment spread, so template lengths straddle the curve.
+    let dir = std::env::temp_dir().join(format!("tralala-thin-ins-{}", std::process::id()));
+    let adapters = dir.join("adapters");
+    fs::create_dir_all(&adapters).unwrap();
+    let wide = fs::read_to_string(root().join("adapters/native_basic.toml"))
+        .unwrap()
+        .replace("read_len = \"150\"", "read_len = \"100\"")
+        .replace("fragment_mean = \"400\"", "fragment_mean = \"300\"")
+        .replace("fragment_sd = \"50\"", "fragment_sd = \"150\"");
+    assert!(wide.contains("fragment_sd = \"150\""));
+    fs::write(adapters.join("native_basic.toml"), wide).unwrap();
+    let go = |tag, lib| {
+        let (o, out) = run(tag, lib, 1, Some(&adapters));
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        rows(&out)
+            .iter()
+            .map(|r| r[4].parse::<u64>().unwrap() - r[3].parse::<u64>().unwrap())
+            .collect::<Vec<_>>()
+    };
+    let plain = go("ins-plain", "");
+    let short = go("ins-short", "insert = [[150.0, 1.0], [300.0, 0.0]]\n");
+    assert!(plain.iter().filter(|&&l| l > 300).count() > 50, "{plain:?}");
+    assert!(short.iter().all(|&l| l <= 300), "{short:?}");
+    // Weight 1 below 150 bp and M = 1: every short template of the plain run is still kept.
+    let n = |v: &[u64]| v.iter().filter(|&&l| l <= 150).count();
+    assert!(
+        n(&plain) > 20 && n(&short) == n(&plain),
+        "{} vs {}",
+        n(&short),
+        n(&plain)
+    );
 }
