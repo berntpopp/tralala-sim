@@ -4,7 +4,7 @@
     python3 -I tools/exscore.py CELL TAG --packs DIR [--arm reseq2]
 
 Reads CELL/runs/ARM/*/sweep-*/bench/L0.reseq2.TAG.tralala_pack/calls.vcf (INFO STR_ZYG) against the sweep's truth.vcf
-(REPCN) and truth.json (allele class per copy); the expected status is zyg.expected with DIR/<locus>/pack.json.
+(REPCN) and truth.json (allele class per copy, zyg.classes_of); a truth locus without a call record is no_call; the expected status is zyg.expected with DIR/<locus>/pack.json.
 Controls (expected unaffected) are split by the call into wrong (affected / at_risk / carrier), inconclusive and
 no_call; expanded sweeps (expected not unaffected) are FLAGGED, NOCALL or MISSED (called unaffected). Acceptance
 (user, 2026-11-19): STR_ZYG != unaffected in <= 2 % of controls per locus; every capture-detectable carrier flagged.
@@ -52,23 +52,21 @@ def main():
         if not v.is_file():
             missing += 1
             continue
-        truth = {r[2]: r for r in records(sw / "truth.vcf")}
-        tj = json.loads((sw / "truth.json").read_text())
+        calls = {}
         for f in records(v):
             info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
-            loc = info.get("TRID")
-            if loc not in truth:
-                continue
-            t = truth[loc]
+            calls[info.get("TRID")] = (info.get("STR_ZYG", "no_call"), f[6])
+        for t in records(sw / "truth.vcf"):
+            loc = t[2]
             fmt = dict(zip(t[8].split(":"), t[9].split(":")))
             units = [int(x) for x in fmt["REPCN"].split("/")]
-            classes = [next((h.get("class", "default") for h in tj if h["locus"] == loc and h["copy"] == c), "default")
-                       for c in (1, 2)][:len(units)]
-            want, got = zyg.expected(pack(a.packs, loc), units, classes), info.get("STR_ZYG", "no_call")
+            classes = zyg.classes_of(sw / "truth.json", loc, len(units))
+            got, filt = calls.get(loc, ("no_call", "."))  # no record in an existing calls.vcf: no call, as zyg.py
+            want = zyg.expected(pack(a.packs, loc), units, classes)
             if want == "unaffected":
                 ctl[loc][got] += 1
             else:
-                exp[loc].append((fmt["REPCN"], want, got, f[6]))
+                exp[loc].append((fmt["REPCN"], want, got, filt))
     shut = sealed(a.cell)
     print(f"# {a.cell.name} {a.tag} (missing calls: {missing})" + (" (sealed: counts only)" if shut else ""))
     print("locus\tcontrols\tnot_unaffected%\tsplit\tby_status")
@@ -77,8 +75,9 @@ def main():
         n = sum(c.values())
         d = n or 1  # a locus with expansions only has no controls: 0, not 1
         wrong = c["affected"] + c["at_risk"] + c["carrier"]
+        inc = sum(c[x] for x in zyg.ABSTAIN if x != "no_call")  # "indeterminate" from callers before 50bf84f
         print(f"{loc}\t{n}\t{100 * (n - c['unaffected']) / d:.1f}\twrong {100 * wrong / d:.1f}% inconclusive "
-              f"{100 * c['inconclusive'] / d:.1f}% no_call {100 * c['no_call'] / d:.1f}%\t{dict(c)}")
+              f"{100 * inc / d:.1f}% no_call {100 * c['no_call'] / d:.1f}%\t{dict(c)}")
         if shut:
             k = collections.Counter(verdict(r[2]) for r in exp[loc])
             if exp[loc]:
