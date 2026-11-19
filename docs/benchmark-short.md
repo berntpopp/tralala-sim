@@ -417,6 +417,10 @@ rungs from R108 on.
   in multi-locus BAMs (an expanded GCN tract feeding the CAG pool of an expanded HTT, 2026-11-19).
   `tools/mccheck.py BASE NEW SET...` scores a caller's MC (per-motif unit counts) at compound loci against the truth
   chains and lists the rows whose MC changes between two tags; short-read scoring ignores MC, which the VCF still ships.
+  `tools/expcard.py TAG SET...` is the expansion-only scorecard against ExpansionHunter (band, missed/false
+  pathogenic, median abs/signed error, within 10 %, REPCI, PASS) per set and motif class. `tools/colid.py BASE NEW
+  IGNORE SET...` lists which calls.tsv columns differ between two tags (an identity check). `tools/thinchk.py BASE NEW
+  SET...` audits a GQ cap: every gq/str_flags change must be a THIN_PM1 +-1 het, capped to 15 or only flagged.
 - **Check:** after thinning, the GC >= 0.85 ratio is 0.96, within the pooled-bin noise (about ±10 %) of the real
   0.91-0.94.
 - **Effect (R103, v5.1 -> v5.2 tune):** GC-rich expansions get fewer in-repeat pairs and are sized lower (e.g. the
