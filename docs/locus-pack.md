@@ -100,6 +100,10 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   fractions of all source alleles before cutting (6 dp), in [0, 1] (the engine rejects others), and
   metadata only: the engine never samples them. If any is given, the builder needs all three and the
   weights note's `(K/N alleles kept)`, and checks that the three plus K/N add up to 1 (within 2e-6).
+  Optional `above_band_artefact: true` (overlay `length_model.above_band_artefact`, needs
+  `above_band_mass`) marks curation's judgement that most of the above-band mass is a source
+  genotyping artefact (e.g. a broad far-above-band gnomAD bump at a GC-rich codon repeat), so
+  consumers must not read it as a population tail.
   `.planning/research/07-decisions/tools/band_mass.py` regenerates them from the gnomAD API.
   Elsewhere the length is still a uniform placeholder over the normal band (issue #10).
 - **ClinVar:** `clinvar` lists real ClinVar records at the locus, pathogenic or likely pathogenic

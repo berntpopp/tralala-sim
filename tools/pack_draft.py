@@ -135,6 +135,11 @@ def population_length(d, P, seg_ids):
         total = sum(length[f] for f in MASSES) + int(kept[0][1]) / int(kept[0][2])
         if abs(total - 1) > 2e-6:  # three values rounded to 6 dp
             raise BuildError(f"length_model: {', '.join(MASSES)} + kept {kept[0][1]}/{kept[0][2]} = {total:.7f}, not 1")
+    if "above_band_artefact" in lm:  # curation flag: the above-band mass is a source artefact, not a tail
+        length["above_band_artefact"], pf = value(d, "length_model.above_band_artefact")
+        if length["above_band_artefact"] is not True or "above_band_mass" not in length:
+            raise BuildError("length_model.above_band_artefact: true, with above_band_mass, expected")
+        pw += [p for p in pf if p not in pk + pw]
     P[f"/segments/{seg_ids.index(target)}/length"] = pk + pw + pt
     return target, length
 

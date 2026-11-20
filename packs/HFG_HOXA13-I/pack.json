@@ -632,6 +632,10 @@
     "retrieved": "2026-11-20",
     "source": "gnomAD",
     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_1?dataset=gnomad_r3"
+   },
+   {
+    "note": "most of above_band_mass is a broad gnomAD bump far above the normal band (about 45-90 units), likely a short-read genotyping artefact at this GC-rich codon repeat; not a population tail",
+    "source": "tralala curation"
    }
   ],
   "/unit_orientation": [
@@ -723,6 +727,7 @@
    "id": "body",
    "kind": "repeat",
    "length": {
+    "above_band_artefact": true,
     "above_band_mass": 0.061313,
     "below_band_mass": 0.000276,
     "dropped_mass": 0.0,

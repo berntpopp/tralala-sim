@@ -285,6 +285,10 @@ pub enum LengthModel {
         /// Fraction of all source alleles inside the band dropped with bins under 5 alleles, in [0, 1].
         #[serde(default, skip_serializing_if = "Option::is_none")]
         dropped_mass: Option<f64>,
+        /// `true` when curation judged most of `above_band_mass` a source genotyping artefact (not
+        /// real long alleles): consumers should not read it as a population tail. Needs `above_band_mass`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        above_band_artefact: Option<bool>,
     },
 }
 

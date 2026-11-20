@@ -592,6 +592,17 @@
           "note": "Genetic analysis revealed that the condition is caused by an 18-bp in-frame duplication within a cryptic trinucleotide repeat sequence encoding an 18-residue polyalanine tract in the homeoboxgene ( HOX) A13. This mutation expands the stretch with six extra alanine residues."
         }
       ]
+    },
+    {
+      "path": "length_model.above_band_artefact",
+      "action": "add",
+      "value": true,
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "most of above_band_mass is a broad gnomAD bump far above the normal band (about 45-90 units), likely a short-read genotyping artefact at this GC-rich codon repeat; not a population tail"
+        }
+      ]
     }
   ],
   "conflicts": [

@@ -495,6 +495,17 @@
      "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
     }
    ]
+  },
+  {
+   "path": "length_model.above_band_artefact",
+   "action": "add",
+   "value": true,
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "most of above_band_mass is a broad gnomAD bump far above the normal band (about 45-90 units), likely a short-read genotyping artefact at this GC-rich codon repeat; not a population tail"
+    }
+   ]
   }
  ],
  "conflicts": [],
