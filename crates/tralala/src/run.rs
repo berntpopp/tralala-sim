@@ -413,6 +413,7 @@ fn write_run(
                     base: &info.file,
                     fastq: &info.fastq,
                     platform: &def.platform,
+                    reads: info.reads,
                     work,
                 };
                 let pieces = loci.iter().map(|l| l.piece.clone()).collect();

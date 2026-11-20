@@ -64,6 +64,8 @@ pub(crate) struct Job<'a> {
     pub(crate) output: &'a Path,
     pub(crate) read_group: String,
     pub(crate) threads: u32,
+    /// Reads (pairs) in the FASTQ input.
+    pub(crate) reads: usize,
 }
 
 /// What ran, for provenance.
@@ -165,6 +167,8 @@ pub(crate) struct ReadSet<'a> {
     /// FASTQ file names in `reads/`: R1, then R2 when paired.
     pub(crate) fastq: &'a [String],
     pub(crate) platform: &'a str,
+    /// Reads (pairs) written to the FASTQ: an aligner must return records for them.
+    pub(crate) reads: usize,
     /// Root of the run's alignment job directories.
     pub(crate) work: &'a Path,
 }
@@ -196,6 +200,7 @@ impl Stage {
                 sam_platform(set.platform)?
             ),
             threads: self.threads,
+            reads: set.reads,
         };
         let mut info = align(def, &self.adapters_dir, &target, &job)?;
         info.json["file"] = json!(format!("{}.bam", set.base));
@@ -260,10 +265,10 @@ fn io_err(p: &Path, e: &std::io::Error) -> String {
 }
 
 /// Aligners emit every read (unmapped too): no records from a non-empty FASTQ means lost output.
-fn records_present(records: u64, r1: &Path) -> Res<()> {
-    if records == 0 && fs::metadata(r1).is_ok_and(|m| m.len() > 0) {
+fn records_present(records: u64, reads: usize, r1: &Path) -> Res<()> {
+    if records == 0 && reads > 0 {
         return Err(format!(
-            "0 alignment records from the non-empty {} (aligner output lost?)",
+            "0 alignment records for {reads} reads in {} (aligner output lost?)",
             r1.display()
         ));
     }
@@ -305,7 +310,7 @@ pub(crate) fn align(def: &AlignerDef, dir: &Path, t: &Target<'_>, job: &Job<'_>)
     }
     cmd.run(&plan.args, &job.work, "tralala.align").map_err(e)?;
     let records = lift_in_place(&job.work, &contigs, &map).map_err(e)?;
-    records_present(records, job.r1).map_err(e)?;
+    records_present(records, job.reads, job.r1).map_err(e)?;
     for (i, a) in plan.post.iter().enumerate() {
         cmd.run(a, &job.work, &format!("tralala.post{i}"))
             .map_err(e)?;
