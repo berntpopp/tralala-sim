@@ -302,6 +302,8 @@ fn native_read_counts() {
     assert!(k == 100 || k == 101, "{k}");
     assert_eq!(n.count(Quantity::Reads(7), 1000, &mut rng).unwrap(), 7);
     assert!(n.count(Quantity::Coverage(f64::NAN), 10, &mut rng).is_err());
+    // A template shorter than a read: each read covers it, so 10x = 10 reads (not 10 * 20 / 50).
+    assert_eq!(n.count(Quantity::Coverage(10.0), 20, &mut rng).unwrap(), 10);
     // 0.3 expected reads per job: the mean over many jobs stays 0.3 (ceil gave 1 each).
     let total: u64 = (0..10_000)
         .map(|_| n.count(Quantity::Coverage(0.3), 50, &mut rng).unwrap())

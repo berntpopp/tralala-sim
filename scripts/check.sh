@@ -20,20 +20,28 @@ step_fmt() { cargo fmt --all --check; }
 step_lint() { cargo lint; }
 step_docs() { RUSTDOCFLAGS="-D warnings" cargo docs; }
 step_doctest() { cargo test --workspace --all-features --locked --doc; }
-step_test() { need cargo-nextest cargo-nextest; cargo t; }
+# Integration tests write run dirs under the temp dir and keep them; each test run gets its own temp dir,
+# dropped on success and kept (path printed) on failure (thousands of leftovers filled a tmpfs's inodes).
+# ponytail: the tests still don't clean up themselves; upgrade: a TempDir guard per test.
+with_tmp() {
+  local t rc=0; t=$(mktemp -d); TMPDIR=$t "$@" || rc=$?
+  if ((rc)); then echo "    kept $t" >&2; else rm -rf "$t"; fi
+  return "$rc"
+}
+step_test() { need cargo-nextest cargo-nextest; with_tmp cargo t; }
 # Real PBSIM3, ReSeq2, bwa, minimap2, samtools (the #[ignore]d tests); a missing tool or model fails. See docs/adapters.md.
 # Excluded: the MucOneUp refit needs a local MucOneUp checkout with real-individual structures
 # (never in CI, AGENTS.md rule 5); run it by hand, see crates/tralala/tests/fit.rs.
 step_external() {
   need cargo-nextest cargo-nextest
-  cargo t --run-ignored only -E 'not test(=refit_reproduces_muconeup_table)'
+  with_tmp cargo t --run-ignored only -E 'not test(=refit_reproduces_muconeup_table)'
 }
 step_shear() { need cargo-shear cargo-shear; cargo shear; }
 step_typos() { need typos typos-cli; typos; }
 step_deny() { need cargo-deny cargo-deny; cargo deny check; }
 step_cov() {
   need cargo-llvm-cov cargo-llvm-cov
-  cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
+  with_tmp cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
   rm -rf target/llvm-cov-target
 }
 
