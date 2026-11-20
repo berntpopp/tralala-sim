@@ -320,8 +320,7 @@ fn empirical_cut_mass() {
             ..
         }
     ));
-    let mut l = json!({"kind": "empirical", "pmf": {"17": 1.0}, "above_band_artefact": true});
-    l["pmf"] = json!({"17": 1.0});
+    let l = json!({"kind": "empirical", "pmf": {"17": 1.0}, "above_band_artefact": true});
     rejects(
         move |v| v["segments"][0]["length"] = l,
         "segments/0/length: above_band_artefact needs above_band_mass",

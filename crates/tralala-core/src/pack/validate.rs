@@ -507,7 +507,7 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
                     path,
                     pmf,
                     [below_band_mass, above_band_mass, dropped_mass],
-                    above_band_artefact.is_some(),
+                    *above_band_artefact,
                     r,
                 ),
                 LengthModel::TruncatedNormal { mean, sd, .. }
@@ -530,10 +530,15 @@ fn check_empirical(
     path: &str,
     pmf: &BTreeMap<String, f64>,
     masses: [&Option<f64>; 3],
-    artefact: bool,
+    artefact: Option<bool>,
     r: &mut Report,
 ) {
-    if artefact && masses[1].is_none() {
+    if artefact == Some(false) {
+        r.errors.push(format!(
+            "{path}/length: above_band_artefact may only be true"
+        ));
+    }
+    if artefact.is_some() && masses[1].is_none() {
         r.errors.push(format!(
             "{path}/length: above_band_artefact needs above_band_mass"
         ));
