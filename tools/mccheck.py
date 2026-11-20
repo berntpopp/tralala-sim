@@ -1,6 +1,7 @@
 """mccheck: a caller's MC (per-motif unit counts, in the order of its `motifs` column) against the truth chains, at
 compound loci (2-8 motifs). Allele order is ignored. Prints the rows whose MC changes BASE -> NEW with truth, then
-alleles exact per tag. Rows whose truth chains use other symbols (segment or VNTR names) are skipped. Sealed sets
+alleles exact per tag. Truth units are their haplotype bases (named segment symbols such as RCPS_EIF4A3 A/B are
+scored by sequence); units no caller motif covers count nowhere. Sealed sets
 (a path part with _ho or heldout) print the per-tag counts only.
     python3 -I tools/mccheck.py BASE NEW SET...   (SET/runs/*/*/sweep-*/bench/*.TAG.tralala_pack/calls.tsv)"""
 import collections
@@ -49,6 +50,25 @@ def alleles(mc, n, where):
     return out
 
 
+def units(t, sw, fa):
+    """One truth haplotype's units as bases: each mapped segment unit's slice of haplotypes.fa, so named symbols
+    (RCPS_EIF4A3 A/B, CJD_PRNP R2, HTT's fixed interruption) count as their sequence. A truth with no map (only
+    synthetic fixtures) counts its chain symbols."""
+    if "map" not in t:
+        return collections.Counter(u for g in t["segments"] for u in g["chain"])
+    if not fa:
+        name = None
+        for ln in (sw / "haplotypes.fa").read_text().splitlines():  # missing file: hard error
+            if ln.startswith(">"):
+                name = ln[1:].split()[0]
+                fa[name] = []
+            else:
+                fa[name].append(ln.strip())
+        fa.update({k: "".join(v) for k, v in fa.items()})
+    s = fa[t["haplotype"]]
+    return collections.Counter(s[x["hap"][0]:x["hap"][1]] for x in t["map"] if "segment" in x)
+
+
 def exact(called, truth):
     """Called alleles matching a truth allele, as a multiset overlap (allele order and hom truth need no pairing)."""
     return sum((collections.Counter(called) & collections.Counter(truth)).values())
@@ -59,10 +79,10 @@ def main(base, new, sets):
     for s in map(Path, sets):
         sealed = any("_ho" in x or "heldout" in x for x in s.resolve().parts)
         for sw in sorted(s.glob("runs/*/*/sweep-*")):
-            truth = collections.defaultdict(list)
+            truth, fa = collections.defaultdict(list), {}
             for t in json.loads((sw / "truth.json").read_text()):
                 if ".stutter_" not in t["haplotype"]:
-                    truth[t["locus"]].append(collections.Counter(u for g in t["segments"] for u in g["chain"]))
+                    truth[t["locus"]].append(units(t, sw, fa))
             rows = collections.defaultdict(dict)
             calls = {tag: sorted(sw.glob(f"bench/*.{tag}.tralala_pack/calls.tsv")) for tag in (base, new)}
             if not any(calls.values()):  # skipped only when the run's catalogue left out every truth locus
