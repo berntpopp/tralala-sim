@@ -788,22 +788,32 @@
   "segments": {
    "provenance": [
     {
-     "note": "issue #14 decision: (CCGCTG)3 kept fixed and uncounted; bands count CCG copies (STRchive motif CCG, ref 4); revisit if a full text shows CCGCTG expanding",
+     "note": "issue #14 decision: the (CCGCTG)n prefix is uncounted (fixed until the polymorphism was found, now a repeat); bands count CCG copies (STRchive motif CCG, ref 4); revisit if a full text shows CCGCTG expanding",
      "source": "tralala curation"
     },
     {
      "id": "PMID:41959811",
      "note": "CCG expansion in TBC1D7 (preprint/abstract only)",
      "source": "PubMed"
+    },
+    {
+     "source": "tralala curation",
+     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf"
     }
    ],
    "value": [
     {
-     "counted": false,
      "id": "prefix",
-     "kind": "fixed",
-     "sequence": "CCGCTGCCGCTGCCGCTG",
-     "unit_bp": 6
+     "kind": "repeat",
+     "units": [
+      "CCGCTG"
+     ],
+     "length": {
+      "dist": "uniform",
+      "min": 1,
+      "max": 8
+     },
+     "counted": false
     },
     {
      "id": "body",
