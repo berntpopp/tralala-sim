@@ -7,14 +7,16 @@
     {
      "chain": {
       "end_states": [
-       "C"
+       "C",
+       "A"
       ],
       "start": {
        "C": 1.0
       },
       "transitions": {
        "C": {
-        "C": 1.0
+        "A": 0.5,
+        "C": 0.5
        }
       }
      },
@@ -23,7 +25,7 @@
      "length": {
       "kind": "uniform",
       "max": 13,
-      "min": 12
+      "min": 11
      }
     }
    ],
@@ -100,6 +102,11 @@
    {
     "note": "draft motifs.structure.pathogenic_pattern A C{12,13} A B (Favaro 2014 via STRipy); no frequency: weight 0",
     "source": "tralala curation"
+   },
+   {
+    "id": "PMID:29922329",
+    "note": "Hsia et al. 2018 (PMC5996909): disease-associated CGCA-20nt = unit C, CACA-20nt = A, CA-18nt = B (gene orientation revcomp); cloned pathogenic alleles 14 = (gene 5'->3') 2 CACA, 10 CGCA, 1 CACA, 1 CA18 and 16 = 1 CACA, 13 CGCA, 1 CACA, 1 CA18, i.e. reference orientation B A | C10 A | A and B A | C13 | A: body = C run with an optional final A, 11-13 body units (14-16 counted). Chain C->C 0.5 / C->A 0.5 gives a final A in half of the draws (exact length conditioning); ponytail: two published structures only; upgrade: per-allele data. Issue #168.",
+    "source": "PubMed"
    }
   ],
   "/allele_classes/0/weight": [

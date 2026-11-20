@@ -305,13 +305,24 @@ def classes(d, segs, units, P):
                     raise BuildError(f"motifs.segment_classes.{cid}: fixed {s!r}")
                 repl.append(dict(s))
                 continue
-            (u,) = s["units"] if len(s.get("units", [])) == 1 else (None,)
-            if u not in units or set(s) != {"id", "kind", "units", "length"}:
-                raise BuildError(f"motifs.segment_classes.{cid}: a repeat replacement is one known unit and a length")
+            us = s.get("units", [])
+            if "chain" in s:  # a curated multi-unit structure (e.g. EIF4A3 C^n A), checked like a segment chain
+                if not us or not set(us) <= set(units) or set(s) != {"id", "kind", "units", "length", "chain"}:
+                    raise BuildError(f"motifs.segment_classes.{cid}: a chained repeat replacement is known units, "
+                                     "a length and a chain")
+                chain = curated_chain(s, [])
+            elif len(us) == 1 and us[0] in units and set(s) == {"id", "kind", "units", "length"}:
+                chain = {"start": {us[0]: 1.0}, "transitions": {us[0]: {us[0]: 1.0}}, "end_states": [us[0]]}
+            else:
+                raise BuildError(f"motifs.segment_classes.{cid}: a repeat replacement is one known unit and a length "
+                                 "(or units, a length and a chain)")
             length, _ = class_length(s["length"], f"motifs.segment_classes.{cid}")
-            repl.append({"id": s["id"], "kind": "repeat", "length": length,
-                         "chain": {"start": {u: 1.0}, "transitions": {u: {u: 1.0}}, "end_states": [u]}})
-            used.add(u)
+            # ponytail: only the shortest chain is checked against the max; upgrade: check every drawable length
+            hi = length.get("max", length.get("value")) or max(map(int, length.get("pmf", {0: 0})))
+            if min_len(chain) > hi:
+                raise BuildError(f"motifs.segment_classes.{cid}: chain needs {min_len(chain)} units, length {length}")
+            repl.append({"id": s["id"], "kind": "repeat", "length": length, "chain": chain})
+            used |= set(us)
         bands = class_bands(c, f"motifs.segment_classes.{cid}")
         out.append({"id": cid, "weight": 0, **({"label": c["label"]} if "label" in c else {}), "segments": repl,
                     **({"bands": bands} if bands else {})})

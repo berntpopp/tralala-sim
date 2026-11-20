@@ -102,6 +102,27 @@ class Build(Genome):
         self.assertEqual(pack["allele_classes"], [{"id": "no_prefix", "weight": 0, "segments": [
             {"id": "prefix", "kind": "fixed", "sequence": ""}]}])
 
+    def test_class_repeat_with_a_curated_chain(self):  # the RCPS_EIF4A3 c_expanded shape (C^n, optional final A)
+        d = self.draft()
+        chain = {"start": {"CTG": 1.0}, "transitions": {"CTG": {"CTG": 1.0}}, "end_states": ["CTG"]}
+        seg = {"id": "body", "kind": "repeat", "units": ["CTG"], "chain": chain, "length": {"dist": "uniform", "min": 2, "max": 4}}
+        d["motifs"]["segment_classes"] = f({"long": {"segments": [seg]}})
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["allele_classes"][0]["segments"][0]["chain"], chain)
+        seg["units"] = ["CTG", "AAA"]
+        with self.assertRaisesRegex(bp.BuildError, "known units"):
+            self.build(d)
+        seg["units"], seg["chain"] = ["CTG"], dict(chain, end_states=[])
+        with self.assertRaisesRegex(bp.BuildError, "over its units"):  # end states are required
+            self.build(d)
+        d["motifs"]["segments"]["value"][0]["units"] = ["CTG", "CAG"]  # a second unit, as EIF4A3's C and A
+        two = {"start": {"CTG": 1.0}, "transitions": {"CTG": {"CTG": 0.5, "CAG": 0.5}}, "end_states": ["CTG", "CAG"]}
+        seg["units"], seg["chain"] = ["CTG", "CAG"], two
+        self.assertEqual(self.build(d)[0]["allele_classes"][0]["segments"][0]["chain"], two)
+        seg["chain"], seg["length"] = dict(two, end_states=["CAG"]), {"dist": "fixed", "value": 1}
+        with self.assertRaisesRegex(bp.BuildError, "chain needs 2 units"):  # CTG then CAG: 2 units at least
+            self.build(d)
+
     def test_class_fixed_cannot_replace_a_counted_repeat(self):
         # the uncounted case is OPDM_TBC1D7's pure_ccg class (make packs-check)
         d = self.draft()
