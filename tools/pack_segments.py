@@ -3,7 +3,7 @@
 A draft opts in with the curated overlay field motifs.segments: the segments in reference orientation,
 5'->3' on the reference, as in HD_HTT:
   {"id", "kind": "repeat", "units": [seq...] or {symbol: seq}, "length": spec, "edge": [symbol...]?,
-   "counted": bool (default true)}
+   "counted": bool (default true), "chain": {start, transitions, end_states}? (curated; else fitted)}
   {"id", "kind": "fixed", "sequence": seq, "unit_bp": k?, "counted": bool}
 Every build's interval (patched with motifs.patches where the build lacks the locus) must parse into exactly
 one decomposition: fixed sequences as written, repeats as >= 1 units of their alphabet (first and last unit
@@ -45,7 +45,7 @@ STOPPED = {
     "CPUM_TYMS": "no MONDO or OMIM disease id (GeneFoundry mondo_resolve_disease: only a fuzzy match to MONDO:0007771, a "
                  "different disease), and the reference holds phase-shift fragments (GATG, single-nt shifts)",
 }
-SEG_KEYS = {"repeat": {"id", "kind", "units", "length", "edge", "counted"},
+SEG_KEYS = {"repeat": {"id", "kind", "units", "length", "edge", "counted", "chain"},
             "fixed": {"id", "kind", "sequence", "unit_bp", "counted"}}
 REF_NOTE = "ponytail: uniform over the reference alleles' copies (no population data, issue #10)"
 REST_NOTE = ("ponytail: {id} takes the normal band {blo}-{bhi} minus the other counted segments: uniform {lo}-{hi} "
@@ -214,6 +214,23 @@ def ref_alleles(d, oid, segs, parsed, normal_band, P):
         raise BuildError("\n  ".join(errs))
 
 
+def curated_chain(s, seqs):
+    """A draft's curated chain (population structures the reference lacks): its states are the segment's units
+    and every reference parse must be a path through it."""
+    c = s["chain"]
+    st, tr, ends = c.get("start", {}), c.get("transitions", {}), c.get("end_states", [])
+    states = set(st) | set(tr) | {v for row in tr.values() for v in row} | set(ends)
+    if set(c) - {"start", "transitions", "end_states"} or not st or not ends or not states <= set(s["units"]):
+        raise BuildError(f"segment {s['id']}: chain needs start, transitions and end_states over its units")
+    edge = set(s.get("edge", [])) or set(s["units"])
+    if not set(st) <= edge or not set(ends) <= edge:
+        raise BuildError(f"segment {s['id']}: chain start/end states outside its edge units")
+    for q in seqs:
+        if st.get(q[0], 0) <= 0 or q[-1] not in ends or any(tr.get(a, {}).get(b, 0) <= 0 for a, b in zip(q, q[1:])):
+            raise BuildError(f"segment {s['id']}: reference parse {q} is not a path of the curated chain")
+    return {"start": st, "transitions": tr, "end_states": ends}
+
+
 def segments(segs, units, parsed, normal_band, ps, P, info, pop=None):
     """Pack segments: fixed as written, repeats with chains fitted from the reference parses. pop =
     (segment id, length) from population data (build_pack.population_length) replaces that segment's spec."""
@@ -226,12 +243,17 @@ def segments(segs, units, parsed, normal_band, ps, P, info, pop=None):
             P[f"/segments/{i}"] = ps + [note("tralala build_pack", "identical in every build")] + cites
             continue
         seqs = [list(p[i]) for _, p, _ in parsed.values()]
-        chain = fit_chain(seqs)
-        used |= {u for q in seqs for u in q}
-        for u in sorted(set(s["units"]) - {u for q in seqs for u in q}):
+        chain = curated_chain(s, seqs) if "chain" in s else fit_chain(seqs)
+        tr = chain["transitions"]
+        used |= {u for q in seqs for u in q} | set(chain["start"]) | set(tr) | {v for r in tr.values() for v in r} | set(
+            chain.get("end_states", []))
+        for u in sorted(set(s["units"]) - used):
             info.append(f"segment {s['id']}: documented unit {u} is in no reference allele: no transition")
         fits = "; ".join(f"{b} {structure([s], [p[i]])}" for b, (_, p, _) in sorted(parsed.items()))
-        P[f"/segments/{i}"] = ps + [note("tralala build_pack", CHAIN_NOTE), note("tralala build_pack", f"fitted from {fits}")] + cites
+        how = ("curated chain (draft motifs.segments); reference alleles checked as paths: " if "chain" in s
+               else "fitted from ")
+        P[f"/segments/{i}"] = ps + [note("tralala build_pack", "curated" if "chain" in s else CHAIN_NOTE),
+                                    note("tralala build_pack", how + fits)] + cites
         spec = s["length"]
         if pop and pop[0] == s["id"]:
             length = pop[1]  # provenance set by population_length

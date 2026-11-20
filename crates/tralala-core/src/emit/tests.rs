@@ -369,8 +369,13 @@ fn eh_regions_skip_an_empty_class_segment() {
     assert!(tbc.allele_classes.iter().any(|c| c.id == "pure_ccg"));
     let body = format!("{}{}", "CCGCTG".repeat(3), "CCG".repeat(4));
     let e = eh_entry(&tbc, "hg38", &body);
+    // The prefix chain (CCGCTG, CCGCCG = a CCG pair, #189) would be CCGCYG, which also matches two
+    // body CCGs; the clash keeps the prefix's top start unit, so the body boundary stays fixed.
     assert_eq!(e["LocusStructure"], "(CCGCTG)*(CCG)*");
-    assert_eq!(e["ReferenceRegion"].as_array().map(Vec::len), Some(2));
+    assert_eq!(
+        e["ReferenceRegion"],
+        json!(["chr:13328503-13328521", "chr:13328521-13328533"])
+    );
     assert!(cats_of(&tbc, "hg38", &body)["trgt.bed"].contains("STRUC=(CCGCTG)n(CCG)n"));
     // A run with a pure_ccg haplotype keeps it too (unlike mid_lost, no literal is lost).
     let mut pure = hap(1, 1.0, &["CCG"]);

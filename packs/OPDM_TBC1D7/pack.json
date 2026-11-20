@@ -318,6 +318,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "source": "tralala curation"
+   },
+   {
     "note": "reference copies count the units of ['body']",
     "source": "tralala build_pack"
    }
@@ -534,6 +538,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "source": "tralala curation"
+   },
+   {
     "note": "segments the count convention counts",
     "source": "tralala build_pack"
    }
@@ -574,11 +582,15 @@
     "source": "tralala curation"
    },
    {
-    "note": "ponytail: transitions fitted from the 3 reference alleles (hg19 and hg38 often identical); replace with population structures (issue #11)",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "source": "tralala curation"
+   },
+   {
+    "note": "curated",
     "source": "tralala build_pack"
    },
    {
-    "note": "fitted from hg19 (CCGCTG)3; hg38 (CCGCTG)3; t2t (CCGCTG)3",
+    "note": "curated chain (draft motifs.segments); reference alleles checked as paths: hg19 (CCGCTG)3; hg38 (CCGCTG)3; t2t (CCGCTG)3",
     "source": "tralala build_pack"
    },
    {
@@ -613,6 +625,10 @@
    {
     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf",
     "source": "tralala curation"
+   },
+   {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "source": "tralala curation"
    }
   ],
   "/segments/1": [
@@ -627,6 +643,10 @@
    },
    {
     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf",
+    "source": "tralala curation"
+   },
+   {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
     "source": "tralala curation"
    },
    {
@@ -671,6 +691,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "source": "tralala curation"
+   },
+   {
     "note": "ponytail: body takes the normal band 0-60 minus the other counted segments: uniform 1-60 (placeholder, issue #10; the engine has no total-length constraint across segments)",
     "source": "tralala design"
    }
@@ -693,6 +717,10 @@
    },
    {
     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf",
+    "source": "tralala curation"
+   },
+   {
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
     "source": "tralala curation"
    },
    {
@@ -736,8 +764,13 @@
      "CCGCTG": 1.0
     },
     "transitions": {
+     "CCGCCG": {
+      "CCGCCG": 0.3,
+      "CCGCTG": 0.7
+     },
      "CCGCTG": {
-      "CCGCTG": 1.0
+      "CCGCCG": 0.02,
+      "CCGCTG": 0.98
      }
     }
    },
@@ -775,6 +808,7 @@
  "unit_orientation": "reference",
  "units": {
   "CCG": "CCG",
+  "CCGCCG": "CCGCCG",
   "CCGCTG": "CCGCTG"
  },
  "version": "0.1.0"
