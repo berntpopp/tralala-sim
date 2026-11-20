@@ -131,14 +131,7 @@ impl NativeBasic {
         let se = fragment_mean.is_none() && read_len_sd > 0;
         let (gc_run_stall, end_junk) = probs(def, se, &mut p);
         let foldback = stall_param(def, "foldback", se, &mut p);
-        let fold_error = stall_param(def, "fold_error", se, &mut p);
-        let junk_gc: Option<f64> = param(def, "junk_gc", &mut p);
-        if junk_gc.is_some_and(|g| !(0.0..=1.0).contains(&g)) {
-            p.push("param junk_gc must be in [0, 1]".into());
-        }
-        if (fold_error > 0.0 && foldback == 0.0) || (junk_gc.is_some() && end_junk == 0.0) {
-            p.push("params fold_error / junk_gc need foldback / end_junk".into());
-        }
+        let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -323,6 +316,27 @@ fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
         stall_param(def, "gc_run_stall", se, p),
         stall_param(def, "end_junk", se, p),
     )
+}
+
+/// `fold_error` and `junk_gc`, each only with the `foldback` / `end_junk` it modifies.
+fn degraded(
+    def: &AdapterDef,
+    se: bool,
+    (foldback, end_junk): (f64, f64),
+    p: &mut Vec<String>,
+) -> (f64, Option<f64>) {
+    let fold_error = stall_param(def, "fold_error", se, p);
+    let junk_gc: Option<f64> = param(def, "junk_gc", p);
+    if junk_gc.is_some_and(|g| !(0.0..=1.0).contains(&g)) {
+        p.push("param junk_gc must be in [0, 1]".into());
+    }
+    if fold_error > 0.0 && foldback == 0.0 {
+        p.push("param fold_error needs foldback".into());
+    }
+    if junk_gc.is_some() && end_junk == 0.0 {
+        p.push("param junk_gc needs end_junk".into());
+    }
+    (fold_error, junk_gc)
 }
 
 /// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.

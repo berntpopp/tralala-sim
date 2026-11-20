@@ -240,6 +240,9 @@ fn native_from_def_validates() {
         "read_len = \"9\", error_rate = \"0.6\", del_rate = \"0.6\"",
         "read_len = \"9\", fragment_mean = \"300\", read_len_sd = \"5\"",
         "read_len = \"9\", tags = \"rq=0.9\"",
+        "read_len = \"9\", read_len_sd = \"2\", end_junk = \"0.1\", junk_gc = \"1.5\"",
+        "read_len = \"9\", read_len_sd = \"2\", junk_gc = \"0.8\"",
+        "read_len = \"9\", read_len_sd = \"2\", fold_error = \"0.1\"",
     ] {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
