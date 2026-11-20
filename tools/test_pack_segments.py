@@ -102,6 +102,13 @@ class Build(Genome):
         self.assertEqual(pack["allele_classes"], [{"id": "no_prefix", "weight": 0, "segments": [
             {"id": "prefix", "kind": "fixed", "sequence": ""}]}])
 
+    def test_class_fixed_cannot_replace_a_counted_repeat(self):
+        # the uncounted case is OPDM_TBC1D7's pure_ccg class (make packs-check)
+        d = self.draft()
+        d["motifs"]["segment_classes"] = f({"no_body": {"segments": [{"id": "body", "kind": "fixed", "sequence": ""}]}})
+        with self.assertRaisesRegex(bp.BuildError, "same kind"):
+            self.build(d)
+
     def test_stopped_locus(self):
         with self.assertRaisesRegex(bp.BuildError, "issue #16"):
             bp.build_pack("MRUPAV_PLIN4", dict(self.draft(), strchive_id="MRUPAV_PLIN4"), self.genomes, ["hg38"], self.lk)

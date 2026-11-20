@@ -274,8 +274,10 @@ def classes(d, segs, units, P):
         repl = []
         for s in c["segments"]:
             base = by_id.get(s.get("id"))
-            if not base or s.get("kind") != base["kind"]:
-                raise BuildError(f"motifs.segment_classes.{cid}: {s!r} must replace a base segment of the same kind")
+            # an uncounted base may become a fixed literal (e.g. an absent prefix, ""): counts are unchanged
+            if not base or (s.get("kind") != base["kind"] and (s.get("kind") != "fixed" or base.get("counted", True))):
+                raise BuildError(f"motifs.segment_classes.{cid}: {s!r} must replace a base segment of the same kind "
+                                 "(or an uncounted one by a fixed literal)")
             if s["kind"] == "fixed":
                 if not re.fullmatch("[ACGT]*", s.get("sequence", "-")) or set(s) - {"id", "kind", "sequence", "unit_bp"}:
                     raise BuildError(f"motifs.segment_classes.{cid}: fixed {s!r}")

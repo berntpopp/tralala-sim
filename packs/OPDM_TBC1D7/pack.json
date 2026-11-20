@@ -1,4 +1,17 @@
 {
+ "allele_classes": [
+  {
+   "id": "pure_ccg",
+   "segments": [
+    {
+     "id": "prefix",
+     "kind": "fixed",
+     "sequence": ""
+    }
+   ],
+   "weight": 0
+  }
+ ],
  "attribution": [
   "STRchive (https://strchive.org), CC BY 4.0, locus OPDM_TBC1D7 at commit 84a798a3; re-structured by tralala"
  ],
@@ -56,6 +69,18 @@
  },
  "licence": "CC-BY-4.0",
  "provenance": {
+  "/allele_classes/0": [
+   {
+    "note": "#185: expanded alleles are reported as pure (CCG)n without the CCGCTG prefix (curation.md); opt-in class pure_ccg drops the prefix, status from the body bands",
+    "source": "tralala curation"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
   "/builds/hg19": [
    {
     "note": "127 bp, identical in all builds; complex: (CCGCTG)3(CCG)4 tract at offsets +25..+57 plus GC-rich non-repeat sequence; only 4.33 pure CCG units",
