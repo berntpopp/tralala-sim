@@ -361,6 +361,20 @@ fn eh_regions_per_segment() {
 }
 
 #[test]
+fn eh_regions_skip_an_empty_class_segment() {
+    // OPDM_TBC1D7's pure_ccg class empties the uncounted prefix repeat: zero copies, which `(X)*`
+    // already allows, so the per-segment tiling stays (#185).
+    let tbc: Pack = serde_json::from_str(include_str!("../../../../packs/OPDM_TBC1D7/pack.json"))
+        .expect("pack");
+    assert!(tbc.allele_classes.iter().any(|c| c.id == "pure_ccg"));
+    let body = format!("{}{}", "CCGCTG".repeat(3), "CCG".repeat(4));
+    let e = eh_entry(&tbc, "hg38", &body);
+    assert_eq!(e["LocusStructure"], "(CCGCTG)*(CCG)*");
+    assert_eq!(e["ReferenceRegion"].as_array().map(Vec::len), Some(2));
+    assert!(cats_of(&tbc, "hg38", &body)["trgt.bed"].contains("STRUC=(CCGCTG)n(CCG)n"));
+}
+
+#[test]
 fn eh_regions_multi_state_chains() {
     // hg38 reference bodies (UCSC hg38, pack intervals). Multi-unit chains get IUPAC motifs.
     let pack = |s: &str| -> Pack { serde_json::from_str(s).expect("pack") };
