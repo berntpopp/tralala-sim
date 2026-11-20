@@ -3075,6 +3075,19 @@
     ]
    }
   },
+  "class_priors": {
+   "provenance": [
+    {
+     "note": "user decision 2026-11-18 supersedes #54: a small nonzero prior so callers in pack mode can detect the benign interrupted class; its band comes from the label (benign), not the count (moved from the pack into the draft, #193)",
+     "source": "tralala maintainer decision"
+    }
+   ],
+   "value": {
+    "maintainer_decision": {
+     "gaagga_nonpathogenic": 0.001
+    }
+   }
+  },
   "dropped_mass": {
    "provenance": [
     {

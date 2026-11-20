@@ -785,6 +785,25 @@
     "CCG"
    ]
   },
+  "segment_classes": {
+   "provenance": [
+    {
+     "note": "#185: expanded alleles are reported as pure (CCG)n without the CCGCTG prefix (curation.md); opt-in class pure_ccg drops the prefix, status from the body bands",
+     "source": "tralala curation"
+    }
+   ],
+   "value": {
+    "pure_ccg": {
+     "segments": [
+      {
+       "id": "prefix",
+       "kind": "fixed",
+       "sequence": ""
+      }
+     ]
+    }
+   }
+  },
   "segments": {
    "provenance": [
     {
@@ -797,49 +816,49 @@
      "source": "PubMed"
     },
     {
-     "source": "tralala curation",
-     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf"
+     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf",
+     "source": "tralala curation"
     },
     {
-     "source": "tralala curation",
-     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit"
+     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+     "source": "tralala curation"
     }
    ],
    "value": [
     {
-     "id": "prefix",
-     "kind": "repeat",
-     "units": [
-      "CCGCTG",
-      "CCGCCG"
-     ],
-     "edge": [
-      "CCGCTG"
-     ],
      "chain": {
+      "end_states": [
+       "CCGCTG"
+      ],
       "start": {
        "CCGCTG": 1.0
       },
       "transitions": {
-       "CCGCTG": {
-        "CCGCTG": 0.98,
-        "CCGCCG": 0.02
-       },
        "CCGCCG": {
-        "CCGCTG": 0.7,
-        "CCGCCG": 0.3
+        "CCGCCG": 0.3,
+        "CCGCTG": 0.7
+       },
+       "CCGCTG": {
+        "CCGCCG": 0.02,
+        "CCGCTG": 0.98
        }
-      },
-      "end_states": [
-       "CCGCTG"
-      ]
+      }
      },
+     "counted": false,
+     "edge": [
+      "CCGCTG"
+     ],
+     "id": "prefix",
+     "kind": "repeat",
      "length": {
       "dist": "uniform",
-      "min": 1,
-      "max": 8
+      "max": 8,
+      "min": 1
      },
-     "counted": false
+     "units": [
+      "CCGCTG",
+      "CCGCCG"
+     ]
     },
     {
      "id": "body",
@@ -869,25 +888,6 @@
      "CCGCTG"
     ]
    }
-  },
-  "segment_classes": {
-   "value": {
-    "pure_ccg": {
-     "segments": [
-      {
-       "id": "prefix",
-       "kind": "fixed",
-       "sequence": ""
-      }
-     ]
-    }
-   },
-   "provenance": [
-    {
-     "source": "tralala curation",
-     "note": "#185: expanded alleles are reported as pure (CCG)n without the CCGCTG prefix (curation.md); opt-in class pure_ccg drops the prefix, status from the body bands"
-    }
-   ]
   }
  },
  "notes": {

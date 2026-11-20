@@ -129,11 +129,11 @@
   ],
   "/allele_classes/0/weight": [
    {
-    "note": "user decision 2026-11-18 supersedes #54: a small nonzero prior so callers in pack mode can detect the benign interrupted class; its band comes from the label (benign), not the count",
+    "note": "user decision 2026-11-18 supersedes #54: a small nonzero prior so callers in pack mode can detect the benign interrupted class; its band comes from the label (benign), not the count (moved from the pack into the draft, #193)",
     "source": "tralala maintainer decision"
    },
    {
-    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "note": "ponytail: class priors for maintainer_decision only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.001 = 0.999 (draft: None None, other None)",
     "source": "tralala build_pack"
    }
   ],
