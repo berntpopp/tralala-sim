@@ -372,6 +372,23 @@ fn eh_regions_skip_an_empty_class_segment() {
     assert_eq!(e["LocusStructure"], "(CCGCTG)*(CCG)*");
     assert_eq!(e["ReferenceRegion"].as_array().map(Vec::len), Some(2));
     assert!(cats_of(&tbc, "hg38", &body)["trgt.bed"].contains("STRUC=(CCGCTG)n(CCG)n"));
+    // A run with a pure_ccg haplotype keeps it too (unlike mid_lost, no literal is lost).
+    let mut pure = hap(1, 1.0, &["CCG"]);
+    pure.class = "pure_ccg".into();
+    let padded = format!("A{body}");
+    let run = LocusTruth {
+        pack: &tbc,
+        build: "hg38",
+        chrom: "chr",
+        chrom_len: 1 << 30,
+        ref_padded: padded.as_bytes(),
+        flanks: [&[], &[]],
+        haps: &[(&pure, b"CCG".as_slice())],
+        snps: &[],
+    };
+    let eh = &catalogs(&[run]).expect("catalogs")["expansionhunter.json"];
+    let e = serde_json::from_str::<serde_json::Value>(eh).expect("json")[0].clone();
+    assert_eq!(e["LocusStructure"], "(CCGCTG)*(CCG)*");
 }
 
 #[test]
