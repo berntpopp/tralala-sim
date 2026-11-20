@@ -197,6 +197,9 @@ class Config(unittest.TestCase):
             self.assertGreater(int(adapter["params"][adapter["read_len_param"]]), 0)
             self.assertIs(adapter["skip_rounded_zero"], True)
             self.assertTrue((Path(d) / "adapters" / "aligners" / "bwa_mem.toml").is_file())
+            text = self.run_config(d, ("reads", "short-wide"))  # shipped adapter: no copy, no profile
+            self.assertIn('adapters = ["native_illumina_pcrfree"]', text)
+            self.assertTrue((bench.ADAPTERS / "native_illumina_pcrfree.toml").is_file())
 
 
 class Sweep(unittest.TestCase):
