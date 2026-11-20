@@ -1,0 +1,48 @@
+"""tagdiff: every tralala_pack calls.tsv row that differs between two caller tags, per cell (all loci, all sweeps).
+A row is (repcn, repci, str_zyg, str_flags), keyed by locus, columns found by header name. Counts: rows (loci in A),
+changed (differs, or only in A or only in B), missing (sweeps with a tag-A file and no tag-B file). A cell with no
+tag-A rows is NO DATA and the exit code is 1, so an empty cell is never read as "0 changes". Sealed sets (heldout):
+counts only.
+    python3 -I tools/tagdiff.py TAG_A TAG_B CELLDIR..."""
+import csv
+import glob
+import sys
+from pathlib import Path
+
+KEYS = ("repcn", "repci", "str_zyg", "str_flags")
+SHOW = 15
+
+
+def rows(p):
+    with open(p) as f:
+        return {r["locus"]: tuple(r[k] for k in KEYS) for r in csv.DictReader(f, delimiter="\t")}
+
+
+def cell(c, a, b):
+    sealed = any("_ho" in p or "heldout" in p for p in Path(c).resolve().parts)
+    n = ch = miss = 0
+    for pa in sorted(glob.glob(f"{c}/runs/*/*/sweep-*/bench/*.{a}.tralala_pack/calls.tsv")):
+        pb = pa.replace(f".{a}.tralala_pack/", f".{b}.tralala_pack/")
+        if not Path(pb).exists():
+            miss += 1
+            continue
+        ra, rb = rows(pa), rows(pb)
+        n += len(ra)
+        sw = pa.split("/runs/")[1].split("/bench")[0]
+        for k in sorted(ra.keys() | rb.keys()):
+            if ra.get(k) != rb.get(k):
+                ch += 1
+                if not sealed and ch <= SHOW:
+                    print(f"  {sw} {k}: {ra.get(k)} -> {rb.get(k)}")
+    name = Path(c).name
+    if n == 0:
+        print(f"{name}: NO DATA for tag {a} (missing {miss})")
+        return False
+    print(f"{name}: rows {n}, changed {ch}, missing {miss}")
+    return True
+
+
+if __name__ == "__main__":
+    A, B, cells = sys.argv[1], sys.argv[2], sys.argv[3:]
+    ok = [cell(c, A, B) for c in cells]
+    sys.exit(0 if all(ok) else 1)
