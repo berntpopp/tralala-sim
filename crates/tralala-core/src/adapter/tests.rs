@@ -204,6 +204,7 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         read_len: 50,
         fragment_mean,
         fragment_sd: 20,
+        fragment_lognormal: false,
         error_rate,
         qual: 30,
         read_len_sd: 0,
@@ -243,6 +244,8 @@ fn native_from_def_validates() {
         "read_len = \"9\", read_len_sd = \"2\", end_junk = \"0.1\", junk_gc = \"1.5\"",
         "read_len = \"9\", read_len_sd = \"2\", junk_gc = \"0.8\"",
         "read_len = \"9\", read_len_sd = \"2\", fold_error = \"0.1\"",
+        "read_len = \"9\", fragment_mean = \"300\", fragment_shape = \"lognormal\"",
+        "read_len = \"9\", fragment_mean = \"300\", fragment_sd = \"9\", fragment_shape = \"gamma\"",
     ] {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }

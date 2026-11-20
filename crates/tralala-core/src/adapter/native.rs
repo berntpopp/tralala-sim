@@ -18,6 +18,9 @@ pub struct NativeBasic {
     /// `None` = single-end.
     pub fragment_mean: Option<u32>,
     pub fragment_sd: u32,
+    /// Draw fragment lengths from a lognormal with mean `fragment_mean` and sd `fragment_sd`
+    /// (right-skewed, as real Illumina libraries); `false`: normal.
+    pub fragment_lognormal: bool,
     pub error_rate: f64,
     pub qual: u8,
     /// Single-end read length sd (0: every read is `read_len`).
@@ -48,6 +51,27 @@ fn param<T: std::str::FromStr>(def: &AdapterDef, key: &str, p: &mut Vec<String>)
     v.parse()
         .map_err(|_| p.push(format!("param {key} = {v:?} is not a valid number")))
         .ok()
+}
+
+/// `fragment_shape`: `normal` (default) or `lognormal`, which needs `fragment_mean` and `fragment_sd > 0`.
+fn lognormal(def: &AdapterDef, has_moments: bool, p: &mut Vec<String>) -> bool {
+    match def.params.get("fragment_shape").map(String::as_str) {
+        None | Some("normal") => false,
+        Some("lognormal") if has_moments => true,
+        Some("lognormal") => {
+            p.push(
+                "param fragment_shape = \"lognormal\" needs fragment_mean and fragment_sd > 0"
+                    .into(),
+            );
+            false
+        }
+        Some(v) => {
+            p.push(format!(
+                "param fragment_shape = {v:?}: expected \"normal\" or \"lognormal\""
+            ));
+            false
+        }
+    }
 }
 
 /// `(error_rate, ins_rate, del_rate)`, each in [0, 1] and summing to at most 1 (0 if absent).
@@ -90,6 +114,7 @@ const KNOWN: &[&str] = &[
     "read_len",
     "fragment_mean",
     "fragment_sd",
+    "fragment_shape",
     "error_rate",
     "qual",
     "read_len_sd",
@@ -122,6 +147,7 @@ impl NativeBasic {
             p.push("param fragment_mean must be positive".into());
         }
         let fragment_sd = param(def, "fragment_sd", &mut p).unwrap_or(0);
+        let fragment_lognormal = lognormal(def, fragment_mean.is_some() && fragment_sd > 0, &mut p);
         let (error_rate, ins_rate, del_rate) = rates(def, &mut p);
         let tags = tags(def, &mut p);
         let read_len_sd: u32 = param(def, "read_len_sd", &mut p).unwrap_or(0);
@@ -147,6 +173,7 @@ impl NativeBasic {
             read_len,
             fragment_mean,
             fragment_sd,
+            fragment_lognormal,
             error_rate,
             qual,
             read_len_sd,
@@ -302,6 +329,13 @@ impl NativeBasic {
     )]
     fn fragment_len(&self, rng: &mut Stream, len: u64) -> u64 {
         match self.fragment_mean {
+            Some(m) if self.fragment_lognormal => {
+                // moments -> log-space: sigma^2 = ln(1 + sd^2 / mean^2), mu = ln(mean) - sigma^2 / 2
+                let (m, sd) = (f64::from(m), f64::from(self.fragment_sd));
+                let s2 = (sd * sd / (m * m)).ln_1p();
+                let f = rng.normal(m.ln() - s2 / 2.0, s2.sqrt()).exp().round();
+                (f.max(1.0) as u64).min(len)
+            }
             Some(m) => {
                 let f = rng
                     .normal(f64::from(m), f64::from(self.fragment_sd))
@@ -519,5 +553,51 @@ impl ReadSimulator for NativeBasic {
             },
             templates,
         })
+    }
+}
+
+#[cfg(test)]
+mod fragment_tests {
+    use super::*;
+
+    fn nb(shape: &str) -> NativeBasic {
+        let def = AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ read_len = \"151\", \
+             fragment_mean = \"411\", fragment_sd = \"177\", fragment_shape = \"{shape}\" }}\n"
+        ))
+        .unwrap();
+        NativeBasic::from_def(&def).unwrap()
+    }
+
+    #[expect(clippy::cast_precision_loss, reason = "a few thousand lengths")]
+    fn moments(a: &NativeBasic) -> (f64, f64, u64) {
+        let mut rng = Stream::new(3, "frag");
+        let mut v: Vec<u64> = (0..20_000)
+            .map(|_| a.fragment_len(&mut rng, 100_000))
+            .collect();
+        let n = v.len() as f64;
+        let mean = v.iter().sum::<u64>() as f64 / n;
+        let sd = (v.iter().map(|&x| (x as f64 - mean).powi(2)).sum::<f64>() / n).sqrt();
+        v.sort_unstable();
+        (mean, sd, v[v.len() >> 1])
+    }
+
+    #[test]
+    fn lognormal_fragments_keep_mean_and_sd_and_skew_right() {
+        // the HG002 NovaSeq PCR-free ReSeq2 profile: mean 411, sd 177, median 373 (#162-style fit)
+        let (mean, sd, median) = moments(&nb("lognormal"));
+        assert!(
+            (400.0..422.0).contains(&mean) && (165.0..190.0).contains(&sd),
+            "{mean} {sd}"
+        );
+        assert!(
+            (360..390).contains(&median),
+            "median {median} below the mean: right skew"
+        );
+        let (mean, _, median) = moments(&nb("normal"));
+        assert!(
+            (405.0..417.0).contains(&mean) && (405..417).contains(&median),
+            "{mean} {median}"
+        );
     }
 }
