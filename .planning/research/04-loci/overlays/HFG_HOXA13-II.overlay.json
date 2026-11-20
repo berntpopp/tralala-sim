@@ -383,6 +383,96 @@
     }
    ],
    "reason": "Genome is the arbiter: on this minus-strand gene the reference orientation of the GCN codons is NGC; the draft value GCN is the gene orientation."
+  },
+  {
+   "path": "length_model.kind",
+   "action": "add",
+   "value": "categorical",
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-20"
+    }
+   ]
+  },
+  {
+   "path": "length_model.weights",
+   "action": "add",
+   "value": {
+    "12": 1.0
+   },
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-20",
+     "note": "all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 12-12; bins with < 5 alleles dropped (30094/32652 alleles kept); renormalised, 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
+  },
+  {
+   "path": "length_model.dropped_mass",
+   "action": "add",
+   "value": 0.0,
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-20",
+     "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, inside the pack normal band 12-12 but in bins with < 5 alleles (0 alleles; dropped from the pmf); 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
+  },
+  {
+   "path": "length_model.above_band_mass",
+   "action": "add",
+   "value": 0.078096,
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-20",
+     "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, above the pack normal band max 12 (2550 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
+  },
+  {
+   "path": "length_model.below_band_mass",
+   "action": "add",
+   "value": 0.000245,
+   "provenance": [
+    {
+     "source": "gnomAD",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "HOXA13_2",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_2?dataset=gnomad_r3",
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "retrieved": "2026-11-20",
+     "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, below the pack normal band min 12 (8 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
+    }
+   ]
   }
  ],
  "conflicts": [],

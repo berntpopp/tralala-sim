@@ -352,4 +352,18 @@ mod tests {
         };
         assert!(sample_length(&impossible, &mut rng).is_err());
     }
+
+    /// A single-length pack may move from uniform{N,N} to a one-bin pmf {N: 1}: both draw one
+    /// u64, so the stream (and every byte simulated after it) stays the same.
+    #[test]
+    fn one_bin_pmf_draws_like_uniform_n_n() {
+        let un = LengthModel::Uniform { min: 12, max: 12 };
+        let emp = pmf_model(BTreeMap::from([("12".to_owned(), 1.0)]));
+        let (mut a, mut b) = (Stream::new(9, "len"), Stream::new(9, "len"));
+        for _ in 0..100 {
+            assert_eq!(sample_length(&un, &mut a).ok(), Some(12));
+            assert_eq!(sample_length(&emp, &mut b).ok(), Some(12));
+        }
+        assert_eq!(a.next_u64(), b.next_u64());
+    }
 }
