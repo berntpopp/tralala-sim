@@ -1,0 +1,9 @@
+# Native paired-end Illumina reads with a realistic template-length spread: the HG002 NovaSeq PCR-free ReSeq2 profile
+# measured from its simulated templates (mean 411, sd 177, median 373, 95th percentile 762 bp) is a lognormal, so
+# fragment_shape = "lognormal" with the same mean and sd. The narrow native_basic (400 +- 50) understates how far
+# spanning pairs come from the long tail, which hides insert-sizing bias in callers (caller ws-29).
+# ponytail: substitutions only and a fixed Phred; upgrade: ReSeq2 (adapters/reseq2.toml) for the full error and GC model.
+id       = "native_illumina_pcrfree"
+platform = "illumina"
+kind     = "native"
+params   = { read_len = "151", fragment_mean = "411", fragment_sd = "177", fragment_shape = "lognormal", error_rate = "0.001", qual = "30" }
