@@ -80,6 +80,28 @@ class Audits(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)  # a read missing from the manifest is a hard error
             self.assertIn("not in the manifest", r.stderr)
 
+    def test_tagdiff_counts_both_sides_and_refuses_empty_cells(self):
+        head = "sample\tlocus\trepcn\trepci\tstr_zyg\tstr_flags\textra\n"
+        calls = {"A": {"s0": ["L1\t20/30\t20-20/30-30\tunaffected\t.", "L2\t8/16\t5-13/11-20\tinconclusive\t."],
+                       "s1": ["L1\t20/40\t20-20/40-40\taffected\t."]},
+                 "B": {"s0": ["L1\t20/30\t20-20/30-30\tunaffected\t.", "L2\t8/16\t5-13/11-20\tinconclusive\tCLASS_UNRESOLVED",
+                              "L3\t9/9\t9-9/9-9\tunaffected\t."]}}  # L2 flag changes; L3 only in B; s1 has no B file
+        for name in ("cell", "heldout"):
+            with tempfile.TemporaryDirectory() as t:
+                c = Path(t) / name
+                for tag, sweeps in calls.items():
+                    for sw, rs in sweeps.items():
+                        b = c / "runs" / "native" / "x" / f"sweep-{sw}" / "bench" / f"x.{tag}.tralala_pack"
+                        b.mkdir(parents=True)
+                        (b / "calls.tsv").write_text(head + "".join(f"bench\t{r}\tz\n" for r in rs))
+                p = run("tagdiff.py", "A", "B", c)
+                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertIn(f"{name}: rows 2, changed 2, missing 1", p.stdout)
+                self.assertEqual("CLASS_UNRESOLVED" in p.stdout, name == "cell")  # sealed sets print counts only
+                p = run("tagdiff.py", "C", "B", c)  # no tag-C calls: never "0 changes"
+                self.assertEqual(p.returncode, 1)
+                self.assertIn(f"{name}: NO DATA for tag C", p.stdout)
+
     def test_collapse_kinds_and_sealed_counts(self):
         head = "run\tbam\tlocus\tal_units\teh_repcn\ttruth_al_bp\tgq\tfilter\n"
         # L4: an interrupted allele, REPCN-hom but al_units-het, collapsed -> LOST; r1 has a second BAM with no change
