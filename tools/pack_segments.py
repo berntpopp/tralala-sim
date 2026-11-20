@@ -220,15 +220,15 @@ def curated_chain(s, seqs):
     c = s["chain"]
     st, tr, ends = c.get("start", {}), c.get("transitions", {}), c.get("end_states", [])
     states = set(st) | set(tr) | {v for row in tr.values() for v in row} | set(ends)
-    if set(c) - {"start", "transitions", "end_states"} or not st or not states <= set(s["units"]):
-        raise BuildError(f"segment {s['id']}: chain needs start/transitions/end_states over its units")
+    if set(c) - {"start", "transitions", "end_states"} or not st or not ends or not states <= set(s["units"]):
+        raise BuildError(f"segment {s['id']}: chain needs start, transitions and end_states over its units")
     edge = set(s.get("edge", [])) or set(s["units"])
     if not set(st) <= edge or not set(ends) <= edge:
         raise BuildError(f"segment {s['id']}: chain start/end states outside its edge units")
     for q in seqs:
-        if st.get(q[0], 0) <= 0 or (ends and q[-1] not in ends) or any(tr.get(a, {}).get(b, 0) <= 0 for a, b in zip(q, q[1:])):
+        if st.get(q[0], 0) <= 0 or q[-1] not in ends or any(tr.get(a, {}).get(b, 0) <= 0 for a, b in zip(q, q[1:])):
             raise BuildError(f"segment {s['id']}: reference parse {q} is not a path of the curated chain")
-    return {"start": st, "transitions": tr, **({"end_states": ends} if ends else {})}
+    return {"start": st, "transitions": tr, "end_states": ends}
 
 
 def segments(segs, units, parsed, normal_band, ps, P, info, pop=None):

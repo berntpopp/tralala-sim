@@ -19,6 +19,19 @@ def covers(motif, unit):
     return len(motif) == len(unit) and all(b in IUPAC.get(m, "") for m, b in zip(motif, unit))
 
 
+def tally(units, motifs):
+    """Truth unit counts per caller motif: an exact match wins, else the first IUPAC motif covering the unit, else
+    the first motif whose repeats fill it (a CCGCCG unit is two CCG); other units count nowhere."""
+    out = [0] * len(motifs)
+    for u, v in units.items():
+        hit = next(((i, 1) for i, m in enumerate(motifs) if m == u), None) or next(
+            ((i, 1) for i, m in enumerate(motifs) if covers(m, u)), None) or next(
+            ((i, len(u) // len(m)) for i, m in enumerate(motifs) if len(u) % len(m) == 0 and covers(m * (len(u) // len(m)), u)), None)
+        if hit:
+            out[hit[0]] += v * hit[1]
+    return tuple(out)
+
+
 def alleles(mc, n, where):
     """MC alleles as count tuples; a whole-allele '.' is a no-call. Junk or a wrong field count is a hard error."""
     out = []
@@ -75,7 +88,7 @@ def main(base, new, sets):
                 if by[base]["motifs"] != by[new]["motifs"]:
                     raise SystemExit(f"mccheck: {sw} {loc}: motifs differ between {base} and {new}; compare within one pack")
                 motifs = by[new]["motifs"].split(",")
-                tv = sorted(tuple(sum(v for u, v in c.items() if covers(m, u)) for m in motifs) for c in truth[loc])
+                tv = sorted(tally(c, motifs) for c in truth[loc])
                 if not any(map(any, tv)):
                     continue
                 got = {}

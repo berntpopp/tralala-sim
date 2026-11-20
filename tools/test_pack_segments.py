@@ -118,7 +118,16 @@ class Build(Genome):
         body["chain"] = {"start": {"CTG": 1.0}, "transitions": {}, "end_states": ["CTG"]}
         with self.assertRaisesRegex(bp.BuildError, "not a path"):
             self.build(d)
-        body["chain"] = {"start": {"CAG": 1.0}, "transitions": {}}
+        body["edge"] = ["CTG"]
+        body["chain"] = {"start": {"CTG": 1.0}, "transitions": {"CTG": {"CTG": 1.0}}, "end_states": []}
+        with self.assertRaisesRegex(bp.BuildError, "over its units"):  # end states are required
+            self.build(d)
+        body["units"], body["chain"] = ["CTG", "CAG"], {"start": {"CAG": 1.0, "CTG": 1.0}, "transitions": {"CTG": {"CTG": 1.0}},
+                                                         "end_states": ["CTG"]}
+        with self.assertRaisesRegex(bp.BuildError, "edge"):
+            self.build(d)
+        body["chain"] = {"start": {"CAG": 1.0}, "transitions": {}, "end_states": ["CAG"]}
+        body["units"] = ["CTG"]
         with self.assertRaisesRegex(bp.BuildError, "over its units"):
             self.build(d)
 
