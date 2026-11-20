@@ -401,7 +401,7 @@ struct Part<'a> {
 }
 
 /// Repeat part for segment `id`: the units of the base segment and of every allele-class segment
-/// with that id. `None` if one of them is not a repeat.
+/// with that id. `None` if one of them is not a repeat (an empty fixed class segment is skipped).
 fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str) -> crate::Result<Option<Part<'a>>> {
     let p = l.pack;
     let (mut units, mut ends, mut any_end) = (Vec::<Vec<u8>>::new(), Vec::new(), false);
@@ -409,7 +409,9 @@ fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str) -> crate::Result<Option<Part
         .segments
         .iter()
         .chain(p.allele_classes.iter().flat_map(|c| &c.segments));
-    for s in all.filter(|s| s.id() == id) {
+    // An empty fixed class segment is zero copies of the repeat, which `(X)*` already allows.
+    let absent = |s: &&Segment| matches!(s, Segment::Fixed { sequence, .. } if sequence.is_empty());
+    for s in all.filter(|s| s.id() == id && !absent(s)) {
         let Segment::Repeat { chain, .. } = s else {
             return Ok(None);
         };
