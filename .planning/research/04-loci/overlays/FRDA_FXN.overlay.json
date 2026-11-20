@@ -572,7 +572,7 @@
       "path": "length_model.class_priors",
       "action": "add",
       "value": {
-        "ALL": {
+        "maintainer_decision": {
           "gaagga_nonpathogenic": 0.001
         }
       },

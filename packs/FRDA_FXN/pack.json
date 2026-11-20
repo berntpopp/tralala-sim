@@ -133,7 +133,7 @@
     "source": "tralala maintainer decision"
    },
    {
-    "note": "ponytail: class priors for ALL only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.001 = 0.999 (draft: None None, other None)",
+    "note": "ponytail: class priors for maintainer_decision only; other ancestries unknown (issue #17-style data gap); upgrade: per-ancestry weights in the run config; the base (reference) class weighs 1 - 0.001 = 0.999 (draft: None None, other None)",
     "source": "tralala build_pack"
    }
   ],
