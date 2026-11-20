@@ -29,7 +29,7 @@ class Expected(unittest.TestCase):
         self.assertEqual(zyg.expected(fraxe, [21, 100], D), "carrier")     # lone premutation, female
         self.assertEqual(zyg.expected(fraxe, [100], ["default"]), "at_risk")  # hemizygous male
         self.assertEqual(zyg.expected(fraxe, [100, 150], D), "at_risk")
-        self.assertEqual(zyg.expected(GLS, [99, 700], D), "unaffected")  # an uncertain allele blocks carrier
+        self.assertEqual(zyg.expected(GLS, [99, 700], D), "carrier")  # a pathogenic allele carries despite an uncertain one
         unsure = {"ranges": dict(fraxe["ranges"], bands=[{"label": "uncertain", "min": 30, "max": 39}] + fraxe["ranges"]["bands"])}
         self.assertEqual(zyg.expected(unsure, [35, 100], D), "unaffected")  # uncertain + premutation: not carrier
 
