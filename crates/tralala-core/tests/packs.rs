@@ -265,12 +265,12 @@ fn schema_patterns() {
     }
 }
 
-/// An empirical length may carry the source mass its pmf cut away; both fractions lie in [0, 1].
+/// An empirical length may carry the source mass its pmf cut away; all three fractions lie in [0, 1].
 #[test]
 fn empirical_cut_mass() {
     use tralala_core::pack::{LengthModel, Segment};
     let mut v: Value = serde_json::from_str(&pack_text("HD_HTT")).unwrap();
-    let len = json!({"kind": "empirical", "pmf": {"17": 0.5, "19": 0.5},
+    let len = json!({"kind": "empirical", "pmf": {"17": 0.5, "19": 0.5}, "below_band_mass": 0.3,
                      "above_band_mass": 0.001_623, "dropped_mass": 0.0});
     v["segments"][0]["length"] = len.clone();
     let (pack, report) = Pack::from_json(&v.to_string()).unwrap();
@@ -279,6 +279,7 @@ fn empirical_cut_mass() {
         panic!("segment 0 is a repeat")
     };
     let LengthModel::Empirical {
+        below_band_mass,
         above_band_mass,
         dropped_mass,
         ..
@@ -287,11 +288,15 @@ fn empirical_cut_mass() {
         panic!("empirical length")
     };
     assert_eq!(
-        (*above_band_mass, *dropped_mass),
-        (Some(0.001_623), Some(0.0))
+        (*below_band_mass, *above_band_mass, *dropped_mass),
+        (Some(0.3), Some(0.001_623), Some(0.0))
     );
     assert_eq!(serde_json::to_value(length).unwrap(), len);
-    for (field, bad) in [("above_band_mass", 1.5), ("dropped_mass", -0.1)] {
+    for (field, bad) in [
+        ("below_band_mass", -0.2),
+        ("above_band_mass", 1.5),
+        ("dropped_mass", -0.1),
+    ] {
         let mut l = len.clone();
         l[field] = json!(bad);
         rejects(

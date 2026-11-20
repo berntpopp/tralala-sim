@@ -293,15 +293,30 @@ class Builder(Genome):
         self.assertEqual(pack["attribution"][1:], ["gnomAD toy line, CC0-1.0"])
         cut = {"source": "gnomAD", "note": "cut mass", "attribution": "gnomAD toy line, CC0-1.0"}
         m = copy.deepcopy(d)
-        m["length_model"]["above_band_mass"] = {"value": 0.001623, "provenance": [cut]}
+        gk = dict(gn, note="cut to the band; bins with < 5 alleles dropped (6979/10000 alleles kept)")
+        m["length_model"]["weights"]["provenance"] = [gk]
+        m["length_model"]["below_band_mass"] = {"value": 0.3, "provenance": [cut]}
+        m["length_model"]["above_band_mass"] = {"value": 0.0021, "provenance": [cut]}
         m["length_model"]["dropped_mass"] = {"value": 0, "provenance": [cut]}
         pack, _, _ = self.build(m)
         self.assertEqual(pack["segments"][0]["length"], {"kind": "empirical", "pmf": {"6": 0.25, "10": 0.75},
-                                                         "above_band_mass": 0.001623, "dropped_mass": 0})
-        self.assertEqual(pack["provenance"]["/segments/0/length"], [gn, gn, cut])  # kind, weights, masses
-        m["length_model"]["dropped_mass"]["value"] = 1.5
-        with self.assertRaisesRegex(bp.BuildError, "dropped_mass 1.5: a fraction"):
-            self.build(m)
+                                                         "below_band_mass": 0.3, "above_band_mass": 0.0021,
+                                                         "dropped_mass": 0})
+        self.assertEqual(pack["provenance"]["/segments/0/length"], [gn, gk, cut])  # kind, weights, masses
+        for field, v, msg in (("dropped_mass", 1.5, "dropped_mass 1.5: a fraction"),
+                              ("below_band_mass", 0.31, r"kept 6979/10000 = 1.0100000, not 1")):
+            e = copy.deepcopy(m)
+            e["length_model"][field]["value"] = v
+            with self.assertRaisesRegex(bp.BuildError, msg):
+                self.build(e)
+        e = copy.deepcopy(m)
+        del e["length_model"]["below_band_mass"]
+        with self.assertRaisesRegex(bp.BuildError, "go together"):
+            self.build(e)
+        e = copy.deepcopy(m)
+        e["length_model"]["weights"]["provenance"] = [gn]
+        with self.assertRaisesRegex(bp.BuildError, "go together"):
+            self.build(e)
         self.assertEqual((pack["clinvar"], pack["provenance"]["/clinvar"]), ([rec], [{"source": "ClinVar"}]))
         for bad, msg in ((("length_model", "target_segment", "polyA"), "not one of the repeat segments"),
                          (("disease", "clinvar", [dict(rec, classification="Benign")]), "P/LP classification")):
