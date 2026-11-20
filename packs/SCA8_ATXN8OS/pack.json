@@ -9,7 +9,8 @@
   ]
  },
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus SCA8_ATXN8OS at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus SCA8_ATXN8OS at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg19": {
@@ -709,18 +710,28 @@
   ],
   "/segments/1/length": [
    {
-    "note": "plus strand: (CTA)n then (CTG)n with the draft's rare interruptions inside the CTG tract (first and last unit CTG); CTA length 1-21 per the draft grammar (GeneReviews citing Koob 1999 / Moseley 2000)",
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "ATXN8OS",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN8OS?dataset=gnomad_r3"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "ATXN8OS",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit CTG; counts shifted by +0 to segment 'ctg' units; cut to 1-50; bins with < 5 alleles dropped (32418/32650 alleles kept); renormalised, 6 dp; gnomAD counts the CTG run only, which is segment 'ctg' (CTA is not counted by gnomAD and keeps its own model); cut to 1-50, not the band-minus-CTA placeholder 14-29, which would drop the common 9-12 CTG alleles",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ATXN8OS?dataset=gnomad_r3"
+   },
+   {
+    "note": "segment the gnomAD counts map to",
     "source": "tralala curation"
-   },
-   {
-    "id": "NBK1268",
-    "note": "combined CTA + CTG count",
-    "source": "GeneFoundry/genereviews",
-    "tool": "genereviews_search_passages"
-   },
-   {
-    "note": "ponytail: ctg takes the normal band 15-50 minus the other counted segments: uniform 14-29 (placeholder, issue #10; the engine has no total-length constraint across segments)",
-    "source": "tralala design"
    }
   ],
   "/unit_orientation": [
@@ -812,9 +823,48 @@
    "id": "ctg",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 29,
-    "min": 14
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.008668,
+     "11": 0.067277,
+     "12": 0.159942,
+     "13": 0.01965,
+     "14": 0.064748,
+     "15": 0.224597,
+     "16": 0.103368,
+     "17": 0.04843,
+     "18": 0.032173,
+     "19": 0.029305,
+     "20": 0.027701,
+     "21": 0.016997,
+     "22": 0.006416,
+     "23": 0.003825,
+     "24": 0.002869,
+     "25": 0.001172,
+     "26": 0.001203,
+     "27": 0.000709,
+     "28": 0.000432,
+     "29": 0.000679,
+     "30": 0.000432,
+     "31": 0.000278,
+     "32": 0.000709,
+     "33": 0.001635,
+     "34": 0.000617,
+     "35": 0.000925,
+     "36": 0.003362,
+     "37": 0.001326,
+     "38": 0.000648,
+     "39": 0.00037,
+     "40": 0.000401,
+     "41": 0.000247,
+     "45": 0.000185,
+     "48": 0.000154,
+     "5": 0.00037,
+     "6": 0.005552,
+     "7": 0.001512,
+     "8": 0.008791,
+     "9": 0.152323
+    }
    }
   }
  ],
