@@ -1005,6 +1005,15 @@
   }
  },
  "length_model": {
+  "above_band_artefact": {
+   "provenance": [
+    {
+     "note": "most of above_band_mass is a broad gnomAD bump far above the normal band (about 45-90 units), likely a short-read genotyping artefact at this GC-rich codon repeat; not a population tail",
+     "source": "tralala curation"
+    }
+   ],
+   "value": true
+  },
   "above_band_mass": {
    "provenance": [
     {

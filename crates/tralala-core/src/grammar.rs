@@ -301,6 +301,7 @@ mod tests {
             below_band_mass: None,
             above_band_mass: None,
             dropped_mass: None,
+            above_band_artefact: None,
         }
     }
 

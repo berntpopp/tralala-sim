@@ -317,6 +317,17 @@ class Builder(Genome):
         e["length_model"]["weights"]["provenance"] = [gn]
         with self.assertRaisesRegex(bp.BuildError, "go together"):
             self.build(e)
+        e = copy.deepcopy(m)
+        e["length_model"]["above_band_artefact"] = {"value": True, "provenance": [cut]}
+        pack_a, _, _ = self.build(e)
+        self.assertIs(pack_a["segments"][0]["length"]["above_band_artefact"], True)
+        e["length_model"]["above_band_artefact"]["value"] = "yes"
+        with self.assertRaisesRegex(bp.BuildError, "above_band_artefact"):
+            self.build(e)
+        e = copy.deepcopy(d)  # no masses at all
+        e["length_model"]["above_band_artefact"] = {"value": True, "provenance": [cut]}
+        with self.assertRaisesRegex(bp.BuildError, "above_band_artefact"):
+            self.build(e)
         self.assertEqual((pack["clinvar"], pack["provenance"]["/clinvar"]), ([rec], [{"source": "ClinVar"}]))
         for bad, msg in ((("length_model", "target_segment", "polyA"), "not one of the repeat segments"),
                          (("disease", "clinvar", [dict(rec, classification="Benign")]), "P/LP classification")):

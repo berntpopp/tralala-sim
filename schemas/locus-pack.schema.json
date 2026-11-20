@@ -273,6 +273,7 @@
                         "additionalProperties": {"type": "number", "minimum": 0}},
                         "below_band_mass": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of all source alleles below the normal band's min, cut from pmf; metadata, never sampled"},
                         "above_band_mass": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of all source alleles above the normal band's max, cut from pmf; metadata, never sampled"},
+                        "above_band_artefact": {"type": "boolean", "const": true, "description": "Curation: most of above_band_mass is a source genotyping artefact, not a population tail"},
                         "dropped_mass": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of all source alleles inside the band dropped with bins under 5 alleles; metadata, never sampled"}}}
       ]
     },
