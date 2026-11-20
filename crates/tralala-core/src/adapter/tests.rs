@@ -211,6 +211,7 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         del_rate: 0.0,
         gc_run_stall: 0.0,
         end_junk: 0.0,
+        foldback: 0.0,
         tags: String::new(),
     }
 }
@@ -588,4 +589,49 @@ fn native_end_junk_adds_clippable_ends_only_when_set() {
             "template first, junk only at the 3' end"
         );
     }
+}
+
+#[test]
+fn native_foldback_appends_the_reverse_complement_of_the_read_end() {
+    let seq: Vec<u8> = b"ACGTTGCAAGT".repeat(2000);
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Reads(300),
+        seed: 9,
+        threads: 1,
+    };
+    let mut nb = native(None, 0.0);
+    nb.read_len = 3000;
+    nb.read_len_sd = 500;
+    nb.foldback = 0.5;
+    let on = nb.simulate(&job).unwrap();
+    assert_eq!(on, nb.simulate(&job).unwrap()); // deterministic
+    let mut folded = 0;
+    for (r, o) in on.r1.iter().zip(&on.origins) {
+        let (s, e, strand) = o.unwrap();
+        let want = &seq[usize::try_from(s).unwrap()..usize::try_from(e).unwrap()];
+        let want = if strand == '+' {
+            want.to_vec()
+        } else {
+            revcomp(want)
+        };
+        assert!(r.seq.starts_with(&want), "template first");
+        let extra = r.seq.len() - want.len();
+        if extra > 0 {
+            folded += 1;
+            assert!(
+                extra * 2 + 1 >= want.len() && extra <= want.len(),
+                "fold of 50-100 %"
+            );
+            assert_eq!(
+                &r.seq[want.len()..],
+                &revcomp(&want[want.len() - extra..])[..]
+            );
+        }
+    }
+    assert!(
+        (100..200).contains(&folded),
+        "about half fold back: {folded}"
+    );
 }
