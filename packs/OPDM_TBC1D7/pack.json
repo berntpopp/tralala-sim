@@ -322,6 +322,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
+    "source": "tralala curation"
+   },
+   {
     "note": "reference copies count the units of ['body']",
     "source": "tralala build_pack"
    }
@@ -542,6 +546,10 @@
     "source": "tralala curation"
    },
    {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
+    "source": "tralala curation"
+   },
+   {
     "note": "segments the count convention counts",
     "source": "tralala build_pack"
    }
@@ -583,6 +591,10 @@
    },
    {
     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
+    "source": "tralala curation"
+   },
+   {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
     "source": "tralala curation"
    },
    {
@@ -629,6 +641,10 @@
    {
     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
+   },
+   {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
+    "source": "tralala curation"
    }
   ],
   "/segments/1": [
@@ -647,6 +663,10 @@
    },
    {
     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
+    "source": "tralala curation"
+   },
+   {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
     "source": "tralala curation"
    },
    {
@@ -695,8 +715,8 @@
     "source": "tralala curation"
    },
    {
-    "note": "ponytail: body takes the normal band 0-60 minus the other counted segments: uniform 1-60 (placeholder, issue #10; the engine has no total-length constraint across segments)",
-    "source": "tralala design"
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
+    "source": "tralala curation"
    }
   ],
   "/unit_orientation": [
@@ -721,6 +741,10 @@
    },
    {
     "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
+    "source": "tralala curation"
+   },
+   {
+    "note": "Length pmfs from an aggregate real-data check (210 exomes, 348 called alleles with body <= 60, tralala caller on the 9b1ee7f packs; counts not committed per sample): prefix (CCGCTG)n 3 ~50 %, 5 ~44 %, 4 ~3 %, 2 ~2 %, 1/6 rare; body (CCG)n 4 ~98 %, 6 ~2 % (may be body 4 / prefix 3 re-partitioned), one allele at 27 -> a 0.48 % tail spread over 13-60. Calls on exome capture, not truth (GC dropout may hide long alleles); ponytail: one ancestry mix, tail shape unknown; upgrade: long-read population pmf",
     "source": "tralala curation"
    },
    {
@@ -777,9 +801,15 @@
    "id": "prefix",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 8,
-    "min": 1
+    "kind": "empirical",
+    "pmf": {
+     "1": 0.005,
+     "2": 0.02,
+     "3": 0.5,
+     "4": 0.03,
+     "5": 0.44,
+     "6": 0.005
+    }
    }
   },
   {
@@ -799,9 +829,59 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 60,
-    "min": 1
+    "kind": "empirical",
+    "pmf": {
+     "13": 0.0001,
+     "14": 0.0001,
+     "15": 0.0001,
+     "16": 0.0001,
+     "17": 0.0001,
+     "18": 0.0001,
+     "19": 0.0001,
+     "20": 0.0001,
+     "21": 0.0001,
+     "22": 0.0001,
+     "23": 0.0001,
+     "24": 0.0001,
+     "25": 0.0001,
+     "26": 0.0001,
+     "27": 0.0001,
+     "28": 0.0001,
+     "29": 0.0001,
+     "30": 0.0001,
+     "31": 0.0001,
+     "32": 0.0001,
+     "33": 0.0001,
+     "34": 0.0001,
+     "35": 0.0001,
+     "36": 0.0001,
+     "37": 0.0001,
+     "38": 0.0001,
+     "39": 0.0001,
+     "4": 0.9752,
+     "40": 0.0001,
+     "41": 0.0001,
+     "42": 0.0001,
+     "43": 0.0001,
+     "44": 0.0001,
+     "45": 0.0001,
+     "46": 0.0001,
+     "47": 0.0001,
+     "48": 0.0001,
+     "49": 0.0001,
+     "50": 0.0001,
+     "51": 0.0001,
+     "52": 0.0001,
+     "53": 0.0001,
+     "54": 0.0001,
+     "55": 0.0001,
+     "56": 0.0001,
+     "57": 0.0001,
+     "58": 0.0001,
+     "59": 0.0001,
+     "6": 0.02,
+     "60": 0.0001
+    }
    }
   }
  ],
