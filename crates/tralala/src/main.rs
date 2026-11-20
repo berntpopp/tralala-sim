@@ -217,9 +217,9 @@ fn validate_one(f: &Path) -> Result<Vec<String>, String> {
     }
     let table: toml::Table = toml::from_str(&text).map_err(|e| e.to_string())?;
     if table.contains_key("run") {
-        RunConfig::from_toml(&text)
-            .map(|_| Vec::new())
-            .map_err(|e| e.to_string())
+        let cfg = RunConfig::from_toml(&text).map_err(|e| e.to_string())?;
+        let kids = tralala_core::sweep::expand(&cfg).map_err(|e| e.to_string())?;
+        run::check_haplotypes(&cfg, &kids).map(|()| Vec::new())
     } else {
         AdapterDef::from_toml(&text)
             .map(|_| Vec::new())
