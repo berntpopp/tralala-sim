@@ -34,6 +34,15 @@ class Compare(unittest.TestCase):
         self.assertEqual((rows["DM2"]["exact"], rows["DM2"]["abs_err"], rows["DM2"]["al_units"]), (0, 4, "22/22"))
         self.assertEqual(rows["DM2"]["exact_al_units"], 1)
 
+    def test_expansionhunter_filter_reaches_the_row(self):
+        import callers_long as cl
+        eh = parse(EH.replace("\tPASS\tEND=190", "\tLowDepth\tEND=190"))
+        rows = {r["locus"]: r for r in bench.compare(parse(TRUTH), eh)}
+        self.assertEqual({k: cl.extra("expansionhunter", eh, r) for k, r in rows.items()},
+                         {"SCA7": {"filter": "PASS"}, "DM2": {"filter": "LowDepth"}})
+        self.assertEqual(cl.extra("expansionhunter", {}, rows["SCA7"]), {"filter": "NA"})  # no call
+        self.assertEqual(cl.EXTRA_COLS["expansionhunter"], ["filter"])
+
     def test_al_units_scoring_for_interval_callers(self):
         # #87: a caller reporting the whole interval in primary units is scored on al_units, not truth REPCN
         rows = {r["locus"]: r for r in bench.compare(parse(TRUTH), parse(EH), repcn=False)}

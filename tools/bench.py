@@ -21,7 +21,7 @@ and ONT reads, minimap2) with the run's catalogs/<caller>.bed. These callers rep
 into units of the catalogue motif (LongTR: interval + GB, straglr: RB, strkit: MC, TRGT: AL) and compared the
 same way; `al_units` is the matching truth. TRGT (v0.5.0, the last BSD-style release) runs on HiFi BAMs only.
 `call --caller vamos|treat|nanorepeat|tandem_genotypes|strdust` (tools/callers_long.py) writes each tool's own
-catalogue from the run's catalogs/ and scores the same way; vamos adds `comp_acc` (per-unit composition).
+catalogue from the run's catalogs/ and scores the same way; vamos adds `comp_acc` (per-unit composition); expansionhunter adds `filter` (VCF FILTER: PASS or LowDepth).
 Tolerant columns (same truth as `exact`): `within1` (every sorted allele within 1 unit of truth), `within5pct`/`within10pct`
 (within max(1 unit, 5 %/10 % of truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter: every
 truth allele inside REPCI; empty for other callers), `stratum` (the locus's longer truth allele in bp, binned).
@@ -173,7 +173,7 @@ def config(a):
 
 
 def records(vcf):
-    """VCF records with an ID-like key (INFO TRID or REPID) -> {id: (chrom, pos, info dict, format dict)}."""
+    """VCF records with an ID-like key (INFO TRID or REPID) -> {id: (chrom, pos, info dict, format dict + FILTER)}."""
     out = {}
     for line in Path(vcf).read_text().splitlines():
         if line.startswith("#"):
@@ -182,7 +182,7 @@ def records(vcf):
         info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
         key = info.get("TRID") or info.get("REPID")
         if key:  # flank SNP records have none
-            out[key] = (f[0], f[1], info, dict(zip(f[8].split(":"), f[9].split(":"))))
+            out[key] = (f[0], f[1], info, {**dict(zip(f[8].split(":"), f[9].split(":"))), "FILTER": f[6]})
     return out
 
 
