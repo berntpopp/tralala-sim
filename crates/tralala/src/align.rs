@@ -259,6 +259,17 @@ fn io_err(p: &Path, e: &std::io::Error) -> String {
     format!("{}: {e}", p.display())
 }
 
+/// Aligners emit every read (unmapped too): no records from a non-empty FASTQ means lost output.
+fn records_present(records: u64, r1: &Path) -> Res<()> {
+    if records == 0 && fs::metadata(r1).is_ok_and(|m| m.len() > 0) {
+        return Err(format!(
+            "0 alignment records from the non-empty {} (aligner output lost?)",
+            r1.display()
+        ));
+    }
+    Ok(())
+}
+
 /// Run one alignment job with the aligner in `dir/aligners` (relative executables resolve there).
 pub(crate) fn align(def: &AlignerDef, dir: &Path, t: &Target<'_>, job: &Job<'_>) -> Res<Info> {
     let e = |m: String| format!("aligner {}: {m}", def.id);
@@ -294,6 +305,7 @@ pub(crate) fn align(def: &AlignerDef, dir: &Path, t: &Target<'_>, job: &Job<'_>)
     }
     cmd.run(&plan.args, &job.work, "tralala.align").map_err(e)?;
     let records = lift_in_place(&job.work, &contigs, &map).map_err(e)?;
+    records_present(records, job.r1).map_err(e)?;
     for (i, a) in plan.post.iter().enumerate() {
         cmd.run(a, &job.work, &format!("tralala.post{i}"))
             .map_err(e)?;

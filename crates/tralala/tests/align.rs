@@ -267,7 +267,23 @@ fn alignment_errors_are_hard() {
     .0);
     assert!(e.contains("aligners/nope.toml"), "{e}");
     // A failing aligner step stops the run and shows its stderr.
-    let dir = std::env::temp_dir().join(format!("tralala-align-adapters-{}", std::process::id()));
+    let e = with_fake_flag("fail", "--fail");
+    assert!(e.contains("failing on request"), "{e}");
+}
+
+#[test]
+fn lost_aligner_output_is_hard() {
+    // An aligner that writes headers only (lost output) is a hard error, not an empty BAM.
+    let e = with_fake_flag("empty", "--empty");
+    assert!(e.contains("0 alignment records"), "{e}");
+}
+
+/// stderr of a failed toy run whose `fake_align` gets the extra `flag`.
+fn with_fake_flag(tag: &str, flag: &str) -> String {
+    let dir = std::env::temp_dir().join(format!(
+        "tralala-align-adapters-{tag}-{}",
+        std::process::id()
+    ));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(dir.join("aligners")).unwrap();
     for f in ["native_basic.toml", "fake.toml"] {
@@ -279,24 +295,21 @@ fn alignment_errors_are_hard() {
         );
         fs::write(dir.join(f), text).unwrap();
     }
-    let failing = fs::read_to_string(root().join("adapters/aligners/fake_align.toml"))
+    let aligner = fs::read_to_string(root().join("adapters/aligners/fake_align.toml"))
         .unwrap()
         .replace(
             "\"../../fixtures/",
             &format!("\"{}/fixtures/", root().display()),
         )
-        .replace("\"{r2}\"]", "\"{r2}\", \"--fail\"]");
-    fs::write(dir.join("aligners/fake_align.toml"), failing).unwrap();
-    let (cfg, _) = config("fail", 1, |t| t);
+        .replace("\"{r2}\"]", &format!("\"{{r2}}\", \"{flag}\"]"));
+    fs::write(dir.join("aligners/fake_align.toml"), aligner).unwrap();
+    let (cfg, _) = config(tag, 1, |t| t);
     let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
         .args(["simulate", cfg.to_str().unwrap(), "--adapters"])
         .arg(&dir)
         .current_dir(root())
         .output()
         .unwrap();
-    let e = String::from_utf8_lossy(&o.stderr);
-    assert!(
-        !o.status.success() && e.contains("failing on request"),
-        "{e}"
-    );
+    assert!(!o.status.success());
+    String::from_utf8_lossy(&o.stderr).into_owned()
 }
