@@ -9,7 +9,8 @@ Expected status per locus, from truth REPCN and the pack (docs/locus-pack.md, Zy
 P (pathogenic, contraction_pathogenic), R (risk, reduced_penetrance, premutation) or other, by its class's bands, else
 ranges.bands, else (no bands at all) its class label; a benign class is normal at any length. need(rule) is 1 for monoallelic or a haploid locus, 2 for biallelic.
 affected: P alleles >= need(zygosity_rule); at_risk: P + R alleles >= need(risk_zygosity_rule, default
-zygosity_rule) with at least one R; carrier: biallelic rule, diploid, one P; else unaffected. A call of
+zygosity_rule) with at least one R; carrier: biallelic rule, diploid, and one P, or no P and one R with no allele uncertain (or in no band),
+as the caller's clinical.rs zygosity() counts risk alleles; else unaffected. A call of
 inconclusive (indeterminate before caller 50bf84f) or no call counts as abstained, not wrong; no calls.vcf at all (caller crash) counts as failed.
 Prints per stratum: n, agree, abstain, wrong, failed.
 """
@@ -53,7 +54,8 @@ def expected(pack, units, classes):
         return "affected"
     if n_r and n_p + n_r >= need(risk_rule):
         return "at_risk"
-    if rule == "biallelic" and len(units) == 2 and n_p == 1:
+    if rule == "biallelic" and len(units) == 2 and (
+            n_p == 1 or n_r == 1 and all(x not in (None, "uncertain") for x in labels)):
         return "carrier"
     return "unaffected"
 
