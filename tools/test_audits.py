@@ -159,6 +159,27 @@ class Audits(unittest.TestCase):
                 self.assertEqual("LOST_EXP\tL2" in out, name == "open")  # sealed sets print counts only
 
 
+    def test_mccheck_scores_named_symbols_by_their_bases(self):
+        # E: symbols B/A (as RCPS_EIF4A3) are 3-bp units in the haplotypes; B GGT, A CCT; truth (B A A A, B A A)
+        hap = {"E.c1.1": "TTGGTCCTCCTCCTTT", "E.c2.1": "TTGGTCCTCCTTT"}
+        unit = lambda seq: [{"hap": [0, 2]}] + [{"hap": [2 + 3 * i, 5 + 3 * i], "segment": "body", "symbol": "B" if i == 0 else "A"}  # noqa: E731
+                                                for i in range((len(seq) - 4) // 3)]
+        truth = [{"locus": "E", "haplotype": h, "segments": [{"chain": ["B"] + ["A"] * ((len(s) - 7) // 3)}], "map": unit(s)}
+                 for h, s in hap.items()]
+        with tempfile.TemporaryDirectory() as t:
+            sw = Path(t) / "open" / "runs" / "reseq2" / "cfg" / "sweep-0000"
+            sw.mkdir(parents=True)
+            (sw / "truth.json").write_text(json.dumps(truth))
+            (sw / "haplotypes.fa").write_text("".join(f">{h} x\n{s}\n" for h, s in hap.items()))
+            for tag, mc in (("A", "1_3,1_2"), ("B", "1_3,1_3")):
+                d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+                d.mkdir(parents=True)
+                (d / "calls.tsv").write_text(f"sample\tlocus\tmotifs\tmc\ns\tE\tGGT,CCT\t{mc}\n")
+            r = run("mccheck.py", "A", "B", sw.parents[3])
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("A: compound rows 1 alleles exact 2/2", r.stdout)
+            self.assertIn("B: compound rows 1 alleles exact 1/2", r.stdout)
+
     def test_mccheck_scores_mc_against_truth_chains(self):
         head = "sample\tlocus\tmotifs\tmc\n"
         # L: B fixes the second allele (allele order reversed); M: the right allele sorts after a wrong one (12_3 < 17_7);
