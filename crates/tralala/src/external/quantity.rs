@@ -42,6 +42,9 @@ pub(crate) fn tool_quantity(
     let passed = match q {
         Quantity::Reads(n) => Quantity::Coverage(n as f64 * bases as f64 / len as f64),
         Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
+            // ponytail: ceil gives each job >= 1 read, inflating a copy split into many small jobs
+            // (somatic components; native rounds stochastically); no shipped adapter is reads-only;
+            // upgrade: floor + Bernoulli(fract) on a job-seeded stream, as NativeBasic::count.
             Quantity::Reads((c * len as f64 / bases as f64).ceil() as u64)
         }
         Quantity::Coverage(c) => return Err(format!("invalid coverage {c}")),

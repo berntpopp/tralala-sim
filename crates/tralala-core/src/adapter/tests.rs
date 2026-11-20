@@ -290,27 +290,23 @@ fn native_indels_and_read_length_spread() {
 
 #[test]
 fn native_read_counts() {
+    let mut rng = crate::rng::Stream::new(1, "count");
+    let n = native(None, 0.0);
     assert_eq!(
-        native(None, 0.0)
-            .count(Quantity::Coverage(10.0), 1000)
-            .unwrap(),
+        n.count(Quantity::Coverage(10.0), 1000, &mut rng).unwrap(),
         200
     );
-    assert_eq!(
-        native(Some(300), 0.0)
-            .count(Quantity::Coverage(10.0), 1001)
-            .unwrap(),
-        101
-    );
-    assert_eq!(
-        native(None, 0.0).count(Quantity::Reads(7), 1000).unwrap(),
-        7
-    );
-    assert!(
-        native(None, 0.0)
-            .count(Quantity::Coverage(f64::NAN), 10)
-            .is_err()
-    );
+    let k = native(Some(300), 0.0)
+        .count(Quantity::Coverage(10.0), 1001, &mut rng)
+        .unwrap();
+    assert!(k == 100 || k == 101, "{k}");
+    assert_eq!(n.count(Quantity::Reads(7), 1000, &mut rng).unwrap(), 7);
+    assert!(n.count(Quantity::Coverage(f64::NAN), 10, &mut rng).is_err());
+    // 0.3 expected reads per job: the mean over many jobs stays 0.3 (ceil gave 1 each).
+    let total: u64 = (0..10_000)
+        .map(|_| n.count(Quantity::Coverage(0.3), 50, &mut rng).unwrap())
+        .sum();
+    assert!((2_700..=3_300).contains(&total), "{total}");
     assert_eq!(revcomp(b"AACGT"), b"ACGTT");
 }
 
