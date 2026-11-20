@@ -182,7 +182,12 @@ impl NativeBasic {
         match q {
             Quantity::Reads(n) => Ok(n),
             Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
-                let per = f64::from(self.read_len)
+                // A read is clipped to its template, so a template shorter than a read gets the
+                // template length per read; else 30x HiFi on a 5 kb template gave ~4x depth.
+                // ponytail: uses the mean read length; with read_len_sd the clipped mean
+                // E[min(X, len)] is lower (up to 0.4 sd near len = mean: ONT -23 %, HiFi -11 %);
+                // upgrade: the normal partial expectation.
+                let per = f64::from(self.read_len).min(len as f64)
                     * if self.fragment_mean.is_some() {
                         2.0
                     } else {
