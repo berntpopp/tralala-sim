@@ -48,7 +48,7 @@ from pathlib import Path
 CALLERS = ("vamos", "treat", "nanorepeat", "tandem_genotypes", "strdust", "tralala_caller", "tralala_pack")
 MOSAIC_COLS = ["mosaic_repcn", "truth_mosaic", "mosaic_hit"]
 MC_COLS = ["mc_exact", "mc_unknown", "mc", "truth_mc"]
-EXTRA_COLS = {"vamos": ["comp_acc"], "tralala_caller": ["gq", "filter", *MC_COLS, *MOSAIC_COLS],
+EXTRA_COLS = {"vamos": ["comp_acc"], "expansionhunter": ["filter"], "tralala_caller": ["gq", "filter", *MC_COLS, *MOSAIC_COLS],
               "tralala_pack": ["gq", "filter", *MC_COLS, *MOSAIC_COLS]}
 
 
@@ -74,6 +74,8 @@ def extra(caller, called, row):
     fmt = called.get(row["locus"], (None, None, {}, {}))[3]
     if caller == "vamos":
         return {"comp_acc": fmt.get("COMP_ACC", "NA")}
+    if caller == "expansionhunter":  # PASS / LowDepth: EH PASS comparisons, not tralala-only (#157)
+        return {"filter": fmt.get("FILTER", "NA")}
     if caller in ("tralala_caller", "tralala_pack"):
         return {"gq": fmt.get("GQ", "NA"), "filter": fmt.get("FILTER", "NA"), **mc(fmt, row),
                 **mosaic(fmt, row, al_units=caller == "tralala_caller")}
