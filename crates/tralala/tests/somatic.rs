@@ -75,3 +75,27 @@ fn somatic_components_and_methylation_reach_truth() {
     assert!(!bad.status.success());
     assert!(String::from_utf8_lossy(&bad.stderr).contains("base length"));
 }
+
+#[test]
+fn many_somatic_components_share_one_haplotype_coverage() {
+    // 200 components: each expects far less than one read; rounding each job up gave copy 2
+    // hundreds of reads against copy 1's few dozen.
+    let (o, out) = run(
+        "share",
+        "lengths = { aag = 18 }\n  somatic = { segment = \"aag\", sd = 2.0, components = 200, shift = 0.0 }",
+    );
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let manifest = fs::read_to_string(out.join("reads/L0.native_basic.manifest.tsv")).unwrap();
+    let copy = |c: &str| {
+        manifest
+            .lines()
+            .skip(1)
+            .filter(|l| l.split('\t').nth(1).is_some_and(|h| h.starts_with(c)))
+            .count()
+    };
+    let (c1, c2) = (copy("TOY_STR.c1."), copy("TOY_STR.c2."));
+    assert!(
+        c1 > 0 && c2 * 2 >= c1 && c2 <= c1 * 2,
+        "copy 1 {c1} reads, copy 2 {c2}"
+    );
+}
