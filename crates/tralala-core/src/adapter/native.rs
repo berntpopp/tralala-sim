@@ -30,6 +30,9 @@ pub struct NativeBasic {
     /// Probability that a single-end read carries random non-template sequence (10-25 % of its
     /// length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
     pub end_junk: f64,
+    /// Probability that a single-end read folds back: after its template it reads the reverse
+    /// complement of its own last 50-100 % (ONT hairpin / fold-back chimera); 0: off.
+    pub foldback: f64,
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
@@ -90,6 +93,7 @@ const KNOWN: &[&str] = &[
     "tags",
     "gc_run_stall",
     "end_junk",
+    "foldback",
 ];
 
 impl NativeBasic {
@@ -117,8 +121,9 @@ impl NativeBasic {
         if read_len_sd > 0 && fragment_mean.is_some() {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
-        let (gc_run_stall, end_junk) =
-            probs(def, fragment_mean.is_none() && read_len_sd > 0, &mut p);
+        let se = fragment_mean.is_none() && read_len_sd > 0;
+        let (gc_run_stall, end_junk) = probs(def, se, &mut p);
+        let foldback = stall_param(def, "foldback", se, &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -141,6 +146,7 @@ impl NativeBasic {
             del_rate,
             gc_run_stall,
             end_junk,
+            foldback,
             tags,
         })
     }
@@ -197,7 +203,18 @@ impl NativeBasic {
         out
     }
 
-    fn record(&self, n: u64, bases: &[u8], rng: &mut Stream) -> FastqRecord {
+    /// `whole`: the read reached its molecule's end (a stalled read cannot fold back).
+    fn record(&self, n: u64, bases: &[u8], whole: bool, rng: &mut Stream) -> FastqRecord {
+        let folded;
+        let bases = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
+            // ponytail: a full-quality hairpin turn; upgrade: fitted fold length and lower quality after the turn
+            let k =
+                (bases.len() * (50 + usize::try_from(rng.below(51)).unwrap_or(0))).div_euclid(100);
+            folded = [bases, &revcomp(&bases[bases.len() - k..])].concat();
+            &folded[..]
+        } else {
+            bases
+        };
         let mut seq = self.with_errors(bases, rng);
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
@@ -276,7 +293,7 @@ fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
     )
 }
 
-/// A probability param (`gc_run_stall`, `end_junk`) in [0, 1), only for single-end reads with `read_len_sd`.
+/// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
 fn stall_param(def: &AdapterDef, key: &str, single_spread: bool, p: &mut Vec<String>) -> f64 {
     let v: f64 = param(def, key, p).unwrap_or(0.0);
     if !(0.0..1.0).contains(&v) {
@@ -369,15 +386,16 @@ impl ReadSimulator for NativeBasic {
             let frag = &seq[to_usize(start)..to_usize(end)];
             let plus = rng.below(2) == 0;
             let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
+            let whole = end - start == flen;
             let (head, tail) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
             let (a, b) = if plus {
                 (head.to_vec(), tail)
             } else {
                 (tail, head.to_vec())
             };
-            r1.push(self.record(i, &a, &mut rng));
+            r1.push(self.record(i, &a, whole, &mut rng));
             if paired {
-                r2.push(self.record(i, &b, &mut rng));
+                r2.push(self.record(i, &b, whole, &mut rng));
             }
             origins.push(Some((start, end, if plus { '+' } else { '-' })));
         }
@@ -415,9 +433,10 @@ impl ReadSimulator for NativeBasic {
                 (tail, head.to_vec())
             };
             let n = (idx + 1) as u64;
-            r1.push(self.record(n, &a, &mut rng));
+            let whole = rl == seq.len();
+            r1.push(self.record(n, &a, whole, &mut rng));
             if paired {
-                r2.push(self.record(n, &b, &mut rng));
+                r2.push(self.record(n, &b, whole, &mut rng));
             }
             origins.push(Some((s0, e0, if plus { '+' } else { '-' })));
             templates.push(idx);

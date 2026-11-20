@@ -12,7 +12,10 @@
 # 11-19 % of real panel reads do (> 10 % clipped).
 # ponytail: the junk is uniform random sequence, not real adapter or chimera sequence; upgrade: a
 # sampled adapter / partner-locus sequence.
+# foldback: 4 % of reads fold back (read their own last 50-100 % again as reverse complement), as ~4 % of real
+# panel reads at C9orf72 do (a supplementary alignment on the other strand; fold part ~half the read). In a
+# repeat a fold-back read crosses the tract twice.
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "5900", read_len_sd = "3500", gc_run_stall = "0.002", end_junk = "0.15", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }
+params   = { read_len = "5900", read_len_sd = "3500", gc_run_stall = "0.002", end_junk = "0.15", foldback = "0.04", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }
