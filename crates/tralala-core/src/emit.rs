@@ -390,6 +390,13 @@ fn covers(motif: &[u8], unit: &[u8]) -> bool {
             .all(|(&m, &u)| mask(m) & mask(u) != 0)
 }
 
+/// Does the IUPAC `motif` match `unit` or repeats of it (CCG CCG ~ CCGCYG): a neighbour clash.
+fn fills(motif: &[u8], unit: &[u8]) -> bool {
+    !unit.is_empty()
+        && motif.len().is_multiple_of(unit.len())
+        && covers(motif, &unit.repeat(motif.len().div_euclid(unit.len())))
+}
+
 /// One tiling part: a repeat segment (`id`, its units and end units in reference orientation,
 /// empty `ends` = any unit may end it, `primary` = its top start unit) or a literal (`units` = the
 /// one sequence).
@@ -567,7 +574,7 @@ fn eh_regions<'a>(l: &LocusTruth<'a>) -> crate::Result<Option<(String, Vec<(&'a 
             let near = [i.checked_sub(1), Some(i + 1)].into_iter().flatten();
             let clash = near
                 .filter_map(|j| parts.get(j).filter(|x| x.id.is_some()))
-                .any(|x| x.units.iter().any(|u| covers(&motif, u)));
+                .any(|x| x.units.iter().any(|u| fills(&motif, u)));
             if clash {
                 motif.clone_from(&part.primary);
             }
