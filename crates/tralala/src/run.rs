@@ -18,6 +18,7 @@ use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
 use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
 use tralala_core::snp::{Snp, SnpSpec};
+use tralala_core::sweep::Child;
 
 use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
@@ -79,10 +80,35 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     let text = fs::read_to_string(&opts.config).map_err(ctx(opts.config.display()))?;
     let cfg = RunConfig::from_toml(&text).map_err(ctx(opts.config.display()))?;
     let kids = tralala_core::sweep::expand(&cfg).map_err(ctx(opts.config.display()))?;
+    check_haplotypes(&cfg, &kids)?;
     if kids.is_empty() {
         return simulate_one(&cfg, opts).map(|(out, warnings, _)| (out, warnings));
     }
     sweep::run(&cfg, &kids, opts)
+}
+
+/// Resolve the haplotypes of the run (or of every sweep child) against their packs, so a bad
+/// sweep point fails before any child runs, and `validate` catches it. Same seeds as the run;
+/// packs only, no reference.
+pub(crate) fn check_haplotypes(cfg: &RunConfig, kids: &[Child]) -> Res<()> {
+    let runs: Vec<(String, &RunConfig)> = if kids.is_empty() {
+        vec![(String::new(), cfg)]
+    } else {
+        kids.iter()
+            .map(|k| (format!("sweep-{:04}: ", k.index), &k.config))
+            .collect()
+    };
+    for (name, c) in runs {
+        for spec in &c.locus {
+            let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
+            let (pack, _) = Pack::from_json(&text).map_err(ctx(&spec.pack))?;
+            let at = || ctx(format!("{name}{}", pack.id));
+            let seed = locus_seed(c, &pack.id);
+            resolve(&pack, &c.sample, &spec.haplotype, seed).map_err(at())?;
+            copy_number(&pack, &c.sample).map_err(at())?;
+        }
+    }
+    Ok(())
 }
 
 /// One run; returns its output directory, pack warnings and fingerprint.
@@ -182,6 +208,12 @@ fn contig(reference: &Reference, fai: &Path, chrom: &str) -> Res<(String, u64)> 
 /// A loaded locus, its fingerprint inputs (region hash, paralogs) and the pack warnings.
 type Loaded = (Locus, libjobs::Inputs, Vec<String>);
 
+/// Each locus gets its own master seed so two loci never share a stream (shared with the
+/// up-front check, whose resolve must draw exactly what the run draws).
+fn locus_seed(cfg: &RunConfig, pack_id: &str) -> u64 {
+    derive_seed(cfg.run.seed, &format!("locus/{pack_id}"))
+}
+
 fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let spec = &cfg.locus[i];
     let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
@@ -216,8 +248,7 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let ref_padded = get(build.start0.checked_sub(1).ok_or_else(no_pad)?, build.end)?;
     let region = [flank5.as_slice(), &ref_padded[1..], &flank3].concat();
 
-    // Each locus gets its own master seed so two loci never share a stream.
-    let master = derive_seed(cfg.run.seed, &format!("locus/{}", pack.id));
+    let master = locus_seed(cfg, &pack.id);
     let haps = resolve(&pack, &cfg.sample, &spec.haplotype, master).map_err(ctx(&pack.id))?;
     let copies = copy_number(&pack, &cfg.sample).map_err(ctx(&pack.id))?;
     let refs = RefSlices {
