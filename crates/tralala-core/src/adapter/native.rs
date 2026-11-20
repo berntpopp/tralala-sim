@@ -203,9 +203,10 @@ impl NativeBasic {
         out
     }
 
-    fn record(&self, n: u64, bases: &[u8], rng: &mut Stream) -> FastqRecord {
+    /// `whole`: the read reached its molecule's end (a stalled read cannot fold back).
+    fn record(&self, n: u64, bases: &[u8], whole: bool, rng: &mut Stream) -> FastqRecord {
         let folded;
-        let bases = if self.foldback > 0.0 && rng.unit_f64() < self.foldback {
+        let bases = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
             // ponytail: a full-quality hairpin turn; upgrade: fitted fold length and lower quality after the turn
             let k =
                 (bases.len() * (50 + usize::try_from(rng.below(51)).unwrap_or(0))).div_euclid(100);
@@ -385,15 +386,16 @@ impl ReadSimulator for NativeBasic {
             let frag = &seq[to_usize(start)..to_usize(end)];
             let plus = rng.below(2) == 0;
             let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
+            let whole = end - start == flen;
             let (head, tail) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
             let (a, b) = if plus {
                 (head.to_vec(), tail)
             } else {
                 (tail, head.to_vec())
             };
-            r1.push(self.record(i, &a, &mut rng));
+            r1.push(self.record(i, &a, whole, &mut rng));
             if paired {
-                r2.push(self.record(i, &b, &mut rng));
+                r2.push(self.record(i, &b, whole, &mut rng));
             }
             origins.push(Some((start, end, if plus { '+' } else { '-' })));
         }
@@ -431,9 +433,10 @@ impl ReadSimulator for NativeBasic {
                 (tail, head.to_vec())
             };
             let n = (idx + 1) as u64;
-            r1.push(self.record(n, &a, &mut rng));
+            let whole = rl == seq.len();
+            r1.push(self.record(n, &a, whole, &mut rng));
             if paired {
-                r2.push(self.record(n, &b, &mut rng));
+                r2.push(self.record(n, &b, whole, &mut rng));
             }
             origins.push(Some((s0, e0, if plus { '+' } else { '-' })));
             templates.push(idx);
