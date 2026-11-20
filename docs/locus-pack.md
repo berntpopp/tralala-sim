@@ -93,6 +93,11 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   is `empirical` (pooled across ancestries and sexes, cut to the normal band, bins under 5 alleles
   dropped); the builder takes it from overlay `length_model.kind`/`weights`, for the segment named by
   `length_model.target_segment` (default `body`). Such packs carry a gnomAD `attribution` line.
+  The pmf is also the genotyping prior, so the mass it cut away is kept beside it, from overlay
+  `length_model.above_band_mass`/`dropped_mass`: `above_band_mass` is the fraction of all source
+  alleles above the normal band's max, `dropped_mass` the fraction inside the band dropped with
+  bins under 5 alleles. Both are optional, fractions of all source alleles before cutting (6 dp),
+  in [0, 1] (the engine rejects others), and metadata only: the engine never samples them.
   Elsewhere the length is still a uniform placeholder over the normal band (issue #10).
 - **ClinVar:** `clinvar` lists real ClinVar records at the locus, pathogenic or likely pathogenic
   only: `{"variation_id": 409, "classification": "Pathogenic", "review_status": "practice
