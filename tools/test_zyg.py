@@ -21,7 +21,17 @@ class Expected(unittest.TestCase):
         self.assertEqual(zyg.expected(GLS, [700, 800], D), "affected")
         no_risk_rule = {"ranges": dict(GLS["ranges"], risk_zygosity_rule=None)}
         del no_risk_rule["ranges"]["risk_zygosity_rule"]
-        self.assertEqual(zyg.expected(no_risk_rule, [21, 150], D), "unaffected")  # falls back to biallelic
+        self.assertEqual(zyg.expected(no_risk_rule, [21, 150], D), "carrier")  # falls back to biallelic: one risk allele carries
+
+    def test_risk_allele_carrier_under_biallelic(self):
+        fraxe = {"ranges": {"bands": [{"label": "normal", "min": 0, "max": 39}, {"label": "premutation", "min": 40, "max": 200},
+                                      {"label": "pathogenic", "min": 201, "max": None}], "zygosity_rule": "biallelic"}}
+        self.assertEqual(zyg.expected(fraxe, [21, 100], D), "carrier")     # lone premutation, female
+        self.assertEqual(zyg.expected(fraxe, [100], ["default"]), "at_risk")  # hemizygous male
+        self.assertEqual(zyg.expected(fraxe, [100, 150], D), "at_risk")
+        self.assertEqual(zyg.expected(GLS, [99, 700], D), "unaffected")  # an uncertain allele blocks carrier
+        unsure = {"ranges": dict(fraxe["ranges"], bands=[{"label": "uncertain", "min": 30, "max": 39}] + fraxe["ranges"]["bands"])}
+        self.assertEqual(zyg.expected(unsure, [35, 100], D), "unaffected")  # uncertain + premutation: not carrier
 
     def test_monoallelic_haploid_and_class_bands(self):
         self.assertEqual(zyg.expected(HD, [20, 37], D), "at_risk")
