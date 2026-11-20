@@ -119,6 +119,26 @@ class Audits(unittest.TestCase):
                 if code == 0:
                     self.assertEqual(p.stdout, "x/sweep-0000 L1 T=30/39 MC=29_1,39_0 | A: 30/39 30-30/39-39 affected . | B: MISSING\n")
 
+    def test_leakbase_sorts_receivers_into_inflated_zeroed_vntr(self):
+        head = "run\tlocus\tal_units\teh_repcn\ttruth_al_bp\n"
+        rows = [("r", "FRDA_FXN", "10/300", "10/270", "30/900"),  # an EXPAND locus: ratio 0.9, never a receiver
+                ("r", "N1", "10/12", "10/40", "30/36"),  # +28 units x 3 bp = 84 bp > max(30, 18): INFLATED
+                ("r", "N2", "10/12", "10/14", "30/36"),  # +6 bp: fine
+                ("r", "N3", "10/12", "0/12", "30/36"),  # ZEROED
+                ("r", "V1", "10/12", "10/20", "300/360"),  # period 30 bp: VNTR, not a leak
+                ("r", "N4", "10/12", ".", "30/36")]  # no-call
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "tralala-multi" / "runs" / "reseq2" / "hg38-multi-a"
+            d.mkdir(parents=True)
+            (d / "calls.tralala_pack.A.tsv").write_text(head + "".join("\t".join(r) + "\n" for r in rows))
+            p = run("leakbase.py", "A", d.parents[2])
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("FRDA_FXN long call / truth median 0.90", p.stdout)
+            self.assertIn("INFLATED normal-locus rows: 1 at 1 loci\n  N1 1: multi/a:[10, 12]->[10, 40]", p.stdout)
+            self.assertIn("ZEROED normal-locus rows: 1 at 1 loci\n  N3 1:", p.stdout)
+            self.assertIn("VNTR (period >= 20 bp) oversized normal-locus rows: 1 at 1 loci\n  V1 1:", p.stdout)
+            self.assertIn("no-calls at normal loci: N4 1", p.stdout)
+
     def test_collapse_kinds_and_sealed_counts(self):
         head = "run\tbam\tlocus\tal_units\teh_repcn\ttruth_al_bp\tgq\tfilter\n"
         # L4: an interrupted allele, REPCN-hom but al_units-het, collapsed -> LOST; r1 has a second BAM with no change
