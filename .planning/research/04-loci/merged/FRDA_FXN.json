@@ -3211,6 +3211,19 @@
     "8": 0.337846,
     "9": 0.447908
    }
+  },
+  "class_priors": {
+   "value": {
+    "ALL": {
+     "gaagga_nonpathogenic": 0.001
+    }
+   },
+   "provenance": [
+    {
+     "note": "user decision 2026-11-18 supersedes #54: a small nonzero prior so callers in pack mode can detect the benign interrupted class; its band comes from the label (benign), not the count (moved from the pack into the draft, #193)",
+     "source": "tralala maintainer decision"
+    }
+   ]
   }
  },
  "links": {
