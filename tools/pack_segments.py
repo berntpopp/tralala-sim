@@ -222,6 +222,9 @@ def curated_chain(s, seqs):
     states = set(st) | set(tr) | {v for row in tr.values() for v in row} | set(ends)
     if set(c) - {"start", "transitions", "end_states"} or not st or not states <= set(s["units"]):
         raise BuildError(f"segment {s['id']}: chain needs start/transitions/end_states over its units")
+    edge = set(s.get("edge", [])) or set(s["units"])
+    if not set(st) <= edge or not set(ends) <= edge:
+        raise BuildError(f"segment {s['id']}: chain start/end states outside its edge units")
     for q in seqs:
         if st.get(q[0], 0) <= 0 or (ends and q[-1] not in ends) or any(tr.get(a, {}).get(b, 0) <= 0 for a, b in zip(q, q[1:])):
             raise BuildError(f"segment {s['id']}: reference parse {q} is not a path of the curated chain")
@@ -241,7 +244,9 @@ def segments(segs, units, parsed, normal_band, ps, P, info, pop=None):
             continue
         seqs = [list(p[i]) for _, p, _ in parsed.values()]
         chain = curated_chain(s, seqs) if "chain" in s else fit_chain(seqs)
-        used |= {u for q in seqs for u in q} | set(chain["start"]) | set(chain["transitions"])
+        tr = chain["transitions"]
+        used |= {u for q in seqs for u in q} | set(chain["start"]) | set(tr) | {v for r in tr.values() for v in r} | set(
+            chain.get("end_states", []))
         for u in sorted(set(s["units"]) - used):
             info.append(f"segment {s['id']}: documented unit {u} is in no reference allele: no transition")
         fits = "; ".join(f"{b} {structure([s], [p[i]])}" for b, (_, p, _) in sorted(parsed.items()))

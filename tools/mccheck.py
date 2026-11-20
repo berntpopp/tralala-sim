@@ -10,6 +10,15 @@ import sys
 from pathlib import Path
 
 
+IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "AG", "Y": "CT", "S": "CG", "W": "AT", "K": "GT", "M": "AC",
+         "B": "CGT", "D": "AGT", "H": "ACT", "V": "ACG", "N": "ACGT"}
+
+
+def covers(motif, unit):
+    """Does the (IUPAC) caller motif match the truth unit? A plain motif matches only itself."""
+    return len(motif) == len(unit) and all(b in IUPAC.get(m, "") for m, b in zip(motif, unit))
+
+
 def alleles(mc, n, where):
     """MC alleles as count tuples; a whole-allele '.' is a no-call. Junk or a wrong field count is a hard error."""
     out = []
@@ -66,7 +75,7 @@ def main(base, new, sets):
                 if by[base]["motifs"] != by[new]["motifs"]:
                     raise SystemExit(f"mccheck: {sw} {loc}: motifs differ between {base} and {new}; compare within one pack")
                 motifs = by[new]["motifs"].split(",")
-                tv = sorted(tuple(c[m] for m in motifs) for c in truth[loc])
+                tv = sorted(tuple(sum(v for u, v in c.items() if covers(m, u)) for m in motifs) for c in truth[loc])
                 if not any(map(any, tv)):
                     continue
                 got = {}
