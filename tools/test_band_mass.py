@@ -53,6 +53,13 @@ class BandMass(unittest.TestCase):
         self.assertEqual(json.loads(again)["fields"][1]["value"], 0.3)
         self.assertEqual(len(json.loads(again)["fields"]), 3)
 
+    def test_splice_new_locus_appends_after_weights(self):
+        ov = {"fields": [{"path": "length_model.weights", "value": 1}, {"path": "identity.gene", "value": "G"}]}
+        new = {"path": "length_model.above_band_mass", "action": "add", "value": 0.1, "provenance": [{}]}
+        out = bm.splice(json.dumps(ov, indent=1) + "\n", "above_band_mass", new, "above_band_mass")
+        self.assertEqual([f["path"] for f in json.loads(out)["fields"]],
+                         ["length_model.weights", "length_model.above_band_mass", "identity.gene"])
+
 
 if __name__ == "__main__":
     unittest.main()

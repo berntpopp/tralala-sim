@@ -17,12 +17,13 @@ import json
 import re
 import sys
 import time
+import datetime
 import urllib.request
 from pathlib import Path
 
 LOCI = Path(__file__).resolve().parents[2] / "04-loci"
 API = "https://gnomad.broadinstitute.org/api"
-RETRIEVED = "2026-11-20"
+RETRIEVED = datetime.date.today().isoformat()  # the run date stamps the provenance
 QUERY = ('{ short_tandem_repeat(id: "%s", dataset: gnomad_r3) { allele_size_distribution { ancestry_group sex '
          'repunit quality_description distribution { repunit_count frequency } } } }')
 NOTE = re.compile(r"repunit (\S+); counts shifted by ([+-]\d+) to segment '[^']+' units; cut to the pack normal "
@@ -91,13 +92,17 @@ def splice(text, field, patch, before):
         return re.compile(r'(?m)^( *)\{\n( *)"path": "length_model\.%s",\n' % f).search(text)
     m = find(field)
     a = m or find(before)
-    if not a:
-        raise ValueError(f"no length_model.{before} patch to insert length_model.{field} before")
-    pad, step = a[1], len(a[2]) - len(a[1])
+    w = None if a else find("weights")  # a new gnomAD locus: no mass patches yet, so append after the weights patch
+    if not (a or w):
+        raise ValueError(f"no length_model.{before} or .weights patch to place length_model.{field}")
+    pad, step = (a or w)[1], len((a or w)[2]) - len((a or w)[1])
     block = "\n".join(pad + line for line in json.dumps(patch, indent=step, ensure_ascii=False).splitlines())
     if m:
         end = re.compile(r"(?m)^%s\}" % pad).search(text, m.end())
         return text[:m.start()] + block + text[end.end():]
+    if w:
+        end = re.compile(r"(?m)^%s\}" % pad).search(text, w.end())
+        return text[:end.end()] + ",\n" + block + text[end.end():]
     return text[:a.start()] + block + ",\n" + text[a.start():]
 
 
@@ -121,7 +126,8 @@ def main(ids):
             bad.append(f"{f.stem}: {e}")
             continue
         if (pmf, k, n) != (lm["weights"]["value"], nk, nn):
-            bad.append(f"{f.stem} ({gid}): rebuilt pmf/K/N {k}/{n} do not reproduce the draft's {nk}/{nn}")
+            what = "pmf" if (k, n) == (nk, nn) else f"K/N {k}/{n} vs the draft's {nk}/{nn}"
+            bad.append(f"{f.stem} ({gid}): rebuilt {what} does not reproduce the draft")
             continue
         jobs.append((f.stem, gn[0], n, rep, shift, lo, hi, ms))
         print(f"{f.stem}\t{gid}\t" + "\t".join(f"{fd}={v}" for fd, (v, _) in ms.items()))
