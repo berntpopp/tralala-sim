@@ -212,6 +212,8 @@ fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
         gc_run_stall: 0.0,
         end_junk: 0.0,
         foldback: 0.0,
+        fold_error: 0.0,
+        junk_gc: None,
         tags: String::new(),
     }
 }
@@ -238,6 +240,9 @@ fn native_from_def_validates() {
         "read_len = \"9\", error_rate = \"0.6\", del_rate = \"0.6\"",
         "read_len = \"9\", fragment_mean = \"300\", read_len_sd = \"5\"",
         "read_len = \"9\", tags = \"rq=0.9\"",
+        "read_len = \"9\", read_len_sd = \"2\", end_junk = \"0.1\", junk_gc = \"1.5\"",
+        "read_len = \"9\", read_len_sd = \"2\", junk_gc = \"0.8\"",
+        "read_len = \"9\", read_len_sd = \"2\", fold_error = \"0.1\"",
     ] {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
@@ -634,4 +639,55 @@ fn native_foldback_appends_the_reverse_complement_of_the_read_end() {
         (100..200).contains(&folded),
         "about half fold back: {folded}"
     );
+}
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "small test counts")]
+fn native_fold_error_and_junk_gc() {
+    let seq: Vec<u8> = b"ACGTTGCAAGT".repeat(2000);
+    let job = HaploidJob {
+        record: "hap1",
+        sequence: &seq,
+        quantity: Quantity::Reads(200),
+        seed: 11,
+        threads: 1,
+    };
+    let mut nb = native(None, 0.0);
+    nb.read_len = 3000;
+    nb.read_len_sd = 500;
+    nb.foldback = 0.999;
+    nb.fold_error = 0.2;
+    let r = nb.simulate(&job).unwrap();
+    let (mut diff, mut total) = (0usize, 0usize);
+    for (rec, o) in r.r1.iter().zip(&r.origins) {
+        let (s, e, strand) = o.unwrap();
+        let want = &seq[usize::try_from(s).unwrap()..usize::try_from(e).unwrap()];
+        let want = if strand == '+' {
+            want.to_vec()
+        } else {
+            revcomp(want)
+        };
+        assert!(rec.seq.starts_with(&want), "template stays exact");
+        let back = &rec.seq[want.len()..];
+        let truth = revcomp(&want[want.len() - back.len()..]);
+        diff += back.iter().zip(&truth).filter(|(a, b)| a != b).count();
+        total += back.len();
+    }
+    let rate = diff as f64 / total as f64;
+    assert!((0.17..0.23).contains(&rate), "fold return error {rate}");
+    let mut nb = native(None, 0.0);
+    nb.read_len = 3000;
+    nb.read_len_sd = 500;
+    nb.end_junk = 0.999;
+    nb.junk_gc = Some(0.8);
+    let r = nb.simulate(&job).unwrap();
+    let (mut gc, mut n) = (0usize, 0usize);
+    for (rec, o) in r.r1.iter().zip(&r.origins) {
+        let (s, e, _) = o.unwrap();
+        let junk = &rec.seq[usize::try_from(e - s).unwrap()..];
+        gc += junk.iter().filter(|b| matches!(b, b'G' | b'C')).count();
+        n += junk.len();
+    }
+    let share = gc as f64 / n as f64;
+    assert!((0.77..0.83).contains(&share), "junk GC {share}");
 }

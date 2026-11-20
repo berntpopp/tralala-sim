@@ -33,6 +33,11 @@ pub struct NativeBasic {
     /// Probability that a single-end read folds back: after its template it reads the reverse
     /// complement of its own last 50-100 % (ONT hairpin / fold-back chimera); 0: off.
     pub foldback: f64,
+    /// Extra substitution probability per base on a fold-back's returning part (a degraded turn and
+    /// return, as on real ONT reads inside GC-rich repeats); 0: as accurate as the template.
+    pub fold_error: f64,
+    /// G/C share of `end_junk` bases (real junk after GC-rich repeats is GC-rich); `None`: uniform ACGT.
+    pub junk_gc: Option<f64>,
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
@@ -94,6 +99,8 @@ const KNOWN: &[&str] = &[
     "gc_run_stall",
     "end_junk",
     "foldback",
+    "fold_error",
+    "junk_gc",
 ];
 
 impl NativeBasic {
@@ -124,6 +131,7 @@ impl NativeBasic {
         let se = fragment_mean.is_none() && read_len_sd > 0;
         let (gc_run_stall, end_junk) = probs(def, se, &mut p);
         let foldback = stall_param(def, "foldback", se, &mut p);
+        let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -147,6 +155,8 @@ impl NativeBasic {
             gc_run_stall,
             end_junk,
             foldback,
+            fold_error,
+            junk_gc,
             tags,
         })
     }
@@ -191,8 +201,7 @@ impl NativeBasic {
                 continue;
             }
             if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
-                let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
-                out.push(others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]);
+                out.push(substitute(b, rng));
             } else {
                 out.push(b);
             }
@@ -207,10 +216,19 @@ impl NativeBasic {
     fn record(&self, n: u64, bases: &[u8], whole: bool, rng: &mut Stream) -> FastqRecord {
         let folded;
         let bases = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
-            // ponytail: a full-quality hairpin turn; upgrade: fitted fold length and lower quality after the turn
+            // ponytail: uniform extra substitutions after the turn (fold_error); upgrade: fitted fold length and an
+            // error profile that decays along the return
             let k =
                 (bases.len() * (50 + usize::try_from(rng.below(51)).unwrap_or(0))).div_euclid(100);
-            folded = [bases, &revcomp(&bases[bases.len() - k..])].concat();
+            let mut back = revcomp(&bases[bases.len() - k..]);
+            if self.fold_error > 0.0 {
+                for b in &mut back {
+                    if rng.unit_f64() < self.fold_error {
+                        *b = substitute(*b, rng);
+                    }
+                }
+            }
+            folded = [bases, &back].concat();
             &folded[..]
         } else {
             bases
@@ -221,7 +239,14 @@ impl NativeBasic {
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
             let junk_len =
                 (seq.len() * (10 + usize::try_from(rng.below(16)).unwrap_or(0))).div_euclid(100); // 10-25 %
-            seq.extend((0..junk_len).map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]));
+            seq.extend((0..junk_len).map(|_| match self.junk_gc {
+                // GC-rich junk: G/C with probability junk_gc, then one of the pair
+                Some(g) => {
+                    let pair = if rng.unit_f64() < g { b"GC" } else { b"AT" };
+                    pair[usize::try_from(rng.below(2)).unwrap_or(0)]
+                }
+                None => b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)],
+            }));
         }
         FastqRecord {
             name: format!("nb{n}"),
@@ -293,6 +318,27 @@ fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
     )
 }
 
+/// `fold_error` and `junk_gc`, each only with the `foldback` / `end_junk` it modifies.
+fn degraded(
+    def: &AdapterDef,
+    se: bool,
+    (foldback, end_junk): (f64, f64),
+    p: &mut Vec<String>,
+) -> (f64, Option<f64>) {
+    let fold_error = stall_param(def, "fold_error", se, p);
+    let junk_gc: Option<f64> = param(def, "junk_gc", p);
+    if junk_gc.is_some_and(|g| !(0.0..=1.0).contains(&g)) {
+        p.push("param junk_gc must be in [0, 1]".into());
+    }
+    if fold_error > 0.0 && foldback == 0.0 {
+        p.push("param fold_error needs foldback".into());
+    }
+    if junk_gc.is_some() && end_junk == 0.0 {
+        p.push("param junk_gc needs end_junk".into());
+    }
+    (fold_error, junk_gc)
+}
+
 /// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
 fn stall_param(def: &AdapterDef, key: &str, single_spread: bool, p: &mut Vec<String>) -> f64 {
     let v: f64 = param(def, key, p).unwrap_or(0.0);
@@ -346,6 +392,12 @@ fn stall_len(frag: &[u8], plus: bool, p: f64, rng: &mut Stream) -> usize {
         }
     }
     frag.len()
+}
+
+/// One of the 3 other bases, uniformly.
+fn substitute(b: u8, rng: &mut Stream) -> u8 {
+    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
+    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
 }
 
 /// Reverse complement of uppercase ACGT (anything else becomes `N`).
