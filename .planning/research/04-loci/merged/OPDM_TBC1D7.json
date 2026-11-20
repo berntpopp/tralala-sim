@@ -816,7 +816,7 @@
      "source": "PubMed"
     },
     {
-     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf",
+     "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; its length is the empirical pmf of the length-pmf note",
      "source": "tralala curation"
     },
     {
