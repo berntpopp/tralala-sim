@@ -304,6 +304,27 @@ fn empirical_cut_mass() {
             &format!("segments/0/length/{field}: {bad} not in [0, 1]"),
         );
     }
+    // The artefact flag rides on above_band_mass and round-trips.
+    let mut l = len.clone();
+    l["above_band_artefact"] = json!(true);
+    v["segments"][0]["length"] = l;
+    let (pack, report) = Pack::from_json(&v.to_string()).unwrap();
+    assert_eq!(report.errors, Vec::<String>::new());
+    let Segment::Repeat { length, .. } = &pack.segments[0] else {
+        panic!("segment 0 is a repeat")
+    };
+    assert!(matches!(
+        length,
+        LengthModel::Empirical {
+            above_band_artefact: Some(true),
+            ..
+        }
+    ));
+    let l = json!({"kind": "empirical", "pmf": {"17": 1.0}, "above_band_artefact": true});
+    rejects(
+        move |v| v["segments"][0]["length"] = l,
+        "segments/0/length: above_band_artefact needs above_band_mass",
+    );
 }
 
 /// Module ids and params are checked at load.
