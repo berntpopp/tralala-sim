@@ -99,9 +99,13 @@ CLINVAR_PLP = {"Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"
                "Likely pathogenic; risk factor"}
 
 
+MASSES = ("below_band_mass", "above_band_mass", "dropped_mass")
+
+
 def population_length(d, P, seg_ids):
     """Overlay length_model.kind 'categorical' + weights (+ target_segment, default 'body'; optional
-    above_band_mass/dropped_mass, the source mass the pmf cut away, pass through) -> (segment id,
+    below/above_band_mass + dropped_mass, the source mass the pmf cut away, pass through and with the
+    kept fraction from the weights note must sum to 1) -> (segment id,
     empirical length), provenance at /segments/<i>/length; None without a kind (other drafts' weights,
     e.g. per-class priors, are not a length model). Anything else is a hard error."""
     lm = d["length_model"]
@@ -118,12 +122,19 @@ def population_length(d, P, seg_ids):
         raise BuildError(f"length_model.weights {weights!r}: positive weights over lengths >= 1 expected")
     pmf = {str(int(c)): w for c, w in sorted(weights.items(), key=lambda x: int(x[0]))}
     length = {"kind": "empirical", "pmf": pmf}
-    for f in ("above_band_mass", "dropped_mass"):  # source mass the pmf cut away; metadata, never sampled
+    kept = [m for p in pw if (m := re.search(r"\((\d+)/(\d+) alleles kept\)", str(p.get("note"))))]
+    for f in MASSES:  # source mass the pmf cut away; metadata, never sampled
         if f in lm:
             length[f], pf = value(d, f"length_model.{f}")
             if not isinstance(length[f], (int, float)) or not 0 <= length[f] <= 1:
                 raise BuildError(f"length_model.{f} {length[f]!r}: a fraction in [0, 1] expected")
             pw += [p for p in pf if p not in pk + pw]
+    if any(f in length for f in MASSES):
+        if not all(f in length for f in MASSES) or not kept:
+            raise BuildError(f"length_model: {', '.join(MASSES)} go together, with '(K/N alleles kept)' in the weights note")
+        total = sum(length[f] for f in MASSES) + int(kept[0][1]) / int(kept[0][2])
+        if abs(total - 1) > 2e-6:  # three values rounded to 6 dp
+            raise BuildError(f"length_model: {', '.join(MASSES)} + kept {kept[0][1]}/{kept[0][2]} = {total:.7f}, not 1")
     P[f"/segments/{seg_ids.index(target)}/length"] = pk + pw + pt
     return target, length
 

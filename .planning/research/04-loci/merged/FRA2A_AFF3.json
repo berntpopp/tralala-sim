@@ -661,6 +661,22 @@
    ],
    "value": 0.08661
   },
+  "below_band_mass": {
+   "provenance": [
+    {
+     "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+     "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+     "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+     "id": "AFF3",
+     "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+     "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit GCC; counts shifted by +0 to segment units), before cutting, below the pack normal band min 3 (3 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+     "retrieved": "2026-11-20",
+     "source": "gnomAD",
+     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/AFF3?dataset=gnomad_r3"
+    }
+   ],
+   "value": 9.2e-05
+  },
   "benign_max": {
    "provenance": [
     {

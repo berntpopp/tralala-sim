@@ -298,6 +298,7 @@ mod tests {
     fn pmf_model(pmf: BTreeMap<String, f64>) -> LengthModel {
         LengthModel::Empirical {
             pmf,
+            below_band_mass: None,
             above_band_mass: None,
             dropped_mass: None,
         }

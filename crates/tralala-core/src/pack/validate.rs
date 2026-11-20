@@ -499,9 +499,15 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
             match length {
                 LengthModel::Empirical {
                     pmf,
+                    below_band_mass,
                     above_band_mass,
                     dropped_mass,
-                } => check_empirical(path, pmf, [above_band_mass, dropped_mass], r),
+                } => check_empirical(
+                    path,
+                    pmf,
+                    [below_band_mass, above_band_mass, dropped_mass],
+                    r,
+                ),
                 LengthModel::TruncatedNormal { mean, sd, .. }
                     if !mean.is_finite() || !sd.is_finite() || *sd <= 0.0 =>
                 {
@@ -516,14 +522,18 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
     }
 }
 
-/// Pmf keys are unit counts with weights >= 0; the cut masses (above band, dropped) lie in [0, 1].
+/// Pmf keys are unit counts with weights >= 0; the cut masses (below band, above band, dropped)
+/// lie in [0, 1].
 fn check_empirical(
     path: &str,
     pmf: &BTreeMap<String, f64>,
-    masses: [&Option<f64>; 2],
+    masses: [&Option<f64>; 3],
     r: &mut Report,
 ) {
-    for (name, m) in ["above_band_mass", "dropped_mass"].into_iter().zip(masses) {
+    for (name, m) in ["below_band_mass", "above_band_mass", "dropped_mass"]
+        .into_iter()
+        .zip(masses)
+    {
         if let Some(m) = m.filter(|m| !(0.0..=1.0).contains(m)) {
             r.errors
                 .push(format!("{path}/length/{name}: {m} not in [0, 1]"));
