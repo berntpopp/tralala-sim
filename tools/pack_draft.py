@@ -100,9 +100,10 @@ CLINVAR_PLP = {"Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"
 
 
 def population_length(d, P, seg_ids):
-    """Overlay length_model.kind 'categorical' + weights (+ target_segment, default 'body') -> (segment id,
-    empirical length), provenance at /segments/<i>/length; None without a kind (other drafts' weights, e.g.
-    per-class priors, are not a length model). Anything else is a hard error."""
+    """Overlay length_model.kind 'categorical' + weights (+ target_segment, default 'body'; optional
+    above_band_mass/dropped_mass, the source mass the pmf cut away, pass through) -> (segment id,
+    empirical length), provenance at /segments/<i>/length; None without a kind (other drafts' weights,
+    e.g. per-class priors, are not a length model). Anything else is a hard error."""
     lm = d["length_model"]
     if "kind" not in lm or str(lm["kind"]["value"]).startswith("per_class"):
         return None
@@ -115,9 +116,16 @@ def population_length(d, P, seg_ids):
         raise BuildError(f"length_model.target_segment {target!r} is not one of the repeat segments {seg_ids}")
     if not weights or any(int(c) < 1 or not w > 0 for c, w in weights.items()):
         raise BuildError(f"length_model.weights {weights!r}: positive weights over lengths >= 1 expected")
-    P[f"/segments/{seg_ids.index(target)}/length"] = pk + pw + pt
     pmf = {str(int(c)): w for c, w in sorted(weights.items(), key=lambda x: int(x[0]))}
-    return target, {"kind": "empirical", "pmf": pmf}
+    length = {"kind": "empirical", "pmf": pmf}
+    for f in ("above_band_mass", "dropped_mass"):  # source mass the pmf cut away; metadata, never sampled
+        if f in lm:
+            length[f], pf = value(d, f"length_model.{f}")
+            if not isinstance(length[f], (int, float)) or not 0 <= length[f] <= 1:
+                raise BuildError(f"length_model.{f} {length[f]!r}: a fraction in [0, 1] expected")
+            pw += [p for p in pf if p not in pk + pw]
+    P[f"/segments/{seg_ids.index(target)}/length"] = pk + pw + pt
+    return target, length
 
 
 def population_chain(d, P, seg_ids, units):

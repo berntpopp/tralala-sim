@@ -717,6 +717,28 @@
     "retrieved": "2026-11-12",
     "source": "gnomAD",
     "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/C9ORF72?dataset=gnomad_r3"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "C9ORF72",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit GGCCCC; counts shifted by +0 to segment units), before cutting, above the pack normal band max 23 (53 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/C9ORF72?dataset=gnomad_r3"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "C9ORF72",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "fraction of all 32652 source alleles (all ancestries and both sexes pooled, all quality bins, repunit GGCCCC; counts shifted by +0 to segment units), before cutting, inside the pack normal band 2-23 but in bins with < 5 alleles (0 alleles; dropped from the pmf); 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/C9ORF72?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -783,6 +805,8 @@
    "id": "body",
    "kind": "repeat",
    "length": {
+    "above_band_mass": 0.001623,
+    "dropped_mass": 0.0,
     "kind": "empirical",
     "pmf": {
      "10": 0.034784,

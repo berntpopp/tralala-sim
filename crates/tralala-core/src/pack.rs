@@ -274,6 +274,13 @@ pub enum LengthModel {
     /// Keys are unit counts as decimal strings (JSON object keys).
     Empirical {
         pmf: BTreeMap<String, f64>,
+        /// Fraction of all source alleles above the normal band's max, cut from `pmf`, in [0, 1].
+        /// Metadata only: never sampled (the pmf is also the genotyping prior).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        above_band_mass: Option<f64>,
+        /// Fraction of all source alleles inside the band dropped with bins under 5 alleles, in [0, 1].
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        dropped_mass: Option<f64>,
     },
 }
 

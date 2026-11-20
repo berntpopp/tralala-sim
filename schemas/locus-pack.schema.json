@@ -270,7 +270,9 @@
                         "min": {"type": "integer", "minimum": 0}, "max": {"type": "integer", "minimum": 0}}},
         {"type": "object", "additionalProperties": false, "required": ["kind", "pmf"],
          "properties": {"kind": {"const": "empirical"}, "pmf": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^[0-9]+$"},
-                        "additionalProperties": {"type": "number", "minimum": 0}}}}
+                        "additionalProperties": {"type": "number", "minimum": 0}},
+                        "above_band_mass": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of all source alleles above the normal band's max, cut from pmf; metadata, never sampled"},
+                        "dropped_mass": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of all source alleles inside the band dropped with bins under 5 alleles; metadata, never sampled"}}}
       ]
     },
     "segment": {
