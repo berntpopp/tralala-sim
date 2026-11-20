@@ -102,6 +102,23 @@ class Audits(unittest.TestCase):
                 self.assertEqual(p.returncode, 1)
                 self.assertIn(f"{name}: NO DATA for tag C", p.stdout)
 
+    def test_somscore_prints_truth_and_each_tag(self):
+        vcf = ("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tbench\n"
+               "chr1\t5\t.\tA\tC\t.\tPASS\t.\tGT\t0|1\n"  # a flank SNP: no TRID, not scored
+               "chr6\t9\tL1\tG\tGC\t.\tPASS\tTRID=L1;END=20\tGT:AL:MC:REPCN\t1|2:90,117:29_1,39_0:30/39\n")
+        for name, code in (("cell", 0), ("heldout", 1)):
+            with tempfile.TemporaryDirectory() as t:
+                sw = Path(t) / name / "runs" / "native" / "x" / "sweep-0000"
+                b = sw / "bench" / "x.A.tralala_pack"
+                b.mkdir(parents=True)
+                (sw / "truth.vcf").write_text(vcf)
+                (b / "calls.tsv").write_text("sample\tlocus\trepcn\trepci\tstr_zyg\tstr_flags\n"
+                                             "bench\tL1\t30/39\t30-30/39-39\taffected\t.\n")
+                p = run("somscore.py", sw.parents[3], "A", "B")
+                self.assertEqual(p.returncode, code, p.stderr)
+                if code == 0:
+                    self.assertEqual(p.stdout, "x/sweep-0000 L1 T=30/39 MC=29_1,39_0 | A: 30/39 30-30/39-39 affected . | B: MISSING\n")
+
     def test_collapse_kinds_and_sealed_counts(self):
         head = "run\tbam\tlocus\tal_units\teh_repcn\ttruth_al_bp\tgq\tfilter\n"
         # L4: an interrupted allele, REPCN-hom but al_units-het, collapsed -> LOST; r1 has a second BAM with no change
