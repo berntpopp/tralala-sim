@@ -97,14 +97,18 @@ coverage = {coverage}
 """
 
 
-# `config --reads`: short = native_basic paired 150 bp + bwa_mem; long = PBSIM3 HiFi and ONT + minimap2
+# `config --reads`: short = native_basic paired 150 bp + bwa_mem; short-wide = the same with realistic template
+# lengths (native_illumina_pcrfree); long = PBSIM3 HiFi and ONT + minimap2
 # (one BAM each). The PBSIM3 adapters need their model paths set (`--adapters` copy, docs/adapters.md).
 LIBRARY = {"short": 'adapters = ["native_basic"]\nalign    = { native_basic = "bwa_mem" }',
            "long": 'adapters = ["pbsim3_hifi", "pbsim3_ont"]\n'
                    'align    = { pbsim3_hifi = "minimap2_hifi", pbsim3_ont = "minimap2_ont" }',
            # ReSeq2 2 x 150 bp: `config --reseq-profile` writes the profile paths into an adapters copy.
            # ReSeq2 writes unflagged exact-duplicate families (docs/adapters.md): mark them as a real pipeline does
-           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem_markdup" }'}
+           "short-reseq": 'adapters = ["reseq2"]\nalign    = { reseq2 = "bwa_mem_markdup" }',
+           # native 2 x 151 bp with real-library template lengths (lognormal, HG002 NovaSeq PCR-free: mean 411,
+           # sd 177): native_basic's 400 +- 50 hides insert-sizing bias at alleles longer than a read (caller ws-29)
+           "short-wide": 'adapters = ["native_illumina_pcrfree"]\nalign    = { native_illumina_pcrfree = "bwa_mem" }'}
 ADAPTERS = Path(__file__).resolve().parent.parent / "adapters"
 
 
