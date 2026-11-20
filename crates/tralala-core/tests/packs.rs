@@ -265,6 +265,42 @@ fn schema_patterns() {
     }
 }
 
+/// An empirical length may carry the source mass its pmf cut away; both fractions lie in [0, 1].
+#[test]
+fn empirical_cut_mass() {
+    use tralala_core::pack::{LengthModel, Segment};
+    let mut v: Value = serde_json::from_str(&pack_text("HD_HTT")).unwrap();
+    let len = json!({"kind": "empirical", "pmf": {"17": 0.5, "19": 0.5},
+                     "above_band_mass": 0.001_623, "dropped_mass": 0.0});
+    v["segments"][0]["length"] = len.clone();
+    let (pack, report) = Pack::from_json(&v.to_string()).unwrap();
+    assert_eq!(report.errors, Vec::<String>::new());
+    let Segment::Repeat { length, .. } = &pack.segments[0] else {
+        panic!("segment 0 is a repeat")
+    };
+    let LengthModel::Empirical {
+        above_band_mass,
+        dropped_mass,
+        ..
+    } = length
+    else {
+        panic!("empirical length")
+    };
+    assert_eq!(
+        (*above_band_mass, *dropped_mass),
+        (Some(0.001_623), Some(0.0))
+    );
+    assert_eq!(serde_json::to_value(length).unwrap(), len);
+    for (field, bad) in [("above_band_mass", 1.5), ("dropped_mass", -0.1)] {
+        let mut l = len.clone();
+        l[field] = json!(bad);
+        rejects(
+            move |v| v["segments"][0]["length"] = l,
+            &format!("segments/0/length/{field}: {bad} not in [0, 1]"),
+        );
+    }
+}
+
 /// Module ids and params are checked at load.
 #[test]
 fn module_params() {

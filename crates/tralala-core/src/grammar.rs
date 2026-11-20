@@ -178,7 +178,7 @@ pub fn sample_length(model: &LengthModel, rng: &mut Stream) -> crate::Result<u32
                 "truncated_normal: no draw in [{min}, {max}] after 10000 tries"
             )))
         }
-        LengthModel::Empirical { ref pmf } => {
+        LengthModel::Empirical { ref pmf, .. } => {
             let pairs = empirical(pmf)?;
             let w: Vec<f64> = pairs.iter().map(|&(_, w)| w).collect();
             let i = rng
@@ -197,7 +197,7 @@ pub(crate) fn length_support(model: &LengthModel) -> Result<Vec<(u32, u32)>, Str
         LengthModel::Uniform { min, max } | LengthModel::TruncatedNormal { min, max, .. } => {
             Ok(vec![(*min, *max)])
         }
-        LengthModel::Empirical { pmf } => {
+        LengthModel::Empirical { pmf, .. } => {
             let mut keys = Vec::new();
             for (k, w) in pmf {
                 let n: u32 = k
@@ -295,6 +295,14 @@ mod tests {
         }
     }
 
+    fn pmf_model(pmf: BTreeMap<String, f64>) -> LengthModel {
+        LengthModel::Empirical {
+            pmf,
+            above_band_mass: None,
+            dropped_mass: None,
+        }
+    }
+
     #[test]
     fn lengths() {
         let mut rng = Stream::new(5, "len");
@@ -310,7 +318,7 @@ mod tests {
         };
         let un = LengthModel::Uniform { min: 10, max: 26 };
         let pmf = BTreeMap::from([("3".to_owned(), 1.0), ("12".to_owned(), 3.0)]);
-        let emp = LengthModel::Empirical { pmf };
+        let emp = pmf_model(pmf);
         let mut twelves = 0;
         for _ in 0..4000 {
             let x = sample_length(&tn, &mut rng).expect("tn");
@@ -328,13 +336,11 @@ mod tests {
             "string key order"
         );
         let zero = BTreeMap::from([("5".to_owned(), 0.0), ("6".to_owned(), 1.0)]);
-        let zero = LengthModel::Empirical { pmf: zero };
+        let zero = pmf_model(zero);
         assert_eq!(length_support(&zero), Ok(vec![(6, 6)]));
         let none = BTreeMap::from([("5".to_owned(), 0.0)]);
-        assert!(length_support(&LengthModel::Empirical { pmf: none }).is_err());
-        let bad = LengthModel::Empirical {
-            pmf: BTreeMap::from([("x".to_owned(), 1.0)]),
-        };
+        assert!(length_support(&pmf_model(none)).is_err());
+        let bad = pmf_model(BTreeMap::from([("x".to_owned(), 1.0)]));
         assert!(length_support(&bad).is_err());
         assert!(sample_length(&bad, &mut rng).is_err());
         let impossible = LengthModel::TruncatedNormal {

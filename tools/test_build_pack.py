@@ -291,6 +291,17 @@ class Builder(Genome):
         pack, _, _ = self.build(d)
         self.assertEqual(pack["segments"][0]["length"], {"kind": "empirical", "pmf": {"6": 0.25, "10": 0.75}})
         self.assertEqual(pack["attribution"][1:], ["gnomAD toy line, CC0-1.0"])
+        cut = {"source": "gnomAD", "note": "cut mass", "attribution": "gnomAD toy line, CC0-1.0"}
+        m = copy.deepcopy(d)
+        m["length_model"]["above_band_mass"] = {"value": 0.001623, "provenance": [cut]}
+        m["length_model"]["dropped_mass"] = {"value": 0, "provenance": [cut]}
+        pack, _, _ = self.build(m)
+        self.assertEqual(pack["segments"][0]["length"], {"kind": "empirical", "pmf": {"6": 0.25, "10": 0.75},
+                                                         "above_band_mass": 0.001623, "dropped_mass": 0})
+        self.assertEqual(pack["provenance"]["/segments/0/length"], [gn, gn, cut])  # kind, weights, masses
+        m["length_model"]["dropped_mass"]["value"] = 1.5
+        with self.assertRaisesRegex(bp.BuildError, "dropped_mass 1.5: a fraction"):
+            self.build(m)
         self.assertEqual((pack["clinvar"], pack["provenance"]["/clinvar"]), ([rec], [{"source": "ClinVar"}]))
         for bad, msg in ((("length_model", "target_segment", "polyA"), "not one of the repeat segments"),
                          (("disease", "clinvar", [dict(rec, classification="Benign")]), "P/LP classification")):
