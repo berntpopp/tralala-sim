@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus XLID_SOX3 at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus XLID_SOX3 at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg19": {
@@ -673,24 +674,61 @@
   ],
   "/segments/0/length": [
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_min",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/XLID_SOX3"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "SOX3",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
    },
    {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "benign_max",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/XLID_SOX3"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "SOX3",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment 'body' units; cut to the pack normal band 15-15; bins with < 5 alleles dropped (22974/23149 alleles kept); renormalised, 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
    },
    {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "note": "single-value normal band: the pmf {N: 1} is trivial by design (sampling unchanged); only the band masses are informative",
+    "source": "tralala curation"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "SOX3",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "fraction of all 23149 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, below the pack normal band min 15 (40 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "SOX3",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "fraction of all 23149 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, above the pack normal band max 15 (135 alleles; cut from the pmf, which stays the genotyping prior); 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
+   },
+   {
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "SOX3",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "fraction of all 23149 source alleles (all ancestries and both sexes pooled, all quality bins, repunit NGC; counts shifted by +0 to segment units), before cutting, inside the pack normal band 15-15 but in bins with < 5 alleles (0 alleles; dropped from the pmf); 6 dp",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -770,9 +808,13 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 15,
-    "min": 15
+    "above_band_mass": 0.005832,
+    "below_band_mass": 0.001728,
+    "dropped_mass": 0.0,
+    "kind": "empirical",
+    "pmf": {
+     "15": 1.0
+    }
    }
   }
  ],
