@@ -74,7 +74,10 @@ shorter than ~1.2 kb or a caller looks further. The real-background effects that
 from elsewhere mismapped into the window, which the method removes along with the window's own
 reads (an EHdn-style limit), and a coverage step at the window edges.
 
-`--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem_markdup" }`: ReSeq2's
+`--reads short-wide` keeps the native simulator but draws real-library template lengths (`native_illumina_pcrfree`:
+lognormal, mean 411, sd 177, the HG002 NovaSeq PCR-free profile). Use it, or ReSeq2, whenever a caller sizes alleles
+longer than a read from paired inserts: `native_basic`'s 400 ± 50 hides that bias (caller ws-29: EIF4A3 10/10 called
+8/8 only under wide fragments). `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem_markdup" }`: ReSeq2's
 duplicate families flagged 0x400, as in a real pipeline; sets frozen before 2026-11-16, v1-v3, used `bwa_mem`). It needs
 `--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
 `<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
