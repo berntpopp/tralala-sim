@@ -920,6 +920,10 @@
      "retrieved": "2026-11-20",
      "source": "gnomAD",
      "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/HOXA13_3?dataset=gnomad_r3"
+    },
+    {
+     "note": "caution: most of this above-band mass is a broad gnomAD bump far above the normal band (e.g. 45-90 units), likely a genotyping artefact of short-read calling at this GC-rich codon repeat, not real expansions; do not use it as a population expansion rate",
+     "source": "tralala curation"
     }
    ],
    "value": 0.039722

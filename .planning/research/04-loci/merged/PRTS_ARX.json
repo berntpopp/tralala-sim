@@ -1017,6 +1017,10 @@
      "retrieved": "2026-11-20",
      "source": "gnomAD",
      "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_2?dataset=gnomad_r3"
+    },
+    {
+     "note": "caution: most of this above-band mass is a broad gnomAD bump far above the normal band (e.g. 45-90 units), likely a genotyping artefact of short-read calling at this GC-rich codon repeat, not real expansions; do not use it as a population expansion rate",
+     "source": "tralala curation"
     }
    ],
    "value": 0.005357
@@ -1137,6 +1141,10 @@
      "retrieved": "2026-11-20",
      "source": "gnomAD",
      "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/ARX_2?dataset=gnomad_r3"
+    },
+    {
+     "note": "single-value normal band: the pmf {N: 1} is trivial by design (sampling unchanged); only the band masses are informative",
+     "source": "tralala curation"
     }
    ],
    "value": {

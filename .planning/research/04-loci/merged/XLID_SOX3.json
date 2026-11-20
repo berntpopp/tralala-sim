@@ -1010,6 +1010,10 @@
      "retrieved": "2026-11-20",
      "source": "gnomAD",
      "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/SOX3?dataset=gnomad_r3"
+    },
+    {
+     "note": "single-value normal band: the pmf {N: 1} is trivial by design (sampling unchanged); only the band masses are informative",
+     "source": "tralala curation"
     }
    ],
    "value": {
