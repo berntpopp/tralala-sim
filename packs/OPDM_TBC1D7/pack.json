@@ -318,7 +318,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -538,7 +538,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -582,7 +582,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -627,7 +627,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    }
   ],
@@ -646,7 +646,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -691,7 +691,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -720,7 +720,7 @@
     "source": "tralala curation"
    },
    {
-    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; ponytail: CCG-entry rate 0.02 is a placeholder (rare in real data); upgrade: population fit",
+    "note": "#189: real prefixes can carry CCG units between CCGCTG units (e.g. (CCGCTG)3(CCG)2CCGCTG); curated two-state chain (a CCG pair is one 6-bp unit CCGCCG, so the prefix keeps one IUPAC motif CCGCYG), prefix starts and ends on CCGCTG so REPCN = the pure CCG run after the last CCGCTG; CCG-entry rate 0.0007 per CCGCTG step: a CCG pair in ~0.25 % of haplotypes (~0.5 % of samples, the aggregate real-data rate in #189) at ~3.5 steps per prefix; ponytail: one rate for every prefix length and ancestry; upgrade: a population fit per prefix length",
     "source": "tralala curation"
    },
    {
@@ -769,8 +769,8 @@
       "CCGCTG": 0.7
      },
      "CCGCTG": {
-      "CCGCCG": 0.02,
-      "CCGCTG": 0.98
+      "CCGCCG": 0.0007,
+      "CCGCTG": 0.9993
      }
     }
    },
