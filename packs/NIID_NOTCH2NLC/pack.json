@@ -1,6 +1,7 @@
 {
  "attribution": [
-  "STRchive (https://strchive.org), CC BY 4.0, locus NIID_NOTCH2NLC at commit 84a798a3; re-structured by tralala"
+  "STRchive (https://strchive.org), CC BY 4.0, locus NIID_NOTCH2NLC at commit 84a798a3; re-structured by tralala",
+  "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala"
  ],
  "builds": {
   "hg38": {
@@ -868,106 +869,24 @@
   ],
   "/segments/0/length": [
    {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
-    "source": "tralala curation"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "NOTCH2NLC",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOTCH2NLC?dataset=gnomad_r3"
    },
    {
-    "id": "PMC6612530",
-    "note": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML"
-   },
-   {
-    "id": "PMC10997217",
-    "note": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4\u201341 in China.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML"
-   },
-   {
-    "id": "PMC8293674",
-    "note": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): \u2265 60 repeats as pathogenic expansion, \u2264 40 as normal repeat numbers, and 4",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML"
-   },
-   {
-    "id": "PMC12623824",
-    "note": "Intermediate NOTCH2NLC GGC repeat size is defined as 41\u201359 repeats according to previous studies",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML"
-   },
-   {
-    "id": "PMC11235938",
-    "note": "The role of intermediate\u2010length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML"
-   },
-   {
-    "id": "PMC11110025",
-    "note": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6\u201360, with a median of 20 repeats.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML"
-   },
-   {
-    "id": "PMC8590777",
-    "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML"
-   },
-   {
-    "source": "STRipy API (cross-check only)",
-    "url": "https://api.stripy.org/locus/NOTCH2NLC"
-   },
-   {
-    "file": ".planning/research/07-decisions/range-verified.md",
-    "note": "issue #8: verified against sources (verbatim quotes script-checked, range-verify/qcheck_all.tsv); accepted by maintainer 2026-11-13",
-    "source": "tralala curation"
-   },
-   {
-    "id": "PMC6612530",
-    "note": "only NOTCH2NLC contains the GGC repeat in the reference human genome (hg38), (GGC) 9 (GGA) 2 (GGC) 2 , which is expanded in the NIID-affected family",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6612530/fullTextXML"
-   },
-   {
-    "id": "PMC10997217",
-    "note": "Previously published data indicate that the lengths of GGC repeats within NOTCH2NLC in healthy controls range from 4 to 43 worldwide, with a narrower range of 4\u201341 in China.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10997217/fullTextXML"
-   },
-   {
-    "id": "PMC8293674",
-    "note": "In the present study, we applied cutoff values for the pathogenic and normal ranges of GGC repeat expansion as were used in previous studies ( Ishiura et al., 2019 ; Tian et al., 2019 ; Yuan et al., 2020 ; Shi et al., 2021 ): \u2265 60 repeats as pathogenic expansion, \u2264 40 as normal repeat numbers, and 4",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8293674/fullTextXML"
-   },
-   {
-    "id": "PMC12623824",
-    "note": "Intermediate NOTCH2NLC GGC repeat size is defined as 41\u201359 repeats according to previous studies",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12623824/fullTextXML"
-   },
-   {
-    "id": "PMC11235938",
-    "note": "The role of intermediate\u2010length GGC repeat expansions in NOTCH2NLC as a genetic risk factor for PD remains uncertain",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11235938/fullTextXML"
-   },
-   {
-    "id": "PMC11110025",
-    "note": "We identified 6 extreme outliers (Z scores >6) above the threshold (>64 repeats), based on the expected range of a normal distribution. After excluding these outliers, the distribution of repeat counts in the Korean population was 6\u201360, with a median of 20 repeats.",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11110025/fullTextXML"
-   },
-   {
-    "id": "PMC8590777",
-    "note": "In all four families, asymptomatic fathers had longer expansions (median: 522, 390, 528 and 650 repeats) compared with their affected offspring (median: 93, 117, 162 and 140 repeats, respectively). These expansions are much longer than the disease-causing range previously reported (in general, 41\u201330",
-    "source": "primary source (verified quote)",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8590777/fullTextXML"
-   },
-   {
-    "note": "ponytail: placeholder uniform over the normal band; replace with population pmf (issue #10)",
-    "source": "tralala design"
+    "api": "https://gnomad.broadinstitute.org/api short_tandem_repeat.allele_size_distribution",
+    "attribution": "gnomAD v3.1 short tandem repeat allele-size distributions (https://gnomad.broadinstitute.org), CC0-1.0, attribution requested; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y; pooled across ancestries and sexes, cut to the normal band, bins < 5 alleles dropped, re-structured by tralala",
+    "dataset": "gnomad_r3 STR (v3.1; Rajan-Babu et al., Nat Commun 2026, PMID:42686677, doi:10.1038/s41467-026-75404-y)",
+    "id": "NOTCH2NLC",
+    "licence": "CC0-1.0 (gnomAD terms; attribution requested)",
+    "note": "all ancestries and both sexes pooled, all quality bins, repunit GGC; counts shifted by +0 to segment 'body' units; cut to 4-40; bins with < 5 alleles dropped (32526/32638 alleles kept); renormalised, 6 dp; gnomAD region and GGC count match the pack's counted body (reference 13)",
+    "retrieved": "2026-11-20",
+    "source": "gnomAD",
+    "url": "https://gnomad.broadinstitute.org/short-tandem-repeat/NOTCH2NLC?dataset=gnomad_r3"
    }
   ],
   "/unit_orientation": [
@@ -1056,9 +975,43 @@
    "id": "body",
    "kind": "repeat",
    "length": {
-    "kind": "uniform",
-    "max": 40,
-    "min": 4
+    "kind": "empirical",
+    "pmf": {
+     "10": 0.006979,
+     "11": 0.009223,
+     "12": 0.002951,
+     "13": 0.100228,
+     "14": 0.046517,
+     "15": 0.050759,
+     "16": 0.025149,
+     "17": 0.045164,
+     "18": 0.085286,
+     "19": 0.107883,
+     "20": 0.134784,
+     "21": 0.105639,
+     "22": 0.0768,
+     "23": 0.04996,
+     "24": 0.039968,
+     "25": 0.028746,
+     "26": 0.023981,
+     "27": 0.024719,
+     "28": 0.011191,
+     "29": 0.00784,
+     "30": 0.005473,
+     "31": 0.003228,
+     "32": 0.001845,
+     "33": 0.001045,
+     "34": 0.000676,
+     "35": 0.000492,
+     "36": 0.000615,
+     "37": 0.000215,
+     "39": 0.000154,
+     "40": 0.000184,
+     "6": 0.000369,
+     "7": 0.000922,
+     "8": 0.000615,
+     "9": 0.0004
+    }
    }
   }
  ],
