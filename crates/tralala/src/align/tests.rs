@@ -160,6 +160,7 @@ fn shipped_aligners_render_expected_argv() {
                 output: out,
                 read_group: "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA".into(),
                 threads: 4,
+                reads: 1,
             };
             let reference = Path::new("/w/L0.x/region.fa");
             let plan = Plan::render(&def, &cmd, AlignTo::Region, &job, reference).unwrap();

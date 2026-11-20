@@ -3,7 +3,7 @@
 # exactly (forward, else reverse complement) in the reference FASTA, else it is unmapped.
 #   fake-align.sh --version
 #   fake-align.sh index REF.fa               # writes empty REF.fa.{amb,ann,bwt,pac,sa}
-#   fake-align.sh align REF.fa RG OUT.sam R1.fq [R2.fq] [--fail]
+#   fake-align.sh align REF.fa RG OUT.sam R1.fq [R2.fq] [--fail] [--empty]
 #   fake-align.sh sort IN.sam OUT            # copies IN to OUT and writes OUT.bai (not a BAM)
 # align writes @SQ per record, the @RG line (literal \t = tab), a @PG line, and per mapped read
 # an SA:Z and XA:Z tag naming its own hit, so tests can check that tralala lifts them.
@@ -15,11 +15,12 @@ case "${1:-}" in
   align) ;;
   *) echo "fake-align: unknown command ${1:-}" >&2; exit 2 ;;
 esac
-ref=$2 rg=$3 out=$4 r1=$5 r2=''
+ref=$2 rg=$3 out=$4 r1=$5 r2='' empty=''
 shift 5
 for a in "$@"; do
   case "$a" in
     --fail) echo "fake-align: failing on request" >&2; exit 3 ;;
+    --empty) empty=1 ;;
     *) r2=$a ;;
   esac
 done
@@ -79,3 +80,5 @@ awk -v rg="$rg" -v r2="$r2" -v cl="fake-align align $ref $out" '
       printf "%s\t%d\t*\t0\t0\t*\t%s\t%d\t0\t%s\t%s\n", q, flag, rn, pn, s, u
     }
   }' "$ref" "$r1" > "$out"
+# --empty: a SAM with headers only, as when an aligner loses its output
+if [ -n "${empty:-}" ]; then grep '^@' "$out" > "$out.h"; mv "$out.h" "$out"; fi
