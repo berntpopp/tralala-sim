@@ -168,14 +168,17 @@ impl NativeBasic {
         }
     }
 
-    /// Number of reads (single-end) or pairs (paired-end) for `q` on a sequence of `len`.
+    /// Number of reads (single-end) or pairs (paired-end) for `q` on a sequence of `len`. A
+    /// fractional count rounds up with probability equal to its fraction, so the expected count is
+    /// exact; rounding every job up gave a somatic copy split into 30 components (each with stutter
+    /// jobs) ~15x the reads of the other haplotype.
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         clippy::cast_precision_loss,
         reason = "coverage is validated finite and >= 0; lengths fit f64 exactly below 2^53"
     )]
-    pub(super) fn count(&self, q: Quantity, len: usize) -> crate::Result<u64> {
+    pub(super) fn count(&self, q: Quantity, len: usize, rng: &mut Stream) -> crate::Result<u64> {
         match q {
             Quantity::Reads(n) => Ok(n),
             Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
@@ -185,7 +188,8 @@ impl NativeBasic {
                     } else {
                         1.0
                     };
-                Ok((c * len as f64 / per).ceil() as u64)
+                let x = c * len as f64 / per;
+                Ok(x.floor() as u64 + u64::from(rng.unit_f64() < x.fract()))
             }
             Quantity::Coverage(c) => Err(self.sim_err(format!("invalid coverage {c}"))),
         }
@@ -425,7 +429,12 @@ impl ReadSimulator for NativeBasic {
             return Err(self.sim_err(format!("haplotype {} is empty", job.record)));
         }
         let len = seq.len() as u64;
-        let n = self.count(job.quantity, seq.len())?;
+        // Its own stream: the count draw never shifts the reads' draws.
+        let n = self.count(
+            job.quantity,
+            seq.len(),
+            &mut Stream::new(job.seed, "native/count"),
+        )?;
         let paired = self.fragment_mean.is_some();
         let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
