@@ -116,3 +116,29 @@ fn sweep_children_equal_plain_runs_of_their_configs() {
     assert_eq!(before, files(&out.join("sweep-0003")));
     assert_eq!(tsv, fs::read_to_string(out.join("sweep.tsv")).unwrap());
 }
+
+#[test]
+fn a_bad_sweep_point_fails_validate_and_runs_no_child() {
+    let dir = std::env::temp_dir().join(format!("tralala-sweep-bad-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    let out = dir.join("out");
+    // Point 1 names a segment the toy pack does not have.
+    let sweep = "\n[sweep]\n\"locus.0.haplotype.1.lengths\" = [{ aag = 5 }, { body = 9 }]\n";
+    let cfg = dir.join("bad.toml");
+    fs::write(&cfg, toy(&out, 42, sweep)).unwrap();
+    let v = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        .args(["validate", cfg.to_str().unwrap()])
+        .current_dir(root())
+        .output()
+        .unwrap();
+    let err = String::from_utf8_lossy(&v.stderr);
+    assert!(!v.status.success() && err.contains("sweep-0001"), "{err}");
+    assert!(err.contains("\"body\" is not a repeat segment"), "{err}");
+    let o = simulate(&cfg, false);
+    assert!(!o.status.success());
+    assert!(
+        !out.join("sweep-0000").exists(),
+        "no child may run before the check"
+    );
+}
