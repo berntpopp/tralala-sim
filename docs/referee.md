@@ -66,6 +66,33 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
   sweeps.
 - **ONT panel cells** `C/ontpanel/` (adaptive-sampling panel, `native_ont_panel`, issue #162; PRs #163-#165): C9orf72
   92-1457 units (spanning, single-spanning and censored-only), FMR1 52/58/190/210, HTT 35/37/41, DMPK 48/52.
+- **Censored long-read sizes are lower bounds** (caller ws-19, agreed contract): with `LOWER_BOUND_SIZE`, REPCN is the
+  CI low (the longest trimmed tail) and must never exceed truth; the extrapolation (`gap_scale`, kept at 1) only widens
+  CI high. Simulated censored C9 tails saturate (~200-370 units whatever the truth, stall-limited) and SCA10 tails
+  overshoot, so a point estimate "near truth" is not attainable. Cells (panel model, `native_ont_panel`, 6x coverage x
+  5 enrichment, 3 seeds unless noted; genotypes written normal/expanded units): `C/tralala-c9ont` (C9 2/300, 5/800, 8/1500), `-c9ont2` (+4/1228, the default
+  `native_ont_panel`: `end_junk` 0.15 (#165) + `foldback` 0.04 (#188)), `-c9ont3` (foldback 0.30), `-c9ont4` (`junk_gc` 0.8 + foldback 0.10 +
+  `fold_error` 0.15, #191; reproduces the overshoot seen on real carriers, aggregate), `-c9som` (C9 2/1000 and 5/1000, somatic sd 740 over 30
+  components), `-dm1fold` (DM1 5/500, 12/1500, 13/1000, foldback 0.3 + fold_error 0.15), `-sca10blk` (ONT/HiFi WGS)
+  and `-sca10blkp` (panel) with a cell-local SCA10 pack adding ATCCT (ATTCT600+ATCCT400, the reverse, pure 1500),
+  `-motiffold` and `-motiffold2` (read_len 2 kb; RFC1 AAGGG/AAGGG 1000/1000 and 600/1200, FAME1 insertion carriers,
+  foldback 0.3 + fold_error 0.15). Gate: censored REPCN <= truth everywhere, `LOWER_BOUND_SIZE` wherever censored,
+  statuses unchanged (REPCN = the caller's repeat count per allele). Real-data fits (aggregates, private): fold-backs ~4 % of reads at C9 (~10 % of censored
+  expanded reads), no homopolymer run > 5 bp at censored read ends.
+- **Capture evidence rule** (caller ws-14): a carrier must stay flagged when its BAM holds >= 2 independent over-normal
+  molecules, or 1 at loci whose pack has a population pmf. Count per molecule (identical-position templates and stutter
+  siblings are one molecule) and only tract reads reaching min(normal max + 2, smallest pathogenic min) codons; a
+  carrier with no such molecule is undetectable and `no_call` is fair (e.g. FMR1 expansions at exome2x100, where no
+  read holds >= 30 CGG). Cells: `C/tralala-exthinala` (PHOX2B/PRTS/HOXA13-III carriers at 0.3x/0.5x exome3c depth),
+  `C/tralala-exlongnorm` (ABCD3/CBL/LRP12/GIPC1 long normals at band max plus carriers; long normals may never be
+  at_risk/carrier/affected).
+- **TBC1D7 cells** (packs #184/#187/#190; caller ws-17): `C/tralala-tbc1d7` (prefix copies x CCG body),
+  `-tbc1d7p` (`pure_ccg`, no prefix), `-tbc1d7i` (interrupted prefix CCGCTG x3 CCGCCG CCGCTG), `-tbc1d7thin`
+  (normals at 8x/15x: weight-0 classes must not be called without direct evidence; target: all 24 samples
+  called 4/4 CCG units).
+- **Cluster harness notes** (not a set-of-record change): `bin2/lr2zyg.sh` writes `lr2zyg-A-B-<packsroot>` when the
+  pack root variable `PK` is set (one shared directory had mixed pack sets across rows); `bin2/fameround.sh` takes
+  `DEP=<build job id>` to reuse a running build of the same caller SHA; `excall` needs `[sweep]` configs.
 
 ## v0.4.0 — judged caller v0.3.0
 
