@@ -327,6 +327,27 @@
           "note": "the (CCGCTG)n prefix is copy-number polymorphic in real exomes (tralala caller check, aggregate counts not committed): modelled as an uncounted repeat, not a fixed literal; ponytail: uniform 1-8 placeholder, no public frequency data; upgrade: population pmf"
         }
       ]
+    },
+    {
+      "path": "motifs.segment_classes",
+      "action": "add",
+      "value": {
+        "pure_ccg": {
+          "segments": [
+            {
+              "id": "prefix",
+              "kind": "fixed",
+              "sequence": ""
+            }
+          ]
+        }
+      },
+      "provenance": [
+        {
+          "source": "tralala curation",
+          "note": "#185: expanded alleles are reported as pure (CCG)n without the CCGCTG prefix (curation.md); opt-in class pure_ccg drops the prefix, status from the body bands"
+        }
+      ]
     }
   ],
   "conflicts": [
