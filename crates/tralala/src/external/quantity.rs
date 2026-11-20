@@ -5,7 +5,7 @@ use tralala_core::adapter::{AdapterDef, Quantity};
 
 /// The quantity passed to the tool for a job over `len` bases, and the bases per read used when
 /// it had to be converted (`None` = passed as requested). A read is a pair for paired adapters.
-/// coverage = reads * bases / len; reads = ceil(coverage * len / bases), as `NativeBasic` counts.
+/// coverage = reads * bases / len; reads = ceil(coverage * len / bases).
 #[expect(
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
