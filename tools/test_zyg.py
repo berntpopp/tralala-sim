@@ -16,7 +16,10 @@ class Expected(unittest.TestCase):
     def test_gls_dominant_risk_under_biallelic_disease(self):
         self.assertEqual(zyg.expected(GLS, [21, 150], D), "at_risk")
         self.assertEqual(zyg.expected(GLS, [21, 99], D), "unaffected")    # uncertain is not risk
-        self.assertEqual(zyg.expected(GLS, [21, 700], D), "carrier")      # one pathogenic, biallelic rule
+        # one pathogenic allele misses the biallelic disease rule but counts toward the monoallelic risk rule, as in the
+        # caller's clinical.rs (user decision for GLS): at_risk outranks carrier
+        self.assertEqual(zyg.expected(GLS, [21, 700], D), "at_risk")
+        self.assertEqual(zyg.expected(GLS, [99, 700], D), "at_risk")
         self.assertEqual(zyg.expected(GLS, [150, 700], D), "at_risk")     # P + R meets the monoallelic risk rule
         self.assertEqual(zyg.expected(GLS, [700, 800], D), "affected")
         no_risk_rule = {"ranges": dict(GLS["ranges"], risk_zygosity_rule=None)}
@@ -29,8 +32,8 @@ class Expected(unittest.TestCase):
         self.assertEqual(zyg.expected(fraxe, [21, 100], D), "carrier")     # lone premutation, female
         self.assertEqual(zyg.expected(fraxe, [100], ["default"]), "at_risk")  # hemizygous male
         self.assertEqual(zyg.expected(fraxe, [100, 150], D), "at_risk")
-        self.assertEqual(zyg.expected(GLS, [99, 700], D), "carrier")  # a pathogenic allele carries despite an uncertain one
         unsure = {"ranges": dict(fraxe["ranges"], bands=[{"label": "uncertain", "min": 30, "max": 39}] + fraxe["ranges"]["bands"])}
+        self.assertEqual(zyg.expected(unsure, [35, 300], D), "carrier")  # a pathogenic allele carries despite an uncertain one
         self.assertEqual(zyg.expected(unsure, [35, 100], D), "unaffected")  # uncertain + premutation: not carrier
 
     def test_monoallelic_haploid_and_class_bands(self):
