@@ -231,5 +231,17 @@ class Audits(unittest.TestCase):
                     self.assertIn("mccheck:", r.stderr)
 
 
+
+
+class RepciGateInside(unittest.TestCase):
+    def test_inside_pairs_sorted_and_open_upper(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from repcigate import inside
+        self.assertEqual(inside("13-13/22-.", "13/120"), 2)    # open upper end holds a large truth
+        self.assertEqual(inside("13-13/22-60", "13/120"), 1)   # closed HPD now must hold it
+        self.assertEqual(inside("22-60/13-13", "120,13"), 1)   # order and separator do not matter
+        self.assertEqual(inside(".", "13/120"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
