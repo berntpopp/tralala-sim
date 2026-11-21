@@ -328,7 +328,8 @@ fn native_reads_match_origins() {
     let out = sim.simulate(&job).unwrap();
     assert_eq!(out, sim.simulate(&job).unwrap(), "same seed, same reads");
     let r2 = out.r2.as_ref().unwrap();
-    assert_eq!(out.r1.len(), 100);
+    // a 100-pair budget; fragments running off the 2 kb ends (~120/2000 of them) are dropped (#219)
+    assert!((88..100).contains(&out.r1.len()), "{}", out.r1.len());
     for ((a, b), o) in out.r1.iter().zip(r2).zip(&out.origins) {
         let (s, e, strand) = o.unwrap();
         let frag = &seq[us(s)..us(e)];

@@ -86,6 +86,39 @@ fn duplicate_rate_repeats_molecules_and_keeps_the_read_count() {
 }
 
 #[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn coverage_interior_depth_equals_the_configured_coverage() {
+    // #219: starts confined to the fit positions put ~L/(L-f) x the coverage in the interior
+    let seq: Vec<u8> = (0..6000u32)
+        .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+        .collect();
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Coverage(30.0),
+        seed: 11,
+        threads: 1,
+    };
+    let sim = nb("normal").simulate(&job).unwrap();
+    let mut depth = vec![0u32; seq.len()];
+    for (r, o) in sim.r1.iter().zip(&sim.origins) {
+        let (s, e, _) = o.unwrap();
+        let rl = r.seq.len() as u64;
+        for p in (s..s + rl).chain(e - rl..e) {
+            depth[usize::try_from(p).unwrap()] += 1;
+        }
+    }
+    let mid = &depth[1500..4500];
+    let mean = f64::from(mid.iter().sum::<u32>()) / mid.len() as f64;
+    assert!((28.5..31.5).contains(&mean), "interior depth {mean}");
+    let edge = f64::from(depth[..100].iter().sum::<u32>()) / 100.0;
+    assert!(
+        edge < 0.8 * mean,
+        "left edge thins like the right one: {edge}"
+    );
+}
+
+#[test]
 fn shape_ranges_set_junk_and_foldback_lengths() {
     let seq: Vec<u8> = b"ACGTTGCAAGT".repeat(2000);
     let job = HaploidJob {

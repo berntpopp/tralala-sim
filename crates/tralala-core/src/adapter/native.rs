@@ -323,6 +323,24 @@ impl NativeBasic {
     }
 }
 
+impl NativeBasic {
+    /// A fragment's `(start, length)` on a `len` bp template, or `None` when it is dropped.
+    /// Coverage (`cov`): the start is uniform over the whole template and a fragment running off
+    /// the end is dropped but still spends its share of the budget, so the interior depth equals
+    /// the coverage and both edges thin like a window cut from a chromosome (#219; starts confined
+    /// to the fit positions gave ~1.1x interior depth). Reads(n) keeps exactly n reads with the
+    /// start over the fit positions. A template no longer than the fragment is read whole.
+    fn place(&self, cov: bool, len: u64, rng: &mut Stream) -> Option<(u64, u64)> {
+        let flen = self.fragment_len(rng, len);
+        let start = if cov && flen < len {
+            rng.below(len)
+        } else {
+            rng.below(len - flen + 1)
+        };
+        (start + flen <= len).then_some((start, flen))
+    }
+}
+
 /// A uniform integer in the inclusive range: `a + below(b - a + 1)`, one draw.
 fn draw((a, b): (u64, u64), rng: &mut Stream) -> u64 {
     a + rng.below(b - a + 1)
@@ -407,11 +425,13 @@ impl ReadSimulator for NativeBasic {
         let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
-        let mut i = 0;
-        while i < n {
-            // Uniform start over the positions where the whole fragment fits (no 3' pileup).
-            let flen = self.fragment_len(&mut rng, len);
-            let mut start = rng.below(len - flen + 1);
+        let cov = matches!(job.quantity, Quantity::Coverage(_));
+        let (mut i, mut spent) = (0, 0);
+        while spent < n {
+            let Some((mut start, flen)) = self.place(cov, len, &mut rng) else {
+                spent += 1;
+                continue;
+            };
             let mut end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
             let plus = rng.below(2) == 0;
@@ -425,7 +445,7 @@ impl ReadSimulator for NativeBasic {
             };
             let mut copy = 0;
             loop {
-                i += 1;
+                (i, spent) = (i + 1, spent + 1);
                 let (a, b) = self.dup_copy(copy, (&a, &b), paired, &mut rng);
                 copy += 1;
                 r1.push(self.record(i, &a, whole, &mut rng));
@@ -434,7 +454,8 @@ impl ReadSimulator for NativeBasic {
                 }
                 origins.push(Some((start, end, if plus { '+' } else { '-' })));
                 // A PCR duplicate reads the same molecule again; no draw at rate 0 (outputs unchanged).
-                if i == n || self.duplicate_rate == 0.0 || rng.unit_f64() >= self.duplicate_rate {
+                if spent == n || self.duplicate_rate == 0.0 || rng.unit_f64() >= self.duplicate_rate
+                {
                     break;
                 }
             }

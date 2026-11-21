@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- native: with a coverage, fragment starts span the whole haplotype and fragments running off the end are dropped, so the interior depth equals the configured coverage (was ~1.1x, up to L/(L-f)); both ends thin symmetrically; `reads = n` still gives exactly n reads (#219). Changes native coverage outputs: re-simulate cells.
+
 ### Features
 
 - `wgs` libraries: optional `background = "<bed>"` simulates native reference reads at chosen genome intervals (haplotypes `background{k}`, at most 10 Mb and 10,000 intervals per library), e.g. off-target sinks for exome and panel runs.
