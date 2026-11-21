@@ -160,3 +160,46 @@ fn shape_ranges_set_junk_and_foldback_lengths() {
         sim("end_junk = \"0.5\"")
     );
 }
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn single_end_long_reads_keep_depth_on_short_templates() {
+    // review of #219: dropping off-end long reads halved the depth on templates < 2 reads long
+    let seq: Vec<u8> = (0..4500u32)
+        .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+        .collect();
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = { read_len = \"3000\", read_len_sd = \"500\" }\n",
+    )
+    .unwrap();
+    // 300x: 3 kb reads make 30x depth too lumpy to test (a few reads span each bin)
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Coverage(300.0),
+        seed: 13,
+        threads: 1,
+    };
+    let sim = NativeBasic::from_def(&def).unwrap().simulate(&job).unwrap();
+    let mut depth = vec![0u32; seq.len()];
+    for (r, o) in sim.r1.iter().zip(&sim.origins) {
+        let (s, e, _) = o.unwrap();
+        assert_eq!(
+            r.seq.len() as u64,
+            e - s,
+            "a single-end read is its clipped span"
+        );
+        for p in s..e {
+            depth[usize::try_from(p).unwrap()] += 1;
+        }
+    }
+    let mean = |r: std::ops::Range<usize>| {
+        f64::from(depth[r.clone()].iter().sum::<u32>()) / r.len() as f64
+    };
+    let (mid, left) = (mean(1500..3000), mean(0..500));
+    assert!((240.0..360.0).contains(&mid), "centre depth {mid}");
+    assert!(
+        (240.0..360.0).contains(&left),
+        "no edge loss for clipped reads: {left}"
+    );
+}

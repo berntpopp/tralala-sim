@@ -188,7 +188,8 @@ fn bwa_mem_places_paired_reads_on_the_reference() {
 fn bwa_mem_markdup_only_marks_duplicates() {
     let dir = setup(
         "bwamd",
-        "read_len = \"150\", fragment_mean = \"400\", fragment_sd = \"50\", error_rate = \"0.001\", qual = \"30\"",
+        // duplicates by design (#217), not chance coincident fragments of one seed (#219 moved those)
+        "read_len = \"150\", fragment_mean = \"400\", fragment_sd = \"50\", error_rate = \"0.001\", qual = \"30\", duplicate_rate = \"0.1\"",
     );
     let key = |r: &common::Rec| {
         (
@@ -222,7 +223,7 @@ fn bwa_mem_markdup_only_marks_duplicates() {
         "bwa_mem_markdup: {dups} of {} records flagged 0x400",
         marked.len()
     );
-    assert!(dups > 0, "markdup flagged the seed-7 duplicates");
+    assert!(dups > 0, "markdup flagged the duplicate_rate copies");
     let b = run(&dir, "b", "bwa_mem_markdup", 4, 30);
     assert_eq!(
         bam_bytes(&out),

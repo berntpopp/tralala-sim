@@ -6,11 +6,12 @@ came from.
 
 - **`native_basic`:** built in. Uniform fragments, paired or single-end, substitution errors, fixed
   Phred qualities. Needs no external tool, so it drives the smoke test, CI and golden files.
-  With a coverage, fragment starts are uniform over the whole haplotype and a fragment running
-  off its end is dropped (it still spends its share of the coverage), so the interior depth equals
-  the coverage and both ends thin like a window cut from a chromosome (#219; before, starts were
-  confined to where the fragment fits, giving about L/(L-f) x the coverage inside). With `reads`,
-  exactly that many reads come out, starts over the fit positions.
+  With a coverage, the depth equals the coverage like a window cut from a chromosome (#219; before,
+  starts were confined to where the fragment fits, giving about L/(L-f) x inside): a paired
+  fragment starts uniformly over the whole haplotype and one running off its end is dropped (it
+  still spends its share), so the ends thin; a single-end read is clipped to the haplotype instead
+  (read count x (L + read_len - 1) / L), so long reads keep the depth on templates shorter than two
+  reads. With `reads`, exactly that many reads come out, starts over the fit positions.
   Optional params (all default off, so older configs give the same reads): `ins_rate` / `del_rate`
   (per-base indels), `fragment_shape` (`normal`, the default, or `lognormal`: paired template lengths right-skewed with the same `fragment_mean` / `fragment_sd`, as real Illumina libraries; `adapters/native_illumina_pcrfree.toml` fits the HG002 NovaSeq PCR-free profile), `read_len_sd` (single-end read lengths normal around `read_len`), `gc_run_stall` (per-bp stop probability of a single-end read inside G/C runs >= `gc_run_bp` bp; ONT pore stalls), `gc_run_bp` (shortest such run, default 12; needs `gc_run_stall`), `end_junk` (probability of a soft-clippable random end of `end_junk_pct` of the read), `end_junk_pct` (inclusive integer percent range `min-max`, 1 <= min <= max <= 100, drawn uniformly; default `10-25`; needs `end_junk`), `foldback` (probability that a single-end read continues as the reverse complement of its own last `foldback_pct`, an ONT fold-back), `foldback_pct` (inclusive percent range of the returning end, as `end_junk_pct`; default `50-100`; needs `foldback`), `fold_error` (extra substitution rate on a fold-back's returning part: a degraded turn and return), `junk_gc` (G/C share of `end_junk` bases; GC-rich junk after GC-rich repeats), `duplicate_rate` (probability, repeated, that a molecule is read once more with its own sequencing errors: PCR duplicates at the same outer coordinates for `bwa_mem_markdup` to flag; the read count stays the same, so about this share of reads are duplicates; haploid jobs only; `adapters/native_illumina_capture.toml` uses 0.16, the median of real exomes), `duplicate_clip` (probability that a duplicate copy starts one read with `duplicate_clip_bp` random bases that aligners soft-clip: same molecule, moved mapped outer end; a stress for molecule keys on mapped ends), `duplicate_clip_bp` (inclusive base range `min-max`, min >= 1, clipped to the read length; default `5-15`; needs `duplicate_clip`) and `tags`
   (SAM tags on every read, e.g. `rq:f:0.999` for HiFi tools). The shape defaults (`gc_run_bp` 12, `end_junk_pct` 10-25,
