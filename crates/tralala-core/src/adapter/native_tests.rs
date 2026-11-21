@@ -203,3 +203,40 @@ fn single_end_long_reads_keep_depth_on_short_templates() {
         "no edge loss for clipped reads: {left}"
     );
 }
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn hifi_spread_keeps_depth_near_one_and_two_read_lengths() {
+    // review of #219: a read count from the mean length missed by -30..+45 % at L ~ 1-2 reads
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = { read_len = \"16700\", read_len_sd = \"4700\" }\n",
+    )
+    .unwrap();
+    let a = NativeBasic::from_def(&def).unwrap();
+    for len in [15_000u32, 20_000, 34_000] {
+        let seq: Vec<u8> = (0..len)
+            .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+            .collect();
+        let job = HaploidJob {
+            record: "h",
+            sequence: &seq,
+            quantity: Quantity::Coverage(400.0),
+            seed: 21,
+            threads: 1,
+        };
+        let sim = a.simulate(&job).unwrap();
+        let mut depth = vec![0u32; seq.len()];
+        for o in &sim.origins {
+            let (s, e, _) = o.unwrap();
+            for p in s..e {
+                depth[usize::try_from(p).unwrap()] += 1;
+            }
+        }
+        let (c0, c1) = (
+            (len as usize * 2).div_euclid(5),
+            (len as usize * 3).div_euclid(5),
+        );
+        let mid = f64::from(depth[c0..c1].iter().sum::<u32>()) / (c1 - c0) as f64;
+        assert!((340.0..460.0).contains(&mid), "L {len}: centre depth {mid}");
+    }
+}

@@ -290,29 +290,31 @@ fn native_indels_and_read_length_spread() {
 
 #[test]
 fn native_read_counts() {
-    let mut rng = crate::rng::Stream::new(1, "count");
     let n = native(None, 0.0);
-    // a template >= 2 reads drops off-end reads (no scaling); shorter, single-end reads are
-    // clipped and n grows by (L + read_len - 1) / L (#219): 10 x 80 / 50 x 129 / 80 = 25.8
-    assert_eq!(
-        n.count(Quantity::Coverage(10.0), 1000, &mut rng).unwrap(),
-        200
-    );
-    let c = n.count(Quantity::Coverage(10.0), 80, &mut rng).unwrap();
-    assert!(c == 25 || c == 26, "{c}");
-    let k = native(Some(300), 0.0)
-        .count(Quantity::Coverage(10.0), 1001, &mut rng)
-        .unwrap();
-    assert!(k == 100 || k == 101, "{k}");
-    assert_eq!(n.count(Quantity::Reads(7), 1000, &mut rng).unwrap(), 7);
-    assert!(n.count(Quantity::Coverage(f64::NAN), 10, &mut rng).is_err());
-    // A template shorter than a read: each read covers it, so 10x = 10 reads (not 10 * 20 / 50).
-    assert_eq!(n.count(Quantity::Coverage(10.0), 20, &mut rng).unwrap(), 10);
+    let seq = |len: usize| vec![b'A'; len];
+    let reads = |q, len: usize, seed| {
+        let s = seq(len);
+        let job = HaploidJob {
+            record: "h",
+            sequence: &s,
+            quantity: q,
+            seed,
+            threads: 1,
+        };
+        n.simulate(&job).map(|r| r.r1.len())
+    };
+    assert_eq!(reads(Quantity::Reads(7), 1000, 1).unwrap(), 7);
+    assert!(reads(Quantity::Coverage(f64::NAN), 10, 1).is_err());
+    // A template shorter than a read is read whole: 10x = 10 reads (not 10 * 20 / 50).
+    assert_eq!(reads(Quantity::Coverage(10.0), 20, 1).unwrap(), 10);
     // 0.3 expected reads per job: the mean over many jobs stays 0.3 (ceil gave 1 each).
-    let total: u64 = (0..10_000)
-        .map(|_| n.count(Quantity::Coverage(0.3), 50, &mut rng).unwrap())
+    let total: usize = (0..10_000)
+        .map(|seed| reads(Quantity::Coverage(0.3), 50, seed).unwrap())
         .sum();
     assert!((2_700..=3_300).contains(&total), "{total}");
+    // 10x on 1 kb with 50 bp reads: 200 draws of 50 bases, those running off the end dropped
+    let k = reads(Quantity::Coverage(10.0), 1000, 2).unwrap();
+    assert!((180..=200).contains(&k), "{k}");
     assert_eq!(revcomp(b"AACGT"), b"ACGTT");
 }
 
