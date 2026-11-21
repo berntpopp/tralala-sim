@@ -15,6 +15,9 @@ use crate::allele::{Assembled, MapKind, MapRecord};
 use crate::library::largest_remainder;
 use crate::rng::Stream;
 
+mod bias;
+pub use bias::{LengthBias, MAX_SD_DEFAULT, MAX_SD_LIMIT};
+
 /// A chimera junction needs homology: the `K` bases before it occur in both parents.
 const K: usize = 12;
 
@@ -64,13 +67,15 @@ impl Stutter {
     }
 }
 
-/// The artefacts of one library (`wgs` libraries carry stutter only).
+/// The artefacts of one library (`wgs` and `cas9` libraries carry stutter and length bias only).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Artefacts {
     pub stutter: Option<Stutter>,
     /// Fraction of each parent's reads on a chimera with a template of the same locus; every
     /// chimera differs from both its parents (junctions that rebuild a parent are excluded).
     pub chimera_rate: f64,
+    /// Per-read multi-unit length shifts of the clean reads (`bias::LengthBias`).
+    pub length_bias: Option<LengthBias>,
 }
 
 /// One locus's PCR products: haplotypes, the amplicon `[start, end)` on each, read counts.
@@ -86,12 +91,14 @@ pub struct Products<'a> {
 /// An artefact template, simulated as its own job.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Molecule {
-    /// Named `{parent}.stutter_minus`, `{parent}.stutter_plus` or `{parent}.chimera`; its map is
+    /// Named `{parent}.stutter_minus`, `{parent}.stutter_plus`, `{parent}.bias_minus{k}`,
+    /// `{parent}.bias_plus{k}` or `{parent}.chimera`; its map is
     /// in molecule coordinates, equal to the parent's up to the junction.
     pub asm: Assembled,
     /// The haplotype whose reads it takes (a chimera's 5' parent).
     pub parent: String,
-    /// `stutter:-1:{segment}:{index}`, `stutter:+1:{segment}:{index}` (the slipped unit) or
+    /// `stutter:-1:{segment}:{index}`, `stutter:+1:{segment}:{index}` (the slipped unit),
+    /// `bias:{k:+}:{segment}:{index}` (the first of the `|k|` shifted units) or
     /// `chimera:{partner}:{junction on parent}:{junction on partner}`.
     pub label: String,
     /// The amplicon on `asm`: `[offset, offset + len)`.
@@ -101,9 +108,10 @@ pub struct Molecule {
 }
 
 impl Artefacts {
-    /// Config problems: every rate in [0, 1].
+    /// Config problems: every rate in [0, 1], and the length bias's own checks.
     #[must_use]
     pub fn check(&self) -> Vec<String> {
+        let bias = self.length_bias.map(|b| b.check()).unwrap_or_default();
         let mut rates = vec![("chimera_rate", self.chimera_rate)];
         if let Some(s) = self.stutter {
             rates.extend([
@@ -115,6 +123,7 @@ impl Artefacts {
             .into_iter()
             .filter(|(_, v)| !(0.0..=1.0).contains(v))
             .map(|(k, v)| format!("{k} must be in [0, 1], got {v}"))
+            .chain(bias)
             .collect()
     }
 
@@ -123,6 +132,7 @@ impl Artefacts {
     /// `(1-p)(1-c)`, `p(1-x)(1-c)`, `p·x·(1-c)`, `c` (`p` the stutter fraction, `x` the
     /// expand fraction, `c` the chimera rate). Returns per parent the clean count and its
     /// artefacts with reads > 0, drawing from the streams `{path}/{parent}/{molecule kind}`.
+    /// With `length_bias`, the clean reads then split over its shift bins (`LengthBias::carve`).
     ///
     /// ponytail: one slipped unit per parent and direction, one chimera junction per parent,
     /// one-unit slips only; upgrade: a molecule per drawn unit/junction, multi-unit slips.
@@ -134,19 +144,7 @@ impl Artefacts {
     ) -> crate::Result<Vec<(u64, Vec<Molecule>)>> {
         let mut out = Vec::new();
         for (i, (hap, &span)) in prod.haps.iter().zip(prod.spans).enumerate() {
-            let units: Vec<Unit<'_>> = hap
-                .map
-                .iter()
-                .filter_map(|r| match &r.kind {
-                    MapKind::Unit { segment, index, .. }
-                        if prod.repeats.contains(segment.as_str()) =>
-                    {
-                        Some((r, segment.as_str(), *index))
-                    }
-                    MapKind::Unit { .. } | MapKind::Flank { .. } => None,
-                })
-                .filter(|(r, ..)| r.hap_start >= span.0 as u64 && r.hap_end <= span.1 as u64)
-                .collect();
+            let units = units_in(hap, span, prod.repeats);
             let (slip, up) = self.stutter.map_or((0.0, 0.0), |t| {
                 let n = i32::try_from(units.len()).unwrap_or(i32::MAX);
                 (1.0 - (1.0 - t.per_unit).powi(n), t.expand_fraction)
@@ -167,7 +165,16 @@ impl Artefacts {
             ] {
                 if reads > 0 {
                     let unit = units[pick(&mut rng(kind), units.len())];
-                    let m = slipped(hap, span, unit, sign, reads);
+                    let m = Molecule {
+                        reads,
+                        ..slipped(
+                            hap,
+                            span,
+                            std::slice::from_ref(&unit),
+                            sign,
+                            ("stutter", ""),
+                        )
+                    };
                     // A one-unit amplicon cannot lose its unit: those reads stay clean (#74).
                     if m.len == 0 {
                         clean += reads;
@@ -179,6 +186,11 @@ impl Artefacts {
             if split[3] > 0 {
                 mols.push(chimera(prod, i, split[3], &mut rng("chimera"))?);
             }
+            if let Some(b) = self.length_bias {
+                let (kept, shifted) = b.carve(hap, span, &units, clean, &rng);
+                clean = kept;
+                mols.extend(shifted);
+            }
             out.push((clean, mols));
         }
         Ok(out)
@@ -188,40 +200,52 @@ impl Artefacts {
 /// A unit's map record, segment and 1-based index.
 type Unit<'a> = (&'a MapRecord, &'a str, u32);
 
-/// `hap` with `unit` deleted (`sign` < 0) or duplicated, as the molecule `{hap}.stutter_*`.
+/// The units of `repeats` segments that lie inside `span` of `hap`, in map order.
+fn units_in<'a>(
+    hap: &'a Assembled,
+    span: (usize, usize),
+    repeats: &BTreeSet<&str>,
+) -> Vec<Unit<'a>> {
+    hap.map
+        .iter()
+        .filter_map(|r| match &r.kind {
+            MapKind::Unit { segment, index, .. } if repeats.contains(segment.as_str()) => {
+                Some((r, segment.as_str(), *index))
+            }
+            MapKind::Unit { .. } | MapKind::Flank { .. } => None,
+        })
+        .filter(|(r, ..)| r.hap_start >= span.0 as u64 && r.hap_end <= span.1 as u64)
+        .collect()
+}
+
+/// `hap` with the adjacent `units` (non-empty) deleted (`sign` < 0) or duplicated, as the molecule
+/// `{hap}.{tag}_minus{count}` / `{hap}.{tag}_plus{count}` labelled `{tag}:{sign:+}:{segment}:{index}`
+/// of the first unit, with no reads yet.
 fn slipped(
     hap: &Assembled,
     (start, end): (usize, usize),
-    unit: Unit<'_>,
-    sign: i8,
-    reads: u64,
+    units: &[Unit<'_>],
+    sign: i64,
+    (tag, count): (&str, &str),
 ) -> Molecule {
-    let (rec, segment, index) = unit;
-    let (from, to) = (rec.hap_start, rec.hap_end);
+    let (first, segment, index) = units[0];
+    let (from, to) = (first.hap_start, units[units.len() - 1].0.hap_end);
     let ulen = usize::try_from(to - from).unwrap_or(0);
-    let (asm, len, kind) = if sign < 0 {
-        (
-            splice(hap, from, hap, to),
-            end - start - ulen,
-            "stutter_minus",
-        )
+    let (asm, len, dir) = if sign < 0 {
+        (splice(hap, from, hap, to), end - start - ulen, "minus")
     } else {
-        (
-            splice(hap, to, hap, from),
-            end - start + ulen,
-            "stutter_plus",
-        )
+        (splice(hap, to, hap, from), end - start + ulen, "plus")
     };
     Molecule {
         asm: Assembled {
-            name: format!("{}.{kind}", hap.name),
+            name: format!("{}.{tag}_{dir}{count}", hap.name),
             ..asm
         },
         parent: hap.name.clone(),
-        label: format!("stutter:{sign:+}:{segment}:{index}"),
+        label: format!("{tag}:{sign:+}:{segment}:{index}"),
         offset: start,
         len,
-        reads,
+        reads: 0,
     }
 }
 
@@ -335,7 +359,7 @@ mod tests {
     use super::*;
 
     /// flank [0,20) + `n` units "CAG" of segment `rep` + flank [20,40) of reference sequence.
-    fn hap(name: &str, n: u64) -> Assembled {
+    pub(super) fn hap(name: &str, n: u64) -> Assembled {
         hap_in(name, n, b"GATTACAGATTACATTGACC", b"TTGCAATCGGATCCAGTTAC")
     }
 
@@ -400,6 +424,7 @@ mod tests {
                 expand_fraction: 0.2,
             }),
             chimera_rate: 0.0,
+            length_bias: None,
         };
         let out = art.carve(&p, 7, "artefact/0").unwrap();
         assert_eq!(out, art.carve(&p, 7, "artefact/0").unwrap());
@@ -448,6 +473,7 @@ mod tests {
         let art = Artefacts {
             stutter: None,
             chimera_rate: 0.1,
+            length_bias: None,
         };
         let out = art.carve(&p, 3, "a").unwrap();
         for (i, (clean, mols)) in out.iter().enumerate() {
@@ -473,6 +499,7 @@ mod tests {
         let none = Artefacts {
             stutter: None,
             chimera_rate: 0.0,
+            length_bias: None,
         };
         let plain = none.carve(&p, 3, "a").unwrap();
         assert!(plain.iter().all(|(c, m)| *c == 500 && m.is_empty()));
@@ -522,6 +549,7 @@ mod tests {
         let art = Artefacts {
             stutter: None,
             chimera_rate: 0.5,
+            length_bias: None,
         };
         let (mut same, mut total) = (0, 0);
         for seed in 0..400 {
@@ -549,6 +577,7 @@ mod tests {
                 expand_fraction: 0.0,
             }),
             chimera_rate: 0.0,
+            length_bias: None,
         };
         assert_eq!(art.carve(&p, 1, "a").unwrap(), vec![(100, vec![])]);
     }
@@ -561,6 +590,7 @@ mod tests {
                 expand_fraction: f64::NAN,
             }),
             chimera_rate: 1.5,
+            length_bias: None,
         };
         assert_eq!(bad.check().len(), 3, "{:?}", bad.check());
         let ok = Artefacts {
@@ -569,6 +599,7 @@ mod tests {
                 expand_fraction: 1.0,
             }),
             chimera_rate: 0.0,
+            length_bias: None,
         };
         assert_eq!(ok.check(), Vec::<String>::new());
     }

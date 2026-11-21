@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use serde::de::{DeserializeOwned, Deserializer, Error as _};
 use serde::{Deserialize, Serialize};
 
-use crate::artefact::{Artefacts, Stutter};
+use crate::artefact::{Artefacts, LengthBias, Stutter};
 use crate::pack::PcrParams;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -243,6 +243,10 @@ pub enum Library {
             deserialize_with = "stutter_form"
         )]
         stutter: Option<Stutter>,
+        /// Per-read multi-unit repeat-length shifts (`artefact::LengthBias`); library stage
+        /// only, never in the truth.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        length_bias: Option<LengthBias>,
         /// Also simulate background reads from the packs' `paralogs[]` of the sample build.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         paralogs: bool,
@@ -276,6 +280,10 @@ pub enum Library {
             deserialize_with = "stutter_form"
         )]
         stutter: Option<Stutter>,
+        /// Per-read multi-unit repeat-length shifts (`artefact::LengthBias`); library stage
+        /// only, never in the truth.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        length_bias: Option<LengthBias>,
         /// Fraction of each parent's reads on a chimera with a template of the same locus.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         chimera_rate: Option<f64>,
@@ -311,6 +319,10 @@ pub enum Library {
             deserialize_with = "stutter_form"
         )]
         stutter: Option<Stutter>,
+        /// Per-read multi-unit repeat-length shifts (`artefact::LengthBias`); library stage
+        /// only, never in the truth.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        length_bias: Option<LengthBias>,
     },
 }
 
@@ -431,28 +443,37 @@ impl Library {
         }
     }
 
-    /// Molecule artefacts, when an amplicon library sets `stutter` or `chimera_rate`, or a WGS
-    /// or cas9 library sets `stutter`.
+    /// Molecule artefacts, when a library sets `stutter` or `length_bias`, or an amplicon
+    /// library sets `chimera_rate`.
     #[must_use]
     pub fn artefacts(&self) -> Option<Artefacts> {
         match self {
             Self::Wgs {
-                stutter: Some(s), ..
+                stutter,
+                length_bias,
+                ..
             }
             | Self::Cas9 {
-                stutter: Some(s), ..
-            } => Some(Artefacts {
-                stutter: Some(*s),
+                stutter,
+                length_bias,
+                ..
+            } if stutter.is_some() || length_bias.is_some() => Some(Artefacts {
+                stutter: *stutter,
                 chimera_rate: 0.0,
+                length_bias: *length_bias,
             }),
             Self::Amplicon {
                 stutter,
                 chimera_rate,
+                length_bias,
                 ..
-            } if stutter.is_some() || chimera_rate.is_some() => Some(Artefacts {
-                stutter: *stutter,
-                chimera_rate: chimera_rate.unwrap_or(0.0),
-            }),
+            } if stutter.is_some() || chimera_rate.is_some() || length_bias.is_some() => {
+                Some(Artefacts {
+                    stutter: *stutter,
+                    chimera_rate: chimera_rate.unwrap_or(0.0),
+                    length_bias: *length_bias,
+                })
+            }
             _ => None,
         }
     }
