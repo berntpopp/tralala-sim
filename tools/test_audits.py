@@ -249,5 +249,52 @@ class RepciGateInside(unittest.TestCase):
         self.assertNotIn("ModuleNotFoundError", r.stderr)
 
 
+def _cell(root, tag, sweeps):
+    """A synthetic cell: sweeps = [(truth_repcn, calls_rows, vcf_rows)]; calls_rows are dicts of calls.tsv columns."""
+    for i, (truth, rows, vcf) in enumerate(sweeps):
+        sw = Path(root) / "runs" / "native" / "cfg" / f"sweep-{i:04d}"
+        bench = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+        bench.mkdir(parents=True)
+        (sw / "truth.vcf").write_text("".join(
+            f"chr1\t1\t{loc}\tA\t.\t.\tPASS\tTRID={loc}\tREPCN\t{rc}\n" for loc, rc in truth.items()))
+        cols = sorted({k for r in rows for k in r})
+        (bench / "calls.tsv").write_text("\t".join(cols) + "\n" + "".join("\t".join(r.get(c, ".") for c in cols) + "\n" for r in rows))
+        (bench / "calls.vcf").write_text("".join(f"chr1\t1\t{loc}\tA\t.\t.\t{flt}\tTRID={loc}\n" for loc, flt in vcf.items()))
+
+
+class RefscoreAndCapstep(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_refscore_counts_off_reference_calls_and_stray_irr(self):
+        from refscore import score
+        row = lambda al, gt, a="0": {"locus": "RW_neg_x", "chrom": "chr1", "pos": "100", "end": "120", "motifs": "AC",
+                                    "al_bp": al, "gt": gt, "anchored_irr": a, "paired_irr": "0"}
+        _cell(self.tmp, "T", [({}, [row("20,20", "0/0")], {"RW_neg_x": "PASS"}),
+                              ({}, [row("0,20", "1/0", "3")], {"RW_neg_x": "PASS"}),
+                              ({}, [row("20,140", "0/1")], {"RW_neg_x": "LowGQ"})])
+        c, big = score(self.tmp, "T")
+        self.assertEqual((c["rows"], c["off>=1u"], c["off>=1u PASS"], c["long+100bp"], c["long+100bp PASS"]), (3, 2, 1, 1, 0))
+        self.assertEqual((c["stray IRR"], c["loci with stray IRR"]), (3, 1))
+        self.assertEqual(dict(big), {2: 1})
+
+    def test_capstep_flags_a_step_larger_than_the_noise(self):
+        from capstep import main
+        def ladder(jump):
+            sw = []
+            for n in (100, 120, 140):
+                for e in (-4, -2, 0, 2, 4):
+                    call = n + e + (jump if n == 140 else 0)
+                    sw.append(({"L": f"20/{n}"}, [{"locus": "L", "repcn": f"20/{call}", "repci": ".", "str_zyg": ".", "str_flags": "."}], {}))
+            return sw
+        _cell(self.tmp + "/smooth", "T", ladder(0)); _cell(self.tmp + "/step", "T", ladder(40))
+        self.assertTrue(main(self.tmp + "/smooth", ["T"])[("L", "T")])
+        self.assertFalse(main(self.tmp + "/step", ["T"])[("L", "T")])
+
+
 if __name__ == "__main__":
     unittest.main()
