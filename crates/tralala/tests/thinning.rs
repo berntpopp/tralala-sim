@@ -18,7 +18,7 @@ fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-/// Toy run (`native_basic` only, 200x) with `lib` appended to its library table, `threads`, and
+/// Toy run (`native_basic` only, 400x) with `lib` appended to its library table, `threads`, and
 /// `adapters` (default the shipped ones).
 fn run(tag: &str, lib: &str, threads: u32, adapters: Option<&Path>) -> (Output, PathBuf) {
     run_with(tag, "", lib, threads, adapters)
@@ -43,7 +43,7 @@ fn run_with(
             &format!("out_dir = {:?}", out.display().to_string()),
         )
         .replace("threads = 1", &format!("threads = {threads}"))
-        .replace("coverage = 10.0", "coverage = 200.0") // enough flank-only reads to count
+        .replace("coverage = 10.0", "coverage = 400.0") // enough flank-only reads to count (edges thin, #219)
         .replace(
             "adapters = [\"native_basic\", \"fake\"]",
             "adapters = [\"native_basic\"]",
@@ -267,7 +267,13 @@ fn wgs_stutter_splits_coverage_and_keeps_truth() {
         let total = n(".") + n("-1") + n("+1");
         #[expect(clippy::cast_precision_loss, reason = "small counts")]
         let frac = (n("-1") + n("+1")) as f64 / total as f64;
-        assert!((frac - want).abs() < 0.05, "{h}: {frac} of {total}");
+        // 3 binomial sd: a fixed ±0.05 was ~1.5 sd at this read count and broke on any redraw
+        #[expect(clippy::cast_precision_loss, reason = "small counts")]
+        let tol = 3.0 * (want * (1.0 - want) / total as f64).sqrt();
+        assert!(
+            (frac - want).abs() < tol,
+            "{h}: {frac} of {total} (tol {tol})"
+        );
         assert!(n("-1") > 3 * n("+1"), "{h}: contraction-biased");
     }
 }

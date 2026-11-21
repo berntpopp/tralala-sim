@@ -86,6 +86,39 @@ fn duplicate_rate_repeats_molecules_and_keeps_the_read_count() {
 }
 
 #[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn coverage_interior_depth_equals_the_configured_coverage() {
+    // #219: starts confined to the fit positions put ~L/(L-f) x the coverage in the interior
+    let seq: Vec<u8> = (0..6000u32)
+        .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+        .collect();
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Coverage(30.0),
+        seed: 11,
+        threads: 1,
+    };
+    let sim = nb("normal").simulate(&job).unwrap();
+    let mut depth = vec![0u32; seq.len()];
+    for (r, o) in sim.r1.iter().zip(&sim.origins) {
+        let (s, e, _) = o.unwrap();
+        let rl = r.seq.len() as u64;
+        for p in (s..s + rl).chain(e - rl..e) {
+            depth[usize::try_from(p).unwrap()] += 1;
+        }
+    }
+    let mid = &depth[1500..4500];
+    let mean = f64::from(mid.iter().sum::<u32>()) / mid.len() as f64;
+    assert!((28.5..31.5).contains(&mean), "interior depth {mean}");
+    let edge = f64::from(depth[..100].iter().sum::<u32>()) / 100.0;
+    assert!(
+        edge < 0.8 * mean,
+        "left edge thins like the right one: {edge}"
+    );
+}
+
+#[test]
 fn shape_ranges_set_junk_and_foldback_lengths() {
     let seq: Vec<u8> = b"ACGTTGCAAGT".repeat(2000);
     let job = HaploidJob {
@@ -126,4 +159,84 @@ fn shape_ranges_set_junk_and_foldback_lengths() {
         sim("end_junk = \"0.5\", end_junk_pct = \"10-25\""),
         sim("end_junk = \"0.5\"")
     );
+}
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn single_end_long_reads_keep_depth_on_short_templates() {
+    // review of #219: dropping off-end long reads halved the depth on templates < 2 reads long
+    let seq: Vec<u8> = (0..4500u32)
+        .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+        .collect();
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = { read_len = \"3000\", read_len_sd = \"500\" }\n",
+    )
+    .unwrap();
+    // 300x: 3 kb reads make 30x depth too lumpy to test (a few reads span each bin)
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Coverage(300.0),
+        seed: 13,
+        threads: 1,
+    };
+    let sim = NativeBasic::from_def(&def).unwrap().simulate(&job).unwrap();
+    let mut depth = vec![0u32; seq.len()];
+    for (r, o) in sim.r1.iter().zip(&sim.origins) {
+        let (s, e, _) = o.unwrap();
+        assert_eq!(
+            r.seq.len() as u64,
+            e - s,
+            "a single-end read is its clipped span"
+        );
+        for p in s..e {
+            depth[usize::try_from(p).unwrap()] += 1;
+        }
+    }
+    let mean = |r: std::ops::Range<usize>| {
+        f64::from(depth[r.clone()].iter().sum::<u32>()) / r.len() as f64
+    };
+    let (mid, left) = (mean(1500..3000), mean(0..500));
+    assert!((240.0..360.0).contains(&mid), "centre depth {mid}");
+    assert!(
+        (240.0..360.0).contains(&left),
+        "no edge loss for clipped reads: {left}"
+    );
+}
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "a few thousand positions")]
+fn hifi_spread_keeps_depth_near_one_and_two_read_lengths() {
+    // review of #219: a read count from the mean length missed by -30..+45 % at L ~ 1-2 reads
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = { read_len = \"16700\", read_len_sd = \"4700\" }\n",
+    )
+    .unwrap();
+    let a = NativeBasic::from_def(&def).unwrap();
+    for len in [15_000u32, 20_000, 34_000] {
+        let seq: Vec<u8> = (0..len)
+            .map(|i| b"ACGT"[(i.wrapping_mul(2_654_435_761) >> 13) as usize % 4])
+            .collect();
+        let job = HaploidJob {
+            record: "h",
+            sequence: &seq,
+            quantity: Quantity::Coverage(400.0),
+            seed: 21,
+            threads: 1,
+        };
+        let sim = a.simulate(&job).unwrap();
+        let mut depth = vec![0u32; seq.len()];
+        for o in &sim.origins {
+            let (s, e, _) = o.unwrap();
+            for p in s..e {
+                depth[usize::try_from(p).unwrap()] += 1;
+            }
+        }
+        let (c0, c1) = (
+            (len as usize * 2).div_euclid(5),
+            (len as usize * 3).div_euclid(5),
+        );
+        let mid = f64::from(depth[c0..c1].iter().sum::<u32>()) / (c1 - c0) as f64;
+        assert!((340.0..460.0).contains(&mid), "L {len}: centre depth {mid}");
+    }
 }
