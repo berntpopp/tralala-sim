@@ -321,8 +321,10 @@ impl NativeBasic {
     /// chromosome; starts confined to the fit positions gave ~L/(L-f) x. A single-end read on a
     /// template shorter than two reads (no interior) is clipped to it instead, depth c everywhere.
     /// ponytail: a paired template shorter than two fragments has no full-depth interior
-    /// (c(L-f)/f at the centre); upgrade: clip paired fragments with mate-aware ends. Reads(n) keeps exactly n reads over the fit positions; a
-    /// template no longer than the fragment is read whole.
+    /// (c(L-f)/f at the centre: ~14x of 30x at 600 bp), e.g. `background` intervals under 1 kb
+    /// and short artefact molecules; upgrade: clip paired fragments with mate-aware ends.
+    /// Reads(n) keeps exactly n reads over the fit positions; a template no longer than the
+    /// fragment is read whole.
     #[expect(
         clippy::cast_precision_loss,
         reason = "lengths fit f64 exactly below 2^53"
