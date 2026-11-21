@@ -9,7 +9,8 @@ import glob
 import sys
 from pathlib import Path
 
-from somscore import truth
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+from somscore import truth  # noqa: E402
 
 HARD = ("gt", "repcn", "str_band", "str_zyg")
 

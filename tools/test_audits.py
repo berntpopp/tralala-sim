@@ -242,6 +242,12 @@ class RepciGateInside(unittest.TestCase):
         self.assertEqual(inside("22-60/13-13", "120,13"), 1)   # order and separator do not matter
         self.assertEqual(inside(".", "13/120"), 0)
 
+    def test_runs_isolated(self):
+        r = subprocess.run([sys.executable, "-I", str(Path(__file__).parent / "repcigate.py")],
+                           capture_output=True, text=True)
+        self.assertIn("repcigate:", r.stdout + r.stderr)  # usage text, not an import error
+        self.assertNotIn("ModuleNotFoundError", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
