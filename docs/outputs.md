@@ -325,7 +325,7 @@ gc       = "pcr"                       # optional
 - **Background.** `background = "<bed>"` (any `wgs` library, with or without `probes`) adds
   native genome reads at chosen off-target regions, e.g. GC-rich look-alike sinks where real
   off-target reads land. The BED is read like the probe BED (merged; malformed lines,
-  `start >= end`, contigs missing from the `.fai` and more than 1 Mb in total are errors). Each
+  `start >= end`, contigs missing from the `.fai` and more than 10 Mb in total are errors). Each
   merged interval, sorted by contig and start, becomes a reference haplotype `background{k}`
   (1-based) simulated as one job at the library coverage, like a paralog: thinned by
   `capture`/`gc`/`probes`, never stuttered, always off-target for adaptive sampling. Reads have
@@ -333,12 +333,12 @@ gc       = "pcr"                       # optional
   `inputs["background/{library}/background{k}"].start0` in `provenance.json` plus `hap_start`, on
   its `chrom`. `inputs["background/{library}"]` is the BED's SHA-256. With `align`, the build's
   reference must use `align = "genome"`. An interval overlapping a locus window (the repeat ±
-  its flanks) is an error, as are more than 1,000 merged intervals. Background ignores the sample
+  its flanks) is an error, as are more than 10,000 merged intervals. Background ignores the sample
   sex: an interval on a contig the sample lacks (chrY in an XX sample) still gets reads. Without
   `background`, runs are unchanged.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
-  `background` intervals only, at most 1 Mb per library; each background interval is one job
+  `background` intervals only, at most 10 Mb per library; each background interval is one job
   whose fragments stop at its ends, so very short islands lose edge coverage. Upgrade: per-probe
   efficiency from a fitted twin, padding each interval by the fragment length, and a whole-genome
   background (spike-in, `--background`).
