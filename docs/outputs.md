@@ -214,6 +214,9 @@ paralogs = true                                 # background reads from the pack
   `haplotypes.fa`, `truth.*` and the catalogues stay byte-identical to a run without stutter.
   Limits (`ponytail`) as for amplicon stutter: one slipped unit per haplotype and direction,
   ±1-unit slips only, one rate for every motif (no per-period or per-locus stutter).
+- **Length bias** (`length_bias`, optional, absent = output unchanged): per-read multi-unit
+  repeat-length shifts, see [Molecule artefacts](#molecule-artefacts-amplicon-libraries). Same
+  option and behaviour in `wgs`, `cas9` and `amplicon` libraries.
 - **Presets.** A preset is its values: the fingerprint and reads equal those of the explicit
   form. An unknown name is an error.
 
@@ -379,6 +382,7 @@ reads        = 2000
 adapters     = ["pbsim3_clr"]
 stutter      = { per_unit = 0.005, expand_fraction = 0.1 }  # expand_fraction defaults to 0.1
 chimera_rate = 0.01
+length_bias  = { mean_per_unit = -0.002, sd_per_unit = 0.004 }  # optional, max_sd defaults to 4
 size_select  = { min_bp = 1000, below = 0.05 }               # optional, absent = none
 ```
 
@@ -418,6 +422,24 @@ with reads is one extra simulator job right after its parent's.
   or `stutter_plus`) and deleted or duplicated through the coordinate map. Molecules
   `{hap}.stutter_minus` / `{hap}.stutter_plus`. A −1 slip that would leave an empty molecule (a
   one-unit haplotype with no flanks) is not made; its reads stay on the clean template.
+- **Length bias** (`length_bias = { mean_per_unit, sd_per_unit, max_sd }`, also in `wgs` and
+  `cas9` libraries). A stress option for long-read callers: per-read whole-unit length shifts of
+  more than one unit. For a parent with `n` units of `repeat`/`array` segments inside its span,
+  a read's shift `k` follows Normal(`mean_per_unit·n`, `sd_per_unit·n`), discretised to the
+  integers in `[μ − max_sd·σ, μ + max_sd·σ]` with the normal density as weight (`σ = 0`: all at
+  the nearest integer). The parent's clean reads (after stutter and chimeras) split over these
+  bins by largest remainder, so counts sum exactly and nothing is drawn at random; `k = 0` stays
+  clean. Each other bin is one molecule `{hap}.bias_minus{|k|}` / `{hap}.bias_plus{k}` with `|k|`
+  adjacent units deleted or duplicated from a start unit drawn uniformly (stream
+  `artefact/{lib}/{hap}/bias{k}`), manifest `molecule` = `bias:{k:+}:{segment}:{start unit index}`.
+  Clamped: a deletion keeps at least one unit (`|k| ≤ n − 1`) and no shift is longer than the
+  longest run of adjacent units (spacers never move); a clamped bin's reads join the bin at the
+  limit, and a shift clamped to 0 stays clean. Ranges (hard errors otherwise): `mean_per_unit` in
+  [−1, 1], `sd_per_unit` in [0, 1], `max_sd` in (0, 38] (default 4, chosen, not fitted: it keeps
+  all but ~6e-5 of the mass; beyond ~38.6 σ the density underflows to 0). The example
+  `{ mean_per_unit = -0.002, sd_per_unit = 0.004 }` is an ONT-like stress (a 1000-unit tract is
+  read ~2 units short, ±4 units); the values are chosen, not fitted (`ponytail`; upgrade: fit them
+  to pooled real long-read spanning-read length spreads at reference-equal loci).
 - **Chimera.** A fraction `chimera_rate` of each parent's reads come from a template switch: the
   parent's amplicon up to a junction, then a partner's from the matching position. The partner is
   another template of the locus drawn by read count (the parent itself when it is the only one).
@@ -428,8 +450,8 @@ with reads is one extra simulator job right after its parent's.
   hard error. Molecule `{hap}.chimera`, stream `artefact/{lib}/{hap}/chimera`.
 - **Manifest.** Reads are named `tll:{run8}:{molecule}:{n}`; `hap` is the parent haplotype and the
   new last column `molecule` says what the template was (`.` for a clean template):
-  `stutter:-1:{segment}:{unit index}`, `stutter:+1:{segment}:{unit index}` or
-  `chimera:{partner}:{junction on parent}:{junction on partner}` (0-based haplotype positions).
+  `stutter:-1:{segment}:{unit index}`, `stutter:+1:{segment}:{unit index}`,
+  `bias:{k:+}:{segment}:{start unit index}` or `chimera:{partner}:{junction on parent}:{junction on partner}` (0-based haplotype positions).
   For artefact reads `hap_start`/`hap_end` and the unit columns are on the molecule, which equals
   the parent haplotype up to the junction (the slipped unit or the switch point).
 - Limits (`ponytail`): one slipped unit per parent and direction, one chimera junction per
@@ -497,6 +519,9 @@ PCR artefacts, and the truth files and catalogues do not change.
   carved into clean, −1 and +1 molecules (streams `artefact/{lib}/{hap}/...`); a variant is cut at
   the same `cuts` / `guides` sites mapped onto its own sequence (stream `cas9/{lib}/{hap}.stutter_*`).
   Its manifest rows carry `hap` = the parent and `molecule` = `stutter:±1:{segment}:{unit index}`.
+- **Length bias** (optional, absent = output unchanged): as in
+  [amplicon libraries](#molecule-artefacts-amplicon-libraries); each `bias` molecule is cut like a
+  stutter molecule (stream `cas9/{lib}/{hap}.bias_*`).
 
 - Limits (`ponytail`): `guides` gives one guide pair for all loci of a run (use `cuts` for panels);
   off-target windows are drawn uniformly by length without modelling Cas9 sequence-similarity
