@@ -165,34 +165,24 @@ impl NativeBasic {
         }
     }
 
-    /// Number of reads (single-end) or pairs (paired-end) for `q` on a sequence of `len`. A
-    /// fractional count rounds up with probability equal to its fraction, so the expected count is
-    /// exact; rounding every job up gave a somatic copy split into 30 components (each with stutter
-    /// jobs) ~15x the reads of the other haplotype.
+    /// The job's budget: exactly `n` reads (pairs), or `coverage * len` bases of read coverage
+    /// that [`Self::place`] charges per draw, so the depth is the coverage for any read-length
+    /// spread (#219; a read count from the mean read length missed it by -30 to +45 % for long
+    /// reads near one and two read lengths).
     #[expect(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
         clippy::cast_precision_loss,
-        reason = "coverage is validated finite and >= 0; lengths fit f64 exactly below 2^53"
+        reason = "lengths fit f64 exactly below 2^53"
     )]
-    pub(super) fn count(&self, q: Quantity, len: usize, rng: &mut Stream) -> crate::Result<u64> {
+    fn budget(&self, q: Quantity, len: usize) -> crate::Result<Budget> {
         match q {
-            Quantity::Reads(n) => Ok(n),
-            Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => {
-                // A read is clipped to its template, so a template shorter than a read gets the
-                // template length per read; else 30x HiFi on a 5 kb template gave ~4x depth.
-                // ponytail: uses the mean read length; with read_len_sd the clipped mean
-                // E[min(X, len)] is lower (up to 0.4 sd near len = mean: ONT -23 %, HiFi -11 %);
-                // upgrade: the normal partial expectation.
-                let per = f64::from(self.read_len).min(len as f64)
-                    * if self.fragment_mean.is_some() {
-                        2.0
-                    } else {
-                        1.0
-                    };
-                let x = c * len as f64 / per;
-                Ok(x.floor() as u64 + u64::from(rng.unit_f64() < x.fract()))
-            }
+            Quantity::Reads(n) => Ok(Budget {
+                reads: Some(n),
+                bases: 0.0,
+            }),
+            Quantity::Coverage(c) if c.is_finite() && c >= 0.0 => Ok(Budget {
+                reads: None,
+                bases: c * len as f64,
+            }),
             Quantity::Coverage(c) => Err(self.sim_err(format!("invalid coverage {c}"))),
         }
     }
@@ -323,6 +313,102 @@ impl NativeBasic {
     }
 }
 
+impl NativeBasic {
+    /// A fragment's `(start, length)` on a `len` bp template, or `None` when it is dropped (#219).
+    /// Coverage (`cov`): a fragment starts uniformly over the whole template and one running off
+    /// the end is dropped but still spends its share of the budget, so the interior (one fragment
+    /// from each end) gets the coverage exactly and the ends thin, like a window cut from a
+    /// chromosome; starts confined to the fit positions gave ~L/(L-f) x. A single-end read on a
+    /// template shorter than two reads (no interior) is clipped to it instead, depth c everywhere.
+    /// ponytail: a paired template shorter than two fragments has no full-depth interior
+    /// (c(L-f)/f at the centre: ~14x of 30x at 600 bp), e.g. `background` intervals under 1 kb
+    /// and short artefact molecules; upgrade: clip paired fragments with mate-aware ends.
+    /// Reads(n) keeps exactly n reads over the fit positions; a template no longer than the
+    /// fragment is read whole.
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "lengths fit f64 exactly below 2^53"
+    )]
+    fn place(&self, cov: bool, len: u64, rng: &mut Stream) -> Placed {
+        let flen = self.fragment_len(rng, len);
+        // read bases a molecule of `f` bp puts on the template (both mates when paired)
+        let bases = |f: u64| {
+            if self.fragment_mean.is_some() {
+                2 * f.min(u64::from(self.read_len))
+            } else {
+                f
+            }
+        };
+        if !cov || flen >= len {
+            let span = (rng.below(len - flen + 1), flen);
+            return Placed {
+                span: Some(span),
+                charge: bases(flen) as f64,
+                clipped: false,
+            };
+        }
+        if self.fragment_mean.is_some() || len >= 2 * flen {
+            // drop: charged whether kept or not, so the interior gets the coverage exactly;
+            // paired fragments are never clipped (their mates would pile up at the end)
+            let start = rng.below(len);
+            let span = (start + flen <= len).then_some((start, flen));
+            return Placed {
+                span,
+                charge: bases(flen) as f64,
+                clipped: false,
+            };
+        }
+        // single-end on a template shorter than two reads (no interior): clip to it (start over
+        // [1 - f, L)); a position is covered with probability f / (L + f - 1)
+        let pos = rng.below(len + flen - 1);
+        let (lo, hi) = (pos.saturating_sub(flen - 1), (pos + 1).min(len));
+        let (fl, tl) = (flen as f64, len as f64);
+        Placed {
+            span: Some((lo, hi - lo)),
+            charge: fl * tl / (tl + fl - 1.0),
+            clipped: hi - lo < flen,
+        }
+    }
+}
+
+/// A job's read budget: `reads` exactly, else `bases` of read coverage.
+struct Budget {
+    reads: Option<u64>,
+    bases: f64,
+}
+
+/// One draw of [`NativeBasic::place`]: the kept `(start, len)` (`None` when dropped), the
+/// coverage bases it spends and whether a clip cut it short of its molecule.
+struct Placed {
+    span: Option<(u64, u64)>,
+    charge: f64,
+    clipped: bool,
+}
+
+impl Budget {
+    /// Spend one read (or `charge` bases); false when the budget is used up. The last partial
+    /// draw is kept with probability equal to its remaining fraction (stream `native/count`), so
+    /// the expected depth is exact even below one read per job.
+    fn spend(&mut self, done: u64, charge: f64, rng: &mut Stream) -> bool {
+        if let Some(n) = self.reads {
+            return done < n;
+        }
+        if self.bases <= 0.0 || (charge > self.bases && rng.unit_f64() * charge >= self.bases) {
+            self.bases = 0.0;
+            return false;
+        }
+        self.bases -= charge;
+        true
+    }
+}
+
+/// The read pair of a fragment: `rl` bases from each end, the second reverse-complemented; R1
+/// is the 5' end of the sequenced strand.
+fn mates(frag: &[u8], rl: usize, plus: bool) -> (Vec<u8>, Vec<u8>) {
+    let (head, tail) = (frag[..rl].to_vec(), revcomp(&frag[frag.len() - rl..]));
+    if plus { (head, tail) } else { (tail, head) }
+}
+
 /// A uniform integer in the inclusive range: `a + below(b - a + 1)`, one draw.
 fn draw((a, b): (u64, u64), rng: &mut Stream) -> u64 {
     a + rng.below(b - a + 1)
@@ -397,32 +483,33 @@ impl ReadSimulator for NativeBasic {
             return Err(self.sim_err(format!("haplotype {} is empty", job.record)));
         }
         let len = seq.len() as u64;
-        // Its own stream: the count draw never shifts the reads' draws.
-        let n = self.count(
-            job.quantity,
-            seq.len(),
-            &mut Stream::new(job.seed, "native/count"),
-        )?;
+        let mut budget = self.budget(job.quantity, seq.len())?;
+        // Its own stream: the budget's last-draw coin never shifts the reads' draws.
+        let mut crng = Stream::new(job.seed, "native/count");
         let paired = self.fragment_mean.is_some();
         let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
+        let cov = matches!(job.quantity, Quantity::Coverage(_));
         let mut i = 0;
-        while i < n {
-            // Uniform start over the positions where the whole fragment fits (no 3' pileup).
-            let flen = self.fragment_len(&mut rng, len);
-            let mut start = rng.below(len - flen + 1);
+        loop {
+            if budget.reads.is_some_and(|n| i >= n) {
+                break;
+            }
+            let draw = self.place(cov, len, &mut rng);
+            if !budget.spend(i, draw.charge, &mut crng) {
+                break;
+            }
+            let Some((mut start, flen)) = draw.span else {
+                continue;
+            };
             let mut end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
             let plus = rng.below(2) == 0;
             let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
-            let whole = end - start == flen;
-            let (head, tail) = (&frag[..rl], revcomp(&frag[frag.len() - rl..]));
-            let (a, b) = if plus {
-                (head.to_vec(), tail)
-            } else {
-                (tail, head.to_vec())
-            };
+            // a clipped read stops at the window cut, not its molecule end (no fold-back there)
+            let whole = end - start == flen && !draw.clipped;
+            let (a, b) = mates(frag, rl, plus);
             let mut copy = 0;
             loop {
                 i += 1;
@@ -433,8 +520,13 @@ impl ReadSimulator for NativeBasic {
                     r2.push(self.record(i, &b, whole, &mut rng));
                 }
                 origins.push(Some((start, end, if plus { '+' } else { '-' })));
-                // A PCR duplicate reads the same molecule again; no draw at rate 0 (outputs unchanged).
-                if i == n || self.duplicate_rate == 0.0 || rng.unit_f64() >= self.duplicate_rate {
+                // A PCR duplicate reads the same molecule again and spends its budget too; no
+                // draw at rate 0 (outputs unchanged).
+                if budget.reads.is_some_and(|n| i >= n)
+                    || self.duplicate_rate == 0.0
+                    || rng.unit_f64() >= self.duplicate_rate
+                    || !budget.spend(i, draw.charge, &mut crng)
+                {
                     break;
                 }
             }
