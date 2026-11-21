@@ -1,0 +1,170 @@
+{
+ "attribution": [
+  "Hujoel et al., Insights into DNA repeat expansions among 900,000 biobank participants, Nature 650:920-929 (2026), PMID:41501457, doi:10.1038/s41586-025-09886-z; locus coordinates, motif, carrier frequencies and reference-allele conventions from the article and its Supplementary Information / Data (EnsembleTR 1000 Genomes + H3Africa panel coordinates); length model assembled by tralala from these summary statistics",
+  "UCSC hg38 reference sequence (https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/)"
+ ],
+ "builds": {
+  "hg38": {
+   "chrom": "chr2",
+   "end": 232389780,
+   "reference_allele": {
+    "copies": 16,
+    "normal": true,
+    "structure": "(TTTC)16"
+   },
+   "start0": 232389716
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "pure TTTC units in reference orientation (hg38 + strand). Supplementary Information 5.6.2: allele length is the number of full repeat units plus 1, GRCh38 reference allele (TTTC)16 TTTTTTTT has repeat length 17; this pack counts full TTTC units (16), so paper length = pack units + 1",
+ "flank_bp": 1000,
+ "id": "CHR2_232M_AAAG",
+ "identity": {
+  "gene": "intergenic",
+  "region_type": "intergenic",
+  "strand": "-"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg38": [
+   {
+    "file": "41586_2025_9886_MOESM3_ESM.xlsx",
+    "note": "Supplementary Data 2, row chr2:232389717-232389783 AAAG, intergenic, heterozygosity (1000G EUR) 0.914; panel interval chr2:232389717-232389783 (1-based inclusive, as samtools region)",
+    "source": "Hujoel et al., Insights into DNA repeat expansions among 900,000 biobank participants, Nature 650:920-929 (2026), PMID:41501457, doi:10.1038/s41586-025-09886-z",
+    "url": "https://doi.org/10.1038/s41586-025-09886-z"
+   },
+   {
+    "file": "hg38.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "pure tract trimmed to whole units: left ...AAAGGTTGGG | (TTTC)16 | TTTTTTTTGCTTC...",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr2;start=232389716;end=232389780"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "hg38.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "verified (TTTC)16 with samtools faidx on hg38.fa, 2026-11-21",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr2;start=232389716;end=232389780"
+   }
+  ],
+  "/identity": [
+   {
+    "file": "41586_2025_9886_MOESM3_ESM.xlsx",
+    "note": "Supplementary Data 2, row chr2:232389717-232389783 AAAG, intergenic, heterozygosity (1000G EUR) 0.914",
+    "source": "Hujoel et al., Insights into DNA repeat expansions among 900,000 biobank participants, Nature 650:920-929 (2026), PMID:41501457, doi:10.1038/s41586-025-09886-z",
+    "url": "https://doi.org/10.1038/s41586-025-09886-z"
+   },
+   {
+    "note": "intergenic per Supplementary Data 2; nearest genes ALPP (ends 232382889) and ALPG (starts 232406843) by UCSC hg38 ncbiRefSeqSelect. identity.gene is required by the schema, so it holds 'intergenic'; strand '-' is the AAAG orientation (paper 5.6.1: 'both of the repeats that we studied are on the minus strand in GRCh38')",
+    "source": "UCSC hg38 ncbiRefSeqSelect track",
+    "url": "https://api.genome.ucsc.edu/getData/track?genome=hg38;track=ncbiRefSeqSelect;chrom=chr2;start=232389716;end=232389780"
+   }
+  ],
+  "/ranges": [
+   {
+    "note": "stress-test pack, non-disease locus: normal band only, no clinical labels",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "note": "pure repeat, one unit, no interruptions modelled (ponytail: interrupted alleles exist in the population; upgrade: chain from long-read assemblies)",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "mid 18-25 units (paper 19-26 in its +1 convention) at the Hardy-Weinberg allele frequency of the mid-length GWAS carrier share (217,586 UKB EUR of 453,377); long 38-50 units (> 150 bp; upper bound not reported, ponytail) at the allele frequency of the 1.6 % EUR long-allele carrier frequency (Fig. 3a); short 11-17 units, uniform, width chosen so 1 - sum(p^2) is near the 1000G EUR heterozygosity 0.914 (the short-allele spectrum is not reported: ponytail)",
+    "source": "Hujoel et al., Insights into DNA repeat expansions among 900,000 biobank participants, Nature 650:920-929 (2026), PMID:41501457, doi:10.1038/s41586-025-09886-z",
+    "url": "https://doi.org/10.1038/s41586-025-09886-z"
+   },
+   {
+    "note": "uniform within components, renormalised, rounded to 6 dp; 1 - sum(p^2) = 0.918. ponytail: summary-statistic model, not an observed allele-size distribution (gnomAD STR does not cover this locus); upgrade: an empirical pmf from a public long-read or EnsembleTR panel allele table",
+    "source": "tralala curation"
+   }
+  ],
+  "/units": [
+   {
+    "note": "motif from Supplementary Data 2; TTTC is the hg38 + strand reading",
+    "source": "Hujoel et al., Insights into DNA repeat expansions among 900,000 biobank participants, Nature 650:920-929 (2026), PMID:41501457, doi:10.1038/s41586-025-09886-z",
+    "url": "https://doi.org/10.1038/s41586-025-09886-z"
+   }
+  ]
+ },
+ "ranges": {
+  "bands": [
+   {
+    "label": "normal",
+    "max": 50,
+    "min": 1
+   }
+  ],
+  "counted_segments": [
+   "body"
+  ],
+  "note": "stress-test pack: no disease association, so one normal band over the whole modelled range (long alleles here are common and non-pathogenic)",
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "pure_str",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "TTTC"
+    ],
+    "start": {
+     "TTTC": 1.0
+    },
+    "transitions": {
+     "TTTC": {
+      "TTTC": 1.0
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "empirical",
+    "pmf": {
+     "11": 0.101876,
+     "12": 0.101876,
+     "13": 0.101876,
+     "14": 0.101876,
+     "15": 0.101876,
+     "16": 0.101876,
+     "17": 0.101876,
+     "18": 0.034855,
+     "19": 0.034855,
+     "20": 0.034855,
+     "21": 0.034855,
+     "22": 0.034855,
+     "23": 0.034855,
+     "24": 0.034855,
+     "25": 0.034855,
+     "38": 0.000618,
+     "39": 0.000618,
+     "40": 0.000618,
+     "41": 0.000618,
+     "42": 0.000618,
+     "43": 0.000618,
+     "44": 0.000618,
+     "45": 0.000618,
+     "46": 0.000618,
+     "47": 0.000618,
+     "48": 0.000618,
+     "49": 0.000618,
+     "50": 0.000618
+    }
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "TTTC": "TTTC"
+ },
+ "version": "0.1.0"
+}
