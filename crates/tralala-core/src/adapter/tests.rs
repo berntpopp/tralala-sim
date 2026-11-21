@@ -292,9 +292,14 @@ fn native_indels_and_read_length_spread() {
 fn native_read_counts() {
     let mut rng = crate::rng::Stream::new(1, "count");
     let n = native(None, 0.0);
-    // single-end reads are clipped to the template (#219): 200 x (1000 + 50 - 1) / 1000
-    let c = n.count(Quantity::Coverage(10.0), 1000, &mut rng).unwrap();
-    assert!(c == 209 || c == 210, "{c}");
+    // a template >= 2 reads drops off-end reads (no scaling); shorter, single-end reads are
+    // clipped and n grows by (L + read_len - 1) / L (#219): 10 x 80 / 50 x 129 / 80 = 25.8
+    assert_eq!(
+        n.count(Quantity::Coverage(10.0), 1000, &mut rng).unwrap(),
+        200
+    );
+    let c = n.count(Quantity::Coverage(10.0), 80, &mut rng).unwrap();
+    assert!(c == 25 || c == 26, "{c}");
     let k = native(Some(300), 0.0)
         .count(Quantity::Coverage(10.0), 1001, &mut rng)
         .unwrap();

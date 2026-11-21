@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Bug Fixes
 
-- native: with a coverage, fragment starts span the whole haplotype and fragments running off the end are dropped, so the depth equals the configured coverage (was ~1.1x, up to L/(L-f)): paired fragments running off are dropped (ends thin), single-end reads are clipped to the haplotype (no edge loss for long reads); `reads = n` still gives exactly n reads (#219). Changes native coverage outputs: re-simulate cells.
+- native: with a coverage, fragment starts span the whole haplotype and fragments running off the end are dropped, so the depth equals the configured coverage (was ~1.1x, up to L/(L-f)): fragments running off are dropped (ends thin), single-end reads on haplotypes shorter than two reads are clipped instead (long reads keep the depth); `reads = n` still gives exactly n reads (#219). Changes native coverage outputs: re-simulate cells.
 
 ### Features
 

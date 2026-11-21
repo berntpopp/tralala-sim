@@ -190,10 +190,11 @@ impl NativeBasic {
                     } else {
                         1.0
                     };
-                // single-end reads shorter than the template are clipped to it with starts over
-                // L + f - 1 positions (#219), so n grows by (L + f - 1) / L to keep depth c
+                // single-end reads on a template shorter than two reads are clipped to it with
+                // starts over L + f - 1 positions (#219), so n grows by (L + f - 1) / L
                 let l = len as f64;
-                let clip = if self.fragment_mean.is_none() && per < l {
+                // ponytail: decided on the mean read length; place() decides per drawn length
+                let clip = if self.fragment_mean.is_none() && per < l && l < 2.0 * per {
                     (l + per - 1.0) / l
                 } else {
                     1.0
@@ -333,26 +334,27 @@ impl NativeBasic {
 
 impl NativeBasic {
     /// A fragment's `(start, length)` on a `len` bp template, or `None` when it is dropped (#219).
-    /// Coverage (`cov`): paired fragments start uniformly over the whole template and one running
-    /// off the end is dropped but still spends its share of the budget; single-end reads are
-    /// clipped to the template instead. Either way the depth equals the coverage away from the
-    /// ends (paired) or everywhere (single-end), like a window cut from a chromosome; starts
-    /// confined to the fit positions gave ~L/(L-f) x. ponytail: a paired template shorter than
-    /// two fragments has no full-depth interior (c(L-f)/f at the centre); upgrade: clip paired
-    /// fragments with mate-aware ends. Reads(n) keeps exactly n reads over the fit positions; a
+    /// Coverage (`cov`): a fragment starts uniformly over the whole template and one running off
+    /// the end is dropped but still spends its share of the budget, so the interior (one fragment
+    /// from each end) gets the coverage exactly and the ends thin, like a window cut from a
+    /// chromosome; starts confined to the fit positions gave ~L/(L-f) x. A single-end read on a
+    /// template shorter than two reads (no interior) is clipped to it instead, depth c everywhere.
+    /// ponytail: a paired template shorter than two fragments has no full-depth interior
+    /// (c(L-f)/f at the centre); upgrade: clip paired fragments with mate-aware ends. Reads(n) keeps exactly n reads over the fit positions; a
     /// template no longer than the fragment is read whole.
     fn place(&self, cov: bool, len: u64, rng: &mut Stream) -> Option<(u64, u64)> {
         let flen = self.fragment_len(rng, len);
         if !cov || flen >= len {
             return Some((rng.below(len - flen + 1), flen));
         }
-        if self.fragment_mean.is_some() {
-            // paired: a clipped fragment would pile its mates up at the end, so drop it
+        if self.fragment_mean.is_some() || len >= 2 * flen {
+            // drop: the interior gets the coverage exactly; paired fragments are never clipped
+            // (their mates would pile up at the end)
             let start = rng.below(len);
             return (start + flen <= len).then_some((start, flen));
         }
-        // single-end: clip to the template (start over [1 - f, L)), so every position gets the
-        // coverage even when the template is shorter than two reads; [`Self::count`] scales n
+        // single-end on a template shorter than two reads (no interior): clip to it (start over
+        // [1 - f, L)) so every position gets the coverage; [`Self::count`] scales n
         let s = rng.below(len + flen - 1);
         let (a, b) = (s.saturating_sub(flen - 1), (s + 1).min(len));
         Some((a, b - a))
