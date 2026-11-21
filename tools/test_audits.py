@@ -296,5 +296,15 @@ class RefscoreAndCapstep(unittest.TestCase):
         self.assertFalse(main(self.tmp + "/step", ["T"])[("L", "T")])
 
 
+class PclassStrip(unittest.TestCase):
+    def test_strip_removes_only_the_advisory_token(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from pclass import strip
+        row = "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X\tGT:STR_FLAGS\t0/1:"
+        self.assertEqual(strip(row + "CLASS_UNRESOLVED,PARTIAL_CLASS_pure"), row + "CLASS_UNRESOLVED")
+        self.assertEqual(strip(row + "PARTIAL_CLASS_zero_AGG"), row + ".")
+        self.assertEqual(strip(row + "MOSAIC"), row + "MOSAIC")
+
+
 if __name__ == "__main__":
     unittest.main()
