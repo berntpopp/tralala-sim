@@ -41,6 +41,10 @@ pub struct NativeBasic {
     pub fold_error: f64,
     /// G/C share of `end_junk` bases (real junk after GC-rich repeats is GC-rich); `None`: uniform ACGT.
     pub junk_gc: Option<f64>,
+    /// Probability that a molecule is read once more (a PCR duplicate: same template, own
+    /// sequencing errors), repeatedly; the read count is unchanged, so about this share of reads are
+    /// duplicates. Capture libraries run 10-30 %.
+    pub duplicate_rate: f64,
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
@@ -126,6 +130,7 @@ const KNOWN: &[&str] = &[
     "foldback",
     "fold_error",
     "junk_gc",
+    "duplicate_rate",
 ];
 
 impl NativeBasic {
@@ -158,6 +163,7 @@ impl NativeBasic {
         let (gc_run_stall, end_junk) = probs(def, se, &mut p);
         let foldback = stall_param(def, "foldback", se, &mut p);
         let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
+        let duplicate_rate = dup_rate(def, &mut p);
         let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
         if qual > 93 {
             p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
@@ -184,6 +190,7 @@ impl NativeBasic {
             foldback,
             fold_error,
             junk_gc,
+            duplicate_rate,
             tags,
         })
     }
@@ -382,6 +389,15 @@ fn degraded(
     (fold_error, junk_gc)
 }
 
+/// `duplicate_rate` in [0, 1).
+fn dup_rate(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
+    let v: f64 = param(def, "duplicate_rate", p).unwrap_or(0.0);
+    if !(0.0..1.0).contains(&v) {
+        p.push("param duplicate_rate must be in [0, 1)".into());
+    }
+    v
+}
+
 /// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
 fn stall_param(def: &AdapterDef, key: &str, single_spread: bool, p: &mut Vec<String>) -> f64 {
     let v: f64 = param(def, key, p).unwrap_or(0.0);
@@ -478,7 +494,8 @@ impl ReadSimulator for NativeBasic {
         let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
-        for i in 1..=n {
+        let mut i = 0;
+        while i < n {
             // Uniform start over the positions where the whole fragment fits (no 3' pileup).
             let flen = self.fragment_len(&mut rng, len);
             let mut start = rng.below(len - flen + 1);
@@ -493,11 +510,18 @@ impl ReadSimulator for NativeBasic {
             } else {
                 (tail, head.to_vec())
             };
-            r1.push(self.record(i, &a, whole, &mut rng));
-            if paired {
-                r2.push(self.record(i, &b, whole, &mut rng));
+            loop {
+                i += 1;
+                r1.push(self.record(i, &a, whole, &mut rng));
+                if paired {
+                    r2.push(self.record(i, &b, whole, &mut rng));
+                }
+                origins.push(Some((start, end, if plus { '+' } else { '-' })));
+                // A PCR duplicate reads the same molecule again; no draw at rate 0 (outputs unchanged).
+                if i == n || self.duplicate_rate == 0.0 || rng.unit_f64() >= self.duplicate_rate {
+                    break;
+                }
             }
-            origins.push(Some((start, end, if plus { '+' } else { '-' })));
         }
         Ok(SimReads {
             r1,
@@ -599,5 +623,32 @@ mod fragment_tests {
             (405.0..417.0).contains(&mean) && (405..417).contains(&median),
             "{mean} {median}"
         );
+    }
+
+    #[test]
+    fn duplicate_rate_repeats_molecules_and_keeps_the_read_count() {
+        let seq: Vec<u8> = (0..20_000u32)
+            .map(|i| b"ACGT"[(i * 7 % 13 % 4) as usize])
+            .collect();
+        let job = |q| HaploidJob {
+            record: "h",
+            sequence: &seq,
+            quantity: q,
+            seed: 5,
+            threads: 1,
+        };
+        let mut a = nb("normal");
+        let base = a.simulate(&job(Quantity::Reads(4000))).unwrap();
+        a.duplicate_rate = 0.3;
+        let dup = a.simulate(&job(Quantity::Reads(4000))).unwrap();
+        assert_eq!(dup.origins.len(), 4000);
+        let distinct = |o: &[Option<(u64, u64, char)>]| {
+            o.iter().collect::<std::collections::BTreeSet<_>>().len()
+        };
+        let share = 1.0 - f64::from(u32::try_from(distinct(&dup.origins)).unwrap()) / 4000.0;
+        assert!((0.27..0.33).contains(&share), "duplicate share {share}");
+        assert!(distinct(&base.origins) > 3990, "rate 0 draws no duplicates");
+        let names: std::collections::BTreeSet<_> = dup.r1.iter().map(|r| &r.name).collect();
+        assert_eq!(names.len(), 4000, "every duplicate is its own read");
     }
 }
