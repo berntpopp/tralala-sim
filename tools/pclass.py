@@ -35,8 +35,10 @@ def strip(line):
         kept = [x for x in v.split(",") if not TOKEN.fullmatch(x)]
         return ",".join(kept) or "."
     f = line.split("\t")
+    # an INFO key whose only value was the token is dropped (a record without the flag omits the key)
     info = ";".join(k + "=" + clean(v) if "=" in kv else kv
-                    for kv in f[7].split(";") for k, _, v in [kv.partition("=")]) if len(f) > 7 else None
+                    for kv in f[7].split(";") for k, _, v in [kv.partition("=")]
+                    if not ("=" in kv and TOKEN.search(v) and clean(v) == ".")) if len(f) > 7 else None
     if info is not None:
         f[7] = info
     for i in range(9, len(f)):
@@ -75,8 +77,8 @@ def main(base, new, cells):
                     same += 1
                 else:
                     diff += 1
-                flags = set(TOKEN.findall(rb[loc]))
-                truth = classes.get(loc, {"default"})
+                flags = {f.lower() for f in TOKEN.findall(rb[loc])}  # the caller writes the class upper-case
+                truth = {c.lower() for c in classes.get(loc, {"default"})}
                 if truth - DEFAULT:
                     nondef += 1
                     nondef_hit += bool(flags & (truth - DEFAULT))
