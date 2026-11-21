@@ -6,6 +6,12 @@ use super::{
 };
 use crate::rng::Stream;
 
+#[path = "native_params.rs"]
+mod params;
+use params::{
+    Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, stall_param, tags,
+};
+
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
 /// `error_rate`, insertions at `ins_rate` and deletions at `del_rate` per base, constant
 /// quality. Single-end read lengths are `read_len` or, with `read_len_sd`, normal around it.
@@ -28,14 +34,21 @@ pub struct NativeBasic {
     pub ins_rate: f64,
     pub del_rate: f64,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
-    /// `GC_RUN_BP` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
+    /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
-    /// Probability that a single-end read carries random non-template sequence (10-25 % of its
-    /// length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
+    /// Shortest G/C run that `gc_run_stall` applies to (param `gc_run_bp`, default 12).
+    pub gc_run_bp: usize,
+    /// Probability that a single-end read carries random non-template sequence (`end_junk_pct` of
+    /// its length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
     pub end_junk: f64,
+    /// Inclusive uniform percent range of an `end_junk` end's length (param `end_junk_pct`, default 10-25).
+    pub end_junk_pct: (u64, u64),
     /// Probability that a single-end read folds back: after its template it reads the reverse
-    /// complement of its own last 50-100 % (ONT hairpin / fold-back chimera); 0: off.
+    /// complement of its own last `foldback_pct` (ONT hairpin / fold-back chimera); 0: off.
     pub foldback: f64,
+    /// Inclusive uniform percent range of the read end a fold-back returns over (param
+    /// `foldback_pct`, default 50-100).
+    pub foldback_pct: (u64, u64),
     /// Extra substitution probability per base on a fold-back's returning part (a degraded turn and
     /// return, as on real ONT reads inside GC-rich repeats); 0: as accurate as the template.
     pub fold_error: f64,
@@ -46,108 +59,20 @@ pub struct NativeBasic {
     /// duplicates. Capture libraries run 10-30 %.
     pub duplicate_rate: f64,
     /// Probability that a duplicate copy (not the first read of the molecule) starts one of its
-    /// reads with 5-15 random bases, which aligners soft-clip: the copy keeps the molecule but its
-    /// mapped outer end moves (a stress for callers that key molecules on mapped ends).
+    /// reads with `duplicate_clip_bp` random bases, which aligners soft-clip: the copy keeps the
+    /// molecule but its mapped outer end moves (a stress for callers that key molecules on mapped ends).
     pub duplicate_clip: f64,
+    /// Inclusive uniform range of the clipped bases (param `duplicate_clip_bp`, default 5-15).
+    pub duplicate_clip_bp: (u64, u64),
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
 }
 
-fn param<T: std::str::FromStr>(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<T> {
-    let v = def.params.get(key)?;
-    v.parse()
-        .map_err(|_| p.push(format!("param {key} = {v:?} is not a valid number")))
-        .ok()
-}
-
-/// `fragment_shape`: `normal` (default) or `lognormal`, which needs `fragment_mean` and `fragment_sd > 0`.
-fn lognormal(def: &AdapterDef, has_moments: bool, p: &mut Vec<String>) -> bool {
-    match def.params.get("fragment_shape").map(String::as_str) {
-        None | Some("normal") => false,
-        Some("lognormal") if has_moments => true,
-        Some("lognormal") => {
-            p.push(
-                "param fragment_shape = \"lognormal\" needs fragment_mean and fragment_sd > 0"
-                    .into(),
-            );
-            false
-        }
-        Some(v) => {
-            p.push(format!(
-                "param fragment_shape = {v:?}: expected \"normal\" or \"lognormal\""
-            ));
-            false
-        }
-    }
-}
-
-/// `(error_rate, ins_rate, del_rate)`, each in [0, 1] and summing to at most 1 (0 if absent).
-fn rates(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64, f64) {
-    let mut rate = |key: &str| {
-        let r: f64 = param(def, key, p).unwrap_or(0.0);
-        if !(0.0..=1.0).contains(&r) {
-            p.push(format!("param {key} {r} not in [0, 1]"));
-        }
-        r
-    };
-    let out = (rate("error_rate"), rate("ins_rate"), rate("del_rate"));
-    if out.0 + out.1 + out.2 > 1.0 {
-        p.push("params error_rate + ins_rate + del_rate exceed 1".into());
-    }
-    out
-}
-
-/// The `tags` param: tab-separated SAM tags `XX:T:value` (empty if absent).
-fn tags(def: &AdapterDef, p: &mut Vec<String>) -> String {
-    let tags = def.params.get("tags").cloned().unwrap_or_default();
-    let ok = |t: &str| {
-        let b = t.as_bytes();
-        b.len() > 5
-            && b[2] == b':'
-            && b[4] == b':'
-            && b[..2].iter().all(u8::is_ascii_alphanumeric)
-            && b"AifZHB".contains(&b[3])
-    };
-    if !tags.is_empty() && tags.split('\t').any(|t| !ok(t)) {
-        p.push(format!(
-            "param tags {tags:?}: tab-separated SAM tags XX:T:value expected"
-        ));
-    }
-    tags
-}
-
-/// Every param a `kind = "native"` adapter may set.
-const KNOWN: &[&str] = &[
-    "read_len",
-    "fragment_mean",
-    "fragment_sd",
-    "fragment_shape",
-    "error_rate",
-    "qual",
-    "read_len_sd",
-    "ins_rate",
-    "del_rate",
-    "tags",
-    "gc_run_stall",
-    "end_junk",
-    "foldback",
-    "fold_error",
-    "junk_gc",
-    "duplicate_rate",
-    "duplicate_clip",
-];
-
 impl NativeBasic {
     /// Build from a `kind = "native"` adapter's params (`read_len`, `fragment_mean`, ...).
     pub fn from_def(def: &AdapterDef) -> crate::Result<Self> {
-        let mut p = Vec::new();
-        if def.kind != AdapterKind::Native {
-            p.push("NativeBasic needs kind = \"native\"".into());
-        }
-        for k in def.params.keys().filter(|k| !KNOWN.contains(&k.as_str())) {
-            p.push(format!("unknown native param {k:?}"));
-        }
+        let mut p = known(def);
         let read_len: u32 = param(def, "read_len", &mut p).unwrap_or(0);
         if read_len == 0 {
             p.push("param read_len must be a positive integer".into());
@@ -169,10 +94,12 @@ impl NativeBasic {
         let foldback = stall_param(def, "foldback", se, &mut p);
         let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let (duplicate_rate, duplicate_clip) = dup_rate(def, &mut p);
-        let qual: u8 = param(def, "qual", &mut p).unwrap_or(30);
-        if qual > 93 {
-            p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
-        }
+        let shape = Shape::from_def(
+            def,
+            (gc_run_stall, end_junk, foldback, duplicate_clip),
+            &mut p,
+        );
+        let qual = qual(def, &mut p);
         if !p.is_empty() {
             return Err(crate::Error::InvalidAdapter {
                 id: def.id.clone(),
@@ -191,17 +118,21 @@ impl NativeBasic {
             ins_rate,
             del_rate,
             gc_run_stall,
+            gc_run_bp: shape.gc_run_bp,
             end_junk,
+            end_junk_pct: shape.end_junk_pct,
             foldback,
+            foldback_pct: shape.foldback_pct,
             fold_error,
             junk_gc,
             duplicate_rate,
             duplicate_clip,
+            duplicate_clip_bp: shape.duplicate_clip_bp,
             tags,
         })
     }
 
-    /// A molecule's `copy`-th read pair: copies after the first may start one read with 5-15 random
+    /// A molecule's `copy`-th read pair: copies after the first may start one read with `duplicate_clip_bp` random
     /// (soft-clippable) bases, with probability `duplicate_clip`; no draw when it is 0.
     fn dup_copy(
         &self,
@@ -217,8 +148,8 @@ impl NativeBasic {
             } else {
                 &mut one
             };
-            let clip = usize::try_from(5 + rng.below(11))
-                .unwrap_or(5)
+            let clip = usize::try_from(draw(self.duplicate_clip_bp, rng))
+                .unwrap_or(usize::MAX)
                 .min(read.len());
             for base in &mut read[..clip] {
                 *base = b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)];
@@ -293,8 +224,8 @@ impl NativeBasic {
         let bases = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
             // ponytail: uniform extra substitutions after the turn (fold_error); upgrade: fitted fold length and an
             // error profile that decays along the return
-            let k =
-                (bases.len() * (50 + usize::try_from(rng.below(51)).unwrap_or(0))).div_euclid(100);
+            let pct = usize::try_from(draw(self.foldback_pct, rng)).unwrap_or(100);
+            let k = (bases.len() * pct).div_euclid(100);
             let mut back = revcomp(&bases[bases.len() - k..]);
             if self.fold_error > 0.0 {
                 for b in &mut back {
@@ -312,8 +243,8 @@ impl NativeBasic {
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
-            let junk_len =
-                (seq.len() * (10 + usize::try_from(rng.below(16)).unwrap_or(0))).div_euclid(100); // 10-25 %
+            let pct = usize::try_from(draw(self.end_junk_pct, rng)).unwrap_or(0);
+            let junk_len = (seq.len() * pct).div_euclid(100);
             seq.extend((0..junk_len).map(|_| match self.junk_gc {
                 // GC-rich junk: G/C with probability junk_gc, then one of the pair
                 Some(g) => {
@@ -342,7 +273,7 @@ impl NativeBasic {
         rng: &mut Stream,
     ) -> (&'a [u8], usize) {
         if self.gc_run_stall > 0.0 {
-            let keep = stall_len(frag, plus, self.gc_run_stall, rng);
+            let keep = stall_len(frag, plus, (self.gc_run_stall, self.gc_run_bp), rng);
             (*start, *end) = stalled_origin(*start, *end, keep, plus);
             return (
                 if plus {
@@ -392,63 +323,9 @@ impl NativeBasic {
     }
 }
 
-/// `gc_run_stall` and `end_junk` (single-end reads with a length spread only).
-fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
-    (
-        stall_param(def, "gc_run_stall", se, p),
-        stall_param(def, "end_junk", se, p),
-    )
-}
-
-/// `fold_error` and `junk_gc`, each only with the `foldback` / `end_junk` it modifies.
-fn degraded(
-    def: &AdapterDef,
-    se: bool,
-    (foldback, end_junk): (f64, f64),
-    p: &mut Vec<String>,
-) -> (f64, Option<f64>) {
-    let fold_error = stall_param(def, "fold_error", se, p);
-    let junk_gc: Option<f64> = param(def, "junk_gc", p);
-    if junk_gc.is_some_and(|g| !(0.0..=1.0).contains(&g)) {
-        p.push("param junk_gc must be in [0, 1]".into());
-    }
-    if fold_error > 0.0 && foldback == 0.0 {
-        p.push("param fold_error needs foldback".into());
-    }
-    if junk_gc.is_some() && end_junk == 0.0 {
-        p.push("param junk_gc needs end_junk".into());
-    }
-    (fold_error, junk_gc)
-}
-
-/// `duplicate_rate` in [0, 1) and `duplicate_clip` in [0, 1], the clip only with duplicates.
-fn dup_rate(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64) {
-    let v: f64 = param(def, "duplicate_rate", p).unwrap_or(0.0);
-    if !(0.0..1.0).contains(&v) {
-        p.push("param duplicate_rate must be in [0, 1)".into());
-    }
-    let c: f64 = param(def, "duplicate_clip", p).unwrap_or(0.0);
-    if !(0.0..=1.0).contains(&c) {
-        p.push("param duplicate_clip must be in [0, 1]".into());
-    }
-    if c > 0.0 && v == 0.0 {
-        p.push("param duplicate_clip needs duplicate_rate".into());
-    }
-    (v, c)
-}
-
-/// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
-fn stall_param(def: &AdapterDef, key: &str, single_spread: bool, p: &mut Vec<String>) -> f64 {
-    let v: f64 = param(def, key, p).unwrap_or(0.0);
-    if !(0.0..1.0).contains(&v) {
-        p.push(format!("param {key} must be in [0, 1)"));
-    }
-    if v > 0.0 && !single_spread {
-        p.push(format!(
-            "param {key} is for single-end reads with read_len_sd"
-        ));
-    }
-    v
+/// A uniform integer in the inclusive range: `a + below(b - a + 1)`, one draw.
+fn draw((a, b): (u64, u64), rng: &mut Stream) -> u64 {
+    a + rng.below(b - a + 1)
 }
 
 /// A read stalled after `keep` bases is sequenced from its 5' end (start on +, end on -).
@@ -461,21 +338,18 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
     }
 }
 
-/// G/C runs at least this long can stall a read (`gc_run_stall`).
-const GC_RUN_BP: usize = 12;
-
 /// Bases kept from a single-end read's 5' end when it may stall: the number of G/C-run bases it
 /// gets through is geometric with per-bp stop probability `p`; past that many run bases it stops.
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
-fn stall_len(frag: &[u8], plus: bool, p: f64, rng: &mut Stream) -> usize {
+fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Stream) -> usize {
     let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
     let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
     let mut in_run = vec![false; frag.len()];
     let mut i = 0;
     while i < frag.len() {
         let j = i + frag[i..].iter().take_while(|b| gc(b)).count();
-        if j - i >= GC_RUN_BP {
+        if j - i >= run_bp {
             in_run[i..j].iter_mut().for_each(|x| *x = true);
         }
         i = j.max(i + 1);
@@ -589,7 +463,7 @@ impl ReadSimulator for NativeBasic {
             let plus = rng.below(2) == 0;
             let (mut s0, mut e0) = (0u64, seq.len() as u64);
             if self.gc_run_stall > 0.0 {
-                rl = stall_len(seq, plus, self.gc_run_stall, &mut rng);
+                rl = stall_len(seq, plus, (self.gc_run_stall, self.gc_run_bp), &mut rng);
                 (s0, e0) = stalled_origin(s0, e0, rl, plus);
             }
             let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));
