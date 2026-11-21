@@ -56,6 +56,11 @@ region as **data**. tralala has no locus-specific code: adding a locus means add
   Region packs live in `packs-region/`, not `packs/`: they overlap the single-tract packs (REGION_ARX
   covers PRTS_ARX and EIEE1_ARX), and a caller's default pack set must not hold two overlapping packs
   (tralala #33). The benchmark set builders read `packs:packs-region` (colon-separated `--packs`).
+- **Stress packs:** `packs-stress/` holds hg38-only packs for common, somatically unstable non-disease
+  repeats (ADGRE2 AAAG, chr2:232.4 Mb AAAG, MPI AC, CA10 CAG; Hujoel et al., Nature 2026) as caller
+  stress tests: common long alleles at a short reference allele, low-MAPQ anchors, stutter. Normal band
+  only, no clinical labels, summary-statistic length models. They sit outside `packs/` so the default
+  pack set, and benchmarks run against it, stay unchanged; add them with `--packs packs-stress` (#89).
 - **Ranges:** `ranges.bands` label copy-number ranges for the truth (never for sampling): `normal`,
   `intermediate`, `premutation` (carrier range that expands on transmission, e.g. FMR1 55-200),
   `reduced_penetrance`, `uncertain`, `pathogenic`, `risk` and `contraction_pathogenic`. A lowest `normal`

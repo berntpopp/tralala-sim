@@ -47,7 +47,7 @@ musl: ## Static x86_64 musl release binary
 
 smoke: ## End-to-end run on the toy fixture, no external tools
 	cargo build --release --locked
-	$(BIN) validate fixtures/toy/toy.pack.json
+	$(BIN) validate fixtures/toy/toy.pack.json packs-stress/*/pack.json
 	$(BIN) simulate --force fixtures/toy/toy.run.toml
 
 # Generated packs (tools/build_pack.py).
@@ -98,6 +98,7 @@ smoke-packs: ## Simulate every generated pack on hg19/hg38/T2T and compare with 
 		$(foreach id,$(GENERATED),packs/$(id)/pack.json) $(foreach id,$(HANDMADE_SMOKE),packs-region/$(id)/pack.json)
 	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" $(GENOMES_HG38_T2T) \
 		$(foreach id,$(HG38_T2T),packs/$(id)/pack.json)
+	python3 -I tools/smoke_packs.py --tralala $(BIN) --work "$$(mktemp -d)" --genome hg38=$(HG38) packs-stress/*/pack.json
 
 # ponytail: ExpansionHunter only; upgrade: long-read callers (LongTR, straglr, strkit) on minimap2 BAMs
 bench: ## ExpansionHunter on run/sweep dirs vs truth.vcf -> TSV (RUNS= dirs, REF= genome FASTA; SLURM: scripts/bench-slurm.sh)
