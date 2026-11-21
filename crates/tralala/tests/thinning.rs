@@ -273,6 +273,56 @@ fn wgs_stutter_splits_coverage_and_keeps_truth() {
 }
 
 #[test]
+fn wgs_length_bias_shifts_whole_units_and_keeps_truth() {
+    // Issue #222: 14 and 24 counted units, μ = −1.4 / −2.4 units, σ = 1.4 / 2.4 units.
+    let lib = "length_bias = { mean_per_unit = -0.1, sd_per_unit = 0.1 }\n";
+    let (plain, b) = (ok("lb0", "", 1), ok("lb1", lib, 1));
+    for f in ["haplotypes.fa", "truth.json"] {
+        assert_eq!(
+            fs::read(plain.join(f)).unwrap(),
+            fs::read(b.join(f)).unwrap()
+        );
+    }
+    let rs = rows(&b);
+    let mut shifted = 0;
+    for r in rs.iter().filter(|r| r[10] != ".") {
+        let f: Vec<&str> = r[10].split(':').collect();
+        assert_eq!(f[0], "bias", "{}", r[10]);
+        assert!(f[2] != "spacer", "a fixed spacer cannot shift");
+        let k: i64 = f[1].parse().unwrap();
+        let kind = if k < 0 { "minus" } else { "plus" };
+        let record = r[0].split(':').nth(2).unwrap();
+        assert_eq!(record, format!("{}.bias_{kind}{}", r[1], k.abs()));
+        shifted += 1;
+    }
+    assert!(shifted * 4 > rs.len(), "{shifted} of {}", rs.len());
+    for (tag, bad, want) in [
+        (
+            "lb_sd",
+            "sd_per_unit = -0.1",
+            "length_bias.sd_per_unit must be in [0, 1]",
+        ),
+        (
+            "lb_max",
+            "sd_per_unit = 0.1, max_sd = 0",
+            "length_bias.max_sd must be in (0, 38]",
+        ),
+        (
+            "lb_mean",
+            "sd_per_unit = 0.1, mean = 0",
+            "unknown field `mean`",
+        ),
+    ] {
+        let e = err(
+            tag,
+            &format!("length_bias = {{ mean_per_unit = 0.0, {bad} }}\n"),
+            None,
+        );
+        assert!(e.contains(want), "{tag}: {e}");
+    }
+}
+
+#[test]
 fn presets_parse_and_unknown_names_are_errors() {
     // A preset is its values: same fingerprint, same reads as the explicit form.
     let out = ok("preset", "stutter = \"pcr\"\ngc = \"pcr\"\n", 1);
