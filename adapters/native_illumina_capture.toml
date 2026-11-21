@@ -1,0 +1,9 @@
+# Native Illumina exome-capture reads: PE150, right-skewed template lengths and PCR duplicates. duplicate_rate 0.16 is
+# the median primary duplicate share of 4 real exomes (flagstat, 0.13-0.19; aggregates only); template lengths have
+# the real exome median ~272 bp (lognormal mean 290, sd 100 gives median 274). Align with bwa_mem_markdup.
+# ponytail: fragment_sd 100 is assumed (only the median was measured) and n = 4 exomes; upgrade: fit the sd and the
+# duplicate share to a larger set of real capture aggregates.
+id       = "native_illumina_capture"
+platform = "illumina"
+kind     = "native"
+params   = { read_len = "150", fragment_mean = "290", fragment_sd = "100", fragment_shape = "lognormal", duplicate_rate = "0.16", error_rate = "0.001", qual = "30" }
