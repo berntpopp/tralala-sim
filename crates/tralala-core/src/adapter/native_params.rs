@@ -1,0 +1,260 @@
+//! Native adapter param parsing: every check pushes a problem, nothing falls back silently.
+
+use super::{AdapterDef, AdapterKind};
+
+pub(super) fn param<T: std::str::FromStr>(
+    def: &AdapterDef,
+    key: &str,
+    p: &mut Vec<String>,
+) -> Option<T> {
+    let v = def.params.get(key)?;
+    v.parse()
+        .map_err(|_| p.push(format!("param {key} = {v:?} is not a valid number")))
+        .ok()
+}
+
+/// `fragment_shape`: `normal` (default) or `lognormal`, which needs `fragment_mean` and `fragment_sd > 0`.
+pub(super) fn lognormal(def: &AdapterDef, has_moments: bool, p: &mut Vec<String>) -> bool {
+    match def.params.get("fragment_shape").map(String::as_str) {
+        None | Some("normal") => false,
+        Some("lognormal") if has_moments => true,
+        Some("lognormal") => {
+            p.push(
+                "param fragment_shape = \"lognormal\" needs fragment_mean and fragment_sd > 0"
+                    .into(),
+            );
+            false
+        }
+        Some(v) => {
+            p.push(format!(
+                "param fragment_shape = {v:?}: expected \"normal\" or \"lognormal\""
+            ));
+            false
+        }
+    }
+}
+
+/// `(error_rate, ins_rate, del_rate)`, each in [0, 1] and summing to at most 1 (0 if absent).
+pub(super) fn rates(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64, f64) {
+    let mut rate = |key: &str| {
+        let r: f64 = param(def, key, p).unwrap_or(0.0);
+        if !(0.0..=1.0).contains(&r) {
+            p.push(format!("param {key} {r} not in [0, 1]"));
+        }
+        r
+    };
+    let out = (rate("error_rate"), rate("ins_rate"), rate("del_rate"));
+    if out.0 + out.1 + out.2 > 1.0 {
+        p.push("params error_rate + ins_rate + del_rate exceed 1".into());
+    }
+    out
+}
+
+/// The `tags` param: tab-separated SAM tags `XX:T:value` (empty if absent).
+pub(super) fn tags(def: &AdapterDef, p: &mut Vec<String>) -> String {
+    let tags = def.params.get("tags").cloned().unwrap_or_default();
+    let ok = |t: &str| {
+        let b = t.as_bytes();
+        b.len() > 5
+            && b[2] == b':'
+            && b[4] == b':'
+            && b[..2].iter().all(u8::is_ascii_alphanumeric)
+            && b"AifZHB".contains(&b[3])
+    };
+    if !tags.is_empty() && tags.split('\t').any(|t| !ok(t)) {
+        p.push(format!(
+            "param tags {tags:?}: tab-separated SAM tags XX:T:value expected"
+        ));
+    }
+    tags
+}
+
+/// The problems of a def that is not `kind = "native"` or sets a param outside `KNOWN`.
+pub(super) fn known(def: &AdapterDef) -> Vec<String> {
+    let mut p = Vec::new();
+    if def.kind != AdapterKind::Native {
+        p.push("NativeBasic needs kind = \"native\"".into());
+    }
+    for k in def.params.keys().filter(|k| !KNOWN.contains(&k.as_str())) {
+        p.push(format!("unknown native param {k:?}"));
+    }
+    p
+}
+
+/// `qual`: constant Phred quality, default 30, at most 93 (max printable Phred+33).
+pub(super) fn qual(def: &AdapterDef, p: &mut Vec<String>) -> u8 {
+    let qual: u8 = param(def, "qual", p).unwrap_or(30);
+    if qual > 93 {
+        p.push(format!("param qual {qual} > 93 (max printable Phred+33)"));
+    }
+    qual
+}
+
+/// Every param a `kind = "native"` adapter may set.
+const KNOWN: &[&str] = &[
+    "read_len",
+    "fragment_mean",
+    "fragment_sd",
+    "fragment_shape",
+    "error_rate",
+    "qual",
+    "read_len_sd",
+    "ins_rate",
+    "del_rate",
+    "tags",
+    "gc_run_stall",
+    "end_junk",
+    "foldback",
+    "fold_error",
+    "junk_gc",
+    "duplicate_rate",
+    "duplicate_clip",
+    "gc_run_bp",
+    "end_junk_pct",
+    "foldback_pct",
+    "duplicate_clip_bp",
+];
+
+/// `gc_run_stall` and `end_junk` (single-end reads with a length spread only).
+pub(super) fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> (f64, f64) {
+    (
+        stall_param(def, "gc_run_stall", se, p),
+        stall_param(def, "end_junk", se, p),
+    )
+}
+
+/// `fold_error` and `junk_gc`, each only with the `foldback` / `end_junk` it modifies.
+pub(super) fn degraded(
+    def: &AdapterDef,
+    se: bool,
+    (foldback, end_junk): (f64, f64),
+    p: &mut Vec<String>,
+) -> (f64, Option<f64>) {
+    let fold_error = stall_param(def, "fold_error", se, p);
+    let junk_gc: Option<f64> = param(def, "junk_gc", p);
+    if junk_gc.is_some_and(|g| !(0.0..=1.0).contains(&g)) {
+        p.push("param junk_gc must be in [0, 1]".into());
+    }
+    if fold_error > 0.0 && foldback == 0.0 {
+        p.push("param fold_error needs foldback".into());
+    }
+    if junk_gc.is_some() && end_junk == 0.0 {
+        p.push("param junk_gc needs end_junk".into());
+    }
+    (fold_error, junk_gc)
+}
+
+/// `duplicate_rate` in [0, 1) and `duplicate_clip` in [0, 1], the clip only with duplicates.
+pub(super) fn dup_rate(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64) {
+    let v: f64 = param(def, "duplicate_rate", p).unwrap_or(0.0);
+    if !(0.0..1.0).contains(&v) {
+        p.push("param duplicate_rate must be in [0, 1)".into());
+    }
+    let c: f64 = param(def, "duplicate_clip", p).unwrap_or(0.0);
+    if !(0.0..=1.0).contains(&c) {
+        p.push("param duplicate_clip must be in [0, 1]".into());
+    }
+    if c > 0.0 && v == 0.0 {
+        p.push("param duplicate_clip needs duplicate_rate".into());
+    }
+    (v, c)
+}
+
+/// A probability param (`gc_run_stall`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
+pub(super) fn stall_param(
+    def: &AdapterDef,
+    key: &str,
+    single_spread: bool,
+    p: &mut Vec<String>,
+) -> f64 {
+    let v: f64 = param(def, key, p).unwrap_or(0.0);
+    if !(0.0..1.0).contains(&v) {
+        p.push(format!("param {key} must be in [0, 1)"));
+    }
+    if v > 0.0 && !single_spread {
+        p.push(format!(
+            "param {key} is for single-end reads with read_len_sd"
+        ));
+    }
+    v
+}
+
+/// The read-shape params, each only valid with the feature it shapes. Defaults are today's values.
+pub(super) struct Shape {
+    pub(super) gc_run_bp: usize,
+    pub(super) end_junk_pct: (u64, u64),
+    pub(super) foldback_pct: (u64, u64),
+    pub(super) duplicate_clip_bp: (u64, u64),
+}
+
+// Defaults keep older configs byte-identical; each is chosen, not fitted (docs/adapters.md).
+// ponytail: chosen shape defaults; upgrade: fit each to real ONT / capture reads and set it in the shipped adapters.
+/// `gc_run_bp` default: chosen, not fitted (with `gc_run_stall`, #164).
+const GC_RUN_BP: usize = 12;
+/// `end_junk_pct` default: chosen, not fitted (with `end_junk`, #165).
+const END_JUNK_PCT: (u64, u64) = (10, 25);
+/// `foldback_pct` default: chosen, not fitted (with `foldback`, #188).
+const FOLDBACK_PCT: (u64, u64) = (50, 100);
+/// `duplicate_clip_bp` default: chosen, not fitted (with `duplicate_clip`, #220).
+const DUPLICATE_CLIP_BP: (u64, u64) = (5, 15);
+/// A percent range cannot exceed the whole read.
+const MAX_PCT: u64 = 100;
+
+impl Shape {
+    pub(super) fn from_def(
+        def: &AdapterDef,
+        (stall, junk, fold, clip): (f64, f64, f64, f64),
+        p: &mut Vec<String>,
+    ) -> Self {
+        let gc_run_bp = param(def, "gc_run_bp", p).unwrap_or(GC_RUN_BP);
+        if gc_run_bp == 0 {
+            p.push("param gc_run_bp must be a positive integer".into());
+        }
+        let mut needs = |key: &str, on: f64, feature: &str| {
+            if on == 0.0 && def.params.contains_key(key) {
+                p.push(format!("param {key} needs {feature}"));
+            }
+        };
+        needs("gc_run_bp", stall, "gc_run_stall");
+        needs("end_junk_pct", junk, "end_junk");
+        needs("foldback_pct", fold, "foldback");
+        needs("duplicate_clip_bp", clip, "duplicate_clip");
+        Self {
+            gc_run_bp,
+            end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
+            foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
+            duplicate_clip_bp: range(
+                def,
+                "duplicate_clip_bp",
+                DUPLICATE_CLIP_BP,
+                u64::from(u32::MAX),
+                p,
+            ),
+        }
+    }
+}
+
+/// An inclusive integer range param `min-max` with `1 <= min <= max <= cap` (`default` if absent).
+pub(super) fn range(
+    def: &AdapterDef,
+    key: &str,
+    default: (u64, u64),
+    cap: u64,
+    p: &mut Vec<String>,
+) -> (u64, u64) {
+    let Some(v) = def.params.get(key) else {
+        return default;
+    };
+    let parsed = v
+        .split_once('-')
+        .and_then(|(a, b)| Some((a.trim().parse().ok()?, b.trim().parse().ok()?)));
+    match parsed {
+        Some((a, b)) if 0 < a && a <= b && b <= cap => (a, b),
+        _ => {
+            p.push(format!(
+                "param {key} = {v:?}: expected min-max with 1 <= min <= max <= {cap}"
+            ));
+            default
+        }
+    }
+}

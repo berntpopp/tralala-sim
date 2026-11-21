@@ -1,4 +1,4 @@
-//! Native adapter unit tests: fragment shapes and PCR duplicates.
+//! Native adapter unit tests: fragment shapes, PCR duplicates and read-shape ranges.
 use super::*;
 
 fn nb(shape: &str) -> NativeBasic {
@@ -82,5 +82,48 @@ fn duplicate_rate_repeats_molecules_and_keeps_the_read_count() {
         starts(&clip.r1),
         starts(&dup.r1),
         "duplicate copies get clippable 5' junk"
+    );
+}
+
+#[test]
+fn shape_ranges_set_junk_and_foldback_lengths() {
+    let seq: Vec<u8> = b"ACGTTGCAAGT".repeat(2000);
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Reads(200),
+        seed: 9,
+        threads: 1,
+    };
+    let sim = |extra: &str| {
+        let def = AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"3000\", \
+             read_len_sd = \"500\", {extra} }}\n"
+        ))
+        .unwrap();
+        NativeBasic::from_def(&def).unwrap().simulate(&job).unwrap()
+    };
+    let lens = |r: &SimReads| -> Vec<(u64, u64)> {
+        r.r1.iter()
+            .zip(&r.origins)
+            .map(|(x, o)| (x.seq.len() as u64, o.unwrap().1 - o.unwrap().0))
+            .collect()
+    };
+    // a fixed 40 % junk end: every read is its span or span + 40 %
+    let junk = sim("end_junk = \"0.5\", end_junk_pct = \"40-40\"");
+    assert!(
+        lens(&junk)
+            .iter()
+            .all(|&(l, s)| l == s || l == s + (s * 40).div_euclid(100))
+    );
+    assert!(lens(&junk).iter().any(|&(l, s)| l > s));
+    // a whole-read fold-back: every read is its span or twice it
+    let fold = sim("foldback = \"0.5\", foldback_pct = \"100-100\"");
+    assert!(lens(&fold).iter().all(|&(l, s)| l == s || l == 2 * s));
+    assert!(lens(&fold).iter().any(|&(l, s)| l == 2 * s));
+    // explicit defaults give the same bytes as no shape params
+    assert_eq!(
+        sim("end_junk = \"0.5\", end_junk_pct = \"10-25\""),
+        sim("end_junk = \"0.5\"")
     );
 }
