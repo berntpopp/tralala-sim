@@ -199,26 +199,11 @@ fn us(x: u64) -> usize {
 }
 
 fn native(fragment_mean: Option<u32>, error_rate: f64) -> NativeBasic {
-    NativeBasic {
-        id: "nb".into(),
-        read_len: 50,
-        fragment_mean,
-        fragment_sd: 20,
-        fragment_lognormal: false,
-        error_rate,
-        qual: 30,
-        read_len_sd: 0,
-        ins_rate: 0.0,
-        del_rate: 0.0,
-        gc_run_stall: 0.0,
-        end_junk: 0.0,
-        foldback: 0.0,
-        fold_error: 0.0,
-        junk_gc: None,
-        duplicate_rate: 0.0,
-        duplicate_clip: 0.0,
-        tags: String::new(),
-    }
+    let toml = "id = \"nb\"\nplatform = \"illumina\"\nkind = \"native\"\n\
+                params = { read_len = \"50\", fragment_sd = \"20\" }\n";
+    let mut nb = NativeBasic::from_def(&AdapterDef::from_toml(toml).unwrap()).unwrap();
+    (nb.fragment_mean, nb.error_rate) = (fragment_mean, error_rate);
+    nb
 }
 
 #[test]
@@ -249,6 +234,14 @@ fn native_from_def_validates() {
         "read_len = \"9\", fragment_mean = \"300\", fragment_shape = \"lognormal\"",
         "read_len = \"9\", duplicate_rate = \"1\"",
         "read_len = \"9\", duplicate_clip = \"0.5\"",
+        "read_len = \"9\", gc_run_bp = \"8\"",
+        "read_len = \"9\", read_len_sd = \"2\", gc_run_stall = \"0.1\", gc_run_bp = \"0\"",
+        "read_len = \"9\", read_len_sd = \"2\", end_junk = \"0.1\", end_junk_pct = \"25-10\"",
+        "read_len = \"9\", read_len_sd = \"2\", end_junk = \"0.1\", end_junk_pct = \"0-10\"",
+        "read_len = \"9\", read_len_sd = \"2\", foldback = \"0.1\", foldback_pct = \"50-101\"",
+        "read_len = \"9\", read_len_sd = \"2\", foldback = \"0.1\", foldback_pct = \"50\"",
+        "read_len = \"9\", foldback_pct = \"50-100\"",
+        "read_len = \"9\", duplicate_rate = \"0.1\", duplicate_clip_bp = \"5-15\"",
         "read_len = \"9\", fragment_mean = \"300\", fragment_sd = \"9\", fragment_shape = \"gamma\"",
     ] {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
