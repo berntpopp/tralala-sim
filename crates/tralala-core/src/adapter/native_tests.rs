@@ -1,0 +1,86 @@
+//! Native adapter unit tests: fragment shapes and PCR duplicates.
+use super::*;
+
+fn nb(shape: &str) -> NativeBasic {
+    let def = AdapterDef::from_toml(&format!(
+        "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ read_len = \"151\", \
+         fragment_mean = \"411\", fragment_sd = \"177\", fragment_shape = \"{shape}\" }}\n"
+    ))
+    .unwrap();
+    NativeBasic::from_def(&def).unwrap()
+}
+
+#[expect(clippy::cast_precision_loss, reason = "a few thousand lengths")]
+fn moments(a: &NativeBasic) -> (f64, f64, u64) {
+    let mut rng = Stream::new(3, "frag");
+    let mut v: Vec<u64> = (0..20_000)
+        .map(|_| a.fragment_len(&mut rng, 100_000))
+        .collect();
+    let n = v.len() as f64;
+    let mean = v.iter().sum::<u64>() as f64 / n;
+    let sd = (v.iter().map(|&x| (x as f64 - mean).powi(2)).sum::<f64>() / n).sqrt();
+    v.sort_unstable();
+    (mean, sd, v[v.len() >> 1])
+}
+
+#[test]
+fn lognormal_fragments_keep_mean_and_sd_and_skew_right() {
+    // the HG002 NovaSeq PCR-free ReSeq2 profile: mean 411, sd 177, median 373 (#162-style fit)
+    let (mean, sd, median) = moments(&nb("lognormal"));
+    assert!(
+        (400.0..422.0).contains(&mean) && (165.0..190.0).contains(&sd),
+        "{mean} {sd}"
+    );
+    assert!(
+        (360..390).contains(&median),
+        "median {median} below the mean: right skew"
+    );
+    let (mean, _, median) = moments(&nb("normal"));
+    assert!(
+        (405.0..417.0).contains(&mean) && (405..417).contains(&median),
+        "{mean} {median}"
+    );
+}
+
+#[test]
+fn duplicate_rate_repeats_molecules_and_keeps_the_read_count() {
+    let seq: Vec<u8> = (0..20_000u32)
+        .map(|i| b"ACGT"[(i * 7 % 13 % 4) as usize])
+        .collect();
+    let job = |q| HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: q,
+        seed: 5,
+        threads: 1,
+    };
+    let mut a = nb("normal");
+    let base = a.simulate(&job(Quantity::Reads(4000))).unwrap();
+    a.duplicate_rate = 0.3;
+    let dup = a.simulate(&job(Quantity::Reads(4000))).unwrap();
+    assert_eq!(dup.origins.len(), 4000);
+    let distinct =
+        |o: &[Option<(u64, u64, char)>]| o.iter().collect::<std::collections::BTreeSet<_>>().len();
+    let share = 1.0 - f64::from(u32::try_from(distinct(&dup.origins)).unwrap()) / 4000.0;
+    assert!((0.27..0.33).contains(&share), "duplicate share {share}");
+    assert!(distinct(&base.origins) > 3990, "rate 0 draws no duplicates");
+    let names: std::collections::BTreeSet<_> = dup.r1.iter().map(|r| &r.name).collect();
+    assert_eq!(names.len(), 4000, "every duplicate is its own read");
+    a.duplicate_clip = 1.0;
+    let clip = a.simulate(&job(Quantity::Reads(4000))).unwrap();
+    let cshare = 1.0 - f64::from(u32::try_from(distinct(&clip.origins)).unwrap()) / 4000.0;
+    assert!(
+        (0.27..0.33).contains(&cshare) && clip.origins.len() == 4000,
+        "clip keeps the duplicate share {cshare}"
+    );
+    let starts = |r: &[FastqRecord]| {
+        r.iter()
+            .map(|x| x.seq.iter().take(15).copied().collect::<Vec<_>>())
+            .collect::<Vec<_>>()
+    };
+    assert_ne!(
+        starts(&clip.r1),
+        starts(&dup.r1),
+        "duplicate copies get clippable 5' junk"
+    );
+}
