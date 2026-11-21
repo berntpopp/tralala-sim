@@ -304,6 +304,8 @@ class PclassStrip(unittest.TestCase):
         self.assertEqual(strip(row + "CLASS_UNRESOLVED,PARTIAL_CLASS_pure"), row + "CLASS_UNRESOLVED")
         self.assertEqual(strip(row + "PARTIAL_CLASS_zero_AGG"), row + ".")
         self.assertEqual(strip(row + "MOSAIC"), row + "MOSAIC")
+        info = "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X;STR_FLAGS=PARTIAL_CLASS_PURE\tGT\t0/1"
+        self.assertEqual(strip(info), "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X\tGT\t0/1")
 
 
 if __name__ == "__main__":
