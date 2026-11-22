@@ -39,6 +39,9 @@ pub struct NativeBasic {
     pub gc_run_ins: f64,
     /// Shortest G/C run that `gc_run_stall` and `gc_run_ins` apply to (param `gc_run_bp`, default 12).
     pub gc_run_bp: usize,
+    /// `gc_run_ins` starts this many bases into each run (param `gc_run_ins_after`, default 0): ONT basecalls
+    /// degrade deep inside long `GGGGCC` tracts while short runs and their flanks stay clean.
+    pub gc_run_ins_after: usize,
     /// Probability that a single-end read carries random non-template sequence (`end_junk_pct` of
     /// its length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
     pub end_junk: f64,
@@ -94,12 +97,7 @@ impl NativeBasic {
         let [gc_run_stall, gc_run_ins, end_junk, foldback] = probs(def, se, &mut p);
         let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let (duplicate_rate, duplicate_clip) = dup_rate(def, &mut p);
-        let on = (
-            gc_run_stall + gc_run_ins,
-            end_junk,
-            foldback,
-            duplicate_clip,
-        );
+        let on = (gc_run_stall, gc_run_ins, end_junk, foldback, duplicate_clip);
         let shape = Shape::from_def(def, on, &mut p);
         let qual = qual(def, &mut p);
         if !p.is_empty() {
@@ -122,6 +120,7 @@ impl NativeBasic {
             gc_run_stall,
             gc_run_ins,
             gc_run_bp: shape.gc_run_bp,
+            gc_run_ins_after: shape.gc_run_ins_after,
             end_junk,
             end_junk_pct: shape.end_junk_pct,
             foldback,
@@ -197,7 +196,8 @@ impl NativeBasic {
         let mut out = Vec::with_capacity(bases.len());
         // ponytail: one uniform extra insertion rate in every G/C run; upgrade: per-read degradation and a fitted
         // substitution / deletion share
-        let runs = (self.gc_run_ins > 0.0).then(|| gc_runs(bases, self.gc_run_bp));
+        let runs =
+            (self.gc_run_ins > 0.0).then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
         for (i, &b) in bases.iter().enumerate() {
             if self.del_rate > 0.0 && rng.unit_f64() < self.del_rate {
                 continue;
@@ -437,15 +437,15 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
 /// gets through is geometric with per-bp stop probability `p`; past that many run bases it stops.
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
-/// Per base of `seq`: inside a G/C run of at least `run_bp` bases.
-fn gc_runs(seq: &[u8], run_bp: usize) -> Vec<bool> {
+/// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
+fn gc_runs(seq: &[u8], run_bp: usize, skip: usize) -> Vec<bool> {
     let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
     let mut in_run = vec![false; seq.len()];
     let mut i = 0;
     while i < seq.len() {
         let j = i + seq[i..].iter().take_while(|b| gc(b)).count();
-        if j - i >= run_bp {
-            in_run[i..j].iter_mut().for_each(|x| *x = true);
+        if j - i >= run_bp && j - i > skip {
+            in_run[i + skip..j].iter_mut().for_each(|x| *x = true);
         }
         i = j.max(i + 1);
     }
@@ -454,7 +454,7 @@ fn gc_runs(seq: &[u8], run_bp: usize) -> Vec<bool> {
 
 fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Stream) -> usize {
     let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
-    let in_run = gc_runs(frag, run_bp);
+    let in_run = gc_runs(frag, run_bp, 0);
     let mut used = 0.0;
     for k in 0..frag.len() {
         if in_run[if plus { k } else { frag.len() - 1 - k }] {
