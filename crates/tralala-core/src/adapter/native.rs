@@ -8,9 +8,7 @@ use crate::rng::Stream;
 
 #[path = "native_params.rs"]
 mod params;
-use params::{
-    Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, stall_param, tags,
-};
+use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
 /// `error_rate`, insertions at `ins_rate` and deletions at `del_rate` per base, constant
@@ -36,7 +34,10 @@ pub struct NativeBasic {
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
-    /// Shortest G/C run that `gc_run_stall` applies to (param `gc_run_bp`, default 12).
+    /// Extra per-base insertion probability inside G/C runs of at least `gc_run_bp` bases (degraded
+    /// ONT basecalls in long `GGGGCC` tracts: real expanded reads carry ~2x the insertions); 0: off.
+    pub gc_run_ins: f64,
+    /// Shortest G/C run that `gc_run_stall` and `gc_run_ins` apply to (param `gc_run_bp`, default 12).
     pub gc_run_bp: usize,
     /// Probability that a single-end read carries random non-template sequence (`end_junk_pct` of
     /// its length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
@@ -90,15 +91,16 @@ impl NativeBasic {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
         let se = fragment_mean.is_none() && read_len_sd > 0;
-        let (gc_run_stall, end_junk) = probs(def, se, &mut p);
-        let foldback = stall_param(def, "foldback", se, &mut p);
+        let [gc_run_stall, gc_run_ins, end_junk, foldback] = probs(def, se, &mut p);
         let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let (duplicate_rate, duplicate_clip) = dup_rate(def, &mut p);
-        let shape = Shape::from_def(
-            def,
-            (gc_run_stall, end_junk, foldback, duplicate_clip),
-            &mut p,
+        let on = (
+            gc_run_stall + gc_run_ins,
+            end_junk,
+            foldback,
+            duplicate_clip,
         );
+        let shape = Shape::from_def(def, on, &mut p);
         let qual = qual(def, &mut p);
         if !p.is_empty() {
             return Err(crate::Error::InvalidAdapter {
@@ -118,6 +120,7 @@ impl NativeBasic {
             ins_rate,
             del_rate,
             gc_run_stall,
+            gc_run_ins,
             gc_run_bp: shape.gc_run_bp,
             end_junk,
             end_junk_pct: shape.end_junk_pct,
@@ -189,10 +192,13 @@ impl NativeBasic {
 
     /// Copy `bases`: each is deleted with probability `del_rate`, else substituted with
     /// probability `error_rate` by one of the 3 others, then followed by a random inserted base
-    /// with probability `ins_rate`. No draw for a rate of 0.
+    /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
         let mut out = Vec::with_capacity(bases.len());
-        for &b in bases {
+        // ponytail: one uniform extra insertion rate in every G/C run; upgrade: per-read degradation and a fitted
+        // substitution / deletion share
+        let runs = (self.gc_run_ins > 0.0).then(|| gc_runs(bases, self.gc_run_bp));
+        for (i, &b) in bases.iter().enumerate() {
             if self.del_rate > 0.0 && rng.unit_f64() < self.del_rate {
                 continue;
             }
@@ -202,6 +208,9 @@ impl NativeBasic {
                 out.push(b);
             }
             if self.ins_rate > 0.0 && rng.unit_f64() < self.ins_rate {
+                out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
+            }
+            if runs.as_ref().is_some_and(|r| r[i]) && rng.unit_f64() < self.gc_run_ins {
                 out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
             }
         }
@@ -428,18 +437,24 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
 /// gets through is geometric with per-bp stop probability `p`; past that many run bases it stops.
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
-fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Stream) -> usize {
-    let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
+/// Per base of `seq`: inside a G/C run of at least `run_bp` bases.
+fn gc_runs(seq: &[u8], run_bp: usize) -> Vec<bool> {
     let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
-    let mut in_run = vec![false; frag.len()];
+    let mut in_run = vec![false; seq.len()];
     let mut i = 0;
-    while i < frag.len() {
-        let j = i + frag[i..].iter().take_while(|b| gc(b)).count();
+    while i < seq.len() {
+        let j = i + seq[i..].iter().take_while(|b| gc(b)).count();
         if j - i >= run_bp {
             in_run[i..j].iter_mut().for_each(|x| *x = true);
         }
         i = j.max(i + 1);
     }
+    in_run
+}
+
+fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Stream) -> usize {
+    let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
+    let in_run = gc_runs(frag, run_bp);
     let mut used = 0.0;
     for k in 0..frag.len() {
         if in_run[if plus { k } else { frag.len() - 1 - k }] {
