@@ -336,6 +336,12 @@ gc       = "pcr"                       # optional
   its flanks) is an error, as are more than 10,000 merged intervals. Background ignores the sample
   sex: an interval on a contig the sample lacks (chrY in an XX sample) still gets reads. Without
   `background`, runs are unchanged.
+- **Background SNVs.** `background_snps = "<tsv>"` (needs `background`) applies SNVs to the
+  background haplotypes: TSV `chrom  pos  ref  alt`, 1-based genomic positions, the same base
+  rules as `[emit.snps]` files. Each interval is one haplotype at the library coverage, so an SNV
+  is homozygous, e.g. a flank base that extends a tract by half a unit at a reference-length
+  locus. A wrong `ref`, a position in no interval or two SNVs on one base are errors; the file's
+  hash is in the inputs. Background is not in `truth.json`.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
   `background` intervals only, at most 10 Mb per library; each background interval is one job
