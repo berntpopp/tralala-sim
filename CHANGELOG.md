@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- adapters: `native_ont_panel` refit on a size-matched C9orf72 cell (#162): read length normal(7100, 3200) from the real normal panels (the expanded group's short reads were one sample's batch), `gc_run_stall` 0.0005 (real expanded panels keep spanning reads up to 1265 u; 0.002 kept none at >= 426 u) and `gc_run_ins` 0.05 (aligned insertions on expanded reads 1.39 % vs real 1.33 %). Censored reads stay ~3x real (ponytail). Changes ONT panel outputs: re-simulate panel cells.
+
 - native: `gc_run_ins`, an extra per-base insertion probability inside G/C runs >= `gc_run_bp` on single-end reads (degraded ONT basecalls in long `GGGGCC` tracts; real expanded C9orf72 panel reads carry ~2x the insertions of normals and more motif-impure tails). Off by default; older configs are byte-identical (#162).
 
 - `wgs` libraries: optional `background = "<bed>"` simulates native reference reads at chosen genome intervals (haplotypes `background{k}`, at most 10 Mb and 10,000 intervals per library), e.g. off-target sinks for exome and panel runs.
