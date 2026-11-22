@@ -308,5 +308,21 @@ class PclassStrip(unittest.TestCase):
         self.assertEqual(strip(info), "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X\tGT\t0/1")
 
 
+class Ghostaff(unittest.TestCase):
+    def test_counts_only_affected_calls_at_unsimulated_loci(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from ghostaff import count
+        with tempfile.TemporaryDirectory() as tmp:
+            sw = Path(tmp) / "runs/native/cfg/sweep-0000"
+            (sw / "bench/L0.T.tralala_pack").mkdir(parents=True)
+            (sw / "truth.json").write_text(json.dumps([{"locus": "L", "haplotype": "L.c1.1"}]))
+            rec = "chr1\t1\t.\tA\t<STR9>\t.\t{}\tTRID={};STR_BAND={};STR_ZYG={}\tGT\t0/1\n"
+            (sw / "bench/L0.T.tralala_pack/calls.vcf").write_text("##x\n" + rec.format("PASS", "L", "pathogenic", "affected")
+                + rec.format("LowGQ", "G", "normal,pathogenic", "affected") + rec.format("PASS", "H", "normal", "unaffected"))
+            n, hit = count(tmp, ["T"])
+        self.assertEqual(n["T"], 2)
+        self.assertEqual(dict(hit), {("T", "G", "filtered"): 1})
+
+
 if __name__ == "__main__":
     unittest.main()
