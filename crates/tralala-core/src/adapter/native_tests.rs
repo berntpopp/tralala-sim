@@ -240,3 +240,40 @@ fn hifi_spread_keeps_depth_near_one_and_two_read_lengths() {
         assert!((340.0..460.0).contains(&mid), "L {len}: centre depth {mid}");
     }
 }
+
+#[test]
+fn gc_run_ins_adds_insertions_only_inside_gc_runs() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let flank = "AT".repeat(500);
+    let seq = format!("{flank}{}{flank}", "GGGGCC".repeat(300)).into_bytes();
+    let base = NativeBasic::from_def(&def("")).unwrap();
+    let a = NativeBasic::from_def(&def(", gc_run_ins = \"0.1\"")).unwrap();
+    let mut rng = Stream::new(9, "ins");
+    let out = a.with_errors(&seq, &mut rng);
+    let extra = out.len() - seq.len();
+    assert!(
+        (140..220).contains(&extra),
+        "{extra} insertions over 1800 run bases at 0.1"
+    );
+    assert_eq!(&out[..1000], &seq[..1000], "AT flank untouched");
+    assert_eq!(
+        base.with_errors(&seq, &mut Stream::new(9, "ins")),
+        seq,
+        "rate 0: no draws, no change"
+    );
+    for bad in [", gc_run_ins = \"1\"", ", gc_run_ins = \"-0.1\""] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+    let paired = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = { read_len = \"150\", fragment_mean = \"400\", gc_run_ins = \"0.1\" }\n",
+    )
+    .unwrap();
+    assert!(NativeBasic::from_def(&paired).is_err(), "single-end only");
+    let bp = NativeBasic::from_def(&def(", gc_run_ins = \"0.1\", gc_run_bp = \"20\"")).unwrap();
+    assert_eq!(bp.gc_run_bp, 20, "gc_run_bp is valid with gc_run_ins alone");
+}
