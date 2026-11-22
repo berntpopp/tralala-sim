@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- native: `gc_run_ins_after`, the onset (bases into a G/C run) of `gc_run_ins`; default 0 keeps outputs byte-identical. `native_ont_panel` now uses `gc_run_ins` 0.15 from 150 bp: censored reads per read at an expanded C9orf72 tract 0.018 (real 0.025; was 0.078) with normal-allele spanning kept (#162). Changes ONT panel outputs.
+
 - adapters: `native_ont_panel` refit on a size-matched C9orf72 cell (#162): read length normal(7100, 3200) from the real normal panels (the expanded group's short reads were one sample's batch), `gc_run_stall` 0.0005 (real expanded panels keep spanning reads up to 1265 u; 0.002 kept none at >= 426 u) and `gc_run_ins` 0.05 (aligned insertions on expanded reads 1.39 % vs real 1.33 %). Censored reads stay ~3x real (ponytail). Changes ONT panel outputs: re-simulate panel cells.
 
 - native: `gc_run_ins`, an extra per-base insertion probability inside G/C runs >= `gc_run_bp` on single-end reads (degraded ONT basecalls in long `GGGGCC` tracts; real expanded C9orf72 panel reads carry ~2x the insertions of normals and more motif-impure tails). Off by default; older configs are byte-identical (#162).
