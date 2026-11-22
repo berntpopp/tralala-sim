@@ -11,11 +11,14 @@
 # gc_run_stall: reads stop inside G/C runs >= 12 bp at 0.05 % per bp (pore stalls). Each real expanded panel keeps
 # spanning reads up to its full allele (1034 / 1265 u); 0.1-0.4 % gave none at >= 426 u (sim spanning per read at the
 # tract 0.068, real 0.074).
-# gc_run_ins: 5 % extra insertions per base inside those runs (degraded basecalls): aligned insertions on expanded reads
-# 1.39 % (real 1.33 %, normals 0.7 %), motif-impure one-anchor tails per read 0.017 (real 0.013).
-# ponytail: censored reads (one flank, motif-pure tail) stay ~3x real per read (0.078 vs 0.025): real degradation
-# looks per-read (most tails either pure or junk), a uniform rate cannot fit both (10 % fixes censored but breaks the
-# GC-rich flank anchors of spanning reads); upgrade: a per-read degraded fraction for gc_run_ins.
+# gc_run_ins / gc_run_ins_after: 15 % extra insertions per base, starting 150 bp into each such run (degraded
+# basecalls deep inside long GGGGCC tracts; short runs such as a normal 2-8 u allele and the GC-rich flank anchors stay
+# clean). Size-matched cell, per read at the tract (real / sim): reads whose alignment ends inside the tract 0.24 / 0.25,
+# spanning 0.074 / 0.086, censored (one flank, motif-pure tail) 0.025 / 0.018 (a uniform rate gave 0.078), normal-allele
+# spanning kept. A uniform or per-read rate without the onset could not fit censored and spanning together (#162).
+# ponytail: degraded tails come out mid-purity (0.2-0.6 tails 0.087 per read vs real 0.013; real degraded tails look
+# like junk) and aligned insertions on expanded reads are 1.01 % vs real 1.33 %; upgrade: a junk-like degraded tail
+# model and a refit ins_rate (normal reads 0.54 % aligned vs real 0.71 %).
 # end_junk: 15 % of reads carry random junk (10-25 % of their length) at the 3' end, which aligners soft-clip, as
 # 11-19 % of real panel reads do (> 10 % clipped).
 # ponytail: the junk is uniform random sequence, not real adapter or chimera sequence; upgrade: a
@@ -26,4 +29,4 @@
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0005", gc_run_ins = "0.05", end_junk = "0.15", foldback = "0.04", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }
+params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0005", gc_run_ins = "0.15", gc_run_ins_after = "150", end_junk = "0.15", foldback = "0.04", error_rate = "0.010", ins_rate = "0.0050", del_rate = "0.0100", qual = "20" }
