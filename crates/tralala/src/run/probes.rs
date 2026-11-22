@@ -1,7 +1,7 @@
-//! Library BED inputs: `probes = { bed, ... }` and `background = "<bed>"` on `wgs`,
+//! Library BED inputs: `probes = { bed, ... }`, `background = "<bed>"` and `background_snps` on `wgs`,
 //! `cuts = "<bed>"` on `cas9`.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
@@ -35,7 +35,18 @@ pub(super) fn load(
     let mut background = BTreeMap::new();
     for (i, lib) in cfg.library.iter().enumerate() {
         if let Some(path) = lib.background() {
-            background.insert(i, load_background(cfg, (i, path), loci, inputs)?);
+            let mut haps = load_background(cfg, (i, path), loci, inputs)?;
+            if let Some(snps) = lib.background_snps() {
+                let text = fs::read_to_string(snps).map_err(ctx(snps))?;
+                apply_background_snps(snps, &text, &mut haps)?;
+                inputs.insert(
+                    format!("background/{i}/snps"),
+                    Value::String(sha256_hex(text.as_bytes())),
+                );
+            }
+            background.insert(i, haps);
+        } else if lib.background_snps().is_some() {
+            return Err(format!("library {i}: background_snps needs background"));
         }
         match lib {
             Library::Wgs {
@@ -157,6 +168,44 @@ fn load_background(
     Ok(haps)
 }
 
+/// Apply `chrom pos ref alt` SNVs (1-based genomic) to the background haplotypes, keeping the
+/// base's case. A wrong `ref`, a position in no interval or two SNVs on one base stop the run.
+fn apply_background_snps(path: &str, text: &str, haps: &mut [(String, Assembled)]) -> Res<()> {
+    let specs = tralala_core::snp::parse_tsv(text).map_err(ctx(path))?;
+    let mut seen = BTreeSet::new();
+    for s in &specs {
+        let (chrom, p0) = (&s.haplotype, s.pos - 1);
+        if !seen.insert((chrom.clone(), p0)) {
+            return Err(format!("{path}: two SNVs at {chrom}:{}", s.pos));
+        }
+        let hit = haps.iter_mut().find_map(|(c, h)| {
+            let MapKind::Flank { ref_start0: a } = h.map[0].kind else {
+                return None;
+            };
+            (c == chrom && a <= p0 && p0 < a + h.sequence.len() as u64).then_some((a, h))
+        });
+        let Some((a, h)) = hit else {
+            return Err(format!(
+                "{path}: {chrom}:{} is in no background interval",
+                s.pos
+            ));
+        };
+        let b = &mut h.sequence[usize::try_from(p0 - a).map_err(|e| e.to_string())?];
+        if b.to_ascii_uppercase() != s.ref_base {
+            return Err(format!(
+                "{path}: {chrom}:{} ref {} but the reference has {}",
+                s.pos, s.ref_base as char, *b as char
+            ));
+        }
+        *b = if b.is_ascii_lowercase() {
+            s.alt.to_ascii_lowercase()
+        } else {
+            s.alt
+        };
+    }
+    Ok(())
+}
+
 fn read_checked(
     cfg: &RunConfig,
     path: &str,
@@ -183,4 +232,44 @@ fn read_checked(
         }
     }
     Ok((text, bed))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn haps() -> Vec<(String, Assembled)> {
+        let map = vec![MapRecord {
+            hap_start: 0,
+            hap_end: 8,
+            kind: MapKind::Flank { ref_start0: 100 },
+        }];
+        let name = "background1".to_string();
+        vec![(
+            "chr1".to_string(),
+            Assembled {
+                name,
+                sequence: b"ACGTacgt".to_vec(),
+                map,
+            },
+        )]
+    }
+
+    #[test]
+    fn background_snps_edit_in_place_and_stop_on_bad_rows() {
+        let mut h = haps();
+        apply_background_snps("s", "chr1\t102\tC\tT\nchr1\t106\tC\tG\n", &mut h).unwrap();
+        assert_eq!(h[0].1.sequence, b"ATGTaggt", "1-based genomic, case kept");
+        for bad in [
+            "chr1\t102\tG\tT\n",
+            "chr1\t200\tA\tT\n",
+            "chr2\t102\tC\tT\n",
+            "chr1\t101\tA\tT\nchr1\t101\tA\tG\n",
+        ] {
+            assert!(
+                apply_background_snps("s", bad, &mut haps()).is_err(),
+                "{bad:?}"
+            );
+        }
+    }
 }
