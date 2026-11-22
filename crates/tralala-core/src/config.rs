@@ -260,6 +260,10 @@ pub enum Library {
         /// `background{k}` at the library coverage (off-target sinks for exomes and panels).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         background: Option<String>,
+        /// TSV `chrom  pos  ref  alt` (1-based genomic) of SNVs applied to the `background`
+        /// haplotypes: homozygous, since each interval is one haplotype at the library coverage.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        background_snps: Option<String>,
     },
     Amplicon {
         assay: String,
@@ -498,6 +502,17 @@ impl Library {
     pub fn background(&self) -> Option<&str> {
         match self {
             Self::Wgs { background, .. } => background.as_deref(),
+            _ => None,
+        }
+    }
+
+    /// The library's `background_snps` TSV, when a WGS library sets it.
+    #[must_use]
+    pub fn background_snps(&self) -> Option<&str> {
+        match self {
+            Self::Wgs {
+                background_snps, ..
+            } => background_snps.as_deref(),
             _ => None,
         }
     }
