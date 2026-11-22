@@ -9,7 +9,7 @@ A `tralala simulate` run writes into `run.out_dir`:
 | `truth.vcf` | caller-facing truth, one record per locus (below) |
 | `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
 | `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `hap_start`/`hap_end` = the template span (a pair's whole fragment), while `first_unit`/`last_unit`/`variants` come from the sequenced bases only (for a pair, the R1 and R2 ends of the fragment, not the gap between them) and `spans_repeat` = one read or one mate covers every unit from the first to the last plus a flanking base on each side, i.e. the `truth.vcf` locus interval for packs without outer `reference` segments; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, a cas9 off-target molecule or an adaptive-sampling reject, below), and BAM + `.bai` when a library aligns |
-| `provenance.json` | fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
+| `provenance.json` | written last, so a run directory without it is incomplete (a simulator failed after `truth.json` was written; score nothing there, `tools/cellguard.py`): fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
 | `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
 

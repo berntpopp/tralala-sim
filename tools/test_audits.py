@@ -324,5 +324,23 @@ class Ghostaff(unittest.TestCase):
         self.assertEqual(dict(hit), {("T", "G", "filtered"): 1})
 
 
+class Cellguard(unittest.TestCase):
+    def test_flags_incomplete_runs_missing_reads_and_calls(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from cellguard import gaps
+        with tempfile.TemporaryDirectory() as tmp:
+            ok, empty = Path(tmp) / "runs/a/c/sweep-0000", Path(tmp) / "runs/a/c/sweep-0001"
+            for sw in (ok, empty):
+                (sw / "reads").mkdir(parents=True)
+                (sw / "truth.json").write_text("[]")
+            (ok / "provenance.json").write_text("{}")
+            (ok / "reads/L0.bam").write_text("x")
+            (ok / "bench/L0.T.tralala_pack").mkdir(parents=True)
+            (ok / "bench/L0.T.tralala_pack/calls.vcf").write_text("##x\n")
+            n, bad = gaps(tmp, ["T"])
+        self.assertEqual(n, 2)
+        self.assertEqual(dict(bad), {"incomplete run (no provenance.json)": 1, "no reads": 1, "no calls.vcf for T": 1})
+
+
 if __name__ == "__main__":
     unittest.main()
