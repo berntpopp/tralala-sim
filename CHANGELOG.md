@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- adapters: `native_ont_panel` ins_rate 0.0050 -> 0.0067: aligned insertions 0.69 % on normal and 1.30 % on expanded C9orf72 panel reads (real 0.71 % / 1.33 %) (#162). Changes ONT panel outputs.
+
 - library: `background_snps`, homozygous SNVs on `background` haplotypes (TSV chrom pos ref alt). Lets a reference-length catalogue cell carry real-like flank variants, e.g. a half-unit motif extension at a TG locus that makes a caller's edge tie.
 
 - native: `gc_run_ins_after`, the onset (bases into a G/C run) of `gc_run_ins`; default 0 keeps outputs byte-identical. `native_ont_panel` now uses `gc_run_ins` 0.15 from 150 bp: censored reads per read at an expanded C9orf72 tract 0.018 (real 0.025; was 0.078) with normal-allele spanning kept (#162). Changes ONT panel outputs.
