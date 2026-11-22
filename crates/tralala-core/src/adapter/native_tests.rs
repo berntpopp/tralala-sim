@@ -277,3 +277,33 @@ fn gc_run_ins_adds_insertions_only_inside_gc_runs() {
     let bp = NativeBasic::from_def(&def(", gc_run_ins = \"0.1\", gc_run_bp = \"20\"")).unwrap();
     assert_eq!(bp.gc_run_bp, 20, "gc_run_bp is valid with gc_run_ins alone");
 }
+
+#[test]
+fn gc_run_ins_after_spares_short_runs_and_run_starts() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", gc_run_ins = \"0.3\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let a = NativeBasic::from_def(&def(", gc_run_ins_after = \"60\"")).unwrap();
+    let short = format!("{}{}", "AT".repeat(50), "GGGGCC".repeat(5)).into_bytes();
+    assert_eq!(
+        a.with_errors(&short, &mut Stream::new(2, "a")),
+        short,
+        "a 30 bp run stays clean"
+    );
+    let long = "GGGGCC".repeat(100).into_bytes();
+    let out = a.with_errors(&long, &mut Stream::new(2, "a"));
+    assert_eq!(
+        &out[..60],
+        &long[..60],
+        "the first 60 bp of a long run stay clean"
+    );
+    assert!(out.len() > long.len() + 100, "degraded past the onset");
+    let paired = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"500\", read_len_sd = \"1\", gc_run_ins_after = \"60\" }\n",
+    )
+    .unwrap();
+    assert!(NativeBasic::from_def(&paired).is_err(), "needs gc_run_ins");
+}

@@ -111,6 +111,7 @@ const KNOWN: &[&str] = &[
     "duplicate_rate",
     "duplicate_clip",
     "gc_run_bp",
+    "gc_run_ins_after",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -180,6 +181,7 @@ pub(super) fn stall_param(
 /// The read-shape params, each only valid with the feature it shapes. Defaults are today's values.
 pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
+    pub(super) gc_run_ins_after: usize,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -201,7 +203,7 @@ const MAX_PCT: u64 = 100;
 impl Shape {
     pub(super) fn from_def(
         def: &AdapterDef,
-        (stall, junk, fold, clip): (f64, f64, f64, f64),
+        (stall, ins, junk, fold, clip): (f64, f64, f64, f64, f64),
         p: &mut Vec<String>,
     ) -> Self {
         let gc_run_bp = param(def, "gc_run_bp", p).unwrap_or(GC_RUN_BP);
@@ -213,12 +215,14 @@ impl Shape {
                 p.push(format!("param {key} needs {feature}"));
             }
         };
-        needs("gc_run_bp", stall, "gc_run_stall or gc_run_ins");
+        needs("gc_run_bp", stall + ins, "gc_run_stall or gc_run_ins");
+        needs("gc_run_ins_after", ins, "gc_run_ins");
         needs("end_junk_pct", junk, "end_junk");
         needs("foldback_pct", fold, "foldback");
         needs("duplicate_clip_bp", clip, "duplicate_clip");
         Self {
             gc_run_bp,
+            gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
