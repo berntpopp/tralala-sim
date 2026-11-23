@@ -585,7 +585,13 @@ impl ReadSimulator for NativeBasic {
             let plus = rng.below(2) == 0;
             let (mut s0, mut e0) = (0u64, seq.len() as u64);
             if self.gc_run_stall > 0.0 {
-                rl = stall_len(seq, plus, (self.gc_run_stall, self.gc_run_bp), &mut rng);
+                // the stall acts on the part the read can reach (read_len caps it), not the whole template
+                let part = if plus {
+                    &seq[..rl]
+                } else {
+                    &seq[seq.len() - rl..]
+                };
+                rl = stall_len(part, plus, (self.gc_run_stall, self.gc_run_bp), &mut rng);
                 (s0, e0) = stalled_origin(s0, e0, rl, plus);
             }
             let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));
