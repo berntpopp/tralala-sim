@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- native: `gc_run_read_frac`, the share of single-end reads that `gc_run_ins` / `gc_run_derail` act on (one draw per read; default 1 draws nothing, so older configs are byte-identical). A per-base rate on every read cannot keep clean long spanning ONT reads and junk tails together (#162).
+
 - native: `gc_run_derail`, a per-base probability inside G/C runs (from `gc_run_ins_after`) that the rest of a single-end read becomes uniform random sequence: real degraded ONT tails after an expanded C9orf72 tract are junk (GC ~0.47), while `gc_run_ins` alone gives mid-purity tails (#162). Off by default; older configs are byte-identical.
 
 - library: the `gc = "pcr_free"` preset is measured instead of guessed: HG002 NovaSeq PCR-free 30x fragment-GC survival (`tools/gcband.py`, new), a hump to 1.15 at GC 0.65 and 0.87 / 0.81 at 0.825 / 0.875 (was a linear fall from 0.7 to 0.5 at 1.0). Changes outputs of configs using `gc = "pcr_free"`.

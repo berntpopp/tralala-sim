@@ -46,6 +46,10 @@ pub struct NativeBasic {
     /// `gc_run_ins` and `gc_run_derail` start this many bases into each run (param `gc_run_ins_after`, default 0): ONT basecalls
     /// degrade deep inside long `GGGGCC` tracts while short runs and their flanks stay clean.
     pub gc_run_ins_after: usize,
+    /// Share of reads that `gc_run_ins` and `gc_run_derail` act on (param `gc_run_read_frac`, default 1): real ONT
+    /// reads through an expanded tract either degrade or stay clean, so a per-base rate on every read cannot keep
+    /// clean long spanning reads and junk tails together (#162). One draw per read, none at 1.
+    pub gc_run_read_frac: f64,
     /// Probability that a single-end read carries random non-template sequence (`end_junk_pct` of
     /// its length) at one end, which aligners soft-clip (ONT adapter / chimera ends); 0: off.
     pub end_junk: f64,
@@ -127,6 +131,7 @@ impl NativeBasic {
             gc_run_derail,
             gc_run_bp: shape.gc_run_bp,
             gc_run_ins_after: shape.gc_run_ins_after,
+            gc_run_read_frac: shape.gc_run_read_frac,
             end_junk,
             end_junk_pct: shape.end_junk_pct,
             foldback,
@@ -201,10 +206,11 @@ impl NativeBasic {
     /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
         let mut out = Vec::with_capacity(bases.len());
-        // ponytail: one uniform extra insertion rate in every G/C run; upgrade: per-read degradation and a fitted
+        // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
         // substitution / deletion share
-        let runs = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
-            .then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
+        let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
+            && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
+        let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
         for (i, &b) in bases.iter().enumerate() {
             if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
