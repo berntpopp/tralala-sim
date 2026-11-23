@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Bug Fixes
 
-- adapters: `native_ont_panel` refit with per-read G/C-run degradation (`gc_run_read_frac` 0.5, `gc_run_derail` 0.002, `gc_run_stall` 0.0002): mid-purity one-anchor tails 0.074 -> 0.023 per read (real 0.013), long C9orf72 alleles keep spanning reads, at the cost of more motif-pure tails (0.044-0.061 vs real 0.025) (#162). Changes outputs of configs using `native_ont_panel`.
+- adapters: `native_ont_panel` refit with per-read G/C-run degradation (`gc_run_read_frac` 0.5, `gc_run_derail` 0.002, `gc_run_stall` 0.0002): mid-purity one-anchor tails 0.074 -> 0.023 per read (real 0.013), long C9orf72 alleles keep spanning reads, at the cost of more motif-pure tails (0.044-0.074 vs real 0.025) (#162). Changes outputs of configs using `native_ont_panel`.
 
 - native: template reads (`cas9` / `amplicon` libraries) with `gc_run_stall` ignored `read_len`: a read that did not stall read its whole template. The stall now acts on the part the read can reach. Changes outputs of template libraries on adapters with `gc_run_stall` (e.g. `native_ont_panel`).
 
