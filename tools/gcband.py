@@ -8,7 +8,9 @@ With REGIONS=<bed> (simulated cells: reads exist only inside the simulated inter
 must lie wholly inside one interval, the expected ones uniform over the union of intervals. On a sim cell this
 recovers the configured `gc` curve within 0.01 (gaarep, 20 sweeps). Drawing each expected placement inside the
 observed fragment's own interval does not: fragment GC follows interval GC, so it attenuates toward 1 (0.96 for 0.82).
-    [REGIONS=bed] [MAPQ=30] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
+EDGES=e1,e2,... sets the bin edges (must include 0.4 and 0.5: the base bin); RATIO=a:b prints the pooled survival of
+GC >= a over [b, a) with its block-bootstrap CI (default 0.9:0.85, when both are edges).
+    [REGIONS=bed] [MAPQ=30] [EDGES=..] [RATIO=a:b] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
 import array
 import bisect
 import collections
@@ -19,8 +21,22 @@ import subprocess
 import sys
 
 EDGES = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9]
-NAMES = ["<0.30", "0.30-0.40", "0.40-0.50", "0.50-0.60", "0.60-0.70", "0.70-0.80", "0.80-0.85", "0.85-0.90", ">=0.90"]
-BASE = 2
+
+
+def names(edges):
+    lo = [f"<{edges[0]:.2f}"] + [f"{a:.2f}-{b:.2f}" for a, b in zip(edges, edges[1:])] + [f">={edges[-1]:.2f}"]
+    return lo
+
+
+def set_edges(edges):
+    """Rebind the bins (EDGES, NAMES, BASE = the 0.40-0.50 bin); the base bin must exist."""
+    global EDGES, NAMES, BASE
+    if 0.4 not in edges or 0.5 not in edges or edges.index(0.5) != edges.index(0.4) + 1 or edges != sorted(edges):
+        sys.exit("EDGES must be increasing and contain 0.4 and 0.5 next to each other")
+    EDGES, NAMES, BASE = edges, names(edges), edges.index(0.4) + 1
+
+
+set_edges(EDGES)
 
 
 def gbin(g):
@@ -110,27 +126,48 @@ def tally(bams, ref, chroms, iv, mapq, maxfrag, rng):
     return obs, exp
 
 
-def report(obs, exp, rng, reps=200):
+def ratio(obs, exp, blocks, a, b):
+    """Pooled O/E of GC >= a over GC in [b, a): survival above a relative to the band below it."""
+    _, o, e = oe(obs, exp, blocks)
+    hi = [i for i in range(len(NAMES)) if i > 0 and EDGES[i - 1] >= a]
+    mid = [i for i in range(len(NAMES)) if 0 < i < len(EDGES) and EDGES[i - 1] >= b and EDGES[i] <= a]
+    num, den = sum(o[i] for i in hi) / max(1, sum(e[i] for i in hi)), sum(o[i] for i in mid) / max(1, sum(e[i] for i in mid))
+    return num / den if den else float("nan")
+
+
+def ci(v):
+    v = sorted(x for x in v if x == x)
+    return f"[{v[int(0.025 * len(v))]:.3f}, {v[int(0.975 * len(v)) - 1]:.3f}]" if v else "-"
+
+
+def report(obs, exp, rng, reps=200, rat=None):
     blocks = sorted({k[:2] for k in obs} | {k[:2] for k in exp})
     point, o, e = oe(obs, exp, blocks)
-    boots = [oe(obs, exp, [rng.choice(blocks) for _ in blocks])[0] for _ in range(reps)]
+    draws = [[rng.choice(blocks) for _ in blocks] for _ in range(reps)]
+    boots = [oe(obs, exp, d)[0] for d in draws]
     out = ["bin\tn_obs\tn_exp\tOE_norm\tci95"]
     for i, nm in enumerate(NAMES):
-        v = sorted(b[i] for b in boots if b[i] == b[i])
-        ci = f"[{v[int(0.025 * len(v))]:.3f}, {v[int(0.975 * len(v)) - 1]:.3f}]" if v else "-"
-        out.append(f"{nm}\t{o[i]}\t{e[i]}\t{point[i]:.3f}\t{ci}")
+        out.append(f"{nm}\t{o[i]}\t{e[i]}\t{point[i]:.3f}\t{ci(b[i] for b in boots)}")
+    if rat:
+        a, b = rat
+        r = ratio(obs, exp, blocks, a, b)
+        out.append(f"ratio >={a} / {b}-{a}\t{r:.3f}\t{ci(ratio(obs, exp, d, a, b) for d in draws)}")
     return "\n".join(out)
 
 
 def main(argv):
     bams, ref, chroms = argv[1].split(","), argv[2], argv[3].split(",")
     maxfrag = int(argv[4]) if len(argv) > 4 else 1000
+    if os.environ.get("EDGES"):
+        set_edges([float(x) for x in os.environ["EDGES"].split(",")])
+    a, b = (float(x) for x in os.environ.get("RATIO", "0.9:0.85").split(":"))
+    rat = (a, b) if a in EDGES and b in EDGES else None
     iv = read_bed(os.environ["REGIONS"]) if os.environ.get("REGIONS") else {}
     if chroms == ["all"]:
         chroms = sorted(iv)
     rng = random.Random(20261123)
     obs, exp = tally(bams, ref, chroms, iv, int(os.environ.get("MAPQ", "30")), maxfrag, rng)
-    print(report(obs, exp, rng))
+    print(report(obs, exp, rng, rat=rat))
 
 
 if __name__ == "__main__":
