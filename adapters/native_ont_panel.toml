@@ -10,9 +10,10 @@
 # with gc_run_ins below); size-matched cell, censored 0.029 per read (real 0.025).
 # gc_run_stall: reads stop inside G/C runs >= 12 bp at 0.05 % per bp (pore stalls). Each real expanded panel keeps
 # spanning reads up to its full allele (1034 / 1265 u); 0.1-0.4 % gave none at >= 426 u (sim spanning per read at the
-# tract 0.068, real 0.074). ponytail: at 0.05 % the sim still has NO spanning read at 1034 / 1265 u (P(through a
-# 6-7.6 kb tract) ~ e^-3.5), so long alleles see no spanning evidence (harsher than real); 0.02 % restores them but
-# shifts tail purity (#162 fit grid); upgrade: per-read degradation (a share of reads degrade, the rest stay clean).
+# tract 0.068, real 0.074). ponytail: at 0.05 % long alleles rarely span: by manifest truth 1 read per 3 runs at 1034
+# and at 1265 u (0 stall: 7-10 and 6 per 3 runs), vs >= 1 in each real panel, so long alleles see less spanning
+# evidence than real; 0.02 % gives 7 / 1 per 3 runs but shifts tail purity (#162 fit grid); upgrade: per-read
+# degradation (a share of reads degrade, the rest stay clean).
 # gc_run_ins / gc_run_ins_after: 15 % extra insertions per base, starting 150 bp into each such run (degraded
 # basecalls deep inside long GGGGCC tracts; short runs such as a normal 2-8 u allele and the GC-rich flank anchors stay
 # clean). Size-matched cell, per read at the tract (real / sim): reads whose alignment ends inside the tract 0.24 / 0.25,
