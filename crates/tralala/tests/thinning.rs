@@ -350,7 +350,7 @@ fn presets_parse_and_unknown_names_are_errors() {
     );
     let free_explicit = ok(
         "explicit_free",
-        "stutter = { per_unit = 0.002, expand_fraction = 0.35 }\ngc = [[0.7, 1.0], [1.0, 0.5]]\n",
+        "stutter = { per_unit = 0.002, expand_fraction = 0.35 }\ngc = [[0.0, 0.93], [0.35, 0.94], [0.45, 1.0], [0.55, 1.077], [0.65, 1.147], [0.75, 1.111], [0.825, 0.866], [0.875, 0.809], [1.0, 0.7]]\n",
         1,
     );
     assert_eq!(
