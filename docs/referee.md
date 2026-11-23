@@ -4,6 +4,27 @@ The simulated benchmark state each tralala-sim release used to judge a caller re
 (not in git: they are large, and some derive from real-data calibration); this page pins them so a verdict can be
 reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-bench`, `C` = the unmirrored data tree.
 
+## v0.6.0 — judged caller v0.5.0
+
+Caller v0.5.0 = `2e8232c` (code `d79aa42`, tag `it4P119`, the freeze BASE); full `rbase.sh` round vs `it4P117`
+(caller main `1573e35`): `rbasegate.sh` guard 0, every cell identical except `catdense` 3 GT changes, all wrong ->
+right, 0 right -> wrong (`C/bin2/catgt.py A B CELL...`: reference-ness transitions with FILTER; `gqdiff.py` 0 GQ moves
+outside `catdense`). The r1 of that fix (`c036d41`, `it4P118`) was held: 13 of 14 right -> wrong were one (AG)16 locus
+called 16/17 PASS at GQ 15. Cells and gates added since v0.5.0:
+
+- **Gate policy** (`rbasegate.sh` header): ABSOLUTE (|median err| <= max(2u, 5 %) or CI contains 0, plus capstep and
+  LB) on `gcfam` gcchm rows, `gcfamc2`, `lowdepthd10/15` (flat CHM top); RELATIVE (no significant worsening vs BASE)
+  on `gcfam` gchg2 rows and `lowdepthh10/15` (sloped HG002 top, expected ~-10u bias: `c9pow` gchg2 - gcnone -7.5
+  [-11, -3]); report-only `lowdepthc10/15` (old steep top), `gcreal219` medians (LB >= 0.95 stays a gate), `lowdepthg`.
+- **GC curve**: `pcr_free` preset measured on whole-genome HG002 (`tools/gcband.py`, chr1-22; capped survival ratio
+  0.9:0.85:0.95 HG002 0.810 [0.642, 1.105], CHM 1.016 [0.763, 1.368]; the >= 0.95 bin is artefact). The caller's
+  `top_slope_ratio` default 1.0 (user decision) assumes the flat CHM top.
+- **New cells**: `fmr1pow`, `c9pow` (power cells for long-cap undercall, `c9pow-truth.tsv`), `gcfamc2`, `gcchm2`,
+  `lowdepthd10/15`, `lowdepthh10/15`, `lowdepthc10/15`, `straypool2` (FXN mosaic on the full `gaarep` background;
+  replaces `straypool` once its BASE read is clean).
+- **ONT**: `native_ont_panel` refit on paired arms (per-molecule streams, #249); open: motif-pure one-anchor tails
+  2-3x real (#162).
+
 ## v0.5.0 — judged caller v0.4.0
 
 Caller v0.4.0 = `e07f97a` (code `1d61206`, tag `it4P111`); its calls equal `it4P110` (frozen main `587b170`) except the
