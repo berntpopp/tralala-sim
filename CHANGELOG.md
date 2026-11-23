@@ -12,6 +12,8 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- native: each molecule's read draws (length, stall, errors, G/C-run degradation, duplicates) and each template's draws (strand, stall, errors) use their own RNG stream (`native/read/{m}`, `native/t/{idx}`); placement and strand stay on `native`. A param that only changes read draws (error or G/C-run rates) now leaves every molecule's placement in place, so adapter arms are paired (common random numbers) instead of independent realizations (#162: same-param arms differed 25 % in spanning reads, 6 % shared templates). Changes the read bases of every native config (same config + seed stays byte-identical); distributions are unchanged.
+
 - native: `gc_run_read_frac`, the share of single-end reads that `gc_run_ins` / `gc_run_derail` act on (one draw per read; default 1 draws nothing, so older configs are byte-identical). A per-base rate on every read cannot keep clean long spanning ONT reads and junk tails together (#162).
 
 - native: `gc_run_derail`, a per-base probability inside G/C runs (from `gc_run_ins_after`) that the rest of a single-end read becomes uniform random sequence: real degraded ONT tails after an expanded C9orf72 tract are junk (GC ~0.47), while `gc_run_ins` alone gives mid-purity tails (#162). Off by default; older configs are byte-identical.
