@@ -113,6 +113,7 @@ const KNOWN: &[&str] = &[
     "duplicate_clip",
     "gc_run_bp",
     "gc_run_ins_after",
+    "gc_run_read_frac",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -190,6 +191,7 @@ pub(super) fn stall_param(
 pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
+    pub(super) gc_run_read_frac: f64,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -229,12 +231,14 @@ impl Shape {
             "gc_run_stall, gc_run_ins or gc_run_derail",
         );
         needs("gc_run_ins_after", ins, "gc_run_ins or gc_run_derail");
+        needs("gc_run_read_frac", ins, "gc_run_ins or gc_run_derail");
         needs("end_junk_pct", junk, "end_junk");
         needs("foldback_pct", fold, "foldback");
         needs("duplicate_clip_bp", clip, "duplicate_clip");
         Self {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
+            gc_run_read_frac: read_frac(def, p),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -271,4 +275,13 @@ pub(super) fn range(
             default
         }
     }
+}
+
+/// `gc_run_read_frac` in (0, 1], default 1 (every read degrades in G/C runs).
+fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
+    let v: f64 = param(def, "gc_run_read_frac", p).unwrap_or(1.0);
+    if !(v > 0.0 && v <= 1.0) {
+        p.push("param gc_run_read_frac must be in (0, 1]".into());
+    }
+    v
 }

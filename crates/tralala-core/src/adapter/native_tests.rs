@@ -394,3 +394,49 @@ fn template_reads_with_gc_run_stall_keep_the_read_len_cap() {
         "read_len caps a read that does not stall"
     );
 }
+
+#[test]
+fn gc_run_read_frac_degrades_a_share_of_reads_and_leaves_the_rest_clean() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", gc_run_ins = \"0.2\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = format!("{}{}", "AT".repeat(100), "GGGGCC".repeat(100)).into_bytes();
+    let a = NativeBasic::from_def(&def(", gc_run_read_frac = \"0.3\"")).unwrap();
+    let mut degraded = 0;
+    for s in 0..400 {
+        let out = a.with_errors(&seq, &mut Stream::new(s, "frac"));
+        if out == seq {
+            continue;
+        }
+        assert!(
+            out.len() > seq.len() + 40,
+            "a degraded read is degraded in full"
+        );
+        degraded += 1;
+    }
+    assert!(
+        (90..150).contains(&degraded),
+        "about 30 % of 400 reads degrade: {degraded}"
+    );
+    let all = NativeBasic::from_def(&def(", gc_run_read_frac = \"1\"")).unwrap();
+    let plain = NativeBasic::from_def(&def("")).unwrap();
+    assert_eq!(
+        all.with_errors(&seq, &mut Stream::new(3, "f")),
+        plain.with_errors(&seq, &mut Stream::new(3, "f")),
+        "1 is the default and draws nothing extra"
+    );
+    for bad in [", gc_run_read_frac = \"0\"", ", gc_run_read_frac = \"1.5\""] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+    let no_runs = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"500\", read_len_sd = \"1\", gc_run_read_frac = \"0.5\" }\n",
+    )
+    .unwrap();
+    assert!(
+        NativeBasic::from_def(&no_runs).is_err(),
+        "needs gc_run_ins or gc_run_derail"
+    );
+}
