@@ -31,6 +31,23 @@ class GcbandTest(unittest.TestCase):
         self.assertAlmostEqual(point[gcband.BASE], 1.0)
         self.assertIn("0.500\t[0.500, 0.500]", gcband.report(obs, exp, random.Random(1), reps=20))
 
+    def test_finer_edges_and_ratio(self):
+        gcband.set_edges([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.875, 0.9, 0.925, 0.95])
+        try:
+            self.assertEqual(gcband.NAMES[gcband.BASE], "0.40-0.50")
+            self.assertEqual(gcband.NAMES[-1], ">=0.95")
+            obs, exp = collections.Counter(), collections.Counter()
+            for blk in range(5):
+                for i in range(len(gcband.NAMES)):
+                    exp[("c", blk, i)] = 100
+                    top = gcband.EDGES[i - 1] >= 0.9 if i else False
+                    obs[("c", blk, i)] = 40 if top else 80 if gcband.EDGES[i - 1] >= 0.85 and i < len(gcband.EDGES) else 100
+            blocks = [("c", b) for b in range(5)]
+            self.assertAlmostEqual(gcband.ratio(obs, exp, blocks, 0.9, 0.85), 0.5)
+            self.assertIn("ratio >=0.9 / 0.85-0.9\t0.500", gcband.report(obs, exp, random.Random(1), 20, (0.9, 0.85)))
+        finally:
+            gcband.set_edges([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9])
+
 
 if __name__ == "__main__":
     unittest.main()
