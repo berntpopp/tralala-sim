@@ -369,3 +369,28 @@ fn gc_run_derail_turns_the_rest_of_the_read_into_junk() {
     .unwrap();
     assert!(NativeBasic::from_def(&paired).is_err(), "single-end only");
 }
+
+#[test]
+fn template_reads_with_gc_run_stall_keep_the_read_len_cap() {
+    use crate::adapter::{ReadSimulator, TemplateJob};
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"1000\", read_len_sd = \"1\", gc_run_stall = \"0.0001\" }\n",
+    )
+    .unwrap();
+    let nb = NativeBasic::from_def(&def).unwrap();
+    // 8 kb templates, no G/C run: nothing stalls, so every read is exactly read_len
+    let t = b"ACGT".repeat(2000);
+    let seqs: Vec<&[u8]> = vec![&t; 20];
+    let out = nb
+        .simulate_templates(&TemplateJob {
+            record: "h",
+            templates: &seqs,
+            seed: 3,
+            threads: 1,
+        })
+        .unwrap();
+    assert!(
+        out.reads.r1.iter().all(|r| r.seq.len() == 1000),
+        "read_len caps a read that does not stall"
+    );
+}
