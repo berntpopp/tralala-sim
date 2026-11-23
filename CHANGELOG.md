@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- native: template reads (`cas9` / `amplicon` libraries) with `gc_run_stall` ignored `read_len`: a read that did not stall read its whole template. The stall now acts on the part the read can reach. Changes outputs of template libraries on adapters with `gc_run_stall` (e.g. `native_ont_panel`).
+
 ### Features
 
 - native: `gc_run_derail`, a per-base probability inside G/C runs (from `gc_run_ins_after`) that the rest of a single-end read becomes uniform random sequence: real degraded ONT tails after an expanded C9orf72 tract are junk (GC ~0.47), while `gc_run_ins` alone gives mid-purity tails (#162). Off by default; older configs are byte-identical.
