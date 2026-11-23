@@ -8,17 +8,18 @@
 # enrichment is the on-target depth: real panels show 18-38 reads at a locus, e.g. coverage 6 with enrichment 5).
 # ins_rate 0.0067: aligned insertions on normal reads 0.69 % (real 0.71 %); on expanded reads 1.17-1.20 % with the
 # G/C-run model below (real 1.33 %; ponytail: ~10 % low, more gc_run_ins did not raise it beyond realization noise).
-# G/C-run model (size-matched cell `ontsz`, two realizations, rates per read at the tract, real in brackets):
+# G/C-run model (size-matched cell `ontsz`, three realizations, one paired with the previous adapter (#249), rates
+# per read at the tract, real in brackets):
 # - gc_run_stall 0.02 % per bp inside G/C runs >= 12 bp (pore stalls): long alleles keep some spanning reads,
 #   1-5 per 3 runs at 1034 / 1265 u (0.05 % gave 0-1, 0.1-0.4 % none at >= 426 u; each real panel spans its allele).
 # - gc_run_read_frac 0.5: half the reads degrade inside such runs, the rest read cleanly (real tails are pure or junk).
 #   Degraded reads get 15 % extra insertions per base (gc_run_ins) and derail at 0.2 % per base (gc_run_derail: the rest
 #   of the read becomes random sequence, soft-clipped), both from 150 bp into a run (gc_run_ins_after), so a normal 2-8 u
 #   allele and the GC-rich flank anchors stay clean.
-# - Spanning 0.085 / 0.081 (0.074); mid-purity tails (0.2-0.6) 0.023 (0.013; was 0.074 with every read degrading);
-#   one-anchor tails junk-like, purity q50 0.07-0.12. Summed |log(sim/real)| over spanning, pure and mid tails: 1.27-1.55
-#   (previous adapter 1.91).
-# ponytail: motif-pure (censored) tails 0.044-0.061 per read (0.025): clean reads that end inside a long tract by
+# - Spanning 0.081-0.085 (0.074); mid-purity tails (0.2-0.6) 0.023-0.028 (0.013; was 0.074-0.077 with every read degrading);
+#   one-anchor tails junk-like, purity q50 0.07-0.32. Summed |log(sim/real)| over spanning, pure and mid tails: 1.27-1.96
+#   (previous adapter 1.91-2.20; paired on the same molecules 1.96 vs 2.20).
+# ponytail: motif-pure (censored) tails 0.044-0.074 per read (0.025): clean reads that end inside a long tract by
 # length or stall keep a pure tail, which real data rarely show (something removes or impures them before or at
 # alignment); upgrade: a real-data look at how reads ending inside expansions align (flags, supplementary share).
 # end_junk: 15 % of reads carry random junk (10-25 % of their length) at the 3' end, which aligners soft-clip, as
