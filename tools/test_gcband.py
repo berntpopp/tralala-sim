@@ -36,6 +36,7 @@ class GcbandTest(unittest.TestCase):
         try:
             self.assertEqual(gcband.NAMES[gcband.BASE], "0.40-0.50")
             self.assertEqual(gcband.NAMES[-1], ">=0.95")
+            self.assertIn("0.85-0.875", gcband.NAMES)   # not rounded to 0.88
             obs, exp = collections.Counter(), collections.Counter()
             for blk in range(5):
                 for i in range(len(gcband.NAMES)):
@@ -45,6 +46,9 @@ class GcbandTest(unittest.TestCase):
             blocks = [("c", b) for b in range(5)]
             self.assertAlmostEqual(gcband.ratio(obs, exp, blocks, 0.9, 0.85), 0.5)
             self.assertIn("ratio >=0.9 / 0.85-0.9\t0.500", gcband.report(obs, exp, random.Random(1), 20, (0.9, 0.85)))
+            obs[("c", 0, len(gcband.NAMES) - 1)] = 5000   # an artefact top bin; the cap at 0.95 leaves it out
+            self.assertAlmostEqual(gcband.ratio(obs, exp, blocks, 0.9, 0.85, 0.95), 0.5)
+            self.assertIn("ratio 0.9-0.95 / 0.85-0.9\t0.500", gcband.report(obs, exp, random.Random(1), 20, (0.9, 0.85, 0.95)))
         finally:
             gcband.set_edges([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9])
 

@@ -8,9 +8,10 @@ With REGIONS=<bed> (simulated cells: reads exist only inside the simulated inter
 must lie wholly inside one interval, the expected ones uniform over the union of intervals. On a sim cell this
 recovers the configured `gc` curve within 0.01 (gaarep, 20 sweeps). Drawing each expected placement inside the
 observed fragment's own interval does not: fragment GC follows interval GC, so it attenuates toward 1 (0.96 for 0.82).
-EDGES=e1,e2,... sets the bin edges (must include 0.4 and 0.5: the base bin); RATIO=a:b prints the pooled survival of
-GC >= a over [b, a) with its block-bootstrap CI (default 0.9:0.85, when both are edges).
-    [REGIONS=bed] [MAPQ=30] [EDGES=..] [RATIO=a:b] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
+EDGES=e1,e2,... sets the bin edges (must include 0.4 and 0.5: the base bin); RATIO=a:b[:c] prints the pooled survival of
+GC in [a, c) (c default: no cap) over [b, a) with its block-bootstrap CI (default 0.9:0.85, when all are edges). The cap
+drops the top bins, where whole-genome counts are few and mapping artefacts (poly-G) can dominate.
+    [REGIONS=bed] [MAPQ=30] [EDGES=..] [RATIO=a:b[:c]] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
 import array
 import bisect
 import collections
@@ -23,9 +24,14 @@ import sys
 EDGES = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9]
 
 
+def fmt(x):
+    """Two decimals, three when needed (0.875 must not print as 0.88)."""
+    s = f"{x:.3f}"
+    return s[:-1] if s.endswith("0") else s
+
+
 def names(edges):
-    lo = [f"<{edges[0]:.2f}"] + [f"{a:.2f}-{b:.2f}" for a, b in zip(edges, edges[1:])] + [f">={edges[-1]:.2f}"]
-    return lo
+    return [f"<{fmt(edges[0])}"] + [f"{fmt(a)}-{fmt(b)}" for a, b in zip(edges, edges[1:])] + [f">={fmt(edges[-1])}"]
 
 
 def set_edges(edges):
@@ -126,10 +132,10 @@ def tally(bams, ref, chroms, iv, mapq, maxfrag, rng):
     return obs, exp
 
 
-def ratio(obs, exp, blocks, a, b):
-    """Pooled O/E of GC >= a over GC in [b, a): survival above a relative to the band below it."""
+def ratio(obs, exp, blocks, a, b, c=float("inf")):
+    """Pooled O/E of GC in [a, c) over GC in [b, a): survival above a relative to the band below it."""
     _, o, e = oe(obs, exp, blocks)
-    hi = [i for i in range(len(NAMES)) if i > 0 and EDGES[i - 1] >= a]
+    hi = [i for i in range(len(NAMES)) if i > 0 and EDGES[i - 1] >= a and (EDGES[i] <= c if i < len(EDGES) else c == float("inf"))]
     mid = [i for i in range(len(NAMES)) if 0 < i < len(EDGES) and EDGES[i - 1] >= b and EDGES[i] <= a]
     num, den = sum(o[i] for i in hi) / max(1, sum(e[i] for i in hi)), sum(o[i] for i in mid) / max(1, sum(e[i] for i in mid))
     return num / den if den else float("nan")
@@ -149,9 +155,10 @@ def report(obs, exp, rng, reps=200, rat=None):
     for i, nm in enumerate(NAMES):
         out.append(f"{nm}\t{o[i]}\t{e[i]}\t{point[i]:.3f}\t{ci(b[i] for b in boots)}")
     if rat:
-        a, b = rat
-        r = ratio(obs, exp, blocks, a, b)
-        out.append(f"ratio >={a} / {b}-{a}\t{r:.3f}\t{ci(ratio(obs, exp, d, a, b) for d in draws)}")
+        a, b, c = (*rat, float("inf"))[:3]
+        r = ratio(obs, exp, blocks, a, b, c)
+        top = f">={a}" if c == float("inf") else f"{a}-{c}"
+        out.append(f"ratio {top} / {b}-{a}\t{r:.3f}\t{ci(ratio(obs, exp, d, a, b, c) for d in draws)}")
     return "\n".join(out)
 
 
@@ -160,8 +167,8 @@ def main(argv):
     maxfrag = int(argv[4]) if len(argv) > 4 else 1000
     if os.environ.get("EDGES"):
         set_edges([float(x) for x in os.environ["EDGES"].split(",")])
-    a, b = (float(x) for x in os.environ.get("RATIO", "0.9:0.85").split(":"))
-    rat = (a, b) if a in EDGES and b in EDGES else None
+    rat = tuple(float(x) for x in os.environ.get("RATIO", "0.9:0.85").split(":"))
+    rat = rat if len(rat) in (2, 3) and all(x in EDGES for x in rat) else None
     iv = read_bed(os.environ["REGIONS"]) if os.environ.get("REGIONS") else {}
     if chroms == ["all"]:
         chroms = sorted(iv)
