@@ -440,3 +440,48 @@ fn gc_run_read_frac_degrades_a_share_of_reads_and_leaves_the_rest_clean() {
         "needs gc_run_ins or gc_run_derail"
     );
 }
+
+#[test]
+fn read_only_params_leave_every_molecule_in_place() {
+    // per-molecule (and per-template) read streams: error or G/C-run rates change read bases, never placements
+    let seq: Vec<u8> = (0..20_000u32)
+        .map(|i| b"ACGT"[(i * 7 % 13 % 4) as usize])
+        .collect();
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Coverage(5.0),
+        seed: 9,
+        threads: 1,
+    };
+    let mut a = nb("normal");
+    let low = a.simulate(&job).unwrap();
+    a.error_rate = 0.05;
+    a.ins_rate = 0.01;
+    let high = a.simulate(&job).unwrap();
+    assert_eq!(
+        low.origins, high.origins,
+        "same molecules, strands and spans"
+    );
+    assert_ne!(low.r1, high.r1, "different read bases");
+    let tpl: Vec<&[u8]> = vec![&seq[..3000], &seq[5000..9000], &seq[10_000..12_000]];
+    let tjob = |nb: &NativeBasic| {
+        nb.simulate_templates(&TemplateJob {
+            record: "h",
+            templates: &tpl,
+            seed: 9,
+            threads: 1,
+        })
+        .unwrap()
+        .reads
+        .origins
+    };
+    let mut b = nb("normal");
+    let before = tjob(&b);
+    b.error_rate = 0.05;
+    assert_eq!(
+        before,
+        tjob(&b),
+        "template strands do not move with read-only params"
+    );
+}
