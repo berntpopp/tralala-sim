@@ -527,12 +527,13 @@ impl ReadSimulator for NativeBasic {
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
         let cov = matches!(job.quantity, Quantity::Coverage(_));
-        let mut i = 0;
+        let (mut i, mut m) = (0, 0u64);
         loop {
             if budget.reads.is_some_and(|n| i >= n) {
                 break;
             }
             let draw = self.place(cov, len, &mut rng);
+            m += 1;
             if !budget.spend(i, draw.charge, &mut crng) {
                 break;
             }
@@ -542,6 +543,9 @@ impl ReadSimulator for NativeBasic {
             let mut end = start + flen;
             let frag = &seq[to_usize(start)..to_usize(end)];
             let plus = rng.below(2) == 0;
+            // Each molecule's read draws (length, stall, errors, duplicates) have their own stream, so a param
+            // that only changes those (error or G/C-run rates) leaves every molecule's placement in place.
+            let mut rng = Stream::new(job.seed, &format!("native/read/{m}"));
             let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
             // a clipped read stops at the window cut, not its molecule end (no fold-back there)
             let whole = end - start == flen && !draw.clipped;
@@ -580,13 +584,13 @@ impl ReadSimulator for NativeBasic {
 
     fn simulate_templates(&self, job: &TemplateJob<'_>) -> crate::Result<SimTemplates> {
         let paired = self.fragment_mean.is_some();
-        let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins, mut templates) =
             (Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for (idx, &seq) in job.templates.iter().enumerate() {
             if seq.is_empty() {
                 return Err(self.sim_err(format!("template t{idx} in {} is empty", job.record)));
             }
+            let mut rng = Stream::new(job.seed, &format!("native/t/{idx}"));
             let mut rl = seq.len().min(self.read_len as usize);
             let plus = rng.below(2) == 0;
             let (mut s0, mut e0) = (0u64, seq.len() as u64);
