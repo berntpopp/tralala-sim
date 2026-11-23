@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here. Generated with git-cliff (`cliff.toml`).
 
-## [Unreleased]
+## [0.5.0] - 2026-11-23
+
+Referee state for caller v0.4.0: `docs/referee.md`.
 
 ### Bug Fixes
 

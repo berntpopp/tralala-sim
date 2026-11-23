@@ -4,7 +4,17 @@ The simulated benchmark state each tralala-sim release used to judge a caller re
 (not in git: they are large, and some derive from real-data calibration); this page pins them so a verdict can be
 reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-bench`, `C` = the unmirrored data tree.
 
-## Unreleased — set of record changes after v0.4.0
+## v0.5.0 — judged caller v0.4.0
+
+Caller v0.4.0 = `e07f97a` (code `1d61206`, tag `it4P111`); its calls equal `it4P110` (frozen main `587b170`) except the
+FILTER split NoReads -> NotAssessable (GT/REPCN changed 0 in every cell). The standing round is one command,
+`C/bin2/rbase.sh SHA TAG BASE_TAG BASE_SHA` (build, battery via `fameround.sh`, every cell below, then `rbasegate.sh`:
+`tools/cellguard.py` on every cell first, ghost affected calls, reference-length calls, TG edge breaks, GC CI,
+capture step, stray IRR, replicate CI, tag diff, far-band). `it4P111` on that round: battery PASS-wrong 95 (pack
+catalogue) / 3 (caller catalogue), exact 1876 / 1878; tgedge2 false het +1 24. Cells added since v0.4.0: `gaarep`
+(GAA/C9 long-allele bias, 13 configs x 20 replicates on a 2.8 Mb background with the ws-36 GC curve), `gcreal219`,
+`lowdepthg10/15`, `lowdepth10/15`, `capedge20`, `straypool`, `tgedge`, `tgedge2` (`background_snps`), `tctpool`,
+`catdense` v1-v6, `misshet`, `dupcap`, `poolccg`. Set of record changes after v0.4.0:
 
 - **v5.4 tune is the tune set of record** (user decision, 2026-11-19), replacing v5.3, which stays as a continuity
   row. v5.3 dropped gcthin and put ~17 % too many fragment ends inside GC >= 0.85 tracts (read-start density
