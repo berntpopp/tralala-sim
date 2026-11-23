@@ -173,24 +173,28 @@ pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
 /// assessable in only 1 of 12 PCR-amplified WGS samples while a 67 % GC CAG repeat was
 /// unaffected, and PCR-free samples covered the CGG repeat. So `pcr` keeps weight 1 up to GC 0.7 and drops steeply to 0.1 at 0.9
 /// and 0.05 at 1.0 (a guess). `pcr_free` is measured: fragment-GC survival of HG002 `NovaSeq` PCR-free 30x
-/// (`tools/gcband.py`, chr17/19/20/22, 26M proper pairs, bin midpoints, GC 0.40-0.50 = 1): a hump to 1.15 at 0.65,
-/// 0.87 at 0.825 and 0.81 at 0.875 (95 % CI 0.76-0.87, 1.4k fragments). Weights above 1 add depth (1 keeps the coverage).
+/// (`tools/gcband.py`, chr1-22, 282M proper pairs, bin midpoints, GC 0.40-0.50 = 1): a hump to 1.13 at 0.65,
+/// 0.85 at 0.825, 0.83 at 0.8625 and 0.70 at 0.8875 (95 % CI 0.62-0.79, 976 fragments), 0.65 for 0.90-0.95 pooled
+/// (254 fragments), held flat to 1.0. Weights above 1 add depth (1 keeps the coverage).
 #[must_use]
 pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
-    // ponytail: `pcr_free` is one sample on four chromosomes and the 1.0 point is extrapolated (>= 0.9 bin: 67
-    // fragments); CHM1/CHM13 HiSeq X falls to 0.60 at 0.875 (a library-specific spread); upgrade: more samples.
+    // ponytail: `pcr_free` is one sample; above 0.95 the curve is held flat (whole-genome fragments there are few and
+    // mapping artefacts dominate: O/E 1.24, n 228); CHM1/CHM13 HiSeq X falls to 0.60 by 0.825 and stays flat (a
+    // library-specific spread); upgrade: more samples.
     match name {
         "pcr" => Some(&[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]),
         "pcr_free" => Some(&[
-            [0.0, 0.93],
-            [0.35, 0.94],
+            [0.0, 0.922],
+            [0.35, 0.937],
             [0.45, 1.0],
-            [0.55, 1.077],
-            [0.65, 1.147],
-            [0.75, 1.111],
-            [0.825, 0.866],
-            [0.875, 0.809],
-            [1.0, 0.7],
+            [0.55, 1.072],
+            [0.65, 1.131],
+            [0.75, 1.093],
+            [0.825, 0.847],
+            [0.8625, 0.829],
+            [0.8875, 0.695],
+            [0.925, 0.651],
+            [1.0, 0.651],
         ]),
         _ => None,
     }

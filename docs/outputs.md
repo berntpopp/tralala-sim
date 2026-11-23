@@ -223,7 +223,7 @@ paralogs = true                                 # background reads from the pack
   | key | `pcr` | `pcr_free` |
   |---|---|---|
   | `stutter` | `per_unit = 0.004`, `expand_fraction = 0.1` (~4 % at 10 units, ~8 % at 20) | `per_unit = 0.002`, `expand_fraction = 0.35` |
-  | `gc` | `[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]` | `[[0.0, 0.93], [0.35, 0.94], [0.45, 1.0], [0.55, 1.077], [0.65, 1.147], [0.75, 1.111], [0.825, 0.866], [0.875, 0.809], [1.0, 0.7]]` |
+  | `gc` | `[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]` | `[[0.0, 0.922], [0.35, 0.937], [0.45, 1.0], [0.55, 1.072], [0.65, 1.131], [0.75, 1.093], [0.825, 0.847], [0.8625, 0.829], [0.8875, 0.695], [0.925, 0.651], [1.0, 0.651]]` |
 
   Sources: HipSTR (Willems et al. 2017, Nat Methods) learns in-frame stutter of a few percent per
   locus in PCR WGS, contraction-biased. `pcr_free` stutter is measured: HG002 NovaSeq PCR-free 30x
@@ -237,12 +237,14 @@ paralogs = true                                 # background reads from the pack
   ExpansionHunter (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC)
   in only 1 of 12 PCR-amplified WGS samples while HTT (67 % GC) was unaffected and PCR-free
   samples covered FMR1: `gc = "pcr"` is flat to GC 0.7 and steep above (a guess). `pcr_free` gc is
-  measured on the same HG002 NovaSeq PCR-free 30x BAM with `tools/gcband.py`: fragment-GC survival of 26M proper pairs on
-  chr17/19/20/22 against length-matched random placements, normalised to GC 0.40-0.50, 95 % CI from 1 Mb block
-  bootstraps. It rises to 1.15 at GC 0.6-0.7, then falls to 0.87 at 0.80-0.85 and 0.81 at 0.85-0.90 (CI 0.76-0.87); the
-  1.0 point (0.7) is extrapolated. The method recovers a simulated cell's configured curve within 0.01. CHM1/CHM13
-  HiSeq X (ERR1341796) falls further, to 0.63 / 0.60, so libraries differ: give an explicit curve for a library like
-  that. Weights above 1 add depth (weight 1 keeps the configured coverage). Limit (`ponytail`): one sample.
+  measured on the same HG002 NovaSeq PCR-free 30x BAM with `tools/gcband.py`: fragment-GC survival of 282M proper pairs
+  on chr1-22 against length-matched random placements, normalised to GC 0.40-0.50, 95 % CI from 1 Mb block
+  bootstraps. It rises to 1.13 at GC 0.6-0.7, then falls to 0.85 at 0.80-0.85, 0.83 at 0.85-0.875 (CI 0.80-0.87),
+  0.70 at 0.875-0.90 (CI 0.62-0.79) and 0.65 for 0.90-0.95 pooled (254 fragments); it is held flat above (the >= 0.95
+  bin, 228 fragments at O/E 1.24, is dominated by mapping artefacts). The method recovers a simulated cell's configured
+  curve within 0.01. CHM1/CHM13 HiSeq X (ERR1341796) falls further, to 0.60 at 0.80-0.85, and stays flat above (0.62-0.64
+  to 0.925; survival of 0.90-0.95 over 0.85-0.90 1.02, CI 0.76-1.37, vs HG002 0.81, CI 0.64-1.11), so libraries
+  differ: give an explicit curve for a library like that. Weights above 1 add depth (weight 1 keeps the configured coverage). Limit (`ponytail`): one sample.
 
 - **Thinning.** Each template gets a weight: the capture weights of the parts it overlaps,
   averaged by bp (`flank` covers the flanks and `reference` segments), times the GC curve at its
