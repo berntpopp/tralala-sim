@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Generated with git-cliff (`cliff.toml`).
 
+## [Unreleased]
+
+### Features
+
+- library: the `gc = "pcr_free"` preset is measured instead of guessed: HG002 NovaSeq PCR-free 30x fragment-GC survival (`tools/gcband.py`, new), a hump to 1.15 at GC 0.65 and 0.87 / 0.81 at 0.825 / 0.875 (was a linear fall from 0.7 to 0.5 at 1.0). Changes outputs of configs using `gc = "pcr_free"`.
+
 ## [0.5.0] - 2026-11-23
 
 Referee state for caller v0.4.0: `docs/referee.md`.
