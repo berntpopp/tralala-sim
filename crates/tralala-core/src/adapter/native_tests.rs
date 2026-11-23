@@ -307,3 +307,65 @@ fn gc_run_ins_after_spares_short_runs_and_run_starts() {
     .unwrap();
     assert!(NativeBasic::from_def(&paired).is_err(), "needs gc_run_ins");
 }
+
+#[test]
+fn gc_run_derail_turns_the_rest_of_the_read_into_junk() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let flank = "AT".repeat(500);
+    let seq = format!("{flank}{}{flank}", "GGGGCC".repeat(300)).into_bytes();
+    let a = NativeBasic::from_def(&def(
+        ", gc_run_derail = \"0.01\", gc_run_ins_after = \"150\"",
+    ))
+    .unwrap();
+    let mut derailed = 0;
+    for s in 0..200 {
+        let out = a.with_errors(&seq, &mut Stream::new(s, "derail"));
+        assert_eq!(out.len(), seq.len(), "a derail keeps the read length");
+        assert_eq!(
+            &out[..1150],
+            &seq[..1150],
+            "flank and the run's first 150 bp stay template"
+        );
+        if out[seq.len() - 1000..] != seq[seq.len() - 1000..] {
+            derailed += 1;
+            let tail = &out[seq.len() - 1000..];
+            let gc = tail.iter().filter(|b| matches!(b, b'G' | b'C')).count();
+            assert!(
+                (350..650).contains(&gc),
+                "junk is uniform, not AT flank: {gc}/1000 G/C"
+            );
+        }
+    }
+    // P(no derail over 1650 run bases at 0.01) = 0.99^1650 ~ 6e-8
+    assert_eq!(
+        derailed, 200,
+        "every read derails inside a 1800 bp run at 0.01"
+    );
+    let base = NativeBasic::from_def(&def("")).unwrap();
+    assert_eq!(
+        base.with_errors(&seq, &mut Stream::new(1, "d")),
+        seq,
+        "off: no draws"
+    );
+    let short = NativeBasic::from_def(&def(", gc_run_derail = \"0.5\"")).unwrap();
+    let at = "AT".repeat(500).into_bytes();
+    assert_eq!(
+        short.with_errors(&at, &mut Stream::new(1, "d")),
+        at,
+        "no G/C run, no derail"
+    );
+    assert!(
+        NativeBasic::from_def(&def(", gc_run_derail = \"1\"")).is_err(),
+        "in [0, 1)"
+    );
+    let paired = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = { read_len = \"150\", fragment_mean = \"400\", gc_run_derail = \"0.1\" }\n",
+    )
+    .unwrap();
+    assert!(NativeBasic::from_def(&paired).is_err(), "single-end only");
+}
