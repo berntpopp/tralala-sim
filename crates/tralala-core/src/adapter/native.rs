@@ -37,9 +37,13 @@ pub struct NativeBasic {
     /// Extra per-base insertion probability inside G/C runs of at least `gc_run_bp` bases (degraded
     /// ONT basecalls in long `GGGGCC` tracts: real expanded reads carry ~2x the insertions); 0: off.
     pub gc_run_ins: f64,
-    /// Shortest G/C run that `gc_run_stall` and `gc_run_ins` apply to (param `gc_run_bp`, default 12).
+    /// Per-base probability, inside the same G/C-run bases as `gc_run_ins`, that the basecall derails: the rest of
+    /// the read becomes uniform random sequence (real degraded ONT tails after a long `GGGGCC` tract are junk,
+    /// GC ~0.47, not motif-like); 0: off.
+    pub gc_run_derail: f64,
+    /// Shortest G/C run that `gc_run_stall`, `gc_run_ins` and `gc_run_derail` apply to (param `gc_run_bp`, default 12).
     pub gc_run_bp: usize,
-    /// `gc_run_ins` starts this many bases into each run (param `gc_run_ins_after`, default 0): ONT basecalls
+    /// `gc_run_ins` and `gc_run_derail` start this many bases into each run (param `gc_run_ins_after`, default 0): ONT basecalls
     /// degrade deep inside long `GGGGCC` tracts while short runs and their flanks stay clean.
     pub gc_run_ins_after: usize,
     /// Probability that a single-end read carries random non-template sequence (`end_junk_pct` of
@@ -94,10 +98,11 @@ impl NativeBasic {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
         }
         let se = fragment_mean.is_none() && read_len_sd > 0;
-        let [gc_run_stall, gc_run_ins, end_junk, foldback] = probs(def, se, &mut p);
+        let [gc_run_stall, gc_run_ins, gc_run_derail, end_junk, foldback] = probs(def, se, &mut p);
         let (fold_error, junk_gc) = degraded(def, se, (foldback, end_junk), &mut p);
         let (duplicate_rate, duplicate_clip) = dup_rate(def, &mut p);
-        let on = (gc_run_stall, gc_run_ins, end_junk, foldback, duplicate_clip);
+        let runs = gc_run_ins + gc_run_derail; // both use gc_run_ins_after
+        let on = (gc_run_stall, runs, end_junk, foldback, duplicate_clip);
         let shape = Shape::from_def(def, on, &mut p);
         let qual = qual(def, &mut p);
         if !p.is_empty() {
@@ -119,6 +124,7 @@ impl NativeBasic {
             del_rate,
             gc_run_stall,
             gc_run_ins,
+            gc_run_derail,
             gc_run_bp: shape.gc_run_bp,
             gc_run_ins_after: shape.gc_run_ins_after,
             end_junk,
@@ -191,14 +197,23 @@ impl NativeBasic {
 
     /// Copy `bases`: each is deleted with probability `del_rate`, else substituted with
     /// probability `error_rate` by one of the 3 others, then followed by a random inserted base
-    /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). No draw for a rate of 0.
+    /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). With `gc_run_derail`, a G/C-run base may
+    /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
         let mut out = Vec::with_capacity(bases.len());
         // ponytail: one uniform extra insertion rate in every G/C run; upgrade: per-read degradation and a fitted
         // substitution / deletion share
-        let runs =
-            (self.gc_run_ins > 0.0).then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
+        let runs = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
+            .then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
+        let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
         for (i, &b) in bases.iter().enumerate() {
+            if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
+                // ponytail: uniform ACGT after the derail point; upgrade: a fitted junk composition / length
+                out.extend(
+                    (i..bases.len()).map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]),
+                );
+                break;
+            }
             if self.del_rate > 0.0 && rng.unit_f64() < self.del_rate {
                 continue;
             }
@@ -210,7 +225,7 @@ impl NativeBasic {
             if self.ins_rate > 0.0 && rng.unit_f64() < self.ins_rate {
                 out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
             }
-            if runs.as_ref().is_some_and(|r| r[i]) && rng.unit_f64() < self.gc_run_ins {
+            if self.gc_run_ins > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_ins {
                 out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
             }
         }

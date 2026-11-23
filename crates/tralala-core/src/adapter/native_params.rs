@@ -104,6 +104,7 @@ const KNOWN: &[&str] = &[
     "tags",
     "gc_run_stall",
     "gc_run_ins",
+    "gc_run_derail",
     "end_junk",
     "foldback",
     "fold_error",
@@ -117,9 +118,16 @@ const KNOWN: &[&str] = &[
     "duplicate_clip_bp",
 ];
 
-/// `gc_run_stall`, `gc_run_ins`, `end_junk` and `foldback` (single-end reads with a length spread only).
-pub(super) fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> [f64; 4] {
-    ["gc_run_stall", "gc_run_ins", "end_junk", "foldback"].map(|k| stall_param(def, k, se, p))
+/// `gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk` and `foldback` (single-end reads with a length spread only).
+pub(super) fn probs(def: &AdapterDef, se: bool, p: &mut Vec<String>) -> [f64; 5] {
+    [
+        "gc_run_stall",
+        "gc_run_ins",
+        "gc_run_derail",
+        "end_junk",
+        "foldback",
+    ]
+    .map(|k| stall_param(def, k, se, p))
 }
 
 /// `fold_error` and `junk_gc`, each only with the `foldback` / `end_junk` it modifies.
@@ -159,7 +167,7 @@ pub(super) fn dup_rate(def: &AdapterDef, p: &mut Vec<String>) -> (f64, f64) {
     (v, c)
 }
 
-/// A probability param (`gc_run_stall`, `gc_run_ins`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
+/// A probability param (`gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk`, `foldback`) in [0, 1), only for single-end reads with `read_len_sd`.
 pub(super) fn stall_param(
     def: &AdapterDef,
     key: &str,
@@ -215,8 +223,12 @@ impl Shape {
                 p.push(format!("param {key} needs {feature}"));
             }
         };
-        needs("gc_run_bp", stall + ins, "gc_run_stall or gc_run_ins");
-        needs("gc_run_ins_after", ins, "gc_run_ins");
+        needs(
+            "gc_run_bp",
+            stall + ins,
+            "gc_run_stall, gc_run_ins or gc_run_derail",
+        );
+        needs("gc_run_ins_after", ins, "gc_run_ins or gc_run_derail");
         needs("end_junk_pct", junk, "end_junk");
         needs("foldback_pct", fold, "foldback");
         needs("duplicate_clip_bp", clip, "duplicate_clip");
