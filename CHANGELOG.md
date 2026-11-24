@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- adapters: `native_ont_panel` error rates fitted on reads clear of the repeat (11 real panel BAMs): error_rate 0.010 -> 0.0087, ins_rate 0.0067 -> 0.0055, del_rate 0.0100 -> 0.0082 (mismatch / ins / del per aligned base 0.89 / 0.53 / 0.81 %, real 0.90 / 0.53 / 0.80 %; were 1.03 / 0.64 / 0.97 %); end_junk 0.07 -> 0.015 (3' clips > 10 % 7.5 %, real 6.8 %). The net deletion excess (-0.28 % of bases, real -0.26 %) is kept: it makes a read's tract short by that share, which callers must correct (#162). Changes outputs of configs using `native_ont_panel`.
+
 ### Features
 
 - library: `adaptive.repeat_start_bp`, reads whose first n basecalls are a short tandem repeat cannot be placed by read-until and are ejected as off-target (real ONT panels show no read starting inside an expanded C9orf72 tract, #162). Off by default; older configs are byte-identical.
