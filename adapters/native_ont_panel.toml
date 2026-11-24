@@ -6,7 +6,13 @@
 # panel BAMs, 6768 reads): mismatches 0.89 %, insertions 0.53 %, deletions 0.81 % (real 0.90 / 0.53 / 0.80 %; the old
 # 0.010 / 0.0067 / 0.0100 gave 1.03 / 0.64 / 0.97 %). Deletions outnumber insertions, net -0.28 % of bases (real
 # -0.26 %), so a read's tract is short by that share: a caller must not take a read's tract bases at face value (#162;
-# native_ont, fitted on HG002 sup WGS: 24.5 kb, 0.3 / 0.1 / 0.1 %, is balanced). The read length is the library's molecule length on
+# native_ont, fitted on HG002 sup WGS: 24.5 kb, 0.3 / 0.1 / 0.1 %, is balanced). Inside tandem repeats of period 2-6 the
+# excess does not apply: real HG002 ONT reads 60-150 bp homozygous repeats at their HiFi length (-0.007 % of bp
+# [-0.13, +0.20]) and changes a reference-length STR by a non-whole-unit amount in 1.5-6 % of reads (~0.04-0.2 % of bp,
+# #258), so repeat_del_rate = repeat_ins_rate = 0.001 there. With the flank rates inside repeats a caller undercalled
+# 800-1500 u FXN / FGF14 alleles by 1-4 units in 120/120 panel samples; with these, median 0 (#257). Sim STRs of
+# period 2-6 read -0.03 % [-0.12, +0.02]. ponytail: no whole-unit slip model (real -1 unit: period 2 6-7 %, period 3
+# 1-2 % of reads, #258); upgrade: a per-period unit-slip param. The read length is the library's molecule length on
 # target: use it with a wgs library's `adaptive = { ... }` block, which ejects off-target reads early (coverage x
 # enrichment is the on-target depth: real panels show 18-38 reads at a locus, e.g. coverage 6 with enrichment 5).
 # On expanded reads the aligned-insertion
@@ -36,4 +42,4 @@
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", qual = "20" }
+params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", repeat_del_rate = "0.001", repeat_ins_rate = "0.001", qual = "20" }
