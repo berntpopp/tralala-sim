@@ -146,11 +146,13 @@ are far shorter and noisier than `native_ont` (HG002 sup WGS): read length q50 a
 1 % each of mismatches, insertions and deletions against 0.3 / 0.1 / 0.1 %. Short reads matter at expansions: they end
 inside the repeat (censored reads), the main evidence on real data, which `native_ont` WGS cells almost never produce.
 `adapters/native_ont_panel.toml` carries the panel read length and error rates; combine it with the wgs library's
-existing `adaptive = { buffer_bp, reject_len, enrichment }` block. Validated as shipped on C9orf72 (coverage 6,
-`adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0 }`): read length q10/50/90
+existing `adaptive = { buffer_bp, reject_len, enrichment, repeat_start_bp }` block. Panel recipe (C9orf72, coverage 6):
+`adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0, repeat_start_bp = 200 }`;
+`repeat_start_bp` ejects reads that start inside a repeat, which real panels never keep (#162). First validation (before
+the #162 tail refit): read length q10/50/90
 2.2-2.7 / 6.3-6.4 / 10.1-10.3 kb, mismatches and deletions 1.0 %, 16-25 reads at the tract (real 18-38), and at a
 1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read length alone gives:
 the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 bp, single-end reads only) models pore
-stalls, and the panel adapter sets 0.002. With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
-a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` 0.15.
-(real: 11-19 % of reads > 10 % clipped).
+stalls (the panel adapter's current values and their fit are in its TOML comments; this paragraph used 0.002). With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
+a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` (now 0.07: 3' clips > 10 % on reads
+clear of the tract 8.8 %, real 6.8 %).

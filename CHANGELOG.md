@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Features
+
+- library: `adaptive.repeat_start_bp`, reads whose first n basecalls are a short tandem repeat cannot be placed by read-until and are ejected as off-target (real ONT panels show no read starting inside an expanded C9orf72 tract, #162). Off by default; older configs are byte-identical.
+
 ### Bug Fixes
 
 - adapters: `native_ont_panel` tail refit (#162). The excess one-anchor tails were mostly scorer artefacts and misplaced junk: every real junk tail is a read that crosses the tract but misses the exact far anchor. Real read-end tails are pure or mid, never junk. `gc_run_derail` 0.002 -> off (it made 11.7 junk read-end tails per 4 carrier BAMs, real 0); `gc_run_read_frac` 0.5 -> 0.35 (read-end tails pure / mid / junk 13.7 / 8 / 1, real 16 / 8 / 0); `end_junk` 0.15 -> 0.07 (3' clips > 10 % on reads clear of the tract 8.8 %, real 6.8 %; was 18.3 %). Long-allele spanning is unchanged. Open: reads that start inside an expanded tract and run into the flank (none in 4 real carriers). Changes outputs of configs using `native_ont_panel`.

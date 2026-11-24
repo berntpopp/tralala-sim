@@ -204,6 +204,9 @@ pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
 mod thinning;
 pub use thinning::{HapSpans, TRACT, Thinning};
 
+/// Longest tandem-repeat period `Adaptive::unplaceable` checks.
+const MAX_PERIOD: usize = 6;
+
 const fn one_f64() -> f64 {
     1.0
 }
@@ -221,7 +224,9 @@ fn is_one(v: &f64) -> bool {
 /// pore decides on the first bases sequenced, so a read is on target when its 5' end (`hap_start`
 /// on `+`, `hap_end` on `-`) lies in `target` ± `buffer_bp`; an off-target read is kept with
 /// probability `1 / enrichment` and then ejected after a drawn number of bases, while on-target
-/// reads are kept whole.
+/// reads are kept whole. With `repeat_start_bp`, a read whose first that many bases are a short tandem repeat cannot be
+/// placed by read-until and is handled as off-target (real ONT panels show no read that starts inside an expanded
+/// C9orf72 tract, #162).
 ///
 /// ponytail: no time-dependent pore decay; the read is cut by bases and its origin by bp alike,
 /// ignoring indels; upgrade: model pore-occupancy decay over run time.
@@ -232,6 +237,8 @@ pub struct Adaptive {
     pub reject_len: MoleculeLength,
     #[serde(default = "one_f64", skip_serializing_if = "is_one")]
     pub enrichment: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeat_start_bp: Option<usize>,
 }
 
 impl Adaptive {
@@ -246,7 +253,31 @@ impl Adaptive {
         if !(self.enrichment.is_finite() && self.enrichment >= 1.0) {
             p.push("adaptive.enrichment: must be finite and >= 1".into());
         }
+        if self.repeat_start_bp.is_some_and(|n| n < 2 * MAX_PERIOD) {
+            p.push(format!(
+                "adaptive.repeat_start_bp: must be >= {}",
+                2 * MAX_PERIOD
+            ));
+        }
         p
+    }
+
+    /// The read cannot be placed from its first `repeat_start_bp` bases: they are a tandem repeat of period 1-6 (at
+    /// least 75 % of them equal the base one period back, which tolerates ONT errors). `false` when off or shorter.
+    /// ponytail: tandem repeats only, not other unmappable starts (segmental duplications); upgrade: a mappability
+    /// track of the reference.
+    #[must_use]
+    pub fn unplaceable(&self, seq: &[u8]) -> bool {
+        let Some(n) = self.repeat_start_bp else {
+            return false;
+        };
+        let Some(head) = seq.get(..n) else {
+            return false;
+        };
+        (1..=MAX_PERIOD).any(|p| {
+            let same = (p..n).filter(|&i| head[i] == head[i - p]).count();
+            4 * same >= 3 * (n - p)
+        })
     }
 
     /// Bases kept of a read of `read_len` bases with origin `span` (start, end, strand) on a
@@ -296,6 +327,46 @@ mod tests {
     use super::*;
 
     #[test]
+    fn adaptive_repeat_start_is_unplaceable() {
+        let a = Adaptive {
+            buffer_bp: 0,
+            reject_len: MoleculeLength {
+                mean: 400.0,
+                sd: 0.0,
+            },
+            enrichment: 1.0,
+            repeat_start_bp: Some(200),
+        };
+        let mut c9 = b"GGGGCC".repeat(60);
+        c9[50] = b'A'; // an ONT error does not make it placeable
+        c9.insert(100, b'T');
+        assert!(a.unplaceable(&c9));
+        assert!(a.unplaceable(&b"A".repeat(300)));
+        let mut rng = Stream::new(7, "flank");
+        let flank: Vec<u8> = (0..300)
+            .map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)])
+            .collect();
+        assert!(!a.unplaceable(&flank), "a non-repeat start is placeable");
+        assert!(
+            !a.unplaceable(&c9[..150]),
+            "shorter than repeat_start_bp: placeable"
+        );
+        assert!(
+            !Adaptive {
+                repeat_start_bp: None,
+                ..a
+            }
+            .unplaceable(&c9),
+            "off by default"
+        );
+        let short = Adaptive {
+            repeat_start_bp: Some(5),
+            ..a
+        };
+        assert_eq!(short.check().len(), 1, "shorter than two periods");
+    }
+
+    #[test]
     fn adaptive_rejects_off_target_only() {
         let a = Adaptive {
             buffer_bp: 50,
@@ -304,6 +375,7 @@ mod tests {
                 sd: 0.0,
             },
             enrichment: 1.0,
+            repeat_start_bp: None,
         };
         let mut rng = Stream::new(1, "adaptive");
         let t = Some((1000, 2000));
@@ -336,6 +408,7 @@ mod tests {
             buffer_bp: 0,
             reject_len: MoleculeLength { mean: 0.0, sd: 1.0 },
             enrichment: 0.5,
+            repeat_start_bp: None,
         };
         assert_eq!(bad.check().len(), 2);
     }
