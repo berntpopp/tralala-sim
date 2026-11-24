@@ -131,7 +131,12 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
         let mut rejected = false;
         if let Some(a) = adaptive {
             let n = rec.seq.len();
-            let Some(k) = a.keep_len(job.target, span, n, &mut arng) else {
+            let target = if a.unplaceable(&rec.seq) {
+                None
+            } else {
+                job.target
+            };
+            let Some(k) = a.keep_len(target, span, n, &mut arng) else {
                 continue;
             };
             if k < n {
