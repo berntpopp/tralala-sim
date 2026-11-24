@@ -529,3 +529,31 @@ fn repeat_del_rate_spares_tandem_repeats_and_keeps_the_stream() {
     .unwrap();
     assert!(NativeBasic::from_def(&no_del).is_err(), "needs del_rate");
 }
+
+#[test]
+fn repeat_ins_rate_spares_tandem_repeats() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", ins_rate = \"0.05\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let flank = b"ACGTTGCAAGTCCGATTACG".repeat(10);
+    let seq = [flank.clone(), b"CAG".repeat(100)].concat();
+    let spare = NativeBasic::from_def(&def(", repeat_ins_rate = \"0\"")).unwrap();
+    let mut grew = 0;
+    for s in 0..30 {
+        let out = spare.with_errors(&seq, &mut Stream::new(s, "ri"));
+        assert!(
+            out.ends_with(&b"CAG".repeat(100)),
+            "no insertion inside the repeat"
+        );
+        grew += out.len() - seq.len();
+    }
+    assert!(grew > 0, "flank insertions still happen");
+    let no_ins = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"500\", repeat_ins_rate = \"0.01\" }\n",
+    )
+    .unwrap();
+    assert!(NativeBasic::from_def(&no_ins).is_err(), "needs ins_rate");
+}

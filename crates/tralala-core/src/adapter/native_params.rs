@@ -115,6 +115,7 @@ const KNOWN: &[&str] = &[
     "gc_run_ins_after",
     "gc_run_read_frac",
     "repeat_del_rate",
+    "repeat_ins_rate",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -193,7 +194,7 @@ pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
     pub(super) gc_run_read_frac: f64,
-    pub(super) repeat_del_rate: Option<f64>,
+    pub(super) repeat_rates: (Option<f64>, Option<f64>),
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -219,13 +220,20 @@ impl Shape {
         p: &mut Vec<String>,
     ) -> Self {
         let gc_run_bp = param(def, "gc_run_bp", p).unwrap_or(GC_RUN_BP);
-        let repeat_del_rate: Option<f64> = param(def, "repeat_del_rate", p);
-        if repeat_del_rate.is_some_and(|d| !(0.0..=1.0).contains(&d)) {
-            p.push("param repeat_del_rate must be in [0, 1]".into());
-        }
-        if repeat_del_rate.is_some() && !def.params.contains_key("del_rate") {
-            p.push("param repeat_del_rate needs del_rate".into());
-        }
+        let [rdel, rins] = [
+            ("repeat_del_rate", "del_rate"),
+            ("repeat_ins_rate", "ins_rate"),
+        ]
+        .map(|(key, base)| {
+            let v: Option<f64> = param(def, key, p);
+            if v.is_some_and(|d| !(0.0..=1.0).contains(&d)) {
+                p.push(format!("param {key} must be in [0, 1]"));
+            }
+            if v.is_some() && !def.params.contains_key(base) {
+                p.push(format!("param {key} needs {base}"));
+            }
+            v
+        });
         if gc_run_bp == 0 {
             p.push("param gc_run_bp must be a positive integer".into());
         }
@@ -248,7 +256,7 @@ impl Shape {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             gc_run_read_frac: read_frac(def, p),
-            repeat_del_rate,
+            repeat_rates: (rdel, rins),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(

@@ -31,10 +31,11 @@ pub struct NativeBasic {
     pub read_len_sd: u32,
     pub ins_rate: f64,
     pub del_rate: f64,
-    /// Deletion probability per base inside tandem repeats of period 2-6 and at least 12 bp (homopolymer runs of 3+ inside
-    /// them keep `del_rate`), instead of `del_rate` (param `repeat_del_rate`; `None`: `del_rate` everywhere). Real ONT
-    /// reads are deletion-prone in flanks and homopolymers but read such repeats at their true length (#162).
-    pub repeat_del_rate: Option<f64>,
+    /// Deletion and insertion probabilities per base inside tandem repeats of period 2-6 and at least 12 bp (homopolymer
+    /// runs of 3+ inside them keep the flank rates), instead of `del_rate` / `ins_rate` (params `repeat_del_rate`,
+    /// `repeat_ins_rate`; `None`: the flank rate). Real ONT reads are deletion-prone in flanks and homopolymers but read
+    /// such repeats at their true length, with few scattered indels (#162, #257).
+    pub repeat_rates: (Option<f64>, Option<f64>),
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
@@ -130,7 +131,7 @@ impl NativeBasic {
             read_len_sd,
             ins_rate,
             del_rate,
-            repeat_del_rate: shape.repeat_del_rate,
+            repeat_rates: shape.repeat_rates,
             gc_run_stall,
             gc_run_ins,
             gc_run_derail,
@@ -216,7 +217,9 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let reps = self.repeat_del_rate.map(|_| tandem_repeats(bases));
+        let (rep_del, rep_ins) = self.repeat_rates;
+        let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
+        let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
         for (i, &b) in bases.iter().enumerate() {
             if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
@@ -227,10 +230,7 @@ impl NativeBasic {
                 break;
             }
             // one draw either way: a repeat rate changes the threshold, not the stream
-            let del = match (&reps, self.repeat_del_rate) {
-                (Some(r), Some(d)) if r[i] => d,
-                _ => self.del_rate,
-            };
+            let del = rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate);
             if self.del_rate > 0.0 && rng.unit_f64() < del {
                 continue;
             }
@@ -239,7 +239,9 @@ impl NativeBasic {
             } else {
                 out.push(b);
             }
-            if self.ins_rate > 0.0 && rng.unit_f64() < self.ins_rate {
+            if self.ins_rate > 0.0
+                && rng.unit_f64() < rep_ins.filter(|_| in_rep(i)).unwrap_or(self.ins_rate)
+            {
                 out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
             }
             if self.gc_run_ins > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_ins {
@@ -470,7 +472,7 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
 /// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
-/// Shortest tandem repeat `repeat_del_rate` applies to.
+/// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
 const REPEAT_MIN_BP: usize = 12;
 
 /// Per base of `seq`: inside a tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases, and not inside a
