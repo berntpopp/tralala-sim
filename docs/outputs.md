@@ -378,7 +378,10 @@ its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal
 least 1; stream `adaptive/{lib}/{adapter}/{hap}`), and its origin
 is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
 have `molecule` = `adaptive_reject`; on-target reads, off-target reads no longer than `k` and
-reads without an origin are kept whole. Paralog background reads are always off-target. Needs
+reads without an origin are kept whole. Paralog background reads are always off-target. With
+`repeat_start_bp = n` (optional), a read whose first `n` basecalls are a tandem repeat of period 1-6 (at least 75 % of
+them equal the base one period back) cannot be placed by read-until and is handled as off-target, wherever it lies:
+real ONT panels have no read that starts inside an expanded C9orf72 tract (#162). Needs
 read origins (an adapter with `origin.kind = "haplotype_only"` is an error) and single-end reads
 (paired output is an error). Runs after capture/GC thinning.
 
