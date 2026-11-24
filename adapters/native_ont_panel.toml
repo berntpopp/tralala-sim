@@ -2,11 +2,14 @@
 # C9orf72, RFC1, FMR1, HTT and DMPK; no sample data kept) and a size-matched sim cell (C9 156/426/1034/1265 u + normals).
 # Read length: normal (7100, 3200) fitted to the real NORMAL samples (q10/50/90 3.1/7.1/11.3 kb; sim 3.0/7.4/11.6).
 # The real expanded group's short reads (q50 4.8 kb) came from one sample whose far-flank reads were as short
-# (batch, not the repeat), so they are not fitted. About 1 % each of mismatches, insertions and deletions per aligned base
-# (native_ont, fitted on HG002 sup WGS: 24.5 kb, 0.3 / 0.1 / 0.1 %). The read length is the library's molecule length on
+# (batch, not the repeat), so they are not fitted. Per aligned base on reads > 200 bp clear of the C9orf72 tract (11 real
+# panel BAMs, 6768 reads): mismatches 0.89 %, insertions 0.53 %, deletions 0.81 % (real 0.90 / 0.53 / 0.80 %; the old
+# 0.010 / 0.0067 / 0.0100 gave 1.03 / 0.64 / 0.97 %). Deletions outnumber insertions, net -0.28 % of bases (real
+# -0.26 %), so a read's tract is short by that share: a caller must not take a read's tract bases at face value (#162;
+# native_ont, fitted on HG002 sup WGS: 24.5 kb, 0.3 / 0.1 / 0.1 %, is balanced). The read length is the library's molecule length on
 # target: use it with a wgs library's `adaptive = { ... }` block, which ejects off-target reads early (coverage x
 # enrichment is the on-target depth: real panels show 18-38 reads at a locus, e.g. coverage 6 with enrichment 5).
-# ins_rate 0.0067: aligned insertions on normal reads 0.69 % (real 0.71 %). On expanded reads the aligned-insertion
+# On expanded reads the aligned-insertion
 # share is not a fit target: the expansion itself aligns as an insertion, so it tracks how much tract aligns, not errors.
 # G/C-run model, fitted on the size-matched cell `ontsz` with paired arms (#249, same molecules); per 4 carrier BAMs,
 # real in brackets (tools: one-anchor tails split by read end and purity, tails that cross the tract but miss the exact
@@ -21,8 +24,9 @@
 # ponytail: reads that start inside an expanded tract and run into the flank: 10.7-14 per 4 BAMs (none in 4 real
 # carriers, whose 5 wholly-in-tract reads are pure, so it is not junk basecalling; n = 4); upgrade: the mechanism, from
 # more carriers (adaptive-sampling ejection of reads starting in a repeat is one candidate).
-# end_junk: 7 % of reads carry random junk (10-25 % of their length) at the 3' end, which aligners soft-clip: 3' clips
-# > 10 % of the read on reads clear of the tract 8.8 % (real 6.8 %; 0.15 gave 18.3 %).
+# end_junk: 1.5 % of reads carry random junk (10-25 % of their length) at the 3' end, which aligners soft-clip: 3' clips
+# > 10 % of the read on reads clear of the tract 7.5 % (real 6.8 %; at these error rates 0.035 gave 9.8 %, 0.07 13.5 %:
+# fewer errors leave sharper clip edges, so the share depends on the error rates).
 # ponytail: 3' only (an adaptive-sampling cut keeps a read's first bases), so real 5' clips (4.5 %) are not made; the
 # junk is uniform random sequence, not real adapter or chimera sequence; upgrade: a sampled adapter / partner-locus
 # sequence and 5' ends.
@@ -32,4 +36,4 @@
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.07", foldback = "0.04", error_rate = "0.010", ins_rate = "0.0067", del_rate = "0.0100", qual = "20" }
+params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", qual = "20" }
