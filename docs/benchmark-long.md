@@ -154,5 +154,5 @@ the #162 tail refit): read length q10/50/90
 1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read length alone gives:
 the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 bp, single-end reads only) models pore
 stalls (the panel adapter's current values and their fit are in its TOML comments; this paragraph used 0.002). With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
-a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` (now 0.07: 3' clips > 10 % on reads
-clear of the tract 8.8 %, real 6.8 %).
+a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` (now 0.015: 3' clips > 10 % on reads
+clear of the tract 7.5 %, real 6.8 %).
