@@ -485,3 +485,47 @@ fn read_only_params_leave_every_molecule_in_place() {
         "template strands do not move with read-only params"
     );
 }
+
+#[test]
+fn repeat_del_rate_spares_tandem_repeats_and_keeps_the_stream() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.05\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    // flank, then a (CAG)100 repeat: with repeat_del_rate 0 every deletion falls outside the repeat
+    let flank = b"ACGTTGCAAGTCCGATTACG".repeat(10);
+    let seq = [flank.clone(), b"CAG".repeat(100)].concat();
+    let spare = NativeBasic::from_def(&def(", repeat_del_rate = \"0\"")).unwrap();
+    let plain = NativeBasic::from_def(&def("")).unwrap();
+    let (mut lost_flank, mut lost_rep_plain) = (0, 0);
+    for s in 0..50 {
+        let out = spare.with_errors(&seq, &mut Stream::new(s, "rep"));
+        assert!(out.ends_with(&b"CAG".repeat(100)), "repeat intact");
+        lost_flank += seq.len() - out.len();
+        let p = plain.with_errors(&seq, &mut Stream::new(s, "rep"));
+        lost_rep_plain += usize::from(!p.ends_with(&b"CAG".repeat(100)));
+    }
+    assert!(lost_flank > 0, "flank deletions still happen");
+    assert!(
+        lost_rep_plain > 40,
+        "without the param the repeat loses bases"
+    );
+    let off = NativeBasic::from_def(&def("")).unwrap();
+    let same = NativeBasic::from_def(&def(", repeat_del_rate = \"0.05\"")).unwrap();
+    assert_eq!(
+        off.with_errors(&seq, &mut Stream::new(9, "r")),
+        same.with_errors(&seq, &mut Stream::new(9, "r")),
+        "a repeat rate equal to del_rate changes nothing (same draws)"
+    );
+    assert!(
+        NativeBasic::from_def(&def(", repeat_del_rate = \"1.5\"")).is_err(),
+        "in [0, 1]"
+    );
+    let no_del = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"500\", repeat_del_rate = \"0.01\" }\n",
+    )
+    .unwrap();
+    assert!(NativeBasic::from_def(&no_del).is_err(), "needs del_rate");
+}
