@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Features
+
+- native: `repeat_del_rate` / `repeat_ins_rate`, per-base deletion / insertion probabilities inside tandem repeats of period 2-6 (>= 12 bp, homopolymer runs excluded) instead of `del_rate` / `ins_rate`; same RNG draws (paired arms stay paired); off by default, older configs are byte-identical (#257).
+
+### Bug Fixes
+
+- adapters: `native_ont_panel` repeat_del_rate = repeat_ins_rate = 0.001. Real ONT reads read tandem repeats at their true length (HG002 ONT vs HiFi, 60-150 bp: -0.007 % of bp) with few scattered indels (#258); the flank rates inside repeats made a caller undercall 800-1500 u alleles by 1-4 units in every panel sample. Flank rates, tails, clips and spanning unchanged (paired arm). Changes outputs of configs using `native_ont_panel` (#257).
+
 ### Bug Fixes
 
 - adapters: `native_ont_panel` error rates fitted on reads clear of the repeat (11 real panel BAMs): error_rate 0.010 -> 0.0087, ins_rate 0.0067 -> 0.0055, del_rate 0.0100 -> 0.0082 (mismatch / ins / del per aligned base 0.89 / 0.53 / 0.81 %, real 0.90 / 0.53 / 0.80 %; were 1.03 / 0.64 / 0.97 %); end_junk 0.07 -> 0.015 (3' clips > 10 % 7.5 %, real 6.8 %). The net deletion excess (-0.28 % of bases, real -0.26 %) is kept: it makes a read's tract short by that share, which callers must correct (#162). Changes outputs of configs using `native_ont_panel`.
