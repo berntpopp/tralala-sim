@@ -5,8 +5,15 @@
 # this adapter's spanning-read length error matches real reads (JSD 0.006; spread around the mode JSD 0.009), read length
 # median 28.8 vs 28.0 kb (12 grid arms: per_unit 0-0.015, del 0.0008-0.0014).
 # ponytail: flank indel rate 0.0019/bp vs real 0.0023 and less dispersed per read (KS 0.41); indels uniform (no
-# homopolymer context); upgrade: per-read rate distribution and context-dependent indels if a caller is sensitive.
+# homopolymer context except below); upgrade: per-read rate distribution and context-dependent indels.
+# homopolymer_del_rate 0.015 per base inside runs >= 5 bp (#261): HG002 sup reads -1 at HiFi-confirmed 12-14 / 15-17 /
+# 18-21 / 22-29 bp homopolymers in 16 / 20 / 11 / 15 % of reads (114 loci); at the CEL GGC(8)GTG run 11.0 % read (C)7
+# (HiFi 13.1 %, so part is true (C)7). Paired arms on the CEL ONT cell (3 seeds, no-variant cases; rate off in
+# brackets) read -1 at runs of 5 / 6 / 7 / 8 / 9 / 13-14 bp in 7 / 8 / 10 / 10 / 14 / 16-17 % (0.6-1.1 %); 0.010 gave
+# 7 % at (C)8 and 10-13 % at 13-14 bp, 0.020 14 % and 21 %. ponytail: per-base, so the -1 share grows with run length
+# (real is flat; 2+-base losses, 10-27 % of real reads at 12-29 bp, stay rare); upgrade: a per-run slip probability.
+# Bases > 200 bp from the CEL repeat read del 0.16 % (off 0.10 %), ins / mismatch unchanged.
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", qual = "20" }
