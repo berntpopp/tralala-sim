@@ -557,3 +557,43 @@ fn repeat_ins_rate_spares_tandem_repeats() {
     .unwrap();
     assert!(NativeBasic::from_def(&no_ins).is_err(), "needs ins_rate");
 }
+
+#[test]
+fn homopolymer_del_rate_hits_long_runs_only() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.0001\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    // a C8 run between non-repetitive flanks: with rate 0.5 per base it loses bases in most reads
+    let seq = [b"ACGTTGCAAGT".as_slice(), b"CCCCCCCC", b"TGACGATTAG"].concat();
+    let hp = NativeBasic::from_def(&def(", homopolymer_del_rate = \"0.5\"")).unwrap();
+    let short = (0..40)
+        .filter(|&s| hp.with_errors(&seq, &mut Stream::new(s, "hp")).len() < seq.len())
+        .count();
+    assert!(short > 30, "the C8 run loses bases: {short}/40");
+    let short_runs = b"ACGTACGTAC".repeat(5);
+    assert_eq!(
+        hp.with_errors(&short_runs, &mut Stream::new(1, "hp")).len(),
+        short_runs.len(),
+        "no run of 5+: nothing changes at this del_rate"
+    );
+    let off = NativeBasic::from_def(&def("")).unwrap();
+    let same = NativeBasic::from_def(&def(", homopolymer_del_rate = \"0.0001\"")).unwrap();
+    assert_eq!(
+        off.with_errors(&seq, &mut Stream::new(4, "h")),
+        same.with_errors(&seq, &mut Stream::new(4, "h")),
+        "a rate equal to del_rate changes nothing (same draws)"
+    );
+    assert!(
+        NativeBasic::from_def(&def(", homopolymer_min = \"6\"")).is_err(),
+        "min needs the rate"
+    );
+    assert!(
+        NativeBasic::from_def(&def(
+            ", homopolymer_del_rate = \"0.1\", homopolymer_min = \"1\""
+        ))
+        .is_err()
+    );
+}

@@ -6,8 +6,11 @@ use super::{
 };
 use crate::rng::Stream;
 
+#[path = "native_context.rs"]
+mod context;
 #[path = "native_params.rs"]
 mod params;
+use context::{homopolymer_runs, tandem_repeats};
 use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
@@ -35,7 +38,10 @@ pub struct NativeBasic {
     /// runs of 3+ inside them keep the flank rates), instead of `del_rate` / `ins_rate` (params `repeat_del_rate`,
     /// `repeat_ins_rate`; `None`: the flank rate). Real ONT reads are deletion-prone in flanks and homopolymers but read
     /// such repeats at their true length, with few scattered indels (#162, #257).
-    pub repeat_rates: (Option<f64>, Option<f64>),
+    /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
+    /// `homopolymer_del_rate`, `homopolymer_min`, default 5), taking precedence over the other rates there: real ONT
+    /// drops a base of a (C)8 run in about a fifth of reads (#261).
+    pub repeat_rates: (Option<f64>, Option<f64>, Option<(f64, usize)>),
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
@@ -217,7 +223,9 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins) = self.repeat_rates;
+        let (rep_del, rep_ins, hp_del) = self.repeat_rates;
+        let hps = hp_del.map(|(_, min)| homopolymer_runs(bases, min));
+        let in_hp = |i: usize| hps.as_ref().is_some_and(|r| r[i]);
         let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
         let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
@@ -230,7 +238,10 @@ impl NativeBasic {
                 break;
             }
             // one draw either way: a repeat rate changes the threshold, not the stream
-            let del = rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate);
+            let del = match hp_del {
+                Some((d, _)) if in_hp(i) => d,
+                _ => rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate),
+            };
             if self.del_rate > 0.0 && rng.unit_f64() < del {
                 continue;
             }
@@ -472,36 +483,6 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
 /// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
-/// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
-const REPEAT_MIN_BP: usize = 12;
-
-/// Per base of `seq`: inside a tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases, and not inside a
-/// homopolymer run of 3 or more. ponytail: exact period matches only (no impure repeats); upgrade: an impurity-tolerant
-/// repeat finder.
-fn tandem_repeats(seq: &[u8]) -> Vec<bool> {
-    let mut rep = vec![false; seq.len()];
-    for p in 2..=6 {
-        let mut i = p;
-        while i < seq.len() {
-            let j = i + seq[i..]
-                .iter()
-                .zip(&seq[i - p..])
-                .take_while(|(a, b)| a == b)
-                .count();
-            if j - (i - p) >= REPEAT_MIN_BP {
-                rep[i - p..j].iter_mut().for_each(|x| *x = true);
-            }
-            i = j + 1;
-        }
-    }
-    for k in 1..seq.len().saturating_sub(1) {
-        if seq[k - 1] == seq[k] && seq[k] == seq[k + 1] {
-            rep[k - 1..=k + 1].iter_mut().for_each(|x| *x = false);
-        }
-    }
-    rep
-}
-
 fn gc_runs(seq: &[u8], run_bp: usize, skip: usize) -> Vec<bool> {
     let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
     let mut in_run = vec![false; seq.len()];
