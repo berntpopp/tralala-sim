@@ -116,6 +116,8 @@ const KNOWN: &[&str] = &[
     "gc_run_read_frac",
     "repeat_del_rate",
     "repeat_ins_rate",
+    "homopolymer_del_rate",
+    "homopolymer_min",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -194,7 +196,7 @@ pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
     pub(super) gc_run_read_frac: f64,
-    pub(super) repeat_rates: (Option<f64>, Option<f64>),
+    pub(super) repeat_rates: (Option<f64>, Option<f64>, Option<(f64, usize)>),
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -256,7 +258,7 @@ impl Shape {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             gc_run_read_frac: read_frac(def, p),
-            repeat_rates: (rdel, rins),
+            repeat_rates: (rdel, rins, homopolymer(def, p)),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -302,4 +304,23 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
         p.push("param gc_run_read_frac must be in (0, 1]".into());
     }
     v
+}
+
+/// `homopolymer_del_rate` in [0, 1] with `homopolymer_min` (default 5, >= 2; only with the rate) and `del_rate`.
+fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
+    let rate: Option<f64> = param(def, "homopolymer_del_rate", p);
+    let min: Option<usize> = param(def, "homopolymer_min", p);
+    if rate.is_some_and(|d| !(0.0..=1.0).contains(&d)) {
+        p.push("param homopolymer_del_rate must be in [0, 1]".into());
+    }
+    if min.is_some_and(|m| m < 2) {
+        p.push("param homopolymer_min must be >= 2".into());
+    }
+    if min.is_some() && rate.is_none() {
+        p.push("param homopolymer_min needs homopolymer_del_rate".into());
+    }
+    if rate.is_some() && !def.params.contains_key("del_rate") {
+        p.push("param homopolymer_del_rate needs del_rate".into());
+    }
+    rate.map(|r| (r, min.unwrap_or(5)))
 }
