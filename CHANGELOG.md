@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- adapters: `native_ont_panel` homopolymer_del_rate 0.030 and `native_ont` 0.015 (runs >= 5 bp), fitted with paired arms on the MODY8_CEL ONT cell (#261). Per-read -1 at a (C)8 run: panel 22 % (real panel cohort 18-25 %, was 7 %); native_ont 10 % (HG002 sup at the CEL run 11.0 %, partly true (C)7; was 0.8 %), and 16-17 % at 13-14 bp runs (HG002 12-17 bp: 16-20 %). Per-base, so longer runs overshoot (panel 13-14 bp ~28 %); flank deletions rise to 0.89 % (panel, real 0.80 %) and 0.16 % (native_ont). Changes outputs of configs using either adapter.
+
 ### Features
 
 - native: `homopolymer_del_rate` / `homopolymer_min`, a per-base deletion probability inside homopolymer runs of at least `homopolymer_min` bases (default 5), taking precedence over `del_rate` and `repeat_del_rate` there; same RNG draws (paired arms stay paired); off by default, older configs are byte-identical. Real ONT drops a base of a (C)8 run in 18-25 % of reads, against ~1-7 % in the native models (#261). Adapter values are not fitted yet.
