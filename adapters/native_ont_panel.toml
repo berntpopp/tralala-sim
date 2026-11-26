@@ -39,7 +39,14 @@
 # foldback: 4 % of reads fold back (read their own last 50-100 % again as reverse complement), as ~4 % of real
 # panel reads at C9orf72 do (a supplementary alignment on the other strand; fold part ~half the read). In a
 # repeat a fold-back read crosses the tract twice.
+# homopolymer_del_rate 0.030 per base inside runs >= 5 bp (#261): real ONT panel reads drop a base of the MODY8_CEL
+# (C)8 run in 18-25 % of reads. Paired arms on the CEL ONT cell (3 seeds, no-variant cases; rate off in brackets) read
+# -1 at runs of 5 / 6 / 7 / 8 / 9 bp in 13 / 16 / 17 / 22 / 23 % of reads (4 / 5 / 6 / 7 / 7 %); 0.035 gave 24 % at
+# (C)8, 0.040 27 %. ponytail: a per-base rate, so the per-read chance grows with run length while real data is flatter:
+# 13-14 bp runs read -1 in 26-30 % vs 16 % in HG002 sup WGS (no panel data there); upgrade: a per-run slip probability.
+# The real flank deletion share includes these: bases > 200 bp from the CEL repeat read del 0.89 % (off 0.80 %), ins /
+# mismatch unchanged; del_rate is not refitted for it.
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", repeat_del_rate = "0.001", repeat_ins_rate = "0.001", qual = "20" }
+params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", repeat_del_rate = "0.001", repeat_ins_rate = "0.001", homopolymer_del_rate = "0.030", homopolymer_min = "5", qual = "20" }
