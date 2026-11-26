@@ -49,7 +49,7 @@ Segmentation used here is 33-bp windows from the STRchive start. The codon phase
 
 - GRCh38 / GRCh37 order: `v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6` (17 segments).
 - CHM13 order, after re-phasing: `v0 v1 R R R R R R v2 v3 [+C] v2 R v4 R v5 v6`. Pairwise alignment (this work) shows one consensus R unit fewer (its position is ambiguous within the R block) and **+1 C at the C-tract after v3** (repeat 10/11 in CHM13 numbering). That matches the common distal INS9/INS10 class, which is benign (PMID 38483348). The in-silico phase shift is what makes CHM13 segments 11-16 look divergent.
-- Literature segment numbering (DEL1, DEL4 and so on) counts from the 5′ end of the VNTR. Exact equivalence with this segmentation is **unverified**: segment 1 = v0 here is inferred.
+- Literature segment numbering (DEL1, DEL4 and so on) counts from the 5′ end of the VNTR and matches this segmentation (segment n = unit n, v0 = segment 1). Verified 2026-11-26: NM_001807.4 (VNTR identical to GRCh38) puts v0 at c.1685; published deletions c.1685delC and c.1686delT (segment 1), c.1785delC and c.1786delG (segment 4) (PMID:33862081 Table 1, PMID:34850019), c.1950delC (DEL9) and c.2082delC (DEL13) all fall in unit n. DEL1 is not in a (C)8 run: it hits the CCCC|T tract at the v0 start. No paper states the exact segment boundary; any phase starting c.1655-c.1685 fits.
 - STRchive `details`: 17 imperfect 33-bp motifs, with a stretch of 7 perfect ones.
 - **Population unit-identity frequencies were not found.** In mapped alleles, VNTR length varies (3-23), and insertion and deletion position is tied to length (repeat-9 insertions always on 13-repeat alleles; PMID 38483348).
 
@@ -179,7 +179,7 @@ provenance:
 ```
 
 ## Gaps
-1. Mapping between the literature segment numbering (DEL1, DEL4, INS9 and so on) and this segmentation is unverified. HGVS c.1686delT for DEL1 is unverified.
+1. Resolved 2026-11-26 (see section 3): literature segment n = unit n here; DEL1 c.1686delT and c.1685delC confirmed (PMID:33862081, PMID:34850019). Open: DEL5 has no published c. position.
 2. Per-length allele frequencies (PMID 27802312 tables) were not extracted. No non-European length data.
 3. CEL-HYB1 and HYB2 breakpoints, the CELP VNTR sequence, and the CEL-HYB primer sequences (Supplementary Table 3, PMID 25774637) were not retrieved.
 4. No population unit-order data: the transition matrix is a placeholder.

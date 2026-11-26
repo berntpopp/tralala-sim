@@ -40,7 +40,7 @@
   }
  },
  "chrom_class": "autosome",
- "count_convention": "33-bp CEL VNTR segments in 33-bp windows from the STRchive start (the terminal v6 segment is 32 bp); every unit of segment body counts",
+ "count_convention": "33-bp CEL VNTR segments in 33-bp windows from the STRchive start c.1685 (NM_001807.4), numbered like the literature segments (DEL1 in unit 1); the terminal v6 segment is 32 bp; every unit of segment body counts",
  "diseases": [
   {
    "association": "mendelian",
@@ -155,14 +155,33 @@
   ],
   "/segments/0/length": [
    {
-    "id": "PMID:19760265",
-    "note": "7-23 repeats in healthy controls; a 3-repeat allele co-segregated with diabetes in one family (reduced penetrance, not sampled). 04-loci/CEL.md gives 3-23, mode 16 (PMID:27802312), not used here. ponytail: placeholder uniform 7-23, no per-length pmf extracted; upgrade: empirical pmf from the PMID:19760265 / PMID:27802312 tables",
+    "id": "PMID:33862081",
+    "note": "Gravdal 2021 (PMC8692231): 'The number of repeated segments within the VNTR may vary between three and 23 ... the most common CEL allele contains 16 repeats'",
     "source": "PubMed"
+   },
+   {
+    "id": "PMID:35398595",
+    "note": "CEL-HYB1 mouse study (PMC9117557), background only: its abstract states no VNTR range",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:34850019",
+    "note": "El Jellas 2022 (PMC8947231): DEL1 on 14- and 16-segment alleles, DEL4/DEL5 on 16-segment alleles",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:19760265",
+    "note": "historical: 7-23 repeats in healthy controls; a 3-repeat allele co-segregated with diabetes in one family",
+    "source": "PubMed"
+   },
+   {
+    "note": "ponytail: uniform 5-23, not 3-23: the chain fitted to the one reference haplotype has fixed prefix v0 v1 and suffix v5 v6, so 3 and 4 units have no chain (tralala validate rejects them) and the structure of 3/4-segment alleles is not curated; these sources publish no per-length frequencies, so mode 16 is not expressed; upgrade: empirical pmf with mode 16 and a chain fitted to long-read CEL haplotypes that reach 3 units",
+    "source": "tralala curation"
    }
   ],
   "/units": [
    {
-    "note": "section 3: R consensus plus 7 variant units from 33-bp windows of the GRCh38 sequence; re-verified by exact tiling of hg19/hg38 (17 segments) and T2T (16 segments, one 34-bp v3+C). The STRchive motif GGCCCCCCCCGTGCCGCCCACGGGTGACTCCGG is a rotation of R (the C8 tract spans the window junction)",
+    "note": "section 3: R consensus plus 7 variant units from 33-bp windows of the GRCh38 sequence; re-verified by exact tiling of hg19/hg38 (17 segments) and T2T (16 segments, one 34-bp v3+C). The STRchive motif GGCCCCCCCCGTGCCGCCCACGGGTGACTCCGG is a rotation of R (the C8 tract spans the window junction); unit n = literature VNTR segment n (see /variants)",
     "source": "04-loci/CEL.md"
    },
    {
@@ -175,23 +194,24 @@
   ],
   "/variant_rules": [
    {
-    "note": "a 1-bp deletion is net -1, so net_len_mod3 2. allowed_indices 1,4,5 records the literature repeats (PMID:16369531, PMID:19760265, PMID:34850019). ponytail: variant_rules are metadata (tralala validate checks them, truth does not apply them) and a position-blind net_len_mod3 reading would also call distal DEL9/DEL13 pathogenic; upgrade: index-aware rule evaluation in the caller",
+    "note": "a 1-bp deletion is net -1, so net_len_mod3 2. allowed_indices 1,4,5 are literature segments DEL1, DEL4, DEL5 (PMID:33862081, PMID:34850019), equal to pack units 1,4,5. ponytail: variant_rules are metadata (tralala validate checks them, truth does not apply them) and a position-blind net_len_mod3 reading would also call distal DEL9/DEL13 pathogenic; upgrade: index-aware rule evaluation in the caller",
     "source": "tralala curation"
    }
   ],
   "/variants": [
    {
-    "id": "PMID:16369531",
-    "note": "DEL1 and DEL4, single-base deletions in the VNTR",
-    "source": "PubMed"
-   },
-   {
-    "id": "PMID:19760265",
+    "id": "PMID:33862081",
+    "note": "Table 1 (NM_001807.4): DEL1 c.1686delT, DEL4 c.1785delC, DEL9 c.1950delC, DEL13 c.2082delC; 33-bp spacing, so segment n holds c.1686+33(n-1)",
     "source": "PubMed"
    },
    {
     "id": "PMID:34850019",
-    "note": "deletion in repeat 5",
+    "note": "PMC8947231: c.1685delC and c.1686delT in segment 1 (DEL1), c.1785delC and c.1786delG in segment 4 (DEL4), a single-bp deletion in segment 5 (DEL5, no c. position given); deletions beyond segment 5 to be interpreted with caution",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:16369531",
+    "note": "DEL1 and DEL4 families",
     "source": "PubMed"
    },
    {
@@ -200,7 +220,12 @@
     "source": "PubMed"
    },
    {
-    "note": "the edit deletes the last C of an R, v2 or v3 unit, turning the C8 junction tract into C7. ponytail: literature repeat numbering vs these 33-bp windows is unverified (04-loci/CEL.md gap 1); here unit 1 is v0, which has no C8 tract, so DEL1 is not placeable and allowed_indices is 4,5; upgrade: map DEL1/DEL4 from the PMID:16369531 sequences. Not modelled: insertions (distal INS9/10/12 benign, proximal possibly pathogenic, also somatic; PMID:38483348), the one-repeat contraction (reduced penetrance; PMID:19760265), c.2041_2042delinsCGG in segment 12 (PMID:39361122). ponytail: CEL-HYB1 (CEL-CELP hybrid, chronic pancreatitis risk allele, PMID:25774637) is out of scope and is not a MODY8 frameshift; upgrade: an allele class with a CELP reference segment once breakpoints are curated",
+    "note": "CDS 17..2287; its VNTR is identical to GRCh38, and the hg38 build start (chr9:133071178, 1-based) is c.1685, the first base of v0. Pack unit n = literature segment n: every published DEL position (c.1685/1686 seg 1, c.1785/1786 seg 4, c.1950 seg 9, c.2082 seg 13) falls in pack unit n. The papers give no explicit segment boundary; any 33-bp phase starting c.1655-c.1685 fits them, this pack keeps the STRchive start c.1685",
+    "source": "NCBI nuccore NM_001807.4",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NM_001807.4&rettype=gb"
+   },
+   {
+    "note": "the edit deletes base 1 of unit 1, 4 or 5. In unit 1 (v0) that is c.1685delC (C4 tract CCCC|T -> C3; El Jellas DEL1, same protein as c.1686delT), not a (C)8 run. In units 4/5 it removes one C of the (C)8 tract spanning the unit 3|4 (4|5) junction, i.e. c.1785delC (DEL4) / c.1818delC. ponytail: DEL5 is placed by analogy with DEL4 (no published c. position); c.1686delT and c.1786delG are equivalent frameshifts not modelled as separate edits; upgrade: one variant per published HGVS edit. Not modelled: insertions (distal INS9/10/12 benign, proximal possibly pathogenic, also somatic; PMID:38483348), the one-repeat contraction (reduced penetrance; PMID:19760265), c.2041_2042delinsCGG in segment 12 (PMID:39361122). ponytail: CEL-HYB1 (CEL-CELP hybrid, chronic pancreatitis risk allele, PMID:25774637) is out of scope and is not a MODY8 frameshift; upgrade: an allele class with a CELP reference segment once breakpoints are curated",
     "source": "tralala curation"
    }
   ]
@@ -255,7 +280,7 @@
    "length": {
     "kind": "uniform",
     "max": 23,
-    "min": 7
+    "min": 5
    }
   }
  ],
@@ -284,23 +309,26 @@
   }
  ],
  "variants": {
-  "del1C_proximal": {
+  "del1_proximal": {
    "allowed_indices": [
+    1,
     4,
     5
    ],
    "allowed_units": [
+    "v0",
     "R",
     "v2",
-    "v3"
+    "v3",
+    "v4"
    ],
-   "citation": "Raeder et al. 2006, PMID:16369531; Torsvik et al. 2010, PMID:19760265; El Jellas et al. 2022, PMID:34850019; Gravdal et al. 2021, PMID:33862081",
+   "citation": "Raeder et al. 2006, PMID:16369531; Gravdal et al. 2021, PMID:33862081; El Jellas et al. 2022, PMID:34850019",
    "class": "pathogenic",
    "edits": [
     {
      "del_len": 1,
      "ins": "",
-     "start": 33
+     "start": 1
     }
    ],
    "kind": "real",
