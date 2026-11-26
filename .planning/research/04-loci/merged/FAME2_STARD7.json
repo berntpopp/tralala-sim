@@ -811,6 +811,15 @@
   }
  },
  "length_model": {
+  "count_convention": {
+   "provenance": [
+    {
+     "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units",
+     "source": "tralala curation"
+    }
+   ],
+   "value": "total units of the reference tract; class motif counts (TGAAA/TTTCA) and the total count are reported separately; motif-gated: the class label, not the total length, decides pathogenicity"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -1017,22 +1026,84 @@
   "allele_classes": {
    "provenance": [
     {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    },
+    {
      "id": "PMID:31664034",
      "source": "PubMed"
     },
     {
-     "note": "structured from motifs.grammar",
+     "id": "PMID:38467784",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38876750",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:39349043",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:33040085",
+     "source": "PubMed"
+    },
+    {
+     "note": "aggregate allele structure from a caller cohort; no individual-level data",
+     "source": "tralala real-cohort aggregate"
+    },
+    {
+     "note": "allele classes added 2026-11-26 from caller research (STRchive e964fa88df3b, UCSC hg38)",
      "source": "tralala curation"
     }
    ],
    "value": {
+    "benign_aacat_long": {
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 38
+       },
+       "unit": "AAAAT"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 66
+       },
+       "unit": "AACAT"
+      }
+     ],
+     "significance": "benign",
+     "src": "recurring benign 104-105-unit allele (AAAAT)38 (AACAT)66 (real-cohort aggregate); AACAT among STRchive observed motifs"
+    },
     "benign_expanded": {
      "significance": "benign",
      "stop": "(ATTTT)n lengths not reported (PMID:31664034)"
     },
     "pathogenic": {
+     "segments": [
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 588,
+        "min": 274
+       },
+       "unit": "AAATG"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 390,
+        "min": 340
+       },
+       "unit": "AAAAT"
+      }
+     ],
      "significance": "pathogenic",
-     "stop": "(ATTTT)exp [N] (ATTTC)exp: the linker [N] sequence is unknown (RP-PCR inference only, PMID:31664034; issue #13)"
+     "src": "reference orientation (AAATG)exp (AAAAT)exp; Corbett 2019 alleles PacBio (AAATG)274 (AAAAT)387 and ONT (AAATG)345 (AAAAT)390 in one proband, ONT (AAATG)588 (AAAAT)340 in a second family (PMID:31664034); STRchive pathogenic 274-558 (558 likely a typo for 588); ponytail: the [N] linker between the blocks is unsequenced and omitted; upgrade: a sequenced pathogenic allele"
     }
    }
   },

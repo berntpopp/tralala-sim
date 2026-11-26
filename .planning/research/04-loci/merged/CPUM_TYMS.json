@@ -1603,15 +1603,26 @@
    "value": "TYMS"
   },
   "gene_strand": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "gene_strand",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CPUM_TYMS"
+   "provenance": [
+    {
+     "note": "MANE Select ENST00000323274.15 (NM_001071.4): GRCh38 chr18:657653-673578, strand 1 (+); retrieved 2026-11-26",
+     "source": "Ensembl REST",
+     "url": "https://rest.ensembl.org/lookup/id/ENST00000323274?content-type=application/json"
+    }
+   ],
+   "reason": "STRchive gives '-', but TYMS (MANE Select ENST00000323274.15 / NM_001071.4) is on the plus strand",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "gene_strand",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    "value": "-"
    },
-   "value": "-"
+   "value": "+"
   },
   "hgnc_id": {
    "provenance": [
@@ -1958,16 +1969,29 @@
    "value": 6
   },
   "pathogenic_motif_gene_orientation": {
-   "provenance": {
-    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-    "field": "pathogenic_motif_gene_orientation",
-    "file": "data/STRchive-loci.json",
-    "licence": "CC-BY-4.0",
-    "source": "STRchive",
-    "url": "https://strchive.org/loci/CPUM_TYMS"
+   "provenance": [
+    {
+     "note": "MANE Select ENST00000323274.15 (NM_001071.4): GRCh38 chr18:657653-673578, strand 1 (+); retrieved 2026-11-26",
+     "source": "Ensembl REST",
+     "url": "https://rest.ensembl.org/lookup/id/ENST00000323274?content-type=application/json"
+    }
+   ],
+   "reason": "STRchive ACCATC is the reverse complement from its '-' gene_strand; on the plus strand gene orientation is reference orientation",
+   "replaces": {
+    "provenance": {
+     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+     "field": "pathogenic_motif_gene_orientation",
+     "file": "data/STRchive-loci.json",
+     "licence": "CC-BY-4.0",
+     "source": "STRchive",
+     "url": "https://strchive.org/loci/CPUM_TYMS"
+    },
+    "value": [
+     "ACCATC"
+    ]
    },
    "value": [
-    "ACCATC"
+    "GATGGT"
    ]
   },
   "pathogenic_motif_reference_orientation": {
@@ -1994,6 +2018,37 @@
    },
    "value": [
     "GATGGT"
+   ]
+  },
+  "segments": {
+   "provenance": [
+    {
+     "note": "one repeat: units GATGGT/GATGGA plus the phase fragments GATGG, GAT and GT decoded from the hg19/hg38/T2T intervals; the only alphabet found (exhaustive search over up to 3 short GATGG-derived fragments) that parses every build in exactly one way. Draft GATGGG = GATGG + next unit; GATG and single-nt shifts = GAT/GT. Every token counts as one unit, so reference copies are token counts, not STRchive's length/6 (123.5). Edge unit GATGGT: every build's interval starts and ends with it, and the T2T left flank ends in GATGGA (GATGGCGATGGA, outside STRchive's interval)",
+     "source": "tralala curation"
+    },
+    {
+     "note": "not the 28-bp TSER enhancer repeat in the TYMS 5'UTR (the pharmacogenetic 2R/3R polymorphism): this is the intron-3 GATGGT hexamer array of PMID:40589716",
+     "source": "tralala curation"
+    }
+   ],
+   "value": [
+    {
+     "edge": [
+      "GATGGT"
+     ],
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "dist": "from_total_length"
+     },
+     "units": [
+      "GATGGT",
+      "GATGGA",
+      "GATGG",
+      "GAT",
+      "GT"
+     ]
+    }
    ]
   },
   "transitions": {
@@ -2090,15 +2145,15 @@
  },
  "reference_alleles": {
   "hg19": {
-   "copies": 123.5,
+   "copies": 125,
    "normal": true
   },
   "hg38": {
-   "copies": 123.5,
+   "copies": 125,
    "normal": true
   },
   "t2t": {
-   "copies": 111.7,
+   "copies": 112,
    "normal": true
   }
  },
@@ -2107,6 +2162,6 @@
  "unmapped": {},
  "unverified": [
   "Range units",
-  "Whether STRchive 'copies' are length/6 or counted motifs (seed ref_copies absent)"
+  "Whether STRchive 'copies' are length/6 or counted motifs (seed ref_copies absent); reference_alleles copies are the token counts of motifs.segments (hg19/hg38 125, T2T 112), STRchive length/6 was 123.5 / 111.7"
  ]
 }
