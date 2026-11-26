@@ -6,6 +6,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- native: `homopolymer_del_rate` / `homopolymer_min`, a per-base deletion probability inside homopolymer runs of at least `homopolymer_min` bases (default 5), taking precedence over `del_rate` and `repeat_del_rate` there; same RNG draws (paired arms stay paired); off by default, older configs are byte-identical. Real ONT drops a base of a (C)8 run in 18-25 % of reads, against ~1-7 % in the native models (#261). Adapter values are not fitted yet.
+
+### Features
+
 - native: `repeat_del_rate` / `repeat_ins_rate`, per-base deletion / insertion probabilities inside tandem repeats of period 2-6 (>= 12 bp, homopolymer runs excluded) instead of `del_rate` / `ins_rate`; same RNG draws (paired arms stay paired); off by default, older configs are byte-identical (#257).
 
 ### Bug Fixes
