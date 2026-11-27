@@ -118,6 +118,8 @@ const KNOWN: &[&str] = &[
     "repeat_ins_rate",
     "homopolymer_del_rate",
     "homopolymer_min",
+    "repeat_slip_2",
+    "repeat_slip_3plus",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -196,7 +198,7 @@ pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
     pub(super) gc_run_read_frac: f64,
-    pub(super) repeat_rates: (Option<f64>, Option<f64>, Option<(f64, usize)>),
+    pub(super) repeat_rates: super::RepeatRates,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -258,7 +260,7 @@ impl Shape {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             gc_run_read_frac: read_frac(def, p),
-            repeat_rates: (rdel, rins, homopolymer(def, p)),
+            repeat_rates: (rdel, rins, homopolymer(def, p), unit_slip(def, p)),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -323,4 +325,16 @@ fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
         p.push("param homopolymer_del_rate needs del_rate".into());
     }
     rate.map(|r| (r, min.unwrap_or(5)))
+}
+
+/// `repeat_slip_2` / `repeat_slip_3plus`, each in [0, 1]; either alone sets the other to 0.
+fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, f64)> {
+    let [a, b] = ["repeat_slip_2", "repeat_slip_3plus"].map(|key| {
+        let v: Option<f64> = param(def, key, p);
+        if v.is_some_and(|x| !(0.0..=1.0).contains(&x)) {
+            p.push(format!("param {key} must be in [0, 1]"));
+        }
+        v
+    });
+    (a.is_some() || b.is_some()).then(|| (a.unwrap_or(0.0), b.unwrap_or(0.0)))
 }
