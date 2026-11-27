@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+### Features
+
+- native: `repeat_slip_2` / `repeat_slip_3plus`, a per-read probability that a tandem repeat run of period 2 / 3-6 loses one whole unit (-1 slips, as real ONT shows at reference-length STRs: 6-7 % / 1-2 % of reads, #258). One draw per run, only when set; off by default, older configs are byte-identical. Adapter values are not set yet.
+
 ### Bug Fixes
 
 - adapters: `native_ont_panel` homopolymer_del_rate 0.030 -> 0.015. The 18-25 % panel target was a per-read share pooled over ~3 (C)8 runs; per run it is ~10 % (as HG002 sup, 11 %). Per-read -1 at a single (C)8 run now 11.5 % (was 22 %), 13-14 bp runs 15-18 %; flank deletions 0.83 % (real 0.80 %). Changes outputs of configs using `native_ont_panel` (#261).

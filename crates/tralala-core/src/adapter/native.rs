@@ -8,6 +8,13 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
+/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and unit-slip (period 2, period 3-6) params.
+pub(crate) type RepeatRates = (
+    Option<f64>,
+    Option<f64>,
+    Option<(f64, usize)>,
+    Option<(f64, f64)>,
+);
 #[path = "native_params.rs"]
 mod params;
 use context::{homopolymer_runs, tandem_repeats};
@@ -41,7 +48,10 @@ pub struct NativeBasic {
     /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
     /// `homopolymer_del_rate`, `homopolymer_min`, default 5), taking precedence over the other rates there: real ONT
     /// drops a base of a (C)8 run in about a fifth of reads (#261).
-    pub repeat_rates: (Option<f64>, Option<f64>, Option<(f64, usize)>),
+    /// Fourth entry: per-read probability that a tandem repeat run of period 2 / period 3-6 (>= 12 bp) loses one whole
+    /// unit (params `repeat_slip_2`, `repeat_slip_3plus`): real ONT reads at reference-length STRs are -1 unit in
+    /// 6-7 % (period 2) and 1-2 % (period 3) of reads (#258).
+    pub repeat_rates: RepeatRates,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
@@ -217,13 +227,20 @@ impl NativeBasic {
     /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). With `gc_run_derail`, a G/C-run base may
     /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
+        let slipped;
+        let bases = if let Some(rates) = self.repeat_rates.3 {
+            slipped = context::slip_units(bases, rates, rng);
+            &slipped[..]
+        } else {
+            bases
+        };
         let mut out = Vec::with_capacity(bases.len());
         // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
         // substitution / deletion share
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins, hp_del) = self.repeat_rates;
+        let (rep_del, rep_ins, hp_del, _) = self.repeat_rates;
         let hps = hp_del.map(|(_, min)| homopolymer_runs(bases, min));
         let in_hp = |i: usize| hps.as_ref().is_some_and(|r| r[i]);
         let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
