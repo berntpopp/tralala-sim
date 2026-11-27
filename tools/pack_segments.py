@@ -42,8 +42,6 @@ STOPPED = {
                  "kind), no pathogenic length band exists, and the T2T reference is itself a +C insertion allele",
     "MRUPAV_PLIN4": "issue #16: disease alleles duplicate blocks of nearly unique 99-bp units; which blocks duplicate is "
                     "unknown and a chain fitted from 3 references cannot express it",
-    "CPUM_TYMS": "no MONDO or OMIM disease id (GeneFoundry mondo_resolve_disease: only a fuzzy match to MONDO:0007771, a "
-                 "different disease), and the reference holds phase-shift fragments (GATG, single-nt shifts)",
 }
 SEG_KEYS = {"repeat": {"id", "kind", "units", "length", "edge", "counted", "chain"},
             "fixed": {"id", "kind", "sequence", "unit_bp", "counted"}}

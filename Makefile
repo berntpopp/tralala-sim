@@ -56,8 +56,7 @@ PURE_STR := DMD_DMD EDM1-PSACH_COMP FECD3_TCF4 FRA12A_DIP2B FRA2A_AFF3 FRA7A_ZNF
 	SCA12_PPP2R2B SCA6_CACNA1A SCA7_ATXN7
 # Batch 2 (interrupted_str), plus FRAXE_AFF2, SCA10_ATXN10 and SCA2_ATXN2 after curation (#51, #52, #55).
 # NIID_NOTCH2NLC builds for hg38,t2t only (primary hg19 coordinate maps to paralog NOTCH2NLA, #6).
-# Not built: CPUM_TYMS (multi-segment, roadmap step 4),
-# CPEO_POLG (held back, #53) and FAME6_TNRC6A (no pathogenic block size, #30): build_pack.EXCLUDED.
+# Not built: CPEO_POLG (held back, #53) and FAME6_TNRC6A (no pathogenic block size, #30): build_pack.EXCLUDED.
 INTERRUPTED_STR := CHNG3_MIR7-2 DM1_DMPK DRPLA_ATN1 FRAXE_AFF2 FRAXG_BCLAF3 FRDA_FXN FXS_FMR1 OPDM1_LRP12 \
 	OPDM2_GIPC1 OPDM4_RILPL1 SCA10_ATXN10 SCA1_ATXN1 SCA2_ATXN2 SCA36_NOP56 SCA3_ATXN3 SCA4_ZFHX3 \
 	SCA51_THAP11 SCA_EP400
@@ -66,12 +65,13 @@ HG38_T2T := NIID_NOTCH2NLC
 POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II HFG_HOXA13-III HPE5_ZIC2 \
 	HSAN-VIII_PRDM12 OPMD_PABPN1 PRTS_ARX SPD1_HOXD13 TOF_TBX1 VACTERLX_ZIC3 XLID_SOX3
 # Batch 4 (motif_replacement: reference allele + allele classes, tools/pack_classes.py).
-# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id), FAME2_STARD7, FAME4_YEATS2, FAME7_RAPGEF2 and
-# SCA31_BEAN1 (no buildable allele class: block sizes or insertion sequence unreported, #13).
-MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME3_MARCHF6 FAME8_RAI1 SCA27B_FGF14 SCA37_DAB1
+# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id) and SCA31_BEAN1 (no buildable allele class:
+# block sizes or insertion sequence unreported, #13).
+MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME2_STARD7 FAME3_MARCHF6 FAME4_YEATS2 FAME7_RAPGEF2 FAME8_RAI1 \
+	SCA27B_FGF14 SCA37_DAB1
 # Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
-# Not built: EPM_CSNK1E (#14), XDP_TAF1 (#13), MODY8_CEL (#15), MRUPAV_PLIN4 (#16), CPUM_TYMS (no MONDO/OMIM).
-SEGMENTED := CCD_RUNX2 CJD_PRNP DBQD2_XYLT1 DM2_CNBP EPM1_CSTB OPDM_TBC1D7 RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
+# Not built: EPM_CSNK1E (#14), XDP_TAF1 (#13), MRUPAV_PLIN4 (#16); MODY8_CEL (#15) is hand-made.
+SEGMENTED := CCD_RUNX2 CJD_PRNP CPUM_TYMS DBQD2_XYLT1 DM2_CNBP EPM1_CSTB OPDM_TBC1D7 RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS
 # Hand-made packs the smoke can parse (ADTKD_MUC1 and HD_HTT are covered by their own tests); region packs
 # live in packs-region/ (they overlap single-tract packs, which a caller's default pack set must not, tralala #33).
 HANDMADE_SMOKE := REGION_ARX
