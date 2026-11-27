@@ -71,7 +71,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | SCA1_ATXN1 | ATXN1 | CTG | interrupted_str | AD | 39 | chr6:16327635-16327722 | 29/29/30 | [SCA1_ATXN1.md](SCA1_ATXN1.md) |
 | SCA27B_FGF14 | FGF14 | GAA | motif_replacement | AD | 300 | chr13:102161576-102161726 | 50/50/81 | [SCA27B_FGF14.md](SCA27B_FGF14.md) |
 | SCA2_ATXN2 | ATXN2 | CTG | interrupted_str | AD | 35 | chr12:111598950-111599019 | 23/23/22 | [SCA2_ATXN2.md](SCA2_ATXN2.md) |
-| SCA31_BEAN1 | BEAN1 | AATAA | motif_replacement | AD | 110 | chr16:66490396-66490456 | 14/14/19 | [SCA31_BEAN1.md](SCA31_BEAN1.md) |
+| SCA31_BEAN1 | BEAN1 | AATAA | motif_replacement | AD | 110 | chr16:66490396-66490456 | 12/12/17 | [SCA31_BEAN1.md](SCA31_BEAN1.md) |
 | SCA36_NOP56 | NOP56 | GGCCTG | interrupted_str | AD | 650 | chr20:2652733-2652757 | 4/4/6 | [SCA36_NOP56.md](SCA36_NOP56.md) |
 | SCA37_DAB1 | DAB1 | AAAAT | motif_replacement | AD | 31 | chr1:57367043-57367121 | 15/15/7 | [SCA37_DAB1.md](SCA37_DAB1.md) |
 | SCA3_ATXN3 | ATXN3 | CTG | interrupted_str | AD | 60 | chr14:92071010-92071052 | 14/14/28 | [SCA3_ATXN3.md](SCA3_ATXN3.md) |

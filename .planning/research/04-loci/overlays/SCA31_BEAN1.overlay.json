@@ -440,54 +440,6 @@
      "note": "generic (inferred)"
     }
    ]
-  },
-  {
-   "path": "reference_alleles.hg19",
-   "action": "override",
-   "value": {
-    "copies": 12,
-    "motif": "TAAAA",
-    "normal": true
-   },
-   "reason": "pure (AATAA)12 run of the trimmed interval (see coordinates.hg19); the seed's 14 counted the two 1-bp-shifted TAAAA units after it",
-   "provenance": [
-    {
-     "source": "tralala curation",
-     "note": "genome parse of the pure run, 2026-11-27"
-    }
-   ]
-  },
-  {
-   "path": "reference_alleles.hg38",
-   "action": "override",
-   "value": {
-    "copies": 12,
-    "motif": "TAAAA",
-    "normal": true
-   },
-   "reason": "pure (AATAA)12 run of the trimmed interval (see coordinates.hg38); the seed's 14 counted the two 1-bp-shifted TAAAA units after it",
-   "provenance": [
-    {
-     "source": "tralala curation",
-     "note": "genome parse of the pure run, 2026-11-27"
-    }
-   ]
-  },
-  {
-   "path": "reference_alleles.t2t",
-   "action": "override",
-   "value": {
-    "copies": 17,
-    "motif": "TAAAA",
-    "normal": true
-   },
-   "reason": "pure (AATAA)17 run of the trimmed interval (see coordinates.t2t); the seed's 19 counted the two 1-bp-shifted TAAAA units after it",
-   "provenance": [
-    {
-     "source": "tralala curation",
-     "note": "genome parse of the pure run, 2026-11-27"
-    }
-   ]
   }
  ],
  "conflicts": [
@@ -540,19 +492,22 @@
  },
  "reference_alleles": {
   "hg19": {
-   "copies": 14,
+   "copies": 12,
    "motif": "TAAAA",
-   "normal": true
+   "normal": true,
+   "note": "pure (AATAA)12 run of the trimmed interval; the seed's 14 (STRchive 14.4 on hg38) counted the two 1-bp-shifted TAAAA units after it (right flank)"
   },
   "hg38": {
-   "copies": 14,
+   "copies": 12,
    "motif": "TAAAA",
-   "normal": true
+   "normal": true,
+   "note": "pure (AATAA)12 run of the trimmed interval; the seed's 14 (STRchive 14.4 on hg38) counted the two 1-bp-shifted TAAAA units after it (right flank)"
   },
   "t2t": {
-   "copies": 19,
+   "copies": 17,
    "motif": "TAAAA",
-   "normal": true
+   "normal": true,
+   "note": "pure (AATAA)17 run of the trimmed interval; the seed's 19 (STRchive 14.4 on hg38) counted the two 1-bp-shifted TAAAA units after it (right flank)"
   }
  },
  "gaps": [
