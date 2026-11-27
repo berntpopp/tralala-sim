@@ -16,9 +16,15 @@
 # Whole-unit slips (#258): repeat_slip_2 / _3 / _4plus 0.070 / 0.012 / 0.004, fitted with paired arms on a background
 # cell over 846 HiFi-confirmed reference-length STRs (bin2 mkslipfit / slipscore, the same read counting as the real
 # measure): real HG002 ONT -1 share period 2 6.4 / 6.1 % (12-29 / 30-59 bp), period 3 1.0 / 1.4 %, period 4-6 0.3 / 0.4 %.
+# In-repeat indels (#258): repeat_del_rate = repeat_ins_rate = 0.0005 inside tandem repeats of period 2-6, >= 12 bp
+# (homopolymers keep homopolymer_del_rate). Real HG002 ONT changes those reference-length STRs by a non-whole-unit
+# amount in 4.5 / 1.5 % (period 2, 12-29 / 30-59 bp), 3.4 / 3.0 % (period 3), 5.4 / 3.3 % (period 4-6) of reads; the
+# flank rates there gave 2.9 / 6.8, 3.9 / 7.5, 6.8 / 6.6 %, these 1.7 / 2.7, 2.5 / 3.3, 6.2 / 5.0 % (paired arms on the
+# slip-fit cell, -1 shares unchanged). ponytail: per-base, so the share still grows with repeat length (real is flat
+# or falling) and short period-2 repeats stay under real; upgrade: a per-run scattered-error probability.
 # The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
 # (ONT is PCR-free; library stutter on top would double the locus -1 share and add +1 slips real ONT lacks).
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_slip_2 = "0.070", repeat_slip_3 = "0.012", repeat_slip_4plus = "0.004", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.070", repeat_slip_3 = "0.012", repeat_slip_4plus = "0.004", qual = "20" }
