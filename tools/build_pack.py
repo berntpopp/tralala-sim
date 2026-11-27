@@ -160,12 +160,10 @@ def build_diseases(d, oid, lk, P):
     assoc = ev or ("mendelian" if "Mendelian" in assoc_t else "risk" if assoc_t == ["Risk"] else None)
     if not assoc:
         raise BuildError(f"disease association {assoc_t!r} / evidence {evidence!r} not supported")
-    if assoc == "risk" and "inheritance" not in d["disease"]:
-        moi, pi = ["unknown"], pa + [note("tralala build_pack", "risk association with no inheritance in the draft: unknown")]
-    else:
-        moi, pi = value(d, "disease.inheritance")
-        if not moi or len(moi) != 1 or moi[0] not in INHERITANCE:
-            raise BuildError(f"disease.inheritance {moi!r}: exactly one of {sorted(INHERITANCE)} supported")
+    moi, pi = (["unknown"], pa + [note("tralala build_pack", "risk, no inheritance in the draft: unknown")]) \
+        if assoc == "risk" and "inheritance" not in d["disease"] else value(d, "disease.inheritance")
+    if not moi or len(moi) != 1 or moi[0] not in INHERITANCE | {"unknown"} or (moi[0] == "unknown" and assoc != "risk"):
+        raise BuildError(f"disease.inheritance {moi!r}: exactly one of {sorted(INHERITANCE)} supported")
     mondo_ids = [f"MONDO:{m}" for m in mondos]
     if omims and not mondo_ids:
         raise BuildError("disease: OMIM without MONDO")
@@ -494,9 +492,9 @@ def build_pack(oid, d, genomes, builds, lk):
     if mode:
         P["/count_convention"] = P["/count_convention"] + [note("tralala build_pack", f"reference copies count {mode} units")]
     if "zygosity_rule" in d["length_model"]:  # curated: a risk locus with no inheritance (one allele confers risk)
-        zyg, P["/ranges/zygosity_rule"] = value(d, "length_model.zygosity_rule")
-        if zyg not in ("monoallelic", "biallelic"):
-            raise BuildError(f"length_model.zygosity_rule {zyg!r}: monoallelic or biallelic")
+        if (zyg := value(d, "length_model.zygosity_rule"))[0] not in ("monoallelic", "biallelic"):
+            raise BuildError(f"length_model.zygosity_rule {zyg[0]!r}: monoallelic or biallelic")
+        zyg, P["/ranges/zygosity_rule"] = zyg
     else:
         zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
         P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
