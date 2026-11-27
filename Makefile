@@ -65,9 +65,9 @@ HG38_T2T := NIID_NOTCH2NLC
 POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II HFG_HOXA13-III HPE5_ZIC2 \
 	HSAN-VIII_PRDM12 OPMD_PABPN1 PRTS_ARX SPD1_HOXD13 TOF_TBX1 VACTERLX_ZIC3 XLID_SOX3
 # Batch 4 (motif_replacement: reference allele + allele classes, tools/pack_classes.py).
-# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id). FAME6_TNRC6A and SCA31_BEAN1 classes carry
-# sampling-only sizes where the literature is silent (provenance marks them uncertain, #13).
-MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME2_STARD7 FAME3_MARCHF6 FAME4_YEATS2 FAME6_TNRC6A FAME7_RAPGEF2 \
+# aFTLD-U_GOLGA8A is a risk locus (association risk, inheritance unknown, curated monoallelic zygosity). FAME6_TNRC6A,
+# SCA31_BEAN1 and GOLGA8A classes carry sampling-only sizes where the literature is silent (provenance marks them uncertain, #13).
+MOTIF_REPLACEMENT := aFTLD-U_GOLGA8A CANVAS_RFC1 FAME1_SAMD12 FAME2_STARD7 FAME3_MARCHF6 FAME4_YEATS2 FAME6_TNRC6A FAME7_RAPGEF2 \
 	FAME8_RAI1 SCA27B_FGF14 SCA31_BEAN1 SCA37_DAB1
 # Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
 # Not built: EPM_CSNK1E (#14), XDP_TAF1 (#13), MRUPAV_PLIN4 (#16); MODY8_CEL (#15) is hand-made.
