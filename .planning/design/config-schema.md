@@ -51,7 +51,7 @@ flank_bp = 10000               # overrides pack.flank_bp
 
 [[library]]
 kind     = "wgs"               # wgs | amplicon | cas9
-coverage = 30.0                # total over all copies; split by copy and fraction
+coverage = 30.0                # autosomal (diploid) depth: each copy gets coverage / 2, split by fraction (chrX in XY: half)
 adapters = ["reseq2", "pbsim3_clr"]
 align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: adapter -> aligner (adapters/aligners/<id>.toml)
 capture  = { flank = 1.0, vntr = 0.3 }   # optional, wgs only: relative capture weight per segment id or `flank`; unlisted = 1
