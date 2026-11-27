@@ -310,15 +310,15 @@
        }
       },
       {
-       "unit": "TAAAATAGAA",
+       "unit": "TAAAA",
        "length": {
         "dist": "uniform",
-        "min": 100,
-        "max": 120
+        "min": 200,
+        "max": 240
        }
       }
      ],
-     "src": "1.5-2.0 kb insertion of (TAAAA)n (TAGAA)n (TAAAATAGAA)n without TGGAA, a less common benign allele (PMID:19878914). Uncertain: block order and sizes are unreported; TAGAA 100-160 (0.5-0.8 kb) + TAAAATAGAA 100-120 (1.0-1.2 kb) are chosen so the insertion is 1.5-2.0 kb, for sampling only. ponytail: one ordering; upgrade: sequenced control insertions"
+     "src": "1.5-2.0 kb insertion of (TAAAA)n (TAGAA)n (TAAAATAGAA)n without TGGAA, a less common benign allele (PMID:19878914). Uncertain: block order and sizes are unreported; TAGAA 100-160 (0.5-0.8 kb) + TAAAA 200-240 (1.0-1.2 kb) are chosen so the insertion is 1.5-2.0 kb, for sampling only. ponytail: the interleaved (TAAAATAGAA)n block is not modelled (a pack segment is one self-looping documented motif; the 10-mer is not a documented STRchive motif); upgrade: an alternating two-state segment, or sequenced control insertions"
     }
    },
    "provenance": [
