@@ -406,21 +406,99 @@
    "value": {
     "benign_expanded": {
      "significance": "benign",
-     "stop": "lengths not reported (4/1116 Thai controls, PMID:31539032)"
+     "segments": [
+      {
+       "unit": "TTTTA",
+       "length": {
+        "dist": "uniform",
+        "min": 719,
+        "max": 1219
+       }
+      }
+     ],
+     "src": "TTTTA-only expansions of 719, 919, 919 and 1219 units in 4/1116 Thai controls (PMID:31539032)"
     },
     "pathogenic": {
      "significance": "pathogenic",
-     "stop": "(TTTTA)exp (TTTCA)~1000: TTTTA block size and segment order not reported; one family (PMID:31539032)"
+     "segments": [
+      {
+       "unit": "TTTTA",
+       "length": {
+        "dist": "fixed",
+        "value": 819
+       }
+      },
+      {
+       "unit": "TTTCA",
+       "length": {
+        "dist": "fixed",
+        "value": 221
+       }
+      }
+     ],
+     "src": "(TTTTA)819 (TTTCA)221, TTTTA block first, single Thai family, SMRT (PMID:31539032 full text); STRchive pathogenic 1000 is the rounded total; ponytail: one sequenced allele, fixed block sizes; upgrade: per-patient sizes (PMID:41874439 Table S5)"
+    },
+    "benign_atgtt_long": {
+     "significance": "benign",
+     "segments": [
+      {
+       "unit": "ATGTT",
+       "length": {
+        "dist": "uniform",
+        "min": 18,
+        "max": 21
+       }
+      },
+      {
+       "unit": "TTTTA",
+       "length": {
+        "dist": "fixed",
+        "value": 20
+       }
+      }
+     ],
+     "src": "recurring benign long allele of 38-41 units, ~(ATGTT)20 (TTTTA)20 (real-cohort aggregate); ponytail: block split approximate (ATGTT 18-21 + TTTTA 20 spans the 38-41 total); upgrade: per-allele block sizes"
     }
    },
    "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    },
     {
      "source": "PubMed",
      "id": "PMID:31539032"
     },
     {
+     "source": "PubMed",
+     "id": "PMID:22713812"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:38876750"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:41219789"
+    },
+    {
+     "source": "tralala real-cohort aggregate",
+     "note": "aggregate allele structure from a caller cohort; no individual-level data"
+    },
+    {
      "source": "tralala curation",
-     "note": "structured from motifs.grammar"
+     "note": "allele classes added 2026-11-26 from caller research (STRchive e964fa88df3b, UCSC hg38)"
+    }
+   ]
+  },
+  {
+   "path": "length_model.count_convention",
+   "action": "add",
+   "value": "total units of the reference tract; class motif counts (TGAAA/TTTCA) and the total count are reported separately; motif-gated: the class label, not the total length, decides pathogenicity",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units"
     }
    ]
   }

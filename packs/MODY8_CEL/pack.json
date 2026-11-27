@@ -1,0 +1,341 @@
+{
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus MODY8_CEL at data version e964fa8; re-structured by tralala",
+  "Unit alphabet and reference structures decoded by tralala from the public GRCh37, GRCh38 and T2T-CHM13v2.0 reference sequences"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr9",
+   "end": 135947124,
+   "reference_allele": {
+    "copies": 17,
+    "normal": true,
+    "structure": "v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6",
+    "tiles_cleanly": true
+   },
+   "start0": 135946564
+  },
+  "hg38": {
+   "chrom": "chr9",
+   "end": 133071737,
+   "reference_allele": {
+    "copies": 17,
+    "normal": true,
+    "structure": "v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6",
+    "tiles_cleanly": true
+   },
+   "start0": 133071177
+  },
+  "t2t": {
+   "chrom": "chr9",
+   "end": 145285861,
+   "reference_allele": {
+    "copies": 16,
+    "normal": true,
+    "note": "CHM13 carries one R fewer and a +1 C in the C tract after v3 (segment 10, a 34-bp v3+C): a distal single-base insertion allele (INS class), benign per PMID:38483348; not the wild-type template",
+    "structure": "v0 v1 R R R R R R v2 v3+C v2 R v4 R v5 v6",
+    "tiles_cleanly": false
+   },
+   "start0": 145285333
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "33-bp CEL VNTR segments in 33-bp windows from the STRchive start c.1685 (NM_001807.4), numbered like the literature segments (DEL1 in unit 1); the terminal v6 segment is 32 bp; every unit of segment body counts",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0012348",
+   "name": "MODY8 (CEL-MODY)",
+   "omim": "609812"
+  }
+ ],
+ "id": "MODY8_CEL",
+ "identity": {
+  "gene": "CEL",
+  "hgnc_id": "HGNC:1848",
+  "mane_select": "ENST00000372080.8",
+  "refseq_select": "NM_001807.6",
+  "region_type": "coding_exon",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/builds/hg19": [
+   {
+    "commit": "e964fa8",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "560 bp, identical to hg38; decoded v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr9;start=135946564;end=135947124"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "e964fa8",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "560 bp = 16x33+32; decoded v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr9;start=133071177;end=133071737"
+   },
+   {
+    "note": "decoded with samtools faidx; tiles exactly with /units",
+    "source": "GRCh38 no-alt FASTA"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "commit": "e964fa8",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "528 bp; decoded v0 v1 R R R R R R v2 v3+C v2 R v4 R v5 v6",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr9;start=145285333;end=145285861"
+   },
+   {
+    "note": "section 3: CHM13 is a CEL-INS allele (+1 C after v3); distal INS is benign (PMID:38483348), so normal stays true. ponytail: the +C is only in the structure string, no unit carries it; upgrade: a v3+C unit or a per-build variant field if T2T truth needs it",
+    "source": "04-loci/CEL.md"
+   }
+  ],
+  "/diseases/0": [
+   {
+    "id": "OMIM:609812",
+    "source": "GeneFoundry",
+    "tool": "mondo_resolve_disease"
+   },
+   {
+    "commit": "e964fa8",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "note": "AD; STRchive evidence Provisional; ClinGen Moderate (2023-09-13) per 04-loci/CEL.md",
+    "source": "STRchive"
+   }
+  ],
+  "/identity": [
+   {
+    "id": "HGNC:1848",
+    "source": "GeneFoundry",
+    "tool": "hgnc_get_gene"
+   },
+   {
+    "note": "MANE Select ENST00000372080.8 / NM_001807.6, exon 11 of 11, + strand (04-loci/CEL.md section 1)",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/ranges": [
+   {
+    "commit": "e964fa8",
+    "field": "benign_min",
+    "file": "data/STRchive-loci.json",
+    "note": "STRchive gives no benign or pathogenic ranges (\"difficult to define\")",
+    "source": "STRchive"
+   },
+   {
+    "id": "PMID:33862081",
+    "note": "pathogenicity depends on deletion position (proximal proteotoxic, distal DEL9/DEL13 not), not on length",
+    "source": "PubMed"
+   }
+  ],
+  "/segments/0/chain": [
+   {
+    "note": "maximum-likelihood transitions from the single GRCh38/GRCh37 reference haplotype (v0 v1 R R R R R R R v2 v3 v2 R v4 R v5 v6). ponytail: placeholder from one haplotype, fixed prefix v0 v1 and suffix v5 v6, shortest allele 5 units; upgrade: fit to HPRC CEL haplotypes (04-loci/CEL.md gap 4)",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "id": "PMID:33862081",
+    "note": "Gravdal 2021 (PMC8692231): 'The number of repeated segments within the VNTR may vary between three and 23 ... the most common CEL allele contains 16 repeats'",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:35398595",
+    "note": "CEL-HYB1 mouse study (PMC9117557), background only: its abstract states no VNTR range",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:34850019",
+    "note": "El Jellas 2022 (PMC8947231): DEL1 on 14- and 16-segment alleles, DEL4/DEL5 on 16-segment alleles",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:19760265",
+    "note": "historical: 7-23 repeats in healthy controls; a 3-repeat allele co-segregated with diabetes in one family",
+    "source": "PubMed"
+   },
+   {
+    "note": "ponytail: uniform 5-23, not 3-23: the chain fitted to the one reference haplotype has fixed prefix v0 v1 and suffix v5 v6, so 3 and 4 units have no chain (tralala validate rejects them) and the structure of 3/4-segment alleles is not curated; these sources publish no per-length frequencies, so mode 16 is not expressed; upgrade: empirical pmf with mode 16 and a chain fitted to long-read CEL haplotypes that reach 3 units",
+    "source": "tralala curation"
+   }
+  ],
+  "/units": [
+   {
+    "note": "section 3: R consensus plus 7 variant units from 33-bp windows of the GRCh38 sequence; re-verified by exact tiling of hg19/hg38 (17 segments) and T2T (16 segments, one 34-bp v3+C). The STRchive motif GGCCCCCCCCGTGCCGCCCACGGGTGACTCCGG is a rotation of R (the C8 tract spans the window junction); unit n = literature VNTR segment n (see /variants)",
+    "source": "04-loci/CEL.md"
+   },
+   {
+    "commit": "e964fa8",
+    "field": "details",
+    "file": "data/STRchive-loci.json",
+    "note": "17 imperfect 33-bp motifs, a stretch of 7 perfect",
+    "source": "STRchive"
+   }
+  ],
+  "/variant_rules": [
+   {
+    "note": "a 1-bp deletion is net -1, so net_len_mod3 2. allowed_indices 1,4,5 are literature segments DEL1, DEL4, DEL5 (PMID:33862081, PMID:34850019), equal to pack units 1,4,5. ponytail: variant_rules are metadata (tralala validate checks them, truth does not apply them) and a position-blind net_len_mod3 reading would also call distal DEL9/DEL13 pathogenic; upgrade: index-aware rule evaluation in the caller",
+    "source": "tralala curation"
+   }
+  ],
+  "/variants": [
+   {
+    "id": "PMID:33862081",
+    "note": "Table 1 (NM_001807.4): DEL1 c.1686delT, DEL4 c.1785delC, DEL9 c.1950delC, DEL13 c.2082delC; 33-bp spacing, so segment n holds c.1686+33(n-1)",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:34850019",
+    "note": "PMC8947231: c.1685delC and c.1686delT in segment 1 (DEL1), c.1785delC and c.1786delG in segment 4 (DEL4), a single-bp deletion in segment 5 (DEL5, no c. position given); deletions beyond segment 5 to be interpreted with caution",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:16369531",
+    "note": "DEL1 and DEL4 families",
+    "source": "PubMed"
+   },
+   {
+    "id": "PMID:21784842",
+    "note": "frameshift, protein misfolding gain of function",
+    "source": "PubMed"
+   },
+   {
+    "note": "CDS 17..2287; its VNTR is identical to GRCh38, and the hg38 build start (chr9:133071178, 1-based) is c.1685, the first base of v0. Pack unit n = literature segment n: every published DEL position (c.1685/1686 seg 1, c.1785/1786 seg 4, c.1950 seg 9, c.2082 seg 13) falls in pack unit n. The papers give no explicit segment boundary; any 33-bp phase starting c.1655-c.1685 fits them, this pack keeps the STRchive start c.1685",
+    "source": "NCBI nuccore NM_001807.4",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NM_001807.4&rettype=gb"
+   },
+   {
+    "note": "the edit deletes base 1 of unit 1, 4 or 5. In unit 1 (v0) that is c.1685delC (C4 tract CCCC|T -> C3; El Jellas DEL1, same protein as c.1686delT), not a (C)8 run. In units 4/5 it removes one C of the (C)8 tract spanning the unit 3|4 (4|5) junction, i.e. c.1785delC (DEL4) / c.1818delC. ponytail: DEL5 is placed by analogy with DEL4 (no published c. position); c.1686delT and c.1786delG are equivalent frameshifts not modelled as separate edits; upgrade: one variant per published HGVS edit. Not modelled: insertions (distal INS9/10/12 benign, proximal possibly pathogenic, also somatic; PMID:38483348), the one-repeat contraction (reduced penetrance; PMID:19760265), c.2041_2042delinsCGG in segment 12 (PMID:39361122). ponytail: CEL-HYB1 (CEL-CELP hybrid, chronic pancreatitis risk allele, PMID:25774637) is out of scope and is not a MODY8 frameshift; upgrade: an allele class with a CELP reference segment once breakpoints are curated",
+    "source": "tralala curation"
+   }
+  ]
+ },
+ "ranges": {
+  "counted_segments": [
+   "body"
+  ],
+  "note": "MODY8 is caused by a single-base deletion in the proximal VNTR repeats, not by length; copy number is informational, no length bands"
+ },
+ "repeat_class": "vntr",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "v6"
+    ],
+    "start": {
+     "v0": 1.0
+    },
+    "transitions": {
+     "R": {
+      "R": 0.6666666666666666,
+      "v2": 0.1111111111111111,
+      "v4": 0.1111111111111111,
+      "v5": 0.1111111111111111
+     },
+     "v0": {
+      "v1": 1.0
+     },
+     "v1": {
+      "R": 1.0
+     },
+     "v2": {
+      "R": 0.5,
+      "v3": 0.5
+     },
+     "v3": {
+      "v2": 1.0
+     },
+     "v4": {
+      "R": 1.0
+     },
+     "v5": {
+      "v6": 1.0
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 23,
+    "min": 5
+   }
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "R": "CCGTGCCGCCCACGGGTGACTCCGGGGCCCCCC",
+  "v0": "CTGTGCCCCCCACAGGGGACTCCGAGGCCACTC",
+  "v1": "CCGTGCCCCCCACGGGTGACTCCGAGACCGCCC",
+  "v2": "CCGTGCCGCCCACGGGTGACTCCGGCGCCCCCC",
+  "v3": "CCGTGCCGCCCACGGGTGACGCCGGGCCCCCCC",
+  "v4": "CCGTGACCCCCACGGGTGACTCCGAGACCGCCC",
+  "v5": "CTGTGCCCCCCACGGGTGACTCTGAGGCTGCCC",
+  "v6": "CTGTGCCCCCCACAGATGACTCCAAGGAAGCT"
+ },
+ "variant_rules": [
+  {
+   "allowed_indices": [
+    1,
+    4,
+    5
+   ],
+   "class": "pathogenic",
+   "id": "cel_frameshift",
+   "net_len_mod3": 2,
+   "segment": "body"
+  }
+ ],
+ "variants": {
+  "del1_proximal": {
+   "allowed_indices": [
+    1,
+    4,
+    5
+   ],
+   "allowed_units": [
+    "v0",
+    "R",
+    "v2",
+    "v3",
+    "v4"
+   ],
+   "citation": "Raeder et al. 2006, PMID:16369531; Gravdal et al. 2021, PMID:33862081; El Jellas et al. 2022, PMID:34850019",
+   "class": "pathogenic",
+   "edits": [
+    {
+     "del_len": 1,
+     "ins": "",
+     "start": 1
+    }
+   ],
+   "kind": "real",
+   "net_len": -1,
+   "segment": "body",
+   "strict": true
+  }
+ },
+ "version": "0.1.0"
+}

@@ -14,7 +14,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | CHNG3_MIR7-2 | MIR7-2 | TTTG | interrupted_str | AD | 3 | chr15:88569433-88569452 | 4/4/4 | [CHNG3_MIR7-2.md](CHNG3_MIR7-2.md) |
 | CJD_PRNP | PRNP | GGTGGTGGCTGGGGGCAGCCTCAT | vntr | AD | 9 | chr20:4699370-4699493 | 4/4/3 | [PRNP.md](PRNP.md) |
 | CPEO_POLG | POLG | CTG | interrupted_str |  |  | chr15:89333589-89333628 | 10/10/10 | [CPEO_POLG.md](CPEO_POLG.md) |
-| CPUM_TYMS | TYMS | GATGGT | interrupted_str | AR | 210 | chr18:666891-667632 | 123.5/123.5/111.7 | [CPUM_TYMS.md](CPUM_TYMS.md) |
+| CPUM_TYMS | TYMS | GATGGT | interrupted_str | AR | 210 | chr18:666891-667632 | 125/125/112 | [CPUM_TYMS.md](CPUM_TYMS.md) |
 | DBQD2_XYLT1 | XYLT1 | CCG | complex | AR | 120 | chr16:17470907-17470922 | 16/16/16 | [DBQD2_XYLT1.md](DBQD2_XYLT1.md) |
 | DM1_DMPK | DMPK | CAG | interrupted_str | AD | 50 | chr19:45770204-45770264 | 20/20/5 | [DM1_DMPK.md](DM1_DMPK.md) |
 | DM2_CNBP | CNBP | CAGG | complex | AD | 75 | chr3:129172576-129172732 | 20/20/18 | [DM2_CNBP.md](DM2_CNBP.md) |
@@ -29,7 +29,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | FAME3_MARCHF6 | MARCHF6 | TTTTA | motif_replacement | AD | 393 | chr5:10356343-10356411 | 13/13/13 | [FAME3_MARCHF6.md](FAME3_MARCHF6.md) |
 | FAME4_YEATS2 | YEATS2 | TTTTA | motif_replacement | AD | 1000 | chr3:183712187-183712226 | 7/7/7 | [FAME4_YEATS2.md](FAME4_YEATS2.md) |
 | FAME6_TNRC6A | TNRC6A | TTTTA | motif_replacement | AD | 1100 | chr16:24613438-24613532 | 18/18/12 | [FAME6_TNRC6A.md](FAME6_TNRC6A.md) |
-| FAME7_RAPGEF2 | RAPGEF2 | TTTTA | motif_replacement | AD | 60 | chr4:159342526-159342618 | 17/17/19 | [FAME7_RAPGEF2.md](FAME7_RAPGEF2.md) |
+| FAME7_RAPGEF2 | RAPGEF2 | TTTTA | motif_replacement | AD | 60 | chr4:159342526-159342618 | 18/18/20 | [FAME7_RAPGEF2.md](FAME7_RAPGEF2.md) |
 | FAME8_RAI1 | RAI1 | TTTTA | motif_replacement | AD | 9 | chr17:17808358-17808460 | 21/21/19 | [FAME8_RAI1.md](FAME8_RAI1.md) |
 | FECD3_TCF4 | TCF4 | CAG | pure_str | AD | 51 | chr18:55586154-55586229 | 25/25/17 | [FECD3_TCF4.md](FECD3_TCF4.md) |
 | FRA12A_DIP2B | DIP2B | CGG | pure_str | AD | 273 | chr12:50505001-50505024 | 7/7/7 | [FRA12A_DIP2B.md](FRA12A_DIP2B.md) |

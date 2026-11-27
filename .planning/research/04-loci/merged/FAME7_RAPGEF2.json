@@ -728,6 +728,15 @@
   }
  },
  "length_model": {
+  "count_convention": {
+   "provenance": [
+    {
+     "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units",
+     "source": "tralala curation"
+    }
+   ],
+   "value": "total units of the reference tract; class motif counts (TGAAA/TTTCA) and the total count are reported separately; motif-gated: the class label, not the total length, decides pathogenicity"
+  },
   "pathogenic_max": {
    "provenance": {
     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
@@ -940,6 +949,10 @@
   "allele_classes": {
    "provenance": [
     {
+     "note": "structured from motifs.grammar",
+     "source": "tralala curation"
+    },
+    {
      "id": "PMID:29507423",
      "source": "PubMed"
     },
@@ -948,14 +961,57 @@
      "source": "PubMed"
     },
     {
-     "note": "structured from motifs.grammar",
+     "id": "PMID:35245110",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:38876750",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:41219789",
+     "source": "PubMed"
+    },
+    {
+     "note": "allele classes added 2026-11-26 from caller research (STRchive e964fa88df3b, UCSC hg38)",
      "source": "tralala curation"
     }
    ],
    "value": {
     "pathogenic": {
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 5
+       },
+       "unit": "TTTTA"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1
+       },
+       "unit": "TATTA"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 12
+       },
+       "unit": "TTTTA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 2200,
+        "min": 60
+       },
+       "unit": "TTTCA"
+      }
+     ],
      "significance": "pathogenic",
-     "stop": "(TTTTA)exp (TTTCA)exp (TTTTA)n: only TTTCA 60-2200 is reported; the TTTTA block sizes are not (PMID:29507423, PMID:30351492)"
+     "src": "(TTTTA)n (TTTCA)exp, TTTCA 60-2200 (STRchive; PMID:29507423, PMID:30351492); TTTTA expansion not detected in the Chinese family (PMID:30351492), so the hg38 reference tract (TTTTA)5 TATTA (TTTTA)12 is kept; ponytail: TTTTA block sizes and the insertion point inside the tract are unreported, TTTCA is placed 3' of the tract; upgrade: a sequenced pathogenic allele"
     }
    }
   },
@@ -984,6 +1040,21 @@
     "orientation": "gene (5'->3' of transcript)",
     "reference_orientation_note": "Plus-strand gene. Reference interruption TATTA must be carried into simulated alleles at its position from the 5' end."
    }
+  },
+  "interruption_reference_orientation": {
+   "provenance": [
+    {
+     "id": "PMID:35245110",
+     "source": "PubMed"
+    },
+    {
+     "note": "TATTA interruption parsed from the hg19/hg38/T2T reference tract; STRchive details: Interruptions seen: TATTA",
+     "source": "tralala curation"
+    }
+   ],
+   "value": [
+    "TATTA"
+   ]
   },
   "locus_structure": {
    "provenance": {
@@ -1235,21 +1306,24 @@
  },
  "reference_alleles": {
   "hg19": {
-   "copies": 17,
+   "copies": 18,
    "motif": "TTTTA",
    "normal": true,
+   "note": "18 = (TTTTA)5 TATTA (TTTTA)12: all units incl. the TATTA interruption; TTTTA-only count 17",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr4;start=160263678;end=160263770"
   },
   "hg38": {
-   "copies": 17,
+   "copies": 18,
    "motif": "TTTTA",
    "normal": true,
+   "note": "18 = (TTTTA)5 TATTA (TTTTA)12: all units incl. the TATTA interruption; TTTTA-only count 17",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr4;start=159342526;end=159342618"
   },
   "t2t": {
-   "copies": 19,
+   "copies": 20,
    "motif": "TTTTA",
    "normal": true,
+   "note": "20 = (TTTTA)6 TATTA (TTTTA)13: all units incl. the TATTA interruption; TTTTA-only count 19",
    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr4;start=162693303;end=162693405"
   }
  },

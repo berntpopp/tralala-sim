@@ -442,17 +442,90 @@
     },
     "pathogenic": {
      "significance": "pathogenic",
-     "stop": "(ATTTT)exp [N] (ATTTC)exp: the linker [N] sequence is unknown (RP-PCR inference only, PMID:31664034; issue #13)"
+     "segments": [
+      {
+       "unit": "AAATG",
+       "length": {
+        "dist": "uniform",
+        "min": 274,
+        "max": 588
+       }
+      },
+      {
+       "unit": "AAAAT",
+       "length": {
+        "dist": "uniform",
+        "min": 340,
+        "max": 390
+       }
+      }
+     ],
+     "src": "reference orientation (AAATG)exp (AAAAT)exp; Corbett 2019 alleles PacBio (AAATG)274 (AAAAT)387 and ONT (AAATG)345 (AAAAT)390 in one proband, ONT (AAATG)588 (AAAAT)340 in a second family (PMID:31664034); STRchive pathogenic 274-558 (558 likely a typo for 588); ponytail: the [N] linker between the blocks is unsequenced and omitted; upgrade: a sequenced pathogenic allele"
+    },
+    "benign_aacat_long": {
+     "significance": "benign",
+     "segments": [
+      {
+       "unit": "AAAAT",
+       "length": {
+        "dist": "fixed",
+        "value": 38
+       }
+      },
+      {
+       "unit": "AACAT",
+       "length": {
+        "dist": "fixed",
+        "value": 66
+       }
+      }
+     ],
+     "src": "recurring benign 104-105-unit allele (AAAAT)38 (AACAT)66 (real-cohort aggregate); AACAT among STRchive observed motifs"
     }
    },
    "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "structured from motifs.grammar"
+    },
     {
      "source": "PubMed",
      "id": "PMID:31664034"
     },
     {
+     "source": "PubMed",
+     "id": "PMID:38467784"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:38876750"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:39349043"
+    },
+    {
+     "source": "PubMed",
+     "id": "PMID:33040085"
+    },
+    {
+     "source": "tralala real-cohort aggregate",
+     "note": "aggregate allele structure from a caller cohort; no individual-level data"
+    },
+    {
      "source": "tralala curation",
-     "note": "structured from motifs.grammar"
+     "note": "allele classes added 2026-11-26 from caller research (STRchive e964fa88df3b, UCSC hg38)"
+    }
+   ]
+  },
+  {
+   "path": "length_model.count_convention",
+   "action": "add",
+   "value": "total units of the reference tract; class motif counts (TGAAA/TTTCA) and the total count are reported separately; motif-gated: the class label, not the total length, decides pathogenicity",
+   "provenance": [
+    {
+     "source": "tralala curation",
+     "note": "genome is the arbiter: the engine counts every unit of segment 'body', so copies count all units"
     }
    ]
   }
