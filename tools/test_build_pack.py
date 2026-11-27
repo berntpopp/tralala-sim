@@ -270,6 +270,21 @@ class Builder(Genome):
         with self.assertRaisesRegex(bp.BuildError, "disease.additional entry"):
             self.build(d)
 
+    def test_risk_only_locus(self):  # GOLGA8A: STRchive association Risk, no inheritance, curated zygosity
+        d = copy.deepcopy(DRAFT)
+        del d["disease"]["inheritance"], d["disease"]["mondo"], d["disease"]["omim"]
+        d["disease"]["association_type"] = f(["Risk"])
+        d["length_model"]["zygosity_rule"] = f("monoallelic")
+        pack, _, _ = self.build(d)
+        self.assertEqual(pack["diseases"], [{"name": "Toy disease", "inheritance": "unknown", "association": "risk"}])
+        self.assertEqual(pack["ranges"]["zygosity_rule"], "monoallelic")
+        d["length_model"]["zygosity_rule"] = f("dominant")
+        with self.assertRaisesRegex(bp.BuildError, "zygosity_rule 'dominant'"):
+            self.build(d)
+        d["disease"]["association_type"] = f(["Modifier"])
+        with self.assertRaisesRegex(bp.BuildError, "association"):
+            self.build(d)
+
     def test_same_disease_second_inheritance(self):  # OPMD: one MONDO, AD and AR
         d = copy.deepcopy(DRAFT)
         e = {"mondo": "MONDO:0000001", "omim": "100001", "inheritance": "AR", "association": "mendelian"}

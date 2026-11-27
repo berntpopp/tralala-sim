@@ -151,17 +151,21 @@ def build_identity(d, oid, lk, P):
 
 def build_diseases(d, oid, lk, P):
     name, pname = value(d, "disease.disease")
-    moi, pi = value(d, "disease.inheritance")
     mondos, pmo = value(d, "disease.mondo") if d["disease"].get("mondo", {}).get("value") else ([], [])
     omims, pom = value(d, "disease.omim") if d["disease"].get("omim", {}).get("value") else ([], [])
     evidence, pe = value(d, "disease.evidence")
     assoc_t, pa = value(d, "disease.association_type")
-    if not moi or len(moi) != 1 or moi[0] not in INHERITANCE:
-        raise BuildError(f"disease.inheritance {moi!r}: exactly one of {sorted(INHERITANCE)} supported")
     ev = {"Refuted": "refuted", "Disputed": "disputed"}.get(evidence[0] if len(evidence) == 1 else None)
-    assoc = ev or ("mendelian" if "Mendelian" in assoc_t else None)
+    # A risk-only locus (STRchive association Risk, no Mendelian disease) carries no inheritance: "unknown".
+    assoc = ev or ("mendelian" if "Mendelian" in assoc_t else "risk" if assoc_t == ["Risk"] else None)
     if not assoc:
         raise BuildError(f"disease association {assoc_t!r} / evidence {evidence!r} not supported")
+    if assoc == "risk" and "inheritance" not in d["disease"]:
+        moi, pi = ["unknown"], pa + [note("tralala build_pack", "risk association with no inheritance in the draft: unknown")]
+    else:
+        moi, pi = value(d, "disease.inheritance")
+        if not moi or len(moi) != 1 or moi[0] not in INHERITANCE:
+            raise BuildError(f"disease.inheritance {moi!r}: exactly one of {sorted(INHERITANCE)} supported")
     mondo_ids = [f"MONDO:{m}" for m in mondos]
     if omims and not mondo_ids:
         raise BuildError("disease: OMIM without MONDO")
@@ -489,9 +493,14 @@ def build_pack(oid, d, genomes, builds, lk):
         conv, P["/count_convention"] = conv_default, list(pmotif)
     if mode:
         P["/count_convention"] = P["/count_convention"] + [note("tralala build_pack", f"reference copies count {mode} units")]
-    zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
-    P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
-        "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
+    if "zygosity_rule" in d["length_model"]:  # curated: a risk locus with no inheritance (one allele confers risk)
+        zyg, P["/ranges/zygosity_rule"] = value(d, "length_model.zygosity_rule")
+        if zyg not in ("monoallelic", "biallelic"):
+            raise BuildError(f"length_model.zygosity_rule {zyg!r}: monoallelic or biallelic")
+    else:
+        zyg = "monoallelic" if moi in ("AD", "XD") else "biallelic"
+        P["/ranges/zygosity_rule"] = [note("tralala build_pack", f"{moi} -> {zyg}" + (
+            "; X-linked recessive: every X copy (one in XY)" if moi == "XR" else ""))] + P["/diseases/0/inheritance"]
     P["/ranges/counted_segments"] = [note("tralala design", "single repeat segment")] if ids == ["body"] else \
         [note("tralala build_pack", "every segment id: the bands count the total units of the allele, every class")]
     ranges = {"bands": bands, "counted_segments": ids, "zygosity_rule": zyg} if bands is not None else \
