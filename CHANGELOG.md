@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
+- packs: FAME6_TNRC6A and SCA31_BEAN1 (held back in #56), motif-gated motif_replacement packs built by tools/build_pack.py. FAME6: reference (TTTTA)18 (T2T 12); benign (TTTTA)40-120; pathogenic (TTTTA)22 (TTTCA)1100 (TTTTA)40-120 (PMID:29507423, one family; STRchive); the lower TTTCA bound and the suffix size are unreported and marked uncertain (sampling only). SCA31: interval trimmed to the pure (AATAA)12 run (T2T 17; the seed's 14 / STRchive 14.4 counted two 1-bp-shifted units, now right flank); insertion classes in the reference unit phase: pathogenic (AATAG)1-4 (AATGG)110-760 = TAGAA / TGGAA (PMID:19878914; STRchive), benign 1.5-2.0 kb (AATAG)100-160 (AATAA)200-240 without TGGAA; block order and the sequence after the TGGAA block are unreported (provenance marks them uncertain; ponytail). All other generated packs are byte-identical.
 - native: `repeat_slip_2` / `repeat_slip_3` / `repeat_slip_4plus`, a per-read probability that a tandem repeat run of period 2 / 3 / 4-6 loses one whole unit (-1 slips, as real ONT shows at HiFi-confirmed reference-length STRs: 6.1-6.4 % / 1.0-1.4 % / 0.3-0.4 % of reads, #258). One draw per run, only when set; older configs without these params are byte-identical. `native_ont` and `native_ont_panel` set 0.070 / 0.012 / 0.004 (fit on a background cell over 846 such loci: sim -1 share then matches real per period).
 
 ### Bug Fixes
