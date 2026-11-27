@@ -1173,16 +1173,98 @@
     {
      "note": "structured from the free-text class list",
      "source": "tralala curation"
+    },
+    {
+     "id": "PMID:19878914",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:35053321",
+     "source": "PubMed"
+    },
+    {
+     "note": "long pure (TAAAA)n benign alleles need no class: the base segment length covers them",
+     "source": "tralala curation"
+    },
+    {
+     "note": "allele classes made buildable 2026-11-27 from caller research (STRchive via GeneFoundry; Loureiro 2022 Cells PMID:35053321 Table 1 and section 2.2)",
+     "source": "tralala curation"
     }
    ],
    "value": {
     "benign_insertion": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 12
+       },
+       "unit": "TAAAA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 160,
+        "min": 100
+       },
+       "unit": "TAGAA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 120,
+        "min": 100
+       },
+       "unit": "TAAAATAGAA"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 2
+       },
+       "unit": "TAAAA"
+      }
+     ],
      "significance": "benign",
-     "stop": "1.5-2.0 kb insertion lacking (TGGAA)n: composition not reported (issue #13)"
+     "src": "1.5-2.0 kb insertion of (TAAAA)n (TAGAA)n (TAAAATAGAA)n without TGGAA, a less common benign allele (PMID:19878914). Uncertain: block order and sizes are unreported; TAGAA 100-160 (0.5-0.8 kb) + TAAAATAGAA 100-120 (1.0-1.2 kb) are chosen so the insertion is 1.5-2.0 kb, for sampling only. ponytail: one ordering; upgrade: sequenced control insertions"
     },
     "pathogenic_insertion": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 12
+       },
+       "unit": "TAAAA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 4,
+        "min": 1
+       },
+       "unit": "TAGAA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 760,
+        "min": 110
+       },
+       "unit": "TGGAA"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 2
+       },
+       "unit": "TAAAA"
+      }
+     ],
      "significance": "pathogenic",
-     "stop": "2.5-3.8 kb insertion with (TGGAA)110-760: block order and per-block lengths not reported (issue #13)"
+     "src": "TAAAA (TAGAA)1-4 (TGGAA)n inside the (TAAAA)n tract: 2.5-3.8 kb insertion, TGGAA 110-760 pure units (PMID:19878914; STRchive). The 5' end varies from TAAAATAGAA(TGGAA)n to TAAAA(TAGAA)4(TGGAA)n. TGGAA is the only motif specific to affected people (BEAN1 orientation; TTCCA on the TK2 strand). Uncertain: the sequence after the TGGAA block and the TGGAA share of the insertion are unreported; the insertion is placed after 12 reference units with the 2 remaining reference units 3'; the total insertion length is not enforced (TGGAA 110-760 = 0.55-3.8 kb). ponytail: block order from the 5' structure only; upgrade: a sequenced pathogenic allele (Sato 2009 full text)"
     }
    }
   },

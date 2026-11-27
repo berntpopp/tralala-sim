@@ -65,10 +65,10 @@ HG38_T2T := NIID_NOTCH2NLC
 POLYALA := ALS_NIPA1 BPES_FOXL2 CCHS_PHOX2B EIEE1_ARX HFG_HOXA13-I HFG_HOXA13-II HFG_HOXA13-III HPE5_ZIC2 \
 	HSAN-VIII_PRDM12 OPMD_PABPN1 PRTS_ARX SPD1_HOXD13 TOF_TBX1 VACTERLX_ZIC3 XLID_SOX3
 # Batch 4 (motif_replacement: reference allele + allele classes, tools/pack_classes.py).
-# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id) and SCA31_BEAN1 (no buildable allele class:
-# block sizes or insertion sequence unreported, #13).
-MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME2_STARD7 FAME3_MARCHF6 FAME4_YEATS2 FAME7_RAPGEF2 FAME8_RAI1 \
-	SCA27B_FGF14 SCA37_DAB1
+# Not built: aFTLD-U_GOLGA8A (no inheritance or disease id). FAME6_TNRC6A and SCA31_BEAN1 classes carry
+# sampling-only sizes where the literature is silent (provenance marks them uncertain, #13).
+MOTIF_REPLACEMENT := CANVAS_RFC1 FAME1_SAMD12 FAME2_STARD7 FAME3_MARCHF6 FAME4_YEATS2 FAME6_TNRC6A FAME7_RAPGEF2 \
+	FAME8_RAI1 SCA27B_FGF14 SCA31_BEAN1 SCA37_DAB1
 # Batch 5 (ordered segments from motifs.segments, tools/pack_segments.py; XYLT1 hg19/hg38 patched from T2T).
 # Not built: EPM_CSNK1E (#14), XDP_TAF1 (#13), MRUPAV_PLIN4 (#16); MODY8_CEL (#15) is hand-made.
 SEGMENTED := CCD_RUNX2 CJD_PRNP CPUM_TYMS DBQD2_XYLT1 DM2_CNBP EPM1_CSTB OPDM_TBC1D7 RCPS_EIF4A3 SCA17_TBP SCA8_ATXN8OS

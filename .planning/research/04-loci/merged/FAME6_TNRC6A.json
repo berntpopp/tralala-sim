@@ -980,6 +980,18 @@
     {
      "note": "structured from motifs.grammar",
      "source": "tralala curation"
+    },
+    {
+     "id": "PMID:29507423",
+     "source": "PubMed"
+    },
+    {
+     "id": "PMID:35053321",
+     "source": "PubMed"
+    },
+    {
+     "note": "allele classes made buildable 2026-11-27 from caller research (STRchive via GeneFoundry; Loureiro 2022 Cells PMID:35053321 Table 1 and section 2.2)",
+     "source": "tralala curation"
     }
    ],
    "value": {
@@ -999,8 +1011,33 @@
      "src": "(TTTTA)40-120 in 9 healthy subjects (STRchive details, PMID:29507423)"
     },
     "pathogenic": {
+     "orientation": "gene",
+     "segments": [
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 22
+       },
+       "unit": "TTTTA"
+      },
+      {
+       "length": {
+        "dist": "fixed",
+        "value": 1100
+       },
+       "unit": "TTTCA"
+      },
+      {
+       "length": {
+        "dist": "uniform",
+        "max": 120,
+        "min": 40
+       },
+       "unit": "TTTTA"
+      }
+     ],
      "significance": "pathogenic",
-     "stop": "(TTTTA)22 (TTTCA)~1100 (TTTTA)exp: suffix size unknown, TTTCA a single-family point estimate (PMID:29507423)"
+     "src": "(TTTTA)22 (TTTCA)exp (TTTTA)exp, one Japanese family (PMID:29507423; STRchive ~1100 TTTCA, evidence Limited). Uncertain: the lower pathogenic TTTCA bound is unknown, 1100 is the single published point estimate; the suffix TTTTA size is unreported, uniform 40-120 (the healthy TTTTA range) is for sampling only. ponytail: one family; upgrade: sequenced pathogenic alleles from more families"
     }
    }
   },
