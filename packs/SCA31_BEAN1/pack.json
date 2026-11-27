@@ -7,14 +7,14 @@
     {
      "chain": {
       "end_states": [
-       "TAAAA"
+       "AATAA"
       ],
       "start": {
-       "TAAAA": 1.0
+       "AATAA": 1.0
       },
       "transitions": {
-       "TAAAA": {
-        "TAAAA": 1.0
+       "AATAA": {
+        "AATAA": 1.0
        }
       }
      },
@@ -28,14 +28,14 @@
     {
      "chain": {
       "end_states": [
-       "TAGAA"
+       "AATAG"
       ],
       "start": {
-       "TAGAA": 1.0
+       "AATAG": 1.0
       },
       "transitions": {
-       "TAGAA": {
-        "TAGAA": 1.0
+       "AATAG": {
+        "AATAG": 1.0
        }
       }
      },
@@ -50,14 +50,14 @@
     {
      "chain": {
       "end_states": [
-       "TAAAA"
+       "AATAA"
       ],
       "start": {
-       "TAAAA": 1.0
+       "AATAA": 1.0
       },
       "transitions": {
-       "TAAAA": {
-        "TAAAA": 1.0
+       "AATAA": {
+        "AATAA": 1.0
        }
       }
      },
@@ -79,14 +79,14 @@
     {
      "chain": {
       "end_states": [
-       "TAAAA"
+       "AATAA"
       ],
       "start": {
-       "TAAAA": 1.0
+       "AATAA": 1.0
       },
       "transitions": {
-       "TAAAA": {
-        "TAAAA": 1.0
+       "AATAA": {
+        "AATAA": 1.0
        }
       }
      },
@@ -100,14 +100,14 @@
     {
      "chain": {
       "end_states": [
-       "TAGAA"
+       "AATAG"
       ],
       "start": {
-       "TAGAA": 1.0
+       "AATAG": 1.0
       },
       "transitions": {
-       "TAGAA": {
-        "TAGAA": 1.0
+       "AATAG": {
+        "AATAG": 1.0
        }
       }
      },
@@ -122,14 +122,14 @@
     {
      "chain": {
       "end_states": [
-       "TGGAA"
+       "AATGG"
       ],
       "start": {
-       "TGGAA": 1.0
+       "AATGG": 1.0
       },
       "transitions": {
-       "TGGAA": {
-        "TGGAA": 1.0
+       "AATGG": {
+        "AATGG": 1.0
        }
       }
      },
@@ -690,7 +690,7 @@
   ],
   "/ranges/note": [
    {
-    "note": "draft ranges {'pathogenic_max': 760, 'pathogenic_min': 110} count motif-specific units (AATAA or ['TAAAA', 'TAGAA', 'TGGAA']); a band list over the total of ['body', 'body2', 'body3'] cannot express them",
+    "note": "draft ranges {'pathogenic_max': 760, 'pathogenic_min': 110} count motif-specific units (AATAA or ['AATAG', 'AATGG']); a band list over the total of ['body', 'body2', 'body3'] cannot express them",
     "source": "tralala build_pack"
    },
    {
@@ -851,9 +851,8 @@
  "unit_orientation": "reference",
  "units": {
   "AATAA": "AATAA",
-  "TAAAA": "TAAAA",
-  "TAGAA": "TAGAA",
-  "TGGAA": "TGGAA"
+  "AATAG": "AATAG",
+  "AATGG": "AATGG"
  },
  "version": "0.1.0"
 }
