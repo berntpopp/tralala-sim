@@ -696,6 +696,13 @@
      "src": "one haplotype A case: (CCCCT)n 5' and an extended 3' CT stretch (PMID:41820575 p. 730, Suppl. Fig. 10). Uncertain: CCCCT count approximate (about 150-190 units, CT about 569, derived from the best-matching S_Table3 allele); single observation, so uncertain at any length"
     },
     "CCCTCT_exp": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 214,
+       "min": 1
+      }
+     ],
      "orientation": "reference",
      "segments": [
       {
@@ -737,9 +744,16 @@
       }
      ],
      "significance": "benign",
-     "src": "benign CCCTCT hexamer expansion on haplotypes A/B, mostly in non-affected carriers (PMID:41820575 p. 729): 212-772 bp, %CCCTCT 0.39-0.72 (hexamer 20-90 units), CT dimers 17-115 (S_Table3). Uncertain: hexamer/CT order (CT placed 3')"
+     "src": "benign CCCTCT hexamer expansion on haplotypes A/B, mostly in non-affected carriers (PMID:41820575 p. 729): 212-772 bp, %CCCTCT 0.39-0.72 (hexamer 20-90 units), CT dimers 17-115 (S_Table3). Uncertain: hexamer/CT order (CT placed 3'); explicit band normal over the class's whole total-unit range (max 214), so a benign class never relies on label fallback"
     },
     "CCTT_exp": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 154,
+       "min": 1
+      }
+     ],
      "orientation": "reference",
      "segments": [
       {
@@ -760,7 +774,7 @@
       }
      ],
      "significance": "benign",
-     "src": "CCTT expansion, about 50 % CT, only without haplotypes A/B (PMID:41820575 p. 729-730, Fig. 4a); lengths are not tabulated: placeholder 20-150 units"
+     "src": "CCTT expansion, about 50 % CT, only without haplotypes A/B (PMID:41820575 p. 729-730, Fig. 4a); lengths are not tabulated: placeholder 20-150 units; explicit band normal over the class's whole total-unit range (max 154), so a benign class never relies on label fallback"
     },
     "CT_CCCTCT_mixed": {
      "bands": [
@@ -862,6 +876,13 @@
      "src": "risk CT expansion on haplotypes A/B: reference CTTT units, (CCTTT)2-6, a short CCTT/CT mix, the long (CT)n, a short CTTT tail (PMID:41820575 p. 729-730). CT dimers 17-596 over carriers (non-affected 17-544, cases 193-596; S_Table3). Risk rule: >190 CT dimers (p. 731; STRchive 190-600); the alternative rule (>450 bp and >80 % CT) is not a unit band. Bands count all units: CT 191 = 200. ponytail: flanking units fixed (CTTT 4, CCTTT 3 before CT; CTTT 2 after; real CCTTT 2-6, CCTT/CT mix 0-6, tail 1-4) so a band over all units equals the paper's CT-dimer count + 9; upgrade: per-class counted segments (CT only)"
     },
     "CT_short_CCCT": {
+     "bands": [
+      {
+       "label": "normal",
+       "max": 71,
+       "min": 1
+      }
+     ],
      "orientation": "reference",
      "segments": [
       {
@@ -903,7 +924,7 @@
       }
      ],
      "significance": "benign",
-     "src": "non-affected haplotype B short allele: CTTT, CCTT/CCTTT ~9 units, (CCCT)10-20, a short CT stretch, (CTTT)2; example (CCCT)21(CT)18, 187-235 bp (PMID:41820575 p. 730, S_Table2). ponytail: CCTT/CCTTT mix as CCTT 5, CT 10-40 from the 187-261 bp totals; upgrade: per-allele data"
+     "src": "non-affected haplotype B short allele: CTTT, CCTT/CCTTT ~9 units, (CCCT)10-20, a short CT stretch, (CTTT)2; example (CCCT)21(CT)18, 187-235 bp (PMID:41820575 p. 730, S_Table2). ponytail: CCTT/CCTTT mix as CCTT 5, CT 10-40 from the 187-261 bp totals; upgrade: per-allele data; explicit band normal over the class's whole total-unit range (max 71), so a benign class never relies on label fallback"
     }
    }
   },

@@ -349,7 +349,14 @@
        }
       }
      ],
-     "src": "non-affected haplotype B short allele: CTTT, CCTT/CCTTT ~9 units, (CCCT)10-20, a short CT stretch, (CTTT)2; example (CCCT)21(CT)18, 187-235 bp (PMID:41820575 p. 730, S_Table2). ponytail: CCTT/CCTTT mix as CCTT 5, CT 10-40 from the 187-261 bp totals; upgrade: per-allele data"
+     "src": "non-affected haplotype B short allele: CTTT, CCTT/CCTTT ~9 units, (CCCT)10-20, a short CT stretch, (CTTT)2; example (CCCT)21(CT)18, 187-235 bp (PMID:41820575 p. 730, S_Table2). ponytail: CCTT/CCTTT mix as CCTT 5, CT 10-40 from the 187-261 bp totals; upgrade: per-allele data; explicit band normal over the class's whole total-unit range (max 71), so a benign class never relies on label fallback",
+     "bands": [
+      {
+       "label": "normal",
+       "min": 1,
+       "max": 71
+      }
+     ]
     },
     "CCTT_exp": {
      "orientation": "reference",
@@ -372,7 +379,14 @@
        }
       }
      ],
-     "src": "CCTT expansion, about 50 % CT, only without haplotypes A/B (PMID:41820575 p. 729-730, Fig. 4a); lengths are not tabulated: placeholder 20-150 units"
+     "src": "CCTT expansion, about 50 % CT, only without haplotypes A/B (PMID:41820575 p. 729-730, Fig. 4a); lengths are not tabulated: placeholder 20-150 units; explicit band normal over the class's whole total-unit range (max 154), so a benign class never relies on label fallback",
+     "bands": [
+      {
+       "label": "normal",
+       "min": 1,
+       "max": 154
+      }
+     ]
     },
     "CCCTCT_exp": {
      "orientation": "reference",
@@ -416,7 +430,14 @@
        }
       }
      ],
-     "src": "benign CCCTCT hexamer expansion on haplotypes A/B, mostly in non-affected carriers (PMID:41820575 p. 729): 212-772 bp, %CCCTCT 0.39-0.72 (hexamer 20-90 units), CT dimers 17-115 (S_Table3). Uncertain: hexamer/CT order (CT placed 3')"
+     "src": "benign CCCTCT hexamer expansion on haplotypes A/B, mostly in non-affected carriers (PMID:41820575 p. 729): 212-772 bp, %CCCTCT 0.39-0.72 (hexamer 20-90 units), CT dimers 17-115 (S_Table3). Uncertain: hexamer/CT order (CT placed 3'); explicit band normal over the class's whole total-unit range (max 214), so a benign class never relies on label fallback",
+     "bands": [
+      {
+       "label": "normal",
+       "min": 1,
+       "max": 214
+      }
+     ]
     },
     "CT_CCCTCT_mixed": {
      "orientation": "reference",
