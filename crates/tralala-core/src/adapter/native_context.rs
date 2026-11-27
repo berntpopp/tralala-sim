@@ -43,3 +43,46 @@ pub(super) fn tandem_repeats(seq: &[u8]) -> Vec<bool> {
     }
     rep
 }
+
+/// Copy of `seq` where each exact tandem repeat run of period 2-6 and >= `REPEAT_MIN_BP` loses one whole unit with
+/// probability `p2` (period 2) or `p3` (period 3-6): one draw per run, the unit removed at the run's end. Runs are counted at
+/// their primitive period and do not overlap. ponytail: -1 only, no +1 and no multi-unit slips; upgrade: a fitted slip
+/// size distribution (real ONT is almost all -1, #258).
+pub(super) fn slip_units(
+    seq: &[u8],
+    (p2, p3): (f64, f64),
+    rng: &mut crate::rng::Stream,
+) -> Vec<u8> {
+    let mut drop = vec![false; seq.len()];
+    let mut taken = vec![false; seq.len()];
+    for p in (2..=6).rev() {
+        let mut i = p;
+        while i < seq.len() {
+            let j = i + seq[i..]
+                .iter()
+                .zip(&seq[i - p..])
+                .take_while(|(a, b)| a == b)
+                .count();
+            let start = i - p;
+            let unit = &seq[start..start + p];
+            // primitive period only: (CA)n also matches as period 4 and 6
+            let primitive = (1..p).all(|q| p % q != 0 || unit[q..] != unit[..p - q]);
+            if primitive
+                && j - start >= REPEAT_MIN_BP.max(2 * p)
+                && !taken[start..j].iter().any(|&t| t)
+            {
+                taken[start..j].iter_mut().for_each(|t| *t = true);
+                let prob = if p == 2 { p2 } else { p3 };
+                if prob > 0.0 && rng.unit_f64() < prob {
+                    drop[j - p..j].iter_mut().for_each(|d| *d = true);
+                }
+            }
+            i = j + 1;
+        }
+    }
+    seq.iter()
+        .zip(&drop)
+        .filter(|(_, d)| !**d)
+        .map(|(b, _)| *b)
+        .collect()
+}
