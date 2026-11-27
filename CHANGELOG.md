@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ### Features
 
-- native: `repeat_slip_2` / `repeat_slip_3plus`, a per-read probability that a tandem repeat run of period 2 / 3-6 loses one whole unit (-1 slips, as real ONT shows at reference-length STRs: 6-7 % / 1-2 % of reads, #258). One draw per run, only when set; off by default, older configs are byte-identical. Adapter values are not set yet.
+- native: `repeat_slip_2` / `repeat_slip_3` / `repeat_slip_4plus`, a per-read probability that a tandem repeat run of period 2 / 3 / 4-6 loses one whole unit (-1 slips, as real ONT shows at HiFi-confirmed reference-length STRs: 6.1-6.4 % / 1.0-1.4 % / 0.3-0.4 % of reads, #258). One draw per run, only when set; older configs without these params are byte-identical. `native_ont` and `native_ont_panel` set 0.070 / 0.012 / 0.004 (fit on a background cell over 846 such loci: sim -1 share then matches real per period).
 
 ### Bug Fixes
 

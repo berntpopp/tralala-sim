@@ -8,12 +8,12 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
-/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and unit-slip (period 2, period 3-6) params.
+/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and unit-slip (period 2, 3, 4-6) params.
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<(f64, usize)>,
-    Option<(f64, f64)>,
+    Option<(f64, f64, f64)>,
 );
 #[path = "native_params.rs"]
 mod params;
@@ -48,9 +48,9 @@ pub struct NativeBasic {
     /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
     /// `homopolymer_del_rate`, `homopolymer_min`, default 5), taking precedence over the other rates there: real ONT
     /// drops a base of a (C)8 run in about a fifth of reads (#261).
-    /// Fourth entry: per-read probability that a tandem repeat run of period 2 / period 3-6 (>= 12 bp) loses one whole
-    /// unit (params `repeat_slip_2`, `repeat_slip_3plus`): real ONT reads at reference-length STRs are -1 unit in
-    /// 6-7 % (period 2) and 1-2 % (period 3) of reads (#258).
+    /// Fourth entry: per-read probability that a tandem repeat run of period 2 / 3 / 4-6 (>= 12 bp) loses one whole
+    /// unit (params `repeat_slip_2`, `repeat_slip_3`, `repeat_slip_4plus`): real ONT reads at reference-length STRs are
+    /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258).
     pub repeat_rates: RepeatRates,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
