@@ -13,7 +13,12 @@
 # 7 % at (C)8 and 10-13 % at 13-14 bp, 0.020 14 % and 21 %. ponytail: per-base, so the -1 share grows with run length
 # (real is flat; 2+-base losses, 10-27 % of real reads at 12-29 bp, stay rare); upgrade: a per-run slip probability.
 # Bases > 200 bp from the CEL repeat read del 0.16 % (off 0.10 %), ins / mismatch unchanged.
+# Whole-unit slips (#258): repeat_slip_2 / _3 / _4plus 0.070 / 0.012 / 0.004, fitted with paired arms on a background
+# cell over 846 HiFi-confirmed reference-length STRs (bin2 mkslipfit / slipscore, the same read counting as the real
+# measure): real HG002 ONT -1 share period 2 6.4 / 6.1 % (12-29 / 30-59 bp), period 3 1.0 / 1.4 %, period 4-6 0.3 / 0.4 %.
+# The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
+# (ONT is PCR-free; library stutter on top would double the locus -1 share and add +1 slips real ONT lacks).
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_slip_2 = "0.070", repeat_slip_3 = "0.012", repeat_slip_4plus = "0.004", qual = "20" }

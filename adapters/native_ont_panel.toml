@@ -11,8 +11,7 @@
 # [-0.13, +0.20]) and changes a reference-length STR by a non-whole-unit amount in 1.5-6 % of reads (~0.04-0.2 % of bp,
 # #258), so repeat_del_rate = repeat_ins_rate = 0.001 there. With the flank rates inside repeats a caller undercalled
 # 800-1500 u FXN / FGF14 alleles by 1-4 units in 120/120 panel samples; with these, median 0 (#257). Sim STRs of
-# period 2-6 read -0.03 % [-0.12, +0.02]. ponytail: no whole-unit slip model (real -1 unit: period 2 6-7 %, period 3
-# 1-2 % of reads, #258); upgrade: a per-period unit-slip param. The read length is the library's molecule length on
+# period 2-6 read -0.03 % [-0.12, +0.02]. The read length is the library's molecule length on
 # target: use it with a wgs library's `adaptive = { ... }` block, which ejects off-target reads early (coverage x
 # enrichment is the on-target depth: real panels show 18-38 reads at a locus, e.g. coverage 6 with enrichment 5).
 # On expanded reads the aligned-insertion
@@ -47,7 +46,12 @@
 # 15-18 % (HG002 sup WGS 16 %). ponytail: a per-base rate, so the per-read chance grows with run length while real data
 # is flatter; upgrade: a per-run slip probability. Bases > 200 bp from the CEL repeat read del 0.83 % (off 0.80 %, real
 # 0.80 %), ins / mismatch unchanged.
+# Whole-unit slips (#258): repeat_slip_2 / _3 / _4plus 0.070 / 0.012 / 0.004, fitted with paired arms on a background
+# cell over 846 HiFi-confirmed reference-length STRs (bin2 mkslipfit / slipscore, the same read counting as the real
+# measure): real HG002 ONT -1 share period 2 6.4 / 6.1 % (12-29 / 30-59 bp), period 3 1.0 / 1.4 %, period 4-6 0.3 / 0.4 %.
+# The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
+# (ONT is PCR-free; library stutter on top would double the locus -1 share and add +1 slips real ONT lacks).
 id       = "native_ont_panel"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", repeat_del_rate = "0.001", repeat_ins_rate = "0.001", homopolymer_del_rate = "0.015", homopolymer_min = "5", qual = "20" }
+params   = { read_len = "7100", read_len_sd = "3200", gc_run_stall = "0.0001", gc_run_ins = "0.15", gc_run_read_frac = "0.35", gc_run_ins_after = "150", end_junk = "0.015", foldback = "0.04", error_rate = "0.0087", ins_rate = "0.0055", del_rate = "0.0082", repeat_del_rate = "0.001", repeat_ins_rate = "0.001", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_slip_2 = "0.070", repeat_slip_3 = "0.012", repeat_slip_4plus = "0.004", qual = "20" }

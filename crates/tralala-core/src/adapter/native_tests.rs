@@ -612,12 +612,25 @@ fn repeat_slip_drops_one_unit_per_run() {
         b"TGACGATTAG",
         &b"CAG".repeat(15),
         b"TTGACA",
+        &b"AAGT".repeat(5),
+        b"CC",
     ]
     .concat();
-    let always =
-        NativeBasic::from_def(&def(", repeat_slip_2 = \"1\", repeat_slip_3plus = \"1\"")).unwrap();
+    let always = NativeBasic::from_def(&def(
+        ", repeat_slip_2 = \"1\", repeat_slip_3 = \"1\", repeat_slip_4plus = \"1\"",
+    ))
+    .unwrap();
     let out = always.with_errors(&seq, &mut Stream::new(1, "slip"));
-    assert_eq!(out.len(), seq.len() - 2 - 3, "one CA and one CAG unit lost");
+    assert_eq!(
+        out.len(),
+        seq.len() - 2 - 3 - 4,
+        "one CA, one CAG and one AAGT unit lost"
+    );
+    let only4 = NativeBasic::from_def(&def(", repeat_slip_4plus = \"1\"")).unwrap();
+    assert_eq!(
+        only4.with_errors(&seq, &mut Stream::new(1, "slip")).len(),
+        seq.len() - 4
+    );
     let only2 = NativeBasic::from_def(&def(", repeat_slip_2 = \"1\"")).unwrap();
     assert_eq!(
         only2.with_errors(&seq, &mut Stream::new(1, "slip")).len(),

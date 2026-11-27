@@ -119,7 +119,8 @@ const KNOWN: &[&str] = &[
     "homopolymer_del_rate",
     "homopolymer_min",
     "repeat_slip_2",
-    "repeat_slip_3plus",
+    "repeat_slip_3",
+    "repeat_slip_4plus",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -327,14 +328,15 @@ fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
     rate.map(|r| (r, min.unwrap_or(5)))
 }
 
-/// `repeat_slip_2` / `repeat_slip_3plus`, each in [0, 1]; either alone sets the other to 0.
-fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, f64)> {
-    let [a, b] = ["repeat_slip_2", "repeat_slip_3plus"].map(|key| {
+/// `repeat_slip_2` / `repeat_slip_3` / `repeat_slip_4plus`, each in [0, 1]; any one alone sets the others to 0.
+fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, f64, f64)> {
+    let [a, b, c] = ["repeat_slip_2", "repeat_slip_3", "repeat_slip_4plus"].map(|key| {
         let v: Option<f64> = param(def, key, p);
         if v.is_some_and(|x| !(0.0..=1.0).contains(&x)) {
             p.push(format!("param {key} must be in [0, 1]"));
         }
         v
     });
-    (a.is_some() || b.is_some()).then(|| (a.unwrap_or(0.0), b.unwrap_or(0.0)))
+    (a.is_some() || b.is_some() || c.is_some())
+        .then(|| (a.unwrap_or(0.0), b.unwrap_or(0.0), c.unwrap_or(0.0)))
 }
