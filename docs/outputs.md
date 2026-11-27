@@ -194,7 +194,7 @@ TRGT v0.5.0, the last BSD-style release (see [benchmark.md](benchmark.md)).
 ```toml
 [[library]]
 kind     = "wgs"
-coverage = 30.0
+coverage = 30.0                                  # autosomal depth: each copy gets coverage / 2 (chrX in XY: half)
 adapters = ["native_basic"]
 capture  = { flank = 1.0, aag = 0.3 }          # segment id or `flank` -> relative weight; unlisted = 1
 gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points; or "pcr" / "pcr_free"

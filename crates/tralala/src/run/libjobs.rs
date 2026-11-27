@@ -263,7 +263,7 @@ fn wgs_jobs<'a>(
             }));
         }
         // ponytail: a paralog takes the locus copy number and is one haploid job at the library
-        // coverage (the total over all copies); upgrade: a chrom_class per paralog.
+        // coverage (the diploid total); upgrade: a chrom_class per paralog.
         let background = l.paralogs.iter().filter(|_| lib.paralogs() && l.copies > 0);
         jobs.extend(background.map(|(chrom, p)| reference_job(chrom, p, bed, coverage * m)));
     }
