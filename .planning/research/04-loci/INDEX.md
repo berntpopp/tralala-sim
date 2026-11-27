@@ -5,7 +5,7 @@ STRchive commit `84a798a3`. Coordinates are 0-based half-open (hg38). Reference 
 | STRchive ID | Gene | Motif | Class | Inheritance | Pathogenic min | hg38 | Ref copies hg19/hg38/t2t | Notes file |
 |---|---|---|---|---|---|---|---|---|
 | ADTKD_MUC1 | MUC1 | GGCTNNGGGNGCGGTGGAGCCCGGGGCNGGNCTGNTNTCCGGGGCCGAGGTGACANCNTG | vntr | AD | None | chr1:155188486-155192239 | None/None/45 | [MUC1.md](MUC1.md) |
-| aFTLD-U_GOLGA8A | GOLGA8A | TTTC | motif_replacement |  | 190 | chr15:34419425-34419451 | 6/6/6 | [aFTLD-U_GOLGA8A.md](aFTLD-U_GOLGA8A.md) |
+| aFTLD-U_GOLGA8A | GOLGA8A | CTTT | motif_replacement |  | 190 | chr15:34419427-34419451 | 6/6/6 | [aFTLD-U_GOLGA8A.md](aFTLD-U_GOLGA8A.md) |
 | ALS_NIPA1 | NIPA1 | CGG | interrupted_str | AD | 11 | chr15:22786677-22786701 | 8/8/8 | [ALS_NIPA1.md](ALS_NIPA1.md) |
 | BPES_FOXL2 | FOXL2 | NGC | interrupted_str | AD | 24 | chr3:138946020-138946062 | 14/14/14 | [BPES_FOXL2.md](BPES_FOXL2.md) |
 | CANVAS_RFC1 | RFC1 | AAAAG | motif_replacement | AR | 250 | chr4:39348424-39348479 | 11/11/11 | [RFC1.md](RFC1.md) |
