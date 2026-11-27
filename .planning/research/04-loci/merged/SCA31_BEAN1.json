@@ -222,8 +222,7 @@
  ],
  "coordinates": {
   "hg19": {
-   "chrom": "chr16",
-   "confirmed_by": [
+   "provenance": [
     {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "start_hg19",
@@ -239,41 +238,56 @@
      "note": "starts 2 bp later (66524301); nested repeat",
      "source": "STRipy",
      "url": "https://api.stripy.org/locus/BEAN1"
-    }
-   ],
-   "convention": "0-based half-open",
-   "end": 66524369,
-   "provenance": [
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "chrom",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
     },
     {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "start_hg19",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
-    },
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "stop_hg19",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
+     "note": "(AATAA)12 then TAAAATAAAA then AGAAACCTCTA; checked 2026-11-27",
+     "source": "UCSC hg19 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=66524289;end=66524379"
     }
    ],
-   "start0": 66524299
+   "reason": "The seed interval ends in TAAAATAAAA: two units shifted by a 1-bp deletion after a pure (AATAA)12 run, so it is not one motif run. The pack keeps the pure run (12 units, 60 bp); the shifted 10 bp stay in the right flank. STRchive's 14.4 copies (hg38) counts the 70-72 bp interval including the shifted units; the genome parse gives 12 pure units.",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 66524369,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg19",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     }
+    ],
+    "start0": 66524299
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 66524359,
+    "length_bp": 60,
+    "start0": 66524299
+   }
   },
   "hg38": {
-   "chrom": "chr16",
-   "confirmed_by": [
+   "provenance": [
     {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "start_hg38",
@@ -284,41 +298,56 @@
      "note": "~14 units AATAA/TAAAA; no TGGAA",
      "source": "UCSC hg38 sequence",
      "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=66490396;end=66490466"
-    }
-   ],
-   "convention": "0-based half-open",
-   "end": 66490466,
-   "provenance": [
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "chrom",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
     },
     {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "start_hg38",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
-    },
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "stop_hg38",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
+     "note": "(AATAA)12 then TAAAATAAAA then AGAAACCTCTA; checked 2026-11-27",
+     "source": "UCSC hg38 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=66490386;end=66490476"
     }
    ],
-   "start0": 66490396
+   "reason": "The seed interval ends in TAAAATAAAA: two units shifted by a 1-bp deletion after a pure (AATAA)12 run, so it is not one motif run. The pack keeps the pure run (12 units, 60 bp); the shifted 10 bp stay in the right flank. STRchive's 14.4 copies (hg38) counts the 70-72 bp interval including the shifted units; the genome parse gives 12 pure units.",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 66490466,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_hg38",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     }
+    ],
+    "start0": 66490396
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 66490456,
+    "length_bp": 60,
+    "start0": 66490396
+   }
   },
   "t2t": {
-   "chrom": "chr16",
-   "confirmed_by": [
+   "provenance": [
     {
      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
      "field": "start_t2t",
@@ -329,37 +358,53 @@
      "note": "~19 units AATAA/TAAAA; no TGGAA",
      "source": "UCSC hs1 sequence",
      "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=72284666;end=72284761"
-    }
-   ],
-   "convention": "0-based half-open",
-   "end": 72284761,
-   "provenance": [
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "chrom",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
     },
     {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "start_t2t",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
-    },
-    {
-     "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
-     "field": "stop_t2t",
-     "file": "data/STRchive-loci.json",
-     "licence": "CC-BY-4.0",
-     "source": "STRchive",
-     "url": "https://strchive.org/loci/SCA31_BEAN1"
+     "note": "(AATAA)17 then TAAAATAAAA then AGAAACCTCTA; checked 2026-11-27",
+     "source": "UCSC hs1 sequence",
+     "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=72284656;end=72284771"
     }
    ],
-   "start0": 72284666
+   "reason": "The seed interval ends in TAAAATAAAA: two units shifted by a 1-bp deletion after a pure (AATAA)17 run, so it is not one motif run. The pack keeps the pure run (17 units, 85 bp); the shifted 10 bp stay in the right flank. STRchive's 14.4 copies (hg38) counts the 70-72 bp interval including the shifted units; the genome parse gives 17 pure units.",
+   "replaces": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 72284761,
+    "provenance": [
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "chrom",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "start_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     },
+     {
+      "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+      "field": "stop_t2t",
+      "file": "data/STRchive-loci.json",
+      "licence": "CC-BY-4.0",
+      "source": "STRchive",
+      "url": "https://strchive.org/loci/SCA31_BEAN1"
+     }
+    ],
+    "start0": 72284666
+   },
+   "value": {
+    "chrom": "chr16",
+    "convention": "0-based half-open",
+    "end": 72284751,
+    "length_bp": 85,
+    "start0": 72284666
+   }
   }
  },
  "critria_curation": {
@@ -1217,13 +1262,6 @@
         "min": 100
        },
        "unit": "TAAAATAGAA"
-      },
-      {
-       "length": {
-        "dist": "fixed",
-        "value": 2
-       },
-       "unit": "TAAAA"
       }
      ],
      "significance": "benign",
@@ -1254,17 +1292,10 @@
         "min": 110
        },
        "unit": "TGGAA"
-      },
-      {
-       "length": {
-        "dist": "fixed",
-        "value": 2
-       },
-       "unit": "TAAAA"
       }
      ],
      "significance": "pathogenic",
-     "src": "TAAAA (TAGAA)1-4 (TGGAA)n inside the (TAAAA)n tract: 2.5-3.8 kb insertion, TGGAA 110-760 pure units (PMID:19878914; STRchive). The 5' end varies from TAAAATAGAA(TGGAA)n to TAAAA(TAGAA)4(TGGAA)n. TGGAA is the only motif specific to affected people (BEAN1 orientation; TTCCA on the TK2 strand). Uncertain: the sequence after the TGGAA block and the TGGAA share of the insertion are unreported; the insertion is placed after 12 reference units with the 2 remaining reference units 3'; the total insertion length is not enforced (TGGAA 110-760 = 0.55-3.8 kb). ponytail: block order from the 5' structure only; upgrade: a sequenced pathogenic allele (Sato 2009 full text)"
+     "src": "TAAAA (TAGAA)1-4 (TGGAA)n inside the (TAAAA)n tract: 2.5-3.8 kb insertion, TGGAA 110-760 pure units (PMID:19878914; STRchive). The 5' end varies from TAAAATAGAA(TGGAA)n to TAAAA(TAGAA)4(TGGAA)n. TGGAA is the only motif specific to affected people (BEAN1 orientation; TTCCA on the TK2 strand). Uncertain: the sequence after the TGGAA block and the TGGAA share of the insertion are unreported; the insertion is placed 3' of the pure 12-unit reference run, where the 1-bp-shifted TAAAATAAAA (right flank) begins; the total insertion length is not enforced (TGGAA 110-760 = 0.55-3.8 kb). ponytail: block order from the 5' structure only; upgrade: a sequenced pathogenic allele (Sato 2009 full text)"
     }
    }
   },
