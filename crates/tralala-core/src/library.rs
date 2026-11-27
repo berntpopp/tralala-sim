@@ -6,16 +6,17 @@ use crate::cas9::MoleculeLength;
 use crate::pack::PcrParams;
 use crate::rng::Stream;
 
-/// WGS: per-component coverage = `total_coverage / copies × fraction`.
+/// WGS: per-component coverage = `coverage / 2 × fraction`. `coverage` is the autosomal (diploid) depth, so each
+/// copy gets half of it whatever the locus copy number: chrX in XY reads at half depth, as in real data (a
+/// `copies` divisor gave a haploid copy the full depth, and `--sex auto` callers saw XY as XX, caller #76).
+/// ponytail: a `Mt` locus is one copy at half depth (real mtDNA is hundreds of copies); upgrade: a copy-number
+/// multiplier per `chrom_class`.
 #[must_use]
-pub fn wgs_coverages(total_coverage: f64, copies: u32, fractions: &[f64]) -> Vec<f64> {
+pub fn wgs_coverages(coverage: f64, copies: u32, fractions: &[f64]) -> Vec<f64> {
     if copies == 0 {
         return vec![0.0; fractions.len()];
     }
-    fractions
-        .iter()
-        .map(|f| total_coverage / f64::from(copies) * f)
-        .collect()
+    fractions.iter().map(|f| coverage / 2.0 * f).collect()
 }
 
 /// Start positions of `needle` in `hay`, ignoring ASCII case (reference FASTA may be soft-masked).
@@ -422,6 +423,9 @@ mod tests {
                 && (c[2] - 15.0).abs() < 1e-12
         );
         assert_eq!(wgs_coverages(30.0, 0, &[1.0]).len(), 1);
+        // a haploid copy (chrX in XY) reads at half the autosomal depth; three X copies sum to 1.5x
+        assert!((wgs_coverages(30.0, 1, &[1.0])[0] - 15.0).abs() < 1e-12);
+        assert!((wgs_coverages(30.0, 3, &[1.0; 3]).iter().sum::<f64>() - 45.0).abs() < 1e-12);
     }
 
     #[test]
