@@ -101,6 +101,13 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 214,
+     "min": 1
+    }
+   ],
    "id": "CCCTCT_exp",
    "label": "benign",
    "segments": [
@@ -215,6 +222,13 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 154,
+     "min": 1
+    }
+   ],
    "id": "CCTT_exp",
    "label": "benign",
    "segments": [
@@ -490,6 +504,13 @@
    "weight": 0
   },
   {
+   "bands": [
+    {
+     "label": "normal",
+     "max": 71,
+     "min": 1
+    }
+   ],
    "id": "CT_short_CCCT",
    "label": "benign",
    "segments": [
@@ -748,6 +769,26 @@
     "source": "tralala build_pack"
    }
   ],
+  "/allele_classes/1/bands": [
+   {
+    "id": "PMID:41820575",
+    "source": "PubMed"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motifs",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "allele classes from the paper's allele layouts, 2026-11-27",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class CCCTCT_exp bands from the draft class map; they replace ranges.bands for its alleles",
+    "source": "tralala build_pack"
+   }
+  ],
   "/allele_classes/1/weight": [
    {
     "note": "no class prior in the draft: weight 0 (only when requested)",
@@ -775,6 +816,26 @@
    },
    {
     "note": "ponytail: placeholder length model (issue #10); upgrade: population length distribution",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/2/bands": [
+   {
+    "id": "PMID:41820575",
+    "source": "PubMed"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motifs",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "allele classes from the paper's allele layouts, 2026-11-27",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class CCTT_exp bands from the draft class map; they replace ranges.bands for its alleles",
     "source": "tralala build_pack"
    }
   ],
@@ -893,6 +954,26 @@
    },
    {
     "note": "orientation reference",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/5/bands": [
+   {
+    "id": "PMID:41820575",
+    "source": "PubMed"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "motifs",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "allele classes from the paper's allele layouts, 2026-11-27",
+    "source": "tralala curation"
+   },
+   {
+    "note": "class CT_short_CCCT bands from the draft class map; they replace ranges.bands for its alleles",
     "source": "tralala build_pack"
    }
   ],
