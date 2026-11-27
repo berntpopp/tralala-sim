@@ -1245,7 +1245,7 @@
         "dist": "fixed",
         "value": 12
        },
-       "unit": "TAAAA"
+       "unit": "AATAA"
       },
       {
        "length": {
@@ -1253,7 +1253,7 @@
         "max": 160,
         "min": 100
        },
-       "unit": "TAGAA"
+       "unit": "AATAG"
       },
       {
        "length": {
@@ -1261,11 +1261,11 @@
         "max": 240,
         "min": 200
        },
-       "unit": "TAAAA"
+       "unit": "AATAA"
       }
      ],
      "significance": "benign",
-     "src": "1.5-2.0 kb insertion of (TAAAA)n (TAGAA)n (TAAAATAGAA)n without TGGAA, a less common benign allele (PMID:19878914). Uncertain: block order and sizes are unreported; TAGAA 100-160 (0.5-0.8 kb) + TAAAA 200-240 (1.0-1.2 kb) are chosen so the insertion is 1.5-2.0 kb, for sampling only. ponytail: the interleaved (TAAAATAGAA)n block is not modelled (a pack segment is one self-looping documented motif; the 10-mer is not a documented STRchive motif); upgrade: an alternating two-state segment, or sequenced control insertions"
+     "src": "1.5-2.0 kb insertion of (TAAAA)n (TAGAA)n (TAAAATAGAA)n without TGGAA, a less common benign allele (PMID:19878914). Uncertain: block order and sizes are unreported; TAGAA 100-160 (0.5-0.8 kb) + TAAAA 200-240 (1.0-1.2 kb) are chosen so the insertion is 1.5-2.0 kb, for sampling only. ponytail: the interleaved (TAAAATAGAA)n block is not modelled (a pack segment is one self-looping documented motif; the 10-mer is not a documented STRchive motif); upgrade: an alternating two-state segment, or sequenced control insertions Units are written in the reference unit phase of the (AATAA)n tract: AATAA = TAAAA, AATAG = TAGAA, AATGG = TGGAA (rotations), so a class allele joins the reference flanks without a phase break."
     },
     "pathogenic_insertion": {
      "orientation": "gene",
@@ -1275,7 +1275,7 @@
         "dist": "fixed",
         "value": 12
        },
-       "unit": "TAAAA"
+       "unit": "AATAA"
       },
       {
        "length": {
@@ -1283,7 +1283,7 @@
         "max": 4,
         "min": 1
        },
-       "unit": "TAGAA"
+       "unit": "AATAG"
       },
       {
        "length": {
@@ -1291,11 +1291,11 @@
         "max": 760,
         "min": 110
        },
-       "unit": "TGGAA"
+       "unit": "AATGG"
       }
      ],
      "significance": "pathogenic",
-     "src": "TAAAA (TAGAA)1-4 (TGGAA)n inside the (TAAAA)n tract: 2.5-3.8 kb insertion, TGGAA 110-760 pure units (PMID:19878914; STRchive). The 5' end varies from TAAAATAGAA(TGGAA)n to TAAAA(TAGAA)4(TGGAA)n. TGGAA is the only motif specific to affected people (BEAN1 orientation; TTCCA on the TK2 strand). Uncertain: the sequence after the TGGAA block and the TGGAA share of the insertion are unreported; the insertion is placed 3' of the pure 12-unit reference run, where the 1-bp-shifted TAAAATAAAA (right flank) begins; the total insertion length is not enforced (TGGAA 110-760 = 0.55-3.8 kb). ponytail: block order from the 5' structure only; upgrade: a sequenced pathogenic allele (Sato 2009 full text)"
+     "src": "TAAAA (TAGAA)1-4 (TGGAA)n inside the (TAAAA)n tract: 2.5-3.8 kb insertion, TGGAA 110-760 pure units (PMID:19878914; STRchive). The 5' end varies from TAAAATAGAA(TGGAA)n to TAAAA(TAGAA)4(TGGAA)n. TGGAA is the only motif specific to affected people (BEAN1 orientation; TTCCA on the TK2 strand). Uncertain: the sequence after the TGGAA block and the TGGAA share of the insertion are unreported; the insertion is placed 3' of the pure 12-unit reference run, where the 1-bp-shifted TAAAATAAAA (right flank) begins; the total insertion length is not enforced (TGGAA 110-760 = 0.55-3.8 kb). ponytail: block order from the 5' structure only; upgrade: a sequenced pathogenic allele (Sato 2009 full text) Units are written in the reference unit phase of the (AATAA)n tract: AATAA = TAAAA, AATAG = TAGAA, AATGG = TGGAA (rotations), so a class allele joins the reference flanks without a phase break."
     }
    }
   },
