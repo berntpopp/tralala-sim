@@ -1,0 +1,756 @@
+{
+ "allele_classes": [
+  {
+   "id": "benign_expanded",
+   "label": "benign",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "TTTTA"
+      ],
+      "start": {
+       "TTTTA": 1.0
+      },
+      "transitions": {
+       "TTTTA": {
+        "TTTTA": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 120,
+      "min": 40
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "pathogenic",
+   "label": "pathogenic",
+   "segments": [
+    {
+     "chain": {
+      "end_states": [
+       "TTTTA"
+      ],
+      "start": {
+       "TTTTA": 1.0
+      },
+      "transitions": {
+       "TTTTA": {
+        "TTTTA": 1.0
+       }
+      }
+     },
+     "id": "body",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 22
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "TTTCA"
+      ],
+      "start": {
+       "TTTCA": 1.0
+      },
+      "transitions": {
+       "TTTCA": {
+        "TTTCA": 1.0
+       }
+      }
+     },
+     "id": "body2",
+     "kind": "repeat",
+     "length": {
+      "kind": "fixed",
+      "value": 1100
+     }
+    },
+    {
+     "chain": {
+      "end_states": [
+       "TTTTA"
+      ],
+      "start": {
+       "TTTTA": 1.0
+      },
+      "transitions": {
+       "TTTTA": {
+        "TTTTA": 1.0
+       }
+      }
+     },
+     "id": "body3",
+     "kind": "repeat",
+     "length": {
+      "kind": "uniform",
+      "max": 120,
+      "min": 40
+     }
+    }
+   ],
+   "weight": 0
+  }
+ ],
+ "attribution": [
+  "STRchive (https://strchive.org), CC BY 4.0, locus FAME6_TNRC6A at commit 84a798a3; re-structured by tralala"
+ ],
+ "builds": {
+  "hg19": {
+   "chrom": "chr16",
+   "end": 24624850,
+   "reference_allele": {
+    "copies": 18,
+    "normal": true,
+    "structure": "(TTTTA)18"
+   },
+   "start0": 24624760
+  },
+  "hg38": {
+   "chrom": "chr16",
+   "end": 24613529,
+   "reference_allele": {
+    "copies": 18,
+    "normal": true,
+    "structure": "(TTTTA)18"
+   },
+   "start0": 24613439
+  },
+  "t2t": {
+   "chrom": "chr16",
+   "end": 24890427,
+   "reference_allele": {
+    "copies": 12,
+    "normal": true,
+    "structure": "(TTTTA)12"
+   },
+   "start0": 24890367
+  }
+ },
+ "chrom_class": "autosome",
+ "count_convention": "all units of segment 'body' (TTTTA and interruptions; gene orientation TTTTA); allele classes replace ['body', 'body2', 'body3'] with their own units",
+ "diseases": [
+  {
+   "association": "mendelian",
+   "inheritance": "AD",
+   "mondo": "MONDO:0054846",
+   "name": "Familial adult myoclonic epilepsy type 6",
+   "omim": "618074"
+  }
+ ],
+ "flank_bp": 1000,
+ "id": "FAME6_TNRC6A",
+ "identity": {
+  "gene": "TNRC6A",
+  "hgnc_id": "HGNC:11969",
+  "mane_select": "ENST00000395799",
+  "refseq_select": "NM_014494.4",
+  "strand": "+"
+ },
+ "licence": "CC-BY-4.0",
+ "provenance": {
+  "/allele_classes/0": [
+   {
+    "id": "PMID:29507423",
+    "source": "PubMed"
+   },
+   {
+    "note": "structured from motifs.grammar",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMID:35053321",
+    "source": "PubMed"
+   },
+   {
+    "note": "allele classes made buildable 2026-11-27 from caller research (STRchive via GeneFoundry; Loureiro 2022 Cells PMID:35053321 Table 1 and section 2.2)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation gene",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/0/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1": [
+   {
+    "id": "PMID:29507423",
+    "source": "PubMed"
+   },
+   {
+    "note": "structured from motifs.grammar",
+    "source": "tralala curation"
+   },
+   {
+    "id": "PMID:35053321",
+    "source": "PubMed"
+   },
+   {
+    "note": "allele classes made buildable 2026-11-27 from caller research (STRchive via GeneFoundry; Loureiro 2022 Cells PMID:35053321 Table 1 and section 2.2)",
+    "source": "tralala curation"
+   },
+   {
+    "note": "orientation gene",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/allele_classes/1/weight": [
+   {
+    "note": "no class prior in the draft: weight 0 (only when requested)",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/builds/hg19": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg19",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "18 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=24624759;end=24624853"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr16:24624759-24624853 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 24624759-24624853 to whole TTTTA units 24624760-24624850; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=24624760;end=24624850"
+   }
+  ],
+  "/builds/hg19/reference_allele": [
+   {
+    "file": "hg19.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz",
+    "note": "parsed (TTTTA)18 in reference orientation; copies = all units",
+    "source": "UCSC hg19 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg19;chrom=chr16;start=24624760;end=24624850"
+   },
+   {
+    "field": "reference_alleles.hg19",
+    "file": "04-loci/overlays/FAME6_TNRC6A.overlay.json",
+    "note": "draft copies 18",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/hg38": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_hg38",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "18 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=24613438;end=24613532"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr16:24613438-24613532 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 24613438-24613532 to whole TTTTA units 24613439-24613529; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=24613439;end=24613529"
+   }
+  ],
+  "/builds/hg38/reference_allele": [
+   {
+    "file": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+    "note": "parsed (TTTTA)18 in reference orientation; copies = all units",
+    "source": "UCSC hg38 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr16;start=24613439;end=24613529"
+   },
+   {
+    "field": "reference_alleles.hg38",
+    "file": "04-loci/overlays/FAME6_TNRC6A.overlay.json",
+    "note": "draft copies 18",
+    "source": "tralala curation"
+   }
+  ],
+  "/builds/t2t": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "chrom",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "start_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "stop_t2t",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "12 reference units; structure in motifs.reference_structure",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=24890366;end=24890430"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "file": "data/STRchive-loci.json",
+    "note": "original STRchive interval chr16:24890366-24890430 (0-based half-open)",
+    "source": "STRchive"
+   },
+   {
+    "note": "trimmed 24890366-24890430 to whole TTTTA units 24890367-24890427; partial unit bases 'A' (left) and 'TTT' (right) stay in the reference flank",
+    "source": "tralala build_pack"
+   },
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=24890367;end=24890427"
+   }
+  ],
+  "/builds/t2t/reference_allele": [
+   {
+    "file": "hs1.fa",
+    "genome_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.fa.gz",
+    "note": "parsed (TTTTA)12 in reference orientation; copies = all units",
+    "source": "UCSC hs1 sequence",
+    "url": "https://api.genome.ucsc.edu/getData/sequence?genome=hs1;chrom=chr16;start=24890367;end=24890427"
+   },
+   {
+    "field": "reference_alleles.t2t",
+    "file": "04-loci/overlays/FAME6_TNRC6A.overlay.json",
+    "note": "draft copies 12",
+    "source": "tralala curation"
+   }
+  ],
+  "/chrom_class": [
+   {
+    "note": "from chromosome chr16 of every build",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/count_convention": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "reference copies count total units",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/diseases/0/association": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "association_type",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "evidence",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   }
+  ],
+  "/diseases/0/inheritance": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   }
+  ],
+  "/diseases/0/mondo": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "mondo",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "id": "MONDO:0054846",
+    "note": "MONDO release 2026-10-06",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_resolve_disease"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0054846",
+    "mondo_version": "releases/2026-10-06",
+    "request_id": "56c68ac49e32",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/diseases/0/name": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "disease",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   }
+  ],
+  "/diseases/0/omim": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "omim",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "MONDO:0054846",
+    "mondo_version": "releases/2026-10-06",
+    "note": "OMIM:618074 exactMatch xref of MONDO:0054846",
+    "request_id": "56c68ac49e32",
+    "source": "GeneFoundry/mondo",
+    "tool": "mondo_get_disease"
+   }
+  ],
+  "/flank_bp": [
+   {
+    "note": "1 kb default; run config may override",
+    "source": "tralala design"
+   }
+  ],
+  "/id": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "id",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   }
+  ],
+  "/identity/gene": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:11969",
+    "request_id": "21f10edcfbd4",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/hgnc_id": [
+   {
+    "id": "HGNC:11969",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   },
+   {
+    "date": "2026-11-10",
+    "id": "HGNC:11969",
+    "request_id": "21f10edcfbd4",
+    "source": "GeneFoundry/hgnc",
+    "tool": "hgnc_resolve_symbol"
+   }
+  ],
+  "/identity/mane_select": [
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/identity/refseq_select": [
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/identity/strand": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "gene_strand",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "note": "lookup/symbol expand=1 mane=1, 2026-11-10; repeat position tested against every transcript",
+    "source": "Ensembl REST"
+   }
+  ],
+  "/ranges/counted_segments": [
+   {
+    "note": "every segment id: the total units of the allele",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/ranges/note": [
+   {
+    "note": "draft ranges {'pathogenic_max': 1100, 'pathogenic_min': 1100} count motif-specific units (TTTTA or ['TTTCA']); a band list over the total of ['body', 'body2', 'body3'] cannot express them",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_max",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "pathogenic_min",
+    "file": "data/STRchive-loci.json",
+    "source": "STRchive"
+   },
+   {
+    "source": "STRipy API",
+    "url": "https://api.stripy.org/locus/TNRC6A"
+   }
+  ],
+  "/ranges/zygosity_rule": [
+   {
+    "note": "AD -> monoallelic",
+    "source": "tralala build_pack"
+   },
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "inheritance",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   }
+  ],
+  "/repeat_class": [
+   {
+    "field": "model.class",
+    "file": "04-loci/overlays/FAME6_TNRC6A.overlay.json",
+    "source": "tralala curation"
+   }
+  ],
+  "/segments/0": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "pure TTTTA self-loop",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/0/length": [
+   {
+    "note": "no normal range in the draft: uniform over the reference alleles' copies [12, 18, 18]",
+    "source": "tralala build_pack"
+   },
+   {
+    "note": "ponytail: placeholder length model (issue #10); upgrade: population length distribution",
+    "source": "tralala design"
+   }
+  ],
+  "/segments/1": [
+   {
+    "note": "empty placeholder; allele classes with 3 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/segments/2": [
+   {
+    "note": "empty placeholder; allele classes with 3 ordered segments replace it",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/unit_orientation": [
+   {
+    "note": "units in reference orientation, verified against the genome",
+    "source": "tralala build_pack"
+   }
+  ],
+  "/units": [
+   {
+    "commit": "84a798a36d63c9916faa7f6a47c683342c60ec85",
+    "field": "reference_motif_reference_orientation",
+    "file": "data/STRchive-loci.json",
+    "licence": "CC-BY-4.0",
+    "source": "STRchive",
+    "url": "https://strchive.org/loci/FAME6_TNRC6A"
+   },
+   {
+    "note": "reference orientation; gene orientation TTTTA",
+    "source": "tralala build_pack"
+   }
+  ]
+ },
+ "ranges": {
+  "counted_segments": [
+   "body",
+   "body2",
+   "body3"
+  ],
+  "note": "motif-gated: classify by allele class label (allele_classes[].label); no length bands",
+  "zygosity_rule": "monoallelic"
+ },
+ "repeat_class": "motif_replacement",
+ "schema": "tralala-locus-pack/1",
+ "segments": [
+  {
+   "chain": {
+    "end_states": [
+     "TTTTA"
+    ],
+    "start": {
+     "TTTTA": 1.0
+    },
+    "transitions": {
+     "TTTTA": {
+      "TTTTA": 1.0
+     }
+    }
+   },
+   "id": "body",
+   "kind": "repeat",
+   "length": {
+    "kind": "uniform",
+    "max": 18,
+    "min": 12
+   }
+  },
+  {
+   "id": "body2",
+   "kind": "fixed",
+   "sequence": ""
+  },
+  {
+   "id": "body3",
+   "kind": "fixed",
+   "sequence": ""
+  }
+ ],
+ "unit_orientation": "reference",
+ "units": {
+  "TTTCA": "TTTCA",
+  "TTTTA": "TTTTA"
+ },
+ "version": "0.1.0"
+}
