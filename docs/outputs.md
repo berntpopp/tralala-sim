@@ -197,7 +197,7 @@ kind     = "wgs"
 coverage = 30.0                                  # autosomal depth: each copy gets coverage / 2 (chrX in XY: half)
 adapters = ["native_basic"]
 capture  = { flank = 1.0, aag = 0.3 }          # segment id or `flank` -> relative weight; unlisted = 1
-gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points; or "pcr" / "pcr_free"
+gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]] # [GC fraction, weight], linear between points; or "pcr" / "pcr_free" / "hifi_revio"
 insert   = [[150, 1.0], [300, 1.0], [600, 0.1]] # [template length bp, weight], linear between points
 span_weight = { tract = 0.1 }                   # `tract` or segment id -> weight of a template containing all of it
 stutter  = "pcr"                                # or "pcr_free", or { per_unit = 0.004, expand_fraction = 0.1 }
@@ -224,6 +224,15 @@ paralogs = true                                 # background reads from the pack
   |---|---|---|
   | `stutter` | `per_unit = 0.004`, `expand_fraction = 0.1` (~4 % at 10 units, ~8 % at 20) | `per_unit = 0.002`, `expand_fraction = 0.35` |
   | `gc` | `[[0.7, 1.0], [0.9, 0.1], [1.0, 0.05]]` | `[[0.0, 0.922], [0.35, 0.937], [0.45, 1.0], [0.55, 1.072], [0.65, 1.131], [0.75, 1.093], [0.825, 0.847], [0.8625, 0.829], [0.8875, 0.695], [0.925, 0.651], [1.0, 0.651]]` |
+
+  `gc = "hifi_revio"` (gc only, for long-read WGS libraries) is
+  `[[0.3125, 1.122], [0.3375, 1.11], [0.3625, 1.088], [0.3875, 1.049], [0.4125, 0.987], [0.4375, 0.916], [0.4625, 0.852], [0.4875, 0.803], [0.5125, 0.744], [0.5375, 0.699], [0.5625, 0.658], [0.5875, 0.616], [0.6125, 0.566], [0.6375, 0.512]]`,
+  measured on HG002 PacBio Revio 48x (GIAB v3 alignment): median MAPQ >= 20 depth of N-free 20 kb windows on
+  chr1-22 per 0.025 GC bin over the genome median (133,887 windows; bins with >= 50 windows). Real HiFi depth
+  halves by GC 0.64, so GC-rich loci (VWA1, CACNA1A, RILPL1, THAP11) sit at about half the median depth while ONT
+  there is normal. A template's GC is read over the simulated haplotype only: give HiFi cells flanks near the read
+  length (`flank_bp` about 10 kb) so the template GC is regional, as in the fit. Limit (`ponytail`): window depth
+  against window GC, one sample.
 
   Sources: HipSTR (Willems et al. 2017, Nat Methods) learns in-frame stutter of a few percent per
   locus in PCR WGS, contraction-biased. `pcr_free` stutter is measured: HG002 NovaSeq PCR-free 30x

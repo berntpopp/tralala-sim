@@ -55,7 +55,7 @@ coverage = 30.0                # autosomal (diploid) depth: each copy gets cover
 adapters = ["reseq2", "pbsim3_clr"]
 align    = { reseq2 = "bwa_mem", pbsim3_clr = "minimap2_hifi" }   # optional: adapter -> aligner (adapters/aligners/<id>.toml)
 capture  = { flank = 1.0, vntr = 0.3 }   # optional, wgs only: relative capture weight per segment id or `flank`; unlisted = 1
-gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear; or "pcr" / "pcr_free"
+gc       = [[0.0, 0.5], [0.4, 1.0], [0.8, 0.2]]   # optional, wgs only: [gc_fraction, weight] points, piecewise linear; or "pcr" / "pcr_free" / "hifi_revio"
 stutter  = "pcr"               # optional, wgs or amplicon: ±1-unit stutter, a table as below or "pcr" / "pcr_free"
 paralogs = false               # optional, wgs only: also simulate the packs' paralogs[] as background reads
 adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 } }   # optional, wgs only: ONT adaptive sampling; docs/outputs.md

@@ -168,7 +168,7 @@ pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
     counts
 }
 
-/// Named GC curves (`gc = "pcr"` / `"pcr_free"`), clamped at the ends like any `gc` curve.
+/// Named GC curves (`gc = "pcr"` / `"pcr_free"` / `"hifi_revio"`), clamped at the ends like any `gc` curve.
 ///
 /// `ExpansionHunter` (Dolzhenko et al. 2017, Genome Res 27:1895): a 100 % GC CGG repeat was
 /// assessable in only 1 of 12 PCR-amplified WGS samples while a 67 % GC CAG repeat was
@@ -177,6 +177,10 @@ pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
 /// (`tools/gcband.py`, chr1-22, 282M proper pairs, bin midpoints, GC 0.40-0.50 = 1): a hump to 1.13 at 0.65,
 /// 0.85 at 0.825, 0.83 at 0.8625 and 0.70 at 0.8875 (95 % CI 0.62-0.79, 976 fragments), 0.65 for 0.90-0.95 pooled
 /// (254 fragments), held flat to 1.0. Weights above 1 add depth (1 keeps the coverage).
+/// `hifi_revio` is measured on HG002 `PacBio` Revio 48x (`GIAB` v3 alignment): median MAPQ >= 20 depth of N-free 20 kb
+/// windows on chr1-22 per 0.025 GC bin over the genome median (133,887 windows, bins with >= 50 windows): 1.12 at
+/// GC 0.31, 1.0 near 0.40, 0.80 at 0.49, 0.66 at 0.56 and 0.51 at 0.64. Real `HiFi` reads at GC-rich loci (VWA1,
+/// CACNA1A, RILPL1, THAP11) sit at half the median depth while ONT there is normal.
 #[must_use]
 pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
     // ponytail: `pcr_free` is one sample; above 0.95 the curve is held flat (whole-genome fragments there are few and
@@ -196,6 +200,25 @@ pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
             [0.8875, 0.695],
             [0.925, 0.651],
             [1.0, 0.651],
+        ]),
+        // ponytail: window depth vs window GC, not read-level survival; a template's GC is read over the
+        // simulated haplotype only, so use flanks near the read length (flank_bp ~ 10 kb) for HiFi cells;
+        // one sample; upgrade: read-GC survival against random placements as tools/gcband.py does for pairs.
+        "hifi_revio" => Some(&[
+            [0.3125, 1.122],
+            [0.3375, 1.11],
+            [0.3625, 1.088],
+            [0.3875, 1.049],
+            [0.4125, 0.987],
+            [0.4375, 0.916],
+            [0.4625, 0.852],
+            [0.4875, 0.803],
+            [0.5125, 0.744],
+            [0.5375, 0.699],
+            [0.5625, 0.658],
+            [0.5875, 0.616],
+            [0.6125, 0.566],
+            [0.6375, 0.512],
         ]),
         _ => None,
     }
