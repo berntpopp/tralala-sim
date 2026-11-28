@@ -121,6 +121,12 @@ const KNOWN: &[&str] = &[
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
+    "repeat_gain_2",
+    "repeat_gain_3",
+    "repeat_gain_4plus",
+    "repeat_slip_scale",
+    "repeat_slip_multi",
+    "repeat_slip_locus_sd",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -328,15 +334,66 @@ fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
     rate.map(|r| (r, min.unwrap_or(5)))
 }
 
-/// `repeat_slip_2` / `repeat_slip_3` / `repeat_slip_4plus`, each in [0, 1]; any one alone sets the others to 0.
-fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, f64, f64)> {
-    let [a, b, c] = ["repeat_slip_2", "repeat_slip_3", "repeat_slip_4plus"].map(|key| {
+/// `repeat_slip_*` (one-unit loss) and `repeat_gain_*` (one-unit gain) per period 2 / 3 / 4plus, each in [0, 1] with
+/// loss + gain <= 1 per period; unset ones are 0, and `None` when none is set. `repeat_slip_scale` = `run` (default:
+/// the rates are per run) or `unit` (per unit: a run of n units changes with 1 - (1 - r)^n); `repeat_slip_multi` in
+/// [0, 1] and `repeat_slip_locus_sd` >= 0 (default 0).
+fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::SlipModel> {
+    let mut any = false;
+    let mut get = |key: &str, p: &mut Vec<String>| {
         let v: Option<f64> = param(def, key, p);
         if v.is_some_and(|x| !(0.0..=1.0).contains(&x)) {
             p.push(format!("param {key} must be in [0, 1]"));
         }
-        v
+        any |= v.is_some();
+        v.unwrap_or(0.0)
+    };
+    let out = ["2", "3", "4plus"].map(|k| {
+        let r = (
+            get(&format!("repeat_slip_{k}"), p),
+            get(&format!("repeat_gain_{k}"), p),
+        );
+        if r.0 + r.1 > 1.0 {
+            p.push(format!(
+                "params repeat_slip_{k} + repeat_gain_{k} must be <= 1"
+            ));
+        }
+        r
     });
-    (a.is_some() || b.is_some() || c.is_some())
-        .then(|| (a.unwrap_or(0.0), b.unwrap_or(0.0), c.unwrap_or(0.0)))
+    let scale: Option<String> = param(def, "repeat_slip_scale", p);
+    let per_unit = match scale.as_deref() {
+        None | Some("run") => false,
+        Some("unit") => true,
+        Some(x) => {
+            p.push(format!(
+                "param repeat_slip_scale must be run or unit, not {x:?}"
+            ));
+            false
+        }
+    };
+    let multi: Option<f64> = param(def, "repeat_slip_multi", p);
+    if multi.is_some_and(|x| !(0.0..=1.0).contains(&x)) {
+        p.push("param repeat_slip_multi must be in [0, 1]".into());
+    }
+    let locus_sd: Option<f64> = param(def, "repeat_slip_locus_sd", p);
+    if locus_sd.is_some_and(|x| !(x.is_finite() && x >= 0.0)) {
+        p.push("param repeat_slip_locus_sd must be finite and >= 0".into());
+    }
+    for (key, set) in [
+        ("repeat_slip_scale", scale.is_some()),
+        ("repeat_slip_multi", multi.is_some()),
+        ("repeat_slip_locus_sd", locus_sd.is_some()),
+    ] {
+        if set && !any {
+            p.push(format!(
+                "param {key} needs a repeat_slip_* or repeat_gain_* rate"
+            ));
+        }
+    }
+    any.then_some(super::context::SlipModel {
+        rates: out,
+        per_unit,
+        multi: multi.unwrap_or(0.0),
+        locus_sd: locus_sd.unwrap_or(0.0),
+    })
 }

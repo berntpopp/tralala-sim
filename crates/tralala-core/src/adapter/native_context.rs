@@ -44,17 +44,69 @@ pub(super) fn tandem_repeats(seq: &[u8]) -> Vec<bool> {
     rep
 }
 
-/// Copy of `seq` where each exact tandem repeat run of period 2-6 and >= `REPEAT_MIN_BP` loses one whole unit with
-/// probability `p2` (period 2), `p3` (period 3) or `p4` (period 4-6): one draw per run, the unit removed at the run's end. Runs are counted at
-/// their primitive period and do not overlap. ponytail: -1 only, no +1 and no multi-unit slips; upgrade: a fitted slip
-/// size distribution (real ONT is almost all -1, #258).
-pub(super) fn slip_units(
-    seq: &[u8],
-    (p2, p3, p4): (f64, f64, f64),
-    rng: &mut crate::rng::Stream,
-) -> Vec<u8> {
+/// Whole-unit slip model of the native adapters (`repeat_slip_*`, `repeat_gain_*`, `repeat_slip_scale`,
+/// `repeat_slip_multi`, `repeat_slip_locus_sd`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SlipModel {
+    /// (loss, gain) per period 2, 3, 4-6.
+    pub rates: [(f64, f64); 3],
+    /// Rates per unit (a run of n units: 1 - (1 - r)^n) instead of per run.
+    pub per_unit: bool,
+    /// Share of slip events that move two units instead of one (runs of >= 3 units); 0: off, no draw.
+    pub multi: f64,
+    /// Lognormal sd of a per-locus rate multiplier (mean 1), fixed by a hash of the run and 8 bp of flank on each
+    /// side, so every read of a locus shares it; 0: off.
+    pub locus_sd: f64,
+}
+
+/// Deterministic N(0, 1) from the bytes of a run and its flanks (Box-Muller on SHA-256 halves).
+#[expect(clippy::cast_precision_loss, reason = "53-bit uniforms")]
+fn locus_z(context: &[u8]) -> f64 {
+    use sha2::{Digest, Sha256};
+    let h = Sha256::digest(context);
+    let word = |k: usize| u64::from_le_bytes(h[k..k + 8].try_into().unwrap_or([0; 8])) >> 11;
+    let (u1, u2) = (
+        (word(0) as f64 + 0.5) / (1u64 << 53) as f64,
+        (word(8) as f64) / (1u64 << 53) as f64,
+    );
+    (-2.0 * u1.ln()).sqrt() * (std::f64::consts::TAU * u2).cos()
+}
+
+/// (loss, gain) probability of the run `seq[start..end]` at period `p` under `m`.
+#[expect(clippy::cast_precision_loss, reason = "run lengths << 2^52")]
+fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (f64, f64) {
+    let (mut rl, mut rg) = m.rates[(p - 2).min(2)];
+    if m.locus_sd > 0.0 {
+        let ctx = &seq[start.saturating_sub(8)..(end + 8).min(seq.len())];
+        let mult = (m.locus_sd * locus_z(ctx) - m.locus_sd * m.locus_sd / 2.0).exp();
+        (rl, rg) = ((rl * mult).min(1.0), (rg * mult).min(1.0));
+    }
+    if !m.per_unit {
+        let sum = rl + rg;
+        return if sum > 1.0 {
+            (rl / sum, rg / sum)
+        } else {
+            (rl, rg)
+        };
+    }
+    let units = ((end - start) as f64 / p as f64).floor();
+    let (pl, pg) = (1.0 - (1.0 - rl).powf(units), 1.0 - (1.0 - rg).powf(units));
+    let sum = pl + pg;
+    if sum > 1.0 {
+        (pl / sum, pg / sum)
+    } else {
+        (pl, pg)
+    }
+}
+
+/// Copy of `seq` where each exact tandem repeat run of period 2-6 and >= `REPEAT_MIN_BP` loses or gains whole units
+/// under `m` (`run_probs`): one draw per run (none when both probabilities are 0), plus one for the size when
+/// `m.multi` > 0 and a slip happened; units are removed or repeated at the run's end. Runs are counted at their
+/// primitive period and do not overlap. ponytail: one or two units only; upgrade: a fitted slip size distribution.
+pub(super) fn slip_units(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> Vec<u8> {
     let mut drop = vec![false; seq.len()];
     let mut taken = vec![false; seq.len()];
+    let mut gain = Vec::new(); // (run end, bp): repeat seq[end - bp..end] before seq[end]
     for p in (2..=6).rev() {
         let mut i = p;
         while i < seq.len() {
@@ -72,21 +124,61 @@ pub(super) fn slip_units(
                 && !taken[start..j].iter().any(|&t| t)
             {
                 taken[start..j].iter_mut().for_each(|t| *t = true);
-                let prob = match p {
-                    2 => p2,
-                    3 => p3,
-                    _ => p4,
-                };
-                if prob > 0.0 && rng.unit_f64() < prob {
-                    drop[j - p..j].iter_mut().for_each(|d| *d = true);
+                if let Some((loss, bp)) =
+                    slip_event(m, run_probs(m, seq, start, j, p), j - start, p, rng)
+                {
+                    if loss {
+                        drop[j - bp..j].iter_mut().for_each(|d| *d = true);
+                    } else {
+                        gain.push((j, bp));
+                    }
                 }
             }
             i = j + 1;
         }
     }
-    seq.iter()
-        .zip(&drop)
-        .filter(|(_, d)| !**d)
-        .map(|(b, _)| *b)
-        .collect()
+    splice(seq, &drop, gain)
+}
+
+/// One run's slip: `Some((is_loss, bp))` or `None`. One draw when `lose + add` > 0, a second for the size when
+/// `m.multi` > 0 and a slip happened (runs of >= 3 units).
+fn slip_event(
+    m: &SlipModel,
+    (lose, add): (f64, f64),
+    run_bp: usize,
+    p: usize,
+    rng: &mut crate::rng::Stream,
+) -> Option<(bool, usize)> {
+    if lose + add <= 0.0 {
+        return None;
+    }
+    let u = rng.unit_f64();
+    if u >= lose + add {
+        return None;
+    }
+    let two = m.multi > 0.0 && run_bp >= 3 * p && rng.unit_f64() < m.multi;
+    Some((u < lose, if two { 2 * p } else { p }))
+}
+
+/// `seq` without the `drop` bases and with each `(end, bp)` copy of `seq[end - bp..end]` inserted before `seq[end]`.
+fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize)>) -> Vec<u8> {
+    gain.sort_unstable();
+    let mut out = Vec::with_capacity(seq.len() + gain.iter().map(|g| g.1).sum::<usize>());
+    let mut g = gain.iter().peekable();
+    for (k, (&b, &d)) in seq.iter().zip(drop).enumerate() {
+        while let Some(&&(end, bp)) = g.peek() {
+            if end != k {
+                break;
+            }
+            out.extend_from_slice(&seq[end - bp..end]);
+            g.next();
+        }
+        if !d {
+            out.push(b);
+        }
+    }
+    for &(end, bp) in g {
+        out.extend_from_slice(&seq[end - bp..end]);
+    }
+    out
 }
