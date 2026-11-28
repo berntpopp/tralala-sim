@@ -2,6 +2,7 @@
 # for Illumina), same pipeline (minimap2 -ax sr -R @RG, samtools sort, samtools index).
 # Verified with bioconda minimap2 2.30 and samtools 1.23 (conda/external-tools.yml, `make test-external`).
 # Output does not depend on -t (checked).
+# --secondary=no: primary + supplementary only, as bwa mem and the real HG002 Illumina BAM.
 # tralala drops the @PG lines when it rewrites {sam}; samtools runs with --no-PG.
 id           = "minimap2_sr"
 executable   = "minimap2"
@@ -10,7 +11,7 @@ preset       = "sr"
 determinism  = "exact"
 versions = [{ cmd = ["minimap2", "--version"] }, { cmd = ["samtools", "--version"] }]
 # Region mode: minimap2 indexes the small region FASTA in memory, so no index step.
-args = ["-a", "-x", "{preset}", "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}",
+args = ["-a", "--secondary=no", "-x", "{preset}", "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}",
         "{reference}", "{r1}", "{r2}"]
 post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
         ["samtools", "index", "{output}"]]
