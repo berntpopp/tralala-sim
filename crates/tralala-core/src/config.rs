@@ -339,29 +339,34 @@ pub enum Library {
     },
 }
 
-/// A preset name (`"pcr"`, `"pcr_free"`) resolved by `named`, or the explicit form. The resolved
+/// A preset name (`expected` lists them) resolved by `named`, or the explicit form. The resolved
 /// values are what serialize, so the fingerprint records the numbers.
-fn preset<'de, D, T>(d: D, key: &str, named: impl Fn(&str) -> Option<T>) -> Result<T, D::Error>
+fn preset<'de, D, T>(
+    d: D,
+    key: &str,
+    expected: &str,
+    named: impl Fn(&str) -> Option<T>,
+) -> Result<T, D::Error>
 where
     D: Deserializer<'de>,
     T: DeserializeOwned,
 {
     match serde_json::Value::deserialize(d)? {
         serde_json::Value::String(s) => named(&s).ok_or_else(|| {
-            D::Error::custom(format!(
-                "unknown {key} preset {s:?}; expected \"pcr_free\" or \"pcr\""
-            ))
+            D::Error::custom(format!("unknown {key} preset {s:?}; expected {expected}"))
         }),
         v => serde_json::from_value(v).map_err(D::Error::custom),
     }
 }
 
 fn stutter_form<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Stutter>, D::Error> {
-    preset(d, "stutter", Stutter::preset).map(Some)
+    preset(d, "stutter", "\"pcr_free\" or \"pcr\"", Stutter::preset).map(Some)
 }
 
 fn gc_form<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<[f64; 2]>, D::Error> {
-    preset(d, "gc", |n| crate::library::gc_preset(n).map(<[_]>::to_vec))
+    preset(d, "gc", "\"pcr_free\", \"pcr\" or \"hifi_revio\"", |n| {
+        crate::library::gc_preset(n).map(<[_]>::to_vec)
+    })
 }
 
 #[expect(
