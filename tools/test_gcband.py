@@ -6,6 +6,9 @@ import gcband
 
 
 class GcbandTest(unittest.TestCase):
+    def test_span_counts_reference_ops(self):
+        self.assertEqual(gcband.span("5S10M2I3D4N6=1X7H"), 24)
+
     def test_bins(self):
         self.assertEqual(gcband.gbin(0.0), 0)
         self.assertEqual(gcband.gbin(0.45), gcband.BASE)

@@ -11,13 +11,15 @@ observed fragment's own interval does not: fragment GC follows interval GC, so i
 EDGES=e1,e2,... sets the bin edges (must include 0.4 and 0.5: the base bin); RATIO=a:b[:c] prints the pooled survival of
 GC in [a, c) (c default: no cap) over [b, a) with its block-bootstrap CI (default 0.9:0.85, when all are edges). The cap
 drops the top bins, where whole-genome counts are few and mapping artefacts (poly-G) can dominate.
-    [REGIONS=bed] [MAPQ=30] [EDGES=..] [RATIO=a:b[:c]] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
+SINGLE=1 (long reads): every primary read counts, its reference span from the CIGAR is the "fragment" (no pairing).
+    [SINGLE=1] [REGIONS=bed] [MAPQ=30] [EDGES=..] [RATIO=a:b[:c]] python3 -I gcband.py BAM[,BAM...] REF CHROM[,CHROM...]|all [MAXFRAG]"""
 import array
 import bisect
 import collections
 import itertools
 import os
 import random
+import re
 import subprocess
 import sys
 
@@ -85,7 +87,13 @@ def prefix(seq, want):
     return acc
 
 
+def span(cigar):
+    """Reference length of a CIGAR (M, D, N, =, X)."""
+    return sum(int(n) for n, op in re.findall(r"(\d+)([MIDNSHP=X])", cigar) if op in "MDN=X")
+
+
 def tally(bams, ref, chroms, iv, mapq, maxfrag, rng):
+    single = os.environ.get("SINGLE") == "1"
     obs = collections.Counter()
     exp = collections.Counter()   # (chrom, Mb block, bin) -> n
     for chrom in chroms:
@@ -98,12 +106,12 @@ def tally(bams, ref, chroms, iv, mapq, maxfrag, rng):
         mapped = set()
         v = iv.get(chrom, [])
         for bam in bams:
-            cmd = ["samtools", "view", "-T", ref, "-f", "2", "-F", "0xF0C", "-q", str(mapq),
+            cmd = ["samtools", "view", "-T", ref, *([] if single else ["-f", "2"]), "-F", "0xF0C", "-q", str(mapq),
                    *(["-L", os.environ["REGIONS"]] if iv else []), bam, chrom]
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True) as p:
                 for ln in p.stdout:
                     f = ln.split("\t", 9)
-                    pos, length = int(f[3]) - 1, int(f[8])
+                    pos, length = int(f[3]) - 1, span(f[5]) if single else int(f[8])
                     if length <= 0 or length > maxfrag or pos + length > n or (iv and not inside(v, pos, length)):
                         continue
                     mapped.add(pos // 1000)
