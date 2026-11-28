@@ -57,6 +57,32 @@ fn copies_by_chrom_class() {
 }
 
 #[test]
+fn locus_copies_override() {
+    let p = htt();
+    let locus = |copies: Option<u32>, haps: Vec<HaplotypeSpec>| LocusSpec {
+        pack: "p".into(),
+        flank_bp: None,
+        copies,
+        haplotype: haps,
+    };
+    assert_eq!(locus_copies(&p, 2, &locus(None, vec![])).ok(), Some(2));
+    // unset copies stays out of the serialised config: the run fingerprint (read names) is unchanged
+    let json = serde_json::to_string(&locus(None, vec![])).expect("serialises");
+    assert!(!json.contains("copies"), "{json}");
+    assert_eq!(
+        locus_copies(&p, 2, &locus(Some(1), vec![spec(1)])).ok(),
+        Some(1)
+    ); // deletion carrier
+    for bad in [
+        locus(Some(0), vec![]),
+        locus(Some(3), vec![]),
+        locus(Some(1), vec![spec(2)]),
+    ] {
+        assert!(locus_copies(&p, 2, &bad).is_err());
+    }
+}
+
+#[test]
 fn muc1_explicit_and_sampled() {
     let pack = muc1();
     let mut s = spec(1);

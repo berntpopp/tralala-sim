@@ -12,11 +12,11 @@ use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, NativeBasic, Quantity, ReadSimulator,
 };
 use tralala_core::allele::{Assembled, RefSlices, assemble};
-use tralala_core::config::{Reference, RunConfig};
+use tralala_core::config::{LocusSpec, Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
-use tralala_core::sample::{Haplotype, copy_number, resolve, wildtype_twin};
+use tralala_core::sample::{Haplotype, copy_number, locus_copies, resolve, wildtype_twin};
 use tralala_core::snp::{Snp, SnpSpec};
 use tralala_core::sweep::Child;
 
@@ -105,7 +105,7 @@ pub(crate) fn check_haplotypes(cfg: &RunConfig, kids: &[Child]) -> Res<()> {
             let at = || ctx(format!("{name}{}", pack.id));
             let seed = locus_seed(c, &pack.id);
             resolve(&pack, &c.sample, &spec.haplotype, seed).map_err(at())?;
-            copy_number(&pack, &c.sample).map_err(at())?;
+            locus_copies(&pack, copy_number(&pack, &c.sample).map_err(at())?, spec).map_err(at())?;
         }
     }
     Ok(())
@@ -214,6 +214,22 @@ fn locus_seed(cfg: &RunConfig, pack_id: &str) -> u64 {
     derive_seed(cfg.run.seed, &format!("locus/{pack_id}"))
 }
 
+/// Haplotypes and copy count of one locus; a `copies` override (deletion carrier) drops the removed
+/// copies, so they get no reads and no truth.
+fn locus_haps(
+    pack: &Pack,
+    cfg: &RunConfig,
+    spec: &LocusSpec,
+    master: u64,
+) -> tralala_core::Result<(Vec<Haplotype>, u32)> {
+    let copies = locus_copies(pack, copy_number(pack, &cfg.sample)?, spec)?;
+    let haps = resolve(pack, &cfg.sample, &spec.haplotype, master)?;
+    Ok((
+        haps.into_iter().filter(|h| h.copy <= copies).collect(),
+        copies,
+    ))
+}
+
 fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let spec = &cfg.locus[i];
     let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
@@ -249,8 +265,7 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let region = [flank5.as_slice(), &ref_padded[1..], &flank3].concat();
 
     let master = locus_seed(cfg, &pack.id);
-    let haps = resolve(&pack, &cfg.sample, &spec.haplotype, master).map_err(ctx(&pack.id))?;
-    let copies = copy_number(&pack, &cfg.sample).map_err(ctx(&pack.id))?;
+    let (haps, copies) = locus_haps(&pack, cfg, spec, master).map_err(ctx(&pack.id))?;
     let refs = RefSlices {
         flank5: &flank5,
         body: &ref_padded[1..],
