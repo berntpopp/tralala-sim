@@ -271,6 +271,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-y",
         "-x",
         "map-ont",
@@ -315,6 +316,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-y",
         "-x",
         "map-ont",
@@ -360,6 +362,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-y",
         "-x",
         "map-hifi",
@@ -398,6 +401,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-y",
         "-x",
         "map-hifi",
@@ -437,6 +441,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-x",
         "map-ont",
         "-t",
@@ -474,6 +479,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-x",
         "map-ont",
         "-t",
@@ -512,6 +518,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-x",
         "sr",
         "-t",
@@ -549,6 +556,7 @@
       "args": [
         "minimap2",
         "-a",
+        "--secondary=no",
         "-x",
         "sr",
         "-t",

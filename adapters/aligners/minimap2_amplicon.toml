@@ -8,6 +8,7 @@
 # Verified with bioconda minimap2 2.30 and samtools 1.23 on the lr2 amplicon FASTQs, 2026-11-14.
 # ponytail: `exact` is carried over from minimap2_ont, not re-checked across -t with these flags; upgrade: add it
 # to `make test-external`'s thread-invariance runs.
+# --secondary=no: primary + supplementary only, as pbmm2 and real HG002 HiFi/ONT BAMs (0 secondaries).
 # tralala drops the @PG lines when it rewrites {sam}; samtools runs with --no-PG.
 id           = "minimap2_amplicon"
 executable   = "minimap2"
@@ -16,7 +17,7 @@ preset       = "map-ont"
 determinism  = "exact"
 versions = [{ cmd = ["minimap2", "--version"] }, { cmd = ["samtools", "--version"] }]
 # Region mode: minimap2 indexes the small region FASTA in memory, so no index step.
-args = ["-a", "-y", "-x", "{preset}", "--end-bonus", "1000", "-z", "100000,100000", "-r", "20000,100000",
+args = ["-a", "--secondary=no", "-y", "-x", "{preset}", "--end-bonus", "1000", "-z", "100000,100000", "-r", "20000,100000",
         "-t", "{threads}", "-R", "{read_group}", "-o", "{sam}", "{reference}", "{r1}", "{r2}"]
 post = [["samtools", "sort", "--no-PG", "-@", "{threads}", "-T", "{out_dir}/sort", "-o", "{output}", "{sam}"],
         ["samtools", "index", "{output}"]]
