@@ -8,12 +8,12 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
-/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and unit-slip (period 2, 3, 4-6) params.
+/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and the whole-unit slip model.
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<(f64, usize)>,
-    Option<(f64, f64, f64)>,
+    Option<context::SlipModel>,
 );
 #[path = "native_params.rs"]
 mod params;
@@ -50,7 +50,10 @@ pub struct NativeBasic {
     /// drops a base of a (C)8 run in about a fifth of reads (#261).
     /// Fourth entry: per-read probability that a tandem repeat run of period 2 / 3 / 4-6 (>= 12 bp) loses one whole
     /// unit (params `repeat_slip_2`, `repeat_slip_3`, `repeat_slip_4plus`): real ONT reads at reference-length STRs are
-    /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258).
+    /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258). The matching
+    /// gain of one unit (params `repeat_gain_2`, `repeat_gain_3`, `repeat_gain_4plus`; same draw, so a run never both
+    /// loses and gains): real HG002 ONT at hom-ref dinucleotides gains a unit as often as it loses one (+1 7.6 %,
+    /// -1 6.8 % of reads vs `HiFi` 1.1 / 1.2 % at the same loci).
     pub repeat_rates: RepeatRates,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
@@ -228,8 +231,8 @@ impl NativeBasic {
     /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
         let slipped;
-        let bases = if let Some(rates) = self.repeat_rates.3 {
-            slipped = context::slip_units(bases, rates, rng);
+        let bases = if let Some(m) = &self.repeat_rates.3 {
+            slipped = context::slip_units(bases, m, rng);
             &slipped[..]
         } else {
             bases
@@ -678,3 +681,6 @@ impl ReadSimulator for NativeBasic {
 #[cfg(test)]
 #[path = "native_tests.rs"]
 mod fragment_tests;
+#[cfg(test)]
+#[path = "native_slip_tests.rs"]
+mod slip_tests;

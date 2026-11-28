@@ -1,0 +1,192 @@
+//! Native adapter unit tests: whole-unit repeat slips (loss and gain).
+use super::*;
+
+#[test]
+fn repeat_slip_drops_one_unit_per_run() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = [
+        b"ACGTTGCAAGT".as_slice(),
+        &b"CA".repeat(20),
+        b"TGACGATTAG",
+        &b"CAG".repeat(15),
+        b"TTGACA",
+        &b"AAGT".repeat(5),
+        b"CC",
+    ]
+    .concat();
+    let always = NativeBasic::from_def(&def(
+        ", repeat_slip_2 = \"1\", repeat_slip_3 = \"1\", repeat_slip_4plus = \"1\"",
+    ))
+    .unwrap();
+    let out = always.with_errors(&seq, &mut Stream::new(1, "slip"));
+    assert_eq!(
+        out.len(),
+        seq.len() - 2 - 3 - 4,
+        "one CA, one CAG and one AAGT unit lost"
+    );
+    let only4 = NativeBasic::from_def(&def(", repeat_slip_4plus = \"1\"")).unwrap();
+    assert_eq!(
+        only4.with_errors(&seq, &mut Stream::new(1, "slip")).len(),
+        seq.len() - 4
+    );
+    let only2 = NativeBasic::from_def(&def(", repeat_slip_2 = \"1\"")).unwrap();
+    assert_eq!(
+        only2.with_errors(&seq, &mut Stream::new(1, "slip")).len(),
+        seq.len() - 2
+    );
+    let off = NativeBasic::from_def(&def("")).unwrap();
+    assert_eq!(
+        off.with_errors(&seq, &mut Stream::new(1, "slip")),
+        seq,
+        "off by default"
+    );
+    assert!(NativeBasic::from_def(&def(", repeat_slip_2 = \"1.5\"")).is_err());
+}
+
+#[test]
+fn repeat_gain_adds_one_unit_per_run_and_shares_the_slip_draw() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = [
+        b"ACGTTGCAAGT".as_slice(),
+        &b"CA".repeat(20),
+        b"TGACGATTAG",
+        &b"CAG".repeat(15),
+        b"TTGACA",
+        &b"AAGT".repeat(5),
+        b"CC",
+    ]
+    .concat();
+    let gain = NativeBasic::from_def(&def(
+        ", repeat_gain_2 = \"1\", repeat_gain_3 = \"1\", repeat_gain_4plus = \"1\"",
+    ))
+    .unwrap();
+    let out = gain.with_errors(&seq, &mut Stream::new(1, "slip"));
+    let want = [
+        &seq[..51],
+        b"CA",
+        &seq[51..106],
+        b"CAG",
+        &seq[106..132],
+        b"AAGT",
+        &seq[132..],
+    ]
+    .concat();
+    assert_eq!(
+        out, want,
+        "one CA, one CAG and one AAGT unit repeated at each run's end"
+    );
+    // a gain of 0 keeps the loss-only draws: same output as the slip-only adapter for any seed
+    let slip = NativeBasic::from_def(&def(", repeat_slip_2 = \"0.5\"")).unwrap();
+    let both =
+        NativeBasic::from_def(&def(", repeat_slip_2 = \"0.5\", repeat_gain_3 = \"0\"")).unwrap();
+    for s in 0..20 {
+        assert_eq!(
+            slip.with_errors(&seq, &mut Stream::new(s, "slip")),
+            both.with_errors(&seq, &mut Stream::new(s, "slip"))
+        );
+    }
+    // loss and gain split one draw: with 0.5 / 0.5 every CA run changes by exactly one unit
+    let half =
+        NativeBasic::from_def(&def(", repeat_slip_2 = \"0.5\", repeat_gain_2 = \"0.5\"")).unwrap();
+    let mut seen = [false; 2];
+    for s in 0..40 {
+        let n = half.with_errors(&seq, &mut Stream::new(s, "slip")).len();
+        assert!(n + 2 == seq.len() || n == seq.len() + 2, "seed {s}: {n}");
+        seen[usize::from(n > seq.len())] = true;
+    }
+    assert!(seen[0] && seen[1]);
+    assert!(
+        NativeBasic::from_def(&def(", repeat_slip_2 = \"0.6\", repeat_gain_2 = \"0.5\"")).is_err()
+    );
+    assert!(NativeBasic::from_def(&def(", repeat_gain_4plus = \"-0.1\"")).is_err());
+}
+
+#[test]
+fn repeat_slip_scale_unit_grows_with_run_length() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let run = |n: usize| [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(n), b"TGACGATTAG"].concat();
+    let unit = NativeBasic::from_def(&def(
+        ", repeat_slip_2 = \"0.03\", repeat_slip_scale = \"unit\"",
+    ))
+    .unwrap();
+    let changed = |a: &NativeBasic, n: usize| {
+        let seq = run(n);
+        (0..400)
+            .filter(|&s| a.with_errors(&seq, &mut Stream::new(s, "slip")).len() != seq.len())
+            .count()
+    };
+    // per unit: 1 - 0.97^8 = 0.22 at (CA)8, 1 - 0.97^40 = 0.70 at (CA)40
+    let (short, long) = (changed(&unit, 8), changed(&unit, 40));
+    assert!(
+        (60..120).contains(&short) && (250..310).contains(&long),
+        "{short} {long}"
+    );
+    // per run (the default) is flat in length
+    let flat = NativeBasic::from_def(&def(", repeat_slip_2 = \"0.3\"")).unwrap();
+    let (fs, fl) = (changed(&flat, 8), changed(&flat, 40));
+    assert!(fs.abs_diff(fl) < 40, "{fs} {fl}");
+    assert!(
+        NativeBasic::from_def(&def(
+            ", repeat_slip_2 = \"0.03\", repeat_slip_scale = \"bp\""
+        ))
+        .is_err()
+    );
+    assert!(NativeBasic::from_def(&def(", repeat_slip_scale = \"unit\"")).is_err());
+}
+
+#[test]
+fn repeat_slip_multi_and_locus_sd() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(20), b"TGACGATTAG"].concat();
+    let two =
+        NativeBasic::from_def(&def(", repeat_slip_2 = \"1\", repeat_slip_multi = \"1\"")).unwrap();
+    assert_eq!(
+        two.with_errors(&seq, &mut Stream::new(1, "slip")).len(),
+        seq.len() - 4,
+        "two units lost"
+    );
+    // the per-locus multiplier depends on the run's context only: two contexts, many seeds, different change rates
+    let loc = NativeBasic::from_def(&def(
+        ", repeat_slip_2 = \"0.3\", repeat_slip_locus_sd = \"1.5\"",
+    ))
+    .unwrap();
+    let other = [b"TTGGCCAAGTC".as_slice(), &b"CA".repeat(20), b"GGATCCTTAA"].concat();
+    let rate = |s: &[u8]| {
+        (0..400)
+            .filter(|&k| loc.with_errors(s, &mut Stream::new(k, "slip")).len() != s.len())
+            .count()
+    };
+    let (a, b) = (rate(&seq), rate(&other));
+    assert!(
+        a.max(b) > 2 * a.min(b),
+        "per-locus rates should differ: {a} {b}"
+    );
+    assert_eq!(rate(&seq), a, "deterministic per locus");
+    for bad in [
+        ", repeat_slip_2 = \"0.1\", repeat_slip_multi = \"2\"",
+        ", repeat_slip_2 = \"0.1\", repeat_slip_locus_sd = \"-1\"",
+        ", repeat_slip_multi = \"0.2\"",
+    ] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+}

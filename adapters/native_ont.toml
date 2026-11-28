@@ -22,9 +22,21 @@
 # flank rates there gave 2.9 / 6.8, 3.9 / 7.5, 6.8 / 6.6 %, these 1.7 / 2.7, 2.5 / 3.3, 6.2 / 5.0 % (paired arms on the
 # slip-fit cell, -1 shares unchanged). ponytail: per-base, so the share still grows with repeat length (real is flat
 # or falling) and short period-2 repeats stay under real; upgrade: a per-run scattered-error probability.
+# Slips by length (2026-11-28, refit; replaces the per-run #258 fit): repeat_slip_scale = "unit", so a run of n units
+# loses (gains) one unit with 1 - (1 - r)^n. Real HG002 ONT R10 sup at GIAB TR Tier1 hom-ref pure repeats (~150-250
+# loci per bin, bin2 sdrobust.py / slipdisp.py): period 2 reads +-1 unit in 12.8 / 22.5 / 31.6 % and +-2 in 2.1 /
+# 5.5 / 8.6 % at 8-12 / 12-20 / 20-30 units (median per-locus sd 0.41 / 0.59 / 0.80 units; gains as frequent as
+# losses: 403 of 428 two-bp insertions copy the motif; HiFi at the same loci 2.1 / 9.4 / 23 %), period 3 4.0 / 9.2 %
+# and period 4 4.4 / 10.1 % +-1 at 8-12 / 12-20 units (at the HiFi level). r = 0.009 / 0.0025 / 0.003 per direction
+# fits the +-1 and +-2 totals; repeat_slip_multi = 0.2 of slip events move two units (real +-2 / all 0.14-0.21);
+# repeat_slip_locus_sd = 0.5 spreads the rate between loci (real per-locus shares are 7x over binomial, part of that
+# truth or biology: HiFi 5.5x). Calibration arm ((GT) / (AGC) / (TTTC) at 10-40 units, ONT 30x, r 0.007): p2 +-1
+# 14.5 / 13.1 / 21.2 / 36.3 % and +-2 4.2 / 4.2 / 7.4 / 9.9 % at 10 / 15 / 24 / 40 units, hence r 0.009.
+# ponytail: one sample; one or two units only; in-repeat non-unit indels at period 3-4 read 10-22 % (real 2.5-8 %)
+# since repeat_del_rate / repeat_ins_rate are per base; upgrade: a per-run scattered-error probability.
 # The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
-# (ONT is PCR-free; library stutter on top would double the locus -1 share and add +1 slips real ONT lacks).
+# (ONT is PCR-free; library stutter on top would double the locus slip shares).
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.070", repeat_slip_3 = "0.012", repeat_slip_4plus = "0.004", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.009", repeat_slip_3 = "0.0025", repeat_slip_4plus = "0.003", repeat_gain_2 = "0.009", repeat_gain_3 = "0.0025", repeat_gain_4plus = "0.003", repeat_slip_scale = "unit", repeat_slip_multi = "0.2", repeat_slip_locus_sd = "0.5", qual = "20" }
