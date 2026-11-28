@@ -107,6 +107,18 @@ pub fn locus_copies(pack: &Pack, default: u32, spec: &LocusSpec) -> crate::Resul
     Ok(n)
 }
 
+/// Coverage factor of the paralog background: `paralog_copies / default` (1 when unset).
+pub fn paralog_scale(pack: &Pack, default: u32, spec: &LocusSpec) -> crate::Result<f64> {
+    match spec.paralog_copies {
+        None => Ok(1.0),
+        Some(n) if n <= default && default > 0 => Ok(f64::from(n) / f64::from(default)),
+        Some(n) => Err(config_err(format!(
+            "{}: paralog_copies {n} outside 0..={default}",
+            pack.id
+        ))),
+    }
+}
+
 /// Resolve every haplotype component of one locus. Validates the specs against the pack
 /// (copies, fractions per copy sum to 1 ± 1e-9, lengths feasible, variants placeable and strict).
 pub fn resolve(

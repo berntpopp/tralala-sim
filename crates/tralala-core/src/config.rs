@@ -107,6 +107,10 @@ pub struct LocusSpec {
     /// unset, so the config fingerprint (read names) of older configs is unchanged.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub copies: Option<u32>,
+    /// Copies of the pack's paralog background (`paralogs = true`) when a deletion also spans the
+    /// paralog (GOLGA8A-B): 0..=default; the background coverage scales by `paralog_copies / default`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paralog_copies: Option<u32>,
     #[serde(default)]
     pub haplotype: Vec<HaplotypeSpec>,
 }

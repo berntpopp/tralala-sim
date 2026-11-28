@@ -63,9 +63,18 @@ fn locus_copies_override() {
         pack: "p".into(),
         flank_bp: None,
         copies,
+        paralog_copies: None,
         haplotype: haps,
     };
     assert_eq!(locus_copies(&p, 2, &locus(None, vec![])).ok(), Some(2));
+    let para = |n: Option<u32>| LocusSpec {
+        paralog_copies: n,
+        ..locus(None, vec![])
+    };
+    assert_eq!(paralog_scale(&p, 2, &para(None)).ok(), Some(1.0));
+    assert_eq!(paralog_scale(&p, 2, &para(Some(1))).ok(), Some(0.5)); // deletion spans the paralog
+    assert_eq!(paralog_scale(&p, 2, &para(Some(0))).ok(), Some(0.0));
+    assert!(paralog_scale(&p, 2, &para(Some(3))).is_err());
     // unset copies stays out of the serialised config: the run fingerprint (read names) is unchanged
     let json = serde_json::to_string(&locus(None, vec![])).expect("serialises");
     assert!(!json.contains("copies"), "{json}");
