@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::Error;
-use crate::config::{FlankDeletion, HaplotypeSpec, Sample, Somatic};
+use crate::config::{FlankDeletion, HaplotypeSpec, LocusSpec, Sample, Somatic};
 use crate::grammar::{ChainSampler, sample_length};
 use crate::pack::{ChromClass, LengthModel, Pack, Segment};
 use crate::rng::Stream;
@@ -84,6 +84,27 @@ pub fn copy_number(pack: &Pack, sample: &Sample) -> crate::Result<u32> {
         ChromClass::Y => count('Y'),
         ChromClass::Mt => 1,
     })
+}
+
+/// Copies after the locus `copies` override (a deletion carrier): 1..=`default`, and no haplotype
+/// spec may name a removed copy. Haplotypes of removed copies are dropped by the caller.
+pub fn locus_copies(pack: &Pack, default: u32, spec: &LocusSpec) -> crate::Result<u32> {
+    let Some(n) = spec.copies else {
+        return Ok(default);
+    };
+    if n == 0 || n > default {
+        return Err(config_err(format!(
+            "{}: copies {n} outside 1..={default}",
+            pack.id
+        )));
+    }
+    if let Some(h) = spec.haplotype.iter().find(|h| h.copy > n) {
+        return Err(config_err(format!(
+            "{}: haplotype copy {} but copies = {n}",
+            pack.id, h.copy
+        )));
+    }
+    Ok(n)
 }
 
 /// Resolve every haplotype component of one locus. Validates the specs against the pack
