@@ -357,13 +357,27 @@ fn presets_parse_and_unknown_names_are_errors() {
         fs::read(free.join(f)).unwrap(),
         fs::read(free_explicit.join(f)).unwrap()
     );
+    let hifi = ok("preset_hifi", "gc = \"hifi_revio\"\n", 1);
+    let hifi_explicit = ok(
+        "explicit_hifi",
+        "gc = [[0.3125, 1.122], [0.3375, 1.11], [0.3625, 1.088], [0.3875, 1.049], [0.4125, 0.987], [0.4375, 0.916], [0.4625, 0.852], [0.4875, 0.803], [0.5125, 0.744], [0.5375, 0.699], [0.5625, 0.658], [0.5875, 0.616], [0.6125, 0.566], [0.6375, 0.512]]\n",
+        1,
+    );
+    assert_eq!(
+        fs::read(hifi.join(f)).unwrap(),
+        fs::read(hifi_explicit.join(f)).unwrap()
+    );
     for (tag, lib, want) in [
         (
             "bad_st",
             "stutter = \"pcr-free\"\n",
             "unknown stutter preset \"pcr-free\"",
         ),
-        ("bad_gc", "gc = \"wgs\"\n", "unknown gc preset \"wgs\""),
+        (
+            "bad_gc",
+            "gc = \"wgs\"\n",
+            "unknown gc preset \"wgs\"; expected \"pcr_free\", \"pcr\" or \"hifi_revio\"",
+        ),
         (
             "bad_key",
             "stutter = { rate = 0.1 }\n",
