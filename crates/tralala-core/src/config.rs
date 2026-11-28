@@ -102,6 +102,11 @@ pub struct LocusSpec {
     pub pack: String,
     #[serde(default)]
     pub flank_bp: Option<u64>,
+    /// Copies of the locus when fewer than the `chrom_class`/sex default (e.g. 1 for a heterozygous
+    /// deletion of an autosomal region); each copy still reads at coverage / 2. Not serialised when
+    /// unset, so the config fingerprint (read names) of older configs is unchanged.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub copies: Option<u32>,
     #[serde(default)]
     pub haplotype: Vec<HaplotypeSpec>,
 }
