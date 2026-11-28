@@ -32,8 +32,14 @@
 # repeat_slip_locus_sd = 0.5 spreads the rate between loci (real per-locus shares are 7x over binomial, part of that
 # truth or biology: HiFi 5.5x). Calibration arm ((GT) / (AGC) / (TTTC) at 10-40 units, ONT 30x, r 0.007): p2 +-1
 # 14.5 / 13.1 / 21.2 / 36.3 % and +-2 4.2 / 4.2 / 7.4 / 9.9 % at 10 / 15 / 24 / 40 units, hence r 0.009.
-# ponytail: one sample; one or two units only; in-repeat non-unit indels at period 3-4 read 10-22 % (real 2.5-8 %)
-# since repeat_del_rate / repeat_ins_rate are per base; upgrade: a per-run scattered-error probability.
+# ponytail: one sample; one or two units only; upgrade: more samples, 3+ unit slips.
+# Non-unit in-repeat changes (2026-11-29, bin2 slipscore at the 846 HiFi-confirmed reference-length STRs; share of
+# reads off by anything but 0 / +-1 unit): real ONT period 3 3.4 / 3.0 %, period 4-6 5.4 / 3.3 % (12-29 / 30-59 bp;
+# real HiFi 2.2 / 3.5 / 3.6 / 4.2 %, the truth-noise floor); this adapter 2.5 / 3.3 / 6.2 / 5.0 %. The 10-22 % once
+# seen on a calibration cell came from alleles 18-48 bp off the reference (reads not spanning the indel, aligner
+# splits at the interval edge), a measurement artefact real reads share, not an error-model gap.
+# ponytail: repeat_del_rate / repeat_ins_rate are per base, untested beyond 59 bp (no real hom-ref data there);
+# upgrade: fit on long reference-length repeats once a sample has them.
 # The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
 # (ONT is PCR-free; library stutter on top would double the locus slip shares).
 id       = "native_ont"
