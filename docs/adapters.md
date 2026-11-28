@@ -146,7 +146,9 @@ This writes `reads/L0.reseq2.bam` and `reads/L0.pbsim3_clr.bam`, each with a `.b
 `bwa_mem`, `bwa_mem_markdup` (bwa_mem plus `samtools fixmate -m | sort | markdup`: duplicates flagged 0x400,
 no read removed, as a real short-read pipeline does), `minimap2_sr`, `minimap2_hifi`, `minimap2_ont`,
 `minimap2_amplicon` (long-read PCR products: keeps read ends aligned past a repeat insertion); `fake_align` is
-test-only. A new
+test-only. The minimap2 aligners run with `--secondary=no`, so a BAM holds primary and supplementary
+records only, as pbmm2 and the real HG002 HiFi and ONT BAMs do (0 secondary records; minimap2's default
+adds MAPQ-0 secondaries, e.g. every GOLGA8B paralog read again at GOLGA8A). A new
 aligner is a TOML file (config-schema.md §3a).
 
 - **Region mode (default).** All reads come from the locus ± `flank_bp`, so tralala aligns
