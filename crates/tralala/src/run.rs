@@ -16,7 +16,9 @@ use tralala_core::config::{LocusSpec, Reference, RunConfig};
 use tralala_core::fingerprint::{fingerprint, sha256_hex};
 use tralala_core::pack::Pack;
 use tralala_core::rng::derive_seed;
-use tralala_core::sample::{Haplotype, copy_number, locus_copies, resolve, wildtype_twin};
+use tralala_core::sample::{
+    Haplotype, copy_number, locus_copies, paralog_scale, resolve, wildtype_twin,
+};
 use tralala_core::snp::{Snp, SnpSpec};
 use tralala_core::sweep::Child;
 
@@ -57,6 +59,8 @@ struct Locus {
     chrom_len: u64,
     ref_padded: Vec<u8>,
     copies: u32,
+    /// Paralog background coverage factor (`paralog_copies`; 1 when unset).
+    paralog_scale: f64,
     haps: Vec<Haplotype>,
     asm: Vec<Assembled>,
     /// SNPs applied to each `asm` entry (same order).
@@ -105,7 +109,9 @@ pub(crate) fn check_haplotypes(cfg: &RunConfig, kids: &[Child]) -> Res<()> {
             let at = || ctx(format!("{name}{}", pack.id));
             let seed = locus_seed(c, &pack.id);
             resolve(&pack, &c.sample, &spec.haplotype, seed).map_err(at())?;
-            locus_copies(&pack, copy_number(&pack, &c.sample).map_err(at())?, spec).map_err(at())?;
+            let default = copy_number(&pack, &c.sample).map_err(at())?;
+            locus_copies(&pack, default, spec).map_err(at())?;
+            paralog_scale(&pack, default, spec).map_err(at())?;
         }
     }
     Ok(())
@@ -221,12 +227,14 @@ fn locus_haps(
     cfg: &RunConfig,
     spec: &LocusSpec,
     master: u64,
-) -> tralala_core::Result<(Vec<Haplotype>, u32)> {
-    let copies = locus_copies(pack, copy_number(pack, &cfg.sample)?, spec)?;
+) -> tralala_core::Result<(Vec<Haplotype>, u32, f64)> {
+    let default = copy_number(pack, &cfg.sample)?;
+    let copies = locus_copies(pack, default, spec)?;
     let haps = resolve(pack, &cfg.sample, &spec.haplotype, master)?;
     Ok((
         haps.into_iter().filter(|h| h.copy <= copies).collect(),
         copies,
+        paralog_scale(pack, default, spec)?,
     ))
 }
 
@@ -265,7 +273,7 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let region = [flank5.as_slice(), &ref_padded[1..], &flank3].concat();
 
     let master = locus_seed(cfg, &pack.id);
-    let (haps, copies) = locus_haps(&pack, cfg, spec, master).map_err(ctx(&pack.id))?;
+    let (haps, copies, ps) = locus_haps(&pack, cfg, spec, master).map_err(ctx(&pack.id))?;
     let refs = RefSlices {
         flank5: &flank5,
         body: &ref_padded[1..],
@@ -284,6 +292,7 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
         chrom_len,
         ref_padded,
         copies,
+        paralog_scale: ps,
         haps,
         asm,
         snps,
@@ -325,6 +334,7 @@ fn twin_locus(l: &Locus) -> Res<Locus> {
         chrom_len: l.chrom_len,
         ref_padded: l.ref_padded.clone(),
         copies: l.copies,
+        paralog_scale: l.paralog_scale,
         snps: l.snps.clone(),
         piece: l.piece.clone(),
         paralogs: l.paralogs.clone(),
