@@ -23,7 +23,7 @@ came from.
   a calibratable native HiFi model (#65): `adapters/native_hifi.toml` with a WGS library
   `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` matched HG002 Revio spanning-read length errors at the pack
   loci (docs/benchmark.md) where PBSIM3 + ccs cannot. Since 2026-11-29 the adapter carries its own per-unit slips
-  (`repeat_slip_units_free = 8`, fitted on HG002 Revio at GIAB Tier1 hom-ref repeats, also outside packs), so a wgs
+  (`repeat_slip_units_free = 7`, fitted on HG002 Revio at phase-clean GIAB Tier1 hom-ref repeats, also outside packs), so a wgs
   library over it sets no `stutter`. `adapters/native_ont.toml` with
   `stutter = { per_unit = 0.002, expand_fraction = 0.6 }` does the same for HG002 ONT R10.4.1 sup reads,
   where PBSIM3 ONT reads repeats 1-2 bp short too often. `adapters/native_ont_panel.toml` with a wgs library's

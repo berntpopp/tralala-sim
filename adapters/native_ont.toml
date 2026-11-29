@@ -51,7 +51,13 @@
 # upgrade: fit on long reference-length repeats once a sample has them.
 # The slips replace a library stutter model for ONT: a wgs library over these adapters should set no `stutter`
 # (ONT is PCR-free; library stutter on top would double the locus slip shares).
+# Clean-locus refit (2026-11-29, supersedes the slip numbers above, which included real HG002 alleles at ~7 % of the
+# loci; see native_hifi.toml): at the 874 loci clean on both HiFi and ONT haplotypes, real ONT is +-1 unit in 0.128 /
+# 0.217 / 0.289 (period 2, 8-12 / 12-20 / 20-30 units), 0.031 / 0.045 (period 3), 0.012 / 0.031 (period 4) and +-2 in
+# 0.022 / 0.031 / 0.052 (period 2); these params give 0.131 / 0.198 / 0.304, 0.030 / 0.053, 0.019 / 0.023 and +-2 0.019 /
+# 0.037 / 0.053 (1104-locus sim, same counting; before: 0.157 / 0.223 / 0.327, +-2 0.033 / 0.056 / 0.084).
+# ponytail: one sample; the homopolymer and flank rates are not refit on the clean set; upgrade: the HiFi critic loop.
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.013", repeat_slip_3 = "0.0025", repeat_slip_4plus = "0.003", repeat_gain_2 = "0.013", repeat_gain_3 = "0.0025", repeat_gain_4plus = "0.003", repeat_slip_scale = "unit", repeat_slip_units_max = "22", repeat_slip_multi = "0.2", repeat_slip_locus_sd = "0.5", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.0115", repeat_slip_3 = "0.003", repeat_slip_4plus = "0.0018", repeat_gain_2 = "0.0115", repeat_gain_3 = "0.003", repeat_gain_4plus = "0.0018", repeat_slip_scale = "unit", repeat_slip_units_max = "22", repeat_slip_units_free = "1", repeat_slip_multi = "0.15", repeat_slip_locus_sd = "0.5", qual = "20" }
