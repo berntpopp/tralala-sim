@@ -207,6 +207,7 @@ const KNOWN: &[&str] = &[
     "context_sub_qual",
     "qual_bins",
     "qual_ramp",
+    "qual_repeat_mult",
 ];
 
 /// `gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk` and `foldback` (single-end reads with a length spread only).
