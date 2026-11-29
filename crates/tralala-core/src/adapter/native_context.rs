@@ -56,8 +56,8 @@ pub struct SlipModel {
     pub units_max: u32,
     /// Share of slip events that move two units instead of one (runs of >= 3 units); 0: off, no draw.
     pub multi: f64,
-    /// Lognormal sd of a per-locus rate multiplier (mean 1), fixed by a hash of the run and 8 bp of flank on each
-    /// side, so every read of a locus shares it; 0: off.
+    /// Lognormal sd of a per-locus rate multiplier (mean 1), fixed by a hash of 8 bp of flank on each side of the run
+    /// (not the run), so every read and both alleles of a locus share it; 0: off.
     pub locus_sd: f64,
 }
 
@@ -79,8 +79,13 @@ fn locus_z(context: &[u8]) -> f64 {
 fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (f64, f64) {
     let (mut rl, mut rg) = m.rates[(p - 2).min(2)];
     if m.locus_sd > 0.0 {
-        let ctx = &seq[start.saturating_sub(8)..(end + 8).min(seq.len())];
-        let mult = (m.locus_sd * locus_z(ctx) - m.locus_sd * m.locus_sd / 2.0).exp();
+        // keyed on the flanks only: both alleles of a locus (any run length) share its slip level
+        let ctx = [
+            &seq[start.saturating_sub(8)..start],
+            &seq[end..(end + 8).min(seq.len())],
+        ]
+        .concat();
+        let mult = (m.locus_sd * locus_z(&ctx) - m.locus_sd * m.locus_sd / 2.0).exp();
         (rl, rg) = ((rl * mult).min(1.0), (rg * mult).min(1.0));
     }
     if !m.per_unit {

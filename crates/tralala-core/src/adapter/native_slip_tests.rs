@@ -227,3 +227,34 @@ fn repeat_slip_units_max_caps_the_per_unit_length() {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn repeat_slip_locus_sd_is_shared_by_both_alleles_of_a_locus() {
+    // per run, so length itself does not change the rate: (CA)20 and (CA)21 at the same flanks share one multiplier,
+    // while the same lengths at other flanks draw another (locus_sd 1.5: multipliers differ by far more than noise)
+    let def = AdapterDef::from_toml(
+        "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"5000\", read_len_sd = \"1\", repeat_slip_2 = \"0.2\", repeat_slip_locus_sd = \"1.5\" }\n",
+    )
+    .unwrap();
+    let a = NativeBasic::from_def(&def).unwrap();
+    let at = |l: &[u8], n: usize, r: &[u8]| [l, &b"CA".repeat(n), r].concat();
+    let rate = |s: &[u8]| {
+        (0..800)
+            .filter(|&k| a.with_errors(s, &mut Stream::new(k, "slip")).len() != s.len())
+            .count()
+    };
+    let (l1, r1, l2, r2) = (
+        b"ACGTTGCAAGT".as_slice(),
+        b"TGACGATTAG".as_slice(),
+        b"TTGGCCAAGTC".as_slice(),
+        b"GGATCCTTAA".as_slice(),
+    );
+    let (x20, x21) = (rate(&at(l1, 20, r1)), rate(&at(l1, 21, r1)));
+    assert!(
+        x20.abs_diff(x21) < 60,
+        "same locus, both lengths: {x20} {x21}"
+    );
+    let (y20, y21) = (rate(&at(l2, 20, r2)), rate(&at(l2, 21, r2)));
+    assert!(y20.abs_diff(y21) < 60, "{y20} {y21}");
+    assert!(x20.max(y20) > 2 * x20.min(y20), "loci differ: {x20} {y20}");
+}
