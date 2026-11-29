@@ -121,6 +121,8 @@ const KNOWN: &[&str] = &[
     "homopolymer_min",
     "homopolymer_ins_rate",
     "read_rate_sd",
+    "del_len",
+    "ins_len",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -205,12 +207,14 @@ pub(super) fn stall_param(
     v
 }
 
-/// The read-shape params, each only valid with the feature it shapes. Defaults are today's values.
+/// The read-shape params (and `tags`), each only valid with the feature it shapes. Defaults are today's values.
 pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
     pub(super) gc_run_read_frac: f64,
     pub(super) repeat_rates: super::RepeatRates,
+    pub(super) indel_len: super::IndelLen,
+    pub(super) tags: String,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -279,6 +283,11 @@ impl Shape {
                 unit_slip(def, p),
                 read_rate_sd(def, p),
             ),
+            indel_len: super::IndelLen {
+                del: len_probs(def, "del_len", &["del_rate"], p),
+                ins: len_probs(def, "ins_len", &["ins_rate", "homopolymer_ins_rate"], p),
+            },
+            tags: tags(def, p),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -378,6 +387,21 @@ fn rate_list(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<Vec<f64
         ));
     }
     Some(r)
+}
+
+/// `del_len` / `ins_len` (`key`): probabilities of event length 1, 2, ..., each in [0, 1], summing to 1 within 1e-6;
+/// needs one of the `rates` that draw such events (empty: unset).
+fn len_probs(def: &AdapterDef, key: &str, rates: &[&str], p: &mut Vec<String>) -> Vec<f64> {
+    let Some(v) = rate_list(def, key, p) else {
+        return Vec::new();
+    };
+    if !v.is_empty() && (v.iter().sum::<f64>() - 1.0).abs() > 1e-6 {
+        p.push(format!("param {key} probabilities must sum to 1"));
+    }
+    if !rates.iter().any(|r| def.params.contains_key(*r)) {
+        p.push(format!("param {key} needs {}", rates.join(" or ")));
+    }
+    v
 }
 
 /// `homopolymer_del_rate`: rates per run length from `homopolymer_min` (default 5, >= 2; only with the rate), the last

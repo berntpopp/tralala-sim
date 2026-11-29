@@ -373,3 +373,74 @@ fn read_rate_sd_overdisperses_per_read_errors() {
     );
     assert!(NativeBasic::from_def(&def(", read_rate_sd = \"4\"")).is_err());
 }
+
+fn indel_def(extra: &str) -> crate::Result<NativeBasic> {
+    NativeBasic::from_def(
+        &AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap(),
+    )
+}
+
+#[test]
+fn indel_len_unset_keeps_the_single_base_output() {
+    let seq = [
+        b"ACGTTGCAAGTCCCCCCGATAAAAAGT".as_slice(),
+        &b"CA".repeat(10),
+        b"TGACGATTAGGGGGGGTTACG",
+    ]
+    .concat();
+    let n = indel_def(
+        ", error_rate = \"0.02\", del_rate = \"0.05\", ins_rate = \"0.05\", repeat_del_rate = \"0.1\", \
+         homopolymer_min = \"3\", homopolymer_del_rate = \"0.2\", homopolymer_ins_rate = \"0.01,0.1\"",
+    )
+    .unwrap();
+    let out = n.with_errors(&seq, &mut Stream::new(7, "indel"));
+    // the output of main before del_len / ins_len existed, same seed
+    assert_eq!(
+        String::from_utf8(out).unwrap(),
+        "ACGTTGCAAGTCCCCCGATAAAAGTCACACACACAACACTACAGCACATGACGATTAGGGGGGGGTTACG"
+    );
+}
+
+#[test]
+fn indel_len_sets_every_event_length() {
+    // the last base is the only T: when it survives, no deletion was clipped at the read end
+    let seq = b"ACGGCAGCCAGACGCAGGACCAGCAGACGACCGAGCAGCACGAGGCAGCAGCCAGT";
+    let del = indel_def(", del_rate = \"0.2\", del_len = \"0,1\"").unwrap();
+    let mut removed = 0;
+    for s in 0..50 {
+        let out = del.with_errors(seq, &mut Stream::new(s, "del"));
+        if out.last() == Some(&b'T') {
+            assert_eq!((seq.len() - out.len()) % 2, 0, "seed {s}: 2-bp deletions");
+            removed += seq.len() - out.len();
+        }
+    }
+    assert!(removed > 100, "deletions happened: {removed}");
+    let ins = indel_def(", ins_rate = \"0.2\", ins_len = \"0,0,1\"").unwrap();
+    let hp = indel_def(", homopolymer_ins_rate = \"0.2\", ins_len = \"0,0,1\"").unwrap();
+    for s in 0..20 {
+        let out = ins.with_errors(seq, &mut Stream::new(s, "ins"));
+        assert!(out.len() > seq.len(), "seed {s}: insertions happened");
+        assert_eq!((out.len() - seq.len()) % 3, 0, "seed {s}: 3-bp insertions");
+        let out = hp.with_errors(seq, &mut Stream::new(s, "ins"));
+        assert_eq!((out.len() - seq.len()) % 3, 0, "seed {s}: 3 copies");
+    }
+}
+
+#[test]
+fn indel_len_rejects_invalid_lists() {
+    for bad in [
+        ", del_rate = \"0.1\", del_len = \"0.5,0.4\"",
+        ", del_rate = \"0.1\", del_len = \"1.5,-0.5\"",
+        ", del_rate = \"0.1\", del_len = \"0.9,x\"",
+        ", del_rate = \"0.1\", del_len = \"\"",
+        ", ins_rate = \"0.1\", ins_len = \"0.5,0.6\"",
+        ", del_len = \"1\"",
+        ", ins_len = \"1\"",
+    ] {
+        assert!(indel_def(bad).is_err(), "{bad}");
+    }
+    assert!(indel_def(", del_rate = \"0.1\", del_len = \"0.9,0.0999999999\"").is_ok());
+}

@@ -40,6 +40,47 @@ impl Homopolymer {
     }
 }
 
+/// Indel event lengths of the native adapters (params `del_len`, `ins_len`): probabilities of length 1, 2, 3, ...
+/// (summing to 1); empty: every event is 1 bp and draws no length. ponytail: one length distribution for flank, repeat
+/// and homopolymer events; upgrade: per-context lengths fitted on real reads.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct IndelLen {
+    pub del: Vec<f64>,
+    pub ins: Vec<f64>,
+}
+
+impl IndelLen {
+    /// A deletion of a `del` length starting at the base just taken from `rest`: skips the next length - 1 bases (fewer
+    /// at the read end).
+    pub(super) fn delete<I: Iterator>(&self, rest: &mut I, rng: &mut crate::rng::Stream) {
+        rest.take(draw_len(&self.del, rng) - 1).for_each(drop);
+    }
+
+    /// Push an insertion of an `ins` length: copies of `base`, or uniform random bases for `None`.
+    pub(super) fn insert(&self, out: &mut Vec<u8>, base: Option<u8>, rng: &mut crate::rng::Stream) {
+        for _ in 0..draw_len(&self.ins, rng) {
+            out.push(base.unwrap_or_else(|| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]));
+        }
+    }
+}
+
+/// A length from `probs` (index + 1; 1 without a draw when empty). Rounding past the sum gives the last nonzero entry.
+fn draw_len(probs: &[f64], rng: &mut crate::rng::Stream) -> usize {
+    if probs.is_empty() {
+        return 1;
+    }
+    let u = rng.unit_f64();
+    let mut acc = 0.0;
+    let last = probs.iter().rposition(|&q| q > 0.0).unwrap_or(0);
+    1 + probs
+        .iter()
+        .position(|&q| {
+            acc += q;
+            u < acc
+        })
+        .map_or(last, |k| k.min(last))
+}
+
 /// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
 const REPEAT_MIN_BP: usize = 12;
 
