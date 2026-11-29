@@ -6,7 +6,17 @@
 # the mode JSD 0.0004, flank indel rate median 0.00113 vs real 0.00119, read length median 18.4 vs 17.2 kb.
 # ponytail: one sample; per-read flank indel rate is less dispersed than real (KS 0.35) and indels are uniform (no
 # homopolymer context); upgrade: a per-read rate distribution and context-dependent indels if a caller is sensitive.
+# Whole-unit slips (2026-11-29): real HG002 Revio HiFi reads change GIAB Tier1 hom-ref pure repeats by +-1 unit in
+# 0.021 / 0.094 / 0.230 / 0.333 of reads at period 2, 8-12 / 12-20 / 20-30 / 30-36 units (149 / 150 / 200 / 7 loci), period
+# 3 0.020 / 0.085 and period 4 0.039 / 0.095 at 8-12 / 12-20 (bin2 sdrobust.py). Illumina PCR-free at the same loci is
+# 0.002 / 0.032 / 0.092 (period 2), so at least ~0.14 at 20-30 units is the platform, not the sample. The library stutter
+# above never reached background loci and gave 0.03-0.05 at pack loci; per-unit slips on the units beyond the first 8
+# (repeat_slip_units_free) fit: r 0.013 (periods 2-3) / 0.019 (4-6), multi 0.2, locus sd 0.5 give 0.012 / 0.099 / 0.211
+# / 0.388, 0.011 / 0.089, 0.030 / 0.097 (~1100-locus sim at the same loci and counting, bin2 hififit.sh; locus-weighted
+# rmse 11.6 -> 1.0 points). A wgs library over this adapter should now set no `stutter` (it would double the slips).
+# ponytail: one sample; 7 loci above 30 units; up to 8 units real is 0.02-0.04 and the sim ~0.01; upgrade: a second
+# sample, and a small rate below the free units if a caller needs short-repeat slips.
 id       = "native_hifi"
 platform = "pacbio"
 kind     = "native"
-params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.0006", del_rate = "0.0006", qual = "30", tags = "rq:f:0.999" }
+params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.0006", del_rate = "0.0006", qual = "30", repeat_slip_2 = "0.013", repeat_slip_3 = "0.013", repeat_slip_4plus = "0.019", repeat_gain_2 = "0.013", repeat_gain_3 = "0.013", repeat_gain_4plus = "0.019", repeat_slip_scale = "unit", repeat_slip_units_free = "8", repeat_slip_multi = "0.2", repeat_slip_locus_sd = "0.5", tags = "rq:f:0.999" }

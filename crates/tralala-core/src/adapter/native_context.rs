@@ -54,6 +54,8 @@ pub struct SlipModel {
     pub per_unit: bool,
     /// Per-unit rates count at most this many units (real ONT slip shares level off); 0: no cap.
     pub units_max: u32,
+    /// Per-unit rates skip a run's first this many units (real `PacBio` dinucleotide slips start near 8 units); 0: none.
+    pub units_free: u32,
     /// Share of slip events that move two units instead of one (runs of >= 3 units); 0: off, no draw.
     pub multi: f64,
     /// Lognormal sd of a per-locus rate multiplier (mean 1), fixed by a hash of 8 bp of flank on each side of the run
@@ -97,6 +99,7 @@ fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (
         };
     }
     let mut units = ((end - start) as f64 / p as f64).floor();
+    units = (units - f64::from(m.units_free)).max(0.0);
     if m.units_max > 0 {
         units = units.min(f64::from(m.units_max));
     }

@@ -258,3 +258,35 @@ fn repeat_slip_locus_sd_is_shared_by_both_alleles_of_a_locus() {
     assert!(y20.abs_diff(y21) < 60, "{y20} {y21}");
     assert!(x20.max(y20) > 2 * x20.min(y20), "loci differ: {x20} {y20}");
 }
+
+#[test]
+fn repeat_slip_units_free_skips_the_first_units() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", repeat_slip_2 = \"0.03\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let run = |n: usize| [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(n), b"TGACGATTAG"].concat();
+    let changed = |a: &NativeBasic, n: usize| {
+        let seq = run(n);
+        (0..400)
+            .filter(|&s| a.with_errors(&seq, &mut Stream::new(s, "slip")).len() != seq.len())
+            .count()
+    };
+    let free = NativeBasic::from_def(&def(
+        ", repeat_slip_scale = \"unit\", repeat_slip_units_free = \"8\"",
+    ))
+    .unwrap();
+    let plain = NativeBasic::from_def(&def(", repeat_slip_scale = \"unit\"")).unwrap();
+    // (CA)8 never slips; (CA)16 counts 8 units, like an uncapped (CA)8 (1 - 0.97^8 = 0.22)
+    assert_eq!(changed(&free, 8), 0);
+    let (f16, p8) = (changed(&free, 16), changed(&plain, 8));
+    assert!(f16.abs_diff(p8) < 40, "{f16} {p8}");
+    for bad in [
+        ", repeat_slip_scale = \"unit\", repeat_slip_units_free = \"0\"",
+        ", repeat_slip_units_free = \"8\"",
+    ] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+}
