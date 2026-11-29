@@ -39,9 +39,9 @@
 # uncapped per-unit model kept rising and sat 25-55 % under real at 12-26 units (0.155-0.246; locus-weighted rmse 8.0
 # points, bias -7.5). A 357-locus sim at the same loci and counting (bin2 slipcurve.sh, each locus its own multiplier):
 # repeat_slip_units_max = 22 with repeat_slip_2 = repeat_gain_2 = 0.013 gives rmse 2.3, bias -0.1 points (cap 19 / 25 and
-# r 0.0115-0.0135 worse or equal). ponytail: Tier1 has 6 hom-ref period-2 loci above 26 units and none above 36, so the
-# plateau beyond 30 units rests on few loci; periods 3-6 share the cap untested; upgrade: refit when a sample has long
-# hom-ref repeats.
+# r 0.0115-0.0135 worse or equal). Assumption: the plateau holds beyond 30 units (6 real hom-ref period-2 loci at 30-36,
+# none above 36, so the cap there is extrapolated, not measured). ponytail: periods 3-6 share the cap untested; upgrade:
+# refit when a sample has long hom-ref repeats.
 # Non-unit in-repeat changes (2026-11-29, bin2 slipscore at the 846 HiFi-confirmed reference-length STRs; share of
 # reads off by anything but 0 / +-1 unit): real ONT period 3 3.4 / 3.0 %, period 4-6 5.4 / 3.3 % (12-29 / 30-59 bp;
 # real HiFi 2.2 / 3.5 / 3.6 / 4.2 %, the truth-noise floor); this adapter 2.5 / 3.3 / 6.2 / 5.0 %. The 10-22 % once
