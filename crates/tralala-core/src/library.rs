@@ -228,6 +228,10 @@ pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
 mod thinning;
 pub use thinning::{HapSpans, TRACT, Thinning};
 
+/// `HP:i` tags on aligned reads of a WGS library (`Haplotag`).
+mod haplotag;
+pub use haplotag::Haplotag;
+
 /// Longest tandem-repeat period `Adaptive::unplaceable` checks.
 const MAX_PERIOD: usize = 6;
 

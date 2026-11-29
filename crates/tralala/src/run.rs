@@ -388,6 +388,8 @@ struct ReadsInfo {
     /// FASTQ file names written to `reads/`: R1, then R2 when paired.
     fastq: Vec<String>,
     alignment: Option<align::Info>,
+    /// Read name -> `HP:i` for the aligner (library `haplotag`); untagged reads are absent.
+    hp: BTreeMap<String, u8>,
 }
 
 /// Provenance record of a command job whose quantity the tool does not accept natively.
@@ -473,7 +475,7 @@ fn write_run(
                     work,
                 };
                 let pieces = loci.iter().map(|l| l.piece.clone()).collect();
-                let mut a = stage.run(aligner, pieces, &set)?;
+                let mut a = stage.run(aligner, pieces, &set, &info.hp)?;
                 // A BAM is no more reproducible than the reads it aligns.
                 a.determinism = a.determinism.min(info.determinism);
                 a.json["determinism"] = json!(a.determinism);
