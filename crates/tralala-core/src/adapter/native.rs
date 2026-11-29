@@ -8,22 +8,24 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
-/// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run) and the whole-unit
-/// slip model.
+/// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run), the whole-unit
+/// slip model and the per-read rate multiplier sd (`read_rate_sd`).
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<Homopolymer>,
     Option<SlipModel>,
+    (f64, Option<(f64, f64)>),
 );
 #[path = "native_params.rs"]
 mod params;
 use context::tandem_repeats;
 
-pub use context::{Homopolymer, SlipModel, slip_read};
+pub use context::{Homopolymer, IndelLen, SlipModel, slip_read};
 pub use params::slip_model;
 
-use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
+use params::substitute;
+use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
 /// `error_rate`, insertions at `ins_rate` and deletions at `del_rate` per base, constant
@@ -61,6 +63,8 @@ pub struct NativeBasic {
     /// loses and gains): real HG002 ONT at hom-ref dinucleotides gains a unit as often as it loses one (+1 7.6 %,
     /// -1 6.8 % of reads vs `HiFi` 1.1 / 1.2 % at the same loci).
     pub repeat_rates: RepeatRates,
+    /// Lengths of every drawn deletion / insertion event (params `del_len`, `ins_len`; unset: 1 bp, no draw).
+    pub indel_len: IndelLen,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
     /// `gc_run_bp` bases (ONT pore stalls in G4 / `GGGGCC` tracts); 0: off.
     pub gc_run_stall: f64,
@@ -109,6 +113,8 @@ pub struct NativeBasic {
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
+    /// `(motif, rate, qual)`: the base after `motif` in read orientation is substituted with that quality (`context_sub_*`).
+    pub context_sub: Option<(Vec<u8>, f64, u8)>,
 }
 
 impl NativeBasic {
@@ -126,7 +132,6 @@ impl NativeBasic {
         let fragment_sd = param(def, "fragment_sd", &mut p).unwrap_or(0);
         let fragment_lognormal = lognormal(def, fragment_mean.is_some() && fragment_sd > 0, &mut p);
         let (error_rate, ins_rate, del_rate) = rates(def, &mut p);
-        let tags = tags(def, &mut p);
         let read_len_sd: u32 = param(def, "read_len_sd", &mut p).unwrap_or(0);
         if read_len_sd > 0 && fragment_mean.is_some() {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
@@ -137,8 +142,7 @@ impl NativeBasic {
         let (duplicate_rate, duplicate_clip) = dup_rate(def, &mut p);
         let runs = gc_run_ins + gc_run_derail; // both use gc_run_ins_after
         let on = (gc_run_stall, runs, end_junk, foldback, duplicate_clip);
-        let shape = Shape::from_def(def, on, &mut p);
-        let qual = qual(def, &mut p);
+        let (shape, qual) = (Shape::from_def(def, on, &mut p), qual(def, &mut p));
         if !p.is_empty() {
             return Err(crate::Error::InvalidAdapter {
                 id: def.id.clone(),
@@ -157,6 +161,7 @@ impl NativeBasic {
             ins_rate,
             del_rate,
             repeat_rates: shape.repeat_rates,
+            indel_len: shape.indel_len,
             gc_run_stall,
             gc_run_ins,
             gc_run_derail,
@@ -172,7 +177,8 @@ impl NativeBasic {
             duplicate_rate,
             duplicate_clip,
             duplicate_clip_bp: shape.duplicate_clip_bp,
-            tags,
+            tags: shape.tags,
+            context_sub: shape.context_sub,
         })
     }
 
@@ -236,20 +242,15 @@ impl NativeBasic {
     /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). With `gc_run_derail`, a G/C-run base may
     /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
-        let slipped;
-        let bases = if let Some(m) = &self.repeat_rates.3 {
-            slipped = context::slip_units(bases, m, rng);
-            &slipped[..]
-        } else {
-            bases
-        };
+        let slipped = (self.repeat_rates.3.as_ref()).map(|m| context::slip_units(bases, m, rng));
+        let bases = slipped.as_deref().unwrap_or(bases);
         let mut out = Vec::with_capacity(bases.len());
         // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
         // substitution / deletion share
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins, hp_del, _) = &self.repeat_rates;
+        let (rep_del, rep_ins, hp_del, _, _) = &self.repeat_rates;
         let (rep_del, rep_ins) = (*rep_del, *rep_ins);
         let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
         let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i]));
@@ -257,7 +258,8 @@ impl NativeBasic {
         let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
         let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
-        for (i, &b) in bases.iter().enumerate() {
+        let mut it = bases.iter().enumerate();
+        while let Some((i, &b)) = it.next() {
             if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
                 // ponytail: uniform ACGT after the derail point; upgrade: a fitted junk composition / length
                 out.extend(
@@ -269,6 +271,7 @@ impl NativeBasic {
             let del = hp_rate(i)
                 .unwrap_or_else(|| rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate));
             if self.del_rate > 0.0 && rng.unit_f64() < del {
+                self.indel_len.delete(&mut it, rng);
                 continue;
             }
             if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
@@ -280,12 +283,12 @@ impl NativeBasic {
             if let Some(r) = hp_ins(i).filter(|_| !in_rep(i))
                 && rng.unit_f64() < r
             {
-                out.push(b);
+                self.indel_len.insert(&mut out, Some(b), rng);
             }
             if self.ins_rate > 0.0
                 && rng.unit_f64() < rep_ins.filter(|_| in_rep(i)).unwrap_or(self.ins_rate)
             {
-                out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
+                self.indel_len.insert(&mut out, None, rng);
             }
             if self.gc_run_ins > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_ins {
                 out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
@@ -315,7 +318,8 @@ impl NativeBasic {
         } else {
             bases
         };
-        let mut seq = self.with_errors(bases, rng);
+        let one = self.per_read(rng); // repeat_rates.4: per-read rate multiplier (None: off, no draw)
+        let mut seq = one.as_ref().unwrap_or(self).with_errors(bases, rng);
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
@@ -332,7 +336,7 @@ impl NativeBasic {
         }
         FastqRecord {
             name: format!("nb{n}"),
-            qual: vec![self.qual + 33; seq.len()],
+            qual: self.context_quals(&mut seq, rng),
             seq,
             tags: self.tags.clone(),
         }
@@ -542,12 +546,6 @@ fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Strea
         }
     }
     frag.len()
-}
-
-/// One of the 3 other bases, uniformly.
-fn substitute(b: u8, rng: &mut Stream) -> u8 {
-    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
-    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
 }
 
 /// Reverse complement of uppercase ACGT (anything else becomes `N`).

@@ -57,7 +57,18 @@
 # 0.022 / 0.031 / 0.052 (period 2); these params give 0.131 / 0.198 / 0.304, 0.030 / 0.053, 0.019 / 0.023 and +-2 0.019 /
 # 0.037 / 0.053 (1104-locus sim, same counting; before: 0.157 / 0.223 / 0.327, +-2 0.033 / 0.056 / 0.084).
 # ponytail: one sample; the homopolymer and flank rates are not refit on the clean set; upgrade: the HiFi critic loop.
+# Refit-2 (2026-11-29): real HG002 ONT near STRs (874 clean loci, far flank, per 1e4 bases) deletes 18.0 / 5.75 / 2.05
+# / 1.18 / 1.06 at 1 / 2 / 3 / 4 / 5+ bp and inserts 13.9 / 4.0 / 1.2 / 0.6 / 0.6 (sim was 14.4 / 0.45 / 0.04 / ... ), and
+# homopolymer deletion per base grows 21 / 25 / 32 / 53 / 58 / 86 / 108 / 214 with run length 1 .. 8+; per-read indel counts
+# have var/mean 5.8 (masked; P>=5 6 %, worst-quality fifth 5.9, the rest 1.4-1.9). These params (del_len / ins_len from
+# the spectrum, homopolymer table, rates 0.0021, read_rate_sd 1.5) give mean 1.06, var/mean 3.7, P>=5 4.7 % (was 0.68 /
+# 0.96 / 0.06 %); a locus-bag critic at the clean loci: AUC 0.952 (flat) -> 0.793 (this; a read_rate_mix arm 0.841).
+# ponytail: one sample; the extreme tail is short (var/mean 3.7 vs 5.8), and the caller still sees ~20x fewer one-unit
+# errors than on real ONT (3.5 % vs 0.15-0.22 % at p2, held-out loci): real slips are correlated within a locus / read;
+# upgrade: a correlated slip model (larger repeat_slip_locus_sd or a per-read slip bias).
+# read_rate_sd scales the base substitution, flank and in-repeat indel and homopolymer rates of a read, NOT the repeat
+# slip / gain rates (slip variance between reads is unchanged; per-locus slip spread is repeat_slip_locus_sd).
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
-params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0010", del_rate = "0.0010", homopolymer_del_rate = "0.015", homopolymer_min = "5", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.0115", repeat_slip_3 = "0.003", repeat_slip_4plus = "0.0018", repeat_gain_2 = "0.0115", repeat_gain_3 = "0.003", repeat_gain_4plus = "0.0018", repeat_slip_scale = "unit", repeat_slip_units_max = "22", repeat_slip_units_free = "1", repeat_slip_multi = "0.15", repeat_slip_locus_sd = "0.5", qual = "20" }
+params   = { read_len = "24500", read_len_sd = "14000", error_rate = "0.003", ins_rate = "0.0021", del_rate = "0.0021", homopolymer_del_rate = "0.00254,0.00319,0.00531,0.00581,0.00858,0.0108,0.0214", homopolymer_min = "2", repeat_del_rate = "0.0005", repeat_ins_rate = "0.0005", repeat_slip_2 = "0.0115", repeat_slip_3 = "0.003", repeat_slip_4plus = "0.0018", repeat_gain_2 = "0.0115", repeat_gain_3 = "0.003", repeat_gain_4plus = "0.0018", repeat_slip_scale = "unit", repeat_slip_units_max = "22", repeat_slip_units_free = "1", repeat_slip_multi = "0.15", repeat_slip_locus_sd = "0.5", qual = "20", del_len = "0.642,0.205,0.073,0.042,0.038", ins_len = "0.684,0.197,0.061,0.031,0.027", read_rate_sd = "1.5" }

@@ -30,7 +30,18 @@
 # ponytail: one sample; flank indels are single-base (real 12 % are 2+ bp), soft-clipped read ends are absent (real
 # 19 % of reads, 16 % 1-50 bp), substitutions are not refit (flank SNVs confound them); upgrade: indel length
 # and end-clip models, the next critic round.
+# Refit-2 (2026-11-29): real Revio reads differ in accuracy (per-read indel count near STRs var/mean 1.57-1.65, P>=5
+# 0.4-0.5 %, unchanged by masking GIAB v4.2.1 + TR variants; follows rq, spearman -0.42): read_rate_sd 1.15 gives 1.61 /
+# 0.47 %. Real loses a unit about 2x (period 2) to 3x (period 3) as often as it gains one at clean loci: slip / gain
+# 0.010 / 0.005 and 0.0069 / 0.0023. A pileup CNN critic separates real from sim bags on 1,770 held-out loci (chr19-22,
+# X) with AUC 0.976 before, 0.898 with read_rate_sd, 0.775 with both; del_len / ins_len (real spectrum, every event)
+# raised it to 0.952, so HiFi keeps single-base indels. The caller's length error at p2 on held-out sim reads is then
+# 0.36 %, as real (was 0).
+# ponytail: one sample; p3 / p4 twins still give the caller no length errors (real 0.5-0.6 %); upgrade: context-aware
+# multi-base indels and a read_rate_from rq histogram.
+# read_rate_sd scales the base substitution, flank and in-repeat indel and homopolymer rates of a read, NOT the repeat
+# slip / gain rates (slip variance between reads is unchanged; per-locus slip spread is repeat_slip_locus_sd).
 id       = "native_hifi"
 platform = "pacbio"
 kind     = "native"
-params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.00014", del_rate = "0.00023", homopolymer_min = "2", homopolymer_del_rate = "0.00079,0.00146,0.00265,0.0038,0.0058,0.0065,0.0107", homopolymer_ins_rate = "0.000315,0.000598,0.001045,0.00135,0.00215,0.00306,0.00428,0.0102", repeat_del_rate = "0.0009", repeat_ins_rate = "0.0009", qual = "30", repeat_slip_2 = "0.0075", repeat_slip_3 = "0.0046", repeat_slip_4plus = "0.0034", repeat_gain_2 = "0.0075", repeat_gain_3 = "0.0046", repeat_gain_4plus = "0.0034", repeat_slip_scale = "unit", repeat_slip_units_free = "7", repeat_slip_multi = "0.03", repeat_slip_locus_sd = "0.5", tags = "rq:f:0.999" }
+params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.00014", del_rate = "0.00023", homopolymer_min = "2", homopolymer_del_rate = "0.00079,0.00146,0.00265,0.0038,0.0058,0.0065,0.0107", homopolymer_ins_rate = "0.000315,0.000598,0.001045,0.00135,0.00215,0.00306,0.00428,0.0102", repeat_del_rate = "0.0009", repeat_ins_rate = "0.0009", qual = "30", repeat_slip_2 = "0.010", repeat_slip_3 = "0.0069", repeat_slip_4plus = "0.0034", repeat_gain_2 = "0.005", repeat_gain_3 = "0.0023", repeat_gain_4plus = "0.0034", repeat_slip_scale = "unit", repeat_slip_units_free = "7", repeat_slip_multi = "0.03", repeat_slip_locus_sd = "0.5", tags = "rq:f:0.999", read_rate_sd = "1.15" }
