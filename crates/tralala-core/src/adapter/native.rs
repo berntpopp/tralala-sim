@@ -23,6 +23,7 @@ use context::tandem_repeats;
 pub use context::{Homopolymer, SlipModel, slip_read};
 pub use params::slip_model;
 
+use params::substitute;
 use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
@@ -109,6 +110,8 @@ pub struct NativeBasic {
     /// SAM tags put on every read (tab-joined `XX:T:value`, e.g. `rq:f:0.999` that `TRGT`
     /// needs on `HiFi` reads); empty for none.
     pub tags: String,
+    /// `(motif, rate, qual)`: the base after `motif` in read orientation is substituted with that quality (`context_sub_*`).
+    pub context_sub: Option<(Vec<u8>, f64, u8)>,
 }
 
 impl NativeBasic {
@@ -125,8 +128,7 @@ impl NativeBasic {
         }
         let fragment_sd = param(def, "fragment_sd", &mut p).unwrap_or(0);
         let fragment_lognormal = lognormal(def, fragment_mean.is_some() && fragment_sd > 0, &mut p);
-        let (error_rate, ins_rate, del_rate) = rates(def, &mut p);
-        let tags = tags(def, &mut p);
+        let ((error_rate, ins_rate, del_rate), tags) = (rates(def, &mut p), tags(def, &mut p));
         let read_len_sd: u32 = param(def, "read_len_sd", &mut p).unwrap_or(0);
         if read_len_sd > 0 && fragment_mean.is_some() {
             p.push("param read_len_sd is for single-end reads (no fragment_mean)".into());
@@ -138,7 +140,7 @@ impl NativeBasic {
         let runs = gc_run_ins + gc_run_derail; // both use gc_run_ins_after
         let on = (gc_run_stall, runs, end_junk, foldback, duplicate_clip);
         let shape = Shape::from_def(def, on, &mut p);
-        let qual = qual(def, &mut p);
+        let (qual, context_sub) = (qual(def, &mut p), params::context_sub(def, &mut p));
         if !p.is_empty() {
             return Err(crate::Error::InvalidAdapter {
                 id: def.id.clone(),
@@ -173,6 +175,7 @@ impl NativeBasic {
             duplicate_clip,
             duplicate_clip_bp: shape.duplicate_clip_bp,
             tags,
+            context_sub,
         })
     }
 
@@ -332,7 +335,7 @@ impl NativeBasic {
         }
         FastqRecord {
             name: format!("nb{n}"),
-            qual: vec![self.qual + 33; seq.len()],
+            qual: self.context_quals(&mut seq, rng),
             seq,
             tags: self.tags.clone(),
         }
@@ -542,12 +545,6 @@ fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Strea
         }
     }
     frag.len()
-}
-
-/// One of the 3 other bases, uniformly.
-fn substitute(b: u8, rng: &mut Stream) -> u8 {
-    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
-    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
 }
 
 /// Reverse complement of uppercase ACGT (anything else becomes `N`).

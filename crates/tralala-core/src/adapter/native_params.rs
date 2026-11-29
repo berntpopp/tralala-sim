@@ -91,6 +91,63 @@ pub(super) fn qual(def: &AdapterDef, p: &mut Vec<String>) -> u8 {
     qual
 }
 
+/// `context_sub_motif` (1-6 bp of ACGT), `context_sub_rate` in [0, 1] and `context_sub_qual` (Phred 2-60, default 11),
+/// motif and rate only together, qual only with the rate; `None` when the rate is unset or 0 (no draws).
+pub(super) fn context_sub(def: &AdapterDef, p: &mut Vec<String>) -> Option<(Vec<u8>, f64, u8)> {
+    let motif = def
+        .params
+        .get("context_sub_motif")
+        .map(|m| m.as_bytes().to_vec());
+    let rate: Option<f64> = param(def, "context_sub_rate", p);
+    let qual: Option<u8> = param(def, "context_sub_qual", p);
+    if motif
+        .as_ref()
+        .is_some_and(|m| !(1..=6).contains(&m.len()) || !m.iter().all(|b| b"ACGT".contains(b)))
+    {
+        p.push("param context_sub_motif must be 1-6 bases of A/C/G/T".into());
+    }
+    if rate.is_some_and(|r| !(0.0..=1.0).contains(&r)) {
+        p.push("param context_sub_rate must be in [0, 1]".into());
+    }
+    if qual.is_some_and(|q| !(2..=60).contains(&q)) {
+        p.push("param context_sub_qual must be in [2, 60]".into());
+    }
+    match (motif.is_some(), rate.is_some()) {
+        (true, false) => p.push("param context_sub_motif needs context_sub_rate".into()),
+        (false, true) => p.push("param context_sub_rate needs context_sub_motif".into()),
+        _ => {}
+    }
+    if qual.is_some() && rate.is_none() {
+        p.push("param context_sub_qual needs context_sub_rate".into());
+    }
+    Some((motif?, rate.filter(|&r| r > 0.0)?, qual.unwrap_or(11)))
+}
+
+impl super::NativeBasic {
+    /// Qualities for a finished read (constant `qual`). With `context_sub`, each base right after the motif in the
+    /// read as sequenced (so the two strands differ) is substituted with probability rate and gets its quality: the
+    /// Illumina strand-specific error after GGC. Motifs match the read before these edits; no draw when off.
+    pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
+        let mut qual = vec![self.qual + 33; seq.len()];
+        if let Some((motif, rate, q)) = &self.context_sub {
+            let read = seq.to_vec();
+            for i in motif.len()..seq.len() {
+                if read[i - motif.len()..i] == motif[..] && rng.unit_f64() < *rate {
+                    seq[i] = substitute(seq[i], rng);
+                    qual[i] = q + 33;
+                }
+            }
+        }
+        qual
+    }
+}
+
+/// One of the 3 other bases, uniformly.
+pub(super) fn substitute(b: u8, rng: &mut crate::rng::Stream) -> u8 {
+    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
+    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
+}
+
 /// Every param a `kind = "native"` adapter may set.
 const KNOWN: &[&str] = &[
     "read_len",
@@ -134,6 +191,9 @@ const KNOWN: &[&str] = &[
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
+    "context_sub_motif",
+    "context_sub_rate",
+    "context_sub_qual",
 ];
 
 /// `gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk` and `foldback` (single-end reads with a length spread only).
