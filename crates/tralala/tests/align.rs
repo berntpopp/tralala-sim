@@ -313,3 +313,81 @@ fn with_fake_flag(tag: &str, flag: &str) -> String {
     assert!(!o.status.success());
     String::from_utf8_lossy(&o.stderr).into_owned()
 }
+
+/// Read name, FLAG, `HP:i` value (`None` = untagged).
+type HpRec = (String, u16, Option<String>);
+
+/// `HP:i` per record of a fake-aligned SAM.
+fn hp_tags(sam: &str) -> Vec<HpRec> {
+    sam.lines()
+        .filter(|l| !l.starts_with('@'))
+        .map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            let hp = f[11..]
+                .iter()
+                .find_map(|t| t.strip_prefix("HP:i:"))
+                .map(String::from);
+            (f[0].to_owned(), f[1].parse().unwrap(), hp)
+        })
+        .collect()
+}
+
+#[test]
+fn haplotag_tags_reads_with_their_copy() {
+    let tag = |t: &str| -> (Vec<HpRec>, std::collections::BTreeMap<String, String>) {
+        let lib = format!(
+            "align    = {{ native_basic = \"fake_align\", fake = \"fake_align\" }}\nhaplotag = {t}"
+        );
+        let (cfg, out) = config(&format!("hp{}", t.len()), 1, |x| {
+            x.replacen(
+                "align    = { native_basic = \"fake_align\", fake = \"fake_align\" }",
+                &lib,
+                1,
+            )
+        });
+        ok(&cfg);
+        let sam = fs::read_to_string(out.join("reads/L0.fake.bam")).unwrap();
+        let man = fs::read_to_string(out.join("reads/L0.fake.manifest.tsv")).unwrap();
+        let hap = man.lines().skip(1).map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            (f[0].to_owned(), f[1].to_owned())
+        });
+        (hp_tags(&sam), hap.collect())
+    };
+    let (recs, hap) = tag("{ untagged = 0.0, wrong = 0.0 }");
+    let mut n = 0;
+    for (name, flag, hp) in &recs {
+        if flag & 4 != 0 {
+            assert!(hp.is_none(), "unmapped {name} tagged");
+            continue;
+        }
+        let want = if hap[name].contains(".c1.") { "1" } else { "2" };
+        assert_eq!(hp.as_deref(), Some(want), "{name} {}", hap[name]);
+        n += 1;
+    }
+    assert!(n > 20, "{n} tagged records");
+    assert!(
+        tag("{ untagged = 1.0, wrong = 0.0 }")
+            .0
+            .iter()
+            .all(|r| r.2.is_none())
+    );
+    // hard config errors: a bad rate, and tags without an aligner
+    let a = "align    = { native_basic = \"fake_align\", fake = \"fake_align\" }";
+    for (t, bad, want) in [
+        (
+            "hpbad1",
+            format!("{a}\nhaplotag = {{ untagged = 2.0, wrong = 0.0 }}"),
+            "haplotag.untagged",
+        ),
+        (
+            "hpbad2",
+            "haplotag = { untagged = 0.1, wrong = 0.0 }".to_owned(),
+            "needs align",
+        ),
+    ] {
+        let (cfg, _) = config(t, 1, |x| x.replacen(a, &bad, 1));
+        let e = err(&cfg);
+        assert!(e.contains(want), "{e}");
+    }
+}

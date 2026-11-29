@@ -152,6 +152,7 @@ fn shipped_aligners_render_expected_argv() {
             timeout_s: 0,
         };
         let mut per = serde_json::Map::new();
+        let hp = BTreeMap::new();
         for (name, mate) in [("paired", Some(r2)), ("single", None)] {
             let job = Job {
                 work: PathBuf::from("/w/L0.x"),
@@ -161,6 +162,7 @@ fn shipped_aligners_render_expected_argv() {
                 read_group: "@RG\\tID:L0.x\\tSM:s1\\tPL:ILLUMINA".into(),
                 threads: 4,
                 reads: 1,
+                hp: &hp,
             };
             let reference = Path::new("/w/L0.x/region.fa");
             let plan = Plan::render(&def, &cmd, AlignTo::Region, &job, reference).unwrap();

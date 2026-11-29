@@ -23,6 +23,7 @@ pub(crate) fn lift(
     mut out: impl Write,
     contigs: &[(String, u64)],
     map: &LiftMap,
+    hp: &BTreeMap<String, u8>,
 ) -> Result<u64, String> {
     let io = |e: std::io::Error| e.to_string();
     let (mut hd, mut other, mut header_done, mut n) = (None, Vec::new(), false, 0);
@@ -49,6 +50,9 @@ pub(crate) fn lift(
         }
         let rec = lift_record(&line, map).map_err(at)?;
         out.write_all(rec.as_bytes()).map_err(io)?;
+        if let Some(h) = mapped_hp(&rec, hp) {
+            write!(out, "\tHP:i:{h}").map_err(io)?;
+        }
         out.write_all(b"\n").map_err(io)?;
         n += 1;
     }
@@ -78,6 +82,13 @@ fn write_header(
         h.push('\n');
     }
     out.write_all(h.as_bytes())
+}
+
+/// The `HP` of a mapped record (FLAG bit 4 clear) whose read is tagged.
+fn mapped_hp(rec: &str, hp: &BTreeMap<String, u8>) -> Option<u8> {
+    let mut f = rec.splitn(3, '\t');
+    let (name, flag) = (f.next()?, f.next()?.parse::<u16>().ok()?);
+    (flag & 4 == 0).then(|| hp.get(name).copied()).flatten()
 }
 
 fn lookup<'m>(map: &'m LiftMap, name: &str) -> Result<&'m (String, u64), String> {
@@ -167,7 +178,7 @@ mod tests {
             ("chr7".to_string(), 159_345_973),
         ];
         let mut out = Vec::new();
-        lift(sam.as_bytes(), &mut out, &contigs, &map())?;
+        lift(sam.as_bytes(), &mut out, &contigs, &map(), &BTreeMap::new())?;
         Ok(String::from_utf8(out).unwrap())
     }
 
@@ -206,6 +217,26 @@ mod tests {
                 "r5\t65\tchr4\t3000005\t60\t5M\tchr7\t109\t0\tACGTA\tIIIII",
             ]
         );
+    }
+
+    #[test]
+    fn haplotags_go_on_mapped_records_only() {
+        let contigs = [("chr4".to_string(), 190_214_555)];
+        let hp = BTreeMap::from([("a".to_string(), 2), ("u".to_string(), 1)]);
+        let sam = "a\t0\ttll_region0\t5\t60\t1M\t*\t0\t0\tA\tI\tNM:i:0\n\
+                   a\t2048\ttll_region0\t9\t60\t1M\t*\t0\t0\tA\tI\n\
+                   b\t0\ttll_region0\t7\t60\t1M\t*\t0\t0\tA\tI\n\
+                   u\t4\t*\t0\t0\t*\t*\t0\t0\tA\tI\n";
+        let mut out = Vec::new();
+        lift(sam.as_bytes(), &mut out, &contigs, &map(), &hp).unwrap();
+        let out = String::from_utf8(out).unwrap();
+        let tags: Vec<_> = out
+            .lines()
+            .filter(|l| !l.starts_with('@'))
+            .map(|l| l.rsplit('\t').next().unwrap())
+            .collect();
+        // a: primary and supplementary tagged; b: not in the map; u: unmapped, never tagged
+        assert_eq!(tags, ["HP:i:2", "HP:i:2", "I", "I"], "{out}");
     }
 
     #[test]

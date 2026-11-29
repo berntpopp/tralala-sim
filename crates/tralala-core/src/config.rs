@@ -277,6 +277,9 @@ pub enum Library {
         /// adapter; library stutter never reaches those haplotypes). Empty: off.
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         background_slips: BTreeMap<String, String>,
+        /// `HP:i` tags on the aligned reads (`library::Haplotag`); needs `align`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        haplotag: Option<crate::library::Haplotag>,
     },
     Amplicon {
         assay: String,
@@ -535,6 +538,15 @@ impl Library {
         }
     }
 
+    /// The library's `haplotag` setting, when a WGS library sets it.
+    #[must_use]
+    pub const fn haplotag(&self) -> Option<crate::library::Haplotag> {
+        match self {
+            Self::Wgs { haplotag, .. } => *haplotag,
+            _ => None,
+        }
+    }
+
     /// The library's `background_snps` TSV, when a WGS library sets it.
     #[must_use]
     pub fn background_snps(&self) -> Option<&str> {
@@ -617,6 +629,10 @@ impl RunConfig {
         let each = |(i, l): (usize, &Library)| {
             let mut p = l.artefacts().map(|a| a.check()).unwrap_or_default();
             p.extend(l.adaptive().map(|a| a.check()).unwrap_or_default());
+            p.extend(l.haplotag().map(|h| h.check()).unwrap_or_default());
+            if l.haplotag().is_some() && l.adapters().1.is_empty() {
+                p.push("haplotag: tags go on aligned reads, so the library needs align".into());
+            }
             if let Library::Cas9 {
                 guides,
                 cuts,
