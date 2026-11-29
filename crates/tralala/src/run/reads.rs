@@ -1,5 +1,6 @@
 //! Running one adapter over a library's jobs: rename, annotate and write the reads.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write as _;
 use std::path::Path;
@@ -67,6 +68,7 @@ pub(super) fn simulate_adapter(
             }
         }
     }
+    let hp = haplotags(c, &rows);
     let base = format!("L{}.{}", c.lib, c.adapter);
     let fastq = write_lib_reads(dir, &base, [&r1, &r2], paired == Some(true), c.cfg.run.gzip)?;
     fs::write(
@@ -85,7 +87,26 @@ pub(super) fn simulate_adapter(
         conversions,
         fastq,
         alignment: None,
+        hp,
     })
+}
+
+/// Library `haplotag`: each read's `HP` (stream `haplotag/{lib}/{adapter}/{read}`, so any order gives the same tags).
+fn haplotags(c: &RunCtx<'_>, rows: &[ManifestRow]) -> BTreeMap<String, u8> {
+    let Some(t) = c.cfg.library[c.lib].haplotag() else {
+        return BTreeMap::new();
+    };
+    rows.iter()
+        .filter_map(|r| {
+            let path = format!("haplotag/{}/{}/{}", c.lib, c.adapter, r.read_id);
+            let hp = t.hp(
+                &r.hap,
+                r.molecule.as_deref(),
+                &mut Stream::new(c.cfg.run.seed, &path),
+            )?;
+            Some((r.read_id.clone(), hp))
+        })
+        .collect()
 }
 
 /// Native single-end reads (`read_len_sd`, no `fragment_mean`) on haplotype windows shorter than `read_len` are cut to

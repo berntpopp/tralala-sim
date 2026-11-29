@@ -66,6 +66,7 @@ pub(crate) struct Job<'a> {
     pub(crate) threads: u32,
     /// Reads (pairs) in the FASTQ input.
     pub(crate) reads: usize,
+    pub(crate) hp: &'a BTreeMap<String, u8>,
 }
 
 /// What ran, for provenance.
@@ -174,8 +175,15 @@ pub(crate) struct ReadSet<'a> {
 }
 
 impl Stage {
-    /// Align one read set with `aligner` into `reads/{base}.bam`; the job runs in `work/{base}`.
-    pub(crate) fn run(&self, aligner: &str, loci: Vec<Piece>, set: &ReadSet<'_>) -> Res<Info> {
+    /// Align one read set with `aligner` into `reads/{base}.bam`; the job runs in `work/{base}`. `hp`: read name ->
+    /// `HP:i` (library `haplotag`), added to mapped records.
+    pub(crate) fn run(
+        &self,
+        aligner: &str,
+        loci: Vec<Piece>,
+        set: &ReadSet<'_>,
+        hp: &BTreeMap<String, u8>,
+    ) -> Res<Info> {
         let def = &self.defs[aligner];
         let reads = fs::canonicalize(set.dir.join("reads"))
             .map_err(|e| format!("{}: {e}", set.dir.display()))?;
@@ -201,6 +209,7 @@ impl Stage {
             ),
             threads: self.threads,
             reads: set.reads,
+            hp,
         };
         let mut info = align(def, &self.adapters_dir, &target, &job)?;
         info.json["file"] = json!(format!("{}.bam", set.base));
@@ -309,7 +318,7 @@ pub(crate) fn align(def: &AlignerDef, dir: &Path, t: &Target<'_>, job: &Job<'_>)
         bwa_index_present(&reference, t.mode).map_err(e)?;
     }
     cmd.run(&plan.args, &job.work, "tralala.align").map_err(e)?;
-    let records = lift_in_place(&job.work, &contigs, &map).map_err(e)?;
+    let records = lift_in_place(&job.work, &contigs, &map, job.hp).map_err(e)?;
     records_present(records, job.reads, job.r1).map_err(e)?;
     for (i, a) in plan.post.iter().enumerate() {
         cmd.run(a, &job.work, &format!("tralala.post{i}"))
@@ -405,11 +414,16 @@ impl Plan {
 const SAM: &str = "aligned.sam";
 
 /// Lift `{sam}` to genome coordinates (`sam.rs`), replacing it; returns the record count.
-fn lift_in_place(work: &Path, contigs: &[(String, u64)], map: &sam::LiftMap) -> Res<u64> {
+fn lift_in_place(
+    work: &Path,
+    contigs: &[(String, u64)],
+    map: &sam::LiftMap,
+    hp: &BTreeMap<String, u8>,
+) -> Res<u64> {
     let (sam_path, lifted) = (work.join(SAM), work.join("aligned.lifted.sam"));
     let input = File::open(&sam_path).map_err(|err| io_err(&sam_path, &err))?;
     let out = File::create(&lifted).map_err(|err| io_err(&lifted, &err))?;
-    let n = sam::lift(BufReader::new(input), BufWriter::new(out), contigs, map)
+    let n = sam::lift(BufReader::new(input), BufWriter::new(out), contigs, map, hp)
         .map_err(|m| format!("{}: {m}", sam_path.display()))?;
     fs::rename(&lifted, &sam_path).map_err(|err| io_err(&sam_path, &err))?;
     Ok(n)

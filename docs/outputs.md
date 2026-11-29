@@ -380,6 +380,14 @@ gc       = "pcr"                       # optional
   earlier setting (0.008 / 0.014 / 0.034 per unit, 9 free units, multi 0.35) was fitted with the allele loci included and
   is about 7x too strong. ponytail: one sample; period 3 at 12-20 units is 0.013 vs real 0.007; upgrade: a bp-based free
   length and a second sample.
+- **Haplotags.** `haplotag = { untagged = 0.07, wrong = 0.015 }` (WGS libraries with `align`) puts `HP:i:1` / `HP:i:2`
+  on the aligned records, as whatshap haplotag does on a phased long-read sample, so a caller's phased path runs on sim
+  reads. A read gets the HP of its chromosome copy (`c1` = 1, `c2` = 2); an `untagged` share of reads gets no tag and a
+  `wrong` share gets the other copy's. Background reads (one haplotype, no copy) get a random HP at the same rates;
+  paralog and off-target reads get a random HP with half of them untagged. All records of a read (supplementary,
+  mates) share its tag; unmapped records are never tagged. Draws come from stream `haplotag/{lib}/{adapter}/{read}`.
+  Reads and FASTQs do not change. No `PS` tag: one phase block per contig. Unset: no tags. ponytail: per-read draws,
+  not the het SNVs a read covers; upgrade: tags from the simulated SNVs, with phase-block switches.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
   `background` intervals only, at most 100 Mb per library; each background interval is one job
