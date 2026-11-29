@@ -88,12 +88,12 @@ pub(super) fn load(
     })
 }
 
-/// ponytail: at most 10 Mb and 10,000 merged intervals of background per library (a real repeat
+/// ponytail: at most 100 Mb and 10,000 merged intervals of background per library (a real repeat
 /// catalogue plus a caller's reference sink tracts fit), held in memory;
 /// each interval is one simulator job whose fragments cannot extend past its ends, so very short
 /// islands lose edge coverage. Upgrade: stream large backgrounds in chunks, and pad each interval
 /// by the fragment length.
-const MAX_BACKGROUND_BP: u64 = 10_000_000;
+const MAX_BACKGROUND_BP: u64 = 100_000_000;
 const MAX_BACKGROUND_INTERVALS: usize = 10_000;
 
 /// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
