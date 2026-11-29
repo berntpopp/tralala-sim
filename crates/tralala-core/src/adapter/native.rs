@@ -25,7 +25,7 @@ pub use context::{Homopolymer, IndelLen, SlipModel, slip_read};
 pub use params::slip_model;
 
 use params::substitute;
-use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates};
+use params::{QualBins, Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at
 /// `error_rate`, insertions at `ins_rate` and deletions at `del_rate` per base, constant
@@ -115,10 +115,13 @@ pub struct NativeBasic {
     pub tags: String,
     /// `(motif, rate, qual)`: the base after `motif` in read orientation is substituted with that quality (`context_sub_*`).
     pub context_sub: Option<(Vec<u8>, f64, u8)>,
+    /// Binned qualities `(phred, share, error)` and their ramp along the read (`qual_bins`, `qual_ramp`).
+    pub qual_bins: Option<QualBins>,
 }
 
 impl NativeBasic {
     /// Build from a `kind = "native"` adapter's params (`read_len`, `fragment_mean`, ...).
+    #[expect(clippy::too_many_lines, reason = "one field per param")]
     pub fn from_def(def: &AdapterDef) -> crate::Result<Self> {
         let mut p = known(def);
         let read_len: u32 = param(def, "read_len", &mut p).unwrap_or(0);
@@ -179,6 +182,7 @@ impl NativeBasic {
             duplicate_clip_bp: shape.duplicate_clip_bp,
             tags: shape.tags,
             context_sub: shape.context_sub,
+            qual_bins: shape.qual_bins,
         })
     }
 
