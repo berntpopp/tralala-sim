@@ -1,4 +1,4 @@
-//! Native adapter unit tests: whole-unit repeat slips (loss and gain).
+//! Native adapter unit tests: whole-unit repeat slips (loss and gain) and strand-specific context substitutions.
 use super::*;
 
 #[test]
@@ -443,4 +443,121 @@ fn indel_len_rejects_invalid_lists() {
         assert!(indel_def(bad).is_err(), "{bad}");
     }
     assert!(indel_def(", del_rate = \"0.1\", del_len = \"0.9,0.0999999999\"").is_ok());
+}
+
+fn ctx_def(extra: &str) -> crate::Result<NativeBasic> {
+    NativeBasic::from_def(
+        &AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ read_len = \"60\", fragment_mean = \"150\", fragment_sd = \"20\"{extra} }}\n"
+        ))
+        .unwrap(),
+    )
+}
+
+/// Read positions `i` whose preceding bases are `motif`.
+fn after(seq: &[u8], motif: &[u8]) -> Vec<usize> {
+    (motif.len()..seq.len())
+        .filter(|&i| &seq[i - motif.len()..i] == motif)
+        .collect()
+}
+
+#[test]
+fn context_sub_unset_or_zero_draws_nothing() {
+    let seq = b"ACGGCTAGGCCATGGCAGCCTTAGGCGCCAT".repeat(40);
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Reads(200),
+        seed: 9,
+        threads: 1,
+    };
+    let unset = ctx_def(", error_rate = \"0.01\"").unwrap();
+    assert_eq!(unset.context_sub, None);
+    let zero =
+        ctx_def(", error_rate = \"0.01\", context_sub_motif = \"GGC\", context_sub_rate = \"0\"");
+    let (a, b) = (
+        unset.simulate(&job).unwrap(),
+        zero.unwrap().simulate(&job).unwrap(),
+    );
+    assert_eq!(a.r1, b.r1);
+    assert_eq!(a.r2, b.r2);
+    assert!(
+        a.r1.iter()
+            .chain(a.r2.iter().flatten())
+            .all(|r| r.qual.iter().all(|&q| q == 30 + 33))
+    );
+    let on =
+        ctx_def(", error_rate = \"0.01\", context_sub_motif = \"GGC\", context_sub_rate = \"1\"");
+    assert_ne!(on.unwrap().simulate(&job).unwrap().r1, a.r1);
+}
+
+#[test]
+fn context_sub_hits_every_base_after_the_motif() {
+    let nb = ctx_def(
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"1\", context_sub_qual = \"12\"",
+    )
+    .unwrap();
+    let seq = b"ACGGCTAGGCCATGGCAGCCTTAGGCGCCATGGC".to_vec();
+    let hits = after(&seq, b"GGC");
+    assert_eq!(
+        hits,
+        [5, 10, 16, 26],
+        "a motif at the read end has no next base"
+    );
+    let r = nb.record(0, &seq, true, &mut Stream::new(3, "ctx"));
+    assert_eq!((r.seq.len(), r.qual.len()), (seq.len(), seq.len()));
+    for (i, &b) in seq.iter().enumerate() {
+        if hits.contains(&i) {
+            assert_ne!(r.seq[i], b, "base {i} after GGC substituted");
+            assert_eq!(r.qual[i], 12 + 33);
+        } else {
+            assert_eq!((r.seq[i], r.qual[i]), (b, 30 + 33), "base {i} untouched");
+        }
+    }
+}
+
+#[test]
+fn context_sub_is_strand_specific() {
+    let nb = ctx_def(", context_sub_motif = \"GGC\", context_sub_rate = \"1\"").unwrap();
+    let fwd = b"ACGGCTAGGCCATGGCAAGCCTTAGGCTTGCCATTA".to_vec();
+    let rev = revcomp(&fwd);
+    let changed = |read: &[u8], seed: &str| -> Vec<usize> {
+        let out = nb.record(0, read, true, &mut Stream::new(1, seed)).seq;
+        (0..read.len()).filter(|&i| read[i] != out[i]).collect()
+    };
+    let f = changed(&fwd, "f");
+    // reverse-read position i is genomic position len - 1 - i
+    let r: Vec<usize> = changed(&rev, "r")
+        .iter()
+        .map(|i| fwd.len() - 1 - i)
+        .collect();
+    assert_eq!(f, after(&fwd, b"GGC"));
+    assert!(!f.is_empty() && !r.is_empty());
+    assert!(
+        f.iter().all(|i| !r.contains(i)),
+        "forward {f:?} vs reverse {r:?}"
+    );
+}
+
+#[test]
+fn context_sub_invalid_combinations_are_config_errors() {
+    for bad in [
+        ", context_sub_motif = \"GGC\"",
+        ", context_sub_rate = \"0.5\"",
+        ", context_sub_qual = \"11\"",
+        ", context_sub_motif = \"GGC\", context_sub_qual = \"11\"",
+        ", context_sub_motif = \"GGN\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"GGCGGCA\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"1.5\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\", context_sub_qual = \"1\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\", context_sub_qual = \"61\"",
+    ] {
+        assert!(
+            matches!(ctx_def(bad), Err(crate::Error::InvalidAdapter { .. })),
+            "{bad} must be rejected"
+        );
+    }
+    let ok = ctx_def(", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\"").unwrap();
+    assert_eq!(ok.context_sub, Some((b"GGC".to_vec(), 0.5, 11)));
 }
