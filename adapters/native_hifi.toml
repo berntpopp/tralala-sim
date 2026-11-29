@@ -39,6 +39,8 @@
 # 0.36 %, as real (was 0).
 # ponytail: one sample; p3 / p4 twins still give the caller no length errors (real 0.5-0.6 %); upgrade: context-aware
 # multi-base indels and a read_rate_from rq histogram.
+# read_rate_sd scales the base substitution, flank and in-repeat indel and homopolymer rates of a read, NOT the repeat
+# slip / gain rates (slip variance between reads is unchanged; per-locus slip spread is repeat_slip_locus_sd).
 id       = "native_hifi"
 platform = "pacbio"
 kind     = "native"

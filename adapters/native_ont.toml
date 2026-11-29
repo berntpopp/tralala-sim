@@ -66,6 +66,8 @@
 # ponytail: one sample; the extreme tail is short (var/mean 3.7 vs 5.8), and the caller still sees ~20x fewer one-unit
 # errors than on real ONT (3.5 % vs 0.15-0.22 % at p2, held-out loci): real slips are correlated within a locus / read;
 # upgrade: a correlated slip model (larger repeat_slip_locus_sd or a per-read slip bias).
+# read_rate_sd scales the base substitution, flank and in-repeat indel and homopolymer rates of a read, NOT the repeat
+# slip / gain rates (slip variance between reads is unchanged; per-locus slip spread is repeat_slip_locus_sd).
 id       = "native_ont"
 platform = "ont"
 kind     = "native"
