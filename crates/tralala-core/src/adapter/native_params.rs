@@ -3,6 +3,10 @@
 use super::Homopolymer;
 use super::{AdapterDef, AdapterKind};
 
+#[path = "native_qual.rs"]
+mod qualbins;
+pub(super) use qualbins::QualBins;
+
 pub(super) fn param<T: std::str::FromStr>(
     def: &AdapterDef,
     key: &str,
@@ -129,6 +133,9 @@ impl super::NativeBasic {
     /// Illumina strand-specific error after GGC. Motifs match the read before these edits; no draw when off.
     pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
+        if let Some(b) = &self.qual_bins {
+            qualbins::apply(b, seq, &mut qual, rng);
+        }
         if let Some((motif, rate, q)) = &self.context_sub {
             let read = seq.to_vec();
             for i in motif.len()..seq.len() {
@@ -198,6 +205,8 @@ const KNOWN: &[&str] = &[
     "context_sub_motif",
     "context_sub_rate",
     "context_sub_qual",
+    "qual_bins",
+    "qual_ramp",
 ];
 
 /// `gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk` and `foldback` (single-end reads with a length spread only).
@@ -277,6 +286,7 @@ pub(super) struct Shape {
     pub(super) indel_len: super::IndelLen,
     pub(super) tags: String,
     pub(super) context_sub: Option<(Vec<u8>, f64, u8)>,
+    pub(super) qual_bins: Option<QualBins>,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -296,6 +306,7 @@ const DUPLICATE_CLIP_BP: (u64, u64) = (5, 15);
 const MAX_PCT: u64 = 100;
 
 impl Shape {
+    #[expect(clippy::too_many_lines, reason = "one field per read-shape param")]
     pub(super) fn from_def(
         def: &AdapterDef,
         (stall, ins, junk, fold, clip): (f64, f64, f64, f64, f64),
@@ -351,6 +362,7 @@ impl Shape {
             },
             tags: tags(def, p),
             context_sub: context_sub(def, p),
+            qual_bins: qualbins::qual_bins(def, p),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
