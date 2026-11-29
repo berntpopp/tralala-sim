@@ -5,6 +5,7 @@ use std::path::Path;
 
 use tralala_core::adapter::{
     AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads, SimTemplates,
+    SlipModel, slip_model, slip_read,
 };
 use tralala_core::config::RunConfig;
 use tralala_core::rng::Stream;
@@ -102,8 +103,13 @@ type Sinks<'s> = (
 /// Thin one haplotype's templates (capture/GC/insert/probes, stream `thin/{lib}/{adapter}/{hap}`;
 /// mates share the decision), cut adaptive-sampling rejects (stream `adaptive/{lib}/{adapter}/{hap}`), then
 /// rename the kept reads `tll:{run8}:{hap}:{n}` (dense `n`) and annotate them.
+#[expect(
+    clippy::too_many_lines,
+    reason = "thinning, adaptive cut, background slips and naming are one pass over a job's reads"
+)]
 fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): Sinks<'_>) {
-    let mates = out.r2.unwrap_or_default();
+    let mut mates = out.r2.unwrap_or_default();
+    let mut slips = background_slips(c, job);
     let thin = c.cfg.library[c.lib].thinning();
     let path = format!("thin/{}/{}/{}", c.lib, c.adapter, job.asm.name);
     let mut rng = Stream::new(c.cfg.run.seed, &path);
@@ -145,6 +151,7 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
                 rec.qual.truncate(k);
             }
         }
+        slip_pair(&mut slips, &mut rec, mates.get_mut(i));
         let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
         let mut row = annotate(&job.asm, &name, &rec.name, span, pair(&rec, mates.get(i)));
         if rejected {
@@ -162,6 +169,32 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
             });
         }
         r1.push(FastqRecord { name, ..rec });
+    }
+}
+
+/// Background / paralog haplotypes (WGS jobs without a locus target or artefact) under library `background_slips`
+/// (validated with the config): the model and its stream `bgslip/{lib}/{adapter}/{hap}`.
+fn background_slips(c: &RunCtx<'_>, job: &Job<'_>) -> Option<(SlipModel, Stream)> {
+    let m = (job.target.is_none() && job.artefact.is_none())
+        .then(|| c.cfg.library[c.lib].background_slips())
+        .flatten()
+        .and_then(|b| slip_model(b).ok())?;
+    let path = format!("bgslip/{}/{}/{}", c.lib, c.adapter, job.asm.name);
+    Some((m, Stream::new(c.cfg.run.seed, &path)))
+}
+
+/// Whole-unit slips on a kept read and its mate (bases and qualities together); `None`: no slips, no draws.
+fn slip_pair(
+    slips: &mut Option<(SlipModel, Stream)>,
+    rec: &mut FastqRecord,
+    mate: Option<&mut FastqRecord>,
+) {
+    let Some((m, rng)) = slips.as_mut() else {
+        return;
+    };
+    (rec.seq, rec.qual) = slip_read(&rec.seq, &rec.qual, m, rng);
+    if let Some(mate) = mate {
+        (mate.seq, mate.qual) = slip_read(&mate.seq, &mate.qual, m, rng);
     }
 }
 
