@@ -330,6 +330,7 @@ fn slip_read_edits_bases_and_qualities_together() {
 }
 
 #[test]
+#[expect(clippy::cast_precision_loss, reason = "small counts")]
 fn read_rate_sd_overdisperses_per_read_errors() {
     let def = |extra: &str| {
         AdapterDef::from_toml(&format!(
