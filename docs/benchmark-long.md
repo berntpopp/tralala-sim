@@ -156,3 +156,33 @@ the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 b
 stalls (the panel adapter's current values and their fit are in its TOML comments; this paragraph used 0.002). With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
 a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` (now 0.015: 3' clips > 10 % on reads
 clear of the tract 7.5 %, real 6.8 %).
+
+## Repeat slips by length, three platforms (2026-11-29)
+
+These are the read-level whole-unit changes at GIAB HG002 TR v1.0.1 Tier1 hom-ref pure repeats. Loci come from the
+longest exact run in each Tier1 region with deltas 0/0. Every read spanning the interval ±20 bp contributes its net
+CIGAR length change inside the interval, in units, with ±3-unit outliers trimmed. The table gives the share of reads
+±1 unit off. The sim column is measured with the same loci and counting, on a sim over the same regions where every
+locus has its own slip multiplier.
+
+| period, units | loci | ONT R10 sup | sim native_ont | HiFi Revio | sim native_hifi | Illumina PCR-free |
+|---|---|---|---|---|---|---|
+| 2, 8–12 | 149 | 0.128 | | 0.021 | 0.012 | 0.002 |
+| 2, 12–20 | 150 | 0.225 | | 0.094 | 0.099 | 0.032 |
+| 2, 20–30 | 194–200 | 0.313 | 0.308 | 0.230 | 0.211 | 0.092 |
+| 2, 30–36 | 6–7 | 0.286 | 0.305 | 0.333 | 0.388 | |
+| 3, 8–12 / 12–20 | 149 / 145 | 0.040 / 0.092 | | 0.020 / 0.085 | 0.011 / 0.089 | 0.012 / 0.060 |
+| 4, 8–12 / 12–20 | 150 / 148 | 0.044 / 0.101 | | 0.039 / 0.095 | 0.030 / 0.097 | 0.030 / 0.089 |
+
+Real ONT at exact lengths is 0.198 / 0.264 / 0.316 / 0.306 / 0.310 at 12–13 / 16–17 / 20–21 / 22–23 / 24–26 units.
+- **ONT:** levels off near 20 units, hence `repeat_slip_units_max = 22` in `native_ont`.
+- **HiFi:** near zero up to about 8 units, then about linear in the units beyond, hence `repeat_slip_units_free = 8`
+  in `native_hifi`.
+- **Illumina:** bounds anything the sample itself contributes, such as cell-line mosaicism. Most of the HiFi and ONT
+  shares are therefore platform error.
+- **Library `stutter`:** acts on pack haplotypes only. Background regions get slips only from a native adapter's own
+  `repeat_slip_*`. The short-read adapters have none, so short-read background repeats read without slips: sim
+  0.000–0.004 against real 0.002–0.092 above.
+- **Non-unit changes:** reads off by a non-whole number of units come out about 2× real in `native_ont` at 20–30 units
+  (0.051 vs 0.027). A uniform rate change doesn't fit, because the real share is highest at short repeats, and HiFi at
+  the same loci shows as much, so part of it is sample or truth noise. Left as is.
