@@ -365,7 +365,17 @@ gc       = "pcr"                       # optional
   read after the adapter, on its bases and qualities together, from stream `bgslip/{lib}/{adapter}/{hap}`, so they work
   with external simulators too. Mates slip independently. Real HG002 Illumina PCR-free at GIAB Tier1 hom-ref repeats is
   ±1 unit in 0.002 / 0.032 / 0.092 of reads at period 2, 8-12 / 12-20 / 20-30 units (docs/benchmark-long.md). Unset:
-  runs are unchanged.
+  runs are unchanged. The setting fitted to that sample, on an ~1100-locus sim at the same loci and counting
+  (`native_illumina_pcrfree` + `bwa_mem`; locus-weighted rmse 4.4 -> 1.0 points, bias +0.6), is:
+
+  ```toml
+  background_slips = { repeat_slip_2 = "0.008", repeat_gain_2 = "0.008", repeat_slip_3 = "0.014", repeat_gain_3 = "0.014", repeat_slip_4plus = "0.034", repeat_gain_4plus = "0.034", repeat_slip_scale = "unit", repeat_slip_units_free = "9", repeat_slip_multi = "0.35", repeat_slip_locus_sd = "0.5" }
+  ```
+
+  It gives ±1 shares of 0.003 / 0.044 / 0.100 (period 2), 0.005 / 0.067 (period 3) and 0.027 / 0.111 (period 4, 8-12 /
+  12-20 units). ponytail: the free units are counted in units, but real short-read slips follow the run length in bp,
+  so period 3 at 8-12 units stays low (0.005 vs 0.012). ±2 at period 4 is 0.053 vs real 0.017. One sample. Upgrade: a
+  bp-based free length.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
   `background` intervals only, at most 10 Mb per library; each background interval is one job
