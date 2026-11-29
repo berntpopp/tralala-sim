@@ -190,3 +190,40 @@ fn repeat_slip_multi_and_locus_sd() {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn repeat_slip_units_max_caps_the_per_unit_length() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", repeat_slip_2 = \"0.03\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let run = |n: usize| [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(n), b"TGACGATTAG"].concat();
+    let changed = |a: &NativeBasic, n: usize| {
+        let seq = run(n);
+        (0..400)
+            .filter(|&s| a.with_errors(&seq, &mut Stream::new(s, "slip")).len() != seq.len())
+            .count()
+    };
+    let cap = NativeBasic::from_def(&def(
+        ", repeat_slip_scale = \"unit\", repeat_slip_units_max = \"8\"",
+    ))
+    .unwrap();
+    let free = NativeBasic::from_def(&def(", repeat_slip_scale = \"unit\"")).unwrap();
+    // (CA)40 under a cap of 8 changes like (CA)8 (1 - 0.97^8 = 0.22), not like the uncapped 0.70; below the cap equal
+    let (c8, c40, f40) = (changed(&cap, 8), changed(&cap, 40), changed(&free, 40));
+    assert!(c8.abs_diff(c40) < 40 && f40 > c40 + 100, "{c8} {c40} {f40}");
+    assert_eq!(
+        changed(&cap, 6),
+        changed(&free, 6),
+        "no effect below the cap"
+    );
+    for bad in [
+        ", repeat_slip_scale = \"unit\", repeat_slip_units_max = \"0\"",
+        ", repeat_slip_units_max = \"8\"",
+        ", repeat_slip_scale = \"unit\", repeat_slip_units_max = \"2.5\"",
+    ] {
+        assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
+    }
+}
