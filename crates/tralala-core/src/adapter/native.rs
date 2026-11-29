@@ -13,11 +13,14 @@ pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<(f64, usize)>,
-    Option<context::SlipModel>,
+    Option<SlipModel>,
 );
 #[path = "native_params.rs"]
 mod params;
+pub use context::{SlipModel, slip_read};
 use context::{homopolymer_runs, tandem_repeats};
+pub use params::slip_model;
+
 use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
 
 /// Native simulator: uniform fragments, paired or single-end reads, substitution errors at

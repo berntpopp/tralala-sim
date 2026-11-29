@@ -117,6 +117,26 @@ fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (
 /// `m.multi` > 0 and a slip happened; units are removed or repeated at the run's end. Runs are counted at their
 /// primitive period and do not overlap. ponytail: one or two units only; upgrade: a fitted slip size distribution.
 pub(super) fn slip_units(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> Vec<u8> {
+    let (drop, gain) = slip_ops(seq, m, rng);
+    splice(seq, &drop, gain)
+}
+
+/// The whole-unit slips of a native adapter (`repeat_slip_*`) on a read: the same edits on its bases and, position for
+/// position, on its qualities (an inserted unit repeats its source qualities). For reads an adapter did not slip
+/// (background, external simulators).
+pub fn slip_read(
+    seq: &[u8],
+    qual: &[u8],
+    m: &SlipModel,
+    rng: &mut crate::rng::Stream,
+) -> (Vec<u8>, Vec<u8>) {
+    let (drop, gain) = slip_ops(seq, m, rng);
+    (splice(seq, &drop, gain.clone()), splice(qual, &drop, gain))
+}
+
+/// The edits of [`slip_units`]: bases to drop and `(run end, bp)` copies to insert; draws as documented there.
+type SlipOps = (Vec<bool>, Vec<(usize, usize)>);
+fn slip_ops(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> SlipOps {
     let mut drop = vec![false; seq.len()];
     let mut taken = vec![false; seq.len()];
     let mut gain = Vec::new(); // (run end, bp): repeat seq[end - bp..end] before seq[end]
@@ -150,7 +170,7 @@ pub(super) fn slip_units(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream
             i = j + 1;
         }
     }
-    splice(seq, &drop, gain)
+    (drop, gain)
 }
 
 /// One run's slip: `Some((is_loss, bp))` or `None`. One draw when `lose + add` > 0, a second for the size when

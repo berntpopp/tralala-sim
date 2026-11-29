@@ -290,3 +290,41 @@ fn repeat_slip_units_free_skips_the_first_units() {
         assert!(NativeBasic::from_def(&def(bad)).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn slip_read_edits_bases_and_qualities_together() {
+    use std::collections::BTreeMap;
+    let params = |kv: &[(&str, &str)]| -> BTreeMap<String, String> {
+        kv.iter()
+            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+            .collect()
+    };
+    let seq = [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(10), b"TGACGATTAG"].concat();
+    let qual: Vec<u8> = (0..seq.len())
+        .map(|i| b'!' + u8::try_from(i).unwrap())
+        .collect();
+    let loss = slip_model(&params(&[("repeat_slip_2", "1")])).unwrap();
+    let (s, q) = slip_read(&seq, &qual, &loss, &mut Stream::new(1, "s"));
+    // the run's last unit goes from both: bases and their own qualities
+    assert_eq!(
+        s,
+        [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(9), b"TGACGATTAG"].concat()
+    );
+    assert_eq!(q, [&qual[..29], &qual[31..]].concat());
+    let gain = slip_model(&params(&[("repeat_gain_2", "1")])).unwrap();
+    let (s, q) = slip_read(&seq, &qual, &gain, &mut Stream::new(1, "s"));
+    assert_eq!(s.len(), seq.len() + 2);
+    assert_eq!(
+        q,
+        [&qual[..31], &qual[29..31], &qual[31..]].concat(),
+        "an added unit repeats its qualities"
+    );
+    for bad in [
+        params(&[("foo", "1")]),
+        params(&[("repeat_slip_2", "2")]),
+        params(&[("repeat_slip_scale", "unit")]),
+        params(&[]),
+    ] {
+        assert!(slip_model(&bad).is_err(), "{bad:?}");
+    }
+}

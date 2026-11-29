@@ -353,7 +353,10 @@ fn unit_count(def: &AdapterDef, key: &str, per_unit: bool, p: &mut Vec<String>) 
 /// the rates are per run) or `unit` (per unit: a run of n units changes with 1 - (1 - r)^n); `repeat_slip_multi` in
 /// [0, 1], `repeat_slip_locus_sd` >= 0 (default 0) and `repeat_slip_units_max` >= 1 (per-unit only: units counted
 /// at most; default no cap) and `repeat_slip_units_free` >= 1 (per-unit only: a run's first units never slip).
-fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::SlipModel> {
+pub(super) fn unit_slip(
+    def: &AdapterDef,
+    p: &mut Vec<String>,
+) -> Option<super::context::SlipModel> {
     let mut any = false;
     let mut get = |key: &str, p: &mut Vec<String>| {
         let v: Option<f64> = param(def, key, p);
@@ -413,4 +416,38 @@ fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::Sl
         units_max: unit_count(def, "repeat_slip_units_max", per_unit, p),
         units_free: unit_count(def, "repeat_slip_units_free", per_unit, p),
     })
+}
+
+/// A whole-unit slip model from adapter-style `repeat_slip_*` / `repeat_gain_*` params (string values, as in an adapter's
+/// `params`), validated like a native adapter's; for slips outside an adapter (library `background_slips`).
+///
+/// # Errors
+/// An unknown key, an invalid value, or no slip / gain rate.
+pub fn slip_model(
+    params: &std::collections::BTreeMap<String, String>,
+) -> Result<super::context::SlipModel, String> {
+    if let Some(k) = params
+        .keys()
+        .find(|k| !k.starts_with("repeat_slip_") && !k.starts_with("repeat_gain_"))
+    {
+        return Err(format!(
+            "{k:?} is not a repeat_slip_* / repeat_gain_* param"
+        ));
+    }
+    let mut t = toml::Table::new();
+    t.insert("id".into(), "slips".into());
+    t.insert("platform".into(), "any".into());
+    t.insert("kind".into(), "native".into());
+    t.insert(
+        "params".into(),
+        toml::Value::try_from(params).map_err(|e| e.to_string())?,
+    );
+    let def: AdapterDef = t.try_into().map_err(|e: toml::de::Error| e.to_string())?;
+    let mut p = Vec::new();
+    let m = unit_slip(&def, &mut p);
+    match (p.is_empty(), m) {
+        (true, Some(m)) => Ok(m),
+        (true, None) => Err("needs a repeat_slip_* or repeat_gain_* rate".into()),
+        (false, _) => Err(p.join("; ")),
+    }
 }
