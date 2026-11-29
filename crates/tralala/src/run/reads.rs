@@ -1,6 +1,7 @@
 //! Running one adapter over a library's jobs: rename, annotate and write the reads.
 
 use std::fs;
+use std::io::Write as _;
 use std::path::Path;
 
 use tralala_core::adapter::{
@@ -34,6 +35,9 @@ pub(super) fn simulate_adapter(
     let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
     let mut post_argv = Vec::new();
     let mut conversions = Vec::new();
+    if let Some(note) = short_windows(def, jobs) {
+        let _ = writeln!(std::io::stderr(), "tralala: note: {}: {note}", c.adapter);
+    }
     let outs = simulate_jobs(c, def, sim, jobs);
     for (job, out) in jobs.iter().zip(outs) {
         conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
@@ -82,6 +86,32 @@ pub(super) fn simulate_adapter(
         fastq,
         alignment: None,
     })
+}
+
+/// Native single-end reads (`read_len_sd`, no `fragment_mean`) on haplotype windows shorter than `read_len` are cut to
+/// the window, every read starting and ending at its edges: the windows, the shortest and the fix, else `None`.
+fn short_windows(def: &AdapterDef, jobs: &[Job<'_>]) -> Option<String> {
+    let p = |k: &str| def.params.get(k).and_then(|v| v.parse::<u64>().ok());
+    if def.kind != AdapterKind::Native
+        || p("read_len_sd").unwrap_or(0) == 0
+        || def.params.contains_key("fragment_mean")
+    {
+        return None;
+    }
+    let rl = p("read_len")?;
+    let short: Vec<_> = jobs
+        .iter()
+        .filter(|j| j.templates.is_empty() && (j.len as u64) < rl)
+        .collect();
+    let min = short.iter().min_by_key(|j| j.len)?;
+    Some(format!(
+        "{} of {} haplotype windows are shorter than read_len {rl} (shortest {} at {} bp): reads there are cut to the \
+         window and all start and end at its edges; set flank_bp (or pad background intervals) past the read length",
+        short.len(),
+        jobs.len(),
+        min.asm.name,
+        min.len
+    ))
 }
 
 fn adapter_determinism(def: &AdapterDef) -> Determinism {
