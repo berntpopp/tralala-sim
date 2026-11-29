@@ -328,3 +328,47 @@ fn slip_read_edits_bases_and_qualities_together() {
         assert!(slip_model(&bad).is_err(), "{bad:?}");
     }
 }
+
+#[test]
+fn read_rate_sd_overdisperses_per_read_errors() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", error_rate = \"0.002\", ins_rate = \"0.002\", del_rate = \"0.002\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    // per read: number of changed positions (length change + substitutions at aligned positions, a cheap proxy)
+    let errs = |m: &NativeBasic, s: u64| {
+        let r = m.record(1, &seq, true, &mut Stream::new(s, "r"));
+        r.seq.len().abs_diff(seq.len())
+            + r.seq
+                .iter()
+                .zip(&seq)
+                .filter(|(a, b)| a != b)
+                .count()
+                .min(1)
+    };
+    let (plain, wide) = (
+        NativeBasic::from_def(&def("")).unwrap(),
+        NativeBasic::from_def(&def(", read_rate_sd = \"1.2\"")).unwrap(),
+    );
+    let stats = |m: &NativeBasic| {
+        let v: Vec<f64> = (0..3000).map(|s| errs(m, s) as f64).collect();
+        let mean = v.iter().sum::<f64>() / v.len() as f64;
+        (
+            mean,
+            v.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / v.len() as f64 / mean,
+        )
+    };
+    let ((m0, d0), (m1, d1)) = (stats(&plain), stats(&wide));
+    assert!(d1 > 1.5 * d0, "dispersion {d0:.2} -> {d1:.2}");
+    assert!((m1 / m0 - 1.0).abs() < 0.25, "mean kept {m0:.3} -> {m1:.3}");
+    // unset or 0: no draw, identical output
+    let zero = NativeBasic::from_def(&def(", read_rate_sd = \"0\"")).unwrap();
+    assert_eq!(
+        plain.record(1, &seq, true, &mut Stream::new(9, "r")),
+        zero.record(1, &seq, true, &mut Stream::new(9, "r"))
+    );
+    assert!(NativeBasic::from_def(&def(", read_rate_sd = \"4\"")).is_err());
+}

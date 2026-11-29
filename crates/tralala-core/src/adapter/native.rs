@@ -8,13 +8,14 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
-/// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run) and the whole-unit
-/// slip model.
+/// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run), the whole-unit
+/// slip model and the per-read rate multiplier sd (`read_rate_sd`).
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<Homopolymer>,
     Option<SlipModel>,
+    f64,
 );
 #[path = "native_params.rs"]
 mod params;
@@ -249,7 +250,7 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins, hp_del, _) = &self.repeat_rates;
+        let (rep_del, rep_ins, hp_del, _, _) = &self.repeat_rates;
         let (rep_del, rep_ins) = (*rep_del, *rep_ins);
         let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
         let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i]));
@@ -315,7 +316,8 @@ impl NativeBasic {
         } else {
             bases
         };
-        let mut seq = self.with_errors(bases, rng);
+        let one = self.per_read(rng); // repeat_rates.4: per-read rate multiplier (None: off, no draw)
+        let mut seq = one.as_ref().unwrap_or(self).with_errors(bases, rng);
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
