@@ -120,6 +120,7 @@ const KNOWN: &[&str] = &[
     "homopolymer_del_rate",
     "homopolymer_min",
     "homopolymer_ins_rate",
+    "read_rate_sd",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -271,7 +272,13 @@ impl Shape {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             gc_run_read_frac: read_frac(def, p),
-            repeat_rates: (rdel, rins, homopolymer(def, p), unit_slip(def, p)),
+            repeat_rates: (
+                rdel,
+                rins,
+                homopolymer(def, p),
+                unit_slip(def, p),
+                read_rate_sd(def, p),
+            ),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -317,6 +324,39 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
         p.push("param gc_run_read_frac must be in (0, 1]".into());
     }
     v
+}
+
+/// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off).
+fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
+    let v: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
+    if !(0.0..=3.0).contains(&v) {
+        p.push("param read_rate_sd must be in [0, 3]".into());
+    }
+    v
+}
+
+impl super::NativeBasic {
+    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw):
+    /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
+    /// `None` (no draw) when off.
+    pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
+        let s = self.repeat_rates.4;
+        if s <= 0.0 {
+            return None;
+        }
+        let m = rng.normal(-s * s / 2.0, s).exp();
+        let f = |r: f64| (r * m).min(1.0);
+        let mut c = self.clone();
+        (c.error_rate, c.ins_rate, c.del_rate) =
+            (f(self.error_rate), f(self.ins_rate), f(self.del_rate));
+        c.repeat_rates.0 = self.repeat_rates.0.map(f);
+        c.repeat_rates.1 = self.repeat_rates.1.map(f);
+        if let Some(h) = c.repeat_rates.2.as_mut() {
+            h.del.iter_mut().for_each(|r| *r = f(*r));
+            h.ins.iter_mut().for_each(|r| *r = f(*r));
+        }
+        Some(c)
+    }
 }
 
 /// Comma-separated rates in [0, 1] (`None`: unset; empty: invalid).
