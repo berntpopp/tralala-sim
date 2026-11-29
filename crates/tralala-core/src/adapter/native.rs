@@ -13,13 +13,14 @@ mod context;
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
-    Option<(Vec<f64>, usize)>,
+    Option<Homopolymer>,
     Option<SlipModel>,
 );
 #[path = "native_params.rs"]
 mod params;
-pub use context::{SlipModel, slip_read};
-use context::{homopolymer_runs, tandem_repeats};
+use context::tandem_repeats;
+
+pub use context::{Homopolymer, SlipModel, slip_read};
 pub use params::slip_model;
 
 use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
@@ -250,14 +251,9 @@ impl NativeBasic {
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
         let (rep_del, rep_ins, hp_del, _) = &self.repeat_rates;
         let (rep_del, rep_ins) = (*rep_del, *rep_ins);
-        let hps = hp_del
-            .as_ref()
-            .map(|(_, min)| homopolymer_runs(bases, *min));
-        let hp_rate = |i: usize| {
-            let (rates, min) = hp_del.as_ref()?;
-            let n = hps.as_ref()?[i];
-            (n >= *min).then(|| rates[(n - min).min(rates.len() - 1)])
-        };
+        let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
+        let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i]));
+        let hp_ins = |i: usize| hps.as_ref().and_then(|(h, r)| h.ins_at(r[i]));
         let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
         let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
@@ -278,6 +274,12 @@ impl NativeBasic {
             if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
                 out.push(substitute(b, rng));
             } else {
+                out.push(b);
+            }
+            // a copy of the base extends its run (outside tandem repeats with their own rates); a draw only when set
+            if let Some(r) = hp_ins(i).filter(|_| !in_rep(i))
+                && rng.unit_f64() < r
+            {
                 out.push(b);
             }
             if self.ins_rate > 0.0

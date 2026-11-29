@@ -14,6 +14,32 @@ pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<usize> {
     hp
 }
 
+/// Homopolymer error rates by run length: deletion per base inside runs of at least `min` (one rate per length from
+/// `min`, the last for all longer runs), and insertion of a copy of the base, per base, by run length from 1 (`ins`,
+/// empty: off; the last for all longer runs).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Homopolymer {
+    pub del: Vec<f64>,
+    pub min: usize,
+    pub ins: Vec<f64>,
+}
+
+impl Homopolymer {
+    /// Run length of every base (0 for none: only when nothing below `min` and no insertions are needed).
+    pub(super) fn runs(&self, seq: &[u8]) -> Vec<usize> {
+        homopolymer_runs(seq, if self.ins.is_empty() { self.min } else { 1 })
+    }
+
+    pub(super) fn del_at(&self, n: usize) -> Option<f64> {
+        (!self.del.is_empty() && n >= self.min)
+            .then(|| self.del[(n - self.min).min(self.del.len() - 1)])
+    }
+
+    pub(super) fn ins_at(&self, n: usize) -> Option<f64> {
+        (!self.ins.is_empty() && n >= 1).then(|| self.ins[(n - 1).min(self.ins.len() - 1)])
+    }
+}
+
 /// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
 const REPEAT_MIN_BP: usize = 12;
 

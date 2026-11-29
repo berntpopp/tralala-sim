@@ -634,3 +634,28 @@ fn homopolymer_del_rate_by_run_length() {
         );
     }
 }
+
+#[test]
+fn homopolymer_ins_rate_extends_runs() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    // rate 0 for runs of 1-3, 1 for 4+: every base of the 4-run is copied once, nothing else changes
+    let seq = [b"CTGACT".as_slice(), b"AAAA", b"CTGACT"].concat();
+    let m = NativeBasic::from_def(&def(", homopolymer_ins_rate = \"0,0,0,1\"")).unwrap();
+    assert_eq!(
+        m.with_errors(&seq, &mut Stream::new(1, "t")),
+        [b"CTGACT".as_slice(), b"AAAAAAAA", b"CTGACT"].concat()
+    );
+    // unset: no draws, the old output
+    let plain = NativeBasic::from_def(&def(", error_rate = \"0.01\"")).unwrap();
+    let zero = NativeBasic::from_def(&def(
+        ", error_rate = \"0.01\", homopolymer_ins_rate = \"0\"",
+    ))
+    .unwrap();
+    assert_ne!(plain.repeat_rates.2, zero.repeat_rates.2);
+    assert!(NativeBasic::from_def(&def(", homopolymer_ins_rate = \"2\"")).is_err());
+}
