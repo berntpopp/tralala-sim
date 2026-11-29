@@ -9,13 +9,13 @@ use crate::rng::Stream;
 #[path = "native_context.rs"]
 mod context;
 /// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run), the whole-unit
-/// slip model and the per-read rate multiplier sd (`read_rate_sd`).
+/// slip model and the per-read rate multiplier (`read_rate_sd`, `read_rate_mix`, `read_rate_weights`).
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<Homopolymer>,
     Option<SlipModel>,
-    (f64, Option<(f64, f64)>),
+    (f64, Option<(f64, f64)>, [f64; 3]),
 );
 #[path = "native_params.rs"]
 mod params;

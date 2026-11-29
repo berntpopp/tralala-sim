@@ -186,6 +186,7 @@ const KNOWN: &[&str] = &[
     "homopolymer_ins_rate",
     "read_rate_sd",
     "read_rate_mix",
+    "read_rate_weights",
     "del_len",
     "ins_len",
     "repeat_slip_2",
@@ -414,7 +415,10 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
 /// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
 /// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
 /// low-accuracy read fraction; real ONT's worst-quality fifth of reads has indel var/mean 5.9, the rest 1.4-1.9).
-fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64)>) {
+/// `read_rate_weights` `sub,indel,hp` (each in [0, 3], default 1,1,1): substitutions, flank / in-repeat indels and
+/// homopolymer indels follow the multiplier m as m^w / E[m^w] (mean rates unchanged): real ONT clean reads err mostly in
+/// homopolymers, noisy reads mostly by substitution.
+fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64)>, [f64; 3]) {
     let sd: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
     if !(0.0..=3.0).contains(&sd) {
         p.push("param read_rate_sd must be in [0, 3]".into());
@@ -436,15 +440,29 @@ fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64
             }
         }
     });
-    (sd, mix)
+    let mut w = [1.0; 3];
+    if let Some(spec) = def.params.get("read_rate_weights") {
+        let v: Vec<f64> = spec
+            .split(',')
+            .filter_map(|x| x.trim().parse().ok())
+            .collect();
+        if v.len() == 3 && v.iter().all(|x| (0.0..=3.0).contains(x)) && (sd > 0.0 || mix.is_some())
+        {
+            w.copy_from_slice(&v);
+        } else {
+            p.push("param read_rate_weights must be sub,indel,hp in [0, 3], with read_rate_sd or read_rate_mix".into());
+        }
+    }
+    (sd, mix, w)
 }
 
 impl super::NativeBasic {
-    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw):
+    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw; with
+    /// `read_rate_weights` each error type its power of it):
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
     pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix) = self.repeat_rates.4;
+        let (s, mix, wt) = self.repeat_rates.4;
         if s <= 0.0 && mix.is_none() {
             return None;
         }
@@ -458,15 +476,31 @@ impl super::NativeBasic {
         {
             m *= k;
         }
-        let f = |r: f64| (r * m).min(1.0);
+        // m^w E[m] / E[m^w], so every weight keeps the w = 1 mean (lognormal E[m^w] = exp(w (w - 1) s^2 / 2), the mix
+        // (1 - frac) + frac k^w); w = 1 is m itself (byte-identical to no weights)
+        let mom = |w: f64| {
+            (w * (w - 1.0) * s * s / 2.0).exp() * mix.map_or(1.0, |(f, k)| 1.0 - f + f * k.powf(w))
+        };
+        #[expect(clippy::float_cmp, reason = "exactly 1 means the plain multiplier")]
+        let pow = |w: f64| {
+            if w == 1.0 {
+                m
+            } else {
+                m.powf(w) * mom(1.0) / mom(w)
+            }
+        };
+        let (gs, gi, gh) = (pow(wt[0]), pow(wt[1]), pow(wt[2]));
         let mut c = self.clone();
-        (c.error_rate, c.ins_rate, c.del_rate) =
-            (f(self.error_rate), f(self.ins_rate), f(self.del_rate));
-        c.repeat_rates.0 = self.repeat_rates.0.map(f);
-        c.repeat_rates.1 = self.repeat_rates.1.map(f);
+        (c.error_rate, c.ins_rate, c.del_rate) = (
+            (self.error_rate * gs).min(1.0),
+            (self.ins_rate * gi).min(1.0),
+            (self.del_rate * gi).min(1.0),
+        );
+        c.repeat_rates.0 = self.repeat_rates.0.map(|r| (r * gi).min(1.0));
+        c.repeat_rates.1 = self.repeat_rates.1.map(|r| (r * gi).min(1.0));
         if let Some(h) = c.repeat_rates.2.as_mut() {
-            h.del.iter_mut().for_each(|r| *r = f(*r));
-            h.ins.iter_mut().for_each(|r| *r = f(*r));
+            h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
+            h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
         }
         Some(c)
     }
