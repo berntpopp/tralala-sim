@@ -358,6 +358,14 @@ gc       = "pcr"                       # optional
   is homozygous, e.g. a flank base that extends a tract by half a unit at a reference-length
   locus. A wrong `ref`, a position in no interval or two SNVs on one base are errors; the file's
   hash is in the inputs. Background is not in `truth.json`.
+- **Background slips.** `background_slips = { repeat_slip_2 = "...", ... }` (WGS libraries) gives the reads of
+  background and paralog haplotypes whole-unit repeat slips. Library `stutter` only splits locus haplotypes, so these
+  reads otherwise slip only if the adapter does, and the short-read adapters never do. The keys and values are the native
+  adapters' `repeat_slip_*` / `repeat_gain_*` params (docs/adapters.md), validated the same way. They act on each kept
+  read after the adapter, on its bases and qualities together, from stream `bgslip/{lib}/{adapter}/{hap}`, so they work
+  with external simulators too. Mates slip independently. Real HG002 Illumina PCR-free at GIAB Tier1 hom-ref repeats is
+  ±1 unit in 0.002 / 0.032 / 0.092 of reads at period 2, 8-12 / 12-20 / 20-30 units (docs/benchmark-long.md). Unset:
+  runs are unchanged.
 - ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
   probe density); off-target reads come from the simulated windows, paralogs and the
   `background` intervals only, at most 10 Mb per library; each background interval is one job

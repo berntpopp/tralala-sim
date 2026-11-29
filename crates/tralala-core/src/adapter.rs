@@ -624,7 +624,7 @@ pub fn nanosim_origin(name: &str, hap_len: u64) -> Result<Option<(u64, u64, char
 }
 
 mod native;
-pub use native::NativeBasic;
+pub use native::{NativeBasic, SlipModel, slip_model, slip_read};
 
 #[cfg(test)]
 mod tests;
