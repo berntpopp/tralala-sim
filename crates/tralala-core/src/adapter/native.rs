@@ -8,17 +8,19 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
-/// In-repeat deletion / insertion rates, homopolymer (rate, min run) and the whole-unit slip model.
+/// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run) and the whole-unit
+/// slip model.
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
-    Option<(f64, usize)>,
+    Option<Homopolymer>,
     Option<SlipModel>,
 );
 #[path = "native_params.rs"]
 mod params;
-pub use context::{SlipModel, slip_read};
-use context::{homopolymer_runs, tandem_repeats};
+use context::tandem_repeats;
+
+pub use context::{Homopolymer, SlipModel, slip_read};
 pub use params::slip_model;
 
 use params::{Shape, degraded, dup_rate, known, lognormal, param, probs, qual, rates, tags};
@@ -49,8 +51,9 @@ pub struct NativeBasic {
     /// `repeat_ins_rate`; `None`: the flank rate). Real ONT reads are deletion-prone in flanks and homopolymers but read
     /// such repeats at their true length, with few scattered indels (#162, #257).
     /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
-    /// `homopolymer_del_rate`, `homopolymer_min`, default 5), taking precedence over the other rates there: real ONT
-    /// drops a base of a (C)8 run in about a fifth of reads (#261).
+    /// `homopolymer_del_rate`, `homopolymer_min`, default 5), one rate per run length from the min, the last for all
+    /// longer runs, taking precedence over the other rates there: real ONT drops a base of a (C)8 run in about a fifth
+    /// of reads (#261); real `HiFi` deletions grow with the run length.
     /// Fourth entry: per-read probability that a tandem repeat run of period 2 / 3 / 4-6 (>= 12 bp) loses one whole
     /// unit (params `repeat_slip_2`, `repeat_slip_3`, `repeat_slip_4plus`): real ONT reads at reference-length STRs are
     /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258). The matching
@@ -246,9 +249,11 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins, hp_del, _) = self.repeat_rates;
-        let hps = hp_del.map(|(_, min)| homopolymer_runs(bases, min));
-        let in_hp = |i: usize| hps.as_ref().is_some_and(|r| r[i]);
+        let (rep_del, rep_ins, hp_del, _) = &self.repeat_rates;
+        let (rep_del, rep_ins) = (*rep_del, *rep_ins);
+        let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
+        let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i]));
+        let hp_ins = |i: usize| hps.as_ref().and_then(|(h, r)| h.ins_at(r[i]));
         let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
         let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
@@ -261,16 +266,20 @@ impl NativeBasic {
                 break;
             }
             // one draw either way: a repeat rate changes the threshold, not the stream
-            let del = match hp_del {
-                Some((d, _)) if in_hp(i) => d,
-                _ => rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate),
-            };
+            let del = hp_rate(i)
+                .unwrap_or_else(|| rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate));
             if self.del_rate > 0.0 && rng.unit_f64() < del {
                 continue;
             }
             if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
                 out.push(substitute(b, rng));
             } else {
+                out.push(b);
+            }
+            // a copy of the base extends its run (outside tandem repeats with their own rates); a draw only when set
+            if let Some(r) = hp_ins(i).filter(|_| !in_rep(i))
+                && rng.unit_f64() < r
+            {
                 out.push(b);
             }
             if self.ins_rate > 0.0

@@ -159,7 +159,8 @@ clear of the tract 7.5 %, real 6.8 %).
 
 ## Repeat slips by length, three platforms (2026-11-29)
 
-These are the read-level whole-unit changes at GIAB HG002 TR v1.0.1 Tier1 hom-ref pure repeats. Loci come from the
+Superseded by the clean-locus table below: about 7 % of these loci carry real HG002 alleles, which inflated every
+column. These are the read-level whole-unit changes at GIAB HG002 TR v1.0.1 Tier1 hom-ref pure repeats. Loci come from the
 longest exact run in each Tier1 region with deltas 0/0. Every read spanning the interval ±20 bp contributes its net
 CIGAR length change inside the interval, in units, with ±3-unit outliers trimmed. The table gives the share of reads
 ±1 unit off. The sim column is measured with the same loci and counting, on a sim over the same regions where every
@@ -176,7 +177,7 @@ locus has its own slip multiplier.
 
 Real ONT at exact lengths is 0.198 / 0.264 / 0.316 / 0.306 / 0.310 at 12–13 / 16–17 / 20–21 / 22–23 / 24–26 units.
 - **ONT:** levels off near 20 units, hence `repeat_slip_units_max = 22` in `native_ont`.
-- **HiFi:** near zero up to about 8 units, then about linear in the units beyond, hence `repeat_slip_units_free = 8`
+- **HiFi:** near zero up to about 8 units, then about linear in the units beyond, hence `repeat_slip_units_free` (8 here, 7 after the clean refit)
   in `native_hifi`.
 - **Illumina:** bounds anything the sample itself contributes, such as cell-line mosaicism. Most of the HiFi and ONT
   shares are therefore platform error.
@@ -186,3 +187,24 @@ Real ONT at exact lengths is 0.198 / 0.264 / 0.316 / 0.306 / 0.310 at 12–13 / 
 - **Non-unit changes:** reads off by a non-whole number of units come out about 2× real in `native_ont` at 20–30 units
   (0.051 vs 0.027). A uniform rate change doesn't fit, because the real share is highest at short repeats, and HiFi at
   the same loci shows as much, so part of it is sample or truth noise. Left as is.
+
+### Clean loci (2026-11-29 refit)
+
+Deltas 0/0 do not make a locus hom-ref: at 77 of 1107 loci the reads of one or both phased haplotypes (HP tags) sit at
+one nonzero offset on both HiFi and ONT, and 33 of them have a length record in the GIAB TR VCF itself. The correct
+selection also needs every caller TN (Tier1 BED column 5 `TN_TN_TN`). Below, only the 874 loci whose HiFi and ONT
+haplotypes both read the reference (same counting, minimap2 for real and sim). The sim columns are the refit params.
+
+| period, units | loci | ONT | sim native_ont | HiFi | sim native_hifi | Illumina | sim background_slips |
+|---|---|---|---|---|---|---|---|
+| 2, 8–12 | 139 | 0.128 | 0.131 | 0.021 | 0.021 | 0.003 | 0.004 |
+| 2, 12–20 | 121 | 0.217 | 0.198 | 0.075 | 0.090 | 0.013 | 0.012 |
+| 2, 20–30 | 132 | 0.289 | 0.304 | 0.174 | 0.165 | 0.014 | 0.014 |
+| 3, 8–12 / 12–20 | 132 / 111 | 0.031 / 0.045 | 0.030 / 0.053 | 0.014 / 0.044 | 0.012 / 0.046 | 0.003 / 0.007 | 0.003 / 0.013 |
+| 4, 8–12 / 12–20 | 129 / 108 | 0.012 / 0.031 | 0.019 / 0.023 | 0.009 / 0.027 | 0.011 / 0.029 | 0.002 / 0.003 | 0.002 / 0.004 |
+
+±2 units: ONT 0.022 / 0.031 / 0.052 (period 2; sim 0.019 / 0.037 / 0.053), HiFi <= 0.008 (sim <= 0.005), Illumina
+<= 0.007. Illumina is now near zero, so the HiFi and ONT slips are platform error. The earlier fits ran 2-4x high at
+periods 3-4 and about 10x high in the HiFi ±2 tail; the old `background_slips` setting was about 7x too strong.
+A read-level critic separates real from sim HiFi at the clean loci with locus-bag AUC 0.854 before and 0.753 after
+(bin2 e1bag.py).
