@@ -6,7 +6,7 @@
 # the mode JSD 0.0004, flank indel rate median 0.00113 vs real 0.00119, read length median 18.4 vs 17.2 kb.
 # ponytail: one sample; per-read flank indel rate is less dispersed than real (KS 0.35) and indels are uniform (no
 # homopolymer context); upgrade: a per-read rate distribution and context-dependent indels if a caller is sensitive.
-# Whole-unit slips (2026-11-29): real HG002 Revio HiFi reads change GIAB Tier1 hom-ref pure repeats by +-1 unit in
+# Superseded below (clean-locus refit). Whole-unit slips (2026-11-29, first fit): real HG002 Revio HiFi reads change GIAB Tier1 hom-ref pure repeats by +-1 unit in
 # 0.021 / 0.094 / 0.230 / 0.333 of reads at period 2, 8-12 / 12-20 / 20-30 / 30-36 units (149 / 150 / 200 / 7 loci), period
 # 3 0.020 / 0.085 and period 4 0.039 / 0.095 at 8-12 / 12-20 (bin2 sdrobust.py). Illumina PCR-free at the same loci is
 # 0.002 / 0.032 / 0.092 (period 2), so at least ~0.14 at 20-30 units is the platform, not the sample. The library stutter
@@ -16,7 +16,21 @@
 # rmse 11.6 -> 1.0 points). A wgs library over this adapter should now set no `stutter` (it would double the slips).
 # ponytail: one sample; 7 loci above 30 units; up to 8 units real is 0.02-0.04 and the sim ~0.01; upgrade: a second
 # sample, and a small rate below the free units if a caller needs short-repeat slips.
+# Clean-locus refit (2026-11-29, supersedes the slip numbers above): about 7 % of those 'hom-ref' loci carry real
+# HG002 alleles (phased on both HiFi and ONT haplotypes, bin2 truthaudit.py; 33 of 77 are in the GIAB TR VCF), which
+# inflated the targets. At the 874 loci clean on both platforms, real Revio (minimap2 map-hifi, as the sim) is +-1 unit in
+# 0.021 / 0.075 / 0.174 (period 2, 8-12 / 12-20 / 20-30 units), 0.014 / 0.044 (period 3) and 0.009 / 0.027 (period 4,
+# 8-12 / 12-20), and +-2 in <= 0.008; these params give 0.021 / 0.090 / 0.165, 0.012 / 0.046, 0.011 / 0.029 and +-2
+# <= 0.005 (1104-locus sim, same counting, bin2 sdarms.sh). Illumina PCR-free at the clean loci is 0.003 / 0.013 / 0.014
+# (period 2), so the HiFi slips are the platform. Flank indels by homopolymer run length (real per 1e4 bases, runs of
+# 1 .. 8+): deletions 2.3 / 7.9 / 14.6 / 26.5 / 38 / 58 / 65 / 107, insertions that copy the base 3.2 / 6.0 / 10.5 /
+# 13.5 / 21.5 / 30.6 / 42.8 / 102 per base in the run (86 % of real insertions; random others 1.0); in-repeat non-unit
+# indels 0.0009 per base. A locus-bag critic (bin2 e1bag.py: per-locus slip / tail / bias / variance / non-unit / flank
+# rates, chromosome-grouped CV) separates real from sim at the clean loci with AUC 0.854 before and 0.753 after.
+# ponytail: one sample; flank indels are single-base (real 12 % are 2+ bp), soft-clipped read ends are absent (real
+# 19 % of reads, 16 % 1-50 bp), substitutions are not refit (flank SNVs confound them); upgrade: indel length
+# and end-clip models, the next critic round.
 id       = "native_hifi"
 platform = "pacbio"
 kind     = "native"
-params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.0006", del_rate = "0.0006", qual = "30", repeat_slip_2 = "0.013", repeat_slip_3 = "0.013", repeat_slip_4plus = "0.019", repeat_gain_2 = "0.013", repeat_gain_3 = "0.013", repeat_gain_4plus = "0.019", repeat_slip_scale = "unit", repeat_slip_units_free = "8", repeat_slip_multi = "0.2", repeat_slip_locus_sd = "0.5", tags = "rq:f:0.999" }
+params   = { read_len = "16700", read_len_sd = "4700", error_rate = "0.0003", ins_rate = "0.00014", del_rate = "0.00023", homopolymer_min = "2", homopolymer_del_rate = "0.00079,0.00146,0.00265,0.0038,0.0058,0.0065,0.0107", homopolymer_ins_rate = "0.000315,0.000598,0.001045,0.00135,0.00215,0.00306,0.00428,0.0102", repeat_del_rate = "0.0009", repeat_ins_rate = "0.0009", qual = "30", repeat_slip_2 = "0.0075", repeat_slip_3 = "0.0046", repeat_slip_4plus = "0.0034", repeat_gain_2 = "0.0075", repeat_gain_3 = "0.0046", repeat_gain_4plus = "0.0034", repeat_slip_scale = "unit", repeat_slip_units_free = "7", repeat_slip_multi = "0.03", repeat_slip_locus_sd = "0.5", tags = "rq:f:0.999" }

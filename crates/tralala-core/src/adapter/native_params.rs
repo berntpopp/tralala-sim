@@ -1,5 +1,6 @@
 //! Native adapter param parsing: every check pushes a problem, nothing falls back silently.
 
+use super::Homopolymer;
 use super::{AdapterDef, AdapterKind};
 
 pub(super) fn param<T: std::str::FromStr>(
@@ -118,6 +119,7 @@ const KNOWN: &[&str] = &[
     "repeat_ins_rate",
     "homopolymer_del_rate",
     "homopolymer_min",
+    "homopolymer_ins_rate",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -317,23 +319,47 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
     v
 }
 
-/// `homopolymer_del_rate` in [0, 1] with `homopolymer_min` (default 5, >= 2; only with the rate) and `del_rate`.
-fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
-    let rate: Option<f64> = param(def, "homopolymer_del_rate", p);
-    let min: Option<usize> = param(def, "homopolymer_min", p);
-    if rate.is_some_and(|d| !(0.0..=1.0).contains(&d)) {
-        p.push("param homopolymer_del_rate must be in [0, 1]".into());
+/// Comma-separated rates in [0, 1] (`None`: unset; empty: invalid).
+fn rate_list(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<Vec<f64>> {
+    let v = def.params.get(key)?;
+    let r = v
+        .split(',')
+        .map(|x| {
+            x.trim()
+                .parse::<f64>()
+                .ok()
+                .filter(|d| (0.0..=1.0).contains(d))
+        })
+        .collect::<Option<Vec<_>>>()
+        .unwrap_or_default();
+    if r.is_empty() {
+        p.push(format!(
+            "param {key} must be rates in [0, 1], comma-separated"
+        ));
     }
+    Some(r)
+}
+
+/// `homopolymer_del_rate`: rates per run length from `homopolymer_min` (default 5, >= 2; only with the rate), the last
+/// for all longer runs; needs `del_rate`. `homopolymer_ins_rate`: rates per run length from 1 (a copy of the base).
+fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<Homopolymer> {
+    let del = rate_list(def, "homopolymer_del_rate", p);
+    let ins = rate_list(def, "homopolymer_ins_rate", p);
+    let min: Option<usize> = param(def, "homopolymer_min", p);
     if min.is_some_and(|m| m < 2) {
         p.push("param homopolymer_min must be >= 2".into());
     }
-    if min.is_some() && rate.is_none() {
+    if min.is_some() && del.is_none() {
         p.push("param homopolymer_min needs homopolymer_del_rate".into());
     }
-    if rate.is_some() && !def.params.contains_key("del_rate") {
+    if del.is_some() && !def.params.contains_key("del_rate") {
         p.push("param homopolymer_del_rate needs del_rate".into());
     }
-    rate.map(|r| (r, min.unwrap_or(5)))
+    (del.is_some() || ins.is_some()).then(|| Homopolymer {
+        del: del.unwrap_or_default(),
+        min: min.unwrap_or(5),
+        ins: ins.unwrap_or_default(),
+    })
 }
 
 /// `repeat_slip_units_max` / `repeat_slip_units_free` (`key`) >= 1, per-unit scale only (0 when unset: off).
