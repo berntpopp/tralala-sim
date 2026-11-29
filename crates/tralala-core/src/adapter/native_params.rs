@@ -178,6 +178,7 @@ const KNOWN: &[&str] = &[
     "homopolymer_min",
     "homopolymer_ins_rate",
     "read_rate_sd",
+    "read_rate_mix",
     "del_len",
     "ins_len",
     "repeat_slip_2",
@@ -397,13 +398,32 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
     v
 }
 
-/// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off).
-fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
-    let v: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
-    if !(0.0..=3.0).contains(&v) {
+/// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
+/// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
+/// low-accuracy read fraction; real ONT's worst-quality fifth of reads has indel var/mean 5.9, the rest 1.4-1.9).
+fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64)>) {
+    let sd: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
+    if !(0.0..=3.0).contains(&sd) {
         p.push("param read_rate_sd must be in [0, 3]".into());
     }
-    v
+    let mix = def.params.get("read_rate_mix").map(|spec| {
+        let parts: Vec<Option<f64>> = spec.split(':').map(|t| t.trim().parse().ok()).collect();
+        match parts.as_slice() {
+            [Some(frac), Some(mult)]
+                if *frac > 0.0 && *frac < 1.0 && *mult > 1.0 && *mult <= 100.0 =>
+            {
+                (*frac, *mult)
+            }
+            _ => {
+                p.push(
+                    "param read_rate_mix must be frac:mult, frac in (0, 1), mult in (1, 100]"
+                        .into(),
+                );
+                (0.0, 1.0)
+            }
+        }
+    });
+    (sd, mix)
 }
 
 impl super::NativeBasic {
@@ -411,11 +431,20 @@ impl super::NativeBasic {
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
     pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let s = self.repeat_rates.4;
-        if s <= 0.0 {
+        let (s, mix) = self.repeat_rates.4;
+        if s <= 0.0 && mix.is_none() {
             return None;
         }
-        let m = rng.normal(-s * s / 2.0, s).exp();
+        let mut m = if s > 0.0 {
+            rng.normal(-s * s / 2.0, s).exp()
+        } else {
+            1.0
+        };
+        if let Some((frac, k)) = mix
+            && rng.unit_f64() < frac
+        {
+            m *= k;
+        }
         let f = |r: f64| (r * m).min(1.0);
         let mut c = self.clone();
         (c.error_rate, c.ins_rate, c.del_rate) =

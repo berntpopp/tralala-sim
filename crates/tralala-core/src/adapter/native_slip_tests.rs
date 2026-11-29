@@ -561,3 +561,32 @@ fn context_sub_invalid_combinations_are_config_errors() {
     let ok = ctx_def(", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\"").unwrap();
     assert_eq!(ok.context_sub, Some((b"GGC".to_vec(), 0.5, 11)));
 }
+
+#[test]
+fn read_rate_mix_makes_a_noisy_read_fraction() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"2000\", read_len_sd = \"1\", ins_rate = \"0.000001\", del_rate = \"0.002\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    let m = NativeBasic::from_def(&def(", read_rate_mix = \"0.1:20\"")).unwrap();
+    // 10 % of reads at 20x the deletion rate (insertions ~0, so length change = deletions): ~16 vs ~0.8 per read
+    let d: Vec<usize> = (0..2000)
+        .map(|s| {
+            m.record(1, &seq, true, &mut Stream::new(s, "r"))
+                .seq
+                .len()
+                .abs_diff(seq.len())
+        })
+        .collect();
+    let noisy = d.iter().filter(|&&x| x >= 6).count();
+    assert!((100..=320).contains(&noisy), "{noisy} noisy reads of 2000");
+    for bad in ["0.1", "1.5:3", "0.1:0.5", "x:2"] {
+        assert!(
+            NativeBasic::from_def(&def(&format!(", read_rate_mix = \"{bad}\""))).is_err(),
+            "{bad}"
+        );
+    }
+}
