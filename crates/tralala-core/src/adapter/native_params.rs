@@ -91,6 +91,63 @@ pub(super) fn qual(def: &AdapterDef, p: &mut Vec<String>) -> u8 {
     qual
 }
 
+/// `context_sub_motif` (1-6 bp of ACGT), `context_sub_rate` in [0, 1] and `context_sub_qual` (Phred 2-60, default 11),
+/// motif and rate only together, qual only with the rate; `None` when the rate is unset or 0 (no draws).
+fn context_sub(def: &AdapterDef, p: &mut Vec<String>) -> Option<(Vec<u8>, f64, u8)> {
+    let motif = def
+        .params
+        .get("context_sub_motif")
+        .map(|m| m.as_bytes().to_vec());
+    let rate: Option<f64> = param(def, "context_sub_rate", p);
+    let qual: Option<u8> = param(def, "context_sub_qual", p);
+    if motif
+        .as_ref()
+        .is_some_and(|m| !(1..=6).contains(&m.len()) || !m.iter().all(|b| b"ACGT".contains(b)))
+    {
+        p.push("param context_sub_motif must be 1-6 bases of A/C/G/T".into());
+    }
+    if rate.is_some_and(|r| !(0.0..=1.0).contains(&r)) {
+        p.push("param context_sub_rate must be in [0, 1]".into());
+    }
+    if qual.is_some_and(|q| !(2..=60).contains(&q)) {
+        p.push("param context_sub_qual must be in [2, 60]".into());
+    }
+    match (motif.is_some(), rate.is_some()) {
+        (true, false) => p.push("param context_sub_motif needs context_sub_rate".into()),
+        (false, true) => p.push("param context_sub_rate needs context_sub_motif".into()),
+        _ => {}
+    }
+    if qual.is_some() && rate.is_none() {
+        p.push("param context_sub_qual needs context_sub_rate".into());
+    }
+    Some((motif?, rate.filter(|&r| r > 0.0)?, qual.unwrap_or(11)))
+}
+
+impl super::NativeBasic {
+    /// Qualities for a finished read (constant `qual`). With `context_sub`, each base right after the motif in the
+    /// read as sequenced (so the two strands differ) is substituted with probability rate and gets its quality: the
+    /// Illumina strand-specific error after GGC. Motifs match the read before these edits; no draw when off.
+    pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
+        let mut qual = vec![self.qual + 33; seq.len()];
+        if let Some((motif, rate, q)) = &self.context_sub {
+            let read = seq.to_vec();
+            for i in motif.len()..seq.len() {
+                if read[i - motif.len()..i] == motif[..] && rng.unit_f64() < *rate {
+                    seq[i] = substitute(seq[i], rng);
+                    qual[i] = q + 33;
+                }
+            }
+        }
+        qual
+    }
+}
+
+/// One of the 3 other bases, uniformly.
+pub(super) fn substitute(b: u8, rng: &mut crate::rng::Stream) -> u8 {
+    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
+    others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
+}
+
 /// Every param a `kind = "native"` adapter may set.
 const KNOWN: &[&str] = &[
     "read_len",
@@ -120,6 +177,10 @@ const KNOWN: &[&str] = &[
     "homopolymer_del_rate",
     "homopolymer_min",
     "homopolymer_ins_rate",
+    "read_rate_sd",
+    "read_rate_mix",
+    "del_len",
+    "ins_len",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -134,6 +195,9 @@ const KNOWN: &[&str] = &[
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
+    "context_sub_motif",
+    "context_sub_rate",
+    "context_sub_qual",
 ];
 
 /// `gc_run_stall`, `gc_run_ins`, `gc_run_derail`, `end_junk` and `foldback` (single-end reads with a length spread only).
@@ -204,12 +268,15 @@ pub(super) fn stall_param(
     v
 }
 
-/// The read-shape params, each only valid with the feature it shapes. Defaults are today's values.
+/// The read-shape params (and `tags`, `context_sub_*`), each only valid with the feature it shapes. Defaults are today's values.
 pub(super) struct Shape {
     pub(super) gc_run_bp: usize,
     pub(super) gc_run_ins_after: usize,
     pub(super) gc_run_read_frac: f64,
     pub(super) repeat_rates: super::RepeatRates,
+    pub(super) indel_len: super::IndelLen,
+    pub(super) tags: String,
+    pub(super) context_sub: Option<(Vec<u8>, f64, u8)>,
     pub(super) end_junk_pct: (u64, u64),
     pub(super) foldback_pct: (u64, u64),
     pub(super) duplicate_clip_bp: (u64, u64),
@@ -271,7 +338,19 @@ impl Shape {
             gc_run_bp,
             gc_run_ins_after: param(def, "gc_run_ins_after", p).unwrap_or(0),
             gc_run_read_frac: read_frac(def, p),
-            repeat_rates: (rdel, rins, homopolymer(def, p), unit_slip(def, p)),
+            repeat_rates: (
+                rdel,
+                rins,
+                homopolymer(def, p),
+                unit_slip(def, p),
+                read_rate_sd(def, p),
+            ),
+            indel_len: super::IndelLen {
+                del: len_probs(def, "del_len", &["del_rate"], p),
+                ins: len_probs(def, "ins_len", &["ins_rate", "homopolymer_ins_rate"], p),
+            },
+            tags: tags(def, p),
+            context_sub: context_sub(def, p),
             end_junk_pct: range(def, "end_junk_pct", END_JUNK_PCT, MAX_PCT, p),
             foldback_pct: range(def, "foldback_pct", FOLDBACK_PCT, MAX_PCT, p),
             duplicate_clip_bp: range(
@@ -319,6 +398,67 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
     v
 }
 
+/// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
+/// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
+/// low-accuracy read fraction; real ONT's worst-quality fifth of reads has indel var/mean 5.9, the rest 1.4-1.9).
+fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64)>) {
+    let sd: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
+    if !(0.0..=3.0).contains(&sd) {
+        p.push("param read_rate_sd must be in [0, 3]".into());
+    }
+    let mix = def.params.get("read_rate_mix").map(|spec| {
+        let parts: Vec<Option<f64>> = spec.split(':').map(|t| t.trim().parse().ok()).collect();
+        match parts.as_slice() {
+            [Some(frac), Some(mult)]
+                if *frac > 0.0 && *frac < 1.0 && *mult > 1.0 && *mult <= 100.0 =>
+            {
+                (*frac, *mult)
+            }
+            _ => {
+                p.push(
+                    "param read_rate_mix must be frac:mult, frac in (0, 1), mult in (1, 100]"
+                        .into(),
+                );
+                (0.0, 1.0)
+            }
+        }
+    });
+    (sd, mix)
+}
+
+impl super::NativeBasic {
+    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw):
+    /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
+    /// `None` (no draw) when off.
+    pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
+        let (s, mix) = self.repeat_rates.4;
+        if s <= 0.0 && mix.is_none() {
+            return None;
+        }
+        let mut m = if s > 0.0 {
+            rng.normal(-s * s / 2.0, s).exp()
+        } else {
+            1.0
+        };
+        if let Some((frac, k)) = mix
+            && rng.unit_f64() < frac
+        {
+            m *= k;
+        }
+        let f = |r: f64| (r * m).min(1.0);
+        let mut c = self.clone();
+        (c.error_rate, c.ins_rate, c.del_rate) =
+            (f(self.error_rate), f(self.ins_rate), f(self.del_rate));
+        c.repeat_rates.0 = self.repeat_rates.0.map(f);
+        c.repeat_rates.1 = self.repeat_rates.1.map(f);
+        if let Some(h) = c.repeat_rates.2.as_mut() {
+            h.del.iter_mut().for_each(|r| *r = f(*r));
+            h.ins.iter_mut().for_each(|r| *r = f(*r));
+        }
+        Some(c)
+    }
+}
+
 /// Comma-separated rates in [0, 1] (`None`: unset; empty: invalid).
 fn rate_list(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<Vec<f64>> {
     let v = def.params.get(key)?;
@@ -338,6 +478,21 @@ fn rate_list(def: &AdapterDef, key: &str, p: &mut Vec<String>) -> Option<Vec<f64
         ));
     }
     Some(r)
+}
+
+/// `del_len` / `ins_len` (`key`): probabilities of event length 1, 2, ..., each in [0, 1], summing to 1 within 1e-6;
+/// needs one of the `rates` that draw such events (empty: unset).
+fn len_probs(def: &AdapterDef, key: &str, rates: &[&str], p: &mut Vec<String>) -> Vec<f64> {
+    let Some(v) = rate_list(def, key, p) else {
+        return Vec::new();
+    };
+    if !v.is_empty() && (v.iter().sum::<f64>() - 1.0).abs() > 1e-6 {
+        p.push(format!("param {key} probabilities must sum to 1"));
+    }
+    if !rates.iter().any(|r| def.params.contains_key(*r)) {
+        p.push(format!("param {key} needs {}", rates.join(" or ")));
+    }
+    v
 }
 
 /// `homopolymer_del_rate`: rates per run length from `homopolymer_min` (default 5, >= 2; only with the rate), the last

@@ -1,4 +1,4 @@
-//! Native adapter unit tests: whole-unit repeat slips (loss and gain).
+//! Native adapter unit tests: whole-unit repeat slips (loss and gain) and strand-specific context substitutions.
 use super::*;
 
 #[test]
@@ -326,5 +326,267 @@ fn slip_read_edits_bases_and_qualities_together() {
         params(&[]),
     ] {
         assert!(slip_model(&bad).is_err(), "{bad:?}");
+    }
+}
+
+#[test]
+#[expect(clippy::cast_precision_loss, reason = "small counts")]
+fn read_rate_sd_overdisperses_per_read_errors() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", error_rate = \"0.002\", ins_rate = \"0.002\", del_rate = \"0.002\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    // per read: number of changed positions (length change + substitutions at aligned positions, a cheap proxy)
+    let errs = |m: &NativeBasic, s: u64| {
+        let r = m.record(1, &seq, true, &mut Stream::new(s, "r"));
+        r.seq.len().abs_diff(seq.len())
+            + r.seq
+                .iter()
+                .zip(&seq)
+                .filter(|(a, b)| a != b)
+                .count()
+                .min(1)
+    };
+    let (plain, wide) = (
+        NativeBasic::from_def(&def("")).unwrap(),
+        NativeBasic::from_def(&def(", read_rate_sd = \"1.2\"")).unwrap(),
+    );
+    let stats = |m: &NativeBasic| {
+        let v: Vec<f64> = (0..3000).map(|s| errs(m, s) as f64).collect();
+        let mean = v.iter().sum::<f64>() / v.len() as f64;
+        (
+            mean,
+            v.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / v.len() as f64 / mean,
+        )
+    };
+    let ((m0, d0), (m1, d1)) = (stats(&plain), stats(&wide));
+    assert!(d1 > 1.5 * d0, "dispersion {d0:.2} -> {d1:.2}");
+    assert!((m1 / m0 - 1.0).abs() < 0.25, "mean kept {m0:.3} -> {m1:.3}");
+    // unset or 0: no draw, identical output
+    let zero = NativeBasic::from_def(&def(", read_rate_sd = \"0\"")).unwrap();
+    assert_eq!(
+        plain.record(1, &seq, true, &mut Stream::new(9, "r")),
+        zero.record(1, &seq, true, &mut Stream::new(9, "r"))
+    );
+    assert!(NativeBasic::from_def(&def(", read_rate_sd = \"4\"")).is_err());
+}
+
+fn indel_def(extra: &str) -> crate::Result<NativeBasic> {
+    NativeBasic::from_def(
+        &AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\"{extra} }}\n"
+        ))
+        .unwrap(),
+    )
+}
+
+#[test]
+fn indel_len_unset_keeps_the_single_base_output() {
+    let seq = [
+        b"ACGTTGCAAGTCCCCCCGATAAAAAGT".as_slice(),
+        &b"CA".repeat(10),
+        b"TGACGATTAGGGGGGGTTACG",
+    ]
+    .concat();
+    let n = indel_def(
+        ", error_rate = \"0.02\", del_rate = \"0.05\", ins_rate = \"0.05\", repeat_del_rate = \"0.1\", \
+         homopolymer_min = \"3\", homopolymer_del_rate = \"0.2\", homopolymer_ins_rate = \"0.01,0.1\"",
+    )
+    .unwrap();
+    let out = n.with_errors(&seq, &mut Stream::new(7, "indel"));
+    // the output of main before del_len / ins_len existed, same seed
+    assert_eq!(
+        String::from_utf8(out).unwrap(),
+        "ACGTTGCAAGTCCCCCGATAAAAGTCACACACACAACACTACAGCACATGACGATTAGGGGGGGGTTACG"
+    );
+}
+
+#[test]
+fn indel_len_sets_every_event_length() {
+    // the last base is the only T: when it survives, no deletion was clipped at the read end
+    let seq = b"ACGGCAGCCAGACGCAGGACCAGCAGACGACCGAGCAGCACGAGGCAGCAGCCAGT";
+    let del = indel_def(", del_rate = \"0.2\", del_len = \"0,1\"").unwrap();
+    let mut removed = 0;
+    for s in 0..50 {
+        let out = del.with_errors(seq, &mut Stream::new(s, "del"));
+        if out.last() == Some(&b'T') {
+            assert_eq!((seq.len() - out.len()) % 2, 0, "seed {s}: 2-bp deletions");
+            removed += seq.len() - out.len();
+        }
+    }
+    assert!(removed > 100, "deletions happened: {removed}");
+    let ins = indel_def(", ins_rate = \"0.2\", ins_len = \"0,0,1\"").unwrap();
+    let hp = indel_def(", homopolymer_ins_rate = \"0.2\", ins_len = \"0,0,1\"").unwrap();
+    for s in 0..20 {
+        let out = ins.with_errors(seq, &mut Stream::new(s, "ins"));
+        assert!(out.len() > seq.len(), "seed {s}: insertions happened");
+        assert_eq!((out.len() - seq.len()) % 3, 0, "seed {s}: 3-bp insertions");
+        let out = hp.with_errors(seq, &mut Stream::new(s, "ins"));
+        assert_eq!((out.len() - seq.len()) % 3, 0, "seed {s}: 3 copies");
+    }
+}
+
+#[test]
+fn indel_len_rejects_invalid_lists() {
+    for bad in [
+        ", del_rate = \"0.1\", del_len = \"0.5,0.4\"",
+        ", del_rate = \"0.1\", del_len = \"1.5,-0.5\"",
+        ", del_rate = \"0.1\", del_len = \"0.9,x\"",
+        ", del_rate = \"0.1\", del_len = \"\"",
+        ", ins_rate = \"0.1\", ins_len = \"0.5,0.6\"",
+        ", del_len = \"1\"",
+        ", ins_len = \"1\"",
+    ] {
+        assert!(indel_def(bad).is_err(), "{bad}");
+    }
+    assert!(indel_def(", del_rate = \"0.1\", del_len = \"0.9,0.0999999999\"").is_ok());
+}
+
+fn ctx_def(extra: &str) -> crate::Result<NativeBasic> {
+    NativeBasic::from_def(
+        &AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ read_len = \"60\", fragment_mean = \"150\", fragment_sd = \"20\"{extra} }}\n"
+        ))
+        .unwrap(),
+    )
+}
+
+/// Read positions `i` whose preceding bases are `motif`.
+fn after(seq: &[u8], motif: &[u8]) -> Vec<usize> {
+    (motif.len()..seq.len())
+        .filter(|&i| &seq[i - motif.len()..i] == motif)
+        .collect()
+}
+
+#[test]
+fn context_sub_unset_or_zero_draws_nothing() {
+    let seq = b"ACGGCTAGGCCATGGCAGCCTTAGGCGCCAT".repeat(40);
+    let job = HaploidJob {
+        record: "h",
+        sequence: &seq,
+        quantity: Quantity::Reads(200),
+        seed: 9,
+        threads: 1,
+    };
+    let unset = ctx_def(", error_rate = \"0.01\"").unwrap();
+    assert_eq!(unset.context_sub, None);
+    let zero =
+        ctx_def(", error_rate = \"0.01\", context_sub_motif = \"GGC\", context_sub_rate = \"0\"");
+    let (a, b) = (
+        unset.simulate(&job).unwrap(),
+        zero.unwrap().simulate(&job).unwrap(),
+    );
+    assert_eq!(a.r1, b.r1);
+    assert_eq!(a.r2, b.r2);
+    assert!(
+        a.r1.iter()
+            .chain(a.r2.iter().flatten())
+            .all(|r| r.qual.iter().all(|&q| q == 30 + 33))
+    );
+    let on =
+        ctx_def(", error_rate = \"0.01\", context_sub_motif = \"GGC\", context_sub_rate = \"1\"");
+    assert_ne!(on.unwrap().simulate(&job).unwrap().r1, a.r1);
+}
+
+#[test]
+fn context_sub_hits_every_base_after_the_motif() {
+    let nb = ctx_def(
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"1\", context_sub_qual = \"12\"",
+    )
+    .unwrap();
+    let seq = b"ACGGCTAGGCCATGGCAGCCTTAGGCGCCATGGC".to_vec();
+    let hits = after(&seq, b"GGC");
+    assert_eq!(
+        hits,
+        [5, 10, 16, 26],
+        "a motif at the read end has no next base"
+    );
+    let r = nb.record(0, &seq, true, &mut Stream::new(3, "ctx"));
+    assert_eq!((r.seq.len(), r.qual.len()), (seq.len(), seq.len()));
+    for (i, &b) in seq.iter().enumerate() {
+        if hits.contains(&i) {
+            assert_ne!(r.seq[i], b, "base {i} after GGC substituted");
+            assert_eq!(r.qual[i], 12 + 33);
+        } else {
+            assert_eq!((r.seq[i], r.qual[i]), (b, 30 + 33), "base {i} untouched");
+        }
+    }
+}
+
+#[test]
+fn context_sub_is_strand_specific() {
+    let nb = ctx_def(", context_sub_motif = \"GGC\", context_sub_rate = \"1\"").unwrap();
+    let fwd = b"ACGGCTAGGCCATGGCAAGCCTTAGGCTTGCCATTA".to_vec();
+    let rev = revcomp(&fwd);
+    let changed = |read: &[u8], seed: &str| -> Vec<usize> {
+        let out = nb.record(0, read, true, &mut Stream::new(1, seed)).seq;
+        (0..read.len()).filter(|&i| read[i] != out[i]).collect()
+    };
+    let f = changed(&fwd, "f");
+    // reverse-read position i is genomic position len - 1 - i
+    let r: Vec<usize> = changed(&rev, "r")
+        .iter()
+        .map(|i| fwd.len() - 1 - i)
+        .collect();
+    assert_eq!(f, after(&fwd, b"GGC"));
+    assert!(!f.is_empty() && !r.is_empty());
+    assert!(
+        f.iter().all(|i| !r.contains(i)),
+        "forward {f:?} vs reverse {r:?}"
+    );
+}
+
+#[test]
+fn context_sub_invalid_combinations_are_config_errors() {
+    for bad in [
+        ", context_sub_motif = \"GGC\"",
+        ", context_sub_rate = \"0.5\"",
+        ", context_sub_qual = \"11\"",
+        ", context_sub_motif = \"GGC\", context_sub_qual = \"11\"",
+        ", context_sub_motif = \"GGN\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"GGCGGCA\", context_sub_rate = \"0.5\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"1.5\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\", context_sub_qual = \"1\"",
+        ", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\", context_sub_qual = \"61\"",
+    ] {
+        assert!(
+            matches!(ctx_def(bad), Err(crate::Error::InvalidAdapter { .. })),
+            "{bad} must be rejected"
+        );
+    }
+    let ok = ctx_def(", context_sub_motif = \"GGC\", context_sub_rate = \"0.5\"").unwrap();
+    assert_eq!(ok.context_sub, Some((b"GGC".to_vec(), 0.5, 11)));
+}
+
+#[test]
+fn read_rate_mix_makes_a_noisy_read_fraction() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"2000\", read_len_sd = \"1\", ins_rate = \"0.000001\", del_rate = \"0.002\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    let m = NativeBasic::from_def(&def(", read_rate_mix = \"0.1:20\"")).unwrap();
+    // 10 % of reads at 20x the deletion rate (insertions ~0, so length change = deletions): ~16 vs ~0.8 per read
+    let d: Vec<usize> = (0..2000)
+        .map(|s| {
+            m.record(1, &seq, true, &mut Stream::new(s, "r"))
+                .seq
+                .len()
+                .abs_diff(seq.len())
+        })
+        .collect();
+    let noisy = d.iter().filter(|&&x| x >= 6).count();
+    assert!((100..=320).contains(&noisy), "{noisy} noisy reads of 2000");
+    for bad in ["0.1", "1.5:3", "0.1:0.5", "x:2"] {
+        assert!(
+            NativeBasic::from_def(&def(&format!(", read_rate_mix = \"{bad}\""))).is_err(),
+            "{bad}"
+        );
     }
 }
