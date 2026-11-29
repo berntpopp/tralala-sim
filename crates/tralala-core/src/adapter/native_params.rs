@@ -127,6 +127,7 @@ const KNOWN: &[&str] = &[
     "repeat_slip_scale",
     "repeat_slip_multi",
     "repeat_slip_locus_sd",
+    "repeat_slip_units_max",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -334,10 +335,23 @@ fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
     rate.map(|r| (r, min.unwrap_or(5)))
 }
 
+/// `repeat_slip_units_max` >= 1, per-unit scale only (0 when unset: no cap).
+fn units_max(def: &AdapterDef, per_unit: bool, p: &mut Vec<String>) -> u32 {
+    let v: Option<u32> = param(def, "repeat_slip_units_max", p);
+    if v == Some(0) {
+        p.push("param repeat_slip_units_max must be >= 1".into());
+    }
+    if v.is_some() && !per_unit {
+        p.push("param repeat_slip_units_max needs repeat_slip_scale = \"unit\"".into());
+    }
+    v.unwrap_or(0)
+}
+
 /// `repeat_slip_*` (one-unit loss) and `repeat_gain_*` (one-unit gain) per period 2 / 3 / 4plus, each in [0, 1] with
 /// loss + gain <= 1 per period; unset ones are 0, and `None` when none is set. `repeat_slip_scale` = `run` (default:
 /// the rates are per run) or `unit` (per unit: a run of n units changes with 1 - (1 - r)^n); `repeat_slip_multi` in
-/// [0, 1] and `repeat_slip_locus_sd` >= 0 (default 0).
+/// [0, 1], `repeat_slip_locus_sd` >= 0 (default 0) and `repeat_slip_units_max` >= 1 (per-unit only: units counted
+/// at most; default no cap).
 fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::SlipModel> {
     let mut any = false;
     let mut get = |key: &str, p: &mut Vec<String>| {
@@ -379,6 +393,7 @@ fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::Sl
     if locus_sd.is_some_and(|x| !(x.is_finite() && x >= 0.0)) {
         p.push("param repeat_slip_locus_sd must be finite and >= 0".into());
     }
+    let units_max = units_max(def, per_unit, p);
     for (key, set) in [
         ("repeat_slip_scale", scale.is_some()),
         ("repeat_slip_multi", multi.is_some()),
@@ -395,5 +410,6 @@ fn unit_slip(def: &AdapterDef, p: &mut Vec<String>) -> Option<super::context::Sl
         per_unit,
         multi: multi.unwrap_or(0.0),
         locus_sd: locus_sd.unwrap_or(0.0),
+        units_max,
     })
 }
