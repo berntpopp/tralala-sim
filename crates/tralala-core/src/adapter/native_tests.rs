@@ -597,3 +597,40 @@ fn homopolymer_del_rate_hits_long_runs_only() {
         .is_err()
     );
 }
+
+#[test]
+fn homopolymer_del_rate_by_run_length() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.0001\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    // runs of 2 (GG) and 6 (AAAAAA): rate 0 for length 2, the last entry (1) for 4 and longer
+    let seq = [b"CTGGCT".as_slice(), b"AAAAAA", b"CTGACT"].concat();
+    let m = NativeBasic::from_def(&def(
+        ", homopolymer_del_rate = \"0,0.5,1\", homopolymer_min = \"2\"",
+    ))
+    .unwrap();
+    let out = m.with_errors(&seq, &mut Stream::new(3, "t"));
+    assert_eq!(
+        out,
+        [b"CTGGCT".as_slice(), b"CTGACT"].concat(),
+        "the 6-run is gone, the 2-run stays"
+    );
+    // one value is the old single rate: same output, same draws
+    let one = NativeBasic::from_def(&def(", homopolymer_del_rate = \"0.3\"")).unwrap();
+    let list = NativeBasic::from_def(&def(", homopolymer_del_rate = \"0.3,0.3\"")).unwrap();
+    for s in 0..20 {
+        assert_eq!(
+            one.with_errors(&seq, &mut Stream::new(s, "h")),
+            list.with_errors(&seq, &mut Stream::new(s, "h"))
+        );
+    }
+    for bad in ["1.5", "0.1,x", ""] {
+        assert!(
+            NativeBasic::from_def(&def(&format!(", homopolymer_del_rate = \"{bad}\""))).is_err(),
+            "{bad}"
+        );
+    }
+}

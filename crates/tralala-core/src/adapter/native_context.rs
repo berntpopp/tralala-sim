@@ -1,13 +1,13 @@
 //! Sequence-context masks for the native adapter's per-base error rates (tandem repeats, homopolymers).
 
 /// Per base of `seq`: inside a run of one base at least `min` long.
-pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<bool> {
-    let mut hp = vec![false; seq.len()];
+pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<usize> {
+    let mut hp = vec![0; seq.len()];
     let mut i = 0;
     while i < seq.len() {
         let j = i + seq[i..].iter().take_while(|b| **b == seq[i]).count();
         if j - i >= min {
-            hp[i..j].iter_mut().for_each(|x| *x = true);
+            hp[i..j].iter_mut().for_each(|x| *x = j - i);
         }
         i = j;
     }

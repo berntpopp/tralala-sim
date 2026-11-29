@@ -317,23 +317,37 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
     v
 }
 
-/// `homopolymer_del_rate` in [0, 1] with `homopolymer_min` (default 5, >= 2; only with the rate) and `del_rate`.
-fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(f64, usize)> {
-    let rate: Option<f64> = param(def, "homopolymer_del_rate", p);
+/// `homopolymer_del_rate`: comma-separated rates in [0, 1], one per run length from `homopolymer_min` (default 5,
+/// >= 2; only with the rate), the last for all longer runs; needs `del_rate`.
+fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<(Vec<f64>, usize)> {
+    let raw = def.params.get("homopolymer_del_rate");
+    let rates: Option<Vec<f64>> = raw.map(|v| {
+        v.split(',')
+            .map(|x| {
+                x.trim()
+                    .parse::<f64>()
+                    .ok()
+                    .filter(|d| (0.0..=1.0).contains(d))
+            })
+            .collect::<Option<Vec<_>>>()
+            .unwrap_or_default()
+    });
     let min: Option<usize> = param(def, "homopolymer_min", p);
-    if rate.is_some_and(|d| !(0.0..=1.0).contains(&d)) {
-        p.push("param homopolymer_del_rate must be in [0, 1]".into());
+    if rates.as_ref().is_some_and(Vec::is_empty) {
+        p.push("param homopolymer_del_rate must be rates in [0, 1], comma-separated".into());
     }
     if min.is_some_and(|m| m < 2) {
         p.push("param homopolymer_min must be >= 2".into());
     }
-    if min.is_some() && rate.is_none() {
+    if min.is_some() && rates.is_none() {
         p.push("param homopolymer_min needs homopolymer_del_rate".into());
     }
-    if rate.is_some() && !def.params.contains_key("del_rate") {
+    if rates.is_some() && !def.params.contains_key("del_rate") {
         p.push("param homopolymer_del_rate needs del_rate".into());
     }
-    rate.map(|r| (r, min.unwrap_or(5)))
+    rates
+        .filter(|r| !r.is_empty())
+        .map(|r| (r, min.unwrap_or(5)))
 }
 
 /// `repeat_slip_units_max` / `repeat_slip_units_free` (`key`) >= 1, per-unit scale only (0 when unset: off).
