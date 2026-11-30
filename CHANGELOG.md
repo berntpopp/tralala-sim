@@ -4,6 +4,40 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
+Simulator realism release for the caller's long-read gates. **OUTPUT-CHANGING** for configs using `native_ont`, `native_hifi`, `native_illumina_pcrfree` or `native_ont_panel` (refits listed below). Gate cells built on an older tree stay comparable only with themselves: rebuild them before comparing callers. The caller's main locus-diverse long-read gate cells (ld250r / ld250sr and their locks) are built on the #296 `native_ont` profile.
+
+### Features
+
+- library: `background_alleles`, designed diploid alleles (copy 1 / copy 2) on background intervals, each copy read at half coverage (#291). Every row is written to `truth.vcf` as a phased record with GT and AL (#293).
+- tooling: the paired release gates are now in git under `tools/gate/` (`v2paired`, `ldgate`, `filtdiff`, `gqdiff`, `chgtruth`, `ldcall.sh`), with tests and hard failures on missing calls (#292).
+- native params, opt-in. Each is byte-identical to before when unset, and no shipped adapter sets any of them:
+  - `repeat_hp_min` and `repeat_indel_scale` (#295);
+  - `repeat_slip_geom`, `repeat_slip_bias_sd` and `region_rate_sd` (#294);
+  - `sub_len`, `repeat_slip_read_weight` and `qual_bins_scale` (#297).
+- native params:
+  - `read_rate_sd`, `read_rate_mix`, `read_rate_max` and `read_rate_weights`: per-read error heterogeneity (#286, #290);
+  - `qual_bins` and `qual_ramp`: binned Illumina qualities with a positional ramp (#288);
+  - whole-unit slip model by length: `repeat_gain_*`, `repeat_slip_scale = "unit"`, `repeat_slip_units_max` / `_free`, `repeat_slip_multi` and `repeat_slip_locus_sd` (#277, #279, #280, #281).
+- library:
+  - `haplotag` writes HP tags on aligned reads from the simulated copy (#287);
+  - `background_slips` (#282);
+  - background of up to 100 Mb per library (#283);
+  - a note when native long reads exceed their haplotype window (#284).
+- config: `[[locus]] paralog_copies` (#273). The `gc = "hifi_revio"` preset (#275).
+
+### Bug Fixes and refits (OUTPUT-CHANGING)
+
+- `native_ont` whole-unit loss rates refit to real HG002 ONT -1 shares at 24,798 train loci (#296): `repeat_slip_2` / `_3` / `_4plus` go from 0.0115 / 0.003 / 0.0018 to 0.0092 / 0.00135 / 0.00072, and the gains are unchanged.
+  - Limits: short period-2 repeats are now under real (-1 share 0.062 vs 0.085), and period 4-6 keeps a non-slip -1 floor of about 0.028.
+- `native_ont`: refit-2 (indel spectrum, homopolymer tables) and refit-3 (per-read tail) (#285, #286, #289). Per-unit slips by length, capped at 22 units (#277, #279).
+- `native_hifi`: per-unit slips fitted on HG002 Revio (#281).
+- minimap2 aligners run with `--secondary=no` (#274).
+
+### Earlier entries in this release (#253-#272)
+
+
 ### Features
 
 - adapters: native `repeat_gain_2` / `repeat_gain_3` / `repeat_gain_4plus` (one-unit gains, sharing the `repeat_slip_*` draw), `repeat_slip_scale = "unit"` (per-unit rates, 1 - (1 - r)^n per run), `repeat_slip_multi` (two-unit share) and `repeat_slip_locus_sd` (per-locus lognormal rate multiplier); all unset: byte-identical. `native_ont` is refit on real HG002 ONT R10 sup hom-ref pure repeats by length: period 2 +-1 unit 12.8 / 22.5 / 31.6 % and +-2 2.1 / 5.5 / 8.6 % of reads at 8-12 / 12-20 / 20-30 units, gains as frequent as losses (HiFi 2.1 / 9.4 / 23 %); per-unit r 0.009 / 0.0025 / 0.003, two-unit share 0.2, locus sd 0.5. OUTPUT-CHANGING for `native_ont` cells.
