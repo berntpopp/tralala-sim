@@ -590,3 +590,89 @@ fn read_rate_mix_makes_a_noisy_read_fraction() {
         );
     }
 }
+
+#[test]
+fn read_rate_weights_move_the_noise_between_error_types() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"2000\", read_len_sd = \"1\", ins_rate = \"0.000001\", del_rate = \"0.002\", read_rate_mix = \"0.1:20\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    let dels = |m: &NativeBasic| -> Vec<usize> {
+        (0..2000)
+            .map(|s| {
+                m.record(1, &seq, true, &mut Stream::new(s, "r"))
+                    .seq
+                    .len()
+                    .abs_diff(seq.len())
+            })
+            .collect()
+    };
+    // indel weight 0: every read at the mean multiplier (0.9 + 0.1 x 20 = 2.9), so ~2.3 deletions, Poisson, few >= 6;
+    // weight 2: the 10 % noisy reads carry it all (mean unchanged)
+    for (w, noisy_max, noisy_min) in [("1,0,1", 120, 0), ("1,2,1", 400, 150)] {
+        let d =
+            dels(&NativeBasic::from_def(&def(&format!(", read_rate_weights = \"{w}\""))).unwrap());
+        let mean = f64::from(u32::try_from(d.iter().sum::<usize>()).unwrap()) / 2000.0;
+        let noisy = d.iter().filter(|&&x| x >= 6).count();
+        assert!((2.0..2.7).contains(&mean), "{w}: mean {mean}");
+        assert!(
+            (noisy_min..=noisy_max).contains(&noisy),
+            "{w}: {noisy} noisy"
+        );
+    }
+    let plain = NativeBasic::from_def(&def("")).unwrap();
+    assert_eq!(
+        dels(&plain),
+        dels(&NativeBasic::from_def(&def(", read_rate_weights = \"1,1,1\"")).unwrap())
+    );
+    for bad in ["1,1", "1,4,1", "a,1,1"] {
+        assert!(
+            NativeBasic::from_def(&def(&format!(", read_rate_weights = \"{bad}\""))).is_err(),
+            "{bad}"
+        );
+    }
+}
+
+#[test]
+fn read_rate_max_clips_the_noisy_reads() {
+    let def = |extra: &str| {
+        AdapterDef::from_toml(&format!(
+            "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"2000\", read_len_sd = \"1\", ins_rate = \"0.000001\", del_rate = \"0.002\", read_rate_mix = \"0.1:20\"{extra} }}\n"
+        ))
+        .unwrap()
+    };
+    let seq = b"ACGTTGCAAGTCCATG".repeat(25);
+    let noisy = |m: &NativeBasic| {
+        (0..2000)
+            .filter(|&s| {
+                m.record(1, &seq, true, &mut Stream::new(s, "r"))
+                    .seq
+                    .len()
+                    .abs_diff(seq.len())
+                    >= 6
+            })
+            .count()
+    };
+    // uncapped: the 10 % at 20x (~16 deletions) are noisy; capped at 2x every read has ~1.6, so few reach 6
+    assert!(noisy(&NativeBasic::from_def(&def("")).unwrap()) > 100);
+    assert!(noisy(&NativeBasic::from_def(&def(", read_rate_max = \"2\"")).unwrap()) < 20);
+    // unset = no clip: byte-identical to a cap no read reaches (mix 0.1:20, no sd, so m <= 20)
+    let reads = |m: &NativeBasic| -> Vec<Vec<u8>> {
+        (0..300)
+            .map(|s| m.record(1, &seq, true, &mut Stream::new(s, "r")).seq)
+            .collect()
+    };
+    assert_eq!(
+        reads(&NativeBasic::from_def(&def("")).unwrap()),
+        reads(&NativeBasic::from_def(&def(", read_rate_max = \"1000\"")).unwrap())
+    );
+    for bad in ["0", "-1", "inf", "NaN", "x"] {
+        assert!(
+            NativeBasic::from_def(&def(&format!(", read_rate_max = \"{bad}\""))).is_err(),
+            "{bad}"
+        );
+    }
+}
