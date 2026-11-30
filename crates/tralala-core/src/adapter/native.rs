@@ -15,7 +15,7 @@ pub(crate) type RepeatRates = (
     Option<f64>,
     Option<Homopolymer>,
     Option<SlipModel>,
-    (f64, Option<(f64, f64)>, [f64; 3]),
+    params::ReadRate,
 );
 #[path = "native_params.rs"]
 mod params;

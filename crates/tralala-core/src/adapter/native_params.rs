@@ -187,6 +187,7 @@ const KNOWN: &[&str] = &[
     "read_rate_sd",
     "read_rate_mix",
     "read_rate_weights",
+    "read_rate_max",
     "del_len",
     "ins_len",
     "repeat_slip_2",
@@ -412,13 +413,18 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
     v
 }
 
+/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp) and cap.
+pub(crate) type ReadRate = (f64, Option<(f64, f64)>, [f64; 3], Option<f64>);
+
 /// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
 /// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
 /// low-accuracy read fraction; real ONT's worst-quality fifth of reads has indel var/mean 5.9, the rest 1.4-1.9).
 /// `read_rate_weights` `sub,indel,hp` (each in [0, 3], default 1,1,1): substitutions, flank / in-repeat indels and
 /// homopolymer indels follow the multiplier m as m^w / E[m^w] (mean rates unchanged): real ONT clean reads err mostly in
 /// homopolymers, noisy reads mostly by substitution.
-fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64)>, [f64; 3]) {
+/// `read_rate_max` (> 1): the multiplier is clipped there before the weights (real ONT pass reads have mean Q >= 10, so no
+/// read is noisier than ~10 % error; uncapped extreme reads stop aligning and drop out of the indel tail).
+fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
     let sd: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
     if !(0.0..=3.0).contains(&sd) {
         p.push("param read_rate_sd must be in [0, 3]".into());
@@ -453,7 +459,13 @@ fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> (f64, Option<(f64, f64
             p.push("param read_rate_weights must be sub,indel,hp in [0, 3], with read_rate_sd or read_rate_mix".into());
         }
     }
-    (sd, mix, w)
+    let max: Option<f64> = param(def, "read_rate_max", p);
+    if max.is_some_and(|x| !(x > 1.0 && x <= 1000.0) || (sd <= 0.0 && mix.is_none())) {
+        p.push(
+            "param read_rate_max must be in (1, 1000], with read_rate_sd or read_rate_mix".into(),
+        );
+    }
+    (sd, mix, w, max)
 }
 
 impl super::NativeBasic {
@@ -462,7 +474,7 @@ impl super::NativeBasic {
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
     pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix, wt) = self.repeat_rates.4;
+        let (s, mix, wt, max) = self.repeat_rates.4;
         if s <= 0.0 && mix.is_none() {
             return None;
         }
@@ -475,6 +487,10 @@ impl super::NativeBasic {
             && rng.unit_f64() < frac
         {
             m *= k;
+        }
+        // ponytail: the E[m^w] normalisation below ignores the cap (means a little low); upgrade: moments of the clipped law
+        if let Some(x) = max {
+            m = m.min(x);
         }
         // m^w E[m] / E[m^w], so every weight keeps the w = 1 mean (lognormal E[m^w] = exp(w (w - 1) s^2 / 2), the mix
         // (1 - frac) + frac k^w); w = 1 is m itself (byte-identical to no weights)
