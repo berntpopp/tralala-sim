@@ -54,6 +54,53 @@ fn unset_params_keep_the_main_output() {
     );
 }
 
+/// Digest of per-read multipliers (`read_rate_sd` / `read_rate_mix`), per-unit slips with `repeat_slip_multi` and
+/// `repeat_slip_locus_sd`, and `slip_read` on bases + qualities: paths the digest above does not reach.
+fn wide_digest() -> String {
+    let wide = mk(&format!(
+        "{COMMON}, repeat_slip_scale = \"unit\", repeat_slip_units_max = \"22\", repeat_slip_multi = \"0.15\", \
+         repeat_slip_locus_sd = \"0.5\", read_rate_sd = \"1.2\", read_rate_mix = \"0.05:6\""
+    ));
+    let params: std::collections::BTreeMap<String, String> = [
+        ("repeat_slip_2", "0.1"),
+        ("repeat_gain_2", "0.08"),
+        ("repeat_slip_3", "0.05"),
+        ("repeat_slip_scale", "unit"),
+        ("repeat_slip_multi", "0.2"),
+        ("repeat_slip_locus_sd", "0.5"),
+    ]
+    .iter()
+    .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+    .collect();
+    let model = slip_model(&params).unwrap();
+    let s = seq();
+    let qual: Vec<u8> = (0..s.len())
+        .map(|i| b'!' + u8::try_from(i % 90).unwrap())
+        .collect();
+    let mut h = Sha256::new();
+    for k in 0..200 {
+        let mut rng = Stream::new(k, "wide");
+        let one = wide.per_read(&mut rng);
+        h.update(one.as_ref().unwrap_or(&wide).with_errors(&s, &mut rng));
+        let (b, q) = slip_read(&s, &qual, &model, &mut Stream::new(k, "slip"));
+        h.update(&b);
+        h.update(&q);
+        h.update(b"\n");
+    }
+    h.finalize()
+        .iter()
+        .fold(String::new(), |s, b| s + &format!("{b:02x}"))
+}
+
+#[test]
+fn unset_params_keep_the_main_output_on_wide_paths() {
+    // pinned by hand: bcea452 (before #294 / #295 / #297) gives this same value; re-pin only for a stated OUTPUT-CHANGING reason
+    assert_eq!(
+        wide_digest(),
+        "f1a831fb64828927d7c5d7fdb769632f7a99b0e8e6272fb57e2ea4fc50609033"
+    );
+}
+
 #[test]
 fn neutral_values_are_byte_identical_to_unset() {
     // with homopolymer_min 3 a repeat_hp_min of 3 masks the same bases; base is the default scale
@@ -197,6 +244,21 @@ fn repeat_slip_bias_sd_tilts_direction_and_preserves_total() {
         "expected tilted loci: {min_r}..{max_r}"
     );
     assert!(NativeBasic::from_def(&def(", repeat_slip_bias_sd = \"0.5\"")).is_err());
+    // one-sided rates: the bias has nothing to tilt
+    for one in [
+        ", repeat_slip_2 = \"0.1\"",
+        ", repeat_gain_2 = \"0.1\"",
+        ", repeat_slip_2 = \"0.1\", repeat_gain_3 = \"0.1\"",
+    ] {
+        assert!(
+            NativeBasic::from_def(&def(&format!("{one}, repeat_slip_bias_sd = \"0.5\""))).is_err(),
+            "{one}"
+        );
+        assert!(
+            NativeBasic::from_def(&def(&format!("{one}, repeat_slip_bias_sd = \"0\""))).is_ok(),
+            "{one}"
+        );
+    }
 }
 
 #[test]
