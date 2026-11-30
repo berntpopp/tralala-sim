@@ -264,3 +264,40 @@ fn background_alleles_split_each_interval_into_two_half_coverage_copies() {
     fs::write(&al, "chrT\t4790\t4810\tA\t.\n").unwrap();
     assert!(err("bg-al-out", bed, &lib).contains("is in no background interval"));
 }
+
+#[test]
+fn background_alleles_are_truth_vcf_records() {
+    let bed = "chrT\t4000\t4800\n";
+    let al = std::env::temp_dir().join(format!("tralala-cap-altruth-{}.tsv", std::process::id()));
+    fs::write(&al, "chrT\t4400\t4401\tACGTACGTACGTACGTACGTA\t.\n").unwrap();
+    let lib = format!(
+        "background = \"BED\"\nbackground_alleles = {:?}\n",
+        al.display().to_string()
+    );
+    let out = ok("bg-al-truth", bed, &lib, 1);
+    // truth.vcf: one phased record per row, AL in bp, sorted after the toy locus (chrT 4400 > its POS)
+    let vcf = fs::read_to_string(out.join("truth.vcf")).unwrap();
+    let rec: Vec<&str> = vcf.lines().filter(|l| !l.starts_with('#')).collect();
+    let bg = rec.last().unwrap();
+    assert!(
+        bg.starts_with("chrT\t4400\tchrT_4400\t") && bg.ends_with("\tGT:AL\t1|0:21,1"),
+        "{bg}"
+    );
+    assert!(bg.contains("TRID=chrT_4400;END=4401"), "{bg}");
+    let pos: Vec<u64> = rec
+        .iter()
+        .map(|l| l.split('\t').nth(1).unwrap().parse().unwrap())
+        .collect();
+    assert!(pos.windows(2).all(|w| w[0] <= w[1]), "{pos:?}");
+    // optional id and motif columns label the record
+    fs::write(
+        &al,
+        "chrT\t4400\t4401\tACGTACGTACGTACGTACGTA\t.\tL9\tACGT\n",
+    )
+    .unwrap();
+    let vcf = fs::read_to_string(ok("bg-al-id", bed, &lib, 1).join("truth.vcf")).unwrap();
+    assert!(
+        vcf.contains("\tL9\t") && vcf.contains("TRID=L9;END=4401;MOTIFS=ACGT"),
+        "{vcf}"
+    );
+}
