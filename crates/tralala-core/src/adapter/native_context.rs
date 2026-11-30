@@ -99,7 +99,7 @@ impl IndelLen {
 }
 
 /// A length from `probs` (index + 1; 1 without a draw when empty). Rounding past the sum gives the last nonzero entry.
-fn draw_len(probs: &[f64], rng: &mut crate::rng::Stream) -> usize {
+pub(super) fn draw_len(probs: &[f64], rng: &mut crate::rng::Stream) -> usize {
     if probs.is_empty() {
         return 1;
     }

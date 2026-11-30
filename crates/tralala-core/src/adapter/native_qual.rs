@@ -10,9 +10,9 @@
 use super::{AdapterDef, param, substitute};
 use crate::rng::Stream;
 
-/// `(phred, share, error)` bins, the first the high-quality one, the ramp along the read, and the share multipliers inside
-/// tandem repeats of period 2, 3 and 4-6.
-pub(crate) type QualBins = (Vec<(u8, f64, f64)>, f64, [f64; 3]);
+/// `(phred, share, error)` bins, the first the high-quality one, the ramp along the read, the share multipliers inside
+/// tandem repeats of period 2, 3 and 4-6, and the per-read scale (1.0 when `read_rate_*` is off).
+pub(crate) type QualBins = (Vec<(u8, f64, f64)>, f64, [f64; 3], f64);
 
 /// Shortest run a tandem repeat needs, as `native_context::tandem_repeats`.
 const REPEAT_MIN_BP: usize = 12;
@@ -74,7 +74,7 @@ pub(super) fn qual_bins(def: &AdapterDef, p: &mut Vec<String>) -> Option<QualBin
             p.push(format!("param qual_bins replaces {k}: unset it"));
         }
     }
-    Some((bins, ramp, mult))
+    Some((bins, ramp, mult, 1.0))
 }
 
 /// `qual_repeat_mult`: three multipliers in [1, 4] (periods 2, 3, 4-6), all 1 when unset.
@@ -115,8 +115,12 @@ fn periods(seq: &[u8]) -> Vec<u8> {
 }
 
 /// Draw each base's bin (two draws: bin, then substitution), substitute with the bin's error and write its Phred+33.
+/// When `read_scale` or `reg` scales the lower-bin share above 1.0, the lower bins keep their relative shares and the
+/// overflow scales their error probability (monotone, no shadowing of lower bins; byte-identical when scale == 1 and
+/// `sub_len` is empty).
 pub(super) fn apply(
-    (bins, ramp, mult): &QualBins,
+    (bins, ramp, mult, read_scale): &QualBins,
+    (reg, sub_len): (Option<&[f64]>, &[f64]),
     seq: &mut [u8],
     qual: &mut [u8],
     rng: &mut Stream,
@@ -131,13 +135,22 @@ pub(super) fn apply(
         reason = "read positions are far below 2^53"
     )]
     let n = seq.len().saturating_sub(1).max(1) as f64;
-    for (i, (b, q)) in seq.iter_mut().zip(qual.iter_mut()).enumerate() {
+    let rest: f64 = bins.iter().skip(1).map(|b| b.1).sum();
+    let mut i = 0;
+    while i < seq.len() {
         #[expect(
             clippy::cast_precision_loss,
             reason = "read positions are far below 2^53"
         )]
-        let m = (1.0 + ramp * (i as f64 / n - 0.5))
+        let base_m = (1.0 + ramp * (i as f64 / n - 0.5))
             * [1.0, mult[0], mult[1], mult[2]][usize::from(per[i]).saturating_sub(1).min(3)];
+        let raw_m = base_m * *read_scale * reg.map_or(1.0, |r| r[i]);
+        let low_sum = rest * raw_m;
+        let (m, err_ovf) = if low_sum > 1.0 {
+            (raw_m / low_sum, low_sum)
+        } else {
+            (raw_m, 1.0)
+        };
         let mut u = rng.unit_f64();
         let mut pick = bins[0];
         for &bin in &bins[1..] {
@@ -147,10 +160,27 @@ pub(super) fn apply(
             }
             u -= bin.1 * m;
         }
-        if rng.unit_f64() < pick.2 {
-            *b = substitute(*b, rng);
+        let err = if err_ovf > 1.0 {
+            (pick.2 * err_ovf).min(1.0)
+        } else {
+            pick.2
+        };
+        let did_sub = rng.unit_f64() < err;
+        if did_sub {
+            seq[i] = substitute(seq[i], rng);
         }
-        *q = pick.0 + 33;
+        qual[i] = pick.0 + 33;
+        if did_sub && !sub_len.is_empty() {
+            let extra = super::super::context::draw_len(sub_len, rng) - 1;
+            let end = (i + 1 + extra).min(seq.len());
+            for j in (i + 1)..end {
+                seq[j] = substitute(seq[j], rng);
+                qual[j] = pick.0 + 33;
+            }
+            i = end;
+        } else {
+            i += 1;
+        }
     }
 }
 
@@ -181,7 +211,7 @@ mod tests {
         for s in 0..400 {
             let mut seq = vec![b'A'; 100];
             let mut q = vec![0; 100];
-            apply(&b, &mut seq, &mut q, &mut Stream::new(s, "q"));
+            apply(&b, (None, &[]), &mut seq, &mut q, &mut Stream::new(s, "q"));
             for (i, (&base, &qq)) in seq.iter().zip(&q).enumerate() {
                 assert!(qq == 37 + 33 || qq == 11 + 33);
                 // error 1.0 at Q11, 0.0 at Q37: every substitution is a Q11 base and vice versa
@@ -268,7 +298,7 @@ mod tests {
         let (mut lo2, mut lo3) = (0, 0);
         for s in 0..600 {
             let (mut seq, mut q) = (read.clone(), vec![0; read.len()]);
-            apply(&b, &mut seq, &mut q, &mut Stream::new(s, "q"));
+            apply(&b, (None, &[]), &mut seq, &mut q, &mut Stream::new(s, "q"));
             lo2 += q[p2.clone()]
                 .iter()
                 .map(|&x| usize::from(x == 11 + 33))
@@ -282,6 +312,81 @@ mod tests {
         assert!(
             (1200..1700).contains(&lo2) && (3900..4800).contains(&lo3),
             "{lo2} {lo3}"
+        );
+    }
+
+    #[test]
+    fn qual_bins_scales_per_read_region_and_sub_len_without_shadowing() {
+        use crate::adapter::NativeBasic;
+        let mk = |extra: &str| {
+            let def = AdapterDef::from_toml(&format!(
+                "id = \"n\"\nplatform = \"illumina\"\nkind = \"native\"\nparams = {{ read_len = \"150\", fragment_mean = \"350\", fragment_sd = \"50\", qual_bins = \"37:0.92:0.00014,25:0.05:0.0035,11:0.03:0.10\", qual_ramp = \"0.8\"{extra} }}\n"
+            ))
+            .unwrap();
+            NativeBasic::from_def(&def).unwrap()
+        };
+        let plain = mk("");
+        let zero = mk(", read_rate_sd = \"0\", region_rate_sd = \"0\"");
+        let od = mk(
+            ", read_rate_sd = \"1.4\", read_rate_mix = \"0.05:8\", read_rate_max = \"20\", region_rate_sd = \"0.5\", sub_len = \"0.85,0.12,0.03\"",
+        );
+        let seq = b"ACGTTGCAAGTCCATGCTAGTCGA".repeat(7);
+        let seq = &seq[..150];
+        // Unset / 0 params are byte-identical
+        for s in 0..20 {
+            let a = plain.record(s, seq, true, &mut Stream::new(s, "qb"));
+            let b = zero.record(s, seq, true, &mut Stream::new(s, "qb"));
+            assert_eq!((a.seq, a.qual), (b.seq, b.qual));
+        }
+        // Overdispersed qual_bins raises per-read sub var/mean well above Poisson ~1 and creates adjacent bursts
+        let stats = |a: &NativeBasic| {
+            let (mut counts, mut adj) = (Vec::new(), 0usize);
+            for s in 0..800 {
+                let r = a.record(s, seq, true, &mut Stream::new(s, "qb"));
+                let c = r.seq.iter().zip(seq).filter(|(x, y)| x != y).count();
+                counts.push(f64::from(u32::try_from(c).unwrap()));
+                adj += (1..seq.len())
+                    .filter(|&i| r.seq[i] != seq[i] && r.seq[i - 1] != seq[i - 1])
+                    .count();
+            }
+            let n = f64::from(u32::try_from(counts.len()).unwrap());
+            let mean = counts.iter().sum::<f64>() / n;
+            let var = counts.iter().map(|c| (c - mean).powi(2)).sum::<f64>() / n;
+            (mean, var / mean.max(1e-9), adj)
+        };
+        let (m0, vm0, adj0) = stats(&plain);
+        let (m1, vm1, adj1) = stats(&od);
+        assert!(
+            vm0 < 1.3 && vm1 > 2.5,
+            "vm plain {vm0:.2} vs od {vm1:.2} (means {m0:.3}, {m1:.3})"
+        );
+        assert!(adj1 > adj0 * 5, "adj plain {adj0} vs od {adj1}");
+    }
+
+    #[test]
+    fn qual_bins_extreme_scale_does_not_shadow_low_bins() {
+        // Extreme scale (> 1/rest = 12.5) must never let Q25 shadow Q11
+        let mut p = Vec::new();
+        let mut b = qual_bins(
+            &def(&[("qual_bins", "37:0.92:0.0,25:0.05:0.0,11:0.03:0.10")]),
+            &mut p,
+        )
+        .unwrap();
+        b.3 = 20.0;
+        let (mut s2, mut q2) = (vec![b'A'; 4000], vec![0; 4000]);
+        apply(
+            &b,
+            (None, &[]),
+            &mut s2,
+            &mut q2,
+            &mut Stream::new(1, "ovf"),
+        );
+        let q11: usize = q2.iter().map(|&x| usize::from(x == 11 + 33)).sum();
+        let subs: usize = s2.iter().map(|&x| usize::from(x != b'A')).sum();
+        // Q11 share is 0.03/(0.05+0.03) = 37.5%, error rate 0.10 * 1.6 = 0.16 => ~240 subs
+        assert!(
+            (1300..1700).contains(&q11) && subs > 180,
+            "q11={q11} subs={subs}"
         );
     }
 }

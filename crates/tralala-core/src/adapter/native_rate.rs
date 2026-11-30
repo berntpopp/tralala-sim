@@ -166,6 +166,9 @@ impl super::super::NativeBasic {
         );
         c.repeat_rates.0 = self.repeat_rates.0.map(|r| (r * gi).min(1.0));
         c.repeat_rates.1 = self.repeat_rates.1.map(|r| (r * gi).min(1.0));
+        if let Some(qb) = c.qual_bins.as_mut() {
+            qb.3 = gs;
+        }
         if let Some(h) = c.repeat_rates.2.as_mut() {
             h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
             h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));

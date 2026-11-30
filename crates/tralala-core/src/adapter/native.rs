@@ -352,7 +352,7 @@ impl NativeBasic {
         }
         FastqRecord {
             name: format!("nb{n}"),
-            qual: self.context_quals(&mut seq, rng),
+            qual: one.as_ref().unwrap_or(self).context_quals(&mut seq, rng),
             seq,
             tags: self.tags.clone(),
         }

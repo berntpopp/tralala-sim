@@ -137,7 +137,15 @@ impl super::NativeBasic {
     pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
         if let Some(b) = &self.qual_bins {
-            qualbins::apply(b, seq, &mut qual, rng);
+            let reg_sd = self.repeat_rates.4.4;
+            let reg = (reg_sd > 0.0).then(|| super::context::region_mults(seq, reg_sd));
+            qualbins::apply(
+                b,
+                (reg.as_deref(), &self.indel_len.sub),
+                seq,
+                &mut qual,
+                rng,
+            );
         }
         if let Some((motif, rate, q)) = &self.context_sub {
             let read = seq.to_vec();
@@ -373,7 +381,7 @@ impl Shape {
             indel_len: super::IndelLen {
                 del: len_probs(def, "del_len", &["del_rate"], p),
                 ins: len_probs(def, "ins_len", &["ins_rate", "homopolymer_ins_rate"], p),
-                sub: len_probs(def, "sub_len", &["error_rate"], p),
+                sub: len_probs(def, "sub_len", &["error_rate", "qual_bins"], p),
             },
             tags: tags(def, p),
             context_sub: context_sub(def, p),
