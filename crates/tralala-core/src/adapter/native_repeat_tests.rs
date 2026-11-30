@@ -62,7 +62,10 @@ fn neutral_values_are_byte_identical_to_unset() {
     for extra in [
         ", repeat_hp_min = \"3\"",
         ", repeat_indel_scale = \"base\"",
-        ", repeat_hp_min = \"3\", repeat_indel_scale = \"base\"",
+        ", repeat_slip_geom = \"0\"",
+        ", repeat_slip_bias_sd = \"0\"",
+        ", region_rate_sd = \"0\"",
+        ", repeat_hp_min = \"3\", repeat_indel_scale = \"base\", repeat_slip_geom = \"0\", repeat_slip_bias_sd = \"0\", region_rate_sd = \"0\"",
     ] {
         let alt = mk(&format!("{c}{extra}"));
         for k in 0..50 {
@@ -140,4 +143,105 @@ fn repeat_indel_scale_run_divides_the_rate_by_the_run_length() {
         (50.0..=130.0).contains(&ratio),
         "per base / per run {ratio}, about 90"
     );
+}
+
+#[test]
+fn repeat_slip_geom_produces_multi_unit_tail_and_validates() {
+    let s = [b"ACGTTGCAAGT".as_slice(), &b"CA".repeat(15), b"TGACGATTAG"].concat();
+    let g = mk(", repeat_slip_2 = \"0.5\", repeat_gain_2 = \"0.5\", repeat_slip_geom = \"0.3\"");
+    let mut counts = [0usize; 4]; // 1, 2, 3, 4+ units
+    for seed in 0..2000 {
+        let out = g.with_errors(&s, &mut Stream::new(seed, "geom"));
+        let diff = out.len().abs_diff(s.len());
+        assert_eq!(diff % 2, 0);
+        let u = diff.div_euclid(2);
+        assert!((1..=14).contains(&u), "seed {seed}: {u} units");
+        counts[(u - 1).min(3)] += 1;
+    }
+    assert!(
+        counts[0] > 1250 && counts[1] > 320 && counts[2] > 90 && counts[3] > 30,
+        "expected geometric tail 1/2/3/4+u: {counts:?}"
+    );
+    for extra in [
+        ", repeat_slip_2 = \"0.1\", repeat_slip_geom = \"1\"",
+        ", repeat_slip_2 = \"0.1\", repeat_slip_multi = \"0.2\", repeat_slip_geom = \"0.3\"",
+        ", repeat_slip_geom = \"0.3\"",
+    ] {
+        assert!(NativeBasic::from_def(&def(extra)).is_err(), "{extra}");
+    }
+}
+
+#[test]
+fn repeat_slip_bias_sd_tilts_direction_and_preserves_total() {
+    let adapter =
+        mk(", repeat_slip_2 = \"0.3\", repeat_gain_2 = \"0.3\", repeat_slip_bias_sd = \"1.2\"");
+    let model = adapter.repeat_rates.3.unwrap();
+    let mut ratios = Vec::new();
+    for idx in 0u8..20 {
+        let hi = usize::from(idx.div_euclid(4) % 4);
+        let lo = usize::from(idx % 4);
+        let left = [b"ACGT"[lo], b"TGCA"[hi], b'G', b'T', b'A', b'C', b'G', b'A'];
+        let right = [b'T', b'C', b"GTAC"[lo], b'A', b'G', b'T', b'C', b"CATG"[hi]];
+        let template = [left.as_slice(), &b"CA".repeat(12), right.as_slice()].concat();
+        let (pl, pg) = context::run_probs(&model, &template, 8, 32, 2);
+        assert!(
+            ((pl + pg) - 0.6).abs() < 1e-12,
+            "total rate preserved: {pl} + {pg}"
+        );
+        ratios.push(pl / (pl + pg));
+    }
+    let min_r = ratios.iter().copied().fold(f64::INFINITY, f64::min);
+    let max_r = ratios.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    assert!(
+        min_r < 0.25 && max_r > 0.75,
+        "expected tilted loci: {min_r}..{max_r}"
+    );
+    assert!(NativeBasic::from_def(&def(", repeat_slip_bias_sd = \"0.5\"")).is_err());
+}
+
+#[test]
+fn region_rate_sd_is_strand_symmetric_offset_invariant_and_unbiased_on_repeats() {
+    let mut rng = Stream::new(42, "reg");
+    let s: Vec<u8> = (0..6000)
+        .map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)])
+        .collect();
+    let rc: Vec<u8> = s
+        .iter()
+        .rev()
+        .map(|&b| match b {
+            b'A' => b'T',
+            b'C' => b'G',
+            b'G' => b'C',
+            _ => b'A',
+        })
+        .collect();
+    let m_fwd = context::region_mults(&s, 0.4);
+    let mut m_rev = context::region_mults(&rc, 0.4);
+    m_rev.reverse();
+    assert_eq!(
+        m_fwd, m_rev,
+        "strand-symmetric canonical anchor multipliers"
+    );
+    let sub = context::region_mults(&s[1000..5000], 0.4);
+    let same = m_fwd[2000..4000]
+        .iter()
+        .zip(&sub[1000..3000])
+        .filter(|(a, b)| a.to_bits() == b.to_bits())
+        .count();
+    assert_eq!(same, 2000, "interior overlap must be offset-invariant");
+    let poly = [
+        s[..2000].to_vec(),
+        b"A".repeat(400),
+        b"AT".repeat(200),
+        s[2000..].to_vec(),
+    ]
+    .concat();
+    let mp = context::region_mults(&poly, 0.4);
+    let mean = mp.iter().sum::<f64>() / f64::from(u32::try_from(mp.len()).unwrap());
+    assert!(
+        (0.80..1.25).contains(&mean),
+        "unbiased mean on poly-A/AT: {mean}"
+    );
+    assert!(mp[2050..2750].iter().all(|&x| (x - mp[2050]).abs() < 1e-12));
+    assert!(NativeBasic::from_def(&def(", region_rate_sd = \"2.5\"")).is_err());
 }

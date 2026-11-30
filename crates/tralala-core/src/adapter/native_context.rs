@@ -145,8 +145,73 @@ pub(super) fn repeat_rate(rate: Option<f64>, len: usize, per_run: bool) -> Optio
         .map(|r| if per_run { r / len as f64 } else { r })
 }
 
+/// `SplitMix64` finalizer (with Weyl offset so `mix64(0) != 0`) for deterministic sequence-anchored region hashes.
+fn mix64(x: u64) -> u64 {
+    let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+/// Mean-1 lognormal multiplier (capped at 8) for a sequence-anchored region key.
+#[expect(clippy::cast_precision_loss, reason = "53-bit uniforms")]
+fn region_mult(key: u64, sd: f64) -> f64 {
+    let h1 = mix64(key);
+    let h2 = mix64(key ^ 0xD1B5_4A32_D192_ED03);
+    let u1 = ((h1 >> 11) as f64 + 0.5) / (1u64 << 53) as f64;
+    let u2 = (h2 >> 11) as f64 / (1u64 << 53) as f64;
+    let z = (-2.0 * u1.ln()).sqrt() * (std::f64::consts::TAU * u2).cos();
+    (sd * z - 0.5 * sd * sd).exp().min(8.0)
+}
+
+/// Per-base regional flank error-rate multiplier, anchored on canonical 12-mers (~512 bp spacing, skipping period 1-2
+/// repeats) so reads on both strands and at any offset share the exact same genomic block multipliers (mean 1, sd `sd`).
+pub(super) fn region_mults(seq: &[u8], sd: f64) -> Vec<f64> {
+    const MASK24: u32 = (1u32 << 24) - 1;
+    let mut anchors: Vec<(usize, u32)> = Vec::new();
+    let (mut fwd, mut rev, mut valid) = (0u32, 0u32, 0usize);
+    for (i, &b) in seq.iter().enumerate() {
+        let code = match b.to_ascii_uppercase() {
+            b'A' => 0u32,
+            b'C' => 1,
+            b'G' => 2,
+            b'T' => 3,
+            _ => {
+                valid = 0;
+                continue;
+            }
+        };
+        fwd = ((fwd << 2) | code) & MASK24;
+        rev = (rev >> 2) | ((3 - code) << 22);
+        valid += 1;
+        if valid >= 12 {
+            let canon = fwd.min(rev);
+            let p2 = (canon & 0xF) * 0x0011_1111; // covers both period-1 and period-2 12-mers
+            if canon != p2 && mix64(u64::from(canon)).trailing_zeros() >= 9 {
+                anchors.push((i - 5, canon)); // center of seq[i-11..=i]
+            }
+        }
+    }
+    let mut out = vec![1.0; seq.len()];
+    let Some(&(first_pos, first_c)) = anchors.first() else {
+        return out;
+    };
+    out[..first_pos].fill(region_mult((1u64 << 63) | u64::from(first_c), sd));
+    for w in anchors.windows(2) {
+        let ((p0, c0), (p1, c1)) = (w[0], w[1]);
+        let key = (u64::from(c0.min(c1)) << 24) | u64::from(c0.max(c1));
+        out[p0..p1].fill(region_mult(key, sd));
+    }
+    let &(last_pos, last_c) = anchors.last().unwrap_or(&(first_pos, first_c));
+    out[last_pos..].fill(region_mult((1u64 << 63) | u64::from(last_c), sd));
+    out
+}
+
+/// Maximum number of repeat units added by a single geometric gain slip.
+const MAX_GEOM_GAIN_UNITS: usize = 12;
+
 /// Whole-unit slip model of the native adapters (`repeat_slip_*`, `repeat_gain_*`, `repeat_slip_scale`,
-/// `repeat_slip_multi`, `repeat_slip_locus_sd`).
+/// `repeat_slip_multi`, `repeat_slip_geom`, `repeat_slip_locus_sd`, `repeat_slip_bias_sd`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SlipModel {
     /// (loss, gain) per period 2, 3, 4-6.
@@ -159,9 +224,15 @@ pub struct SlipModel {
     pub units_free: u32,
     /// Share of slip events that move two units instead of one (runs of >= 3 units); 0: off, no draw.
     pub multi: f64,
+    /// Geometric continuation probability in (0, 1) for slip size 1 + Geom(1 - geom) units (mutually exclusive with
+    /// `multi`); 0: off, no draw.
+    pub geom: f64,
     /// Lognormal sd of a per-locus rate multiplier (mean 1), fixed by a hash of 8 bp of flank on each side of the run
     /// (not the run), so every read and both alleles of a locus share it; 0: off.
     pub locus_sd: f64,
+    /// Log-odds sd of a per-locus directional (loss vs gain) slip bias, fixed by a flank hash while preserving
+    /// `loss + gain`; 0: off.
+    pub bias_sd: f64,
 }
 
 /// Deterministic N(0, 1) from the bytes of a run and its flanks (Box-Muller on SHA-256 halves).
@@ -179,7 +250,13 @@ fn locus_z(context: &[u8]) -> f64 {
 
 /// (loss, gain) probability of the run `seq[start..end]` at period `p` under `m`.
 #[expect(clippy::cast_precision_loss, reason = "run lengths << 2^52")]
-fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (f64, f64) {
+pub(super) fn run_probs(
+    m: &SlipModel,
+    seq: &[u8],
+    start: usize,
+    end: usize,
+    p: usize,
+) -> (f64, f64) {
     let (mut rl, mut rg) = m.rates[(p - 2).min(2)];
     if m.locus_sd > 0.0 {
         // keyed on the flanks only: both alleles of a locus (any run length) share its slip level
@@ -190,6 +267,19 @@ fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (
         .concat();
         let mult = (m.locus_sd * locus_z(&ctx) - m.locus_sd * m.locus_sd / 2.0).exp();
         (rl, rg) = ((rl * mult).min(1.0), (rg * mult).min(1.0));
+    }
+    if m.bias_sd > 0.0 && rl > 0.0 && rg > 0.0 {
+        // keyed on flanks with a distinct prefix: tilts loss vs gain while keeping rl + rg unchanged
+        let bctx = [
+            b"bias:".as_slice(),
+            &seq[start.saturating_sub(8)..start],
+            &seq[end..(end + 8).min(seq.len())],
+        ]
+        .concat();
+        let tot = rl + rg;
+        let shift = (m.bias_sd * locus_z(&bctx)).exp();
+        let (wl, wg) = (rl * shift, rg / shift);
+        (rl, rg) = (tot * wl / (wl + wg), tot * wg / (wl + wg));
     }
     if !m.per_unit {
         let sum = rl + rg;
@@ -215,8 +305,8 @@ fn run_probs(m: &SlipModel, seq: &[u8], start: usize, end: usize, p: usize) -> (
 
 /// Copy of `seq` where each exact tandem repeat run of period 2-6 and >= `REPEAT_MIN_BP` loses or gains whole units
 /// under `m` (`run_probs`): one draw per run (none when both probabilities are 0), plus one for the size when
-/// `m.multi` > 0 and a slip happened; units are removed or repeated at the run's end. Runs are counted at their
-/// primitive period and do not overlap. ponytail: one or two units only; upgrade: a fitted slip size distribution.
+/// `m.multi` > 0 or `m.geom` > 0 and a slip happened; units are removed or repeated at the run's end. Runs are counted
+/// at their primitive period and do not overlap.
 pub(super) fn slip_units(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> Vec<u8> {
     let (drop, gain) = slip_ops(seq, m, rng);
     splice(seq, &drop, gain)
@@ -235,12 +325,12 @@ pub fn slip_read(
     (splice(seq, &drop, gain.clone()), splice(qual, &drop, gain))
 }
 
-/// The edits of [`slip_units`]: bases to drop and `(run end, bp)` copies to insert; draws as documented there.
-type SlipOps = (Vec<bool>, Vec<(usize, usize)>);
+/// The edits of [`slip_units`]: bases to drop and `(run end, unit_bp, reps)` copies to insert; draws as documented there.
+type SlipOps = (Vec<bool>, Vec<(usize, usize, usize)>);
 fn slip_ops(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> SlipOps {
     let mut drop = vec![false; seq.len()];
     let mut taken = vec![false; seq.len()];
-    let mut gain = Vec::new(); // (run end, bp): repeat seq[end - bp..end] before seq[end]
+    let mut gain = Vec::new(); // (run end, unit_bp, reps): repeat seq[end - unit_bp..end] reps times before seq[end]
     for p in (2..=6).rev() {
         let mut i = p;
         while i < seq.len() {
@@ -258,13 +348,16 @@ fn slip_ops(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> SlipOps 
                 && !taken[start..j].iter().any(|&t| t)
             {
                 taken[start..j].iter_mut().for_each(|t| *t = true);
-                if let Some((loss, bp)) =
+                if let Some((loss, units)) =
                     slip_event(m, run_probs(m, seq, start, j, p), j - start, p, rng)
                 {
                     if loss {
+                        let bp = units * p;
                         drop[j - bp..j].iter_mut().for_each(|d| *d = true);
+                    } else if m.geom > 0.0 {
+                        gain.push((j, p, units));
                     } else {
-                        gain.push((j, bp));
+                        gain.push((j, units * p, 1));
                     }
                 }
             }
@@ -274,8 +367,14 @@ fn slip_ops(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> SlipOps 
     (drop, gain)
 }
 
-/// One run's slip: `Some((is_loss, bp))` or `None`. One draw when `lose + add` > 0, a second for the size when
-/// `m.multi` > 0 and a slip happened (runs of >= 3 units).
+/// One run's slip: `Some((is_loss, units))` or `None`. One draw when `lose + add` > 0, a second for the size when
+/// `m.multi` > 0 (runs of >= 3 units) or `m.geom` > 0 and a slip happened.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss,
+    reason = "non-negative floor capped to MAX_GEOM_GAIN_UNITS / run units (<< 2^52)"
+)]
 fn slip_event(
     m: &SlipModel,
     (lose, add): (f64, f64),
@@ -290,29 +389,50 @@ fn slip_event(
     if u >= lose + add {
         return None;
     }
-    let two = m.multi > 0.0 && run_bp >= 3 * p && rng.unit_f64() < m.multi;
-    Some((u < lose, if two { 2 * p } else { p }))
+    let is_loss = u < lose;
+    let units = if m.geom > 0.0 {
+        // ponytail: geometric gain size capped at MAX_GEOM_GAIN_UNITS; upgrade: empirical large-event tail
+        let v = rng.unit_f64().max(f64::MIN_POSITIVE);
+        let extra = (v.ln() / m.geom.ln()).floor().max(0.0);
+        let max_u = if is_loss {
+            run_bp.div_euclid(p).saturating_sub(1).max(1)
+        } else {
+            MAX_GEOM_GAIN_UNITS
+        };
+        (1 + extra.min(max_u as f64) as usize).min(max_u)
+    } else if m.multi > 0.0 && run_bp >= 3 * p && rng.unit_f64() < m.multi {
+        2
+    } else {
+        1
+    };
+    Some((is_loss, units))
 }
 
-/// `seq` without the `drop` bases and with each `(end, bp)` copy of `seq[end - bp..end]` inserted before `seq[end]`.
-fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize)>) -> Vec<u8> {
+/// `seq` without the `drop` bases and with each `(end, unit_bp, reps)` copy of `seq[end - unit_bp..end]` inserted
+/// `reps` times before `seq[end]`.
+fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize, usize)>) -> Vec<u8> {
     gain.sort_unstable();
-    let mut out = Vec::with_capacity(seq.len() + gain.iter().map(|g| g.1).sum::<usize>());
+    let extra: usize = gain.iter().map(|g| g.1 * g.2).sum();
+    let mut out = Vec::with_capacity(seq.len() + extra);
     let mut g = gain.iter().peekable();
     for (k, (&b, &d)) in seq.iter().zip(drop).enumerate() {
-        while let Some(&&(end, bp)) = g.peek() {
+        while let Some(&&(end, unit_bp, reps)) = g.peek() {
             if end != k {
                 break;
             }
-            out.extend_from_slice(&seq[end - bp..end]);
+            for _ in 0..reps {
+                out.extend_from_slice(&seq[end - unit_bp..end]);
+            }
             g.next();
         }
         if !d {
             out.push(b);
         }
     }
-    for &(end, bp) in g {
-        out.extend_from_slice(&seq[end - bp..end]);
+    for &(end, unit_bp, reps) in g {
+        for _ in 0..reps {
+            out.extend_from_slice(&seq[end - unit_bp..end]);
+        }
     }
     out
 }
