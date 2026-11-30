@@ -137,7 +137,15 @@ impl super::NativeBasic {
     pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
         if let Some(b) = &self.qual_bins {
-            qualbins::apply(b, seq, &mut qual, rng);
+            let reg_sd = if b.3 { self.repeat_rates.4.4 } else { 0.0 };
+            let reg = (reg_sd > 0.0).then(|| super::context::region_mults(seq, reg_sd));
+            qualbins::apply(
+                b,
+                (reg.as_deref(), &self.indel_len.sub),
+                seq,
+                &mut qual,
+                rng,
+            );
         }
         if let Some((motif, rate, q)) = &self.context_sub {
             let read = seq.to_vec();
@@ -196,6 +204,7 @@ const KNOWN: &[&str] = &[
     "region_rate_sd",
     "del_len",
     "ins_len",
+    "sub_len",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -209,6 +218,7 @@ const KNOWN: &[&str] = &[
     "repeat_slip_bias_sd",
     "repeat_slip_units_max",
     "repeat_slip_units_free",
+    "repeat_slip_read_weight",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -216,6 +226,7 @@ const KNOWN: &[&str] = &[
     "context_sub_rate",
     "context_sub_qual",
     "qual_bins",
+    "qual_bins_scale",
     "qual_ramp",
     "qual_repeat_mult",
 ];
@@ -371,6 +382,7 @@ impl Shape {
             indel_len: super::IndelLen {
                 del: len_probs(def, "del_len", &["del_rate"], p),
                 ins: len_probs(def, "ins_len", &["ins_rate", "homopolymer_ins_rate"], p),
+                sub: len_probs(def, "sub_len", &["error_rate", "qual_bins"], p),
             },
             tags: tags(def, p),
             context_sub: context_sub(def, p),
