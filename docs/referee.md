@@ -4,6 +4,21 @@ The simulated benchmark state each tralala-sim release used to judge a caller re
 (not in git: they are large, and some derive from real-data calibration); this page pins them so a verdict can be
 reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-bench`, `C` = the unmirrored data tree.
 
+## Gate scripts (`tools/gate/`)
+
+The paired release gates are versioned here and tested on tiny synthetic cells (`tools/test_gate.py`: a PASS, a FAIL, a
+no-call record and a missing calls file each). Every gate prints `# <script> sha256:<file hash> git:<commit>` as its
+first line, so a verdict names the code that made it, and stops (exit 2) on a missing or empty calls VCF instead of
+scoring it as "no change".
+
+- `v2paired.py BASE CAND CELL...`: the one-het v2 / lock cells. Exact one-sided McNemar per cell x metric (Holm), per
+  cell x period (Holm) and a per-row catastrophe veto. Those cells hold only 3 loci, so they are an extra veto.
+- `ldgate.py BASE CAND CELL [CANDCELL] [--flip]`: the locus-diverse ld250 cell (252 catalogue loci, `background_alleles`).
+  One vote per locus: net newly wrong minus newly right over its cases, a one-sided sign test over the changed loci, Holm
+  0.05 over arm x metric (het2hom, falsehet, len), and a locus-cluster bootstrap of the error-rate change. CANDCELL is an
+  A/A run on a SEEDSALT copy.
+- `ldcall.sh`: catalogue-mode calls of one ld250 config (env `X CALLER REF TAG`, Slurm array index), written atomically.
+
 ## v0.6.0 — judged caller v0.5.0
 
 Caller v0.5.0 = `2e8232c` (code `d79aa42`, tag `it4P119`, the freeze BASE); full `rbase.sh` round vs `it4P117`
