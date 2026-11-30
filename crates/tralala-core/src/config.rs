@@ -273,6 +273,11 @@ pub enum Library {
         /// haplotypes: homozygous, since each interval is one haplotype at the library coverage.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         background_snps: Option<String>,
+        /// TSV `chrom  start0  end  allele1  allele2` (0-based, half-open) replacing a span of the `background`
+        /// intervals on copy 1 / copy 2 (`.` = the reference). With it every interval is two copies
+        /// `background{k}.c1.1` / `.c2.1`, each at half the library coverage (designed het / hom alleles).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        background_alleles: Option<String>,
         /// Whole-unit slips on background and paralog reads (`repeat_slip_*` / `repeat_gain_*` params as in a native
         /// adapter; library stutter never reaches those haplotypes). Empty: off.
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -543,6 +548,17 @@ impl Library {
     pub const fn haplotag(&self) -> Option<crate::library::Haplotag> {
         match self {
             Self::Wgs { haplotag, .. } => *haplotag,
+            _ => None,
+        }
+    }
+
+    /// The library's `background_alleles` TSV, when a WGS library sets it.
+    #[must_use]
+    pub fn background_alleles(&self) -> Option<&str> {
+        match self {
+            Self::Wgs {
+                background_alleles, ..
+            } => background_alleles.as_deref(),
             _ => None,
         }
     }

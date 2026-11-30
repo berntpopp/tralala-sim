@@ -301,7 +301,7 @@ fn amplicon_counts(
     library::largest_remainder(&weights, reads)
 }
 
-/// Genome `background`: one haploid job per interval at the library coverage (× `M` as in
+/// Genome `background`: one haploid job per interval (two half-coverage copies with `background_alleles`) at the library coverage (× `M` as in
 /// [`wgs_jobs`]), like a paralog: thinned, never stuttered, always off-target when adaptive.
 fn background_jobs<'a>(lib: &Library, li: usize, beds: &'a super::probes::Beds) -> Vec<Job<'a>> {
     let Library::Wgs { coverage, .. } = lib else {
@@ -312,8 +312,14 @@ fn background_jobs<'a>(lib: &Library, li: usize, beds: &'a super::probes::Beds) 
     let bed = beds.probes.get(&li);
     // ponytail: background ignores the sample sex (an interval on a contig the sample lacks
     // still gets reads); upgrade: a chrom_class per interval, as for loci.
+    // `background_alleles` makes each interval two copies, each at half the coverage.
+    let per_copy = if lib.background_alleles().is_some() {
+        0.5
+    } else {
+        1.0
+    };
     let bg = beds.background.get(&li).into_iter().flatten();
-    bg.map(|(chrom, p)| reference_job(chrom, p, bed, coverage * m))
+    bg.map(|(chrom, p)| reference_job(chrom, p, bed, coverage * m * per_copy))
         .collect()
 }
 

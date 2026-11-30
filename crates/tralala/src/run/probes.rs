@@ -1,4 +1,4 @@
-//! Library BED inputs: `probes = { bed, ... }`, `background = "<bed>"` and `background_snps` on `wgs`,
+//! Library BED inputs: `probes = { bed, ... }`, `background = "<bed>"`, `background_snps` and `background_alleles` on `wgs`,
 //! `cuts = "<bed>"` on `cas9`.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -34,19 +34,8 @@ pub(super) fn load(
     let (mut probes, mut cuts) = (BTreeMap::new(), BTreeMap::new());
     let mut background = BTreeMap::new();
     for (i, lib) in cfg.library.iter().enumerate() {
-        if let Some(path) = lib.background() {
-            let mut haps = load_background(cfg, (i, path), loci, inputs)?;
-            if let Some(snps) = lib.background_snps() {
-                let text = fs::read_to_string(snps).map_err(ctx(snps))?;
-                apply_background_snps(snps, &text, &mut haps)?;
-                inputs.insert(
-                    format!("background/{i}/snps"),
-                    Value::String(sha256_hex(text.as_bytes())),
-                );
-            }
+        if let Some(haps) = library_background(cfg, (i, lib), loci, inputs)? {
             background.insert(i, haps);
-        } else if lib.background_snps().is_some() {
-            return Err(format!("library {i}: background_snps needs background"));
         }
         match lib {
             Library::Wgs {
@@ -95,6 +84,41 @@ pub(super) fn load(
 /// by the fragment length.
 const MAX_BACKGROUND_BP: u64 = 100_000_000;
 const MAX_BACKGROUND_INTERVALS: usize = 10_000;
+
+/// Library `i`'s `background` haplotypes with its `background_snps` and `background_alleles` applied (`None`
+/// without a background; either TSV without one is an error).
+fn library_background(
+    cfg: &RunConfig,
+    (i, lib): (usize, &Library),
+    loci: &[Locus],
+    inputs: &mut BTreeMap<String, Value>,
+) -> Res<Option<Vec<(String, Assembled)>>> {
+    if let Some(path) = lib.background() {
+        let mut haps = load_background(cfg, (i, path), loci, inputs)?;
+        if let Some(snps) = lib.background_snps() {
+            let text = fs::read_to_string(snps).map_err(ctx(snps))?;
+            apply_background_snps(snps, &text, &mut haps)?;
+            inputs.insert(
+                format!("background/{i}/snps"),
+                Value::String(sha256_hex(text.as_bytes())),
+            );
+        }
+        if let Some(al) = lib.background_alleles() {
+            let text = fs::read_to_string(al).map_err(ctx(al))?;
+            haps = background_alleles(al, &text, &haps)?;
+            inputs.insert(
+                format!("background/{i}/alleles"),
+                Value::String(sha256_hex(text.as_bytes())),
+            );
+        }
+        return Ok(Some(haps));
+    } else if lib.background_snps().is_some() {
+        return Err(format!("library {i}: background_snps needs background"));
+    } else if lib.background_alleles().is_some() {
+        return Err(format!("library {i}: background_alleles needs background"));
+    }
+    Ok(None)
+}
 
 /// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
 /// `background{k}`, each with a single flank record onto the reference; records
@@ -206,6 +230,136 @@ fn apply_background_snps(path: &str, text: &str, haps: &mut [(String, Assembled)
     Ok(())
 }
 
+/// One `background_alleles` row: chrom, `[start0, end)` and the copy 1 / copy 2 replacement (`None` = reference).
+type AlleleRow = (String, u64, u64, [Option<Vec<u8>>; 2]);
+
+/// `background_alleles` rows sorted by chrom and start; a bad row or two overlapping rows stop the run.
+fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
+    let mut rows: Vec<AlleleRow> = Vec::new();
+    for (n, line) in text.lines().enumerate() {
+        if line.trim().is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let bad = |why: &str| format!("{path}: line {}: {why}", n + 1);
+        let f: Vec<&str> = line.split('\t').collect();
+        let [chrom, s, e, a1, a2] = f[..] else {
+            return Err(bad("chrom start0 end allele1 allele2 expected"));
+        };
+        let (Ok(s), Ok(e)) = (s.parse::<u64>(), e.parse::<u64>()) else {
+            return Err(bad("start0 and end must be integers"));
+        };
+        if s >= e {
+            return Err(bad("start0 must be below end"));
+        }
+        let allele = |a: &str| match a {
+            "." => Ok(None),
+            _ if a.bytes().all(|b| b"ACGT".contains(&b)) && !a.is_empty() => {
+                Ok(Some(a.as_bytes().to_vec()))
+            }
+            _ => Err(bad(&format!("allele {a:?}: ACGT or . expected"))),
+        };
+        rows.push((chrom.to_owned(), s, e, [allele(a1)?, allele(a2)?]));
+    }
+    rows.sort_by(|x, y| (&x.0, x.1).cmp(&(&y.0, y.1)));
+    for w in rows.windows(2) {
+        if w[0].0 == w[1].0 && w[1].1 < w[0].2 {
+            return Err(format!(
+                "{path}: rows {}:{}-{} and {}-{} overlap",
+                w[0].0, w[0].1, w[0].2, w[1].1, w[1].2
+            ));
+        }
+    }
+    Ok(rows)
+}
+
+/// Split every background haplotype into copies `{name}.c1.1` / `{name}.c2.1` and replace each row's span on a copy
+/// by its allele (`chrom start0 end allele1 allele2`, 0-based half-open, `.` = reference, alleles ACGT). The map keeps
+/// the reference flanks and marks a replaced span as unit 1 of segment `background_allele`. A span outside every
+/// interval, overlapping rows, a bad allele or a row without five fields stop the run.
+fn background_alleles(
+    path: &str,
+    text: &str,
+    haps: &[(String, Assembled)],
+) -> Res<Vec<(String, Assembled)>> {
+    let rows = parse_alleles(path, text)?;
+    let start = |h: &Assembled| match h.map[0].kind {
+        MapKind::Flank { ref_start0 } => ref_start0,
+        MapKind::Unit { .. } => unreachable!("background haplotypes start on a flank"),
+    };
+    for (chrom, s, e, _) in &rows {
+        let inside = haps.iter().any(|(c, h)| {
+            let a = start(h);
+            c == chrom && a <= *s && *e <= a + h.sequence.len() as u64
+        });
+        if !inside {
+            return Err(format!(
+                "{path}: {chrom}:{s}-{e} is in no background interval"
+            ));
+        }
+    }
+    let mut out = Vec::new();
+    for (chrom, h) in haps {
+        let a = start(h);
+        let mine: Vec<&AlleleRow> = rows
+            .iter()
+            .filter(|r| &r.0 == chrom && a <= r.1 && r.2 <= a + h.sequence.len() as u64)
+            .collect();
+        for copy in 0..2 {
+            out.push((chrom.clone(), edited_copy(chrom, h, (a, &mine), copy)));
+        }
+    }
+    Ok(out)
+}
+
+/// Copy `copy` (0 / 1) of background haplotype `h` on `chrom` (reference start `a`) with `rows`' alleles in place.
+fn edited_copy(
+    chrom: &str,
+    h: &Assembled,
+    (a, rows): (u64, &[&AlleleRow]),
+    copy: usize,
+) -> Assembled {
+    let end = a + h.sequence.len() as u64;
+    let (mut seq, mut map, mut pos) = (Vec::new(), Vec::new(), a);
+    let mut push = |seq: &mut Vec<u8>, bytes: &[u8], kind: MapKind| {
+        let hap_start = seq.len() as u64;
+        seq.extend_from_slice(bytes);
+        if !bytes.is_empty() {
+            map.push(MapRecord {
+                hap_start,
+                hap_end: seq.len() as u64,
+                kind,
+            });
+        }
+    };
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "background intervals are far below usize::MAX"
+    )]
+    let slice = |x: u64, y: u64| &h.sequence[(x - a) as usize..(y - a) as usize];
+    for (_, s, e, al) in rows {
+        let Some(allele) = &al[copy] else { continue };
+        push(&mut seq, slice(pos, *s), MapKind::Flank { ref_start0: pos });
+        let unit = MapKind::Unit {
+            segment: "background_allele".into(),
+            index: 1,
+            symbol: format!("{chrom}:{s}-{e}"),
+            variant: None,
+        };
+        push(&mut seq, allele, unit);
+        pos = *e;
+    }
+    push(
+        &mut seq,
+        slice(pos, end),
+        MapKind::Flank { ref_start0: pos },
+    );
+    Assembled {
+        name: format!("{}.c{}.1", h.name, copy + 1),
+        sequence: seq,
+        map,
+    }
+}
+
 fn read_checked(
     cfg: &RunConfig,
     path: &str,
@@ -253,6 +407,42 @@ mod tests {
                 map,
             },
         )]
+    }
+
+    #[test]
+    fn background_alleles_make_two_copies_and_stop_on_bad_rows() {
+        // chr1 [100, 108) = ACGTacgt: copy 1 gets GT -> GTGT at [102, 104), copy 2 stays reference there; both
+        // replace [106, 108) by A.
+        let out = background_alleles(
+            "a",
+            "chr1\t102\t104\tGTGT\t.\nchr1\t106\t108\tA\tA\n",
+            &haps(),
+        )
+        .unwrap();
+        let names: Vec<&str> = out.iter().map(|(_, h)| h.name.as_str()).collect();
+        assert_eq!(names, ["background1.c1.1", "background1.c2.1"]);
+        assert_eq!(out[0].1.sequence, b"ACGTGTacA");
+        assert_eq!(out[1].1.sequence, b"ACGTacA");
+        for (_, h) in &out {
+            // gap-free map from 0 to the end; flanks keep their reference coordinate
+            assert_eq!(h.map[0].hap_start, 0);
+            assert!(h.map.windows(2).all(|w| w[0].hap_end == w[1].hap_start));
+            assert_eq!(h.map.last().unwrap().hap_end, h.sequence.len() as u64);
+        }
+        assert_eq!(out[0].1.map[2].kind, MapKind::Flank { ref_start0: 104 });
+        // no rows: two reference copies
+        let plain = background_alleles("a", "", &haps()).unwrap();
+        assert!(plain.iter().all(|(_, h)| h.sequence == b"ACGTacgt"));
+        for bad in [
+            "chr1\t102\t104\tGT\n",
+            "chr1\t104\t102\tA\t.\n",
+            "chr1\t102\t104\tGTN\t.\n",
+            "chr1\t106\t110\tA\t.\n",
+            "chr2\t102\t104\tA\t.\n",
+            "chr1\t102\t105\tA\t.\nchr1\t104\t106\tC\t.\n",
+        ] {
+            assert!(background_alleles("a", bad, &haps()).is_err(), "{bad:?}");
+        }
     }
 
     #[test]
