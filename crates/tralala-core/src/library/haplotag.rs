@@ -6,7 +6,8 @@ use crate::rng::Stream;
 
 /// Library `haplotag`: aligned records get `HP:i:1` / `HP:i:2` from the simulated chromosome copy (`c1` / `c2`). An
 /// `untagged` share of reads gets no tag and a `wrong` share gets the other copy's. Background haplotypes have no copy
-/// and get a random one at the same rates. Paralog and off-target reads (sampled from another locus) get a random HP
+/// and get a random one at the same rates; their `background_alleles` copies (`background{k}.c1.1`) keep their copy.
+/// Paralog and off-target reads (sampled from another locus) get a random HP
 /// with half of them untagged, as phasing against the wrong SNVs gives.
 /// ponytail: one phase block per contig and per-read draws, ignoring where het SNVs (and so tags) are missing; upgrade:
 /// tags from the simulated SNVs a read covers, with block switches.
@@ -37,7 +38,7 @@ impl Haplotag {
         p
     }
 
-    /// The HP of a read from manifest haplotype `hap` (`{pack}.c{1|2}.{k}`, `background{k}`, `{pack}.paralog{k}`) and
+    /// The HP of a read from manifest haplotype `hap` (`{pack}.c{1|2}.{k}`, `background{k}[.c{1|2}.1]`, `{pack}.paralog{k}`) and
     /// `molecule` (`off_target` is foreign; other molecules keep their parent's copy), or `None` for untagged.
     pub fn hp(&self, hap: &str, molecule: Option<&str>, rng: &mut Stream) -> Option<u8> {
         let copy = if molecule == Some("off_target") {
@@ -98,6 +99,12 @@ mod tests {
             "{u} {h1} {h2}"
         );
         let [u, h1, h2] = shares(t, "HD_HTT.c2.3", Some("stutter:+1:cag:0"));
+        assert!(
+            near(u, 0.07) && near(h1, 0.93 * 0.015) && near(h2, 0.93 * 0.985),
+            "{u} {h1} {h2}"
+        );
+        // `background_alleles` copies are tagged by copy like locus haplotypes
+        let [u, h1, h2] = shares(t, "background4.c2.1", None);
         assert!(
             near(u, 0.07) && near(h1, 0.93 * 0.015) && near(h2, 0.93 * 0.985),
             "{u} {h1} {h2}"
