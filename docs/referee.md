@@ -18,6 +18,10 @@ scoring it as "no change".
   0.05 over arm x metric (het2hom, falsehet, len), and a locus-cluster bootstrap of the error-rate change. CANDCELL is an
   A/A run on a SEEDSALT copy.
 - `ldcall.sh`: catalogue-mode calls of one ld250 config (env `X CALLER REF TAG`, Slurm array index), written atomically.
+- Identity checks between two caller tags over cells (`A B CELL...`): `filtdiff.py` (GT/REPCN changes and FILTER
+  transitions), `gqdiff.py` (GQ moves at unchanged calls) and `chgtruth.py` (changed calls judged against `truth.json`:
+  closer / further / same). A sweep called by one tag only, an empty calls file or a run with no sweep called by both
+  stops them (exit 2), so a missing call set never reads as "0 changed".
 
 ## v0.6.0 — judged caller v0.5.0
 

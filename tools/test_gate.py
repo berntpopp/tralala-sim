@@ -47,6 +47,22 @@ def ldcell(root, wrong=0, drop=False):
         (d / "calls.vcf").write_text(HEAD + recs)
 
 
+def packcell(root, b_repcn="10/11", b_gq="30", drop_b=False):
+    """Two pack-mode sweeps; tag A calls L1 10/11 GQ 30 PASS, tag B as given; truth 10/11 (truth.json, no config)."""
+    for i in range(2):
+        sw = root / "runs" / "ont15" / "cfg" / f"sweep-{i:04d}"
+        sw.mkdir(parents=True)
+        (sw / "truth.json").write_text('[{"locus": "L1", "copy": 1, "fraction": 1.0, "segments": [{"id": "body", "units": 10}]},'
+                                       ' {"locus": "L1", "copy": 2, "fraction": 1.0, "segments": [{"id": "body", "units": 11}]}]')
+        for tag, cn, gq in (("A", "10/11", "30"), ("B", b_repcn, b_gq)):
+            if drop_b and tag == "B" and i == 1:
+                continue
+            d = sw / "bench" / f"L0.native_ont.{tag}.tralala_pack"
+            d.mkdir(parents=True)
+            (d / "calls.vcf").write_text(HEAD + f"chr1\t100\tL1\tA\t.\t.\tPASS\tTRID=L1\tGT:REPCN:GQ\t0/1:{cn}:{gq}\n")
+            (d / "calls.tsv").write_text(f"locus\trepcn\tgt\nL1\t{cn}\t0/1\n")
+
+
 class Gates(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
@@ -87,6 +103,27 @@ class Gates(unittest.TestCase):
         r = run("ldgate.py", "B", "C", c)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("missing or empty calls", r.stderr)
+
+    def test_identity_checks_count_changes_and_stop_on_a_missing_tag(self):
+        same, moved = self.d / "same", self.d / "moved"
+        packcell(same)
+        packcell(moved, b_repcn="10/10", b_gq="9")
+        r = run("filtdiff.py", "A", "B", same)
+        self.assertTrue(r.stdout.startswith("# filtdiff.py sha256:"), r.stdout)
+        self.assertIn("rows 2 GT/REPCN changed 0", r.stdout)
+        self.assertIn("rows 2 GT/REPCN changed 2", run("filtdiff.py", "A", "B", moved).stdout)
+        self.assertIn("GQ changed 0", run("gqdiff.py", "A", "B", same).stdout)
+        r = run("chgtruth.py", "A", "B", moved)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("'further': 2", r.stdout)
+        half = self.d / "half"
+        packcell(half, drop_b=True)
+        for tool in ("filtdiff.py", "gqdiff.py", "chgtruth.py"):
+            r = run(tool, "A", "B", half)
+            self.assertNotEqual(r.returncode, 0, tool)
+            self.assertIn("missing or empty", r.stderr, tool)
+            r = run(tool, "A", "Z", same)  # tag Z never called: nothing to compare is an error, not "0 changed"
+            self.assertNotEqual(r.returncode, 0, tool)
 
 
 if __name__ == "__main__":
