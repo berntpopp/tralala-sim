@@ -180,8 +180,10 @@ fn region_mult(key: u64, sd: f64) -> f64 {
     (sd * z - 0.5 * sd * sd).exp().min(8.0)
 }
 
-/// Per-base regional flank error-rate multiplier, anchored on canonical 12-mers (~512 bp spacing, skipping period 1-2
-/// repeats) so reads on both strands and at any offset share the exact same genomic block multipliers (mean 1, sd `sd`).
+/// Per-base regional flank error-rate multiplier (mean 1, sd `sd`), anchored on canonical 12-mers (~512 bp spacing,
+/// skipping period 1-2 repeats): a block between two anchors is keyed on the pair, so reads on both strands and at any
+/// offset share it. ponytail: a read's edge blocks (before its first anchor, after its last) are keyed on that one anchor,
+/// so their level depends on where the read starts; upgrade: key edges on genomic neighbour anchors.
 pub(super) fn region_mults(seq: &[u8], sd: f64) -> Vec<f64> {
     const MASK24: u32 = (1u32 << 24) - 1;
     let mut anchors: Vec<(usize, u32)> = Vec::new();

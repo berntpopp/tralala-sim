@@ -581,6 +581,10 @@ pub(super) fn unit_slip(
     if bias_sd.is_some_and(|x| !(x.is_finite() && x >= 0.0)) {
         p.push("param repeat_slip_bias_sd must be finite and >= 0".into());
     }
+    // the bias tilts loss against gain, so with no period setting both it would silently do nothing
+    if any && bias_sd.is_some_and(|x| x > 0.0) && !out.iter().any(|&(l, g)| l > 0.0 && g > 0.0) {
+        p.push("param repeat_slip_bias_sd > 0 needs a period with both repeat_slip_* and repeat_gain_* > 0".into());
+    }
     for (key, set) in [
         ("repeat_slip_scale", scale.is_some()),
         ("repeat_slip_multi", multi.is_some()),
