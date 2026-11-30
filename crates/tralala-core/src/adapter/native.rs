@@ -49,22 +49,9 @@ pub struct NativeBasic {
     pub read_len_sd: u32,
     pub ins_rate: f64,
     pub del_rate: f64,
-    /// Deletion and insertion probabilities per base inside tandem repeats of period 2-6 and at least 12 bp (homopolymer
-    /// runs of 3+ inside them keep the flank rates), instead of `del_rate` / `ins_rate` (params `repeat_del_rate`,
-    /// `repeat_ins_rate`; `None`: the flank rate). Real ONT reads are deletion-prone in flanks and homopolymers but read
-    /// such repeats at their true length, with few scattered indels (#162, #257). Sixth entry: per run (spread over its
-    /// bases) with `repeat_indel_scale = "run"`: real HG002 ONT non-unit errors stay flat with size (0.026 -> 0.015).
-    /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
-    /// `homopolymer_del_rate`, `homopolymer_min`, default 5), one rate per run length from the min, the last for all
-    /// longer runs, taking precedence over the other rates there: real ONT drops a base of a (C)8 run in about a fifth
-    /// of reads (#261); real `HiFi` deletions grow with the run length. `repeat_hp_min`: inside repeats only runs of at
-    /// least it (AAA in AAAT repeats keeps the repeat rate: real HG002 ONT period-4 non-unit errors 2.7 %, not 9.0 %).
-    /// Fourth entry: per-read probability that a tandem repeat run of period 2 / 3 / 4-6 (>= 12 bp) loses one whole
-    /// unit (params `repeat_slip_2`, `repeat_slip_3`, `repeat_slip_4plus`): real ONT reads at reference-length STRs are
-    /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258). The matching
-    /// gain of one unit (params `repeat_gain_2`, `repeat_gain_3`, `repeat_gain_4plus`; same draw, so a run never both
-    /// loses and gains): real HG002 ONT at hom-ref dinucleotides gains a unit as often as it loses one (+1 7.6 %,
-    /// -1 6.8 % of reads vs `HiFi` 1.1 / 1.2 % at the same loci).
+    /// Context-aware error rates: in-repeat del/ins (`repeat_del_rate`, `repeat_ins_rate`, scaled per base or per run
+    /// via `repeat_indel_scale`), homopolymer del/ins (`homopolymer_*`, `repeat_hp_min`), whole-unit slips
+    /// (`repeat_slip_*`, `repeat_gain_*`), and per-read / regional multipliers (`read_rate_*`, `region_rate_sd`).
     pub repeat_rates: RepeatRates,
     /// Lengths of every drawn deletion / insertion event (params `del_len`, `ins_len`; unset: 1 bp, no draw).
     pub indel_len: IndelLen,

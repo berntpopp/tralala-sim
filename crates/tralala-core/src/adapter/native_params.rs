@@ -137,7 +137,7 @@ impl super::NativeBasic {
     pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
         if let Some(b) = &self.qual_bins {
-            let reg_sd = self.repeat_rates.4.4;
+            let reg_sd = if b.3 { self.repeat_rates.4.4 } else { 0.0 };
             let reg = (reg_sd > 0.0).then(|| super::context::region_mults(seq, reg_sd));
             qualbins::apply(
                 b,
@@ -226,6 +226,7 @@ const KNOWN: &[&str] = &[
     "context_sub_rate",
     "context_sub_qual",
     "qual_bins",
+    "qual_bins_scale",
     "qual_ramp",
     "qual_repeat_mult",
 ];

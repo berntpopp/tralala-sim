@@ -11,8 +11,8 @@ use super::{AdapterDef, param, substitute};
 use crate::rng::Stream;
 
 /// `(phred, share, error)` bins, the first the high-quality one, the ramp along the read, the share multipliers inside
-/// tandem repeats of period 2, 3 and 4-6, and the per-read scale (1.0 when `read_rate_*` is off).
-pub(crate) type QualBins = (Vec<(u8, f64, f64)>, f64, [f64; 3], f64);
+/// tandem repeats of period 2, 3 and 4-6, whether `qual_bins_scale` is enabled, and the per-read scale (1.0 when off).
+pub(crate) type QualBins = (Vec<(u8, f64, f64)>, f64, [f64; 3], bool, f64);
 
 /// Shortest run a tandem repeat needs, as `native_context::tandem_repeats`.
 const REPEAT_MIN_BP: usize = 12;
@@ -25,10 +25,12 @@ const REPEAT_MIN_BP: usize = 12;
 pub(super) fn qual_bins(def: &AdapterDef, p: &mut Vec<String>) -> Option<QualBins> {
     let ramp: Option<f64> = param(def, "qual_ramp", p);
     let rep = def.params.get("qual_repeat_mult");
+    let scale_raw = def.params.get("qual_bins_scale");
     let Some(text) = def.params.get("qual_bins") else {
         for (k, on) in [
             ("qual_ramp", ramp.is_some()),
             ("qual_repeat_mult", rep.is_some()),
+            ("qual_bins_scale", scale_raw.is_some()),
         ] {
             if on {
                 p.push(format!("param {k} needs qual_bins"));
@@ -36,6 +38,7 @@ pub(super) fn qual_bins(def: &AdapterDef, p: &mut Vec<String>) -> Option<QualBin
         }
         return None;
     };
+    let scale_on = bins_scale(def, scale_raw, p);
     let mult = repeat_mult(rep, p);
     let mut bins = Vec::new();
     for t in text.split(',') {
@@ -74,7 +77,29 @@ pub(super) fn qual_bins(def: &AdapterDef, p: &mut Vec<String>) -> Option<QualBin
             p.push(format!("param qual_bins replaces {k}: unset it"));
         }
     }
-    Some((bins, ramp, mult, 1.0))
+    Some((bins, ramp, mult, scale_on, 1.0))
+}
+
+/// `qual_bins_scale`: `"true"` or `"false"` (default); when `"true"`, needs `read_rate_sd`, `read_rate_mix` or `region_rate_sd`.
+fn bins_scale(def: &AdapterDef, raw: Option<&String>, p: &mut Vec<String>) -> bool {
+    match raw.map(String::as_str) {
+        None | Some("false") => false,
+        Some("true") => {
+            if !["read_rate_sd", "read_rate_mix", "region_rate_sd"]
+                .iter()
+                .any(|k| def.params.contains_key(*k))
+            {
+                p.push("param qual_bins_scale = \"true\" needs read_rate_sd, read_rate_mix or region_rate_sd".into());
+            }
+            true
+        }
+        Some(v) => {
+            p.push(format!(
+                "param qual_bins_scale must be true or false, not {v:?}"
+            ));
+            false
+        }
+    }
 }
 
 /// `qual_repeat_mult`: three multipliers in [1, 4] (periods 2, 3, 4-6), all 1 when unset.
@@ -114,12 +139,27 @@ fn periods(seq: &[u8]) -> Vec<u8> {
     per
 }
 
+/// Effective `(share_mult, err_overflow)` for `qual_bins` lower bins (exact `base_m` when unscaled).
+#[expect(clippy::float_cmp, reason = "exact 1.0 when per-read scaling is off")]
+fn scale_mult(base_m: f64, rest: f64, read_scale: f64, reg: Option<f64>) -> (f64, f64) {
+    if read_scale == 1.0 && reg.is_none() {
+        return (base_m, 1.0);
+    }
+    let raw_m = base_m * read_scale * reg.unwrap_or(1.0);
+    let low_sum = rest * raw_m;
+    if low_sum > 1.0 {
+        (raw_m / low_sum, low_sum)
+    } else {
+        (raw_m, 1.0)
+    }
+}
+
 /// Draw each base's bin (two draws: bin, then substitution), substitute with the bin's error and write its Phred+33.
 /// When `read_scale` or `reg` scales the lower-bin share above 1.0, the lower bins keep their relative shares and the
 /// overflow scales their error probability (monotone, no shadowing of lower bins; byte-identical when scale == 1 and
 /// `sub_len` is empty).
 pub(super) fn apply(
-    (bins, ramp, mult, read_scale): &QualBins,
+    (bins, ramp, mult, _, read_scale): &QualBins,
     (reg, sub_len): (Option<&[f64]>, &[f64]),
     seq: &mut [u8],
     qual: &mut [u8],
@@ -144,13 +184,7 @@ pub(super) fn apply(
         )]
         let base_m = (1.0 + ramp * (i as f64 / n - 0.5))
             * [1.0, mult[0], mult[1], mult[2]][usize::from(per[i]).saturating_sub(1).min(3)];
-        let raw_m = base_m * *read_scale * reg.map_or(1.0, |r| r[i]);
-        let low_sum = rest * raw_m;
-        let (m, err_ovf) = if low_sum > 1.0 {
-            (raw_m / low_sum, low_sum)
-        } else {
-            (raw_m, 1.0)
-        };
+        let (m, err_ovf) = scale_mult(base_m, rest, *read_scale, reg.map(|r| r[i]));
         let mut u = rng.unit_f64();
         let mut pick = bins[0];
         for &bin in &bins[1..] {
@@ -256,6 +290,15 @@ mod tests {
             ),
             (vec![("qual_ramp", "1")], "needs qual_bins"),
             (vec![("qual_repeat_mult", "1,1.5,1.4")], "needs qual_bins"),
+            (vec![("qual_bins_scale", "true")], "needs qual_bins"),
+            (
+                vec![("qual_bins", "37:1:0"), ("qual_bins_scale", "yes")],
+                "true or false",
+            ),
+            (
+                vec![("qual_bins", "37:1:0"), ("qual_bins_scale", "true")],
+                "needs read_rate_sd",
+            ),
             (
                 vec![("qual_bins", "37:1:0"), ("qual_repeat_mult", "1,5,1")],
                 "three values",
@@ -326,16 +369,28 @@ mod tests {
             NativeBasic::from_def(&def).unwrap()
         };
         let plain = mk("");
-        let zero = mk(", read_rate_sd = \"0\", region_rate_sd = \"0\"");
+        // Existing configs with qual_bins + read_rate_sd / region_rate_sd stay byte-identical without qual_bins_scale
+        let uncoupled = mk(", read_rate_sd = \"0.6\", region_rate_sd = \"0.5\"");
+        let off =
+            mk(", qual_bins_scale = \"false\", read_rate_sd = \"0.6\", region_rate_sd = \"0.5\"");
         let od = mk(
-            ", read_rate_sd = \"1.4\", read_rate_mix = \"0.05:8\", read_rate_max = \"20\", region_rate_sd = \"0.5\", sub_len = \"0.85,0.12,0.03\"",
+            ", qual_bins_scale = \"true\", read_rate_sd = \"1.4\", read_rate_mix = \"0.05:8\", read_rate_max = \"20\", region_rate_sd = \"0.5\", sub_len = \"0.85,0.12,0.03\"",
         );
         let seq = b"ACGTTGCAAGTCCATGCTAGTCGA".repeat(7);
         let seq = &seq[..150];
-        // Unset / 0 params are byte-identical
         for s in 0..20 {
             let a = plain.record(s, seq, true, &mut Stream::new(s, "qb"));
-            let b = zero.record(s, seq, true, &mut Stream::new(s, "qb"));
+            let u = uncoupled.record(s, seq, true, &mut Stream::new(s, "qb"));
+            let f = off.record(s, seq, true, &mut Stream::new(s, "qb"));
+            // note: uncoupled consumes 1 per_read RNG draw before with_errors, so compare uncoupled vs off
+            assert_eq!((&u.seq, &u.qual), (&f.seq, &f.qual));
+            assert_eq!(a.qual.len(), u.qual.len());
+        }
+        // Without read_rate_sd/mix, region_rate_sd alone with qual_bins_scale unset is bit-for-bit identical to plain
+        let reg_only = mk(", region_rate_sd = \"0.8\"");
+        for s in 0..20 {
+            let a = plain.record(s, seq, true, &mut Stream::new(s, "qb"));
+            let b = reg_only.record(s, seq, true, &mut Stream::new(s, "qb"));
             assert_eq!((a.seq, a.qual), (b.seq, b.qual));
         }
         // Overdispersed qual_bins raises per-read sub var/mean well above Poisson ~1 and creates adjacent bursts
@@ -372,7 +427,7 @@ mod tests {
             &mut p,
         )
         .unwrap();
-        b.3 = 20.0;
+        b.4 = 20.0;
         let (mut s2, mut q2) = (vec![b'A'; 4000], vec![0; 4000]);
         apply(
             &b,

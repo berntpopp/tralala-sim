@@ -83,7 +83,7 @@ fn qual_bins_scaling_and_tier3_params_are_byte_identical_across_threads() {
         r#"id = "native_reg"
 platform = "illumina"
 kind = "native"
-params = { read_len = "151", fragment_mean = "350", fragment_sd = "80", fragment_shape = "lognormal", qual_bins = "37:0.86:0.00014,25:0.08:0.0035,11:0.06:0.10", qual_ramp = "1.2", qual_repeat_mult = "1,1.45,1.35", sub_len = "0.88,0.10,0.02", del_rate = "0.0001", ins_rate = "0.0001", read_rate_sd = "1.8", read_rate_max = "50", region_rate_sd = "1.0", repeat_slip_2 = "0.01", repeat_gain_2 = "0.01", repeat_slip_read_weight = "0.25,0.40" }
+params = { read_len = "151", fragment_mean = "350", fragment_sd = "80", fragment_shape = "lognormal", qual_bins = "37:0.86:0.00014,25:0.08:0.0035,11:0.06:0.10", qual_bins_scale = "true", qual_ramp = "1.2", qual_repeat_mult = "1,1.45,1.35", sub_len = "0.88,0.10,0.02", del_rate = "0.0001", ins_rate = "0.0001", read_rate_sd = "1.8", read_rate_max = "50", region_rate_sd = "1.0", repeat_slip_2 = "0.01", repeat_gain_2 = "0.01", repeat_slip_geom = "0.12", repeat_slip_read_weight = "0.25,0.40" }
 "#,
     )
     .unwrap();

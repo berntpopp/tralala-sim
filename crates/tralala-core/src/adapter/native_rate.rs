@@ -70,16 +70,22 @@ pub(super) fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
 }
 
 /// `repeat_slip_read_weight`: `rate,size` weights in `[0, 3]` coupling repeat slip rate and size to the per-read
-/// multiplier; requires `read_rate_sd` or `read_rate_mix` and a `repeat_slip_*` / `repeat_gain_*` rate.
+/// multiplier; requires `read_rate_sd` or `read_rate_mix` and a `repeat_slip_*` / `repeat_gain_*` rate. When `size > 0`,
+/// also requires `repeat_slip_geom` (in `(0, 0.85]`) or `repeat_slip_multi` (in `(0, 0.95]`).
 fn slip_read_weight(def: &AdapterDef, has_rate: bool, p: &mut Vec<String>) -> [f64; 2] {
     let mut sw = [0.0; 2];
     let Some(spec) = def.params.get("repeat_slip_read_weight") else {
         return sw;
     };
-    let v: Vec<f64> = spec
-        .split(',')
-        .filter_map(|x| x.trim().parse().ok())
-        .collect();
+    let parts: Vec<&str> = spec.split(',').collect();
+    let parsed = match parts.as_slice() {
+        [a, b] => a
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .zip(b.trim().parse::<f64>().ok()),
+        _ => None,
+    };
     let has_slip = def.params.keys().any(|k| {
         matches!(
             k.as_str(),
@@ -91,8 +97,30 @@ fn slip_read_weight(def: &AdapterDef, has_rate: bool, p: &mut Vec<String>) -> [f
                 | "repeat_gain_4plus"
         )
     });
-    if v.len() == 2 && v.iter().all(|x| (0.0..=3.0).contains(x)) && has_rate && has_slip {
-        sw.copy_from_slice(&v);
+    if let Some((rw, sz)) = parsed
+        && (0.0..=3.0).contains(&rw)
+        && (0.0..=3.0).contains(&sz)
+        && has_rate
+        && has_slip
+    {
+        if sz > 0.0 {
+            let geom = def
+                .params
+                .get("repeat_slip_geom")
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(0.0);
+            let multi = def
+                .params
+                .get("repeat_slip_multi")
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(0.0);
+            if geom <= 0.0 && multi <= 0.0 {
+                p.push("param repeat_slip_read_weight size > 0 needs repeat_slip_geom or repeat_slip_multi > 0".into());
+            } else if geom > 0.85 || multi > 0.95 {
+                p.push("param repeat_slip_read_weight size > 0 requires repeat_slip_geom <= 0.85 and repeat_slip_multi <= 0.95".into());
+            }
+        }
+        sw = [rw, sz];
     } else {
         p.push("param repeat_slip_read_weight must be rate,size in [0, 3], with read_rate_sd/mix and a repeat_slip_*/repeat_gain_* rate".into());
     }
@@ -166,31 +194,38 @@ impl super::super::NativeBasic {
         );
         c.repeat_rates.0 = self.repeat_rates.0.map(|r| (r * gi).min(1.0));
         c.repeat_rates.1 = self.repeat_rates.1.map(|r| (r * gi).min(1.0));
-        if let Some(qb) = c.qual_bins.as_mut() {
-            qb.3 = gs;
+        if let Some(qb) = c.qual_bins.as_mut()
+            && qb.3
+        {
+            qb.4 = gs;
         }
         if let Some(h) = c.repeat_rates.2.as_mut() {
             h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
             h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
         }
         if let Some(sm) = c.repeat_rates.3.as_mut() {
-            if sw[0] > 0.0 {
-                let gr = pow(sw[0]);
-                for (l, g) in &mut sm.rates {
-                    (*l, *g) = ((*l * gr).min(1.0), (*g * gr).min(1.0));
-                }
-            }
-            if sw[1] > 0.0 {
-                let gsz = pow(sw[1]);
-                if sm.geom > 0.0 {
-                    sm.geom = (sm.geom * gsz).min(0.85);
-                }
-                if sm.multi > 0.0 {
-                    sm.multi = (sm.multi * gsz).min(0.95);
-                }
-            }
+            scale_slip(sm, sw, &pow);
         }
         Some(c)
+    }
+}
+
+/// Apply per-read slip rate and size weights to `sm` (no-op when both weights are 0).
+fn scale_slip(sm: &mut super::super::context::SlipModel, sw: [f64; 2], pow: &impl Fn(f64) -> f64) {
+    if sw[0] > 0.0 {
+        let gr = pow(sw[0]);
+        for (l, g) in &mut sm.rates {
+            (*l, *g) = ((*l * gr).min(1.0), (*g * gr).min(1.0));
+        }
+    }
+    if sw[1] > 0.0 {
+        let gsz = pow(sw[1]);
+        if sm.geom > 0.0 {
+            sm.geom = (sm.geom * gsz).min(0.85);
+        }
+        if sm.multi > 0.0 {
+            sm.multi = (sm.multi * gsz).min(0.95);
+        }
     }
 }
 
@@ -317,8 +352,25 @@ mod tests {
             noisy_geom.first(),
             clean_geom.first()
         );
-        assert!(mk(", repeat_slip_read_weight = \"0.2\"").is_err());
-        assert!(mk(", repeat_slip_read_weight = \"-0.1,0.2\"").is_err());
+        for bad in [
+            ", repeat_slip_read_weight = \"0.2\"",
+            ", repeat_slip_read_weight = \"-0.1,0.2\"",
+            ", repeat_slip_read_weight = \"0.2,,0.3\"",
+            ", repeat_slip_read_weight = \"0.2,0.3,x\"",
+        ] {
+            assert!(mk(bad).is_err(), "{bad}");
+        }
+        // size > 0 requires repeat_slip_geom (<= 0.85) or repeat_slip_multi (<= 0.95)
+        for bad_spec in [
+            "read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.002\", read_rate_mix = \"0.1:20\", repeat_slip_2 = \"0.02\", repeat_slip_read_weight = \"0.2,0.3\"",
+            "read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.002\", read_rate_mix = \"0.1:20\", repeat_slip_2 = \"0.02\", repeat_slip_geom = \"0.9\", repeat_slip_read_weight = \"0.2,0.3\"",
+        ] {
+            let def = AdapterDef::from_toml(&format!(
+                "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ {bad_spec} }}\n"
+            ))
+            .unwrap();
+            assert!(NativeBasic::from_def(&def).is_err(), "{bad_spec}");
+        }
     }
 
     #[test]
