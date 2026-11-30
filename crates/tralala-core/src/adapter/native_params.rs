@@ -196,6 +196,7 @@ const KNOWN: &[&str] = &[
     "region_rate_sd",
     "del_len",
     "ins_len",
+    "sub_len",
     "repeat_slip_2",
     "repeat_slip_3",
     "repeat_slip_4plus",
@@ -209,6 +210,7 @@ const KNOWN: &[&str] = &[
     "repeat_slip_bias_sd",
     "repeat_slip_units_max",
     "repeat_slip_units_free",
+    "repeat_slip_read_weight",
     "end_junk_pct",
     "foldback_pct",
     "duplicate_clip_bp",
@@ -371,6 +373,7 @@ impl Shape {
             indel_len: super::IndelLen {
                 del: len_probs(def, "del_len", &["del_rate"], p),
                 ins: len_probs(def, "ins_len", &["ins_rate", "homopolymer_ins_rate"], p),
+                sub: len_probs(def, "sub_len", &["error_rate"], p),
             },
             tags: tags(def, p),
             context_sub: context_sub(def, p),

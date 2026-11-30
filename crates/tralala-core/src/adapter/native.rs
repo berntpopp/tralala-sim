@@ -258,7 +258,8 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let &(rep_del, rep_ins, ref hp_del, _, (_, _, _, _, reg_sd), per_run) = &self.repeat_rates;
+        let &(rep_del, rep_ins, ref hp_del, _, (_, _, _, _, reg_sd, _), per_run) =
+            &self.repeat_rates;
         let reps = rep_del
             .or(rep_ins)
             .map(|_| tandem_repeats(bases, hp_del.as_ref()));
@@ -290,7 +291,7 @@ impl NativeBasic {
                 continue;
             }
             if self.error_rate > 0.0 && rng.unit_f64() < scale(self.error_rate, i) {
-                out.push(substitute(b, rng));
+                self.indel_len.substitute(&mut out, b, &mut it, rng);
             } else {
                 out.push(b);
             }

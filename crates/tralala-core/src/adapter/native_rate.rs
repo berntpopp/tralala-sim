@@ -2,8 +2,15 @@
 
 use super::{AdapterDef, param};
 
-/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp), cap and regional context sd.
-pub(crate) type ReadRate = (f64, Option<(f64, f64)>, [f64; 3], Option<f64>, f64);
+/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp), cap, regional sd and slip weights `(rate, size)`.
+pub(crate) type ReadRate = (
+    f64,
+    Option<(f64, f64)>,
+    [f64; 3],
+    Option<f64>,
+    f64,
+    [f64; 2],
+);
 
 /// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
 /// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
@@ -58,7 +65,38 @@ pub(super) fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
     if !(0.0..=2.0).contains(&reg_sd) {
         p.push("param region_rate_sd must be in [0, 2]".into());
     }
-    (sd, mix, w, max, reg_sd)
+    let sw = slip_read_weight(def, sd > 0.0 || mix.is_some(), p);
+    (sd, mix, w, max, reg_sd, sw)
+}
+
+/// `repeat_slip_read_weight`: `rate,size` weights in `[0, 3]` coupling repeat slip rate and size to the per-read
+/// multiplier; requires `read_rate_sd` or `read_rate_mix` and a `repeat_slip_*` / `repeat_gain_*` rate.
+fn slip_read_weight(def: &AdapterDef, has_rate: bool, p: &mut Vec<String>) -> [f64; 2] {
+    let mut sw = [0.0; 2];
+    let Some(spec) = def.params.get("repeat_slip_read_weight") else {
+        return sw;
+    };
+    let v: Vec<f64> = spec
+        .split(',')
+        .filter_map(|x| x.trim().parse().ok())
+        .collect();
+    let has_slip = def.params.keys().any(|k| {
+        matches!(
+            k.as_str(),
+            "repeat_slip_2"
+                | "repeat_slip_3"
+                | "repeat_slip_4plus"
+                | "repeat_gain_2"
+                | "repeat_gain_3"
+                | "repeat_gain_4plus"
+        )
+    });
+    if v.len() == 2 && v.iter().all(|x| (0.0..=3.0).contains(x)) && has_rate && has_slip {
+        sw.copy_from_slice(&v);
+    } else {
+        p.push("param repeat_slip_read_weight must be rate,size in [0, 3], with read_rate_sd/mix and a repeat_slip_*/repeat_gain_* rate".into());
+    }
+    sw
 }
 
 /// `repeat_indel_scale`: `base` (default: `repeat_del_rate` / `repeat_ins_rate` per base) or `run` (per repeat run,
@@ -91,7 +129,7 @@ impl super::super::NativeBasic {
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
     pub(crate) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix, wt, max, _) = self.repeat_rates.4;
+        let (s, mix, wt, max, _, sw) = self.repeat_rates.4;
         if s <= 0.0 && mix.is_none() {
             return None;
         }
@@ -131,6 +169,23 @@ impl super::super::NativeBasic {
         if let Some(h) = c.repeat_rates.2.as_mut() {
             h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
             h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
+        }
+        if let Some(sm) = c.repeat_rates.3.as_mut() {
+            if sw[0] > 0.0 {
+                let gr = pow(sw[0]);
+                for (l, g) in &mut sm.rates {
+                    (*l, *g) = ((*l * gr).min(1.0), (*g * gr).min(1.0));
+                }
+            }
+            if sw[1] > 0.0 {
+                let gsz = pow(sw[1]);
+                if sm.geom > 0.0 {
+                    sm.geom = (sm.geom * gsz).min(0.85);
+                }
+                if sm.multi > 0.0 {
+                    sm.multi = (sm.multi * gsz).min(0.95);
+                }
+            }
         }
         Some(c)
     }
@@ -220,5 +275,79 @@ mod tests {
             .abs()
                 < 1e-12
         );
+    }
+
+    #[test]
+    fn repeat_slip_read_weight_scales_noisy_reads_and_is_opt_in() {
+        use crate::adapter::NativeBasic;
+        let mk = |extra: &str| {
+            let def = AdapterDef::from_toml(&format!(
+                "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", del_rate = \"0.002\", read_rate_mix = \"0.1:20\", repeat_slip_2 = \"0.02\", repeat_gain_2 = \"0.02\", repeat_slip_geom = \"0.12\"{extra} }}\n"
+            ))
+            .unwrap();
+            NativeBasic::from_def(&def)
+        };
+        let base = mk("").unwrap();
+        let zero = mk(", repeat_slip_read_weight = \"0,0\"").unwrap();
+        let on = mk(", repeat_slip_read_weight = \"0.25,0.40\"").unwrap();
+        let seq = [b"GACGTTGCA".as_slice(), &b"CA".repeat(15), b"TGCACGAT"].concat();
+        for s in 0..20 {
+            assert_eq!(
+                base.record(s, &seq, true, &mut Stream::new(s, "w")).seq,
+                zero.record(s, &seq, true, &mut Stream::new(s, "w")).seq
+            );
+        }
+        let mut clean_geom = Vec::new();
+        let mut noisy_geom = Vec::new();
+        for s in 0..400 {
+            let c = on.per_read(&mut Stream::new(s, "w")).unwrap();
+            let g = c.repeat_rates.3.unwrap().geom;
+            if c.del_rate > 0.01 {
+                noisy_geom.push(g);
+            } else {
+                clean_geom.push(g);
+            }
+        }
+        assert!(
+            !clean_geom.is_empty() && !noisy_geom.is_empty() && noisy_geom[0] > clean_geom[0] * 2.5,
+            "noisy geom {:?} should exceed clean {:?}",
+            noisy_geom.first(),
+            clean_geom.first()
+        );
+        assert!(mk(", repeat_slip_read_weight = \"0.2\"").is_err());
+        assert!(mk(", repeat_slip_read_weight = \"-0.1,0.2\"").is_err());
+    }
+
+    #[test]
+    fn sub_len_creates_multi_base_substitution_bursts_and_is_opt_in() {
+        use crate::adapter::NativeBasic;
+        let mk = |extra: &str| {
+            let def = AdapterDef::from_toml(&format!(
+                "id = \"n\"\nplatform = \"ont\"\nkind = \"native\"\nparams = {{ read_len = \"5000\", read_len_sd = \"1\", error_rate = \"0.02\"{extra} }}\n"
+            ))
+            .unwrap();
+            NativeBasic::from_def(&def)
+        };
+        let plain = mk("").unwrap();
+        let burst = mk(", sub_len = \"0.5,0.3,0.2\"").unwrap();
+        let seq = b"ACGTTGCAAGTCCATG".repeat(40);
+        let mut adj_plain = 0usize;
+        let mut adj_burst = 0usize;
+        for s in 0..80 {
+            let a = plain.record(s, &seq, true, &mut Stream::new(s, "sb")).seq;
+            let b = burst.record(s, &seq, true, &mut Stream::new(s, "sb")).seq;
+            assert_eq!((a.len(), b.len()), (seq.len(), seq.len()));
+            adj_plain += (1..seq.len())
+                .filter(|&i| a[i] != seq[i] && a[i - 1] != seq[i - 1])
+                .count();
+            adj_burst += (1..seq.len())
+                .filter(|&i| b[i] != seq[i] && b[i - 1] != seq[i - 1])
+                .count();
+        }
+        assert!(
+            adj_burst > adj_plain * 8,
+            "adjacent subs plain {adj_plain} vs burst {adj_burst}"
+        );
+        assert!(mk(", sub_len = \"0.5,0.6\"").is_err());
     }
 }

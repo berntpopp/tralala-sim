@@ -58,13 +58,14 @@ impl Homopolymer {
     }
 }
 
-/// Indel event lengths of the native adapters (params `del_len`, `ins_len`): probabilities of length 1, 2, 3, ...
-/// (summing to 1); empty: every event is 1 bp and draws no length. ponytail: one length distribution for flank, repeat
-/// and homopolymer events; upgrade: per-context lengths fitted on real reads.
+/// Indel and substitution-burst event lengths of the native adapters (params `del_len`, `ins_len`, `sub_len`):
+/// probabilities of length 1, 2, 3, ... (summing to 1); empty: every event is 1 bp and draws no length. ponytail: one
+/// length distribution for flank, repeat and homopolymer events; upgrade: per-context lengths fitted on real reads.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct IndelLen {
     pub del: Vec<f64>,
     pub ins: Vec<f64>,
+    pub sub: Vec<f64>,
 }
 
 impl IndelLen {
@@ -78,6 +79,21 @@ impl IndelLen {
     pub(super) fn insert(&self, out: &mut Vec<u8>, base: Option<u8>, rng: &mut crate::rng::Stream) {
         for _ in 0..draw_len(&self.ins, rng) {
             out.push(base.unwrap_or_else(|| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]));
+        }
+    }
+
+    /// Push a substitution burst of a `sub` length (1 without a draw when `sub` is empty): substitutes `first` and up
+    /// to `len - 1` following bases taken from `rest`.
+    pub(super) fn substitute<'a, I: Iterator<Item = (usize, &'a u8)>>(
+        &self,
+        out: &mut Vec<u8>,
+        first: u8,
+        rest: &mut I,
+        rng: &mut crate::rng::Stream,
+    ) {
+        out.push(super::params::substitute(first, rng));
+        for (_, &b) in rest.take(draw_len(&self.sub, rng) - 1) {
+            out.push(super::params::substitute(b, rng));
         }
     }
 }
