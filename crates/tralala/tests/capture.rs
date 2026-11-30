@@ -198,6 +198,10 @@ fn background_bed_adds_reference_reads_per_interval() {
     let truth = fs::read_to_string(out.join("truth.json")).unwrap();
     assert!(!truth.contains("background"));
     // Bad backgrounds are hard errors.
+    assert!(
+        err("bg-alleles-alone", bed, "background_alleles = \"x.tsv\"\n")
+            .contains("background_alleles needs background")
+    );
     assert!(err("bg-contig", "chrZ\t1\t9\n", lib).contains("\"chrZ\" is not in"));
     assert!(err("bg-empty", "chrT\t5\t5\n", lib).contains("background: line 1"));
     // chrT [3500, 3600) overlaps the toy locus window (3' flank ends at 3560).
@@ -206,4 +210,57 @@ fn background_bed_adds_reference_reads_per_interval() {
         e.contains("chrT:3500-3600 overlaps") && e.contains("TOY_STR"),
         "{e}"
     );
+}
+
+#[test]
+fn background_alleles_split_each_interval_into_two_half_coverage_copies() {
+    let bed = "chrT\t4000\t4800\n";
+    let al = std::env::temp_dir().join(format!("tralala-cap-alleles-{}.tsv", std::process::id()));
+    // copy 1 carries 20 extra bp at chrT 4400, copy 2 is the reference
+    fs::write(&al, "chrT\t4400\t4400\t.\t.\n").unwrap();
+    assert!(
+        err(
+            "bg-al-empty",
+            bed,
+            &format!(
+                "background = \"BED\"\nbackground_alleles = {:?}\n",
+                al.display().to_string()
+            )
+        )
+        .contains("start0 must be below end")
+    );
+    fs::write(&al, "chrT\t4400\t4401\tACGTACGTACGTACGTACGTA\t.\n").unwrap();
+    let lib = format!(
+        "background = \"BED\"\nbackground_alleles = {:?}\n",
+        al.display().to_string()
+    );
+    let one = haps(&ok("bg-one", bed, "background = \"BED\"\n", 1));
+    let out = ok("bg-al", bed, &lib, 1);
+    let two = haps(&out);
+    let count = |v: &[(String, u64, u64)], h: &str| v.iter().filter(|r| r.0 == h).count();
+    let (c1, c2, n) = (
+        count(&two, "background1.c1.1"),
+        count(&two, "background1.c2.1"),
+        count(&one, "background1"),
+    );
+    assert_eq!(count(&two, "background1"), 0);
+    // each copy at half the coverage: together about the haploid background's reads (copy 1 is 20 bp longer)
+    assert!(
+        3 * c1 > n && 3 * c2 > n && 5 * (c1 + c2).abs_diff(n) < n,
+        "{c1} {c2} {n}"
+    );
+    assert!(
+        two.iter()
+            .filter(|r| r.0 == "background1.c1.1")
+            .all(|r| r.2 <= 820)
+    );
+    assert!(
+        two.iter()
+            .filter(|r| r.0 == "background1.c2.1")
+            .all(|r| r.2 <= 800)
+    );
+    let prov = fs::read_to_string(out.join("provenance.json")).unwrap();
+    assert!(prov.contains("background/0/alleles"), "{prov}");
+    fs::write(&al, "chrT\t4790\t4810\tA\t.\n").unwrap();
+    assert!(err("bg-al-out", bed, &lib).contains("is in no background interval"));
 }

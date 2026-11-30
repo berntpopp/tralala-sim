@@ -360,6 +360,13 @@ gc       = "pcr"                       # optional
   is homozygous, e.g. a flank base that extends a tract by half a unit at a reference-length
   locus. A wrong `ref`, a position in no interval or two SNVs on one base are errors; the file's
   hash is in the inputs. Background is not in `truth.json`.
+- **Background alleles.** `background_alleles = "<tsv>"` (needs `background`) gives the background a designed
+  diploid genotype: TSV `chrom  start0  end  allele1  allele2` (0-based, half-open) replaces that span on copy 1 / copy 2
+  (`.` keeps the reference; alleles are ACGT). With it every interval becomes two copies `background{k}.c1.1` and
+  `.c2.1`, each at half the library coverage, so `haplotag` tags them by copy; without it runs are unchanged. E.g. a
+  catalogue-wide one-unit het: the tract on copy 1 with one more motif copy at its 3' end, copy 2 the reference. A
+  span in no interval, overlapping rows or a bad allele are errors; the file's hash is in the inputs. Background SNVs
+  apply first, to both copies. The edits are not in `truth.json`: the TSV is the truth.
 - **Background slips.** `background_slips = { repeat_slip_2 = "...", ... }` (WGS libraries) gives the reads of
   background and paralog haplotypes whole-unit repeat slips. Library `stutter` only splits locus haplotypes, so these
   reads otherwise slip only if the adapter does, and the short-read adapters never do. The keys and values are the native
