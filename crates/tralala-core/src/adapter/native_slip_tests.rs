@@ -659,7 +659,17 @@ fn read_rate_max_clips_the_noisy_reads() {
     // uncapped: the 10 % at 20x (~16 deletions) are noisy; capped at 2x every read has ~1.6, so few reach 6
     assert!(noisy(&NativeBasic::from_def(&def("")).unwrap()) > 100);
     assert!(noisy(&NativeBasic::from_def(&def(", read_rate_max = \"2\"")).unwrap()) < 20);
-    for bad in ["1", "0.5", "2000", "x"] {
+    // unset = no clip: byte-identical to a cap no read reaches (mix 0.1:20, no sd, so m <= 20)
+    let reads = |m: &NativeBasic| -> Vec<Vec<u8>> {
+        (0..300)
+            .map(|s| m.record(1, &seq, true, &mut Stream::new(s, "r")).seq)
+            .collect()
+    };
+    assert_eq!(
+        reads(&NativeBasic::from_def(&def("")).unwrap()),
+        reads(&NativeBasic::from_def(&def(", read_rate_max = \"1000\"")).unwrap())
+    );
+    for bad in ["0", "-1", "inf", "NaN", "x"] {
         assert!(
             NativeBasic::from_def(&def(&format!(", read_rate_max = \"{bad}\""))).is_err(),
             "{bad}"

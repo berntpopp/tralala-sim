@@ -6,6 +6,9 @@ use super::{AdapterDef, AdapterKind};
 #[path = "native_qual.rs"]
 mod qualbins;
 pub(super) use qualbins::QualBins;
+#[path = "native_rate.rs"]
+mod rate;
+pub(crate) use rate::ReadRate;
 
 pub(super) fn param<T: std::str::FromStr>(
     def: &AdapterDef,
@@ -357,7 +360,7 @@ impl Shape {
                 rins,
                 homopolymer(def, p),
                 unit_slip(def, p),
-                read_rate_sd(def, p),
+                rate::read_rate_sd(def, p),
             ),
             indel_len: super::IndelLen {
                 del: len_probs(def, "del_len", &["del_rate"], p),
@@ -411,115 +414,6 @@ fn read_frac(def: &AdapterDef, p: &mut Vec<String>) -> f64 {
         p.push("param gc_run_read_frac must be in (0, 1]".into());
     }
     v
-}
-
-/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp) and cap.
-pub(crate) type ReadRate = (f64, Option<(f64, f64)>, [f64; 3], Option<f64>);
-
-/// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
-/// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
-/// low-accuracy read fraction; real ONT's worst-quality fifth of reads has indel var/mean 5.9, the rest 1.4-1.9).
-/// `read_rate_weights` `sub,indel,hp` (each in [0, 3], default 1,1,1): substitutions, flank / in-repeat indels and
-/// homopolymer indels follow the multiplier m as m^w / E[m^w] (mean rates unchanged): real ONT clean reads err mostly in
-/// homopolymers, noisy reads mostly by substitution.
-/// `read_rate_max` (> 1): the multiplier is clipped there before the weights (real ONT pass reads have mean Q >= 10, so no
-/// read is noisier than ~10 % error; uncapped extreme reads stop aligning and drop out of the indel tail).
-fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
-    let sd: f64 = param(def, "read_rate_sd", p).unwrap_or(0.0);
-    if !(0.0..=3.0).contains(&sd) {
-        p.push("param read_rate_sd must be in [0, 3]".into());
-    }
-    let mix = def.params.get("read_rate_mix").map(|spec| {
-        let parts: Vec<Option<f64>> = spec.split(':').map(|t| t.trim().parse().ok()).collect();
-        match parts.as_slice() {
-            [Some(frac), Some(mult)]
-                if *frac > 0.0 && *frac < 1.0 && *mult > 1.0 && *mult <= 100.0 =>
-            {
-                (*frac, *mult)
-            }
-            _ => {
-                p.push(
-                    "param read_rate_mix must be frac:mult, frac in (0, 1), mult in (1, 100]"
-                        .into(),
-                );
-                (0.0, 1.0)
-            }
-        }
-    });
-    let mut w = [1.0; 3];
-    if let Some(spec) = def.params.get("read_rate_weights") {
-        let v: Vec<f64> = spec
-            .split(',')
-            .filter_map(|x| x.trim().parse().ok())
-            .collect();
-        if v.len() == 3 && v.iter().all(|x| (0.0..=3.0).contains(x)) && (sd > 0.0 || mix.is_some())
-        {
-            w.copy_from_slice(&v);
-        } else {
-            p.push("param read_rate_weights must be sub,indel,hp in [0, 3], with read_rate_sd or read_rate_mix".into());
-        }
-    }
-    let max: Option<f64> = param(def, "read_rate_max", p);
-    if max.is_some_and(|x| !(x > 1.0 && x <= 1000.0) || (sd <= 0.0 && mix.is_none())) {
-        p.push(
-            "param read_rate_max must be in (1, 1000], with read_rate_sd or read_rate_mix".into(),
-        );
-    }
-    (sd, mix, w, max)
-}
-
-impl super::NativeBasic {
-    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw; with
-    /// `read_rate_weights` each error type its power of it):
-    /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
-    /// `None` (no draw) when off.
-    pub(super) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix, wt, max) = self.repeat_rates.4;
-        if s <= 0.0 && mix.is_none() {
-            return None;
-        }
-        let mut m = if s > 0.0 {
-            rng.normal(-s * s / 2.0, s).exp()
-        } else {
-            1.0
-        };
-        if let Some((frac, k)) = mix
-            && rng.unit_f64() < frac
-        {
-            m *= k;
-        }
-        // ponytail: the E[m^w] normalisation below ignores the cap (means a little low); upgrade: moments of the clipped law
-        if let Some(x) = max {
-            m = m.min(x);
-        }
-        // m^w E[m] / E[m^w], so every weight keeps the w = 1 mean (lognormal E[m^w] = exp(w (w - 1) s^2 / 2), the mix
-        // (1 - frac) + frac k^w); w = 1 is m itself (byte-identical to no weights)
-        let mom = |w: f64| {
-            (w * (w - 1.0) * s * s / 2.0).exp() * mix.map_or(1.0, |(f, k)| 1.0 - f + f * k.powf(w))
-        };
-        #[expect(clippy::float_cmp, reason = "exactly 1 means the plain multiplier")]
-        let pow = |w: f64| {
-            if w == 1.0 {
-                m
-            } else {
-                m.powf(w) * mom(1.0) / mom(w)
-            }
-        };
-        let (gs, gi, gh) = (pow(wt[0]), pow(wt[1]), pow(wt[2]));
-        let mut c = self.clone();
-        (c.error_rate, c.ins_rate, c.del_rate) = (
-            (self.error_rate * gs).min(1.0),
-            (self.ins_rate * gi).min(1.0),
-            (self.del_rate * gi).min(1.0),
-        );
-        c.repeat_rates.0 = self.repeat_rates.0.map(|r| (r * gi).min(1.0));
-        c.repeat_rates.1 = self.repeat_rates.1.map(|r| (r * gi).min(1.0));
-        if let Some(h) = c.repeat_rates.2.as_mut() {
-            h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
-            h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
-        }
-        Some(c)
-    }
 }
 
 /// Comma-separated rates in [0, 1] (`None`: unset; empty: invalid).
