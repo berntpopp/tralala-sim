@@ -193,6 +193,7 @@ const KNOWN: &[&str] = &[
     "read_rate_mix",
     "read_rate_weights",
     "read_rate_max",
+    "region_rate_sd",
     "del_len",
     "ins_len",
     "repeat_slip_2",
@@ -203,7 +204,9 @@ const KNOWN: &[&str] = &[
     "repeat_gain_4plus",
     "repeat_slip_scale",
     "repeat_slip_multi",
+    "repeat_slip_geom",
     "repeat_slip_locus_sd",
+    "repeat_slip_bias_sd",
     "repeat_slip_units_max",
     "repeat_slip_units_free",
     "end_junk_pct",
@@ -510,6 +513,7 @@ fn unit_count(def: &AdapterDef, key: &str, per_unit: bool, p: &mut Vec<String>) 
 /// the rates are per run) or `unit` (per unit: a run of n units changes with 1 - (1 - r)^n); `repeat_slip_multi` in
 /// [0, 1], `repeat_slip_locus_sd` >= 0 (default 0) and `repeat_slip_units_max` >= 1 (per-unit only: units counted
 /// at most; default no cap) and `repeat_slip_units_free` >= 1 (per-unit only: a run's first units never slip).
+#[expect(clippy::too_many_lines, reason = "one check per repeat_slip_* param")]
 pub(super) fn unit_slip(
     def: &AdapterDef,
     p: &mut Vec<String>,
@@ -550,14 +554,27 @@ pub(super) fn unit_slip(
     if multi.is_some_and(|x| !(0.0..=1.0).contains(&x)) {
         p.push("param repeat_slip_multi must be in [0, 1]".into());
     }
+    let geom: Option<f64> = param(def, "repeat_slip_geom", p);
+    if geom.is_some_and(|x| !(0.0..1.0).contains(&x)) {
+        p.push("param repeat_slip_geom must be in [0, 1)".into());
+    }
+    if multi.is_some_and(|x| x > 0.0) && geom.is_some_and(|x| x > 0.0) {
+        p.push("params repeat_slip_multi and repeat_slip_geom cannot both be > 0".into());
+    }
     let locus_sd: Option<f64> = param(def, "repeat_slip_locus_sd", p);
     if locus_sd.is_some_and(|x| !(x.is_finite() && x >= 0.0)) {
         p.push("param repeat_slip_locus_sd must be finite and >= 0".into());
     }
+    let bias_sd: Option<f64> = param(def, "repeat_slip_bias_sd", p);
+    if bias_sd.is_some_and(|x| !(x.is_finite() && x >= 0.0)) {
+        p.push("param repeat_slip_bias_sd must be finite and >= 0".into());
+    }
     for (key, set) in [
         ("repeat_slip_scale", scale.is_some()),
         ("repeat_slip_multi", multi.is_some()),
+        ("repeat_slip_geom", geom.is_some()),
         ("repeat_slip_locus_sd", locus_sd.is_some()),
+        ("repeat_slip_bias_sd", bias_sd.is_some()),
     ] {
         if set && !any {
             p.push(format!(
@@ -569,7 +586,9 @@ pub(super) fn unit_slip(
         rates: out,
         per_unit,
         multi: multi.unwrap_or(0.0),
+        geom: geom.unwrap_or(0.0),
         locus_sd: locus_sd.unwrap_or(0.0),
+        bias_sd: bias_sd.unwrap_or(0.0),
         units_max: unit_count(def, "repeat_slip_units_max", per_unit, p),
         units_free: unit_count(def, "repeat_slip_units_free", per_unit, p),
     })

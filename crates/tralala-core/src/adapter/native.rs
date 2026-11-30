@@ -258,12 +258,14 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let &(rep_del, rep_ins, ref hp_del, _, _, per_run) = &self.repeat_rates;
+        let &(rep_del, rep_ins, ref hp_del, _, (_, _, _, _, reg_sd), per_run) = &self.repeat_rates;
         let reps = rep_del
             .or(rep_ins)
             .map(|_| tandem_repeats(bases, hp_del.as_ref()));
         let rep_len = |i: usize| reps.as_ref().map_or(0, |r| r[i]);
         let rep_rate = |r: Option<f64>, i: usize| context::repeat_rate(r, rep_len(i), per_run);
+        let reg = (reg_sd > 0.0).then(|| context::region_mults(bases, reg_sd));
+        let scale = |r: f64, i: usize| reg.as_ref().map_or(r, |m| r * m[i]);
         let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
         let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i], rep_len(i)));
         let hp_ins = |i: usize| hps.as_ref().and_then(|(h, r)| h.ins_at(r[i]));
@@ -278,23 +280,28 @@ impl NativeBasic {
                 break;
             }
             // one draw either way: a repeat rate changes the threshold, not the stream
-            let del = hp_rate(i).unwrap_or_else(|| rep_rate(rep_del, i).unwrap_or(self.del_rate));
+            let in_rep = rep_len(i) > 0;
+            let del = hp_rate(i).map_or_else(
+                || rep_rate(rep_del, i).unwrap_or_else(|| scale(self.del_rate, i)),
+                |r| if in_rep { r } else { scale(r, i) },
+            );
             if self.del_rate > 0.0 && rng.unit_f64() < del {
                 self.indel_len.delete(&mut it, rng);
                 continue;
             }
-            if self.error_rate > 0.0 && rng.unit_f64() < self.error_rate {
+            if self.error_rate > 0.0 && rng.unit_f64() < scale(self.error_rate, i) {
                 out.push(substitute(b, rng));
             } else {
                 out.push(b);
             }
             // a copy of the base extends its run (outside tandem repeats with their own rates); a draw only when set
-            if let Some(r) = hp_ins(i).filter(|_| rep_len(i) == 0)
-                && rng.unit_f64() < r
+            if let Some(r) = hp_ins(i).filter(|_| !in_rep)
+                && rng.unit_f64() < scale(r, i)
             {
                 self.indel_len.insert(&mut out, Some(b), rng);
             }
-            if self.ins_rate > 0.0 && rng.unit_f64() < rep_rate(rep_ins, i).unwrap_or(self.ins_rate)
+            if self.ins_rate > 0.0
+                && rng.unit_f64() < rep_rate(rep_ins, i).unwrap_or_else(|| scale(self.ins_rate, i))
             {
                 self.indel_len.insert(&mut out, None, rng);
             }

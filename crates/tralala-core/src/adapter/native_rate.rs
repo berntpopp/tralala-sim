@@ -2,8 +2,8 @@
 
 use super::{AdapterDef, param};
 
-/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp) and cap.
-pub(crate) type ReadRate = (f64, Option<(f64, f64)>, [f64; 3], Option<f64>);
+/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp), cap and regional context sd.
+pub(crate) type ReadRate = (f64, Option<(f64, f64)>, [f64; 3], Option<f64>, f64);
 
 /// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
 /// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
@@ -54,7 +54,11 @@ pub(super) fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
             "param read_rate_max must be > 0 and finite, with read_rate_sd or read_rate_mix".into(),
         );
     }
-    (sd, mix, w, max)
+    let reg_sd: f64 = param(def, "region_rate_sd", p).unwrap_or(0.0);
+    if !(0.0..=2.0).contains(&reg_sd) {
+        p.push("param region_rate_sd must be in [0, 2]".into());
+    }
+    (sd, mix, w, max, reg_sd)
 }
 
 /// `repeat_indel_scale`: `base` (default: `repeat_del_rate` / `repeat_ins_rate` per base) or `run` (per repeat run,
@@ -87,7 +91,7 @@ impl super::super::NativeBasic {
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
     pub(crate) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix, wt, max) = self.repeat_rates.4;
+        let (s, mix, wt, max, _) = self.repeat_rates.4;
         if s <= 0.0 && mix.is_none() {
             return None;
         }
