@@ -184,9 +184,11 @@ const KNOWN: &[&str] = &[
     "gc_run_read_frac",
     "repeat_del_rate",
     "repeat_ins_rate",
+    "repeat_indel_scale",
     "homopolymer_del_rate",
     "homopolymer_min",
     "homopolymer_ins_rate",
+    "repeat_hp_min",
     "read_rate_sd",
     "read_rate_mix",
     "read_rate_weights",
@@ -361,6 +363,7 @@ impl Shape {
                 homopolymer(def, p),
                 unit_slip(def, p),
                 rate::read_rate_sd(def, p),
+                rate::repeat_indel_per_run(def, p),
             ),
             indel_len: super::IndelLen {
                 del: len_probs(def, "del_len", &["del_rate"], p),
@@ -454,10 +457,25 @@ fn len_probs(def: &AdapterDef, key: &str, rates: &[&str], p: &mut Vec<String>) -
 
 /// `homopolymer_del_rate`: rates per run length from `homopolymer_min` (default 5, >= 2; only with the rate), the last
 /// for all longer runs; needs `del_rate`. `homopolymer_ins_rate`: rates per run length from 1 (a copy of the base).
+/// `repeat_hp_min` (>= 2): inside tandem repeats only runs this long take `homopolymer_del_rate`; needs it and a
+/// repeat rate.
 fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<Homopolymer> {
     let del = rate_list(def, "homopolymer_del_rate", p);
     let ins = rate_list(def, "homopolymer_ins_rate", p);
     let min: Option<usize> = param(def, "homopolymer_min", p);
+    let repeat_min: Option<usize> = param(def, "repeat_hp_min", p);
+    if repeat_min.is_some_and(|m| m < 2) {
+        p.push("param repeat_hp_min must be >= 2".into());
+    }
+    let has_rep = ["repeat_del_rate", "repeat_ins_rate"]
+        .iter()
+        .any(|k| def.params.contains_key(*k));
+    if repeat_min.is_some() && (del.is_none() || !has_rep) {
+        p.push(
+            "param repeat_hp_min needs homopolymer_del_rate and repeat_del_rate or repeat_ins_rate"
+                .into(),
+        );
+    }
     if min.is_some_and(|m| m < 2) {
         p.push("param homopolymer_min must be >= 2".into());
     }
@@ -471,6 +489,7 @@ fn homopolymer(def: &AdapterDef, p: &mut Vec<String>) -> Option<Homopolymer> {
         del: del.unwrap_or_default(),
         min: min.unwrap_or(5),
         ins: ins.unwrap_or_default(),
+        repeat_min,
     })
 }
 

@@ -1,4 +1,4 @@
-//! Sequence-context masks for the native adapter's per-base error rates (tandem repeats, homopolymers).
+//! Sequence-context masks for the native adapter's per-base error rates (tandem repeats, homopolymers, G/C runs).
 
 /// Per base of `seq`: inside a run of one base at least `min` long.
 pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<usize> {
@@ -14,14 +14,31 @@ pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<usize> {
     hp
 }
 
+/// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
+pub(super) fn gc_runs(seq: &[u8], run_bp: usize, skip: usize) -> Vec<bool> {
+    let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
+    let mut in_run = vec![false; seq.len()];
+    let mut i = 0;
+    while i < seq.len() {
+        let j = i + seq[i..].iter().take_while(|b| gc(b)).count();
+        if j - i >= run_bp && j - i > skip {
+            in_run[i + skip..j].iter_mut().for_each(|x| *x = true);
+        }
+        i = j.max(i + 1);
+    }
+    in_run
+}
+
 /// Homopolymer error rates by run length: deletion per base inside runs of at least `min` (one rate per length from
 /// `min`, the last for all longer runs), and insertion of a copy of the base, per base, by run length from 1 (`ins`,
-/// empty: off; the last for all longer runs).
+/// empty: off; the last for all longer runs). `repeat_min` (`repeat_hp_min`; `None`: off): inside tandem repeats only
+/// runs of at least this length take `del`, shorter ones keep the repeat rates (see `tandem_repeats`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Homopolymer {
     pub del: Vec<f64>,
     pub min: usize,
     pub ins: Vec<f64>,
+    pub repeat_min: Option<usize>,
 }
 
 impl Homopolymer {
@@ -30,8 +47,9 @@ impl Homopolymer {
         homopolymer_runs(seq, if self.ins.is_empty() { self.min } else { 1 })
     }
 
-    pub(super) fn del_at(&self, n: usize) -> Option<f64> {
-        (!self.del.is_empty() && n >= self.min)
+    /// `rep_len`: length of the tandem repeat holding the base (0: none); with `repeat_min` set it keeps its rates.
+    pub(super) fn del_at(&self, n: usize, rep_len: usize) -> Option<f64> {
+        (!self.del.is_empty() && n >= self.min && (rep_len == 0 || self.repeat_min.is_none()))
             .then(|| self.del[(n - self.min).min(self.del.len() - 1)])
     }
 
@@ -84,10 +102,10 @@ fn draw_len(probs: &[f64], rng: &mut crate::rng::Stream) -> usize {
 /// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
 const REPEAT_MIN_BP: usize = 12;
 
-/// Per base of `seq`: inside a tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases, and not inside a
-/// homopolymer run of 3 or more. ponytail: exact period matches only (no impure repeats); upgrade: an impurity-tolerant
-/// repeat finder.
-pub(super) fn tandem_repeats(seq: &[u8]) -> Vec<bool> {
+/// Per base of `seq`: the bp length of the tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases that
+/// holds it, or 0 outside one and inside a homopolymer run of 3 or more (of `hp.repeat_min` or more when set).
+/// ponytail: exact period matches only (no impure repeats); upgrade: an impurity-tolerant repeat finder.
+pub(super) fn tandem_repeats(seq: &[u8], hp: Option<&Homopolymer>) -> Vec<usize> {
     let mut rep = vec![false; seq.len()];
     for p in 2..=6 {
         let mut i = p;
@@ -103,12 +121,28 @@ pub(super) fn tandem_repeats(seq: &[u8]) -> Vec<bool> {
             i = j + 1;
         }
     }
-    for k in 1..seq.len().saturating_sub(1) {
-        if seq[k - 1] == seq[k] && seq[k] == seq[k + 1] {
-            rep[k - 1..=k + 1].iter_mut().for_each(|x| *x = false);
+    let mut lens = vec![0; seq.len()];
+    let mut i = 0;
+    while i < seq.len() {
+        let j = i + rep[i..].iter().take_while(|&&x| x).count();
+        lens[i..j].fill(j - i);
+        i = j.max(i + 1);
+    }
+    let hp_min = hp.and_then(|h| h.repeat_min).unwrap_or(3);
+    for (len, run) in lens.iter_mut().zip(homopolymer_runs(seq, hp_min)) {
+        if run > 0 {
+            *len = 0;
         }
     }
-    rep
+    lens
+}
+
+/// A repeat rate at a base inside a repeat of `len` bp (0: outside, `None`): per base, or with `per_run`
+/// (`repeat_indel_scale = "run"`) per run, spread over its bases.
+#[expect(clippy::cast_precision_loss, reason = "repeat lengths << 2^52")]
+pub(super) fn repeat_rate(rate: Option<f64>, len: usize, per_run: bool) -> Option<f64> {
+    rate.filter(|_| len > 0)
+        .map(|r| if per_run { r / len as f64 } else { r })
 }
 
 /// Whole-unit slip model of the native adapters (`repeat_slip_*`, `repeat_gain_*`, `repeat_slip_scale`,
