@@ -10,4 +10,15 @@
 id       = "native_illumina_pcrfree"
 platform = "illumina"
 kind     = "native"
-params   = { read_len = "151", fragment_mean = "411", fragment_sd = "177", fragment_shape = "lognormal", qual_bins = "37:0.92276:0.00014,25:0.0488:0.00354,11:0.0284:0.0998,2:0.00004:0.75", qual_ramp = "1.5", qual_repeat_mult = "1,1.45,1.35" }
+# Refit-4 (2026-11-30, #298; user-approved): real HG002 NovaSeq PCR-free 30x, fitted on the holdout and checked on
+# fit3k (2,996 loci, 0 bp overlap). The profile had no indels and no repeat slips, and qual_bins ignored per-read error
+# heterogeneity (sub var/mean 0.98 vs real 3.1-3.3). Now: small flank / homopolymer / in-repeat indels, per-unit repeat
+# slips (locus sd 0.7, bias sd 0.5, multi 0.12), sub_len bursts, read_rate_sd 2.25 (max 100) and region_rate_sd 1.5 with
+# qual_bins_scale (#297), shifted qual_bins shares, duplicate_rate 0.026 and the GGC context error. Bag critic AUC / LLR
+# 0.949 / 0.952 -> 0.614 / 0.617 on fit3k (holdout 0.947 -> 0.606; repeat-only and flank-indel-only features at chance
+# 0.499 / 0.495); slip_rate 0.00559 real vs 0.00557 sim (p 0.97); 99.79 % mapped, 99.22 % properly paired; caller b18d5a9
+# p2 hom-ref errors 0.04 % (1 / 2,492). Same reads on main as on the evaluated build (e98995b, where the scaling was
+# always on; toy check, threads 1 and 4).
+# ponytail: high read_rate_sd attenuates realised flank substitutions (0.473 vs 0.579 real) as the worst reads clip;
+# strand-shared locus indel hotspots are not modelled; upgrade: #300.
+params   = { read_len = "151", fragment_mean = "411", fragment_sd = "177", fragment_shape = "lognormal", qual_bins = "37:0.82489:0.00014,25:0.110:0.00354,11:0.065:0.0998,2:0.00011:0.75", qual_ramp = "1.5", qual_repeat_mult = "1,1.45,1.35", sub_len = "0.8804,0.0986,0.0178,0.0016,0.0009,0.0007", read_rate_sd = "2.25", read_rate_max = "100", region_rate_sd = "1.50", del_rate = "0.000012", ins_rate = "0.000012", del_len = "0.65,0.18,0.08,0.05,0.04", ins_len = "0.70,0.16,0.07,0.04,0.03", homopolymer_min = "6", homopolymer_del_rate = "0.00006,0.00014,0.00035", homopolymer_ins_rate = "0,0,0,0,0,0.00004,0.00010,0.00022", repeat_del_rate = "0.00015", repeat_ins_rate = "0.00012", repeat_indel_scale = "run", repeat_hp_min = "6", repeat_slip_2 = "0.00074", repeat_gain_2 = "0.00045", repeat_slip_3 = "0.00020", repeat_gain_3 = "0.00012", repeat_slip_4plus = "0.00007", repeat_gain_4plus = "0.00004", repeat_slip_scale = "unit", repeat_slip_units_free = "4", repeat_slip_multi = "0.12", repeat_slip_locus_sd = "0.7", repeat_slip_bias_sd = "0.5", duplicate_rate = "0.026", context_sub_motif = "GGC", context_sub_rate = "0.015", context_sub_qual = "11", qual_bins_scale = "true" }
