@@ -57,6 +57,30 @@ pub(super) fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
     (sd, mix, w, max)
 }
 
+/// `repeat_indel_scale`: `base` (default: `repeat_del_rate` / `repeat_ins_rate` per base) or `run` (per repeat run,
+/// divided by its length); needs `repeat_del_rate` or `repeat_ins_rate`.
+pub(super) fn repeat_indel_per_run(def: &AdapterDef, p: &mut Vec<String>) -> bool {
+    let Some(v) = def.params.get("repeat_indel_scale") else {
+        return false;
+    };
+    if !["repeat_del_rate", "repeat_ins_rate"]
+        .iter()
+        .any(|k| def.params.contains_key(*k))
+    {
+        p.push("param repeat_indel_scale needs repeat_del_rate or repeat_ins_rate".into());
+    }
+    match v.as_str() {
+        "base" => false,
+        "run" => true,
+        _ => {
+            p.push(format!(
+                "param repeat_indel_scale must be base or run, not {v:?}"
+            ));
+            false
+        }
+    }
+}
+
 impl super::super::NativeBasic {
     /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw; with
     /// `read_rate_weights` each error type its power of it):

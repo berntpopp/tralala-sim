@@ -9,17 +9,18 @@ use crate::rng::Stream;
 #[path = "native_context.rs"]
 mod context;
 /// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run), the whole-unit
-/// slip model and the per-read rate multiplier (`read_rate_sd`, `read_rate_mix`, `read_rate_weights`).
+/// slip model, the per-read rate multiplier (`read_rate_sd`, `read_rate_mix`, `read_rate_weights`), per-run flag.
 pub(crate) type RepeatRates = (
     Option<f64>,
     Option<f64>,
     Option<Homopolymer>,
     Option<SlipModel>,
     params::ReadRate,
+    bool,
 );
 #[path = "native_params.rs"]
 mod params;
-use context::tandem_repeats;
+use context::{gc_runs, tandem_repeats};
 
 pub use context::{Homopolymer, IndelLen, SlipModel, slip_read};
 pub use params::slip_model;
@@ -51,11 +52,13 @@ pub struct NativeBasic {
     /// Deletion and insertion probabilities per base inside tandem repeats of period 2-6 and at least 12 bp (homopolymer
     /// runs of 3+ inside them keep the flank rates), instead of `del_rate` / `ins_rate` (params `repeat_del_rate`,
     /// `repeat_ins_rate`; `None`: the flank rate). Real ONT reads are deletion-prone in flanks and homopolymers but read
-    /// such repeats at their true length, with few scattered indels (#162, #257).
+    /// such repeats at their true length, with few scattered indels (#162, #257). Sixth entry: per run (spread over its
+    /// bases) with `repeat_indel_scale = "run"`: real HG002 ONT non-unit errors stay flat with size (0.026 -> 0.015).
     /// Third entry: deletion probability per base inside homopolymer runs of at least the given length (params
     /// `homopolymer_del_rate`, `homopolymer_min`, default 5), one rate per run length from the min, the last for all
     /// longer runs, taking precedence over the other rates there: real ONT drops a base of a (C)8 run in about a fifth
-    /// of reads (#261); real `HiFi` deletions grow with the run length.
+    /// of reads (#261); real `HiFi` deletions grow with the run length. `repeat_hp_min`: inside repeats only runs of at
+    /// least it (AAA in AAAT repeats keeps the repeat rate: real HG002 ONT period-4 non-unit errors 2.7 %, not 9.0 %).
     /// Fourth entry: per-read probability that a tandem repeat run of period 2 / 3 / 4-6 (>= 12 bp) loses one whole
     /// unit (params `repeat_slip_2`, `repeat_slip_3`, `repeat_slip_4plus`): real ONT reads at reference-length STRs are
     /// -1 unit in 6.1-6.4 % (period 2), 1.0-1.4 % (period 3) and 0.3-0.4 % (period 4-6) of reads (#258). The matching
@@ -244,7 +247,8 @@ impl NativeBasic {
     /// Copy `bases`: each is deleted with probability `del_rate`, else substituted with
     /// probability `error_rate` by one of the 3 others, then followed by a random inserted base
     /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). With `gc_run_derail`, a G/C-run base may
-    /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0.
+    /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0. Inside tandem
+    /// repeats `repeat_del_rate` / `repeat_ins_rate` replace the flank rates, per base or per run (`repeat_indel_scale`).
     fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
         let slipped = (self.repeat_rates.3.as_ref()).map(|m| context::slip_units(bases, m, rng));
         let bases = slipped.as_deref().unwrap_or(bases);
@@ -254,13 +258,15 @@ impl NativeBasic {
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
         let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let (rep_del, rep_ins, hp_del, _, _) = &self.repeat_rates;
-        let (rep_del, rep_ins) = (*rep_del, *rep_ins);
+        let &(rep_del, rep_ins, ref hp_del, _, _, per_run) = &self.repeat_rates;
+        let reps = rep_del
+            .or(rep_ins)
+            .map(|_| tandem_repeats(bases, hp_del.as_ref()));
+        let rep_len = |i: usize| reps.as_ref().map_or(0, |r| r[i]);
+        let rep_rate = |r: Option<f64>, i: usize| context::repeat_rate(r, rep_len(i), per_run);
         let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
-        let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i]));
+        let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i], rep_len(i)));
         let hp_ins = |i: usize| hps.as_ref().and_then(|(h, r)| h.ins_at(r[i]));
-        let reps = (rep_del.is_some() || rep_ins.is_some()).then(|| tandem_repeats(bases));
-        let in_rep = |i: usize| reps.as_ref().is_some_and(|r| r[i]);
         let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
         let mut it = bases.iter().enumerate();
         while let Some((i, &b)) = it.next() {
@@ -272,8 +278,7 @@ impl NativeBasic {
                 break;
             }
             // one draw either way: a repeat rate changes the threshold, not the stream
-            let del = hp_rate(i)
-                .unwrap_or_else(|| rep_del.filter(|_| in_rep(i)).unwrap_or(self.del_rate));
+            let del = hp_rate(i).unwrap_or_else(|| rep_rate(rep_del, i).unwrap_or(self.del_rate));
             if self.del_rate > 0.0 && rng.unit_f64() < del {
                 self.indel_len.delete(&mut it, rng);
                 continue;
@@ -284,13 +289,12 @@ impl NativeBasic {
                 out.push(b);
             }
             // a copy of the base extends its run (outside tandem repeats with their own rates); a draw only when set
-            if let Some(r) = hp_ins(i).filter(|_| !in_rep(i))
+            if let Some(r) = hp_ins(i).filter(|_| rep_len(i) == 0)
                 && rng.unit_f64() < r
             {
                 self.indel_len.insert(&mut out, Some(b), rng);
             }
-            if self.ins_rate > 0.0
-                && rng.unit_f64() < rep_ins.filter(|_| in_rep(i)).unwrap_or(self.ins_rate)
+            if self.ins_rate > 0.0 && rng.unit_f64() < rep_rate(rep_ins, i).unwrap_or(self.ins_rate)
             {
                 self.indel_len.insert(&mut out, None, rng);
             }
@@ -522,21 +526,6 @@ fn stalled_origin(start: u64, end: u64, keep: usize, plus: bool) -> (u64, u64) {
 /// gets through is geometric with per-bp stop probability `p`; past that many run bases it stops.
 /// ponytail: G/C runs only (not G4 motifs or other secondary structure); upgrade: a fitted
 /// per-motif stall rate.
-/// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
-fn gc_runs(seq: &[u8], run_bp: usize, skip: usize) -> Vec<bool> {
-    let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
-    let mut in_run = vec![false; seq.len()];
-    let mut i = 0;
-    while i < seq.len() {
-        let j = i + seq[i..].iter().take_while(|b| gc(b)).count();
-        if j - i >= run_bp && j - i > skip {
-            in_run[i + skip..j].iter_mut().for_each(|x| *x = true);
-        }
-        i = j.max(i + 1);
-    }
-    in_run
-}
-
 fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Stream) -> usize {
     let budget = (rng.unit_f64().max(f64::MIN_POSITIVE).ln() / (1.0 - p).ln()).floor();
     let in_run = gc_runs(frag, run_bp, 0);
@@ -695,6 +684,9 @@ impl ReadSimulator for NativeBasic {
 #[cfg(test)]
 #[path = "native_tests.rs"]
 mod fragment_tests;
+#[cfg(test)]
+#[path = "native_repeat_tests.rs"]
+mod repeat_tests;
 #[cfg(test)]
 #[path = "native_slip_tests.rs"]
 mod slip_tests;
