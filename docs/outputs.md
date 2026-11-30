@@ -366,7 +366,11 @@ gc       = "pcr"                       # optional
   `.c2.1`, each at half the library coverage, so `haplotag` tags them by copy; without it runs are unchanged. E.g. a
   catalogue-wide one-unit het: the tract on copy 1 with one more motif copy at its 3' end, copy 2 the reference. A
   span in no interval, overlapping rows or a bad allele are errors; the file's hash is in the inputs. Background SNVs
-  apply first, to both copies. The edits are not in `truth.json`: the TSV is the truth.
+  apply first, to both copies. Optional columns 6 and 7 (`id`, `motif`) label the row. Each row is a `truth.vcf`
+  record (not in `truth.json`): POS the padding base before the span, ID the `id` (else `chrom_start0`), INFO TRID / END
+  (/ MOTIFS), FORMAT GT phased copy 1 first and AL in bp without the padding base. No REPCN: a caller counts impure or
+  partial-unit tracts by its catalogue convention, so score on allele bp, as an unordered pair. Libraries setting
+  different files are an error (one sample, one truth).
 - **Background slips.** `background_slips = { repeat_slip_2 = "...", ... }` (WGS libraries) gives the reads of
   background and paralog haplotypes whole-unit repeat slips. Library `stutter` only splits locus haplotypes, so these
   reads otherwise slip only if the adapter does, and the short-read adapters never do. The keys and values are the native

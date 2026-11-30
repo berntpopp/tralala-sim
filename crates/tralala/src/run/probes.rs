@@ -231,10 +231,10 @@ fn apply_background_snps(path: &str, text: &str, haps: &mut [(String, Assembled)
 }
 
 /// One `background_alleles` row: chrom, `[start0, end)` and the copy 1 / copy 2 replacement (`None` = reference).
-type AlleleRow = (String, u64, u64, [Option<Vec<u8>>; 2]);
+pub(super) type AlleleRow = (String, u64, u64, [Option<Vec<u8>>; 2]);
 
 /// `background_alleles` rows sorted by chrom and start; a bad row or two overlapping rows stop the run.
-fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
+pub(super) fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
     let mut rows: Vec<AlleleRow> = Vec::new();
     for (n, line) in text.lines().enumerate() {
         if line.trim().is_empty() || line.starts_with('#') {
@@ -242,8 +242,11 @@ fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
         }
         let bad = |why: &str| format!("{path}: line {}: {why}", n + 1);
         let f: Vec<&str> = line.split('\t').collect();
-        let [chrom, s, e, a1, a2] = f[..] else {
-            return Err(bad("chrom start0 end allele1 allele2 expected"));
+        // optional columns 6-7 (id, motif) only label the truth.vcf record (`bgtruth`)
+        let (5..=7, [chrom, s, e, a1, a2, ..]) = (f.len(), &f[..]) else {
+            return Err(bad(
+                "chrom start0 end allele1 allele2 [id [motif]] expected",
+            ));
         };
         let (Ok(s), Ok(e)) = (s.parse::<u64>(), e.parse::<u64>()) else {
             return Err(bad("start0 and end must be integers"));
@@ -258,7 +261,7 @@ fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
             }
             _ => Err(bad(&format!("allele {a:?}: ACGT or . expected"))),
         };
-        rows.push((chrom.to_owned(), s, e, [allele(a1)?, allele(a2)?]));
+        rows.push(((*chrom).to_owned(), s, e, [allele(a1)?, allele(a2)?]));
     }
     rows.sort_by(|x, y| (&x.0, x.1).cmp(&(&y.0, y.1)));
     for w in rows.windows(2) {

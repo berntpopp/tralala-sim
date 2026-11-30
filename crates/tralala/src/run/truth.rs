@@ -12,8 +12,8 @@ use tralala_core::snp::{Snp, position};
 
 use super::{Locus, Res, ctx};
 
-/// `truth.vcf` and `catalogs/*` for the run's build. The VCF sample is `sample.name`, else
-/// `sample`.
+/// `truth.vcf` (plus `background_alleles` records, `bgtruth`) and `catalogs/*` for the run's build. The VCF sample is
+/// `sample.name`, else `sample`.
 pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp: &str) -> Res<()> {
     let alleles: Vec<Vec<(&Haplotype, &[u8])>> = loci
         .iter()
@@ -60,6 +60,7 @@ pub(super) fn write_caller_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp
     ];
     let sample = cfg.sample.name.as_deref().unwrap_or("sample");
     let vcf = truth_vcf(&views, sample, &meta).map_err(ctx("truth.vcf"))?;
+    let vcf = super::bgtruth::merge(cfg, vcf)?;
     fs::write(dir.join("truth.vcf"), vcf).map_err(ctx(dir.display()))?;
     let cat_dir = dir.join("catalogs");
     fs::create_dir_all(&cat_dir).map_err(ctx(cat_dir.display()))?;

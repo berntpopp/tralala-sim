@@ -26,6 +26,7 @@ use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
 use crate::io::{fetch, read_fai, write_fasta};
 
+mod bgtruth;
 mod fingerprint;
 mod jobs;
 mod libjobs;
