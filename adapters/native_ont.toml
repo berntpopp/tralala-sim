@@ -93,6 +93,8 @@
 # ONT): locus-bag critic AUC .887 -> .766 (95 % CI .756-.776), llr paired accuracy .929 -> .783; per-read indel mean / var/mean
 # .814 / 5.35 -> .910 / 6.73 (real .939 / 6.64), substitutions .593 / 5.53 -> .844 / 9.93 (real .899 / 9.75); mapped 95.0 ->
 # 95.2 %; caller p3 / p4 false calls 0 / 0.47 % -> 0 / 0.
+# repeat_del_rate / repeat_ins_rate 0.0005 -> 0.0105 is a unit change, not a 21x rise: with repeat_indel_scale = "run"
+# they are per repeat run (spread over its bases), so a 20-bp run keeps ~0.0005 per base.
 # ponytail: caller p2 length errors 1u / 2u+ 0.40 / 1.12 % vs real ~1.5 / ~0.7 % (per-unit loss still grows with length;
 # real is flat) and period 4-6 -1 keeps a ~.015 floor from non-slip deletions; upgrade: a loss-only length cap.
 id       = "native_ont"
