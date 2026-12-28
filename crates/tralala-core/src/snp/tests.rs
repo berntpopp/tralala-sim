@@ -59,6 +59,25 @@ fn parse_tsv_rows_and_errors() {
 }
 
 #[test]
+fn parse_tsv_keeps_haplotype_prefixed_id_and_comment_then_header() {
+    let rows = parse_tsv("haplotype1.c1.1\t10\tA\tG\n").expect("headerless");
+    assert_eq!(
+        rows,
+        [SnpSpec {
+            haplotype: "haplotype1.c1.1".into(),
+            pos: 10,
+            ref_base: b'A',
+            alt: b'G',
+        }]
+    );
+    let commented = "# file header\nhaplotype\tpos\tref\talt\nT.c1.1\t5\tA\tG\n";
+    assert_eq!(
+        parse_tsv(commented).expect("commented"),
+        [spec(5, b'A', b'G')]
+    );
+}
+
+#[test]
 fn file_snps_map_to_targets() {
     let h = hap();
     let s = from_specs(&h, &[&spec(5, b'A', b'G'), &spec(12, b'A', b'T')]).expect("ok");

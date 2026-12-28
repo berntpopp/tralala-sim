@@ -38,17 +38,22 @@ impl Haplotag {
         p
     }
 
-    /// The HP of a read from manifest haplotype `hap` (`{pack}.c{1|2}.{k}`, `background{k}[.c{1|2}.1]`, `{pack}.paralog{k}`) and
+    /// The HP of a read from manifest haplotype `hap` (`{pack}.c{n}.{k}`, `background{k}[.c{n}.1]`, `{pack}.paralog{k}`) and
     /// `molecule` (`off_target` is foreign; other molecules keep their parent's copy), or `None` for untagged.
     pub fn hp(&self, hap: &str, molecule: Option<&str>, rng: &mut Stream) -> Option<u8> {
         let copy = if molecule == Some("off_target") {
             None
         } else {
-            match hap.rsplit('.').nth(1) {
-                Some("c1") => Some(1),
-                Some("c2") => Some(2),
-                _ => None,
-            }
+            let mut parts = hap.rsplit('.');
+            let comp_ok = parts
+                .next()
+                .is_some_and(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()));
+            parts
+                .next()
+                .filter(|_| comp_ok)
+                .and_then(|s| s.strip_prefix('c'))
+                .and_then(|n| n.parse::<u8>().ok())
+                .filter(|&n| n >= 1)
         };
         let foreign = molecule == Some("off_target") || (copy.is_none() && !is_background(hap));
         let untagged = if foreign {
@@ -60,7 +65,10 @@ impl Haplotag {
             return None;
         }
         match copy {
-            Some(c) if rng.unit_f64() < self.wrong => Some(3 - c),
+            Some(c @ (1 | 2)) if rng.unit_f64() < self.wrong => Some(3 - c),
+            Some(c) if c > 2 && rng.unit_f64() < self.wrong => {
+                Some(1 + u8::from(rng.unit_f64() < 0.5))
+            }
             Some(c) => Some(c),
             None => Some(1 + u8::from(rng.unit_f64() < 0.5)),
         }
@@ -139,5 +147,23 @@ mod tests {
             wrong: 0.5,
         };
         assert_eq!(ok.check(), Vec::<String>::new());
+    }
+
+    #[test]
+    fn copy_three_uses_normal_untagged_rate() {
+        let t = Haplotag {
+            untagged: 0.07,
+            wrong: 0.02,
+        };
+        let mut counts = [0_u32; 4];
+        for i in 0..20_000 {
+            let hp = t.hp("LOC.c3.1", None, &mut Stream::new(i, "hp3"));
+            counts[hp.map_or(0, usize::from)] += 1;
+        }
+        let share = |k: usize| f64::from(counts[k]) / 20_000.0;
+        assert!(
+            (share(0) - 0.07).abs() < 0.01 && (share(3) - 0.93 * 0.98).abs() < 0.01,
+            "{counts:?}"
+        );
     }
 }

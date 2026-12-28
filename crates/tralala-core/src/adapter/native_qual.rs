@@ -159,17 +159,13 @@ fn scale_mult(base_m: f64, rest: f64, read_scale: f64, reg: Option<f64>) -> (f64
 /// overflow scales their error probability (monotone, no shadowing of lower bins; byte-identical when scale == 1 and
 /// `sub_len` is empty).
 pub(super) fn apply(
-    (bins, ramp, mult, _, read_scale): &QualBins,
-    (reg, sub_len): (Option<&[f64]>, &[f64]),
+    (bins, ramp, mult, _, _): &QualBins,
+    (read_scale, reg, sub_len): (f64, Option<&[f64]>, &[f64]),
     seq: &mut [u8],
     qual: &mut [u8],
     rng: &mut Stream,
 ) {
-    let per = if mult.iter().any(|&m| m > 1.0) {
-        periods(seq)
-    } else {
-        vec![0; seq.len()]
-    };
+    let per = mult.iter().any(|&m| m > 1.0).then(|| periods(seq));
     #[expect(
         clippy::cast_precision_loss,
         reason = "read positions are far below 2^53"
@@ -183,8 +179,10 @@ pub(super) fn apply(
             reason = "read positions are far below 2^53"
         )]
         let base_m = (1.0 + ramp * (i as f64 / n - 0.5))
-            * [1.0, mult[0], mult[1], mult[2]][usize::from(per[i]).saturating_sub(1).min(3)];
-        let (m, err_ovf) = scale_mult(base_m, rest, *read_scale, reg.map(|r| r[i]));
+            * [1.0, mult[0], mult[1], mult[2]][usize::from(per.as_ref().map_or(0, |p| p[i]))
+                .saturating_sub(1)
+                .min(3)];
+        let (m, err_ovf) = scale_mult(base_m, rest, read_scale, reg.map(|r| r[i]));
         let mut u = rng.unit_f64();
         let mut pick = bins[0];
         for &bin in &bins[1..] {
@@ -245,7 +243,13 @@ mod tests {
         for s in 0..400 {
             let mut seq = vec![b'A'; 100];
             let mut q = vec![0; 100];
-            apply(&b, (None, &[]), &mut seq, &mut q, &mut Stream::new(s, "q"));
+            apply(
+                &b,
+                (b.4, None, &[]),
+                &mut seq,
+                &mut q,
+                &mut Stream::new(s, "q"),
+            );
             for (i, (&base, &qq)) in seq.iter().zip(&q).enumerate() {
                 assert!(qq == 37 + 33 || qq == 11 + 33);
                 // error 1.0 at Q11, 0.0 at Q37: every substitution is a Q11 base and vice versa
@@ -341,7 +345,13 @@ mod tests {
         let (mut lo2, mut lo3) = (0, 0);
         for s in 0..600 {
             let (mut seq, mut q) = (read.clone(), vec![0; read.len()]);
-            apply(&b, (None, &[]), &mut seq, &mut q, &mut Stream::new(s, "q"));
+            apply(
+                &b,
+                (b.4, None, &[]),
+                &mut seq,
+                &mut q,
+                &mut Stream::new(s, "q"),
+            );
             lo2 += q[p2.clone()]
                 .iter()
                 .map(|&x| usize::from(x == 11 + 33))
@@ -431,7 +441,7 @@ mod tests {
         let (mut s2, mut q2) = (vec![b'A'; 4000], vec![0; 4000]);
         apply(
             &b,
-            (None, &[]),
+            (b.4, None, &[]),
             &mut s2,
             &mut q2,
             &mut Stream::new(1, "ovf"),

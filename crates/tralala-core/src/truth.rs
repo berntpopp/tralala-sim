@@ -46,17 +46,6 @@ pub fn annotate(
     span: Option<(u64, u64, char)>,
     mates: Option<(u64, u64)>,
 ) -> ManifestRow {
-    let units = || {
-        hap.map.iter().filter_map(|r| match &r.kind {
-            MapKind::Unit {
-                segment,
-                index,
-                symbol,
-                variant,
-            } => Some((r.hap_start, r.hap_end, segment, index, symbol, variant)),
-            MapKind::Flank { .. } => None,
-        })
-    };
     let mut row = ManifestRow {
         read_id: read_id.to_string(),
         hap: hap.name.clone(),
@@ -73,35 +62,61 @@ pub fn annotate(
     let Some((start, end, strand)) = span else {
         return row;
     };
-    let seqd = match mates {
-        None => vec![(start, end)],
+    let (buf, len) = match mates {
+        None => ([(start, end), (0, 0)], 1),
         Some((l1, l2)) => {
             let (head, tail) = if strand == '-' { (l2, l1) } else { (l1, l2) };
-            vec![
-                (start, start.saturating_add(head).min(end)),
-                (end.saturating_sub(tail).max(start), end),
-            ]
+            (
+                [
+                    (start, start.saturating_add(head).min(end)),
+                    (end.saturating_sub(tail).max(start), end),
+                ],
+                2,
+            )
         }
     };
-    let label = |(_, _, seg, idx, sym, _): (u64, u64, &String, &u32, &String, _)| {
-        format!("{seg}:{idx}:{sym}")
-    };
-    let mut hits = units()
-        .filter(|u| seqd.iter().any(|&(s, e)| s < u.1 && u.0 < e))
-        .peekable();
-    row.first_unit = hits.peek().copied().map(label);
-    for u in hits {
-        if let Some(v) = u.5
-            && !row.variants.contains(v)
-        {
-            row.variants.push(v.clone());
-        }
-        row.last_unit = Some(label(u));
-    }
-    let (first, last) = (units().next(), units().next_back());
-    row.spans_repeat = matches!((first, last), (Some(f), Some(l))
-        if seqd.iter().any(|&(s, e)| s < f.0 && e > l.1));
+    let seqd = &buf[..len];
+    scan_units(hap, seqd, &mut row);
+    let is_unit = |r: &&crate::allele::MapRecord| matches!(r.kind, MapKind::Unit { .. });
+    let (u0, u1) = (hap.map.iter().find(is_unit), hap.map.iter().rfind(is_unit));
+    row.spans_repeat = matches!((u0, u1), (Some(f), Some(l))
+        if seqd.iter().any(|&(s, e)| s < f.hap_start && e > l.hap_end));
     row
+}
+
+/// Binary-search `hap.map` for units overlapped by sorted intervals `seqd` without revisiting
+/// records shared across overlapping or unit-straddling mates.
+fn scan_units(hap: &Assembled, seqd: &[(u64, u64)], row: &mut ManifestRow) {
+    let (mut first, mut last, mut next_idx) = (None, None, 0usize);
+    for &(s, e) in seqd {
+        if s >= e {
+            continue;
+        }
+        let mut idx = hap.map.partition_point(|r| r.hap_end <= s).max(next_idx);
+        while let Some(r) = hap.map.get(idx).filter(|r| r.hap_start < e) {
+            if let MapKind::Unit {
+                segment,
+                index,
+                symbol,
+                variant,
+            } = &r.kind
+            {
+                let u = (segment.as_str(), *index, symbol.as_str());
+                first = first.or(Some(u));
+                last = Some(u);
+                if let Some(v) = variant
+                    && !row.variants.contains(v)
+                {
+                    row.variants.push(v.clone());
+                }
+            }
+            idx += 1;
+        }
+        next_idx = idx;
+    }
+    let label = |(seg, idx, sym): (&str, u32, &str)| format!("{seg}:{idx}:{sym}");
+    row.first_unit = first.map(label);
+    row.last_unit = last.map(label);
 }
 
 /// TSV header and rows (tab-separated, `.` for missing values).
@@ -218,6 +233,13 @@ mod tests {
         let r = annotate(&h, "a", "o", Some((5, 25, '+')), Some((10, 10)));
         assert_eq!(r.variants, vec!["v1".to_string()]);
         assert!(!r.spans_repeat);
+        // Overlapping mates both touching the edited unit [13, 16) do not duplicate variants.
+        let r = annotate(&h, "a", "o", Some((10, 19, '+')), Some((6, 6)));
+        assert_eq!(
+            (r.first_unit.as_deref(), r.last_unit.as_deref()),
+            (Some("rep:1:CAG"), Some("rep:3:CAG"))
+        );
+        assert_eq!(r.variants, vec!["v1".to_string()]);
     }
 
     #[test]

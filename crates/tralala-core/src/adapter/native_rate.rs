@@ -2,15 +2,76 @@
 
 use super::{AdapterDef, param};
 
-/// Per-read multiplier: lognormal sd, mix `(frac, mult)`, weights (sub, indel, hp), cap, regional sd and slip weights `(rate, size)`.
-pub(crate) type ReadRate = (
-    f64,
-    Option<(f64, f64)>,
-    [f64; 3],
-    Option<f64>,
-    f64,
-    [f64; 2],
-);
+/// Per-read multiplier config with precomputed moments for the clipped law.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct ReadRate {
+    pub(crate) sd: f64,
+    pub(crate) mix: Option<(f64, f64)>,
+    pub(crate) weights: [f64; 3],
+    pub(crate) max: Option<f64>,
+    pub(crate) reg_sd: f64,
+    pub(crate) slip_weights: [f64; 2],
+    mom1: f64,
+    mom_w: [f64; 5],
+}
+
+impl ReadRate {
+    fn with_moments(mut self) -> Self {
+        if self.sd > 0.0 || self.mix.is_some() {
+            let m = |w: f64| moment(w, self.sd, self.mix, self.max);
+            self.mom1 = m(1.0);
+            self.mom_w = [
+                m(self.weights[0]),
+                m(self.weights[1]),
+                m(self.weights[2]),
+                if self.slip_weights[0] > 0.0 {
+                    m(self.slip_weights[0])
+                } else {
+                    1.0
+                },
+                if self.slip_weights[1] > 0.0 {
+                    m(self.slip_weights[1])
+                } else {
+                    1.0
+                },
+            ];
+        }
+        self
+    }
+}
+
+/// Per-read scalar multipliers drawn once per read, avoiding cloning `NativeBasic`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct ReadScale {
+    pub(crate) sub: f64,
+    pub(crate) indel: f64,
+    pub(crate) hp: f64,
+    pub(crate) slip_rate: Option<f64>,
+    pub(crate) slip_size: Option<f64>,
+}
+
+impl ReadScale {
+    /// Apply per-read slip rate and size weights to a copy of `sm`.
+    pub(crate) fn scale_slip(
+        self,
+        mut sm: super::super::context::SlipModel,
+    ) -> super::super::context::SlipModel {
+        if let Some(gr) = self.slip_rate {
+            for (l, g) in &mut sm.rates {
+                (*l, *g) = ((*l * gr).min(1.0), (*g * gr).min(1.0));
+            }
+        }
+        if let Some(gsz) = self.slip_size {
+            if sm.geom > 0.0 {
+                sm.geom = (sm.geom * gsz).min(0.85);
+            }
+            if sm.multi > 0.0 {
+                sm.multi = (sm.multi * gsz).min(0.95);
+            }
+        }
+        sm
+    }
+}
 
 /// `read_rate_sd` in [0, 3] (lognormal sd of the per-read error-rate multiplier; 0: off) and `read_rate_mix`
 /// `frac:mult` (with probability `frac` in (0, 1) the multiplier is also times `mult` in (1, 100]: a small
@@ -66,7 +127,17 @@ pub(super) fn read_rate_sd(def: &AdapterDef, p: &mut Vec<String>) -> ReadRate {
         p.push("param region_rate_sd must be in [0, 2]".into());
     }
     let sw = slip_read_weight(def, sd > 0.0 || mix.is_some(), p);
-    (sd, mix, w, max, reg_sd, sw)
+    ReadRate {
+        sd,
+        mix,
+        weights: w,
+        max,
+        reg_sd,
+        slip_weights: sw,
+        mom1: 1.0,
+        mom_w: [1.0; 5],
+    }
+    .with_moments()
 }
 
 /// `repeat_slip_read_weight`: `rate,size` weights in `[0, 3]` coupling repeat slip rate and size to the per-read
@@ -152,80 +223,47 @@ pub(super) fn repeat_indel_per_run(def: &AdapterDef, p: &mut Vec<String>) -> boo
 }
 
 impl super::super::NativeBasic {
-    /// This read's copy with every error rate times a lognormal multiplier of mean 1 (sd `read_rate_sd`, one draw; with
-    /// `read_rate_weights` each error type its power of it):
+    /// This read's per-read error-rate multipliers (lognormal of mean 1 with sd `read_rate_sd`,
+    /// one draw; with `read_rate_weights` each error type its power of it):
     /// real `HiFi` reads differ in accuracy, so per-read indel counts are overdispersed (var/mean 1.6 vs 1.0).
     /// `None` (no draw) when off.
-    pub(crate) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<Self> {
-        let (s, mix, wt, max, _, sw) = self.repeat_rates.4;
-        if s <= 0.0 && mix.is_none() {
+    pub(crate) fn per_read(&self, rng: &mut crate::rng::Stream) -> Option<ReadScale> {
+        let rr = self.repeat_rates.4;
+        if rr.sd <= 0.0 && rr.mix.is_none() {
             return None;
         }
-        let mut m = if s > 0.0 {
-            rng.normal(-s * s / 2.0, s).exp()
+        let mut m = if rr.sd > 0.0 {
+            rng.normal(-rr.sd * rr.sd / 2.0, rr.sd).exp()
         } else {
             1.0
         };
-        if let Some((frac, k)) = mix
+        if let Some((frac, k)) = rr.mix
             && rng.unit_f64() < frac
         {
             m *= k;
         }
-        if let Some(x) = max {
+        if let Some(x) = rr.max {
             m = m.min(x);
         }
         // m^w E[m] / E[m^w] (moments of the clipped law with a cap), so every weight keeps the w = 1 mean; w = 1 is m itself
         // (byte-identical to no weights)
-        let mom = |w: f64| moment(w, s, mix, max);
         #[expect(clippy::float_cmp, reason = "exactly 1 means the plain multiplier")]
-        let pow = |w: f64| {
+        let pow = |w: f64, mw: f64| {
             if w == 1.0 {
                 m
             } else {
-                m.powf(w) * mom(1.0) / mom(w)
+                m.powf(w) * rr.mom1 / mw
             }
         };
-        let (gs, gi, gh) = (pow(wt[0]), pow(wt[1]), pow(wt[2]));
-        let mut c = self.clone();
-        (c.error_rate, c.ins_rate, c.del_rate) = (
-            (self.error_rate * gs).min(1.0),
-            (self.ins_rate * gi).min(1.0),
-            (self.del_rate * gi).min(1.0),
-        );
-        c.repeat_rates.0 = self.repeat_rates.0.map(|r| (r * gi).min(1.0));
-        c.repeat_rates.1 = self.repeat_rates.1.map(|r| (r * gi).min(1.0));
-        if let Some(qb) = c.qual_bins.as_mut()
-            && qb.3
-        {
-            qb.4 = gs;
-        }
-        if let Some(h) = c.repeat_rates.2.as_mut() {
-            h.del.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
-            h.ins.iter_mut().for_each(|r| *r = (*r * gh).min(1.0));
-        }
-        if let Some(sm) = c.repeat_rates.3.as_mut() {
-            scale_slip(sm, sw, &pow);
-        }
-        Some(c)
-    }
-}
-
-/// Apply per-read slip rate and size weights to `sm` (no-op when both weights are 0).
-fn scale_slip(sm: &mut super::super::context::SlipModel, sw: [f64; 2], pow: &impl Fn(f64) -> f64) {
-    if sw[0] > 0.0 {
-        let gr = pow(sw[0]);
-        for (l, g) in &mut sm.rates {
-            (*l, *g) = ((*l * gr).min(1.0), (*g * gr).min(1.0));
-        }
-    }
-    if sw[1] > 0.0 {
-        let gsz = pow(sw[1]);
-        if sm.geom > 0.0 {
-            sm.geom = (sm.geom * gsz).min(0.85);
-        }
-        if sm.multi > 0.0 {
-            sm.multi = (sm.multi * gsz).min(0.95);
-        }
+        let [w0, w1, w2] = rr.weights;
+        let [s0, s1] = rr.slip_weights;
+        Some(ReadScale {
+            sub: pow(w0, rr.mom_w[0]),
+            indel: pow(w1, rr.mom_w[1]),
+            hp: pow(w2, rr.mom_w[2]),
+            slip_rate: (s0 > 0.0).then(|| pow(s0, rr.mom_w[3])),
+            slip_size: (s1 > 0.0).then(|| pow(s1, rr.mom_w[4])),
+        })
     }
 }
 
@@ -242,8 +280,9 @@ fn moment(w: f64, s: f64, mix: Option<(f64, f64)>, cap: Option<f64>) -> f64 {
         }
         // E[(kX)^w; kX < c] + c^w P(kX >= c), X lognormal: E[X^w; X < a] = exp(w mu + w^2 s^2 / 2) Phi((ln a - mu - w s^2) / s)
         let (mu, la) = (-s * s / 2.0, (c / k).ln());
-        k.powf(w) * (w * (w - 1.0) * s * s / 2.0).exp() * phi((la - mu - w * s * s) / s)
-            + c.powf(w) * (1.0 - phi((la - mu) / s))
+        let tail = 1.0 - phi((la - mu) / s);
+        let cap_term = if tail == 0.0 { 0.0 } else { c.powf(w) * tail };
+        k.powf(w) * (w * (w - 1.0) * s * s / 2.0).exp() * phi((la - mu - w * s * s) / s) + cap_term
     };
     mix.map_or_else(|| part(1.0), |(f, k)| (1.0 - f) * part(1.0) + f * part(k))
 }
@@ -338,9 +377,9 @@ mod tests {
         let mut clean_geom = Vec::new();
         let mut noisy_geom = Vec::new();
         for s in 0..400 {
-            let c = on.per_read(&mut Stream::new(s, "w")).unwrap();
-            let g = c.repeat_rates.3.unwrap().geom;
-            if c.del_rate > 0.01 {
+            let sc = on.per_read(&mut Stream::new(s, "w")).unwrap();
+            let g = sc.scale_slip(on.repeat_rates.3.unwrap()).geom;
+            if (on.del_rate * sc.indel).min(1.0) > 0.01 {
                 noisy_geom.push(g);
             } else {
                 clean_geom.push(g);
@@ -404,5 +443,13 @@ mod tests {
             "adjacent subs plain {adj_plain} vs burst {adj_burst}"
         );
         assert!(mk(", sub_len = \"0.5,0.6\"").is_err());
+    }
+
+    #[test]
+    fn extreme_read_rate_max_stays_finite() {
+        let m = moment(2.0, 1.0, None, Some(1e200));
+        assert!(m.is_finite() && m > 0.0, "moment overflowed: {m}");
+        let m_mix = moment(3.0, 3.0, Some((0.05, 50.0)), Some(1e200));
+        assert!(m_mix.is_finite() && m_mix > 0.0, "mix moment: {m_mix}");
     }
 }

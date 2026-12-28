@@ -104,3 +104,68 @@ fn resolve_walks_arrays_and_objects() {
     assert!(resolve(&t, "/n").is_none());
     assert!(resolve(&t, "/x").is_none());
 }
+
+fn minimal_pack(seg_json: &str, modules_json: &str) -> Pack {
+    let json = format!(
+        r#"{{"schema":"tralala-locus-pack/1","id":"T_VAL","version":"1.0.0","licence":"MIT",
+        "attribution":["a"],"identity":{{"gene":"G","strand":"+"}},
+        "chrom_class":"autosome","count_convention":"x","unit_orientation":"reference",
+        "builds":{{"b":{{"chrom":"c","start0":10,"end":20,"reference_allele":{{}}}}}},
+        "units":{{"A":"CAG"}},"segments":[{seg_json}],"modules":{modules_json},
+        "provenance":{{"/identity":[{{"source":"s"}}],"/builds":[{{"source":"s"}}],
+        "/units":[{{"source":"s"}}],"/segments":[{{"source":"s"}}]}}}}"#
+    );
+    serde_json::from_str(&json).expect("pack json")
+}
+
+#[test]
+fn modules_keys_reject_traversal_and_empty() {
+    let seg = r#"{"id":"r","kind":"fixed","sequence":"CAG"}"#;
+    let mod_val = r#"{"module":"orf-motif-score/0","params":{"consensus_motif":"AAA","identity_threshold":0.5,"expected_repeat_count":1,"key_residues":["A"],"weights":{"repeat":0.5,"composition":0.5},"toxic_cutoff":0.5,"min_orf_aa":1}}"#;
+    for bad in ["../../pwned", "/tmp/x", ""] {
+        let p = minimal_pack(seg, &format!(r#"{{"{bad}":{mod_val}}}"#));
+        let errs = p.validate().errors;
+        assert!(
+            errs.iter().any(|e| e.contains("modules (key)")),
+            "{bad:?}: {errs:?}"
+        );
+    }
+    let ok = minimal_pack(seg, &format!(r#"{{"orf_score-1.0":{mod_val}}}"#));
+    assert!(
+        !ok.validate()
+            .errors
+            .iter()
+            .any(|e| e.contains("modules (key)"))
+    );
+}
+
+#[test]
+fn empty_chain_start_transition_row_and_choice_rejected() {
+    let empty_start = r#"{"id":"r","kind":"repeat","length":{"kind":"uniform","min":2,"max":5},"chain":{"start":{},"transitions":{},"end_states":[]}}"#;
+    assert!(
+        !minimal_pack(empty_start, "{}").validate().errors.is_empty(),
+        "empty chain.start"
+    );
+    let empty_row = r#"{"id":"r","kind":"repeat","length":{"kind":"uniform","min":2,"max":5},"chain":{"start":{"A":1.0},"transitions":{"A":{}},"end_states":[]}}"#;
+    let errs = minimal_pack(empty_row, "{}").validate().errors;
+    assert!(!errs.is_empty(), "empty transition row");
+    assert_eq!(
+        unendable(
+            &Chain {
+                start: [("A".to_string(), 1.0)].into(),
+                transitions: [("A".to_string(), Weights::new())].into(),
+                end_states: vec![],
+            },
+            &[(2, 5)]
+        ),
+        Some(2)
+    );
+    let empty_choice = r#"{"id":"c","kind":"choice","options":[]}"#;
+    assert!(
+        !minimal_pack(empty_choice, "{}")
+            .validate()
+            .errors
+            .is_empty(),
+        "empty choice options"
+    );
+}

@@ -28,7 +28,7 @@ pub struct SnpSpec {
 }
 
 /// Parse `haplotype<TAB>pos<TAB>ref<TAB>alt` lines; `#` lines and blank lines are skipped, and a
-/// first line starting with `haplotype` is a header. Bases are one of ACGT; ref ≠ alt.
+/// first non-comment line `haplotype\tpos\tref\talt` is a header. Bases are one of ACGT; ref ≠ alt.
 pub fn parse_tsv(text: &str) -> crate::Result<Vec<SnpSpec>> {
     let base = |s: &str, n: usize| -> crate::Result<u8> {
         match s.to_ascii_uppercase().as_bytes() {
@@ -39,15 +39,17 @@ pub fn parse_tsv(text: &str) -> crate::Result<Vec<SnpSpec>> {
         }
     };
     let mut out = Vec::new();
+    let mut seen_header = false;
     for (i, line) in text.lines().enumerate() {
         let n = i + 1;
-        if line.trim().is_empty()
-            || line.starts_with('#')
-            || (n == 1 && line.starts_with("haplotype"))
-        {
+        if line.trim().is_empty() || line.starts_with('#') {
             continue;
         }
         let f: Vec<&str> = line.split('\t').map(str::trim).collect();
+        if out.is_empty() && !seen_header && f == ["haplotype", "pos", "ref", "alt"] {
+            seen_header = true;
+            continue;
+        }
         let [hap, pos, r, a] = f[..] else {
             return Err(err(format!(
                 "line {n}: expected 4 tab-separated fields, got {}",

@@ -20,7 +20,7 @@ pub(crate) type RepeatRates = (
 );
 #[path = "native_params.rs"]
 mod params;
-use context::{gc_runs, tandem_repeats};
+use context::gc_runs;
 
 pub use context::{Homopolymer, IndelLen, SlipModel, slip_read};
 pub use params::slip_model;
@@ -52,7 +52,7 @@ pub struct NativeBasic {
     /// Context-aware error rates: in-repeat del/ins (`repeat_del_rate`, `repeat_ins_rate`, scaled per base or per run
     /// via `repeat_indel_scale`), homopolymer del/ins (`homopolymer_*`, `repeat_hp_min`), whole-unit slips
     /// (`repeat_slip_*`, `repeat_gain_*`), and per-read / regional multipliers (`read_rate_*`, `region_rate_sd`).
-    pub repeat_rates: RepeatRates,
+    pub(crate) repeat_rates: RepeatRates,
     /// Lengths of every drawn deletion / insertion event (params `del_len`, `ins_len`; unset: 1 bp, no draw).
     pub indel_len: IndelLen,
     /// Per-bp probability that a single-end read stops while crossing a G/C run of at least
@@ -231,75 +231,6 @@ impl NativeBasic {
         }
     }
 
-    /// Copy `bases`: each is deleted with probability `del_rate`, else substituted with
-    /// probability `error_rate` by one of the 3 others, then followed by a random inserted base
-    /// with probability `ins_rate` (plus `gc_run_ins` inside G/C runs). With `gc_run_derail`, a G/C-run base may
-    /// end the copy: it and every later base become uniform random bases. No draw for a rate of 0. Inside tandem
-    /// repeats `repeat_del_rate` / `repeat_ins_rate` replace the flank rates, per base or per run (`repeat_indel_scale`).
-    fn with_errors(&self, bases: &[u8], rng: &mut Stream) -> Vec<u8> {
-        let slipped = (self.repeat_rates.3.as_ref()).map(|m| context::slip_units(bases, m, rng));
-        let bases = slipped.as_deref().unwrap_or(bases);
-        let mut out = Vec::with_capacity(bases.len());
-        // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
-        // substitution / deletion share
-        let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
-            && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
-        let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let &(rep_del, rep_ins, ref hp_del, _, (_, _, _, _, reg_sd, _), per_run) =
-            &self.repeat_rates;
-        let reps = rep_del
-            .or(rep_ins)
-            .map(|_| tandem_repeats(bases, hp_del.as_ref()));
-        let rep_len = |i: usize| reps.as_ref().map_or(0, |r| r[i]);
-        let rep_rate = |r: Option<f64>, i: usize| context::repeat_rate(r, rep_len(i), per_run);
-        let reg = (reg_sd > 0.0).then(|| context::region_mults(bases, reg_sd));
-        let scale = |r: f64, i: usize| reg.as_ref().map_or(r, |m| r * m[i]);
-        let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
-        let hp_rate = |i: usize| hps.as_ref().and_then(|(h, r)| h.del_at(r[i], rep_len(i)));
-        let hp_ins = |i: usize| hps.as_ref().and_then(|(h, r)| h.ins_at(r[i]));
-        let in_run = |i: usize| runs.as_ref().is_some_and(|r| r[i]);
-        let mut it = bases.iter().enumerate();
-        while let Some((i, &b)) = it.next() {
-            if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
-                // ponytail: uniform ACGT after the derail point; upgrade: a fitted junk composition / length
-                out.extend(
-                    (i..bases.len()).map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]),
-                );
-                break;
-            }
-            // one draw either way: a repeat rate changes the threshold, not the stream
-            let in_rep = rep_len(i) > 0;
-            let del = hp_rate(i).map_or_else(
-                || rep_rate(rep_del, i).unwrap_or_else(|| scale(self.del_rate, i)),
-                |r| if in_rep { r } else { scale(r, i) },
-            );
-            if self.del_rate > 0.0 && rng.unit_f64() < del {
-                self.indel_len.delete(&mut it, rng);
-                continue;
-            }
-            if self.error_rate > 0.0 && rng.unit_f64() < scale(self.error_rate, i) {
-                self.indel_len.substitute(&mut out, b, &mut it, rng);
-            } else {
-                out.push(b);
-            }
-            // a copy of the base extends its run (outside tandem repeats with their own rates); a draw only when set
-            if let Some(r) = hp_ins(i).filter(|_| !in_rep)
-                && rng.unit_f64() < scale(r, i)
-            {
-                self.indel_len.insert(&mut out, Some(b), rng);
-            }
-            if self.ins_rate > 0.0
-                && rng.unit_f64() < rep_rate(rep_ins, i).unwrap_or_else(|| scale(self.ins_rate, i))
-            {
-                self.indel_len.insert(&mut out, None, rng);
-            }
-            if self.gc_run_ins > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_ins {
-                out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
-            }
-        }
-        out
-    }
-
     /// `whole`: the read reached its molecule's end (a stalled read cannot fold back).
     fn record(&self, n: u64, bases: &[u8], whole: bool, rng: &mut Stream) -> FastqRecord {
         let folded;
@@ -321,13 +252,16 @@ impl NativeBasic {
         } else {
             bases
         };
-        let one = self.per_read(rng); // repeat_rates.4: per-read rate multiplier (None: off, no draw)
-        let mut seq = one.as_ref().unwrap_or(self).with_errors(bases, rng);
+        let sc = self.per_read(rng); // repeat_rates.4: per-read rate multiplier (None: off, no draw)
+        let (mut seq, mut cached_reg) = self.with_errors_scaled(bases, sc, rng);
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
             let pct = usize::try_from(draw(self.end_junk_pct, rng)).unwrap_or(0);
             let junk_len = (seq.len() * pct).div_euclid(100);
+            if junk_len > 0 {
+                cached_reg = None;
+            }
             seq.extend((0..junk_len).map(|_| match self.junk_gc {
                 // GC-rich junk: G/C with probability junk_gc, then one of the pair
                 Some(g) => {
@@ -339,7 +273,7 @@ impl NativeBasic {
         }
         FastqRecord {
             name: format!("nb{n}"),
-            qual: one.as_ref().unwrap_or(self).context_quals(&mut seq, rng),
+            qual: self.context_quals(&mut seq, sc, cached_reg.as_deref(), rng),
             seq,
             tags: self.tags.clone(),
         }
@@ -644,6 +578,8 @@ impl ReadSimulator for NativeBasic {
                     &seq[seq.len() - rl..]
                 };
                 rl = stall_len(part, plus, (self.gc_run_stall, self.gc_run_bp), &mut rng);
+            }
+            if !paired && rl < seq.len() {
                 (s0, e0) = stalled_origin(s0, e0, rl, plus);
             }
             let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));

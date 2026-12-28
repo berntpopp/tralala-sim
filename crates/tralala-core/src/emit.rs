@@ -409,7 +409,7 @@ struct Part<'a> {
 
 /// Repeat part for segment `id`: the units of the base segment and of every allele-class segment
 /// with that id. `None` if one of them is not a repeat (an empty fixed class segment is skipped).
-fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str) -> crate::Result<Option<Part<'a>>> {
+fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str, flip: bool) -> crate::Result<Option<Part<'a>>> {
     let p = l.pack;
     let (mut units, mut ends, mut any_end) = (Vec::<Vec<u8>>::new(), Vec::new(), false);
     let all = p
@@ -428,9 +428,15 @@ fn repeat_part<'a>(l: &LocusTruth<'a>, id: &'a str) -> crate::Result<Option<Part
                 units.push(m);
             }
         }
-        any_end |= chain.end_states.is_empty();
-        for u in &chain.end_states {
-            ends.push(oriented(p, l.build, u)?.into_bytes());
+        if flip {
+            for u in chain.start.keys() {
+                ends.push(oriented(p, l.build, u)?.into_bytes());
+            }
+        } else {
+            any_end |= chain.end_states.is_empty();
+            for u in &chain.end_states {
+                ends.push(oriented(p, l.build, u)?.into_bytes());
+            }
         }
     }
     if any_end {
@@ -468,7 +474,7 @@ fn eh_parts<'a>(
     let mut parts = Vec::new();
     for s in &p.segments {
         parts.push(match s {
-            Segment::Repeat { id, .. } => match repeat_part(l, id)? {
+            Segment::Repeat { id, .. } => match repeat_part(l, id, flip)? {
                 Some(part) => part,
                 None => return Ok(None),
             },
@@ -499,12 +505,15 @@ fn eh_parts<'a>(
 /// cut back to its last end-state unit. `None` if it takes nothing.
 fn take(part: &Part<'_>, body: &[u8], pos: usize) -> Option<usize> {
     let rest = &body[pos..];
+    let first = part.units.first()?;
     if part.id.is_none() {
-        return rest
-            .starts_with(&part.units[0])
-            .then_some(part.units[0].len());
+        return rest.starts_with(first).then_some(first.len());
     }
-    let (k, mut cut) = (part.units[0].len(), None);
+    let k = first.len();
+    if k == 0 {
+        return None;
+    }
+    let mut cut = None;
     for (i, u) in rest.chunks_exact(k).enumerate() {
         if !part.units.iter().any(|x| x == u) {
             break;

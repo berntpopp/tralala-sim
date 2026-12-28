@@ -82,6 +82,8 @@ impl Pack {
             pattern("builds (key)", b, ok, "^[A-Za-z0-9_.-]+$", r);
         }
         for (k, m) in &self.modules {
+            let key_ok = !k.is_empty() && k.bytes().all(name_byte);
+            pattern("modules (key)", k, key_ok, "^[A-Za-z0-9_.-]+$", r);
             let ok = m.module.split_once('/').is_some_and(|(name, n)| {
                 !name.is_empty()
                     && name
@@ -270,8 +272,10 @@ impl Pack {
                     .push(format!("segment {id}: state '{s}' has no unit sequence"));
             }
             let reach = reachable(chain);
-            let dead =
-                |s: &&String| !chain.transitions.contains_key(*s) && !chain.end_states.contains(s);
+            let dead = |s: &&String| {
+                chain.transitions.get(*s).is_none_or(BTreeMap::is_empty)
+                    && !chain.end_states.contains(s)
+            };
             for s in reach.iter().filter(dead) {
                 r.errors.push(format!(
                     "segment {id}: reachable state '{s}' has no outgoing row and is not an end state"
@@ -472,6 +476,9 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
             check_unit_bp(path, sequence, *unit_bp, r);
         }
         Segment::Choice { options, .. } => {
+            if options.is_empty() {
+                r.errors.push(format!("{path}/options: must not be empty"));
+            }
             for (i, o) in options.iter().enumerate() {
                 dna(
                     &format!("{path}/options/{i}/sequence"),
@@ -482,45 +489,56 @@ fn check_segment(path: &str, seg: &Segment, r: &mut Report) {
                 weight(&format!("{path}/options/{i}/weight"), o.weight, false, r);
             }
         }
-        Segment::Repeat { chain, length, .. } => {
-            for (s, w) in &chain.start {
-                weight(&format!("{path}/chain/start/{s}"), *w, false, r);
-            }
-            for (from, row) in &chain.transitions {
-                for (to, w) in row {
-                    weight(
-                        &format!("{path}/chain/transitions/{from}/{to}"),
-                        *w,
-                        false,
-                        r,
-                    );
-                }
-            }
-            match length {
-                LengthModel::Empirical {
-                    pmf,
-                    below_band_mass,
-                    above_band_mass,
-                    dropped_mass,
-                    above_band_artefact,
-                } => check_empirical(
-                    path,
-                    pmf,
-                    [below_band_mass, above_band_mass, dropped_mass],
-                    *above_band_artefact,
-                    r,
-                ),
-                LengthModel::TruncatedNormal { mean, sd, .. }
-                    if !mean.is_finite() || !sd.is_finite() || *sd <= 0.0 =>
-                {
-                    r.errors.push(format!(
-                        "{path}/length: mean must be finite, sd finite and > 0"
-                    ));
-                }
-                _ => {}
-            }
-        }
+        Segment::Repeat { chain, length, .. } => check_repeat_segment(path, chain, length, r),
         Segment::Reference { .. } | Segment::Array { .. } => {}
+    }
+}
+
+fn check_repeat_segment(path: &str, chain: &Chain, length: &LengthModel, r: &mut Report) {
+    if chain.start.is_empty() {
+        r.errors
+            .push(format!("{path}/chain/start: must not be empty"));
+    }
+    for (s, w) in &chain.start {
+        weight(&format!("{path}/chain/start/{s}"), *w, false, r);
+    }
+    for (from, row) in &chain.transitions {
+        if row.is_empty() {
+            r.errors.push(format!(
+                "{path}/chain/transitions/{from}: must not be empty"
+            ));
+        }
+        for (to, w) in row {
+            weight(
+                &format!("{path}/chain/transitions/{from}/{to}"),
+                *w,
+                false,
+                r,
+            );
+        }
+    }
+    match length {
+        LengthModel::Empirical {
+            pmf,
+            below_band_mass,
+            above_band_mass,
+            dropped_mass,
+            above_band_artefact,
+        } => check_empirical(
+            path,
+            pmf,
+            [below_band_mass, above_band_mass, dropped_mass],
+            *above_band_artefact,
+            r,
+        ),
+        LengthModel::TruncatedNormal { mean, sd, .. }
+            if !mean.is_finite() || !sd.is_finite() || *sd <= 0.0 =>
+        {
+            r.errors.push(format!(
+                "{path}/length: mean must be finite, sd finite and > 0"
+            ));
+        }
+        _ => {}
     }
 }
 
@@ -594,7 +612,9 @@ fn end_lengths<'a>(chain: &'a Chain, hi: u32) -> (Vec<bool>, usize) {
             let period = ok.len() - m;
             return (ok, period);
         }
-        ok.push(frontier.iter().any(|s| chain.end_states.contains(*s)));
+        ok.push(
+            chain.end_states.is_empty() || frontier.iter().any(|s| chain.end_states.contains(*s)),
+        );
         frontier = frontier
             .iter()
             .filter_map(|s| chain.transitions.get(*s))
@@ -607,9 +627,6 @@ fn end_lengths<'a>(chain: &'a Chain, hi: u32) -> (Vec<bool>, usize) {
 /// The first length of positive probability (`support` from [`length_support`]) at which no
 /// chain ends in an end state; the runtime sampler would fail on it.
 fn unendable(chain: &Chain, support: &[(u32, u32)]) -> Option<u32> {
-    if chain.end_states.is_empty() {
-        return None;
-    }
     let (ok, period) = end_lengths(chain, support.iter().map(|r| r.1).max()?);
     let at = |n: u32| {
         let j = n as usize - 1;

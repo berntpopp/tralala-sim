@@ -8,7 +8,7 @@ mod qualbins;
 pub(super) use qualbins::QualBins;
 #[path = "native_rate.rs"]
 mod rate;
-pub(crate) use rate::ReadRate;
+pub(crate) use rate::{ReadRate, ReadScale};
 
 pub(super) fn param<T: std::str::FromStr>(
     def: &AdapterDef,
@@ -134,14 +134,31 @@ impl super::NativeBasic {
     /// Qualities for a finished read (constant `qual`). With `context_sub`, each base right after the motif in the
     /// read as sequenced (so the two strands differ) is substituted with probability rate and gets its quality: the
     /// Illumina strand-specific error after GGC. Motifs match the read before these edits; no draw when off.
-    pub(super) fn context_quals(&self, seq: &mut [u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
+    pub(super) fn context_quals(
+        &self,
+        seq: &mut [u8],
+        scale: Option<ReadScale>,
+        cached_reg: Option<&[f64]>,
+        rng: &mut crate::rng::Stream,
+    ) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
         if let Some(b) = &self.qual_bins {
-            let reg_sd = if b.3 { self.repeat_rates.4.4 } else { 0.0 };
-            let reg = (reg_sd > 0.0).then(|| super::context::region_mults(seq, reg_sd));
+            let read_scale = if b.3 {
+                scale.map_or(b.4, |s| s.sub)
+            } else {
+                b.4
+            };
+            let reg_sd = if b.3 { self.repeat_rates.4.reg_sd } else { 0.0 };
+            let owned_reg = (reg_sd > 0.0 && cached_reg.is_none())
+                .then(|| super::context::region_mults(seq, reg_sd));
+            let reg = if reg_sd > 0.0 {
+                cached_reg.or(owned_reg.as_deref())
+            } else {
+                None
+            };
             qualbins::apply(
                 b,
-                (reg.as_deref(), &self.indel_len.sub),
+                (read_scale, reg, &self.indel_len.sub),
                 seq,
                 &mut qual,
                 rng,
@@ -160,9 +177,15 @@ impl super::NativeBasic {
     }
 }
 
-/// One of the 3 other bases, uniformly.
+/// One of the 3 other bases, uniformly (or any of ACGT if `b` is not uppercase ACGT).
 pub(super) fn substitute(b: u8, rng: &mut crate::rng::Stream) -> u8 {
-    let others: Vec<u8> = b"ACGT".iter().copied().filter(|&o| o != b).collect();
+    let others: &[u8] = match b {
+        b'A' => b"CGT",
+        b'C' => b"AGT",
+        b'G' => b"ACT",
+        b'T' => b"ACG",
+        _ => b"ACGT",
+    };
     others[usize::try_from(rng.below(others.len() as u64)).unwrap_or(0)]
 }
 
@@ -610,6 +633,23 @@ pub(super) fn unit_slip(
     })
 }
 
+/// Exact allowlist of keys accepted by [`unit_slip`] / [`slip_model`].
+const SLIP_PARAMS: &[&str] = &[
+    "repeat_slip_2",
+    "repeat_slip_3",
+    "repeat_slip_4plus",
+    "repeat_gain_2",
+    "repeat_gain_3",
+    "repeat_gain_4plus",
+    "repeat_slip_scale",
+    "repeat_slip_multi",
+    "repeat_slip_geom",
+    "repeat_slip_locus_sd",
+    "repeat_slip_bias_sd",
+    "repeat_slip_units_max",
+    "repeat_slip_units_free",
+];
+
 /// A whole-unit slip model from adapter-style `repeat_slip_*` / `repeat_gain_*` params (string values, as in an adapter's
 /// `params`), validated like a native adapter's; for slips outside an adapter (library `background_slips`).
 ///
@@ -618,10 +658,7 @@ pub(super) fn unit_slip(
 pub fn slip_model(
     params: &std::collections::BTreeMap<String, String>,
 ) -> Result<super::context::SlipModel, String> {
-    if let Some(k) = params
-        .keys()
-        .find(|k| !k.starts_with("repeat_slip_") && !k.starts_with("repeat_gain_"))
-    {
+    if let Some(k) = params.keys().find(|k| !SLIP_PARAMS.contains(&k.as_str())) {
         return Err(format!(
             "{k:?} is not a repeat_slip_* / repeat_gain_* param"
         ));
