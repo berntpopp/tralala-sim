@@ -81,7 +81,7 @@ fn wide_digest() -> String {
     for k in 0..200 {
         let mut rng = Stream::new(k, "wide");
         let one = wide.per_read(&mut rng);
-        h.update(one.as_ref().unwrap_or(&wide).with_errors(&s, &mut rng));
+        h.update(wide.with_errors_scaled(&s, one, &mut rng).0);
         let (b, q) = slip_read(&s, &qual, &model, &mut Stream::new(k, "slip"));
         h.update(&b);
         h.update(&q);
@@ -306,4 +306,84 @@ fn region_rate_sd_is_strand_symmetric_offset_invariant_and_unbiased_on_repeats()
     );
     assert!(mp[2050..2750].iter().all(|&x| (x - mp[2050]).abs() < 1e-12));
     assert!(NativeBasic::from_def(&def(", region_rate_sd = \"2.5\"")).is_err());
+}
+
+#[test]
+fn simulate_templates_single_end_truncation_updates_origins_without_stall() {
+    let a = NativeBasic::from_def(
+        &AdapterDef::from_toml(
+            "id = \"n\"\nplatform = \"pacbio\"\nkind = \"native\"\nparams = { read_len = \"100\", read_len_sd = \"10\" }\n",
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    let tpl = b"ACGTTGCAAGTCCGATTACG".repeat(10); // 200 bp > read_len 100
+    let tpls = vec![tpl.as_slice(); 20];
+    let sim = a
+        .simulate_templates(&TemplateJob {
+            record: "h",
+            templates: &tpls,
+            seed: 7,
+            threads: 1,
+        })
+        .unwrap();
+    let (mut saw_plus, mut saw_minus) = (false, false);
+    for (rec, orig) in sim.reads.r1.iter().zip(&sim.reads.origins) {
+        assert_eq!(rec.seq.len(), 100);
+        match orig.unwrap() {
+            (0, 100, '+') => saw_plus = true,
+            (100, 200, '-') => saw_minus = true,
+            other => panic!("wrong truncated single-end origin: {other:?}"),
+        }
+    }
+    assert!(saw_plus && saw_minus);
+}
+
+#[test]
+fn slip_model_rejects_typos_and_unsupported_keys() {
+    use std::collections::BTreeMap;
+    for key in ["repeat_slip_4", "repeat_slip_read_weight", "repeat_gain_5"] {
+        let p = BTreeMap::from([
+            ("repeat_slip_2".into(), "0.02".into()),
+            (key.into(), "0.01".into()),
+        ]);
+        assert!(slip_model(&p).is_err(), "must reject {key}");
+    }
+}
+
+#[test]
+fn zero_flank_del_or_ins_still_applies_repeat_and_hp_indels() {
+    let flank = b"ACGTTGCAAGTCCGATTACG".repeat(10);
+    let rep = [flank.clone(), b"CAG".repeat(40)].concat();
+    let del_rep =
+        NativeBasic::from_def(&def(", del_rate = \"0\", repeat_del_rate = \"0.2\"")).unwrap();
+    assert!(
+        (0..20).any(|s| del_rep.with_errors(&rep, &mut Stream::new(s, "d")).len() < rep.len()),
+        "repeat_del_rate must work when del_rate == 0"
+    );
+    let ins_rep =
+        NativeBasic::from_def(&def(", ins_rate = \"0\", repeat_ins_rate = \"0.2\"")).unwrap();
+    assert!(
+        (0..20).any(|s| ins_rep.with_errors(&rep, &mut Stream::new(s, "i")).len() > rep.len()),
+        "repeat_ins_rate must work when ins_rate == 0"
+    );
+    let hp_seq = [b"ACGTTGCAAGT".as_slice(), b"CCCCCCCC", b"TGACGATTAG"].concat();
+    let del_hp =
+        NativeBasic::from_def(&def(", del_rate = \"0\", homopolymer_del_rate = \"0.5\"")).unwrap();
+    assert!(
+        (0..20).any(|s| del_hp.with_errors(&hp_seq, &mut Stream::new(s, "h")).len() < hp_seq.len()),
+        "homopolymer_del_rate must work when del_rate == 0"
+    );
+}
+
+#[test]
+fn name_origin_one_based_start_plus_len_converts_before_adding() {
+    let spec = super::super::OriginSpec {
+        kind: "name_regex".into(),
+        regex: Some("r:{start}:{len}:{strand}".into()),
+        coord_base: 1,
+        descending_is_reverse: false,
+    };
+    assert_eq!(spec.name_origin("r:10:100:+"), Ok(Some((9, 109, '+'))));
+    assert_eq!(spec.name_origin("r:0:100:+"), Ok(None));
 }

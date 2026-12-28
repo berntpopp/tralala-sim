@@ -146,9 +146,11 @@ impl LengthBias {
     }
 }
 
-/// Every unit ends where the next one starts.
+/// Every unit is in the same segment and ends where the next one starts.
 fn adjacent(units: &[Unit<'_>]) -> bool {
-    units.windows(2).all(|p| p[0].0.hap_end == p[1].0.hap_start)
+    units
+        .windows(2)
+        .all(|p| p[0].1 == p[1].1 && p[0].0.hap_end == p[1].0.hap_start)
 }
 
 /// Length of the longest run of adjacent units.
@@ -304,5 +306,59 @@ mod tests {
         };
         assert_eq!(inf.check().len(), 3, "{:?}", inf.check());
         assert_eq!(bias(-0.002, 0.004).check(), Vec::<String>::new());
+    }
+
+    #[test]
+    fn length_bias_does_not_straddle_adjacent_repeat_segments() {
+        use crate::allele::{MapKind, MapRecord};
+        let mut map = Vec::new();
+        let mut seq = Vec::new();
+        for i in 0..3u32 {
+            let s = seq.len() as u64;
+            seq.extend_from_slice(b"CAGG");
+            map.push(MapRecord {
+                hap_start: s,
+                hap_end: s + 4,
+                kind: MapKind::Unit {
+                    segment: "s1".into(),
+                    index: i + 1,
+                    symbol: "CAGG".into(),
+                    variant: None,
+                },
+            });
+        }
+        for i in 0..3u32 {
+            let s = seq.len() as u64;
+            seq.extend_from_slice(b"CAGA");
+            map.push(MapRecord {
+                hap_start: s,
+                hap_end: s + 4,
+                kind: MapKind::Unit {
+                    segment: "s2".into(),
+                    index: i + 1,
+                    symbol: "CAGA".into(),
+                    variant: None,
+                },
+            });
+        }
+        let h = Assembled {
+            name: "h".into(),
+            sequence: seq,
+            map,
+        };
+        let p = Products {
+            haps: &[h],
+            spans: &[(0, 24)],
+            counts: &[100],
+            repeats: &BTreeSet::from(["s1", "s2"]),
+        };
+        // Mean shift -5 on 6 units would try a 5-unit window straddling s1+s2 unless clamped to 3.
+        let (_, mols) = bias(-1.0, 0.0).carve(&p, 1, "a").unwrap().remove(0);
+        assert_eq!(mols.len(), 1);
+        assert!(
+            mols[0].label.starts_with("bias:-3:"),
+            "must not straddle segments: {}",
+            mols[0].label
+        );
     }
 }

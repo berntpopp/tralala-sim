@@ -42,9 +42,14 @@ pub struct Homopolymer {
 }
 
 impl Homopolymer {
+    /// Minimum run length recorded by [`Self::runs`].
+    pub(super) const fn min_stored(&self) -> usize {
+        if self.ins.is_empty() { self.min } else { 1 }
+    }
+
     /// Run length of every base (0 for none: only when nothing below `min` and no insertions are needed).
     pub(super) fn runs(&self, seq: &[u8]) -> Vec<usize> {
-        homopolymer_runs(seq, if self.ins.is_empty() { self.min } else { 1 })
+        homopolymer_runs(seq, self.min_stored())
     }
 
     /// `rep_len`: length of the tandem repeat holding the base (0: none); with `repeat_min` set it keeps its rates.
@@ -121,7 +126,11 @@ const REPEAT_MIN_BP: usize = 12;
 /// Per base of `seq`: the bp length of the tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases that
 /// holds it, or 0 outside one and inside a homopolymer run of 3 or more (of `hp.repeat_min` or more when set).
 /// ponytail: exact period matches only (no impure repeats); upgrade: an impurity-tolerant repeat finder.
-pub(super) fn tandem_repeats(seq: &[u8], hp: Option<&Homopolymer>) -> Vec<usize> {
+pub(super) fn tandem_repeats(
+    seq: &[u8],
+    hp: Option<&Homopolymer>,
+    existing_hp_runs: Option<&[usize]>,
+) -> Vec<usize> {
     let mut rep = vec![false; seq.len()];
     for p in 2..=6 {
         let mut i = p;
@@ -145,9 +154,20 @@ pub(super) fn tandem_repeats(seq: &[u8], hp: Option<&Homopolymer>) -> Vec<usize>
         i = j.max(i + 1);
     }
     let hp_min = hp.and_then(|h| h.repeat_min).unwrap_or(3);
-    for (len, run) in lens.iter_mut().zip(homopolymer_runs(seq, hp_min)) {
-        if run > 0 {
-            *len = 0;
+    if let Some(runs) = existing_hp_runs {
+        for (len, &run) in lens.iter_mut().zip(runs) {
+            if run >= hp_min {
+                *len = 0;
+            }
+        }
+    } else {
+        let mut i = 0;
+        while i < seq.len() {
+            let j = i + seq[i..].iter().take_while(|b| **b == seq[i]).count();
+            if j - i >= hp_min {
+                lens[i..j].fill(0);
+            }
+            i = j;
         }
     }
     lens
@@ -453,4 +473,150 @@ fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize, usize)>) -> Ve
         }
     }
     out
+}
+
+/// Per-read context tables and scaled rates for [`super::NativeBasic::with_errors_scaled`].
+struct ErrorCtx<'a> {
+    err_rate: f64,
+    ins_rate: f64,
+    del_rate: f64,
+    rep_del: Option<f64>,
+    rep_ins: Option<f64>,
+    per_run: bool,
+    hp_scale: f64,
+    runs: Option<Vec<bool>>,
+    hps: Option<(&'a Homopolymer, Vec<usize>)>,
+    reps: Option<Vec<usize>>,
+    reg: Option<Vec<f64>>,
+}
+
+impl super::NativeBasic {
+    /// Copy `bases` applying deletions, substitutions, insertions, and context-aware error rates.
+    #[cfg(test)]
+    pub(super) fn with_errors(&self, bases: &[u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
+        self.with_errors_scaled(bases, None, rng).0
+    }
+
+    /// Core error pass with optional per-read scalar multipliers; also returns `region_mults` when
+    /// `out` stayed byte-identical to `bases` so `context_quals` can reuse it without rescanning.
+    pub(super) fn with_errors_scaled(
+        &self,
+        bases: &[u8],
+        sc: Option<super::params::ReadScale>,
+        rng: &mut crate::rng::Stream,
+    ) -> (Vec<u8>, Option<Vec<f64>>) {
+        let cap = |r: f64, g: f64| (r * g).min(1.0);
+        let (err_rate, ins_rate, del_rate) =
+            sc.map_or((self.error_rate, self.ins_rate, self.del_rate), |s| {
+                (
+                    cap(self.error_rate, s.sub),
+                    cap(self.ins_rate, s.indel),
+                    cap(self.del_rate, s.indel),
+                )
+            });
+        let &(rep_del, rep_ins, ref hp_del, ref slip, rr, per_run) = &self.repeat_rates;
+        let rep_del = rep_del.map(|r| sc.map_or(r, |s| cap(r, s.indel)));
+        let rep_ins = rep_ins.map(|r| sc.map_or(r, |s| cap(r, s.indel)));
+        let slipped = slip.map(|m| slip_units(bases, &sc.map_or(m, |s| s.scale_slip(m)), rng));
+        let bases = slipped.as_deref().unwrap_or(bases);
+        // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
+        // substitution / deletion share
+        let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
+            && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
+        let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
+        let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
+        let hp_min = hp_del.as_ref().and_then(|h| h.repeat_min).unwrap_or(3);
+        let reuse_hp = hps
+            .as_ref()
+            .filter(|(h, _)| h.min_stored() <= hp_min)
+            .map(|(_, r)| r.as_slice());
+        let reps = rep_del
+            .or(rep_ins)
+            .map(|_| tandem_repeats(bases, hp_del.as_ref(), reuse_hp));
+        let reg = (rr.reg_sd > 0.0).then(|| region_mults(bases, rr.reg_sd));
+        let ctx = ErrorCtx {
+            err_rate,
+            ins_rate,
+            del_rate,
+            rep_del,
+            rep_ins,
+            per_run,
+            hp_scale: sc.map_or(1.0, |s| s.hp),
+            runs,
+            hps,
+            reps,
+            reg,
+        };
+        let (out, edited) = self.apply_errors(bases, &ctx, rng);
+        (out, (!edited).then_some(ctx.reg).flatten())
+    }
+
+    fn apply_errors(
+        &self,
+        bases: &[u8],
+        ctx: &ErrorCtx<'_>,
+        rng: &mut crate::rng::Stream,
+    ) -> (Vec<u8>, bool) {
+        let mut out = Vec::with_capacity(bases.len());
+        let rep_len = |i: usize| ctx.reps.as_ref().map_or(0, |r| r[i]);
+        let rep_rate = |r: Option<f64>, i: usize| repeat_rate(r, rep_len(i), ctx.per_run);
+        let scale = |r: f64, i: usize| ctx.reg.as_ref().map_or(r, |m| r * m[i]);
+        let scale_hp = |r: f64| (r * ctx.hp_scale).min(1.0);
+        let hp_rate = |i: usize| {
+            ctx.hps
+                .as_ref()
+                .and_then(|(h, r)| h.del_at(r[i], rep_len(i)))
+                .map(scale_hp)
+        };
+        let hp_ins = |i: usize| {
+            ctx.hps
+                .as_ref()
+                .and_then(|(h, r)| h.ins_at(r[i]))
+                .map(scale_hp)
+        };
+        let in_run = |i: usize| ctx.runs.as_ref().is_some_and(|r| r[i]);
+        let (mut it, mut edited) = (bases.iter().enumerate(), false);
+        while let Some((i, &b)) = it.next() {
+            if self.gc_run_derail > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_derail {
+                // ponytail: uniform ACGT after the derail point; upgrade: a fitted junk composition / length
+                out.extend(
+                    (i..bases.len()).map(|_| b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]),
+                );
+                edited = true;
+                break;
+            }
+            let in_rep = rep_len(i) > 0;
+            let del = hp_rate(i).map_or_else(
+                || rep_rate(ctx.rep_del, i).unwrap_or_else(|| scale(ctx.del_rate, i)),
+                |r| if in_rep { r } else { scale(r, i) },
+            );
+            if (ctx.del_rate > 0.0 || del > 0.0) && rng.unit_f64() < del {
+                self.indel_len.delete(&mut it, rng);
+                edited = true;
+                continue;
+            }
+            if ctx.err_rate > 0.0 && rng.unit_f64() < scale(ctx.err_rate, i) {
+                self.indel_len.substitute(&mut out, b, &mut it, rng);
+                edited = true;
+            } else {
+                out.push(b);
+            }
+            if let Some(r) = hp_ins(i).filter(|_| !in_rep)
+                && rng.unit_f64() < scale(r, i)
+            {
+                self.indel_len.insert(&mut out, Some(b), rng);
+                edited = true;
+            }
+            let ins = rep_rate(ctx.rep_ins, i).unwrap_or_else(|| scale(ctx.ins_rate, i));
+            if (ctx.ins_rate > 0.0 || ins > 0.0) && rng.unit_f64() < ins {
+                self.indel_len.insert(&mut out, None, rng);
+                edited = true;
+            }
+            if self.gc_run_ins > 0.0 && in_run(i) && rng.unit_f64() < self.gc_run_ins {
+                out.push(b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)]);
+                edited = true;
+            }
+        }
+        (out, edited)
+    }
 }

@@ -179,8 +179,8 @@ pub fn largest_remainder(weights: &[f64], total: u64) -> Vec<u64> {
 /// (254 fragments), held flat to 1.0. Weights above 1 add depth (1 keeps the coverage).
 /// `hifi_revio` is measured on HG002 `PacBio` Revio 48x (`GIAB` v3 alignment): median MAPQ >= 20 depth of N-free 20 kb
 /// windows on chr1-22 per 0.025 GC bin over the genome median (133,887 windows, bins with >= 50 windows): 1.12 at
-/// GC 0.31, 1.0 near 0.40, 0.80 at 0.49, 0.66 at 0.56 and 0.51 at 0.64. Real `HiFi` reads at GC-rich loci (VWA1,
-/// CACNA1A, RILPL1, THAP11) sit at half the median depth while ONT there is normal.
+/// GC 0.31, 1.0 near 0.40, 0.80 at 0.49, 0.66 at 0.56 and 0.51 at 0.64. Real `HiFi` reads at GC-rich loci
+/// sit at half the median depth while ONT there is normal.
 #[must_use]
 pub fn gc_preset(name: &str) -> Option<&'static [[f64; 2]]> {
     // ponytail: `pcr_free` is one sample; above 0.95 the curve is held flat (whole-genome fragments there are few and
@@ -254,7 +254,7 @@ fn is_one(v: &f64) -> bool {
 /// probability `1 / enrichment` and then ejected after a drawn number of bases, while on-target
 /// reads are kept whole. With `repeat_start_bp`, a read whose first that many bases are a short tandem repeat cannot be
 /// placed by read-until and is handled as off-target (real ONT panels show no read that starts inside an expanded
-/// C9orf72 tract, #162).
+/// GC-rich repeat tract, #162).
 ///
 /// ponytail: no time-dependent pore decay; the read is cut by bases and its origin by bp alike,
 /// ignoring indels; upgrade: model pore-occupancy decay over run time.

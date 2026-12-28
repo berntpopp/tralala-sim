@@ -418,7 +418,7 @@ fn resolve_one(
                         None => sample_length(length, &mut stream(&format!("len/{id}")))?,
                     };
                     // ponytail: explicit lengths only need to be reachable by the chain, not
-                    // inside the length model (else no expansion could be requested); see ISSUE.
+                    // inside the length model (else no expansion could be requested); upgrade: none (intentional).
                     ChainSampler::new(&id, chain, len)?
                         .sample(len, &mut stream(&format!("chain/{id}")))?
                 };

@@ -186,6 +186,7 @@
     "modules": {
       "type": "object",
       "description": "Assay modules run by `tralala assay` (docs/assays.md); params are checked by tralala validate.",
+      "propertyNames": {"pattern": "^[A-Za-z0-9_.-]+$"},
       "additionalProperties": {
         "type": "object",
         "required": ["module", "params"],

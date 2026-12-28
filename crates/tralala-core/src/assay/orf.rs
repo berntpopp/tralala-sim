@@ -87,7 +87,6 @@ pub fn score(region: &[u8], p: &Params) -> Metrics {
     };
     let expected = p.expected_repeat_count as usize;
     let repeat_score = avg * f(n.min(expected)) / f(expected);
-    let reference = motif.repeat(expected);
     let freq = |s: &[u8], aa: char| {
         if s.is_empty() {
             0.0
@@ -98,9 +97,9 @@ pub fn score(region: &[u8], p: &Params) -> Metrics {
     let keys = &p.key_residues;
     let diff: f64 = keys
         .iter()
-        .map(|&k| (freq(region, k) - freq(&reference, k)).abs())
+        .map(|&k| (freq(region, k) - freq(motif, k)).abs())
         .sum();
-    let norm: f64 = keys.iter().map(|&k| freq(&reference, k)).sum();
+    let norm: f64 = keys.iter().map(|&k| freq(motif, k)).sum();
     let composition = if norm > 0.0 {
         (1.0 - diff / norm).max(0.0)
     } else {

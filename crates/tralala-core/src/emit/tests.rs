@@ -519,3 +519,23 @@ fn mc_counts_interruptions_under_the_nearest_motif() {
     let plain = hap(1, 1.0, &["CAG", "CAG"]); // fixed "GG": not a whole number of motifs, uncounted
     assert_eq!(motif_counts(&l, &motifs, &plain).expect("mc"), "0_2");
 }
+
+#[test]
+fn eh_regions_tiles_flipped_pack_with_end_states() {
+    // Gene-orientation repeat on minus strand: A -> A | B, end_states = [B].
+    // Reference body is rc(B) rc(A) rc(A) = TTG CTG CTG (length 9, ends in rc(start) = CTG).
+    let json = r#"{"schema":"tralala-locus-pack/1","id":"T_FLIP","version":"1.0.0","licence":"MIT",
+        "attribution":["a"],"identity":{"gene":"G","strand":"-"},
+        "chrom_class":"autosome","count_convention":"x","unit_orientation":"gene",
+        "builds":{"b":{"chrom":"c","start0":10,"end":19,"reference_allele":{}}},
+        "units":{"A":"CAG","B":"CAA"},
+        "segments":[{"id":"r","kind":"repeat","length":{"kind":"uniform","min":2,"max":9},
+            "chain":{"start":{"A":1.0},"transitions":{"A":{"A":0.5,"B":0.5},"B":{"B":1.0}},
+                     "end_states":["B"]}}],
+        "provenance":{}}"#;
+    let p: Pack = serde_json::from_str(json).expect("pack");
+    let e = eh_entry(&p, "b", "TTGCTGCTG");
+    assert_eq!(e["LocusStructure"], "(YTG)*");
+    assert_eq!(e["ReferenceRegion"], json!(["chr:10-19"]));
+    assert_eq!(e["VariantId"], json!(["T_FLIP_r"]));
+}

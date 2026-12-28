@@ -507,7 +507,7 @@ fn field_ok(field: &str, v: &str) -> bool {
 }
 
 /// Whole-string match with backtracking; `caps` collects `(field, value)`.
-fn match_parts<'a>(parts: &[Part<'_>], s: &'a str, caps: &mut Vec<(String, &'a str)>) -> bool {
+fn match_parts<'p, 'a>(parts: &[Part<'p>], s: &'a str, caps: &mut Vec<(&'p str, &'a str)>) -> bool {
     match parts.split_first() {
         None => s.is_empty(),
         Some((Part::Lit(l), rest)) => s
@@ -520,7 +520,7 @@ fn match_parts<'a>(parts: &[Part<'_>], s: &'a str, caps: &mut Vec<(String, &'a s
                 if !field_ok(f, v) {
                     continue;
                 }
-                caps.push(((*f).to_string(), v));
+                caps.push((f, v));
                 if match_parts(rest, t, caps) {
                     return true;
                 }
@@ -546,31 +546,45 @@ impl OriginSpec {
         if !match_parts(&parts, name, &mut caps) {
             return Err(format!("read name {name:?} does not match template {t:?}"));
         }
-        let get = |f: &str| caps.iter().find(|(k, _)| k == f).map(|(_, v)| *v);
+        let get = |f: &str| caps.iter().find(|(k, _)| *k == f).map(|(_, v)| *v);
         let num = |f: &str| {
             get(f)
                 .map(str::parse::<u64>)
                 .transpose()
                 .map_err(|e| e.to_string())
         };
+        let to_zero = |s: u64| match (self.coord_base, s) {
+            (1, 0) => None,
+            (1, x) => Some(x - 1),
+            (_, x) => Some(x),
+        };
         let start = num("start")?.ok_or("template has no {start}")?;
-        let end = match num("end")? {
-            Some(e) => e,
-            None => start
+        let (start, end, strand) = if let Some(e) = num("end")? {
+            let (s, e, strand) = match get("strand") {
+                Some("+" | "F") => (start, e, '+'),
+                Some("-" | "R") => (start, e, '-'),
+                _ if self.descending_is_reverse && start > e => (e, start, '-'),
+                _ if self.descending_is_reverse => (start, e, '+'),
+                _ => (start, e, '.'),
+            };
+            let Some(s) = to_zero(s) else {
+                return Ok(None);
+            };
+            (s, e, strand)
+        } else {
+            let Some(s) = to_zero(start) else {
+                return Ok(None);
+            };
+            let e = s
                 .checked_add(num("len")?.unwrap_or(0))
-                .ok_or("start + len overflows")?,
-        };
-        let (start, end, strand) = match get("strand") {
-            Some("+" | "F") => (start, end, '+'),
-            Some("-" | "R") => (start, end, '-'),
-            _ if self.descending_is_reverse && start > end => (end, start, '-'),
-            _ if self.descending_is_reverse => (start, end, '+'),
-            _ => (start, end, '.'),
-        };
-        let start = match (self.coord_base, start) {
-            (1, 0) => return Ok(None),
-            (1, s) => s - 1,
-            (_, s) => s,
+                .ok_or("start + len overflows")?;
+            let strand = match get("strand") {
+                Some("+" | "F") => '+',
+                Some("-" | "R") => '-',
+                _ if self.descending_is_reverse => '+',
+                _ => '.',
+            };
+            (s, e, strand)
         };
         if start > end {
             return Err(format!("read name {name:?}: start {start} > end {end}"));
