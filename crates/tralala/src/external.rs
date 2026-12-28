@@ -580,13 +580,18 @@ fn sort_by_name(
 ) {
     let mut order: Vec<usize> = (0..r1.len()).collect();
     order.sort_by(|&a, &b| r1[a].name.cmp(&r1[b].name));
-    let pick = |v: &[FastqRecord]| order.iter().map(|&i| v[i].clone()).collect::<Vec<_>>();
+    let reorder = |v: &mut Vec<FastqRecord>| {
+        let mut slots: Vec<Option<FastqRecord>> = std::mem::take(v).into_iter().map(Some).collect();
+        *v = order.iter().filter_map(|&i| slots[i].take()).collect();
+    };
     *origins = order.iter().map(|&i| origins[i]).collect();
     if !templates.is_empty() {
         *templates = order.iter().map(|&i| templates[i]).collect();
     }
-    *r2 = r2.as_deref().map(pick);
-    *r1 = pick(r1);
+    if let Some(m) = r2 {
+        reorder(m);
+    }
+    reorder(r1);
 }
 
 /// `*` matches any run of characters (including none); everything else is literal.

@@ -29,12 +29,19 @@ fn fasta(text: &str) -> BTreeMap<String, Vec<u8>> {
     out
 }
 
+fn safe_module_key(k: &str) -> bool {
+    !k.is_empty() && k != "." && !k.contains("..") && !k.contains(['/', '\\'])
+}
+
 /// Run the pack's modules (or one, by key); write `run_dir/assay/<key>.json`; return summaries.
 pub(crate) fn assay(pack: &Path, run: &Path, only: Option<&str>) -> Result<Vec<String>, String> {
     let (pack, _) =
         Pack::from_json(&read(pack)?).map_err(|e| format!("{}: {e}", pack.display()))?;
     let mut modules: Vec<(&String, Assay)> = Vec::new();
     for (k, m) in &pack.modules {
+        if !safe_module_key(k) {
+            return Err(format!("modules/{k:?}: unsafe module key"));
+        }
         if only.is_none_or(|o| o == k) {
             modules.push((k, Assay::parse(m).map_err(|e| format!("modules/{k}: {e}"))?));
         }
@@ -144,7 +151,8 @@ fn summary(o: &Output) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::fasta;
+    use super::{assay, fasta};
+    use crate::io::tests::TempDir;
 
     #[test]
     fn fasta_records() {
@@ -152,5 +160,36 @@ mod tests {
         assert_eq!(r["a"], b"ACGT");
         assert_eq!(r["b"], b"TT");
         assert_eq!(r.len(), 2);
+    }
+
+    #[test]
+    fn rejects_unsafe_module_keys() {
+        let dir = TempDir::new("assay-key");
+        let run = dir.0.join("run");
+        std::fs::create_dir_all(&run).unwrap();
+        let toy = include_str!("../../../fixtures/toy/toy.pack.json");
+        let mut base: serde_json::Value = serde_json::from_str(toy).unwrap();
+        base["provenance"]["/modules"] = serde_json::json!([{"source": "test"}]);
+        for bad in ["../../pwned", "/tmp/pwned", "a/b", "a\\b", "..", ".", ""] {
+            base["modules"] = serde_json::json!({
+                bad: {
+                    "module": "orf-motif-score/0",
+                    "params": {
+                        "consensus_motif": "KKK",
+                        "identity_threshold": 0.8,
+                        "expected_repeat_count": 3,
+                        "key_residues": ["K"],
+                        "weights": {"repeat": 0.6, "composition": 0.4},
+                        "toxic_cutoff": 0.5,
+                        "min_orf_aa": 10
+                    }
+                }
+            });
+            let pack = dir.0.join("pack.json");
+            std::fs::write(&pack, base.to_string()).unwrap();
+            let err = assay(&pack, &run, None).unwrap_err();
+            assert!(err.contains("unsafe module key"), "key {bad:?} -> {err}");
+        }
+        assert!(!dir.0.join("pwned.json").exists());
     }
 }

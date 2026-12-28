@@ -9,7 +9,7 @@ repeat units and which variants it covers. It generalises
 (preprint: [doi:10.64898/2026.05.08.723876](https://doi.org/10.64898/2026.05.08.723876)), to any
 locus described by a data-only locus pack.
 
-> Status: pre-release (v0.1 in development). Simulated data only; not for clinical use.
+> Status: v0.7.0 (pre-1.0). Simulated data only; not for clinical use.
 
 ## Install
 
@@ -43,44 +43,32 @@ The toy run uses the built-in `native_basic` simulator, so it needs no NanoSim, 
 
 - **Locus packs** (`packs/<STRchive_ID>/pack.json`): JSON data that describes one region. No locus
   has code of its own. See [docs/locus-pack.md](docs/locus-pack.md).
-- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat` and `reference`
+- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat`, `array` and `reference`
   (a reference interval copied per build, for region packs) segments. A repeat is
   a Markov chain over repeat units, sampled conditioned on exact length and end state; a pure STR
   is a one-state self-loop.
-- **Adapters:** read simulators. `native_basic` is built in; external tools are TOML command
-  templates under `adapters/`. Each sees one haploid FASTA; tralala owns ploidy, coverage, seeds and
-  truth. See [docs/adapters.md](docs/adapters.md).
+- **Adapters:** read simulators. Built-in native simulators (`native_basic`, `native_illumina_pcrfree`,
+  `native_illumina_capture`, `native_hifi`, `native_ont`, `native_ont_panel`) need no external tools;
+  external simulators (`reseq2`, `pbsim3_*`, `nanosim`) and aligners (`bwa_mem*`, `minimap2_*`) are
+  TOML command templates under `adapters/`. Each sees one haploid FASTA; tralala owns ploidy,
+  coverage, seeds and truth. See [docs/adapters.md](docs/adapters.md).
 - **Builds:** hg19, hg38 and T2T-CHM13 (or any other) are data: a reference FASTA in the run config
   and a coordinate block per pack. Flanks always come from the reference.
 
-## Status
+## Capabilities (v0.7.0)
 
-v0.1 definition of done (all in progress):
-
-| # | Deliverable | Acceptance |
+| # | Area | Shipped |
 |---|---|---|
-| 1 | `tralala validate` for packs, configs and adapters | MUC1 + HTT packs pass; the six negative packs fail with the right error (Python spec = `tools/validate_pack.py`) |
-| 2 | Conditioned sampler | MUC1 invariants: exact length, ends in "9", 0 forbidden transitions over 10⁴ chains, V before 6/6p ≥ 90%; impossible lengths error |
-| 3 | Variant edits + coordinate map | **golden parity G1–G5**: all 19 MUC1 variants on all 49 allowed units are byte-equal to MucOneUp; ordered-edit cases from `tests/test_mutate.py` |
-| 4 | Fixed chains → haplotype | **G8**: flank + units + flank is byte-equal to MucOneUp `simulate_from_chains` for the same reference flanks |
-| 5 | Builds | the same config on hg19, hg38 and T2T (reference FASTA per build); HTT T2T reference flagged non-normal in truth |
-| 6 | Library | wgs split; amplicon with PCR length bias: **G9** (500/500 for equal lengths, mirror symmetry, total preserved, madritsch slope −0.056 ± 0.006 per 60 bp) |
-| 7 | Adapters | `native_basic` (no tools); ReSeq2 and PBSIM3 command templates; **G13**: PBSIM3 reads byte-identical to MucOneUp's for the identical template FASTA and seed; **G14**: argv contract |
-| 8 | Truth + provenance | every read traceable (hard error otherwise, G12); fingerprint invariant to key order and sensitive to model-file content (G18, A5) |
-| 9 | Determinism | `threads=1` vs `threads=8` byte-identical; double run identical; NanoSim example adapter recorded as `none` |
-| 10 | Packaging | static musl binary, container image, CITATION.cff, bioconda recipe draft |
+| 1 | Validation | `tralala validate` checks locus packs, run configs (including sweep expansion), adapters (including native parameters) and aligners |
+| 2 | Conditioned sampler | Exact-length conditioned Markov chain sampling, motif replacements (`allele_classes`), segmented and `array` loci, somatic mosaicism, and MucOneUp golden parity (G1–G5, G8–G9, G13–G16, G18) |
+| 3 | Locus packs | 78 curated pathogenic STR/VNTR packs in `packs/` (plus `packs-region/` and `packs-stress/`) across hg19, hg38 and T2T-CHM13 |
+| 4 | Libraries & artefacts | WGS, amplicon (PCR length bias + size selection), hybrid capture (`probes`), Cas9 targeted/off-target (`guides`/`cuts`), genome `background` / `background_snps` / `background_alleles`, stutter, chimeras, adaptive sampling, paralogs, haplotags and parameter sweeps |
+| 5 | Adapters & alignment | Built-in calibrated native Illumina PCR-free/capture, PacBio HiFi and ONT R10.4.1 adapters; external ReSeq2, PBSIM3 and NanoSim templates; region- and genome-mode alignment (`bwa mem`, `minimap2`) with SAM lifting |
+| 6 | Truth & catalogues | Per-read `manifest.tsv`, `truth.json`, `truth.vcf`, wildtype twins, and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr, strkit); see [docs/outputs.md](docs/outputs.md) |
+| 7 | Assays & fitting | `tralala assay` (ORF/toxic-protein score, PCR–digest–SNaPshot; [docs/assays.md](docs/assays.md)) and `tralala fit-transitions` ([docs/locus-pack.md](docs/locus-pack.md#fitting-a-chain-from-observed-alleles)) |
+| 8 | Determinism & packaging | Thread-count-invariant byte-identical output, static musl binary, distroless container image, `CITATION.cff`, and bioconda staging recipe (`conda/recipe/`) |
 
-Every run also writes `truth.vcf` and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr,
-strkit); see [docs/outputs.md](docs/outputs.md). `tralala assay <pack.json> <run_dir> [module]`
-runs a pack's assay modules (ORF/toxic-protein score, PCR–digest–SNaPshot; parity G15/G16) on a
-finished run; see [docs/assays.md](docs/assays.md). `tralala fit-transitions <pack.json> <chains.txt>`
-fits a repeat segment's chain from observed unit chains or sequences (`--sequences`) and prints it
-or writes a patched pack (`--write-pack`); see
-[docs/locus-pack.md](docs/locus-pack.md#fitting-a-chain-from-observed-alleles).
-
-Later: the rest of the 82 STRchive loci and region packs (v0.2);
-catalogue-scale runs and capture/GC realism (v0.3). Full roadmap:
-[.planning/design/roadmap.md](.planning/design/roadmap.md).
+Full design notes and roadmap: [.planning/design/roadmap.md](.planning/design/roadmap.md).
 
 ## Development
 

@@ -468,3 +468,191 @@ fn two_wgs_libraries_sharing_fake_adapter_succeed_with_unique_read_names() {
         }
     }
 }
+
+#[test]
+fn validate_checks_all_shipped_adapters_aligners_native_params_and_dup_loci() {
+    let mut args = vec!["validate".to_owned()];
+    for sub in ["adapters", "adapters/aligners"] {
+        let mut files: Vec<PathBuf> = fs::read_dir(root().join(sub))
+            .expect(sub)
+            .map(|e| e.expect("entry").path())
+            .filter(|p| p.extension().is_some_and(|e| e == "toml"))
+            .collect();
+        files.sort();
+        assert!(!files.is_empty(), "{sub}");
+        args.extend(files.into_iter().map(|p| p.display().to_string()));
+    }
+    let refs: Vec<&str> = args.iter().map(String::as_str).collect();
+    let ok = tralala(&refs);
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+
+    let dir = std::env::temp_dir().join(format!("tralala-val-bad-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).expect("dir");
+    // Broken native adapter params must fail `tralala validate`.
+    let bad_native = dir.join("bad_native.toml");
+    fs::write(
+        &bad_native,
+        "id = \"bad_native\"\nplatform = \"ont\"\nkind = \"native\"\nparams = { read_len = \"banana\", bogus = \"1\" }\n",
+    )
+    .expect("write");
+    let out = tralala(&["validate", bad_native.to_str().expect("utf8")]);
+    assert_eq!(out.status.code(), Some(1));
+    // Duplicate pack.id across [[locus]] must fail `tralala validate`.
+    let dup_cfg = dir.join("dup.toml");
+    let toy = fs::read_to_string(root().join("fixtures/toy/toy.run.toml")).expect("toy");
+    let dup = format!("{toy}\n[[locus]]\npack = \"fixtures/toy/toy.pack.json\"\n");
+    fs::write(&dup_cfg, dup).expect("write");
+    let out = tralala(&["validate", dup_cfg.to_str().expect("utf8")]);
+    assert_eq!(
+        out.status.code(),
+        Some(1),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(
+        String::from_utf8_lossy(&out.stderr).contains("duplicate"),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn subcommand_help_exits_zero() {
+    for sub in ["validate", "simulate", "assay", "fit-transitions"] {
+        for flag in ["-h", "--help"] {
+            let out = tralala(&[sub, flag]);
+            assert!(
+                out.status.success(),
+                "{sub} {flag}: {}",
+                String::from_utf8_lossy(&out.stderr)
+            );
+            assert!(
+                String::from_utf8_lossy(&out.stdout).contains("USAGE:"),
+                "{sub} {flag}"
+            );
+        }
+    }
+}
+
+fn run_cwd_sim(base: &Path, tag: &str, cwd: &Path, adapters: &Path) -> PathBuf {
+    let out = base.join(format!("out_{tag}"));
+    let (pack, fa, out_s) = (
+        root()
+            .join("fixtures/toy/toy.pack.json")
+            .display()
+            .to_string(),
+        root().join("fixtures/toy/toy.fa").display().to_string(),
+        out.display().to_string(),
+    );
+    let cfg = base.join(format!("{tag}.toml"));
+    fs::write(
+        &cfg,
+        format!(
+            "[run]\nseed = 7\nthreads = 1\nout_dir = {out_s:?}\n[reference.toy]\nfasta = {fa:?}\n\
+             [sample]\nbuild = \"toy\"\nsex = \"XX\"\n[[locus]]\npack = {pack:?}\nflank_bp = 200\n\
+             [[library]]\nkind = \"wgs\"\ncoverage = 5.0\nadapters = [\"native_cwd\"]\n"
+        ),
+    )
+    .expect("cfg");
+    let run = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        .args([
+            "simulate",
+            cfg.to_str().unwrap(),
+            "--adapters",
+            adapters.to_str().unwrap(),
+        ])
+        .current_dir(cwd)
+        .output()
+        .expect("run");
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    out
+}
+
+#[test]
+fn native_fingerprint_and_read_ids_ignore_cwd_files() {
+    let base = std::env::temp_dir().join(format!("tralala-cwd-det-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    let (clean, dirty, adapters) = (
+        base.join("clean"),
+        base.join("dirty"),
+        base.join("adapters"),
+    );
+    for d in [&clean, &dirty, &adapters] {
+        fs::create_dir_all(d).expect("mkdir");
+    }
+    for name in ["run", "unit", "true", "20"] {
+        fs::write(dirty.join(name), format!("distractor-{name}")).expect("write");
+    }
+    fs::write(
+        adapters.join("native_cwd.toml"),
+        "id = \"native_cwd\"\nplatform = \"ont\"\nkind = \"native\"\n\
+         params = { read_len = \"150\", error_rate = \"0.001\", del_rate = \"0.001\", \
+         ins_rate = \"0.001\", repeat_del_rate = \"0.01\", repeat_ins_rate = \"0.01\", \
+         repeat_indel_scale = \"run\", repeat_slip_2 = \"0.01\", repeat_slip_scale = \"unit\", \
+         qual = \"20\" }\n",
+    )
+    .expect("adapter");
+    let out_c = run_cwd_sim(&base, "c", &clean, &adapters);
+    let out_d = run_cwd_sim(&base, "d", &dirty, &adapters);
+    assert_eq!(content_hashes(&out_c), content_hashes(&out_d));
+    let fp = |o: &Path| {
+        serde_json::from_str::<serde_json::Value>(
+            &fs::read_to_string(o.join("provenance.json")).unwrap(),
+        )
+        .unwrap()["fingerprint"]
+            .clone()
+    };
+    assert_eq!(fp(&out_c), fp(&out_d));
+    let _ = fs::remove_dir_all(&base);
+}
+
+#[test]
+fn zero_job_paired_library_writes_empty_r2_and_tool_version() {
+    let (cfg, out) = toy_config("zero-pe", 1);
+    let dir = cfg.parent().unwrap();
+    let y_pack = dir.join("toy_y.pack.json");
+    let pack_text = fs::read_to_string(root().join("fixtures/toy/toy.pack.json"))
+        .expect("pack")
+        .replace("\"autosome\"", "\"Y\"");
+    assert!(pack_text.contains("\"Y\""), "chrom_class not replaced");
+    fs::write(&y_pack, pack_text).expect("y pack");
+    let (y_s, out_s) = (y_pack.display().to_string(), out.display().to_string());
+    fs::write(
+        &cfg,
+        format!(
+            "[run]\nseed = 42\nout_dir = {out_s:?}\nthreads = 1\n\
+             [reference.toy]\nfasta = \"fixtures/toy/toy.fa\"\n\
+             [sample]\nbuild = \"toy\"\nsex = \"XX\"\n\
+             [[locus]]\npack = {y_s:?}\nflank_bp = 300\n\
+             [[library]]\nkind = \"wgs\"\ncoverage = 10.0\nadapters = [\"native_basic\"]\n"
+        ),
+    )
+    .expect("cfg");
+    let run = tralala(&["simulate", cfg.to_str().unwrap()]);
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    for mate in ["R1", "R2"] {
+        let p = out.join(format!("reads/L0.native_basic.{mate}.fastq"));
+        assert!(p.is_file(), "missing {}", p.display());
+        assert_eq!(fs::read(&p).expect("read").len(), 0);
+    }
+    let prov: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out.join("provenance.json")).expect("prov"))
+            .expect("json");
+    let ver = prov["reads"][0]["tool_version"].as_str().unwrap_or("");
+    assert!(ver.starts_with("tralala-native/"), "tool_version={ver:?}");
+    let _ = fs::remove_dir_all(dir);
+}

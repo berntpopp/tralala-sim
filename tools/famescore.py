@@ -3,7 +3,7 @@
 
     python3 -I tools/famescore.py TAG --packs DIR CELL...
 
-Reads CELL/runs/<arm>/<cfg>/sweep-*/bench/L0.reseq2.TAG.tralala_pack/calls.vcf (INFO STR_ZYG); the arm is the runs/
+Reads CELL/runs/<arm>/<cfg>/sweep-*/bench/*.TAG.tralala_pack/calls.vcf (INFO STR_ZYG); the arm is the runs/
 subdir, the coverage the cfg name's second-to-last "-" field when it ends in x (e.g. L-10x-0), else 30.
 Kinds from truth.json and DIR/<locus>/pack.json: carrier (a pathogenic class at fraction >= 0.5), rare (pathogenic
 class only below 0.5), benign (default/benign classes, an allele > 60 units: long), normal. Rules: a carrier's
@@ -49,10 +49,13 @@ def main():
         if not sweeps:
             sys.exit(f"famescore: no sweeps under {cdir}/runs/*/*/")
         for sw in sweeps:
-            v = sw / f"bench/L0.reseq2.{a.tag}.tralala_pack/calls.vcf"
-            if not v.is_file():
+            vs = sorted(sw.glob(f"bench/*.{a.tag}.tralala_pack/calls.vcf"))
+            if not vs:
                 tally[(cell, "missing")] += 1
                 continue
+            if len(vs) > 1:
+                sys.exit(f"famescore: multiple calls.vcf for tag {a.tag} in {sw}: {', '.join(map(str, vs))}")
+            v = vs[0]
             arm, cov = sw.parent.parent.name, coverage(sw.parent.name)
             tj = json.loads((sw / "truth.json").read_text())
             truth = zyg.vcf_records(sw / "truth.vcf")  # keyed by TRID; flank SNP records skipped

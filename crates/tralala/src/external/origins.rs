@@ -70,16 +70,22 @@ pub(super) fn mate_key(name: &str) -> &str {
 }
 
 fn cigar_ref_len(cigar: &str) -> Option<u64> {
-    let (mut len, mut num) = (0_u64, 0_u64);
+    let (mut len, mut num, mut seen_op) = (0_u64, 0_u64, false);
     for c in cigar.chars() {
         match c {
-            '0'..='9' => num = num * 10 + u64::from(c as u8 - b'0'),
-            'M' | 'D' | 'N' | '=' | 'X' => (len, num) = (len + num, 0),
-            'I' | 'S' | 'H' | 'P' => num = 0,
+            '0'..='9' => {
+                num = num
+                    .checked_mul(10)?
+                    .checked_add(u64::from(c as u8 - b'0'))?;
+            }
+            'M' | 'D' | 'N' | '=' | 'X' if num > 0 => {
+                (len, num, seen_op) = (len.checked_add(num)?, 0, true);
+            }
+            'I' | 'S' | 'H' | 'P' if num > 0 => (num, seen_op) = (0, true),
             _ => return None,
         }
     }
-    Some(len)
+    (seen_op && num == 0).then_some(len)
 }
 
 /// Template origins from a truth SAM (Mason, ART): primary records only (no 0x100/0x800); a
@@ -223,4 +229,19 @@ pub(super) fn map_template_span(
     } else {
         (s, e, st)
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::cigar_ref_len;
+
+    #[test]
+    fn cigar_ref_len_rejects_malformed() {
+        assert_eq!(cigar_ref_len("10M"), Some(10));
+        assert_eq!(cigar_ref_len("2S3M1I4M"), Some(7));
+        assert_eq!(cigar_ref_len("5M2D3M"), Some(10));
+        for bad in ["", "10", "M", "10M5", "0M", "5M0D", "*"] {
+            assert_eq!(cigar_ref_len(bad), None, "{bad:?}");
+        }
+    }
 }
