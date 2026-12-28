@@ -82,7 +82,7 @@ impl Pack {
             pattern("builds (key)", b, ok, "^[A-Za-z0-9_.-]+$", r);
         }
         for (k, m) in &self.modules {
-            let key_ok = !k.is_empty() && k.bytes().all(name_byte);
+            let key_ok = !k.is_empty() && k != "." && k != ".." && k.bytes().all(name_byte);
             pattern("modules (key)", k, key_ok, "^[A-Za-z0-9_.-]+$", r);
             let ok = m.module.split_once('/').is_some_and(|(name, n)| {
                 !name.is_empty()

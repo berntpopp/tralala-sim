@@ -151,7 +151,7 @@ fn summary(o: &Output) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{assay, fasta};
+    use super::{assay, fasta, safe_module_key};
     use crate::io::tests::TempDir;
 
     #[test]
@@ -187,9 +187,14 @@ mod tests {
             });
             let pack = dir.0.join("pack.json");
             std::fs::write(&pack, base.to_string()).unwrap();
+            assert!(!safe_module_key(bad), "safe_module_key({bad:?})");
             let err = assay(&pack, &run, None).unwrap_err();
-            assert!(err.contains("unsafe module key"), "key {bad:?} -> {err}");
+            assert!(
+                err.contains("modules (key)") || err.contains("unsafe module key"),
+                "key {bad:?} -> {err}"
+            );
         }
+        assert!(safe_module_key("orf_score-1.0"));
         assert!(!dir.0.join("pwned.json").exists());
     }
 }
