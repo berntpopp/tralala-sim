@@ -13,14 +13,15 @@ KEYS = ("repcn", "repci", "str_zyg", "str_flags")
 def truth(vcf):
     """-> {TRID: (REPCN, MC)} from the first sample's FORMAT."""
     out = {}
-    for line in open(vcf):
-        if line.startswith("#"):
-            continue
-        f = line.rstrip("\n").split("\t")
-        info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
-        if "TRID" in info:
-            fmt = dict(zip(f[8].split(":"), f[9].split(":")))
-            out[info["TRID"]] = (fmt.get("REPCN", "."), fmt.get("MC", "."))
+    with open(vcf) as fh:
+        for line in fh:
+            if line.startswith("#"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
+            if "TRID" in info:
+                fmt = dict(zip(f[8].split(":"), f[9].split(":")))
+                out[info["TRID"]] = (fmt.get("REPCN", "."), fmt.get("MC", "."))
     return out
 
 

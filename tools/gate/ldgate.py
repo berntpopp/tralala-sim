@@ -8,33 +8,14 @@ with net != 0 (k worse of m: P(Bin(m, .5) >= k)), Holm 0.05 over arm x metric; p
 error-rate change (cand - base) with its 95 % CI and pooled reg/imp for reference. --flip: also the
 sign-flip permutation null of the per-locus nets (1,000 draws), the gate's false-alarm rate by construction (an implementation
 check; the A/A run on independent salts is the real one). Prints LDGATE PASS / FAIL."""
-import hashlib
 import math
 import random
-import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-
-def ident():
-    """First output line: the script's sha256 and the repo commit, so every gate verdict names the code that made it."""
-    p = Path(__file__).resolve()
-    sha = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-    try:
-        git = subprocess.run(["git", "-C", str(p.parent), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
-                             check=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        git = "none"
-    return f"# {p.name} sha256:{sha} git:{git}"
-
-
-def read_calls(vcf):
-    """A calls VCF's text; a missing file, a 0-byte file or one without a #CHROM header stops the gate (exit 2)."""
-    text = vcf.read_text() if vcf.is_file() else ""
-    if "\n#CHROM" not in "\n" + text:
-        sys.exit(f"{Path(__file__).name}: missing or empty calls {vcf}")
-    return text
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from _common import ident, read_calls  # noqa: E402
 
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -46,7 +27,7 @@ cell2 = Path(args[3]) if len(args) > 3 else cell
 tags = {ln.split("\t")[0]: ln.rstrip("\n").split("\t") for ln in (cell / "tags.tsv").read_text().splitlines()[1:]}
 def calls(vcf):
     got = {}
-    for ln in read_calls(vcf).splitlines():
+    for ln in read_calls(vcf, __file__).splitlines():
         if ln and ln[0] != "#":
             x = ln.split("\t"); fm = dict(zip(x[8].split(":"), x[9].split(":")))
             try: got[x[2]] = sorted(int(v) for v in fm["AL"].split(","))
@@ -82,7 +63,7 @@ def nets(sel):
 fam = defaultdict(list)
 for r in rows: fam[(r[0], r[1])].append(r)
 tests = {}
-print(ident())
+print(ident(__file__))
 print(f"#### {cell2.name}:{cand} vs {cell.name}:{base} (missing records: {dict(missing)})")
 rng = random.Random(1)
 for key, sel in sorted(fam.items()):

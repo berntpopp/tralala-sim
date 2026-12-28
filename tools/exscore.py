@@ -3,7 +3,7 @@
 
     python3 -I tools/exscore.py CELL TAG --packs DIR [--arm reseq2]
 
-Reads CELL/runs/ARM/*/sweep-*/bench/L0.reseq2.TAG.tralala_pack/calls.vcf (INFO STR_ZYG) against the sweep's truth.vcf
+Reads CELL/runs/ARM/*/sweep-*/bench/*.TAG.tralala_pack/calls.vcf (INFO STR_ZYG) against the sweep's truth.vcf
 (REPCN, records keyed by TRID as zyg.vcf_records) and truth.json (allele class per copy, zyg.classes_of); a truth locus without a call record is no_call; the expected status is zyg.expected with DIR/<locus>/pack.json.
 Controls (expected unaffected) are split by the call into wrong (affected / at_risk / carrier), inconclusive and
 no_call; expanded sweeps (expected not unaffected) are FLAGGED, NOCALL or MISSED (called unaffected). Acceptance
@@ -48,10 +48,13 @@ def main():
     if not sweeps:
         sys.exit(f"exscore: no sweeps under {a.cell}/runs/{a.arm}/*/")
     for sw in sweeps:
-        v = sw / f"bench/L0.reseq2.{a.tag}.tralala_pack/calls.vcf"
-        if not v.is_file():
+        vs = sorted(sw.glob(f"bench/*.{a.tag}.tralala_pack/calls.vcf"))
+        if not vs:
             missing += 1
             continue
+        if len(vs) > 1:
+            sys.exit(f"exscore: multiple calls.vcf for tag {a.tag} in {sw}: {', '.join(map(str, vs))}")
+        v = vs[0]
         calls = {}
         for f in records(v):
             info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)

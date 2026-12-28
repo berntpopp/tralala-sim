@@ -1,4 +1,4 @@
-{% set version = "0.1.0" %}
+{% set version = "0.7.0" %}
 
 package:
   name: tralala
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/berntpopp/tralala-sim/archive/v{{ version }}.tar.gz
-  # ponytail: placeholder until v0.1.0 is tagged; upgrade: sha256 of the release tarball.
+  # ponytail: placeholder until repo is public for bioconda submission; upgrade: sha256 of the v{{ version }} release tarball.
   sha256: 0000000000000000000000000000000000000000000000000000000000000000
 
 build:

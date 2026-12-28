@@ -19,7 +19,7 @@ use tralala_core::aligner::{AlignerDef, IndexFormat, minimap2_preset};
 use tralala_core::config::{AlignTo, Reference, RunConfig};
 
 use crate::external::Cmd;
-use crate::io::{fai_contigs, fetch, write_fasta};
+use crate::io::{IndexedFasta, fai_contigs, write_fasta};
 
 mod sam;
 
@@ -336,6 +336,7 @@ pub(crate) fn align(def: &AlignerDef, dir: &Path, t: &Target<'_>, job: &Job<'_>)
             return Err(e(format!("post steps did not write {}", p.display())));
         }
     }
+    cleanup_work(&job.work);
     Ok(Info {
         determinism: def.determinism,
         json: json!({
@@ -429,13 +430,30 @@ fn lift_in_place(
     Ok(n)
 }
 
+/// Remove large alignment intermediates (`aligned.sam`, `tralala.tmp/`, intermediate `*.bam`)
+/// after the final output `.bam` + `.bai` are verified, keeping small `*.log` files.
+fn cleanup_work(work: &Path) {
+    let _ = fs::remove_file(work.join(SAM));
+    let _ = fs::remove_dir_all(work.join("tralala.tmp"));
+    if let Ok(entries) = fs::read_dir(work) {
+        for entry in entries.flatten() {
+            let p = entry.path();
+            if p.extension().is_some_and(|ext| ext == "bam") {
+                let _ = fs::remove_file(p);
+            }
+        }
+    }
+}
+
 /// Write the pieces as `tll_region{i}`; returns the lift map and a provenance list.
 fn write_region(t: &Target<'_>, fai: &Path, out: &Path) -> Res<(sam::LiftMap, Vec<Value>)> {
+    let mut fa =
+        IndexedFasta::open(t.fasta, fai).map_err(|err| format!("{}: {err}", t.fasta.display()))?;
     let mut buf = Vec::new();
     let (mut map, mut regions) = (BTreeMap::new(), Vec::new());
     for (i, p) in t.pieces.iter().enumerate() {
         let name = format!("tll_region{i}");
-        let seq = fetch(t.fasta, fai, &p.chrom, p.start0, p.end).map_err(|err| {
+        let seq = fa.fetch(&p.chrom, p.start0, p.end).map_err(|err| {
             format!(
                 "{}:{}:{}-{}: {err}",
                 t.fasta.display(),

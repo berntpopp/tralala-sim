@@ -5,39 +5,20 @@ Rule (proposed, Gemini review 2026-11-29): (1) pooled per cell x metric: Holm ov
 regression; (2) cell x period strata: Holm at 0.05; (3) per row (arm x period x units x class): veto only if n_reg - n_imp >= 4
 and p < 0.01. PASS = no veto at any level. A case whose VCF record has no REPCN (no-call) is skipped and counted; a missing
 or empty calls.vcf stops the gate (exit 2)."""
-import hashlib
 import math
-import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-
-def ident():
-    """First output line: the script's sha256 and the repo commit, so every gate verdict names the code that made it."""
-    p = Path(__file__).resolve()
-    sha = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-    try:
-        git = subprocess.run(["git", "-C", str(p.parent), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
-                             check=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        git = "none"
-    return f"# {p.name} sha256:{sha} git:{git}"
-
-
-def read_calls(vcf):
-    """A calls VCF's text; a missing file, a 0-byte file or one without a #CHROM header stops the gate (exit 2)."""
-    text = vcf.read_text() if vcf.is_file() else ""
-    if "\n#CHROM" not in "\n" + text:
-        sys.exit(f"{Path(__file__).name}: missing or empty calls {vcf}")
-    return text
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from _common import ident, read_calls  # noqa: E402
 
 
 if len(sys.argv) < 4:
     sys.exit(__doc__)
 base, cand, *cells = sys.argv[1:]
 def call(vcf):
-    for ln in read_calls(vcf).splitlines():
+    for ln in read_calls(vcf, __file__).splitlines():
         if ln and ln[0] != "#":
             x = ln.split("\t"); fm = dict(zip(x[8].split(":"), x[9].split(":")))
             try: cn = sorted(int(v) for v in fm["REPCN"].split("/"))
@@ -74,7 +55,7 @@ def holm(tests):
         bad.append((k, p))
     return bad
 pooled, strata = agg(lambda k: (k[0], k[1])), agg(lambda k: (k[0], k[1], k[3]))
-print(ident())
+print(ident(__file__))
 print(f"#### {cand} vs {base} (paired; skipped {skipped} cases missing a call)")
 for k, (r, i) in sorted(pooled.items()): print("pooled", *k, f"reg {r} imp {i} p_reg {p_reg(r, i):.3g}")
 v1, v2 = holm(pooled), holm(strata)

@@ -11,7 +11,8 @@ use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use tralala_core::adapter::AdapterDef;
+use tralala_core::adapter::{AdapterDef, AdapterKind, NativeBasic};
+use tralala_core::aligner::AlignerDef;
 use tralala_core::config::RunConfig;
 use tralala_core::pack::Pack;
 
@@ -19,7 +20,7 @@ const USAGE: &str = "\
 tralala — truth-tracked diploid tandem-repeat haplotype and read simulator
 
 USAGE:
-    tralala validate <pack.json | run.toml | adapter.toml>...
+    tralala validate <pack.json | run.toml | adapter.toml | aligner.toml>...
     tralala simulate <run.toml> [--adapters DIR] [--force]
     tralala assay <pack.json> <run_dir> [module]   run pack modules, write run_dir/assay/
     tralala fit-transitions <pack.json> <chains.txt> [--sequences] [--unique]
@@ -88,13 +89,7 @@ fn dispatch() -> Result<(), Failure> {
             say(&format!("tralala {}", env!("CARGO_PKG_VERSION")));
             Ok(())
         }
-        "validate" => {
-            let files: Vec<PathBuf> = parser.values()?.map(PathBuf::from).collect();
-            if files.is_empty() {
-                return Err(Failure::Usage("validate needs at least one file".into()));
-            }
-            validate(&files)
-        }
+        "validate" => validate_cmd(&mut parser),
         "simulate" => simulate(&mut parser),
         "assay" => run_assay(&mut parser),
         "fit-transitions" => fit_transitions(&mut parser),
@@ -102,11 +97,34 @@ fn dispatch() -> Result<(), Failure> {
     }
 }
 
+fn validate_cmd(parser: &mut lexopt::Parser) -> Result<(), Failure> {
+    use lexopt::prelude::*;
+    let mut files = Vec::new();
+    while let Some(arg) = parser.next()? {
+        match arg {
+            Short('h') | Long("help") => {
+                say(USAGE);
+                return Ok(());
+            }
+            Value(v) => files.push(PathBuf::from(v)),
+            other => return Err(other.unexpected().into()),
+        }
+    }
+    if files.is_empty() {
+        return Err(Failure::Usage("validate needs at least one file".into()));
+    }
+    validate(&files)
+}
+
 fn simulate(parser: &mut lexopt::Parser) -> Result<(), Failure> {
     use lexopt::prelude::*;
     let (mut config, mut adapters, mut force) = (None, PathBuf::from("adapters"), false);
     while let Some(arg) = parser.next()? {
         match arg {
+            Short('h') | Long("help") => {
+                say(USAGE);
+                return Ok(());
+            }
             Long("adapters") => adapters = parser.value()?.into(),
             Long("force") => force = true,
             Value(v) if config.is_none() => config = Some(PathBuf::from(v)),
@@ -133,6 +151,10 @@ fn fit_transitions(parser: &mut lexopt::Parser) -> Result<(), Failure> {
     let (mut sequences, mut unique, mut pseudocount) = (false, false, 0.0);
     while let Some(arg) = parser.next()? {
         match arg {
+            Short('h') | Long("help") => {
+                say(USAGE);
+                return Ok(());
+            }
             Long("sequences") => sequences = true,
             Long("unique") => unique = true,
             Long("pseudocount") => pseudocount = parser.value()?.parse()?,
@@ -161,7 +183,18 @@ fn fit_transitions(parser: &mut lexopt::Parser) -> Result<(), Failure> {
 }
 
 fn run_assay(parser: &mut lexopt::Parser) -> Result<(), Failure> {
-    let args: Vec<PathBuf> = parser.values()?.map(PathBuf::from).collect();
+    use lexopt::prelude::*;
+    let mut args = Vec::new();
+    while let Some(arg) = parser.next()? {
+        match arg {
+            Short('h') | Long("help") => {
+                say(USAGE);
+                return Ok(());
+            }
+            Value(v) => args.push(PathBuf::from(v)),
+            other => return Err(other.unexpected().into()),
+        }
+    }
     let (pack, run, module) = match args.as_slice() {
         [p, r] => (p, r, None),
         [p, r, m] => (p, r, Some(m.to_string_lossy())),
@@ -220,9 +253,15 @@ fn validate_one(f: &Path) -> Result<Vec<String>, String> {
         let cfg = RunConfig::from_toml(&text).map_err(|e| e.to_string())?;
         let kids = tralala_core::sweep::expand(&cfg).map_err(|e| e.to_string())?;
         run::check_haplotypes(&cfg, &kids).map(|()| Vec::new())
-    } else {
-        AdapterDef::from_toml(&text)
+    } else if table.contains_key("index_format") {
+        AlignerDef::from_toml(&text)
             .map(|_| Vec::new())
             .map_err(|e| e.to_string())
+    } else {
+        let def = AdapterDef::from_toml(&text).map_err(|e| e.to_string())?;
+        if def.kind == AdapterKind::Native {
+            NativeBasic::from_def(&def).map_err(|e| e.to_string())?;
+        }
+        Ok(Vec::new())
     }
 }

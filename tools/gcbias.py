@@ -94,7 +94,8 @@ def reweight(sweep, out, reads=None, curve="hg002", ref=None):
                 fa = sweep / "work" / "reseq2" / h / f"{h}.fa"
                 if not fa.is_file():
                     raise SystemExit(f"gcbias: stutter molecule {rid} needs {fa}, which is missing")
-                seqs[h] = "".join(ln.strip().upper() for ln in open(fa) if not ln.startswith(">"))
+                with open(fa) as sfh:
+                    seqs[h] = "".join(ln.strip().upper() for ln in sfh if not ln.startswith(">"))
         if h not in seqs:
             seqs[h] = reference_hap(sweep, h, ref)
         s, e = int(r[col["hap_start"]]), int(r[col["hap_end"]])

@@ -9,8 +9,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use tralala_core::adapter::placeholders;
-
 /// Where relative executables resolve, and the per-command timeout (0 = none).
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Cmd<'a> {
@@ -28,18 +26,26 @@ impl Cmd<'_> {
         }
     }
 
-    /// One token with its placeholders filled; `None` if one is unset.
+    /// One token with its placeholders filled in a single pass; `None` if one is unset.
     pub(crate) fn render_token(
         token: &str,
         values: &BTreeMap<String, String>,
     ) -> Result<Option<String>, String> {
-        let mut out = token.to_string();
-        for name in placeholders(token)? {
-            let Some(v) = values.get(name) else {
+        let mut out = String::with_capacity(token.len());
+        let mut rest = token;
+        while let Some(open) = rest.find('{') {
+            out.push_str(&rest[..open]);
+            let after = &rest[open + 1..];
+            let close = after
+                .find('}')
+                .ok_or_else(|| format!("unclosed '{{' in {token:?}"))?;
+            let Some(v) = values.get(&after[..close]) else {
                 return Ok(None);
             };
-            out = out.replace(&format!("{{{name}}}"), v);
+            out.push_str(v);
+            rest = &after[close + 1..];
         }
+        out.push_str(rest);
         Ok(Some(out))
     }
 
@@ -107,7 +113,7 @@ impl Cmd<'_> {
 
     /// Run `exe args` and return a version line: with `line`, the first output line containing
     /// it (exit status ignored: for tools whose only version output is their usage); without,
-    /// the first non-empty line, and the probe must exit 0. Stdout is read, else stderr.
+    /// the first non-empty line, and the probe must exit 0. Searches stdout first, then stderr.
     pub(crate) fn version(
         exe: &Path,
         args: &[String],
@@ -118,25 +124,28 @@ impl Cmd<'_> {
             .stdin(Stdio::null())
             .output()
             .map_err(|e| format!("version probe {}: {e}", exe.display()))?;
-        let text = String::from_utf8_lossy(if out.stdout.is_empty() {
-            &out.stderr
-        } else {
-            &out.stdout
-        })
-        .into_owned();
-        let mut lines = text.lines().map(str::trim).filter(|l| !l.is_empty());
-        let found = match line {
-            Some(want) => lines.find(|l| l.contains(want)),
-            None => lines.next().filter(|_| out.status.success()),
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let pick = |s: &str| -> Option<String> {
+            let mut ls = s.lines().map(str::trim).filter(|l| !l.is_empty());
+            match line {
+                Some(want) => ls.find(|l| l.contains(want)),
+                None => ls.next().filter(|_| out.status.success()),
+            }
+            .map(String::from)
         };
-        found.map(String::from).ok_or_else(|| {
+        let found = pick(&stdout).or_else(|| pick(&stderr));
+        found.ok_or_else(|| {
+            let first = stdout
+                .lines()
+                .chain(stderr.lines())
+                .map(str::trim)
+                .find(|l| !l.is_empty())
+                .unwrap_or("no output");
             format!(
-                "version probe {} {args:?} failed ({}): {}",
+                "version probe {} {args:?} failed ({}): {first}",
                 exe.display(),
                 out.status,
-                text.lines()
-                    .find(|l| !l.trim().is_empty())
-                    .unwrap_or("no output")
             )
         })
     }
@@ -152,4 +161,40 @@ fn tail(path: &Path, max: u64) -> String {
     let mut buf = Vec::new();
     let _ = f.read_to_end(&mut buf);
     String::from_utf8_lossy(&buf).trim().to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn render_token_is_single_pass() {
+        let values = BTreeMap::from([
+            ("a".to_string(), "{b}".to_string()),
+            ("b".to_string(), "expanded".to_string()),
+        ]);
+        assert_eq!(
+            Cmd::render_token("{a}-{b}", &values).unwrap(),
+            Some("{b}-expanded".to_string())
+        );
+        assert_eq!(Cmd::render_token("{missing}", &values).unwrap(), None);
+        assert!(Cmd::render_token("{unclosed", &values).is_err());
+    }
+
+    #[test]
+    fn version_falls_back_to_stderr_on_blank_or_unmatched_stdout() {
+        let sh = Path::new("sh");
+        let args = |script: &str| vec!["-c".to_string(), script.to_string()];
+        // Whitespace-only stdout must fall back to stderr.
+        let v = Cmd::version(sh, &args("printf '   \\n'; echo 'tool 1.2' >&2"), None).unwrap();
+        assert_eq!(v, "tool 1.2");
+        // Non-empty stdout without `line` must fall back to stderr when `line` is on stderr.
+        let v = Cmd::version(
+            sh,
+            &args("echo 'banner'; echo 'Version: 3.4' >&2; exit 1"),
+            Some("Version:"),
+        )
+        .unwrap();
+        assert_eq!(v, "Version: 3.4");
+    }
 }
