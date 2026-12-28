@@ -65,15 +65,18 @@ def records(path):
 def haplotypes(sweep, locus):
     """{hap: sequence} and {hap: (tract start, end)} for the locus haplotypes of a sweep (hard error when none)."""
     hs, cur = {}, None
-    for line in open(sweep / "haplotypes.fa"):
-        if line.startswith(">"):
-            cur = line[1:].strip()
-            hs[cur] = []
-        else:
-            hs[cur].append(line.strip())
+    with open(sweep / "haplotypes.fa") as fh:
+        for line in fh:
+            if line.startswith(">"):
+                cur = line[1:].strip()
+                hs[cur] = []
+            else:
+                hs[cur].append(line.strip())
     hs = {k: "".join(v) for k, v in hs.items()}
     tr = {}
-    for h in json.load(open(sweep / "truth.json")):
+    with open(sweep / "truth.json") as fh:
+        truth_rows = json.load(fh)
+    for h in truth_rows:
         u = [m for m in h["map"] if "symbol" in m] if h["locus"] == locus else []
         if u:
             tr[h["haplotype"]] = (u[0]["hap"][0], u[-1]["hap"][1])
@@ -85,26 +88,28 @@ def haplotypes(sweep, locus):
 def fragments(sweep, hs, tr):
     """{read_id: (hap, start, end, strand)} of body and PCR stutter molecules; adds stutter haplotypes to hs and tr."""
     frag = {}
-    for m in csv.DictReader(open(sweep / "reads" / "L0.reseq2.manifest.tsv"), delimiter="\t"):
-        mol = m.get("molecule", ".")
-        if m["hap"] not in tr or m["hap_start"] == "." or not (mol == "." or mol.startswith("stutter:")):
-            continue  # skip adapter-only and chimeras
-        h = m["hap"]
-        if mol != ".":  # a PCR stutter molecule: its coordinates are on the stutter haplotype the run wrote under work/
-            f = m["orig_name"].split(":")
-            if (len(f) < 4 or m["hap"] + ".stutter_" not in f[2] or not f[1].isdigit() or not f[3].isdigit()
-                    or (min(int(f[1]), int(f[3])) - 1, max(int(f[1]), int(f[3]))) != (int(m["hap_start"]), int(m["hap_end"]))):
-                raise SystemExit(f"gcheal: stutter row {m['read_id']}: orig_name {m['orig_name']} does not match its hap "
-                                 f"and coordinates (offset or amplicon sweeps are not supported)")
-            h = f[2]
-            if h not in hs:
-                fa = sweep / "work" / "reseq2" / h / f"{h}.fa"
-                if not fa.is_file():
-                    raise SystemExit(f"gcheal: stutter molecule {m['read_id']} needs {fa}, which is missing")
-                hs[h] = "".join(ln.strip() for ln in open(fa) if not ln.startswith(">"))
-                a, b = tr[m["hap"]]
-                tr[h] = (a, b + len(hs[h]) - len(hs[m["hap"]]))  # stutter adds or drops whole units inside the tract
-        frag[m["read_id"]] = (h, int(m["hap_start"]), int(m["hap_end"]), m["strand"])
+    with open(sweep / "reads" / "L0.reseq2.manifest.tsv") as mfh:
+        for m in csv.DictReader(mfh, delimiter="\t"):
+            mol = m.get("molecule", ".")
+            if m["hap"] not in tr or m["hap_start"] == "." or not (mol == "." or mol.startswith("stutter:")):
+                continue  # skip adapter-only and chimeras
+            h = m["hap"]
+            if mol != ".":  # a PCR stutter molecule: its coordinates are on the stutter haplotype the run wrote under work/
+                f = m["orig_name"].split(":")
+                if (len(f) < 4 or m["hap"] + ".stutter_" not in f[2] or not f[1].isdigit() or not f[3].isdigit()
+                        or (min(int(f[1]), int(f[3])) - 1, max(int(f[1]), int(f[3]))) != (int(m["hap_start"]), int(m["hap_end"]))):
+                    raise SystemExit(f"gcheal: stutter row {m['read_id']}: orig_name {m['orig_name']} does not match its hap "
+                                     f"and coordinates (offset or amplicon sweeps are not supported)")
+                h = f[2]
+                if h not in hs:
+                    fa = sweep / "work" / "reseq2" / h / f"{h}.fa"
+                    if not fa.is_file():
+                        raise SystemExit(f"gcheal: stutter molecule {m['read_id']} needs {fa}, which is missing")
+                    with open(fa) as sfh:
+                        hs[h] = "".join(ln.strip() for ln in sfh if not ln.startswith(">"))
+                    a, b = tr[m["hap"]]
+                    tr[h] = (a, b + len(hs[h]) - len(hs[m["hap"]]))  # stutter adds or drops whole units inside the tract
+            frag[m["read_id"]] = (h, int(m["hap_start"]), int(m["hap_end"]), m["strand"])
     return frag
 
 

@@ -6,7 +6,8 @@
 # bases at 1.4e-4 mismatches, Q25 4.9 % at 3.5e-3, Q11 2.8 % at 0.10 (89 % of all mismatches), Q2 a trace; total 3.2e-3,
 # rising 4x along the read (0.0014 to 0.0054 per tenth), so the lower bins ramp 1.5. Was flat Q30 at 1e-3. Inside
 # repeats the low bins are 1.45x / 1.35x commoner at periods 3 / 4-6 and unchanged at period 2 (qual_repeat_mult).
-# ponytail: substitutions only, no indels or GC model; upgrade: ReSeq2 (adapters/reseq2.toml) for the full error and GC model.
+# ponytail: no GC model (Refit-4 below adds flank/homopolymer/in-repeat indels and repeat slips); upgrade: ReSeq2
+# (adapters/reseq2.toml) for a full empirical GC model.
 id       = "native_illumina_pcrfree"
 platform = "illumina"
 kind     = "native"

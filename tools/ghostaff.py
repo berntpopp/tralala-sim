@@ -14,22 +14,24 @@ def count(cell, tags):
     n, hit = collections.Counter(), collections.Counter()
     for sw in sorted(glob.glob(f"{cell}/runs/*/*/sweep-*")):
         try:
-            sim = {h["locus"] for h in json.load(open(f"{sw}/truth.json"))}
+            with open(f"{sw}/truth.json") as fh:
+                sim = {h["locus"] for h in json.load(fh)}
         except (OSError, ValueError):
             continue
         for t in tags:
             for vcf in glob.glob(f"{sw}/bench/*.{t}.tralala_pack/calls.vcf"):
-                for ln in open(vcf):
-                    if ln.startswith("#"):
-                        continue
-                    f = ln.rstrip("\n").split("\t")
-                    info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
-                    loc = info.get("TRID", f[2])
-                    if loc in sim:
-                        continue
-                    n[t] += 1
-                    if info.get("STR_ZYG") == "affected" or "pathogenic" in info.get("STR_BAND", ""):
-                        hit[(t, loc, "PASS" if f[6] == "PASS" else "filtered")] += 1
+                with open(vcf) as fh:
+                    for ln in fh:
+                        if ln.startswith("#"):
+                            continue
+                        f = ln.rstrip("\n").split("\t")
+                        info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
+                        loc = info.get("TRID", f[2])
+                        if loc in sim:
+                            continue
+                        n[t] += 1
+                        if info.get("STR_ZYG") == "affected" or "pathogenic" in info.get("STR_BAND", ""):
+                            hit[(t, loc, "PASS" if f[6] == "PASS" else "filtered")] += 1
     return n, hit
 
 

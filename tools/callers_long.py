@@ -422,7 +422,8 @@ def tralala_rows(text, prim, hap, repcn=False):
             else:
                 units = [int(x) / len(p) for x in r["al_bp"].split(",") if x not in (".", "")]
             calls[r["locus"]] = rec(c, s, units, hap(c))
-            calls[r["locus"]][3].update(GQ=r.get("gq", "NA"), MC=r.get("mc", "."), MOTIFS=r.get("motifs", ""))
+            calls[r["locus"]][3].update(
+                GQ=r.get("gq", "NA"), MC=r.get("mc", "."), MOTIFS=r.get("motifs", ""), REPCI=r.get("repci", "."))
     return calls
 
 

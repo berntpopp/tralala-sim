@@ -2,7 +2,6 @@
 
 use std::borrow::Cow;
 use std::collections::BTreeSet;
-use std::path::Path;
 
 use serde_json::{Value, json};
 use tralala_core::adapter::Quantity;
@@ -16,7 +15,7 @@ use tralala_core::rng::Stream;
 use tralala_core::{cas9, library};
 
 use super::{Locus, Res, Sims, contig, ctx};
-use crate::io::fetch;
+use crate::io::IndexedFasta;
 
 /// Fingerprint inputs: name → value.
 pub(super) type Inputs = Vec<(String, Value)>;
@@ -29,14 +28,13 @@ pub(super) fn load_paralogs(
     cfg: &RunConfig,
     pack: &Pack,
     reference: &Reference,
+    fa: &mut IndexedFasta,
     flank: u64,
 ) -> Res<(Vec<(String, Assembled)>, Inputs)> {
     let (mut haps, mut inputs) = (Vec::new(), Vec::new());
     if !cfg.library.iter().any(Library::paralogs) {
         return Ok((haps, inputs));
     }
-    let fasta = Path::new(&reference.fasta);
-    let fai = format!("{}.fai", reference.fasta);
     let build = &cfg.sample.build;
     for (i, p) in pack
         .paralogs
@@ -44,14 +42,15 @@ pub(super) fn load_paralogs(
         .filter(|p| &p.build == build)
         .enumerate()
     {
-        let (chrom, len) = contig(reference, Path::new(&fai), &p.chrom)?;
+        let (chrom, len) = contig(reference, fa, &p.chrom)?;
         let (a, b) = (
             p.start0.saturating_sub(flank),
             p.end.saturating_add(flank).min(len),
         );
         let name = format!("{}.paralog{}", pack.id, i + 1);
-        let sequence = fetch(fasta, Path::new(&fai), &chrom, a, b)
-            .map_err(ctx(format!("{name}: {}:{chrom}:{a}-{b}", fasta.display())))?;
+        let sequence = fa
+            .fetch(&chrom, a, b)
+            .map_err(ctx(format!("{name}: {}:{chrom}:{a}-{b}", reference.fasta)))?;
         inputs.push((
             format!("paralog/{name}"),
             json!({ "chrom": chrom, "start0": a, "end": b, "sha256": sha256_hex(&sequence) }),
@@ -85,10 +84,6 @@ pub(super) fn check_libraries(cfg: &RunConfig, loci: &[Locus], sims: &Sims) -> R
             .collect()
     };
     let (reference, segments) = (ids(true), ids(false));
-    let problems = cfg.artefact_problems();
-    if !problems.is_empty() {
-        return Err(format!("config: {}", problems.join("; ")));
-    }
     let genome = cfg
         .reference
         .get(&cfg.sample.build)

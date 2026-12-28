@@ -118,17 +118,19 @@ define bump
 	@echo "Release: $(VERSION) -> $(1)"
 	@sed -i '0,/^version = ".*"/s//version = "$(1)"/' Cargo.toml
 	@sed -i -e 's/^version: .*/version: $(1)/' -e "s/^date-released: .*/date-released: \"$$(date +%F)\"/" CITATION.cff
+	@sed -i 's/^{% set version = ".*" %}/{% set version = "$(1)" %}/' conda/recipe/meta.yaml
 	@cargo update --workspace --quiet
-	@git add Cargo.toml Cargo.lock CITATION.cff
+	@git add Cargo.toml Cargo.lock CITATION.cff conda/recipe/meta.yaml
 	@git commit -m "chore: bump version to $(1)"
 	@git tag -a "v$(1)" -m "Release v$(1)"
 	@echo "Tagged v$(1). Now run: git push && git push --tags"
 endef
 
-release-verify: ## Check that Cargo.toml and CITATION.cff versions agree
+release-verify: ## Check that Cargo.toml, CITATION.cff and conda/recipe/meta.yaml versions agree
 	@CFF=$$(sed -n 's/^version: //p' CITATION.cff); \
-	if [ "$$CFF" = "$(VERSION)" ]; then echo "versions in sync: $(VERSION)"; \
-	else echo "version mismatch: Cargo.toml $(VERSION), CITATION.cff $$CFF" >&2; exit 1; fi
+	CONDA=$$(sed -n 's/^{% set version = "\(.*\)" %}/\1/p' conda/recipe/meta.yaml); \
+	if [ "$$CFF" = "$(VERSION)" ] && [ "$$CONDA" = "$(VERSION)" ]; then echo "versions in sync: $(VERSION)"; \
+	else echo "version mismatch: Cargo.toml $(VERSION), CITATION.cff $$CFF, conda/recipe/meta.yaml $$CONDA" >&2; exit 1; fi
 
 release-patch: release-verify ## Bump patch version, commit, tag
 	$(call bump,$(shell echo $(VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}'))

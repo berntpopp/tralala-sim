@@ -13,7 +13,7 @@ use tralala_core::config::{Library, RunConfig};
 use tralala_core::fingerprint::sha256_hex;
 
 use super::{Locus, Res, ctx};
-use crate::io::{fetch, read_fai};
+use crate::io::{IndexedFasta, read_fai};
 
 /// Parsed library BEDs and sampled Cas9 genome-wide off-target windows.
 pub(super) struct Beds {
@@ -120,17 +120,7 @@ fn library_background(
     Ok(None)
 }
 
-/// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
-/// `background{k}`, each with a single flank record onto the reference; records
-/// `inputs["background/{i}"]` (the BED's SHA-256) and `inputs["background/{i}/background{k}"]`
-/// (chrom, interval, sequence SHA-256). An interval overlapping a locus window is an error.
-fn load_background(
-    cfg: &RunConfig,
-    (i, path): (usize, &str),
-    loci: &[Locus],
-    inputs: &mut BTreeMap<String, Value>,
-) -> Res<Vec<(String, Assembled)>> {
-    let (text, bed) = read_checked(cfg, path, parse_background)?;
+fn check_bg_bounds(path: &str, bed: &Bed, loci: &[Locus]) -> Res<()> {
     let total: u64 = bed.values().flatten().map(|(s, e)| e - s).sum();
     if total > MAX_BACKGROUND_BP {
         return Err(format!(
@@ -140,8 +130,7 @@ fn load_background(
     let n = bed.values().map(Vec::len).sum::<usize>();
     if n > MAX_BACKGROUND_INTERVALS {
         return Err(format!(
-            "{path}: background has {n} merged intervals, more than the \
-             {MAX_BACKGROUND_INTERVALS} limit"
+            "{path}: background has {n} merged intervals, more than the {MAX_BACKGROUND_INTERVALS} limit"
         ));
     }
     // A background over a locus window would add a reference-allele copy of the locus.
@@ -159,19 +148,36 @@ fn load_background(
             ));
         }
     }
+    Ok(())
+}
+
+/// Library `i`'s `background` BED (merged, sorted by contig and start) as haplotypes
+/// `background{k}`, each with a single flank record onto the reference; records
+/// `inputs["background/{i}"]` (the BED's SHA-256) and `inputs["background/{i}/background{k}"]`
+/// (chrom, interval, sequence SHA-256). An interval overlapping a locus window is an error.
+fn load_background(
+    cfg: &RunConfig,
+    (i, path): (usize, &str),
+    loci: &[Locus],
+    inputs: &mut BTreeMap<String, Value>,
+) -> Res<Vec<(String, Assembled)>> {
+    let (text, bed) = read_checked(cfg, path, parse_background)?;
+    check_bg_bounds(path, &bed, loci)?;
     inputs.insert(
         format!("background/{i}"),
         Value::String(sha256_hex(text.as_bytes())),
     );
     let fasta = &cfg.reference[&cfg.sample.build].fasta;
     let fai = format!("{fasta}.fai");
+    let mut fa = IndexedFasta::open(Path::new(fasta), Path::new(&fai)).map_err(ctx(fasta))?;
     let ivs = bed
         .iter()
         .flat_map(|(c, v)| v.iter().map(move |iv| (c, *iv)));
     let mut haps = Vec::new();
     for (k, (chrom, (a, b))) in ivs.enumerate() {
         let name = format!("background{}", k + 1);
-        let sequence = fetch(Path::new(fasta), Path::new(&fai), chrom, a, b)
+        let sequence = fa
+            .fetch(chrom, a, b)
             .map_err(ctx(format!("{path}: {name}: {fasta}:{chrom}:{a}-{b}")))?;
         inputs.insert(
             format!("background/{i}/{name}"),
@@ -182,14 +188,32 @@ fn load_background(
             hap_end: b - a,
             kind: MapKind::Flank { ref_start0: a },
         }];
-        let hap = Assembled {
-            name,
-            sequence,
-            map,
-        };
-        haps.push((chrom.clone(), hap));
+        haps.push((
+            chrom.clone(),
+            Assembled {
+                name,
+                sequence,
+                map,
+            },
+        ));
     }
     Ok(haps)
+}
+
+fn flank_start(h: &Assembled) -> u64 {
+    match h.map[0].kind {
+        MapKind::Flank { ref_start0 } => ref_start0,
+        MapKind::Unit { .. } => unreachable!("background haplotypes start on a flank"),
+    }
+}
+
+/// Index of the sorted, non-overlapping background haplotype containing `(chrom, start0..end)`.
+fn find_hap(haps: &[(String, Assembled)], chrom: &str, start0: u64, end: u64) -> Option<usize> {
+    let idx = haps.partition_point(|(c, h)| (c.as_str(), flank_start(h)) <= (chrom, start0));
+    let i = idx.checked_sub(1)?;
+    let (c, h) = &haps[i];
+    let a = flank_start(h);
+    (c == chrom && a <= start0 && end <= a + h.sequence.len() as u64).then_some(i)
 }
 
 /// Apply `chrom pos ref alt` SNVs (1-based genomic) to the background haplotypes, keeping the
@@ -202,18 +226,14 @@ fn apply_background_snps(path: &str, text: &str, haps: &mut [(String, Assembled)
         if !seen.insert((chrom.clone(), p0)) {
             return Err(format!("{path}: two SNVs at {chrom}:{}", s.pos));
         }
-        let hit = haps.iter_mut().find_map(|(c, h)| {
-            let MapKind::Flank { ref_start0: a } = h.map[0].kind else {
-                return None;
-            };
-            (c == chrom && a <= p0 && p0 < a + h.sequence.len() as u64).then_some((a, h))
-        });
-        let Some((a, h)) = hit else {
+        let Some(i) = find_hap(haps, chrom, p0, p0 + 1) else {
             return Err(format!(
                 "{path}: {chrom}:{} is in no background interval",
                 s.pos
             ));
         };
+        let h = &mut haps[i].1;
+        let a = flank_start(h);
         let b = &mut h.sequence[usize::try_from(p0 - a).map_err(|e| e.to_string())?];
         if b.to_ascii_uppercase() != s.ref_base {
             return Err(format!(
@@ -230,8 +250,35 @@ fn apply_background_snps(path: &str, text: &str, haps: &mut [(String, Assembled)
     Ok(())
 }
 
-/// One `background_alleles` row: chrom, `[start0, end)` and the copy 1 / copy 2 replacement (`None` = reference).
-pub(super) type AlleleRow = (String, u64, u64, [Option<Vec<u8>>; 2]);
+/// One `background_alleles` row: chrom, `[start0, end)`, copy 1 / copy 2 replacements (`None` =
+/// reference), and optional non-empty VCF `id` / `motif` labels.
+pub(super) struct AlleleRow {
+    pub(super) chrom: String,
+    pub(super) start0: u64,
+    pub(super) end: u64,
+    pub(super) alleles: [Option<Vec<u8>>; 2],
+    pub(super) id: Option<String>,
+    pub(super) motif: Option<String>,
+}
+
+fn opt_vcf_label(
+    raw: Option<&&str>,
+    col: &str,
+    bad: &dyn Fn(&str) -> String,
+) -> Res<Option<String>> {
+    let Some(&s) = raw else { return Ok(None) };
+    if s.is_empty() {
+        return Ok(None);
+    }
+    if s.chars()
+        .any(|c| c.is_whitespace() || matches!(c, ';' | '='))
+    {
+        return Err(bad(&format!(
+            "{col} {s:?} must not contain whitespace, ';' or '='"
+        )));
+    }
+    Ok(Some(s.to_owned()))
+}
 
 /// `background_alleles` rows sorted by chrom and start; a bad row or two overlapping rows stop the run.
 pub(super) fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
@@ -242,16 +289,15 @@ pub(super) fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
         }
         let bad = |why: &str| format!("{path}: line {}: {why}", n + 1);
         let f: Vec<&str> = line.split('\t').collect();
-        // optional columns 6-7 (id, motif) only label the truth.vcf record (`bgtruth`)
         let (5..=7, [chrom, s, e, a1, a2, ..]) = (f.len(), &f[..]) else {
             return Err(bad(
                 "chrom start0 end allele1 allele2 [id [motif]] expected",
             ));
         };
-        let (Ok(s), Ok(e)) = (s.parse::<u64>(), e.parse::<u64>()) else {
+        let (Ok(start0), Ok(end)) = (s.parse::<u64>(), e.parse::<u64>()) else {
             return Err(bad("start0 and end must be integers"));
         };
-        if s >= e {
+        if start0 >= end {
             return Err(bad("start0 must be below end"));
         }
         let allele = |a: &str| match a {
@@ -261,14 +307,23 @@ pub(super) fn parse_alleles(path: &str, text: &str) -> Res<Vec<AlleleRow>> {
             }
             _ => Err(bad(&format!("allele {a:?}: ACGT or . expected"))),
         };
-        rows.push(((*chrom).to_owned(), s, e, [allele(a1)?, allele(a2)?]));
+        let id = opt_vcf_label(f.get(5), "id", &bad)?;
+        let motif = opt_vcf_label(f.get(6), "motif", &bad)?;
+        rows.push(AlleleRow {
+            chrom: (*chrom).to_owned(),
+            start0,
+            end,
+            alleles: [allele(a1)?, allele(a2)?],
+            id,
+            motif,
+        });
     }
-    rows.sort_by(|x, y| (&x.0, x.1).cmp(&(&y.0, y.1)));
+    rows.sort_by(|x, y| (&x.chrom, x.start0).cmp(&(&y.chrom, y.start0)));
     for w in rows.windows(2) {
-        if w[0].0 == w[1].0 && w[1].1 < w[0].2 {
+        if w[0].chrom == w[1].chrom && w[1].start0 < w[0].end {
             return Err(format!(
                 "{path}: rows {}:{}-{} and {}-{} overlap",
-                w[0].0, w[0].1, w[0].2, w[1].1, w[1].2
+                w[0].chrom, w[0].start0, w[0].end, w[1].start0, w[1].end
             ));
         }
     }
@@ -285,28 +340,21 @@ fn background_alleles(
     haps: &[(String, Assembled)],
 ) -> Res<Vec<(String, Assembled)>> {
     let rows = parse_alleles(path, text)?;
-    let start = |h: &Assembled| match h.map[0].kind {
-        MapKind::Flank { ref_start0 } => ref_start0,
-        MapKind::Unit { .. } => unreachable!("background haplotypes start on a flank"),
-    };
-    for (chrom, s, e, _) in &rows {
-        let inside = haps.iter().any(|(c, h)| {
-            let a = start(h);
-            c == chrom && a <= *s && *e <= a + h.sequence.len() as u64
-        });
-        if !inside {
+    for r in &rows {
+        if find_hap(haps, &r.chrom, r.start0, r.end).is_none() {
             return Err(format!(
-                "{path}: {chrom}:{s}-{e} is in no background interval"
+                "{path}: {}:{}-{} is in no background interval",
+                r.chrom, r.start0, r.end
             ));
         }
     }
     let mut out = Vec::new();
     for (chrom, h) in haps {
-        let a = start(h);
-        let mine: Vec<&AlleleRow> = rows
-            .iter()
-            .filter(|r| &r.0 == chrom && a <= r.1 && r.2 <= a + h.sequence.len() as u64)
-            .collect();
+        let a = flank_start(h);
+        let end = a + h.sequence.len() as u64;
+        let lo = rows.partition_point(|r| (r.chrom.as_str(), r.start0) < (chrom.as_str(), a));
+        let hi = rows.partition_point(|r| (r.chrom.as_str(), r.start0) < (chrom.as_str(), end));
+        let mine: Vec<&AlleleRow> = rows[lo..hi].iter().filter(|r| r.end <= end).collect();
         for copy in 0..2 {
             out.push((chrom.clone(), edited_copy(chrom, h, (a, &mine), copy)));
         }
@@ -339,17 +387,23 @@ fn edited_copy(
         reason = "background intervals are far below usize::MAX"
     )]
     let slice = |x: u64, y: u64| &h.sequence[(x - a) as usize..(y - a) as usize];
-    for (_, s, e, al) in rows {
-        let Some(allele) = &al[copy] else { continue };
-        push(&mut seq, slice(pos, *s), MapKind::Flank { ref_start0: pos });
+    for r in rows {
+        let Some(allele) = &r.alleles[copy] else {
+            continue;
+        };
+        push(
+            &mut seq,
+            slice(pos, r.start0),
+            MapKind::Flank { ref_start0: pos },
+        );
         let unit = MapKind::Unit {
             segment: "background_allele".into(),
             index: 1,
-            symbol: format!("{chrom}:{s}-{e}"),
+            symbol: format!("{chrom}:{}-{}", r.start0, r.end),
             variant: None,
         };
         push(&mut seq, allele, unit);
-        pos = *e;
+        pos = r.end;
     }
     push(
         &mut seq,
