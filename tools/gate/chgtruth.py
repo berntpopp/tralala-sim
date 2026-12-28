@@ -5,45 +5,13 @@ A sweep with one tag only, an empty calls file or no truth.json stops it (exit 2
     python3 -I chgtruth.py A B CELL ...      python3 -I chgtruth.py --selftest"""
 import collections
 import glob
-import hashlib
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
-
-def ident():
-    """First output line: the script's sha256 and the repo commit, so every verdict names the code that made it."""
-    p = Path(__file__).resolve()
-    sha = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-    try:
-        git = subprocess.run(["git", "-C", str(p.parent), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
-                             check=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        git = "none"
-    return f"# {p.name} sha256:{sha} git:{git}"
-
-
-def pair(sw, a, b, name):
-    """Both tags' `name` file (calls.vcf / calls.tsv) of a sweep. A sweep with neither is not called (skipped, counted); one
-    with only one tag, or a missing, empty or header-less file, stops the check (exit 2): a missing call set must never
-    read as "no change"."""
-    fa, fb = (glob.glob(f"{sw}/bench/*.{t}.tralala_pack/{name}") for t in (a, b))
-    if not fa and not fb:
-        return None
-    for t, f in ((a, fa), (b, fb)):
-        head = open(f[0]).readline() if f else ""
-        if not head or (name.endswith(".vcf") and not head.startswith("##")):
-            sys.exit(f"{Path(__file__).name}: missing or empty {name} for tag {t} in {sw}")
-    return fa[0], fb[0]
-
-
-def done(cells, n):
-    """Stop (exit 2) when no sweep of any cell had both tags called."""
-    if n == 0:
-        sys.exit(f"{Path(__file__).name}: no sweep with calls for both tags in {' '.join(cells)}")
-
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from _common import done, ident, pair  # noqa: E402
 
 
 def dist(c, t):
@@ -51,35 +19,42 @@ def dist(c, t):
 
 
 def calls(f):
-    h, *xs = [l.split("\t") for l in open(f).read().splitlines()]
+    with open(f) as fh:
+        h, *xs = [l.split("\t") for l in fh.read().splitlines()]
     rows = {x[h.index("locus")]: dict(zip(h, x)) for x in xs}
-    for ln in open(f.replace("calls.tsv", "calls.vcf")):
-        if not ln.startswith("#"):
-            v = ln.split("\t")
-            if v[2] in rows: rows[v[2]]["filter"] = v[6]
+    with open(f.replace("calls.tsv", "calls.vcf")) as fh:
+        for ln in fh:
+            if not ln.startswith("#"):
+                v = ln.split("\t")
+                if v[2] in rows: rows[v[2]]["filter"] = v[6]
     return rows
 
 
 def truth(cell, sw):
     cfg = f"{cell}/configs/{sw.split('/')[-3]}/{sw.split('/')[-2]}.toml"; packs = {}
     if os.path.exists(cfg):
-        for ln in open(cfg):
-            if ln.startswith("pack"):
-                pk = json.load(open(ln.split('"')[1])); packs[pk["id"]] = set(pk.get("ranges", {}).get("counted_segments") or [])
+        with open(cfg) as fh:
+            for ln in fh:
+                if ln.startswith("pack"):
+                    with open(ln.split('"')[1]) as pfh:
+                        pk = json.load(pfh)
+                    packs[pk["id"]] = set(pk.get("ranges", {}).get("counted_segments") or [])
     cps = collections.defaultdict(lambda: collections.defaultdict(list))
-    for r in json.load(open(f"{sw}/truth.json")):
+    with open(f"{sw}/truth.json") as fh:
+        rows = json.load(fh)
+    for r in rows:
         cs = packs.get(r["locus"])
         cps[r["locus"]][r["copy"]].append((r["fraction"], sum(s["units"] for s in r["segments"] if not cs or s["id"] in cs)))
     return {lc: sorted(max(v)[1] for v in c.values()) for lc, c in cps.items()}
 
 
 def main(a, b, cells):
-    print(ident())
+    print(ident(__file__))
     tot = collections.Counter(); loc = collections.Counter(); seen = 0
     for cell in cells:
         q = collections.Counter(); name = os.path.basename(cell.rstrip("/"))
         for sw in glob.glob(f"{cell}/runs/*/*/sweep-*"):
-            p = pair(sw, a, b, "calls.tsv")
+            p = pair(sw, a, b, "calls.tsv", __file__)
             if p is None: continue
             if not os.path.exists(f"{sw}/truth.json"): sys.exit(f"chgtruth.py: no truth.json in {sw}")
             seen += 1; ra, rb, tt = calls(p[0]), calls(p[1]), truth(cell, sw)
@@ -99,7 +74,7 @@ def main(a, b, cells):
                 loc[(name, lc, k)] += 1
         if q: print(name, dict(q))
         tot.update(q)
-    done(cells, seen)
+    done(cells, seen, __file__)
     print("TOTAL", dict(tot))
     for (c, lc, k), n in sorted(loc.items()): print(f"  {c}\t{lc}\t{k}\t{n}")
 

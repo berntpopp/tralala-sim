@@ -12,7 +12,7 @@ use tralala_core::fingerprint::sha256_hex;
 use tralala_core::rng::Stream;
 
 use super::{Res, ctx};
-use crate::io::{fetch, read_fai};
+use crate::io::IndexedFasta;
 
 const MAX_TRIES: usize = 10_000;
 
@@ -28,8 +28,8 @@ pub(super) type OffTargets = BTreeMap<usize, Vec<OffWindow>>;
 
 struct RefSampler<'a> {
     fasta: &'a Path,
-    fai: &'a Path,
-    contigs: &'a [(&'a String, u64)],
+    fa: &'a mut IndexedFasta,
+    contigs: &'a [(String, u64)],
     lens: Vec<u64>,
     weights: Vec<f64>,
     model: MoleculeLength,
@@ -80,20 +80,21 @@ fn sample_library(
         .ok_or_else(|| format!("config: sample.build {build:?} has no reference"))?;
     let fasta = Path::new(&reference.fasta);
     let fai = format!("{}.fai", reference.fasta);
-    let contigs = read_fai(Path::new(&fai)).map_err(ctx(&fai))?;
-    let non_empty: Vec<(&String, u64)> = contigs
+    let mut fa = IndexedFasta::open(fasta, Path::new(&fai)).map_err(ctx(&fai))?;
+    let non_empty: Vec<(String, u64)> = fa
+        .index()
         .iter()
         .filter(|(_, e)| e.len > 0)
-        .map(|(c, e)| (c, e.len))
+        .map(|(c, e)| (c.clone(), e.len))
         .collect();
     if non_empty.is_empty() {
         return Err(format!("{fai}: no non-empty contigs"));
     }
     let lens: Vec<u64> = non_empty.iter().map(|(_, l)| *l).collect();
     let weights: Vec<f64> = lens.iter().map(|&l| l as f64).collect();
-    let sampler = RefSampler {
+    let mut sampler = RefSampler {
         fasta,
-        fai: Path::new(&fai),
+        fa: &mut fa,
         contigs: &non_empty,
         lens,
         weights,
@@ -108,7 +109,7 @@ fn sample_library(
 }
 
 fn finish_windows(
-    contigs: &[(&String, u64)],
+    contigs: &[(String, u64)],
     grouped: BTreeMap<(usize, u64, u64), (Vec<u8>, u64)>,
 ) -> (Vec<OffWindow>, String) {
     let mut hash_buf = String::new();
@@ -136,7 +137,7 @@ fn finish_windows(
 
 impl RefSampler<'_> {
     fn draw_one(
-        &self,
+        &mut self,
         rng: &mut Stream,
         grouped: &mut BTreeMap<(usize, u64, u64), (Vec<u8>, u64)>,
     ) -> Res<()> {
@@ -149,8 +150,10 @@ impl RefSampler<'_> {
                 *count += 1;
                 return Ok(());
             }
-            let chrom = self.contigs[ci].0;
-            let seq = fetch(self.fasta, self.fai, chrom, s, e)
+            let chrom = &self.contigs[ci].0;
+            let seq = self
+                .fa
+                .fetch(chrom, s, e)
                 .map_err(ctx(format!("{}:{chrom}:{s}-{e}", self.fasta.display())))?;
             if has_acgt(&seq) {
                 grouped.insert((ci, s, e), (seq, 1));

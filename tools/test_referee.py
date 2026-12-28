@@ -113,7 +113,7 @@ class Expcard(unittest.TestCase):
             self.assertNotIn("CAG/CTG", total)  # no per-class lines once a sealed set is pooled in
 
 
-def zsweep(cell, cfg, loc, repcn, zyg, haps, idx=0, arm="reseq2", tag="T"):
+def zsweep(cell, cfg, loc, repcn, zyg, haps, idx=0, arm="reseq2", tag="T", adapter="L0.reseq2"):
     """A pack-mode sweep: truth.vcf REPCN, truth.json (copy, class, fraction) and a calls.vcf with STR_ZYG (None: no
     STR_ZYG, "nofile": no calls.vcf)."""
     sw = cell / "runs" / arm / cfg / f"sweep-{idx:04d}"
@@ -122,11 +122,11 @@ def zsweep(cell, cfg, loc, repcn, zyg, haps, idx=0, arm="reseq2", tag="T"):
                                   f"chr1\t1\t{loc}\tA\t<STR>\t.\tPASS\tTRID={loc}\tGT:REPCN\t1|2:{repcn}\n")
     (sw / "truth.json").write_text(json.dumps([{"locus": loc, "copy": c, "class": k, "fraction": f} for c, k, f in haps]))
     if zyg == "empty":  # a calls.vcf without this locus's record
-        d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+        d = sw / "bench" / f"{adapter}.{tag}.tralala_pack"
         d.mkdir(parents=True)
         (d / "calls.vcf").write_text("#h\n")
     elif zyg != "nofile":
-        d = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+        d = sw / "bench" / f"{adapter}.{tag}.tralala_pack"
         d.mkdir(parents=True)
         z = "" if zyg is None else f";STR_ZYG={zyg}"
         (d / "calls.vcf").write_text(f"#h\nchr1\t1\t.\tA\t<STR>\t.\tLowQ\tTRID={loc}{z}\tGT:REPCN\t0/1:{repcn}\n")
@@ -172,6 +172,18 @@ class Exscore(unittest.TestCase):
             self.assertIn("no sweeps", run("exscore.py", Path(t) / "ex", "T", "--packs", packs, "--arm", "ont").stderr)
             self.assertIn("no pack", run("exscore.py", Path(t) / "ex", "T", "--packs", Path(t)).stderr)
 
+    def test_non_reseq2_arm(self):
+        with tempfile.TemporaryDirectory() as t:
+            packs = zpacks(Path(t) / "packs")
+            cell = Path(t) / "ex_hifi"
+            zsweep(cell, "c", "L", "10/12", "unaffected", D2, arm="hifi", adapter="L0.native_hifi")
+            zsweep(cell, "e", "L", "10/50", "affected", D2, arm="hifi", adapter="L0.native_hifi")
+            r = run("exscore.py", cell, "T", "--packs", packs, "--arm", "hifi")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("(missing calls: 0)", r.stdout)
+            self.assertIn("L\t1\t0.0\t", r.stdout)
+            self.assertIn("FLAGGED", r.stdout)
+
 
 class Famescore(unittest.TestCase):
     def test_fn_fp_rare_and_low_coverage_tolerance(self):
@@ -205,6 +217,19 @@ class Famescore(unittest.TestCase):
             self.assertIn("FN fame/reseq2 hap-30x-0/sweep-0000 L truth 50 want affected got unaffected", r.stdout)
             self.assertNotIn("fame_ho/", r.stdout)  # sealed: counts only
             self.assertIn("no pack", run("famescore.py", "T", "--packs", Path(t), Path(t) / "fame").stderr)
+
+    def test_hifi_and_ont_arms(self):
+        with tempfile.TemporaryDirectory() as t:
+            packs = zpacks(Path(t) / "packs")
+            carrier = [(1, "default", 1.0), (2, "ins", 1.0)]
+            cell = Path(t) / "fame_long"
+            zsweep(cell, "ok-30x-0", "L", "10/50", "affected", carrier, arm="hifi", adapter="L0.native_hifi")
+            zsweep(cell, "ok-30x-0", "L", "10/50", "affected", carrier, arm="ont", adapter="L0.native_ont")
+            r = run("famescore.py", "T", "--packs", packs, cell)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("fame_long\thifi\tL\tcarrier\tok\t1", r.stdout)
+            self.assertIn("fame_long\tont\tL\tcarrier\tok\t1", r.stdout)
+            self.assertIn("# T: missing 0 ok 2", r.stdout)
 
 
 if __name__ == "__main__":

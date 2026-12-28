@@ -33,7 +33,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           make release-verify
-          "target/$TARGET/release/tralala" --version | grep -F "${TAG#v}"
+          "target/$TARGET/release/tralala" --version | grep -Fx "tralala ${TAG#v}"
       - name: Package
         env:
           TAG: ${{ github.ref_name }}

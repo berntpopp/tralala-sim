@@ -193,3 +193,23 @@ fn adaptive_enrichment_boosts_on_target_and_keeps_off_target_baseline() {
         "rej1={rej1}, rej4={rej4}"
     );
 }
+
+#[test]
+fn stutter_and_adaptive_reject_combine_molecule_label() {
+    let cfg = "stutter = { per_unit = 0.05, expand_fraction = 0.5 }\n\
+               adaptive = { buffer_bp = 0, reject_len = { mean = 50, sd = 0 } }\n";
+    let out = ok("stutter-rej", cfg, 1);
+    let tsv = fs::read_to_string(out.join("reads/L0.native_se.manifest.tsv")).unwrap();
+    let combined = tsv
+        .lines()
+        .skip(1)
+        .filter(|l| {
+            let m = l.split('\t').nth(10).unwrap_or("");
+            m.starts_with("stutter:") && m.ends_with("+adaptive_reject")
+        })
+        .count();
+    assert!(
+        combined > 0,
+        "expected stutter+adaptive_reject rows in manifest"
+    );
+}

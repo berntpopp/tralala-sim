@@ -6,8 +6,8 @@ use std::io::Write as _;
 use std::path::Path;
 
 use tralala_core::adapter::{
-    AdapterDef, AdapterKind, Determinism, FastqRecord, ReadSimulator, SimReads, SimTemplates,
-    SlipModel, slip_model, slip_read,
+    AdapterDef, AdapterKind, Determinism, FastqRecord, HaploidJob, Quantity, ReadSimulator,
+    SimReads, SimTemplates, SlipModel, slip_model, slip_read,
 };
 use tralala_core::config::RunConfig;
 use tralala_core::rng::Stream;
@@ -16,7 +16,7 @@ use tralala_core::truth::{ManifestRow, annotate, manifest_tsv};
 use super::jobs::JobOut;
 use super::libjobs::{Job, Template};
 use super::{ReadsInfo, Res, conversion, ctx, simulate_jobs};
-use crate::io::{gzip, write_fastq};
+use crate::io::write_fastq_file;
 
 pub(super) struct RunCtx<'a> {
     pub(super) cfg: &'a RunConfig,
@@ -39,6 +39,10 @@ pub(super) fn simulate_adapter(
     if let Some(note) = short_windows(def, jobs) {
         let _ = writeln!(std::io::stderr(), "tralala: note: {}: {note}", c.adapter);
     }
+    if jobs.is_empty() {
+        let (is_paired, ver) = probe_empty(def, sim, c.adapter)?;
+        (paired, version) = (Some(is_paired), ver);
+    }
     let outs = simulate_jobs(c, def, sim, jobs);
     for (job, out) in jobs.iter().zip(outs) {
         conversions.extend(conversion(def, job).map_err(ctx(c.adapter))?);
@@ -46,18 +50,7 @@ pub(super) fn simulate_adapter(
             JobOut::Haploid(r) => (r, None),
             JobOut::Templates(SimTemplates { reads, templates }) => (reads, Some(templates)),
         };
-        if *paired.get_or_insert(out.r2.is_some()) != out.r2.is_some() {
-            return Err(format!(
-                "{}: mixed single- and paired-end output",
-                c.adapter
-            ));
-        }
-        if out.r2.is_some() && c.cfg.library[c.lib].adaptive().is_some() {
-            return Err(format!(
-                "{}: adaptive sampling needs single-end reads (ONT), got paired-end",
-                c.adapter
-            ));
-        }
+        check_paired(c, &mut paired, out.r2.is_some())?;
         argv.push(std::mem::take(&mut out.argv));
         post_argv.push(std::mem::take(&mut out.post_argv));
         version = std::mem::take(&mut out.tool_version);
@@ -89,6 +82,41 @@ pub(super) fn simulate_adapter(
         alignment: None,
         hp,
     })
+}
+
+fn check_paired(c: &RunCtx<'_>, paired: &mut Option<bool>, has_r2: bool) -> Res<()> {
+    if *paired.get_or_insert(has_r2) != has_r2 {
+        return Err(format!(
+            "{}: mixed single- and paired-end output",
+            c.adapter
+        ));
+    }
+    if has_r2 && c.cfg.library[c.lib].adaptive().is_some() {
+        return Err(format!(
+            "{}: adaptive sampling needs single-end reads (ONT), got paired-end",
+            c.adapter
+        ));
+    }
+    Ok(())
+}
+
+/// Determine `(paired, tool_version)` when a library has 0 jobs (e.g. `copies = 0` or chrY in XX).
+fn probe_empty(def: &AdapterDef, sim: &dyn ReadSimulator, adapter: &str) -> Res<(bool, String)> {
+    let q = if def.kind == AdapterKind::Native || def.quantity.iter().any(|x| x == "reads") {
+        Quantity::Reads(0)
+    } else {
+        Quantity::Coverage(0.0)
+    };
+    let out = sim
+        .simulate(&HaploidJob {
+            record: "empty",
+            sequence: b"A",
+            quantity: q,
+            seed: 0,
+            threads: 1,
+        })
+        .map_err(ctx(adapter))?;
+    Ok((out.r2.is_some(), out.tool_version))
 }
 
 /// Library `haplotag`: each read's `HP` (stream `haplotag/{lib}/{adapter}/{read}`, so any order gives the same tags).
@@ -205,12 +233,15 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, (r1, r2, rows): S
         slip_pair(&mut slips, &mut rec, mates.get_mut(i));
         let name = format!("tll:{}:{}:{}", c.run8, job.asm.name, rows.len() + 1);
         let mut row = annotate(&job.asm, &name, &rec.name, span, pair(&rec, mates.get(i)));
-        if rejected {
-            row.molecule = Some("adaptive_reject".into());
-        }
         if let Some((parent, label)) = &job.artefact {
             row.hap.clone_from(parent);
-            row.molecule = Some(label.clone());
+            row.molecule = Some(if rejected {
+                format!("{label}+adaptive_reject")
+            } else {
+                label.clone()
+            });
+        } else if rejected {
+            row.molecule = Some("adaptive_reject".into());
         }
         rows.push(row);
         if let Some(m) = mates.get(i) {
@@ -317,12 +348,10 @@ fn write_lib_reads(
 }
 
 fn write_reads(dir: &Path, name: &str, recs: &[FastqRecord], gz: bool) -> Res<()> {
-    let mut buf = Vec::new();
-    write_fastq(&mut buf, recs).map_err(ctx(name))?;
-    let (name, buf) = if gz {
-        (format!("{name}.gz"), gzip(&buf).map_err(ctx(name))?)
+    let file_name = if gz {
+        format!("{name}.gz")
     } else {
-        (name.to_owned(), buf)
+        name.to_owned()
     };
-    fs::write(dir.join("reads").join(&name), buf).map_err(ctx(&name))
+    write_fastq_file(&dir.join("reads").join(&file_name), recs, gz).map_err(ctx(&file_name))
 }

@@ -6,8 +6,8 @@
 
 use std::collections::BTreeMap;
 use std::fs::File;
-use std::io::{self, BufRead, Read, Seek, SeekFrom, Write};
-use std::path::Path;
+use std::io::{self, BufRead, BufWriter, Read, Seek, SeekFrom, Write};
+use std::path::{Path, PathBuf};
 
 use tralala_core::adapter::FastqRecord;
 
@@ -77,7 +77,70 @@ pub(crate) fn fai_contigs(fai: &Path) -> io::Result<Vec<(String, u64)>> {
         .collect())
 }
 
-/// Bases `[start0, end)` of `chrom`, uppercase, read by seeking via the `.fai` index.
+/// Reusable `.fai`-indexed FASTA reader: parses `.fai` once and keeps the FASTA handle open.
+pub(crate) struct IndexedFasta {
+    file: File,
+    fasta: PathBuf,
+    fai: PathBuf,
+    index: BTreeMap<String, FaiEntry>,
+}
+
+impl IndexedFasta {
+    pub(crate) fn open(fasta: &Path, fai: &Path) -> io::Result<Self> {
+        let index = read_fai(fai)?;
+        let file = File::open(fasta)
+            .map_err(|err| io::Error::new(err.kind(), format!("{}: {err}", fasta.display())))?;
+        Ok(Self {
+            file,
+            fasta: fasta.to_path_buf(),
+            fai: fai.to_path_buf(),
+            index,
+        })
+    }
+
+    pub(crate) fn index(&self) -> &BTreeMap<String, FaiEntry> {
+        &self.index
+    }
+
+    pub(crate) fn len(&self, chrom: &str) -> Option<u64> {
+        self.index.get(chrom).map(|e| e.len)
+    }
+
+    /// Bases `[start0, end)` of `chrom`, uppercase, read by seeking via the parsed `.fai` index.
+    pub(crate) fn fetch(&mut self, chrom: &str, start0: u64, end: u64) -> io::Result<Vec<u8>> {
+        let e = self
+            .index
+            .get(chrom)
+            .ok_or_else(|| invalid(format!("{}: unknown chrom {chrom:?}", self.fai.display())))?;
+        if start0 >= end || end > e.len {
+            return Err(invalid(format!(
+                "{chrom}:{start0}-{end} outside [0, {}) or empty",
+                e.len
+            )));
+        }
+        let pos = |p: u64| {
+            e.offset + p.div_euclid(e.line_bases) * e.line_bytes + p.rem_euclid(e.line_bases)
+        };
+        let (from, to) = (pos(start0), pos(end - 1) + 1);
+        self.file.seek(SeekFrom::Start(from))?;
+        let mut raw = Vec::with_capacity(usize::try_from(to - from).unwrap_or(0));
+        (&self.file).take(to - from).read_to_end(&mut raw)?;
+        let seq: Vec<u8> = raw
+            .into_iter()
+            .filter(|b| !matches!(b, b'\n' | b'\r'))
+            .map(|b| b.to_ascii_uppercase())
+            .collect();
+        if seq.len() as u64 != end - start0 || seq.contains(&b'>') {
+            return Err(invalid(format!(
+                "{}: .fai does not match the FASTA at {chrom}:{start0}-{end}",
+                self.fasta.display()
+            )));
+        }
+        Ok(seq)
+    }
+}
+
+#[cfg(test)]
 pub(crate) fn fetch(
     fasta: &Path,
     fai: &Path,
@@ -85,36 +148,7 @@ pub(crate) fn fetch(
     start0: u64,
     end: u64,
 ) -> io::Result<Vec<u8>> {
-    let index = read_fai(fai)?;
-    let e = index
-        .get(chrom)
-        .ok_or_else(|| invalid(format!("{}: unknown chrom {chrom:?}", fai.display())))?;
-    if start0 >= end || end > e.len {
-        return Err(invalid(format!(
-            "{chrom}:{start0}-{end} outside [0, {}) or empty",
-            e.len
-        )));
-    }
-    let pos =
-        |p: u64| e.offset + p.div_euclid(e.line_bases) * e.line_bytes + p.rem_euclid(e.line_bases);
-    let (from, to) = (pos(start0), pos(end - 1) + 1);
-    let mut f = File::open(fasta)
-        .map_err(|err| io::Error::new(err.kind(), format!("{}: {err}", fasta.display())))?;
-    f.seek(SeekFrom::Start(from))?;
-    let mut raw = Vec::new();
-    f.take(to - from).read_to_end(&mut raw)?;
-    let seq: Vec<u8> = raw
-        .into_iter()
-        .filter(|b| !matches!(b, b'\n' | b'\r'))
-        .map(|b| b.to_ascii_uppercase())
-        .collect();
-    if seq.len() as u64 != end - start0 || seq.contains(&b'>') {
-        return Err(invalid(format!(
-            "{}: .fai does not match the FASTA at {chrom}:{start0}-{end}",
-            fasta.display()
-        )));
-    }
-    Ok(seq)
+    IndexedFasta::open(fasta, fai)?.fetch(chrom, start0, end)
 }
 
 /// One FASTA record, 60 bases per line.
@@ -143,9 +177,23 @@ pub(crate) fn write_fastq(w: &mut impl Write, records: &[FastqRecord]) -> io::Re
     Ok(())
 }
 
-/// Gzip `bytes` deterministically: flate2's header has mtime 0, no name and a fixed OS byte, and
-/// the level is fixed, so equal input gives equal output.
-pub(crate) fn gzip(bytes: &[u8]) -> io::Result<Vec<u8>> {
+/// Stream FASTQ records directly to `path`, optionally gzip-compressed deterministically
+/// (flate2 header has mtime 0, no name, fixed OS byte and level 6).
+pub(crate) fn write_fastq_file(path: &Path, records: &[FastqRecord], gz: bool) -> io::Result<()> {
+    let file = File::create(path)?;
+    let mut w = BufWriter::new(file);
+    if gz {
+        let mut enc = flate2::write::GzEncoder::new(w, flate2::Compression::new(6));
+        write_fastq(&mut enc, records)?;
+        enc.finish()?.flush()
+    } else {
+        write_fastq(&mut w, records)?;
+        w.flush()
+    }
+}
+
+#[cfg(test)]
+fn gzip(bytes: &[u8]) -> io::Result<Vec<u8>> {
     let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::new(6));
     enc.write_all(bytes)?;
     enc.finish()
@@ -177,7 +225,15 @@ pub(crate) fn read_fastq(r: impl BufRead) -> io::Result<Vec<FastqRecord>> {
         let Some(name) = name.filter(|_| plus.starts_with('+') && seq.len() == qual.len()) else {
             return Err(invalid(format!("FASTQ record {n} ({header:?}): malformed")));
         };
-        let is_tag = |w: &&str| w.len() > 5 && w.as_bytes()[2] == b':' && w.as_bytes()[4] == b':';
+        let is_tag = |w: &&str| {
+            let b = w.as_bytes();
+            b.len() > 5
+                && b[0].is_ascii_alphabetic()
+                && b[1].is_ascii_alphanumeric()
+                && b[2] == b':'
+                && b"AifZHB".contains(&b[3])
+                && b[4] == b':'
+        };
         out.push(FastqRecord {
             name: name.to_string(),
             seq: seq.into_bytes(),
@@ -312,12 +368,26 @@ pub(crate) mod tests {
             .read_to_end(&mut back)
             .unwrap();
         assert_eq!(back, buf);
+        // Streamed write_fastq_file produces byte-identical plain and gzip files.
+        let dir = TempDir::new("fq-stream");
+        let plain_p = dir.0.join("out.fq");
+        let gz_p = dir.0.join("out.fq.gz");
+        write_fastq_file(&plain_p, &recs, false).unwrap();
+        write_fastq_file(&gz_p, &recs, true).unwrap();
+        assert_eq!(std::fs::read(&plain_p).unwrap(), buf);
+        assert_eq!(std::fs::read(&gz_p).unwrap(), gz);
         let with_comment = b"@r1 cigar E0\nACGT\n+\nIIII\n";
         assert_eq!(read_fastq(&with_comment[..]).unwrap()[0].name, "r1");
         // Only SAM-tag tokens survive (ccs's own FASTQ `np=10 rq=0.99` would not).
         let ccs = b"@S1/1/ccs np=10 rq=0.99 rq:f:0.99\nA\n+\n~\n";
         assert_eq!(read_fastq(&ccs[..]).unwrap()[0].tags, "rq:f:0.99");
         assert_eq!(read_fastq(&with_comment[..]).unwrap()[0].tags, "");
+        // Non-SAM colon tokens must not pass as SAM tags (would break minimap2 -y / samtools).
+        let illumina_comment = b"@r1 12:N:0:ATCACG 00:1:2 ab:X:1 1a:i:1 RG:Z:rg1 HP:i:2\nA\n+\nI\n";
+        assert_eq!(
+            read_fastq(&illumina_comment[..]).unwrap()[0].tags,
+            "RG:Z:rg1\tHP:i:2"
+        );
         assert!(read_fastq(&b"@r1\nACGT\n+\nIII\n"[..]).is_err());
         assert!(read_fastq(&b"@r1\nACGT\n+\n"[..]).is_err());
         assert!(read_fastq(&b"r1\nACGT\n+\nIIII\n"[..]).is_err());

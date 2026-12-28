@@ -391,3 +391,54 @@ fn haplotag_tags_reads_with_their_copy() {
         assert!(e.contains(want), "{e}");
     }
 }
+
+#[test]
+fn genome_mode_aligns_end_to_end_and_cleans_work_intermediates() {
+    let (cfg, out) = config("genome-ok", 1, |t| t);
+    let dir = cfg.parent().unwrap();
+    let fa = dir.join("toy.fa");
+    fs::copy(root().join("fixtures/toy/toy.fa"), &fa).unwrap();
+    fs::copy(
+        root().join("fixtures/toy/toy.fa.fai"),
+        dir.join("toy.fa.fai"),
+    )
+    .unwrap();
+    for ext in ["amb", "ann", "bwt", "pac", "sa"] {
+        fs::write(dir.join(format!("toy.fa.{ext}")), b"").unwrap();
+    }
+    let text = fs::read_to_string(&cfg)
+        .unwrap()
+        .replace(
+            "fasta = \"fixtures/toy/toy.fa\"",
+            &format!("fasta = {:?}", fa.display().to_string()),
+        )
+        .replace("align_pad_bp = 500", "align = \"genome\"");
+    fs::write(&cfg, text).unwrap();
+    ok(&cfg);
+    let sam = fs::read_to_string(out.join("reads/L0.fake.bam")).unwrap();
+    assert!(out.join("reads/L0.fake.bam.bai").is_file());
+    assert!(!records(&sam).is_empty());
+    let prov: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out.join("provenance.json")).unwrap()).unwrap();
+    let a = prov["reads"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["adapter"] == "fake")
+        .unwrap()["alignment"]
+        .clone();
+    assert_eq!(a["reference"], "genome");
+    assert_eq!(a["regions"], serde_json::json!([]));
+    // Intermediates in work/align/ must be removed while logs stay.
+    let work = out.join("work/align/L0.fake");
+    assert!(
+        !work.join("aligned.sam").exists(),
+        "aligned.sam left behind"
+    );
+    assert!(
+        !work.join("tralala.tmp").exists(),
+        "tralala.tmp left behind"
+    );
+    assert!(work.join("tralala.align.stderr.log").is_file(), "log kept");
+    let _ = fs::remove_dir_all(dir);
+}

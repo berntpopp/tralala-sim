@@ -3,7 +3,7 @@
 //! The only module that combines file I/O, processes and the pure core. Output bytes depend on
 //! the config, packs, adapters and reference only; never on the clock or thread count.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -24,7 +24,7 @@ use tralala_core::sweep::Child;
 
 use crate::align::{self, Piece};
 use crate::external::{CommandAdapter, tool_quantity};
-use crate::io::{fetch, read_fai, write_fasta};
+use crate::io::{IndexedFasta, write_fasta};
 
 mod bgtruth;
 mod fingerprint;
@@ -103,16 +103,25 @@ pub(crate) fn check_haplotypes(cfg: &RunConfig, kids: &[Child]) -> Res<()> {
             .map(|k| (format!("sweep-{:04}: ", k.index), &k.config))
             .collect()
     };
+    let mut cache: BTreeMap<&str, Pack> = BTreeMap::new();
     for (name, c) in runs {
+        let mut ids = BTreeSet::new();
         for spec in &c.locus {
-            let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
-            let (pack, _) = Pack::from_json(&text).map_err(ctx(&spec.pack))?;
+            if !cache.contains_key(spec.pack.as_str()) {
+                let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
+                let (pack, _) = Pack::from_json(&text).map_err(ctx(&spec.pack))?;
+                cache.insert(spec.pack.as_str(), pack);
+            }
+            let pack = &cache[spec.pack.as_str()];
+            if !ids.insert(pack.id.clone()) {
+                return Err(format!("{name}duplicate locus pack id {:?}", pack.id));
+            }
             let at = || ctx(format!("{name}{}", pack.id));
             let seed = locus_seed(c, &pack.id);
-            resolve(&pack, &c.sample, &spec.haplotype, seed).map_err(at())?;
-            let default = copy_number(&pack, &c.sample).map_err(at())?;
-            locus_copies(&pack, default, spec).map_err(at())?;
-            paralog_scale(&pack, default, spec).map_err(at())?;
+            resolve(pack, &c.sample, &spec.haplotype, seed).map_err(at())?;
+            let default = copy_number(pack, &c.sample).map_err(at())?;
+            locus_copies(pack, default, spec).map_err(at())?;
+            paralog_scale(pack, default, spec).map_err(at())?;
         }
     }
     Ok(())
@@ -126,9 +135,10 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     let mut warnings = Vec::new();
     let mut loci = Vec::new();
     let mut inputs = BTreeMap::new();
+    let mut fasta_handle: Option<IndexedFasta> = None;
     let snp_specs = snps::read_file(cfg, &mut inputs)?;
     for (i, spec) in cfg.locus.iter().enumerate() {
-        let (locus, locus_inputs, warn) = load_locus(cfg, i, &snp_specs)?;
+        let (locus, locus_inputs, warn) = load_locus(cfg, i, &snp_specs, &mut fasta_handle)?;
         inputs.extend(locus_inputs);
         warnings.extend(warn.into_iter().map(|w| format!("{}: {w}", spec.pack)));
         loci.push(locus);
@@ -145,8 +155,11 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
     libjobs::check_libraries(cfg, &loci, &sims)?;
     let beds = probes::load(cfg, &loci, &mut inputs)?;
     for (id, (def, _)) in &sims {
+        if def.kind != AdapterKind::Command {
+            continue;
+        }
         for (k, v) in &def.params {
-            if Path::new(v).is_file() {
+            if v.contains(['/', '\\']) && Path::new(v).is_file() {
                 let bytes = fs::read(v).map_err(ctx(v))?;
                 inputs.insert(
                     format!("adapter/{id}/{k}"),
@@ -199,16 +212,14 @@ fn prepare_out_dir(out: &Path, force: bool) -> Res<()> {
 }
 
 /// The reference contig name for a pack chrom (after `chrom_alias`) and its `.fai` length.
-fn contig(reference: &Reference, fai: &Path, chrom: &str) -> Res<(String, u64)> {
+fn contig(reference: &Reference, fa: &IndexedFasta, chrom: &str) -> Res<(String, u64)> {
     let chrom = reference
         .chrom_alias
         .get(chrom)
         .map_or(chrom, String::as_str);
-    let len = read_fai(fai)
-        .map_err(ctx(fai.display()))?
-        .get(chrom)
-        .map(|e| e.len);
-    let len = len.ok_or_else(|| format!("{}: no chrom {chrom:?}", fai.display()))?;
+    let len = fa
+        .len(chrom)
+        .ok_or_else(|| format!("{}.fai: no chrom {chrom:?}", reference.fasta))?;
     Ok((chrom.to_string(), len))
 }
 
@@ -239,7 +250,24 @@ fn locus_haps(
     ))
 }
 
-fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
+fn open_ref<'a>(
+    reference: &Reference,
+    slot: &'a mut Option<IndexedFasta>,
+) -> Res<&'a mut IndexedFasta> {
+    if slot.is_none() {
+        let fasta = Path::new(&reference.fasta);
+        let fai = PathBuf::from(format!("{}.fai", reference.fasta));
+        *slot = Some(IndexedFasta::open(fasta, &fai).map_err(ctx(&reference.fasta))?);
+    }
+    slot.as_mut().ok_or_else(|| "unreachable".into())
+}
+
+fn load_locus(
+    cfg: &RunConfig,
+    i: usize,
+    snp_specs: &[SnpSpec],
+    fasta_slot: &mut Option<IndexedFasta>,
+) -> Res<Loaded> {
     let spec = &cfg.locus[i];
     let text = fs::read_to_string(&spec.pack).map_err(ctx(&spec.pack))?;
     let (pack, report) = Pack::from_json(&text).map_err(ctx(&spec.pack))?;
@@ -253,18 +281,17 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     let reference = cfg.reference.get(build_name).ok_or_else(|| {
         format!("config: sample.build {build_name:?} has no [reference.{build_name}] table")
     })?;
-    let fasta = Path::new(&reference.fasta);
-    let fai = PathBuf::from(format!("{}.fai", reference.fasta));
-    let (chrom, chrom_len) = contig(reference, &fai, &build.chrom)?;
+    let fa = open_ref(reference, fasta_slot)?;
+    let (chrom, chrom_len) = contig(reference, fa, &build.chrom)?;
     let flank = spec.flank_bp.or(pack.flank_bp).unwrap_or(0);
     let f5_start = build.start0.saturating_sub(flank);
     let f3_end = build.end.saturating_add(flank).min(chrom_len);
-    let get = |a: u64, b: u64| -> Res<Vec<u8>> {
+    let mut get = |a: u64, b: u64| -> Res<Vec<u8>> {
         if a == b {
             return Ok(Vec::new());
         }
-        fetch(fasta, &fai, &chrom, a, b)
-            .map_err(ctx(format!("{}:{chrom}:{a}-{b}", fasta.display())))
+        fa.fetch(&chrom, a, b)
+            .map_err(ctx(format!("{}:{chrom}:{a}-{b}", reference.fasta)))
     };
     let (flank5, flank3) = (get(f5_start, build.start0)?, get(build.end, f3_end)?);
     let pad = align::pad(reference, flank).map_err(ctx(format!("config: {}", pack.id)))?;
@@ -282,7 +309,7 @@ fn load_locus(cfg: &RunConfig, i: usize, snp_specs: &[SnpSpec]) -> Res<Loaded> {
     };
     let mut asm = assemble_all(&pack, &haps, build_name, &refs)?;
     let snps = snps::place(cfg, master, &mut asm, snp_specs).map_err(ctx(&pack.id))?;
-    let (paralogs, mut inputs) = libjobs::load_paralogs(cfg, &pack, reference, flank)?;
+    let (paralogs, mut inputs) = libjobs::load_paralogs(cfg, &pack, reference, fa, flank)?;
     inputs.push((format!("region/{}", pack.id), json!(sha256_hex(&region))));
     let locus = Locus {
         pack,

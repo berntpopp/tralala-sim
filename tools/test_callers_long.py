@@ -83,9 +83,10 @@ class Phase(unittest.TestCase):
 
     def test_tralala_pack_rows_and_mc(self):
         head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp\tmc\tclass\tgq"
-        text = "\n".join([head, "s\tA\tchr6\t11\t70\tCAT,CTG\t2\t1/2\t29/58\t.\t87,174\t0_29,6_52\tdefault\t42"])
+        text = "\n".join([head, "s\tA\tchr6\t11\t70\tCAT,CTG\t2\t1/2\t29/58\t28-30/56-60\t87,174\t0_29,6_52\tdefault\t42"])
         calls = cl.tralala_rows(text, {"A": ("chr6", 10, "CTG")}, lambda c: False, repcn=True)
         self.assertEqual(calls["A"][3]["REPCN"], "29/58")
+        self.assertEqual(calls["A"][3]["REPCI"], "28-30/56-60")
         row = {"locus": "A", "truth_mc": "29_0,52_6", "truth_motifs": "CTG,CAT"}
         no_mos = {"mosaic_repcn": ".", "truth_mosaic": ".", "mosaic_hit": "NA"}
         mc = {"mc_exact": 1, "mc_unknown": 0, "mc": "6CAT+52CTG/29CTG", "truth_mc": "6CAT+52CTG/29CTG"}
