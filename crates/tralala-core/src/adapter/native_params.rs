@@ -134,11 +134,11 @@ impl super::NativeBasic {
     /// Qualities for a finished read (constant `qual`). With `context_sub`, each base right after the motif in the
     /// read as sequenced (so the two strands differ) is substituted with probability rate and gets its quality: the
     /// Illumina strand-specific error after GGC. Motifs match the read before these edits; no draw when off.
-    pub(super) fn context_quals(
+    pub(super) fn context_quals_scratch(
         &self,
         seq: &mut [u8],
-        scale: Option<ReadScale>,
-        cached_reg: Option<&[f64]>,
+        (scale, reused_reg, reused_per): (Option<ReadScale>, bool, Option<bool>),
+        scratch: &mut super::precomp::NativeScratch,
         rng: &mut crate::rng::Stream,
     ) -> Vec<u8> {
         let mut qual = vec![self.qual + 33; seq.len()];
@@ -149,25 +149,39 @@ impl super::NativeBasic {
                 b.4
             };
             let reg_sd = if b.3 { self.repeat_rates.4.reg_sd } else { 0.0 };
-            let owned_reg = (reg_sd > 0.0 && cached_reg.is_none())
-                .then(|| super::context::region_mults(seq, reg_sd));
             let reg = if reg_sd > 0.0 {
-                cached_reg.or(owned_reg.as_deref())
+                if !reused_reg {
+                    super::precomp::fill_region_mults_direct(
+                        seq,
+                        reg_sd,
+                        &mut scratch.anchors,
+                        &mut scratch.reg,
+                    );
+                }
+                Some(scratch.reg.as_slice())
             } else {
                 None
             };
-            qualbins::apply(
-                b,
-                (read_scale, reg, &self.indel_len.sub),
-                seq,
-                &mut qual,
-                rng,
-            );
+            let per = if b.2.iter().any(|&m| m > 1.0) {
+                let any = reused_per
+                    .unwrap_or_else(|| super::precomp::fill_periods_direct(seq, &mut scratch.per));
+                any.then_some(scratch.per.as_slice())
+            } else {
+                None
+            };
+            let ctx = qualbins::QualApplyCtx {
+                read_scale,
+                reg,
+                per,
+                sub_len: &self.indel_len.sub,
+            };
+            qualbins::apply_with_per(b, &ctx, seq, &mut qual, rng);
         }
         if let Some((motif, rate, q)) = &self.context_sub {
-            let read = seq.to_vec();
+            scratch.ctx_read.clear();
+            scratch.ctx_read.extend_from_slice(seq);
             for i in motif.len()..seq.len() {
-                if read[i - motif.len()..i] == motif[..] && rng.unit_f64() < *rate {
+                if scratch.ctx_read[i - motif.len()..i] == motif[..] && rng.unit_f64() < *rate {
                     seq[i] = substitute(seq[i], rng);
                     qual[i] = q + 33;
                 }

@@ -1,32 +1,58 @@
 //! Sequence-context masks for the native adapter's per-base error rates (tandem repeats, homopolymers, G/C runs).
 
-/// Per base of `seq`: inside a run of one base at least `min` long.
-pub(super) fn homopolymer_runs(seq: &[u8], min: usize) -> Vec<usize> {
-    let mut hp = vec![0; seq.len()];
+use super::precomp::{
+    NativeScratch, SliceRef, ZCache, fill_periods, fill_region_mults_direct,
+    fill_tandem_repeats_from_per,
+};
+
+/// Fill `out` per base of `seq`: run length inside a homopolymer run of at least `min` bases (else 0).
+pub(super) fn fill_homopolymer_runs(seq: &[u8], min: usize, out: &mut Vec<usize>) {
+    let n = seq.len();
+    out.clear();
+    out.resize(n, 0);
     let mut i = 0;
-    while i < seq.len() {
-        let j = i + seq[i..].iter().take_while(|b| **b == seq[i]).count();
-        if j - i >= min {
-            hp[i..j].iter_mut().for_each(|x| *x = j - i);
+    while i < n {
+        let b = seq[i];
+        let mut j = i + 1;
+        while j < n && seq[j] == b {
+            j += 1;
+        }
+        let len = j - i;
+        if len >= min {
+            out[i..j].fill(len);
         }
         i = j;
     }
-    hp
+}
+
+/// Fill `out` per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
+pub(super) fn fill_gc_runs(seq: &[u8], run_bp: usize, skip: usize, out: &mut Vec<bool>) {
+    let is_gc = |b: u8| matches!(b, b'G' | b'C' | b'g' | b'c');
+    let n = seq.len();
+    out.clear();
+    out.resize(n, false);
+    let mut i = 0;
+    while i < n {
+        if !is_gc(seq[i]) {
+            i += 1;
+            continue;
+        }
+        let mut j = i + 1;
+        while j < n && is_gc(seq[j]) {
+            j += 1;
+        }
+        if j - i >= run_bp && j - i > skip {
+            out[i + skip..j].fill(true);
+        }
+        i = j;
+    }
 }
 
 /// Per base of `seq`: inside a G/C run of at least `run_bp` bases, past its first `skip` bases.
 pub(super) fn gc_runs(seq: &[u8], run_bp: usize, skip: usize) -> Vec<bool> {
-    let gc = |b: &u8| matches!(b, b'G' | b'C' | b'g' | b'c');
-    let mut in_run = vec![false; seq.len()];
-    let mut i = 0;
-    while i < seq.len() {
-        let j = i + seq[i..].iter().take_while(|b| gc(b)).count();
-        if j - i >= run_bp && j - i > skip {
-            in_run[i + skip..j].iter_mut().for_each(|x| *x = true);
-        }
-        i = j.max(i + 1);
-    }
-    in_run
+    let mut out = Vec::new();
+    fill_gc_runs(seq, run_bp, skip, &mut out);
+    out
 }
 
 /// Homopolymer error rates by run length: deletion per base inside runs of at least `min` (one rate per length from
@@ -47,9 +73,9 @@ impl Homopolymer {
         if self.ins.is_empty() { self.min } else { 1 }
     }
 
-    /// Run length of every base (0 for none: only when nothing below `min` and no insertions are needed).
-    pub(super) fn runs(&self, seq: &[u8]) -> Vec<usize> {
-        homopolymer_runs(seq, self.min_stored())
+    /// Fill `out` with the run length of every base (0 for none).
+    pub(super) fn fill_runs(&self, seq: &[u8], out: &mut Vec<usize>) {
+        fill_homopolymer_runs(seq, self.min_stored(), out);
     }
 
     /// `rep_len`: length of the tandem repeat holding the base (0: none); with `repeat_min` set it keeps its rates.
@@ -121,57 +147,7 @@ pub(super) fn draw_len(probs: &[f64], rng: &mut crate::rng::Stream) -> usize {
 }
 
 /// Shortest tandem repeat `repeat_del_rate` / `repeat_ins_rate` apply to.
-const REPEAT_MIN_BP: usize = 12;
-
-/// Per base of `seq`: the bp length of the tandem repeat of period 2-6 spanning at least `REPEAT_MIN_BP` bases that
-/// holds it, or 0 outside one and inside a homopolymer run of 3 or more (of `hp.repeat_min` or more when set).
-/// ponytail: exact period matches only (no impure repeats); upgrade: an impurity-tolerant repeat finder.
-pub(super) fn tandem_repeats(
-    seq: &[u8],
-    hp: Option<&Homopolymer>,
-    existing_hp_runs: Option<&[usize]>,
-) -> Vec<usize> {
-    let mut rep = vec![false; seq.len()];
-    for p in 2..=6 {
-        let mut i = p;
-        while i < seq.len() {
-            let j = i + seq[i..]
-                .iter()
-                .zip(&seq[i - p..])
-                .take_while(|(a, b)| a == b)
-                .count();
-            if j - (i - p) >= REPEAT_MIN_BP {
-                rep[i - p..j].iter_mut().for_each(|x| *x = true);
-            }
-            i = j + 1;
-        }
-    }
-    let mut lens = vec![0; seq.len()];
-    let mut i = 0;
-    while i < seq.len() {
-        let j = i + rep[i..].iter().take_while(|&&x| x).count();
-        lens[i..j].fill(j - i);
-        i = j.max(i + 1);
-    }
-    let hp_min = hp.and_then(|h| h.repeat_min).unwrap_or(3);
-    if let Some(runs) = existing_hp_runs {
-        for (len, &run) in lens.iter_mut().zip(runs) {
-            if run >= hp_min {
-                *len = 0;
-            }
-        }
-    } else {
-        let mut i = 0;
-        while i < seq.len() {
-            let j = i + seq[i..].iter().take_while(|b| **b == seq[i]).count();
-            if j - i >= hp_min {
-                lens[i..j].fill(0);
-            }
-            i = j;
-        }
-    }
-    lens
-}
+pub(super) const REPEAT_MIN_BP: usize = 12;
 
 /// A repeat rate at a base inside a repeat of `len` bp (0: outside, `None`): per base, or with `per_run`
 /// (`repeat_indel_scale = "run"`) per run, spread over its bases.
@@ -182,7 +158,7 @@ pub(super) fn repeat_rate(rate: Option<f64>, len: usize, per_run: bool) -> Optio
 }
 
 /// `SplitMix64` finalizer (with Weyl offset so `mix64(0) != 0`) for deterministic sequence-anchored region hashes.
-fn mix64(x: u64) -> u64 {
+pub(super) fn mix64(x: u64) -> u64 {
     let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
     z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
     z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
@@ -191,7 +167,7 @@ fn mix64(x: u64) -> u64 {
 
 /// Mean-1 lognormal multiplier (capped at 8) for a sequence-anchored region key.
 #[expect(clippy::cast_precision_loss, reason = "53-bit uniforms")]
-fn region_mult(key: u64, sd: f64) -> f64 {
+pub(super) fn region_mult(key: u64, sd: f64) -> f64 {
     let h1 = mix64(key);
     let h2 = mix64(key ^ 0xD1B5_4A32_D192_ED03);
     let u1 = ((h1 >> 11) as f64 + 0.5) / (1u64 << 53) as f64;
@@ -200,48 +176,10 @@ fn region_mult(key: u64, sd: f64) -> f64 {
     (sd * z - 0.5 * sd * sd).exp().min(8.0)
 }
 
-/// Per-base regional flank error-rate multiplier (mean 1, sd `sd`), anchored on canonical 12-mers (~512 bp spacing,
-/// skipping period 1-2 repeats): a block between two anchors is keyed on the pair, so reads on both strands and at any
-/// offset share it. ponytail: a read's edge blocks (before its first anchor, after its last) are keyed on that one anchor,
-/// so their level depends on where the read starts; upgrade: key edges on genomic neighbour anchors.
+#[cfg(test)]
 pub(super) fn region_mults(seq: &[u8], sd: f64) -> Vec<f64> {
-    const MASK24: u32 = (1u32 << 24) - 1;
-    let mut anchors: Vec<(usize, u32)> = Vec::new();
-    let (mut fwd, mut rev, mut valid) = (0u32, 0u32, 0usize);
-    for (i, &b) in seq.iter().enumerate() {
-        let code = match b.to_ascii_uppercase() {
-            b'A' => 0u32,
-            b'C' => 1,
-            b'G' => 2,
-            b'T' => 3,
-            _ => {
-                valid = 0;
-                continue;
-            }
-        };
-        fwd = ((fwd << 2) | code) & MASK24;
-        rev = (rev >> 2) | ((3 - code) << 22);
-        valid += 1;
-        if valid >= 12 {
-            let canon = fwd.min(rev);
-            let p2 = (canon & 0xF) * 0x0011_1111; // covers both period-1 and period-2 12-mers
-            if canon != p2 && mix64(u64::from(canon)).trailing_zeros() >= 9 {
-                anchors.push((i - 5, canon)); // center of seq[i-11..=i]
-            }
-        }
-    }
-    let mut out = vec![1.0; seq.len()];
-    let Some(&(first_pos, first_c)) = anchors.first() else {
-        return out;
-    };
-    out[..first_pos].fill(region_mult((1u64 << 63) | u64::from(first_c), sd));
-    for w in anchors.windows(2) {
-        let ((p0, c0), (p1, c1)) = (w[0], w[1]);
-        let key = (u64::from(c0.min(c1)) << 24) | u64::from(c0.max(c1));
-        out[p0..p1].fill(region_mult(key, sd));
-    }
-    let &(last_pos, last_c) = anchors.last().unwrap_or(&(first_pos, first_c));
-    out[last_pos..].fill(region_mult((1u64 << 63) | u64::from(last_c), sd));
+    let (mut anchors, mut out) = (Vec::new(), Vec::new());
+    fill_region_mults_direct(seq, sd, &mut anchors, &mut out);
     out
 }
 
@@ -275,7 +213,7 @@ pub struct SlipModel {
 
 /// Deterministic N(0, 1) from the bytes of a run and its flanks (Box-Muller on SHA-256 halves).
 #[expect(clippy::cast_precision_loss, reason = "53-bit uniforms")]
-fn locus_z(context: &[u8]) -> f64 {
+pub(super) fn locus_z(context: &[u8]) -> f64 {
     use sha2::{Digest, Sha256};
     let h = Sha256::digest(context);
     let word = |k: usize| u64::from_le_bytes(h[k..k + 8].try_into().unwrap_or([0; 8])) >> 11;
@@ -286,36 +224,33 @@ fn locus_z(context: &[u8]) -> f64 {
     (-2.0 * u1.ln()).sqrt() * (std::f64::consts::TAU * u2).cos()
 }
 
-/// (loss, gain) probability of the run `seq[start..end]` at period `p` under `m`.
+/// (loss, gain) probability of the run `seq[start..end]` at period `p` under `m`, using `z_cache`.
 #[expect(clippy::cast_precision_loss, reason = "run lengths << 2^52")]
-pub(super) fn run_probs(
+fn run_probs_cached(
     m: &SlipModel,
     seq: &[u8],
-    start: usize,
-    end: usize,
-    p: usize,
+    (start, end, p): (usize, usize, usize),
+    z_cache: &mut ZCache,
 ) -> (f64, f64) {
     let (mut rl, mut rg) = m.rates[(p - 2).min(2)];
+    let left = &seq[start.saturating_sub(8)..start];
+    let right = &seq[end..(end + 8).min(seq.len())];
     if m.locus_sd > 0.0 {
-        // keyed on the flanks only: both alleles of a locus (any run length) share its slip level
-        let ctx = [
-            &seq[start.saturating_sub(8)..start],
-            &seq[end..(end + 8).min(seq.len())],
-        ]
-        .concat();
-        let mult = (m.locus_sd * locus_z(&ctx) - m.locus_sd * m.locus_sd / 2.0).exp();
+        let mut buf = [0u8; 16];
+        buf[..left.len()].copy_from_slice(left);
+        buf[left.len()..left.len() + right.len()].copy_from_slice(right);
+        let z = z_cache.get_or_compute(&buf[..left.len() + right.len()]);
+        let mult = (m.locus_sd * z - m.locus_sd * m.locus_sd / 2.0).exp();
         (rl, rg) = ((rl * mult).min(1.0), (rg * mult).min(1.0));
     }
     if m.bias_sd > 0.0 && rl > 0.0 && rg > 0.0 {
-        // keyed on flanks with a distinct prefix: tilts loss vs gain while keeping rl + rg unchanged
-        let bctx = [
-            b"bias:".as_slice(),
-            &seq[start.saturating_sub(8)..start],
-            &seq[end..(end + 8).min(seq.len())],
-        ]
-        .concat();
+        let mut buf = [0u8; 21];
+        buf[..5].copy_from_slice(b"bias:");
+        buf[5..5 + left.len()].copy_from_slice(left);
+        buf[5 + left.len()..5 + left.len() + right.len()].copy_from_slice(right);
+        let z = z_cache.get_or_compute(&buf[..5 + left.len() + right.len()]);
         let tot = rl + rg;
-        let shift = (m.bias_sd * locus_z(&bctx)).exp();
+        let shift = (m.bias_sd * z).exp();
         let (wl, wg) = (rl * shift, rg / shift);
         (rl, rg) = (tot * wl / (wl + wg), tot * wg / (wl + wg));
     }
@@ -341,13 +276,16 @@ pub(super) fn run_probs(
     }
 }
 
-/// Copy of `seq` where each exact tandem repeat run of period 2-6 and >= `REPEAT_MIN_BP` loses or gains whole units
-/// under `m` (`run_probs`): one draw per run (none when both probabilities are 0), plus one for the size when
-/// `m.multi` > 0 or `m.geom` > 0 and a slip happened; units are removed or repeated at the run's end. Runs are counted
-/// at their primitive period and do not overlap.
-pub(super) fn slip_units(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> Vec<u8> {
-    let (drop, gain) = slip_ops(seq, m, rng);
-    splice(seq, &drop, gain)
+#[cfg(test)]
+pub(super) fn run_probs(
+    m: &SlipModel,
+    seq: &[u8],
+    start: usize,
+    end: usize,
+    p: usize,
+) -> (f64, f64) {
+    let mut cache = ZCache::default();
+    run_probs_cached(m, seq, (start, end, p), &mut cache)
 }
 
 /// The whole-unit slips of a native adapter (`repeat_slip_*`) on a read: the same edits on its bases and, position for
@@ -359,50 +297,96 @@ pub fn slip_read(
     m: &SlipModel,
     rng: &mut crate::rng::Stream,
 ) -> (Vec<u8>, Vec<u8>) {
-    let (drop, gain) = slip_ops(seq, m, rng);
-    (splice(seq, &drop, gain.clone()), splice(qual, &drop, gain))
+    let mut scratch = NativeScratch::default();
+    let has_drop = collect_slips(seq, (m, false), None, &mut scratch, rng).0;
+    if !has_drop && scratch.gain.is_empty() {
+        return (seq.to_vec(), qual.to_vec());
+    }
+    let (mut s_out, mut q_out) = (Vec::new(), Vec::new());
+    splice_into(seq, has_drop, &scratch, &mut s_out);
+    splice_into(qual, has_drop, &scratch, &mut q_out);
+    (s_out, q_out)
 }
 
-/// The edits of [`slip_units`]: bases to drop and `(run end, unit_bp, reps)` copies to insert; draws as documented there.
-type SlipOps = (Vec<bool>, Vec<(usize, usize, usize)>);
-fn slip_ops(seq: &[u8], m: &SlipModel, rng: &mut crate::rng::Stream) -> SlipOps {
-    let mut drop = vec![false; seq.len()];
-    let mut taken = vec![false; seq.len()];
-    let mut gain = Vec::new(); // (run end, unit_bp, reps): repeat seq[end - unit_bp..end] reps times before seq[end]
-    for p in (2..=6).rev() {
-        let mut i = p;
-        while i < seq.len() {
-            let j = i + seq[i..]
-                .iter()
-                .zip(&seq[i - p..])
-                .take_while(|(a, b)| a == b)
-                .count();
-            let start = i - p;
-            let unit = &seq[start..start + p];
-            // primitive period only: (CA)n also matches as period 4 and 6
-            let primitive = (1..p).all(|q| p % q != 0 || unit[q..] != unit[..p - q]);
-            if primitive
-                && j - start >= REPEAT_MIN_BP.max(2 * p)
-                && !taken[start..j].iter().any(|&t| t)
-            {
-                taken[start..j].iter_mut().for_each(|t| *t = true);
-                if let Some((loss, units)) =
-                    slip_event(m, run_probs(m, seq, start, j, p), j - start, p, rng)
-                {
-                    if loss {
-                        let bp = units * p;
-                        drop[j - bp..j].iter_mut().for_each(|d| *d = true);
-                    } else if m.geom > 0.0 {
-                        gain.push((j, p, units));
-                    } else {
-                        gain.push((j, units * p, 1));
-                    }
-                }
+/// Direct scan of exact `>= REPEAT_MIN_BP` runs at period `p` in `seq`.
+fn scan_period_runs(seq: &[u8], p: usize, mut cb: impl FnMut(usize, usize)) {
+    let n = seq.len();
+    let mut i = p;
+    while i < n {
+        if seq[i] != seq[i - p] {
+            i += 1;
+            continue;
+        }
+        let mut j = i + 1;
+        while j < n && seq[j] == seq[j - p] {
+            j += 1;
+        }
+        let start = i - p;
+        if j - start >= REPEAT_MIN_BP {
+            cb(start, j);
+        }
+        i = j + 1;
+    }
+}
+
+/// Collect slips into `scratch` (and optionally populate `scratch.per` when `need_per`).
+/// Returns `(has_drop, per_any)`.
+fn collect_slips(
+    seq: &[u8],
+    (m, need_per): (&SlipModel, bool),
+    sr: Option<SliceRef<'_>>,
+    scratch: &mut NativeScratch,
+    rng: &mut crate::rng::Stream,
+) -> (bool, bool) {
+    let (mut has_drop, mut per_any) = (false, false);
+    let (mut taken_ready, mut drop_ready) = (false, false);
+    scratch.gain.clear();
+    let mut handle = |start: usize, end: usize, p: usize, scratch: &mut NativeScratch| {
+        if need_per {
+            if !per_any {
+                scratch.per.clear();
+                scratch.per.resize(seq.len(), 0);
+                per_any = true;
             }
-            i = j + 1;
+            scratch.per[start..end].fill(u8::try_from(p).unwrap_or(6));
+        }
+        let unit = &seq[start..start + p];
+        if !(1..p).all(|q| !p.is_multiple_of(q) || unit[q..] != unit[..p - q]) {
+            return;
+        }
+        if !taken_ready {
+            scratch.reset_taken(seq.len());
+            taken_ready = true;
+        }
+        if scratch.any_taken(start, end) {
+            return;
+        }
+        scratch.mark_taken(start, end);
+        let probs = run_probs_cached(m, seq, (start, end, p), &mut scratch.z_cache);
+        if let Some((loss, units)) = slip_event(m, probs, end - start, p, rng) {
+            if loss {
+                if !drop_ready {
+                    scratch.reset_drop(seq.len());
+                    drop_ready = true;
+                }
+                scratch.mark_drop(end - units * p, end);
+                has_drop = true;
+            } else if m.geom > 0.0 {
+                scratch.gain.push((end, p, units));
+            } else {
+                scratch.gain.push((end, units * p, 1));
+            }
+        }
+    };
+    for p in (2..=6).rev() {
+        if let Some(sref) = sr.filter(SliceRef::usable) {
+            sref.for_each_run(p, |s, e| handle(s, e, p, scratch));
+        } else {
+            scan_period_runs(seq, p, |s, e| handle(s, e, p, scratch));
         }
     }
-    (drop, gain)
+    scratch.gain.sort_unstable();
+    (has_drop, per_any)
 }
 
 /// One run's slip: `Some((is_loss, units))` or `None`. One draw when `lose + add` > 0, a second for the size when
@@ -446,14 +430,13 @@ fn slip_event(
     Some((is_loss, units))
 }
 
-/// `seq` without the `drop` bases and with each `(end, unit_bp, reps)` copy of `seq[end - unit_bp..end]` inserted
-/// `reps` times before `seq[end]`.
-fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize, usize)>) -> Vec<u8> {
-    gain.sort_unstable();
-    let extra: usize = gain.iter().map(|g| g.1 * g.2).sum();
-    let mut out = Vec::with_capacity(seq.len() + extra);
-    let mut g = gain.iter().peekable();
-    for (k, (&b, &d)) in seq.iter().zip(drop).enumerate() {
+/// Write `seq` without dropped bases and with each sorted `(end, unit_bp, reps)` insertion into `out`.
+fn splice_into(seq: &[u8], has_drop: bool, scratch: &NativeScratch, out: &mut Vec<u8>) {
+    let extra: usize = scratch.gain.iter().map(|g| g.1 * g.2).sum();
+    out.clear();
+    out.reserve(seq.len() + extra);
+    let mut g = scratch.gain.iter().peekable();
+    for (k, &b) in seq.iter().enumerate() {
         while let Some(&&(end, unit_bp, reps)) = g.peek() {
             if end != k {
                 break;
@@ -463,7 +446,7 @@ fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize, usize)>) -> Ve
             }
             g.next();
         }
-        if !d {
+        if !has_drop || !scratch.is_dropped(k) {
             out.push(b);
         }
     }
@@ -472,10 +455,9 @@ fn splice(seq: &[u8], drop: &[bool], mut gain: Vec<(usize, usize, usize)>) -> Ve
             out.extend_from_slice(&seq[end - unit_bp..end]);
         }
     }
-    out
 }
 
-/// Per-read context tables and scaled rates for [`super::NativeBasic::with_errors_scaled`].
+/// Per-read context tables and scaled rates for [`super::NativeBasic::with_errors_scaled_scratch`].
 struct ErrorCtx<'a> {
     err_rate: f64,
     ins_rate: f64,
@@ -484,27 +466,54 @@ struct ErrorCtx<'a> {
     rep_ins: Option<f64>,
     per_run: bool,
     hp_scale: f64,
-    runs: Option<Vec<bool>>,
-    hps: Option<(&'a Homopolymer, Vec<usize>)>,
-    reps: Option<Vec<usize>>,
-    reg: Option<Vec<f64>>,
+    runs: Option<&'a [bool]>,
+    hps: Option<(&'a Homopolymer, &'a [usize])>,
+    reps: Option<&'a [usize]>,
+    reg: Option<&'a [f64]>,
 }
 
 impl super::NativeBasic {
     /// Copy `bases` applying deletions, substitutions, insertions, and context-aware error rates.
     #[cfg(test)]
     pub(super) fn with_errors(&self, bases: &[u8], rng: &mut crate::rng::Stream) -> Vec<u8> {
-        self.with_errors_scaled(bases, None, rng).0
+        let mut scratch = NativeScratch::default();
+        self.with_errors_scaled_scratch(bases, (None, None), &mut scratch, rng)
+            .0
     }
 
-    /// Core error pass with optional per-read scalar multipliers; also returns `region_mults` when
-    /// `out` stayed byte-identical to `bases` so `context_quals` can reuse it without rescanning.
+    #[cfg(test)]
     pub(super) fn with_errors_scaled(
         &self,
         bases: &[u8],
         sc: Option<super::params::ReadScale>,
         rng: &mut crate::rng::Stream,
     ) -> (Vec<u8>, Option<Vec<f64>>) {
+        let mut scratch = NativeScratch::default();
+        let (out, reused_reg, _) =
+            self.with_errors_scaled_scratch(bases, (sc, None), &mut scratch, rng);
+        (out, reused_reg.then_some(scratch.reg))
+    }
+
+    pub(super) fn qual_needs_periods(&self) -> bool {
+        self.qual_bins
+            .as_ref()
+            .is_some_and(|b| b.2.iter().any(|&m| m > 1.0))
+    }
+
+    /// Core error pass with optional per-read scalar multipliers, precomp slice, and reusable
+    /// `scratch`. Returns `(out, reused_reg, reused_per)` where `reused_reg` indicates `scratch.reg`
+    /// stays valid for `out` and `reused_per = Some(any)` indicates `scratch.per` stays valid.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "single scratch-borrowing pipeline from slips through context masks to apply_errors"
+    )]
+    pub(super) fn with_errors_scaled_scratch(
+        &self,
+        bases: &[u8],
+        (sc, sr): (Option<super::params::ReadScale>, Option<SliceRef<'_>>),
+        scratch: &mut NativeScratch,
+        rng: &mut crate::rng::Stream,
+    ) -> (Vec<u8>, bool, Option<bool>) {
         let cap = |r: f64, g: f64| (r * g).min(1.0);
         let (err_rate, ins_rate, del_rate) =
             sc.map_or((self.error_rate, self.ins_rate, self.del_rate), |s| {
@@ -517,23 +526,57 @@ impl super::NativeBasic {
         let &(rep_del, rep_ins, ref hp_del, ref slip, rr, per_run) = &self.repeat_rates;
         let rep_del = rep_del.map(|r| sc.map_or(r, |s| cap(r, s.indel)));
         let rep_ins = rep_ins.map(|r| sc.map_or(r, |s| cap(r, s.indel)));
-        let slipped = slip.map(|m| slip_units(bases, &sc.map_or(m, |s| s.scale_slip(m)), rng));
-        let bases = slipped.as_deref().unwrap_or(bases);
+        let need_reps = rep_del.is_some() || rep_ins.is_some();
+        let need_per = need_reps || self.qual_needs_periods();
+        let (slipped_buf, active_sr, mut per_state) = if let Some(m) = slip {
+            let m_sc = sc.map_or(*m, |s| s.scale_slip(*m));
+            let (has_drop, per_any) = collect_slips(bases, (&m_sc, need_per), sr, scratch, rng);
+            if has_drop || !scratch.gain.is_empty() {
+                let mut buf = std::mem::take(&mut scratch.slipped);
+                splice_into(bases, has_drop, scratch, &mut buf);
+                (Some(buf), None, None)
+            } else {
+                (None, sr, need_per.then_some(per_any))
+            }
+        } else {
+            (None, sr, None)
+        };
+        let seq = slipped_buf.as_deref().unwrap_or(bases);
         // ponytail: degraded reads share one extra insertion rate in every G/C run; upgrade: a fitted
         // substitution / deletion share
         let degrades = (self.gc_run_ins > 0.0 || self.gc_run_derail > 0.0)
             && (self.gc_run_read_frac >= 1.0 || rng.unit_f64() < self.gc_run_read_frac);
-        let runs = degrades.then(|| gc_runs(bases, self.gc_run_bp, self.gc_run_ins_after));
-        let hps = hp_del.as_ref().map(|h| (h, h.runs(bases)));
+        if degrades {
+            fill_gc_runs(
+                seq,
+                self.gc_run_bp,
+                self.gc_run_ins_after,
+                &mut scratch.runs,
+            );
+        }
+        if let Some(h) = hp_del {
+            h.fill_runs(seq, &mut scratch.hps);
+        }
+        if need_per && per_state.is_none() {
+            per_state = Some(fill_periods(seq, active_sr, &mut scratch.per));
+        }
         let hp_min = hp_del.as_ref().and_then(|h| h.repeat_min).unwrap_or(3);
-        let reuse_hp = hps
-            .as_ref()
-            .filter(|(h, _)| h.min_stored() <= hp_min)
-            .map(|(_, r)| r.as_slice());
-        let reps = rep_del
-            .or(rep_ins)
-            .map(|_| tandem_repeats(bases, hp_del.as_ref(), reuse_hp));
-        let reg = (rr.reg_sd > 0.0).then(|| region_mults(bases, rr.reg_sd));
+        let has_reps = need_reps && per_state == Some(true);
+        if has_reps {
+            let reuse_hp = hp_del
+                .as_ref()
+                .filter(|h| h.min_stored() <= hp_min)
+                .map(|_| scratch.hps.as_slice());
+            fill_tandem_repeats_from_per(&scratch.per, hp_min, reuse_hp, seq, &mut scratch.reps);
+        }
+        let has_reg = rr.reg_sd > 0.0;
+        if has_reg {
+            if let Some(sref) = active_sr.filter(SliceRef::usable) {
+                sref.fill_region_mults(rr.reg_sd, &mut scratch.reg);
+            } else {
+                fill_region_mults_direct(seq, rr.reg_sd, &mut scratch.anchors, &mut scratch.reg);
+            }
+        }
         let ctx = ErrorCtx {
             err_rate,
             ins_rate,
@@ -542,13 +585,20 @@ impl super::NativeBasic {
             rep_ins,
             per_run,
             hp_scale: sc.map_or(1.0, |s| s.hp),
-            runs,
-            hps,
-            reps,
-            reg,
+            runs: degrades.then_some(scratch.runs.as_slice()),
+            hps: hp_del.as_ref().map(|h| (h, scratch.hps.as_slice())),
+            reps: has_reps.then_some(scratch.reps.as_slice()),
+            reg: has_reg.then_some(scratch.reg.as_slice()),
         };
-        let (out, edited) = self.apply_errors(bases, &ctx, rng);
-        (out, (!edited).then_some(ctx.reg).flatten())
+        let (out, edited) = self.apply_errors(seq, &ctx, rng);
+        if let Some(buf) = slipped_buf {
+            scratch.slipped = buf;
+        }
+        (
+            out,
+            !edited && has_reg,
+            (!edited).then_some(per_state).flatten(),
+        )
     }
 
     fn apply_errors(
