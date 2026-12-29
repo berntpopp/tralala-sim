@@ -14,10 +14,10 @@
 
 | Repo | Role | Key files read |
 |---|---|---|
-| `/home/bernt-popp/development/pulsar-sim` | primary Rust reference (deterministic diploid simulator) | `Cargo.toml:1-84`, `clippy.toml:1-21`, `rustfmt.toml:1-5`, `rust-toolchain.toml:1-5`, `deny.toml:1-45`, `.cargo/config.toml`, `.config/nextest.toml`, `scripts/check.sh`, `.github/workflows/ci.yml:1-27`, `AGENTS.md:1-17`, `crates/sim-cli/src/main.rs:21-190`, `crates/sim-core/src/config.rs:10,361-365,477-489`, `fixtures/MANIFEST.tsv` |
-| `/home/bernt-popp/development/PULSAR` | second Rust reference (aligner, same layout) | `Cargo.toml:1-40`, `AGENTS.md:1-22`, `CLAUDE.md:1`, `CITATION.cff:1-23`; `clippy.toml`, `deny.toml` and `rustfmt.toml` are byte-identical to pulsar-sim's (checked with `diff`) |
-| `/home/bernt-popp/development/ferrogram-pg` | third Rust reference (7-crate research workspace with JSON Schemas) | `Cargo.toml:1-74`, `clippy.toml:1-21`, `AGENTS.md`, `schemas/*.schema.json`, `crates/decon-data/src/loci.rs:212-215`, `crates/decon-cli/Cargo.toml` |
-| `/home/bernt-popp/development/kidney-genetics-db` | repo conventions | `CLAUDE.md:1-5`, `AGENTS.md` ("Common Commands"), `Makefile:350-370,836-900`, `.pre-commit-config.yaml:1-5`, `.gitleaks.toml:1-9`, `.hadolint.yaml:1-6`, `.trivyignore`, `CITATION.cff:1-31`, `.zenodo.json`, `.github/workflows/{release,cd,gitleaks,trivy-security-scan}.yml`, `.planning/{specs,plans}` |
+| `<REPO_ROOT>/pulsar-sim` | primary Rust reference (deterministic diploid simulator) | `Cargo.toml:1-84`, `clippy.toml:1-21`, `rustfmt.toml:1-5`, `rust-toolchain.toml:1-5`, `deny.toml:1-45`, `.cargo/config.toml`, `.config/nextest.toml`, `scripts/check.sh`, `.github/workflows/ci.yml:1-27`, `AGENTS.md:1-17`, `crates/sim-cli/src/main.rs:21-190`, `crates/sim-core/src/config.rs:10,361-365,477-489`, `fixtures/MANIFEST.tsv` |
+| `<REPO_ROOT>/PULSAR` | second Rust reference (aligner, same layout) | `Cargo.toml:1-40`, `AGENTS.md:1-22`, `CLAUDE.md:1`, `CITATION.cff:1-23`; `clippy.toml`, `deny.toml` and `rustfmt.toml` are byte-identical to pulsar-sim's (checked with `diff`) |
+| `<REPO_ROOT>/ferrogram-pg` | third Rust reference (7-crate research workspace with JSON Schemas) | `Cargo.toml:1-74`, `clippy.toml:1-21`, `AGENTS.md`, `schemas/*.schema.json`, `crates/decon-data/src/loci.rs:212-215`, `crates/decon-cli/Cargo.toml` |
+| `<REPO_ROOT>/kidney-genetics-db` | repo conventions | `CLAUDE.md:1-5`, `AGENTS.md` ("Common Commands"), `Makefile:350-370,836-900`, `.pre-commit-config.yaml:1-5`, `.gitleaks.toml:1-9`, `.hadolint.yaml:1-6`, `.trivyignore`, `CITATION.cff:1-31`, `.zenodo.json`, `.github/workflows/{release,cd,gitleaks,trivy-security-scan}.yml`, `.planning/{specs,plans}` |
 
 Gaps in the references, which tralala must not copy:
 - pulsar-sim CI uses unpinned `actions/checkout@v4`, `dtolnay/rust-toolchain@master` and `Swatinem/rust-cache@v2` (`pulsar-sim/.github/workflows/ci.yml:17-22`). It also installs tools with `cargo install` on every run (line 25).

@@ -7,7 +7,7 @@ tandem repeats: STRs, interrupted STRs, motif-replacement alleles and
 heterogeneous VNTRs.
 
 It is a complete Rust rewrite and generalisation of MucOneUp
-(local: /home/bernt-popp/development/MucOneUp, https://github.com/berntpopp/MucOneUp,
+(local: <REPO_ROOT>/MucOneUp, https://github.com/berntpopp/MucOneUp,
 preprint doi 10.64898/2026.05.08.723876), which simulates only the MUC1 VNTR.
 A journal editor asked for the scope to be generalised beyond a single gene, so
 generality is the central goal.
@@ -54,7 +54,7 @@ error handling, determinism and correctness stay.
 
 ## Output format
 - Write exactly the file(s) your brief names under
-  /home/bernt-popp/development/tralala-sim/.planning/research/. Write nothing else in
+  <REPO_ROOT>/tralala-sim/.planning/research/. Write nothing else in
   the repo (scratch work goes to /tmp/claude-1000/... scratchpad or nowhere).
 - Each file opens with a summary of at most 10 lines, then detail.
 - Tables for comparisons. No filler.

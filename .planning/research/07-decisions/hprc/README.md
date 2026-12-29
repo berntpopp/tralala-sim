@@ -2,7 +2,7 @@
 
 Research only: no pack was changed. Date: 2026-11-13. One JSON per locus in this directory holds
 **aggregate counts only**; per-haplotype sequences and unit chains stay on cluster scratch
-(`/data/cephfs-1/scratch/groups/scholl/users/poppb_c/hprc_r2/`) and are never committed.
+(`<BENCH_ROOT>/scratch/hprc_r2/`) and are never committed.
 
 ## Source
 

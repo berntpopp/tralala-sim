@@ -210,7 +210,7 @@ HTT HD1/HD3 and Hu4/Hu5 (rejected above); SCA6 (no exact hg38 match).
 ## Reproduce
 
 All network access is public and unauthenticated. Run from a scratch directory with
-`R=/home/bernt-popp/development/tralala-sim`. Raw API responses are not committed; they are re-fetchable and about 3 MB.
+`R=<REPO_ROOT>/tralala-sim`. Raw API responses are not committed; they are re-fetchable and about 3 MB.
 
 ```sh
 # gnomAD: list, then one query per id; the API rate-limits, so sleep about 1 s and retry on "rate limit"

@@ -4,8 +4,8 @@
 #   scripts/bench-diverse-slurm.sh call WORK CALLER [CALLER...]    # bench.py call -> runs/<arm>/<name>/calls.<caller>.tsv
 # Needs at submit time (sbatch exports the environment): sim: tralala-sim, bwa, samtools, reseq2 on PATH;
 # call: samtools and each caller (bench.py's --<caller> defaults) on PATH, and REF_<build>=FASTA for every build
-# in WORK (e.g. REF_hg38=/ref/hg38.fa). Env: BENCH_SBATCH (extra sbatch flags; on BIH:
-# "-p short --exclude=hpc-cpu-43,hpc-cpu-[165-228]", ReSeq2 dies with SIGILL on ivybridge),
+# in WORK (e.g. REF_hg38=/ref/hg38.fa). Env: BENCH_SBATCH (extra sbatch flags, e.g.
+# "-p short --exclude=<non-avx2-nodes>", since ReSeq2 requires AVX2),
 # BENCH_PARALLEL (tasks at once, default 50), REAL (call: genotype this real BAM/CRAM instead, tools/twin.py),
 # TAG (call: write calls.<caller>.<TAG>.tsv, one arm of a caller; tools/score.py NAME:TAG), BENCH_ARGS (call: extra
 # bench.py call flags, e.g. "--packs DIR --tralala-caller BIN"). BENCH_HARNESS/SIM/PACKS pass through to the rows.
