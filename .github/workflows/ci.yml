@@ -41,7 +41,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-shear@1.14.0
       - run: scripts/check.sh lint docs shear
@@ -55,7 +55,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151
       - run: cargo nextest run --workspace --all-features --locked --profile ci
@@ -69,7 +69,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-deny@0.20.2
       - run: scripts/check.sh deny
@@ -97,7 +97,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151,cargo-llvm-cov@0.9.1
       - run: cargo llvm-cov nextest --workspace --all-features --locked --lcov --output-path lcov.info
@@ -168,7 +168,7 @@ jobs:
           echo "TRALALA_RESEQ2_IPF=$PROFILE_DIR/Hs-Nova-TruSeq.reseq.ipf" >> "$GITHUB_ENV"
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151
       - run: scripts/check.sh external
@@ -181,7 +181,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # gitleaks scans the history
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: typos@1.52.1,zizmor@1.31.1
       - name: Install actionlint 1.7.12 and gitleaks 8.30.1 (release binaries, pinned sha256)
