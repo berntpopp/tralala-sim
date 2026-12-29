@@ -17,6 +17,10 @@ ZYG = {"unaffected", "carrier", "affected", "at_risk"}
 NEG = {"unaffected", "normal"}
 LB_FLTS = {"LowerBound", "LOWER_BOUND_SIZE"}
 REQ_COLS = {"sample", "locus", "truth_status", "vcf"}
+BAND_SEV = {
+    "normal": 0, "intermediate": 1, "premutation": 2, "reduced_penetrance": 3,
+    "risk": 3, "uncertain": 4, "pathogenic": 5, "contraction_pathogenic": 5,
+}
 
 
 def wilson95(k, n):
@@ -72,9 +76,13 @@ def parse_vcf(path):
         ci_tok = fmt.get("REPCI", ".").split("/")[-1]
         ci_lo, ci_hi = (map(opt_float, ci_tok.split("-", 1)) if "-" in ci_tok else (None, None))
         bands = [x.strip().lower() for x in info.get("STR_BAND", "").split(",") if x.strip() not in ("", ".")]
+        worst_band = max(bands, key=lambda b: BAND_SEV.get(b, 4)) if bands else None
+        flags = set(f[6].split(";")) | {x.strip() for x in info.get("STR_FLAGS", "").split(",") if x.strip() not in ("", ".")}
         zyg = info.get("STR_ZYG", "").strip().lower()
-        recs[key] = (set(f[6].split(";")), f[6] == "PASS", max(vals) if vals else None, ci_lo, ci_hi,
-                     None if zyg in ("", ".") else zyg, bands[-1] if bands else None)
+        recs[key] = (flags, f[6] == "PASS", max(vals) if vals else None, ci_lo, ci_hi,
+                     None if zyg in ("", ".") else zyg, worst_band)
+    if not recs:
+        die(f"realexp.py: 0 call records in {path}")
     return recs
 
 
@@ -132,6 +140,8 @@ def main(argv=None):
         if vp not in vcfs:
             vcfs[vp] = parse_vcf(vp)
         rec = vcfs[vp].get(row["locus"].strip())
+        if rec is None:
+            die("realexp.py: truth locus missing from calls VCF")
         cs, in_b = score_row(rec, ts, bounds)
         ok = cs == ts
         grp = "neg" if ts in NEG else "pos"

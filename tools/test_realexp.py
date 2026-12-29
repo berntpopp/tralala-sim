@@ -25,8 +25,10 @@ def run_realexp(*args, env_extra=None):
     )
 
 
-def vcf_rec(trid, flt="PASS", zyg="unaffected", band="normal,normal", gt="0/1", cn="17/19", ci="17-17/19-19"):
+def vcf_rec(trid, flt="PASS", zyg="unaffected", band="normal,normal", gt="0/1", cn="17/19", ci="17-17/19-19", flags=""):
     info = f"TRID={trid};END=3090;MOTIFS=CAG;STR_BAND={band};STR_ZYG={zyg}"
+    if flags:
+        info += f";STR_FLAGS={flags}"
     return f"chr1\t3000\t{trid}\tA\t.\t.\t{flt}\t{info}\tGT:REPCN:REPCI\t{gt}:{cn}:{ci}\n"
 
 
@@ -173,27 +175,53 @@ class RealExpGateTests(unittest.TestCase):
             HEAD
             + vcf_rec("L_CENS", flt="LowGQ", zyg="unaffected", band="normal,normal", cn="20/30", ci="20-20/28-32")
             + vcf_rec("L_OVER", flt="LowerBound", zyg="affected", band="normal,pathogenic", cn="17/95", ci="17-17/80-120")
+            + vcf_rec("L_FLAG_OK", flt="LowGQ", zyg="affected", band="normal,pathogenic", cn="10/250",
+                      ci="10-10/210-.", flags="LOWER_BOUND_SIZE")
+            + vcf_rec("L_FLAG_OVER", flt="LowGQ", zyg="affected", band="normal,pathogenic", cn="10/90",
+                      ci="10-10/75-120", flags="LOWER_BOUND_SIZE")
         )
         truth = self.d / "truth.tsv"
         write_truth(truth, [
             {"sample": "S1", "locus": "L_CENS", "truth_status": "affected", "truth_min": ">200", "truth_max": ".", "vcf": v},
             {"sample": "S1", "locus": "L_OVER", "truth_status": "affected", "truth_min": "40", "truth_max": "55", "vcf": v},
+            {"sample": "S1", "locus": "L_FLAG_OK", "truth_status": "affected", "truth_min": ">200", "truth_max": ".", "vcf": v},
+            {"sample": "S1", "locus": "L_FLAG_OVER", "truth_status": "affected", "truth_min": "40", "truth_max": "55", "vcf": v},
         ])
         r = run_realexp(truth, "--unlock-tier-c", "--tag-sha", "cand123", "--audit-log", self.d / "audit.log")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("bounds 0/2", r.stdout)
-        self.assertIn("lowerbound total=1 consistent=0 overshoot=1", r.stdout)
+        self.assertIn("bounds 1/4", r.stdout)
+        self.assertIn("lowerbound total=3 consistent=1 overshoot=2", r.stdout)
 
-    def test_nocall_missing_record_and_dot_repcn(self):
+    def test_motif_switched_worst_severity_band(self):
+        # CANVAS_RFC1: shorter pathogenic AAGGG allele listed before longer benign AAAGG allele
+        v = self.d / "rfc1.vcf"
+        v.write_text(
+            HEAD
+            + vcf_rec("CANVAS_RFC1", flt="PASS", zyg="carrier", band="pathogenic,normal",
+                      cn="400/600", ci="350-450/550-650")
+        )
+        truth = self.d / "truth.tsv"
+        write_truth(truth, [
+            {"sample": "S1", "locus": "CANVAS_RFC1", "truth_status": "pathogenic", "truth_min": ">300",
+             "truth_max": ".", "vcf": v},
+        ])
+        r = run_realexp(truth, "--unlock-tier-c", "--tag-sha", "cand123", "--audit-log", self.d / "audit.log")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("status 1/1 1.0000", r.stdout)
+        self.assertIn("wrong_pass=0", r.stdout)
+        self.assertIn("REALEXP PASS", r.stdout)
+
+    def test_nocall_in_vcf_and_pass_nocall_fails(self):
         v = self.d / "nc.vcf"
         v.write_text(
             HEAD
             + vcf_rec("L_DOT", flt="NoReads", zyg=".", band=".", gt="./.", cn=".", ci=".")
+            + vcf_rec("L_NA", flt="NotAssessable", zyg=".", band=".", gt="./.", cn=".", ci=".")
         )
         truth = self.d / "truth.tsv"
         write_truth(truth, [
             {"sample": "S1", "locus": "L_DOT", "truth_status": "affected", "truth_min": "40", "truth_max": "55", "vcf": v},
-            {"sample": "S1", "locus": "L_MISSING", "truth_status": "unaffected", "truth_min": "15", "truth_max": "22", "vcf": v},
+            {"sample": "S1", "locus": "L_NA", "truth_status": "unaffected", "truth_min": "15", "truth_max": "22", "vcf": v},
         ])
         r = run_realexp(truth, "--unlock-tier-c", "--tag-sha", "cand123", "--audit-log", self.d / "audit.log")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -251,9 +279,30 @@ class RealExpGateTests(unittest.TestCase):
             run_realexp(miss_vcf, "--unlock-tier-c", "--tag-sha", "v0.8", "--audit-log", audit).returncode, 2
         )
 
-        # Inverted numeric bounds (min > max) -> exit 2
+        # Header-only (0-record) VCF -> fail closed (exit 2)
+        hdr_only = self.d / "hdr_only.vcf"
+        hdr_only.write_text(HEAD)
+        write_truth(miss_vcf, [
+            {"sample": "S1", "locus": "SECRET_MISSING_LOC", "truth_status": "affected", "truth_min": "40",
+             "truth_max": "55", "vcf": hdr_only},
+        ])
+        r_hdr = run_realexp(miss_vcf, "--unlock-tier-c", "--tag-sha", "v0.8", "--audit-log", audit)
+        self.assertEqual(r_hdr.returncode, 2, r_hdr.stdout + r_hdr.stderr)
+        self.assertNotIn("SECRET_MISSING_LOC", r_hdr.stdout + r_hdr.stderr)
+
+        # Truth locus absent from non-empty VCF (wrong catalog / dropped locus) -> exit 2, no locus leak
         ok_vcf = self.d / "ok.vcf"
         ok_vcf.write_text(HEAD + vcf_rec("L1"))
+        write_truth(miss_vcf, [
+            {"sample": "SECRET_SAMPLE", "locus": "SECRET_DROPPED_LOC", "truth_status": "unaffected",
+             "truth_min": "15", "truth_max": "22", "vcf": ok_vcf},
+        ])
+        r_drop = run_realexp(miss_vcf, "--unlock-tier-c", "--tag-sha", "v0.8", "--audit-log", audit)
+        self.assertEqual(r_drop.returncode, 2, r_drop.stdout + r_drop.stderr)
+        self.assertNotIn("SECRET_DROPPED_LOC", r_drop.stdout + r_drop.stderr)
+        self.assertNotIn("SECRET_SAMPLE", r_drop.stdout + r_drop.stderr)
+
+        # Inverted numeric bounds (min > max) -> exit 2
         inv = self.d / "inv.tsv"
         write_truth(inv, [
             {"sample": "S1", "locus": "L1", "truth_status": "unaffected", "truth_min": "50", "truth_max": "10",
