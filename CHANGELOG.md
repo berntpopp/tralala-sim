@@ -4,6 +4,34 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
+Minor release renaming the simulator binary to `tralala-sim`, adding bit-exact sparse precomputation and chunked streaming, post-error CpG `MM`/`ML`/`MN` tagging, fail-closed referee gates and real caller golden fixtures, offline slip-kernel fitting, and manuscript bundle export.
+
+### Packaging & Binary Rename (BREAKING)
+
+- Rename simulator binary target from `tralala` to `tralala-sim` across `Cargo.toml`, `Dockerfile`, `Makefile`, `conda/recipe/meta.yaml`, CI/release workflows, SLURM benchmark scripts, and tests.
+
+### Performance (Bit-Exact)
+
+- **core / cli**: add sparse haplotype precomputation (`native_precomp.rs`, 2.06×–2.90× speedup), `P4` bounded chunked streaming (40.8× RSS drop), and bounded sweep parallelism while preserving 100% bit-exact output.
+
+### Features
+
+- **methylation**: stamp post-error CpG `MM`/`ML`/`MN` base-modification tags in native ONT simulation, propagate them through `minimap2_ont -y`, and strip tags on hard-clipped supplementary (`0x800`) alignments.
+- **gate / realexp**: add `tools/gate/realexp.py` and the Tier-C real short-read expansion holdout proposal (#64), `tools/gate/wgsdiff.py`, and `tools/gate/gate.sbatch`.
+- **tools**: add offline chr1–18 slip-kernel fitter (`tools/fit_slip_kernel.py`) and `results-bundle/v1` exporter (`tools/export_bundle.py`).
+
+### Bug Fixes & Contracts
+
+- **gate / audits**: enforce fail-closed exit codes (`0`/`1`/`2`) across `tools/gate/` and audits, add `_common.py` input hashing and full provenance, reject 0-record calls, empty split catalogs, and empty/missing VCF loci, and parse `STR_FLAGS` and worst `STR_BAND`.
+- **contracts**: add real 26-column caller golden fixtures (`fixtures/caller-golden/`) and fail loudly on missing TSV/VCF fields.
+
+### Hygiene & Maintenance
+
+- Split inline `cas9.rs` unit tests into `cas9_tests.rs` to stay within the 700-LOC file budget.
+- Scrub private cluster hostnames and local paths across docs, research notes, and benchmark scripts.
+
 ## [0.7.1] - 2026-12-29
 
 Patch release combining refit-4 native adapter updates, security/advisory fixes, validation and truth-tracking fixes, CLI/I/O hardening, and bit-exact hot-path optimizations.
