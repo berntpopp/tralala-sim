@@ -30,6 +30,7 @@ mod bgtruth;
 mod fingerprint;
 mod jobs;
 mod libjobs;
+mod meth;
 mod offtarget;
 mod probes;
 mod reads;
@@ -438,19 +439,7 @@ fn conversion(def: &AdapterDef, job: &Job<'_>) -> Result<Option<Value>, String> 
     }))
 }
 
-#[expect(
-    clippy::too_many_arguments,
-    reason = "one past the limit; a struct would only rename the arguments"
-)]
-fn write_run(
-    dir: &Path,
-    cfg: &RunConfig,
-    loci: &[Locus],
-    sims: &Sims,
-    fp: &str,
-    align: Option<(&align::Stage, &Path)>,
-    beds: &probes::Beds,
-) -> Res<Vec<ReadsInfo>> {
+fn write_haplotypes_and_truth(dir: &Path, cfg: &RunConfig, loci: &[Locus], fp: &str) -> Res<()> {
     fs::create_dir_all(dir.join("reads")).map_err(ctx(dir.display()))?;
     let mut fa = Vec::new();
     for a in loci.iter().flat_map(|l| &l.asm) {
@@ -468,8 +457,24 @@ fn write_run(
         })
         .collect();
     write_json(&dir.join("truth.json"), &Value::Array(truth))?;
-    truth::write_caller_truth(dir, cfg, loci, fp)?;
+    truth::write_caller_truth(dir, cfg, loci, fp)
+}
 
+#[expect(
+    clippy::too_many_arguments,
+    reason = "one past the limit; a struct would only rename the arguments"
+)]
+fn write_run(
+    dir: &Path,
+    cfg: &RunConfig,
+    loci: &[Locus],
+    sims: &Sims,
+    fp: &str,
+    align: Option<(&align::Stage, &Path)>,
+    beds: &probes::Beds,
+) -> Res<Vec<ReadsInfo>> {
+    write_haplotypes_and_truth(dir, cfg, loci, fp)?;
+    let meth_by_hap = meth_map(loci);
     let run8 = fp
         .trim_start_matches("sha256:")
         .get(..8)
@@ -490,7 +495,8 @@ fn write_run(
                 lib: li,
                 adapter: id,
             };
-            let mut info = simulate_adapter(dir, &ctx_info, def, sim.as_ref(), &jobs)?;
+            let mut info =
+                simulate_adapter(dir, &ctx_info, (def, sim.as_ref()), &jobs, &meth_by_hap)?;
             if let Some((stage, work)) = align
                 && let Some(aligner) = lib.adapters().1.get(id)
             {
@@ -513,6 +519,13 @@ fn write_run(
         }
     }
     Ok(infos)
+}
+
+fn meth_map(loci: &[Locus]) -> BTreeMap<String, f64> {
+    loci.iter()
+        .flat_map(|l| l.haps.iter())
+        .filter_map(|h| h.methylation.map(|p| (h.name.clone(), p)))
+        .collect()
 }
 
 fn write_json(path: &Path, v: &Value) -> Res<()> {

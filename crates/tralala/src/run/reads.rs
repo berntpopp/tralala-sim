@@ -18,6 +18,7 @@ mod stream;
 
 use super::jobs::JobOut;
 use super::libjobs::{Job, Template};
+use super::meth;
 use super::{ReadsInfo, Res, conversion, ctx, simulate_jobs};
 use crate::io::write_fastq_file;
 use stream::ReadStream;
@@ -32,9 +33,9 @@ pub(super) struct RunCtx<'a> {
 pub(super) fn simulate_adapter(
     dir: &Path,
     c: &RunCtx<'_>,
-    def: &AdapterDef,
-    sim: &dyn ReadSimulator,
+    (def, sim): (&AdapterDef, &dyn ReadSimulator),
     jobs: &[Job<'_>],
+    meth: &BTreeMap<String, f64>,
 ) -> Res<ReadsInfo> {
     let base = format!("L{}.{}", c.lib, c.adapter);
     if let Some(note) = short_windows(def, jobs) {
@@ -45,7 +46,7 @@ pub(super) fn simulate_adapter(
     }
     let (mut argv, mut version, mut paired) = (Vec::new(), String::new(), None);
     let (mut post_argv, mut conversions) = (Vec::new(), Vec::new());
-    let mut state = StreamState::default();
+    let mut state = StreamState::new(meth);
     let chunk_size = (c.cfg.run.threads.max(1) as usize).saturating_mul(2);
     for chunk in jobs.chunks(chunk_size) {
         let outs = simulate_jobs(c, def, sim, chunk);
@@ -198,14 +199,23 @@ fn adapter_determinism(def: &AdapterDef) -> Determinism {
     }
 }
 
-#[derive(Default)]
-struct StreamState {
+struct StreamState<'a> {
     sink: Option<ReadStream>,
     next_id: usize,
     hp: BTreeMap<String, u8>,
+    meth: &'a BTreeMap<String, f64>,
 }
 
-impl StreamState {
+impl<'a> StreamState<'a> {
+    const fn new(meth: &'a BTreeMap<String, f64>) -> Self {
+        Self {
+            sink: None,
+            next_id: 0,
+            hp: BTreeMap::new(),
+            meth,
+        }
+    }
+
     fn emit(
         &mut self,
         c: &RunCtx<'_>,
@@ -228,7 +238,12 @@ impl StreamState {
     clippy::too_many_lines,
     reason = "thinning, adaptive cut, background slips and naming are one pass over a job's reads"
 )]
-fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, st: &mut StreamState) -> Res<()> {
+fn collect_reads(
+    c: &RunCtx<'_>,
+    job: &Job<'_>,
+    out: SimReads,
+    st: &mut StreamState<'_>,
+) -> Res<()> {
     let mut mates = out.r2.unwrap_or_default().into_iter();
     let mut slips = background_slips(c, job);
     let thin = c.cfg.library[c.lib].thinning();
@@ -287,6 +302,12 @@ fn collect_reads(c: &RunCtx<'_>, job: &Job<'_>, out: SimReads, st: &mut StreamSt
         } else if rejected {
             row.molecule = Some("adaptive_reject".into());
         }
+        stamp_meth(
+            c,
+            st.meth,
+            (&job.asm, &row.hap, &name, span),
+            (&mut rec, mate.as_mut()),
+        );
         st.emit(c, &rec, mate.as_ref(), &row)?;
     }
     Ok(())
@@ -323,11 +344,11 @@ fn collect_templates(
     templates: &[Template<'_>],
     out: SimReads,
     indices: &[usize],
-    st: &mut StreamState,
+    st: &mut StreamState<'_>,
 ) -> Res<()> {
     let mut mates = out.r2.unwrap_or_default().into_iter();
-    for (i, (rec, &idx)) in out.r1.into_iter().zip(indices).enumerate() {
-        let mate = mates.next();
+    for (i, (mut rec, &idx)) in out.r1.into_iter().zip(indices).enumerate() {
+        let mut mate = mates.next();
         let tpl = &templates[idx];
         let base = tpl.offset as u64 + tpl.ref_offset;
         let span = out
@@ -343,9 +364,33 @@ fn collect_templates(
             row.hap.clone_from(parent);
             row.molecule = Some(label.clone());
         }
+        stamp_meth(
+            c,
+            st.meth,
+            (&tpl.asm, &row.hap, &name, span),
+            (&mut rec, mate.as_mut()),
+        );
         st.emit(c, &rec, mate.as_ref(), &row)?;
     }
     Ok(())
+}
+
+/// Stamp post-error `CpG` `MM`/`ML`/`MN` tags when `hap` carries a configured methylation level.
+fn stamp_meth(
+    c: &RunCtx<'_>,
+    meth: &BTreeMap<String, f64>,
+    (asm, hap, read_id, span): (
+        &tralala_core::allele::Assembled,
+        &str,
+        &str,
+        Option<(u64, u64, char)>,
+    ),
+    reads: (&mut FastqRecord, Option<&mut FastqRecord>),
+) {
+    if let Some(&locus_p) = meth.get(hap) {
+        let key = (c.cfg.run.seed, c.lib, c.adapter, read_id);
+        meth::stamp_pair(key, asm, locus_p, span, reads);
+    }
 }
 
 /// R1 and R2 lengths of a pair, for `annotate`'s sequenced intervals.
