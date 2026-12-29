@@ -4,16 +4,13 @@
   <a href="https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml"><img src="https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://github.com/berntpopp/tralala-sim/releases/tag/v0.8.0"><img src="https://img.shields.io/badge/version-v0.8.0-informational" alt="Version v0.8.0"></a>
+  <a href="SECURITY.md#intended-use"><img src="https://img.shields.io/badge/use-research%20only-lightgrey" alt="Research use only"></a>
 </p>
 
 **tralala-sim** is a pure-Rust tandem repeat simulator. It builds diploid haplotypes and sequencing
 reads with known truth for short tandem repeats (STRs), interrupted repeats, motif switches,
 degenerate coding repeats, and coding variable number tandem repeat (VNTR) frameshifts. It writes
 per-read truth, `truth.vcf`, and caller catalogs.
-
-> **Research use only.** tralala-sim is research software, not a medical device, and is not certified
-> for clinical diagnostic use. It generates synthetic data for method development and benchmarking.
-> See [SECURITY.md](SECURITY.md#intended-use).
 
 ## What it does
 
