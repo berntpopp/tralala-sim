@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The `diverse` benchmark (tools/diverse.py) as SLURM arrays, one task per sweep in WORK/jobs.txt.
-#   scripts/bench-diverse-slurm.sh sim  WORK                       # tralala simulate every sweep
+#   scripts/bench-diverse-slurm.sh sim  WORK                       # tralala-sim simulate every sweep
 #   scripts/bench-diverse-slurm.sh call WORK CALLER [CALLER...]    # bench.py call -> runs/<arm>/<name>/calls.<caller>.tsv
-# Needs at submit time (sbatch exports the environment): sim: tralala, bwa, samtools, reseq2 on PATH;
+# Needs at submit time (sbatch exports the environment): sim: tralala-sim, bwa, samtools, reseq2 on PATH;
 # call: samtools and each caller (bench.py's --<caller> defaults) on PATH, and REF_<build>=FASTA for every build
 # in WORK (e.g. REF_hg38=/ref/hg38.fa). Env: BENCH_SBATCH (extra sbatch flags; on BIH:
 # "-p short --exclude=hpc-cpu-43,hpc-cpu-[165-228]", ReSeq2 dies with SIGILL on ivybridge),
@@ -17,7 +17,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 n=$(wc -l < "$work/jobs.txt")
 mkdir -p "$work/logs"
 case $mode in
-  sim) mem=16G; for t in tralala bwa samtools; do command -v "$t" >/dev/null || { echo "$t not on PATH" >&2; exit 1; }; done ;;
+  sim) mem=16G; for t in tralala-sim bwa samtools; do command -v "$t" >/dev/null || { echo "$t not on PATH" >&2; exit 1; }; done ;;
   call) mem=8G; [ $# -ge 1 ] || { echo "call needs a CALLER" >&2; exit 2; } ;;
   *) echo "mode is sim or call" >&2; exit 2 ;;
 esac
@@ -31,7 +31,7 @@ IFS=$'\t' read -r cfg adapters < <(sed -n "${SLURM_ARRAY_TASK_ID}p" "$WORK/jobs.
 name=$(basename "$cfg" .toml) arm=$(basename "$(dirname "$cfg")")
 d="$WORK/runs/$arm/$name"
 if [ "$MODE" = sim ]; then
-  tralala simulate "$cfg" --adapters "$adapters" --force
+  tralala-sim simulate "$cfg" --adapters "$adapters" --force
   exit
 fi
 build=${name%%-*} ref_var="REF_${name%%-*}"

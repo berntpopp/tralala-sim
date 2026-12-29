@@ -29,7 +29,7 @@ fn toy(out: &Path, seed: u64, extra: &str) -> String {
 }
 
 fn simulate(cfg: &Path, force: bool) -> Output {
-    let mut c = Command::new(env!("CARGO_BIN_EXE_tralala"));
+    let mut c = Command::new(env!("CARGO_BIN_EXE_tralala-sim"));
     c.args(["simulate", cfg.to_str().unwrap()])
         .current_dir(root());
     if force {
@@ -127,7 +127,7 @@ fn a_bad_sweep_point_fails_validate_and_runs_no_child() {
     let sweep = "\n[sweep]\n\"locus.0.haplotype.1.lengths\" = [{ aag = 5 }, { body = 9 }]\n";
     let cfg = dir.join("bad.toml");
     fs::write(&cfg, toy(&out, 42, sweep)).unwrap();
-    let v = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let v = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["validate", cfg.to_str().unwrap()])
         .current_dir(root())
         .output()

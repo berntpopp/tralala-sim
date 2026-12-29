@@ -32,7 +32,7 @@ fn run_with_threads(tag: &str, threads: u32, adapters: &Path) -> PathBuf {
             "adapters = [\"native_reg\"]",
         );
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args([
             "simulate",
             "--adapters",

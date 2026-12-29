@@ -3,7 +3,7 @@
 # reads yet, then bench.py call for each caller whose calls file is missing.
 #   scripts/bench-long-slurm.sh WORK ADAPTERS CALLER [CALLER...]
 # A caller is NAME or NAME:TAG (writes calls.NAME.TAG.tsv; tools/score.py reads the same spec). Needs at submit time
-# (sbatch exports the environment): tralala (simulator) and every caller on PATH, REF=hg38 FASTA. Env: KINDS (only
+# (sbatch exports the environment): tralala-sim (simulator) and every caller on PATH, REF=hg38 FASTA. Env: KINDS (only
 # cases of these kinds, e.g. "wgs cas9"; default all), BENCH_ARGS (extra bench.py call flags, e.g. "--trgt BIN
 # --tralala-caller BIN --packs DIR"), CALLER_TIMEOUT (seconds per caller call, 0 = none; a timeout is a missing
 # calls file, scored as no-calls), BENCH_SBATCH (extra sbatch flags), BENCH_PARALLEL (tasks at once, default 50),
@@ -27,7 +27,7 @@ IFS=$'\t' read -r case kind _ < <(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$WORK/
 if [ -n "$KINDS" ] && ! grep -qw "$kind" <<<"$KINDS"; then exit 0; fi
 d="$WORK/$case"
 if ! ls "$d"/out/reads/*.bam >/dev/null 2>&1; then  # truth.vcf is written before the libraries
-  /usr/bin/time -v tralala simulate "$d/run.toml" --adapters "$ADAPTERS" --force
+  /usr/bin/time -v tralala-sim simulate "$d/run.toml" --adapters "$ADAPTERS" --force
 fi
 rm -rf "$d/out/work"
 sex=female; grep -q 'sex = "XY"' "$d/run.toml" && sex=male

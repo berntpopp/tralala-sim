@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Smoke-simulate locus packs on real reference genomes and check the haplotypes against them.
 
-    python3 -I tools/smoke_packs.py --tralala target/release/tralala --work /tmp/x \
+    python3 -I tools/smoke_packs.py --tralala-sim target/release/tralala-sim --work /tmp/x \
         --genome hg19=hg19.fa --genome hg38=hg38.fa --genome t2t=hs1.fa packs/A/pack.json...
 
 Per pack and build: a tiny native_basic run (XX sample, 2x coverage) with copy 1 given as the
@@ -297,7 +297,7 @@ def check_vcf(path, blk, fa, seqs, truth):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("packs", nargs="+")
-    ap.add_argument("--tralala", required=True)
+    ap.add_argument("--tralala-sim", "--tralala", dest="tralala", required=True)
     ap.add_argument("--work", required=True, type=Path)
     ap.add_argument("--genome", action="append", required=True, metavar="BUILD=FASTA")
     a = ap.parse_args()

@@ -76,7 +76,7 @@ adapters = ["native_basic"]
         out.display().to_string(),
     );
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", dir.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()
@@ -260,7 +260,7 @@ fn ok_or_err_with_adapter(adapter: &str, library: &str) -> String {
         out.display().to_string(),
     );
     fs::write(d.join("run.toml"), cfg).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", d.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()
@@ -346,7 +346,7 @@ fn cuts_bed_gives_each_locus_its_own_pair() {
         bed.display().to_string(),
     );
     fs::write(d.join("two.toml"), cfg).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", d.join("two.toml").to_str().unwrap()])
         .current_dir(root())
         .output()
@@ -441,7 +441,7 @@ fn genome_wide_off_target_skips_n_weights_contigs_and_tracks_origin() {
         );
         let cfg_p = d.join(format!("{tag}.toml"));
         fs::write(&cfg_p, cfg).unwrap();
-        let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
             .args(["simulate", cfg_p.to_str().unwrap()])
             .current_dir(root())
             .output()
@@ -544,7 +544,7 @@ fn cas9_with_fake_template_adapter_emits_both_strands_and_traces_origins() {
         );
         let cfg_p = work.join(format!("{tag}.toml"));
         fs::write(&cfg_p, cfg).unwrap();
-        let res = Command::new(env!("CARGO_BIN_EXE_tralala"))
+        let res = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
             .args([
                 "simulate",
                 cfg_p.to_str().unwrap(),

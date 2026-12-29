@@ -33,7 +33,7 @@ fn run(tag: &str, extra: &str, tsv: &str) -> (Output, PathBuf) {
         )
         + &extra.replace("SNPS", &dir.join("snps.tsv").display().to_string());
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", dir.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()
