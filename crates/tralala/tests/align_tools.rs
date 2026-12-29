@@ -88,7 +88,7 @@ fn run(dir: &Path, name: &str, aligner: &str, threads: u32, coverage: u32) -> Pa
     );
     let path = dir.join(format!("{name}.toml"));
     fs::write(&path, cfg).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", path.to_str().unwrap(), "--adapters"])
         .arg(dir.join("adapters"))
         .output()

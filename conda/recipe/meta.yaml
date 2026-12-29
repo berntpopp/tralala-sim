@@ -1,7 +1,7 @@
 {% set version = "0.7.1" %}
 
 package:
-  name: tralala
+  name: tralala-sim
   version: {{ version }}
 
 source:
@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   run_exports:
-    - {{ pin_subpackage('tralala', max_pin="x.x") }}
+    - {{ pin_subpackage('tralala-sim', max_pin="x.x") }}
 
 requirements:
   build:
@@ -22,8 +22,8 @@ requirements:
 
 test:
   commands:
-    - tralala --version
-    - tralala validate --help
+    - tralala-sim --version
+    - tralala-sim validate --help
 
 about:
   home: https://github.com/berntpopp/tralala-sim

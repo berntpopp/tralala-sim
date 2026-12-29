@@ -17,7 +17,7 @@ fn root() -> PathBuf {
 }
 
 fn tralala(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_tralala"))
+    Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(args)
         .current_dir(root())
         .output()
