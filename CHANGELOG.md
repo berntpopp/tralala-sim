@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-29
+
+Patch release combining refit-4 native adapter updates, security/advisory fixes, validation and truth-tracking fixes, CLI/I/O hardening, and bit-exact hot-path optimizations.
+
+### Adapter Refits (OUTPUT-CHANGING)
+
+- `native_hifi` and `native_illumina_pcrfree`: refit-4 parameters validated out-of-sample on real HG002 (#298, #303).
+- `native_ont`: refit-4 parameters (`plr33r B`, Tier 2/3 params with whole-unit loss rates refit on #296 counting) validated out-of-sample on 3,000 disjoint loci (#298, #306).
+
+### Bug Fixes & Hardening
+
+- **core**: resolve dependency advisories (`serde`, `serde_json`, `sha2`), fix locus-pack validation (including aligning dot-key rejection across `Pack::validate` and `assay`), SNP/truth/emit/haplotag edge cases, and require two-sided rates when `repeat_slip_bias_sd > 0` (#299, #302).
+- **cli / io / external**: harden command execution, origin parsing, path handling, and deterministic I/O; add regression tests across CLI, alignment, and adaptive sampling.
+- **tools / ci / packaging**: deduplicate shared gate helpers (`tools/gate/_common.py`), tighten release tag verification (`tralala <version>`), clean `Dockerfile` and `conda/recipe/meta.yaml`, and add `cargo-shear` to CI.
+
+### Performance (Bit-Exact)
+
+- **core / io**: optimize native repeat/rate/context hot paths and streaming I/O with 100% bit-exact output preservation (verified by pinned digests).
+
 ## [0.7.0] - 2026-11-30
 
 Simulator realism release for the caller's long-read gates. **OUTPUT-CHANGING** for configs using `native_ont`, `native_hifi`, `native_illumina_pcrfree` or `native_ont_panel` (refits listed below). Gate cells built on an older tree stay comparable only with themselves: rebuild them before comparing callers. The caller's main locus-diverse long-read gate cells (ld250r / ld250sr and their locks) are built on the #296 `native_ont` profile.

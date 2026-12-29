@@ -9,7 +9,7 @@ repeat units and which variants it covers. It generalises
 (preprint: [doi:10.64898/2026.05.08.723876](https://doi.org/10.64898/2026.05.08.723876)), to any
 locus described by a data-only locus pack.
 
-> Status: v0.7.0 (pre-1.0). Simulated data only; not for clinical use.
+> Status: v0.7.1 (pre-1.0). Simulated data only; not for clinical use.
 
 ## Install
 
@@ -55,7 +55,7 @@ The toy run uses the built-in `native_basic` simulator, so it needs no NanoSim, 
 - **Builds:** hg19, hg38 and T2T-CHM13 (or any other) are data: a reference FASTA in the run config
   and a coordinate block per pack. Flanks always come from the reference.
 
-## Capabilities (v0.7.0)
+## Capabilities (v0.7.1)
 
 | # | Area | Shipped |
 |---|---|---|
