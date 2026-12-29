@@ -1,7 +1,9 @@
 # Proposal: gate 2 judges long reads on the native sets
 
-Status: **Decided 2026-11-15 by the maintainer**: native lr2n (HiFi) and lr2o (ONT) gate, PBSIM3 lr2 is a
-non-gating stress set, and the n >= 20 / outside-CI reading is part of gate 2 (`tools/score.py gates --stress`).
+Status: **Decided 2026-11-15 by the maintainer.** The native sets lr2n (HiFi) and lr2o (ONT) gate.
+PBSIM3 lr2 is a non-gating stress set. A cell counts only if n >= 20 and the baseline lies outside the
+new CI (`tools/score.py gates --stress`). The text below is the original proposal; where it differs,
+this decision applies.
 
 ## Current wording
 
@@ -21,17 +23,19 @@ PBSIM3 long reads are biased in exactly what gate 2 measures (repeat length):
   Spanning-read length-error JSD is ≈ .05, computed from the table in `docs/benchmark.md`, "HiFi length realism and
   the real-data check" (#65). Native HiFi (`lr2n`, `adapters/native_hifi.toml` + WGS stutter) matches real: JSD .0007.
 - PBSIM3 ONT (`lr2`, ont rows): JSD .025 against real HG002 ONT. Native ONT (`adapters/native_ont.toml`, merged
-  today): JSD .006.
+  2026-11-15): JSD .006.
 - Since R10, the gate-2 failures have been in PBSIM3 HiFi `lr2` cells (7 at R9/R10, per `LEDGER.md`). The one
   exception is a short beyond_5x within1 cell (n = 4 genotypes vs it0), which the n ≥ 20 rule drops. No ONT cell
   failed.
-- R13 example (<GATE_HPC>: `<BENCH_ROOT>/tralala-bench/iter004/score/it4R13/lr2.tralala_caller.tsv` vs
-  `it4R11/lr2.tralala_caller.tsv`): the caller change dropped lr2 HiFi wgs normal .881 → .825 and expanded
-  .589 → .476 (n = 126 and 124). On lr2n the same change was neutral (`iter004/score/lr2n/`). It changed 5 of 1004
-  genotypes (+3 / −2); very_long went .48 → .50, and normal .992 and expanded .968 did not change. Real HG002 was
-  unchanged at 46/47 (pad 15) and 45/47 (pad 5), for both techs, with 0 false hets, from R5 through R20. The old code
-  had been compensating for PBSIM3's deletion tail. As written, gate 2 rewards fitting a simulator artefact.
-  (The lr2n very_long regression, .92 at it3L7 → .48 at R5, was a separate problem and was fixed at R20: .94.)
+- **Example: R13.** One caller change gave opposite signals. The old code had been compensating for PBSIM3's deletion
+  tail, so gate 2 as written rewards fitting a simulator artifact.
+  - PBSIM3 lr2 HiFi wgs got worse: normal .881 → .825 and expanded .589 → .476 (n = 126 and 124).
+  - Native lr2n was neutral: 5 of 1004 genotypes changed (+3 / −2). very_long went .48 → .50; normal (.992) and
+    expanded (.968) did not change.
+  - Real HG002 did not change from R5 through R20: 46/47 (pad 15) and 45/47 (pad 5) for both techs, 0 false hets.
+  - Data (<GATE_HPC>): `<BENCH_ROOT>/tralala-bench/iter004/score/it4R13/lr2.tralala_caller.tsv` vs
+    `it4R11/lr2.tralala_caller.tsv`, and `iter004/score/lr2n/`.
+  - The lr2n very_long regression (.92 at it3L7 → .48 at R5) was a separate problem, fixed at R20 (.94).
 - At R20, lr2n wgs is normal .992, expanded 1.000, very_long .940 (n = 126 / 124 / 50). The it0 baseline on lr2n
   exists: `realism/v2score/lr2n.tsv`, `tralala_caller:it0`, wgs normal .960, expanded .919, very_long .780.
 
@@ -43,7 +47,7 @@ only by also making the flanks far cleaner than real reads. The consensus step i
 
 1. The gate-2 long-read sets become `lr2n` (HiFi) and, once built, `lr2o`/`lr3o` (ONT). Until the ONT sets exist,
    the PBSIM3 ONT `lr2` cells keep gating (they have not failed).
-2. PBSIM3 `lr2` HiFi is relabelled a **stress** set. It is scored and reported every rung, and a large drop goes
+2. PBSIM3 `lr2` HiFi is relabeled a **stress** set. It is scored and reported every rung, and a large drop goes
    into the ledger as a note, but it does not gate.
 3. The agreed reading goes into the gate text: a cell counts only if n ≥ 20 and the it0 value lies outside the
    new rung's 95 % CI.

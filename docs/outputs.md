@@ -1,17 +1,29 @@
 # Run outputs
 
-A `tralala simulate` run writes into `run.out_dir`:
+A `tralala-sim simulate` run writes into `run.out_dir`:
 
 | File | Contents |
 |---|---|
 | `haplotypes.fa` | every assembled haplotype (flank + allele + flank, reference orientation) |
 | `truth.json` | per haplotype: copy, fraction, allele class, segments with unit chains and variants, coordinate map; `methylation`, `somatic`, `flank_deletion` and `duplicate` (the class's block duplication, in source-array unit indices) only when set |
-| `truth.vcf` | caller-facing truth, one record per locus (below) |
-| `catalogs/` | locus catalogues for repeat callers, the same loci and intervals as `truth.vcf` (below) |
-| `reads/` | FASTQ, `*.manifest.tsv` (per-read origin: `read_id hap orig_name hap_start hap_end strand first_unit last_unit variants spans_repeat molecule`; `hap_start`/`hap_end` = the template span (a pair's whole fragment), while `first_unit`/`last_unit`/`variants` come from the sequenced bases only (for a pair, the R1 and R2 ends of the fragment, not the gap between them) and `spans_repeat` = one read or one mate covers every unit from the first to the last plus a flanking base on each side, i.e. the `truth.vcf` locus interval for packs without outer `reference` segments; `molecule` added after 0.2.0, `.` unless the read is from an amplicon artefact, a cas9 off-target molecule or an adaptive-sampling reject, below), and BAM + `.bai` when a library aligns |
-| `provenance.json` | written last, so a run directory without it is incomplete (a simulator failed after `truth.json` was written; score nothing there, `tools/cellguard.py`): fingerprint, seed, tool versions, argv, input hashes, determinism; paths under `out_dir` are relative to it, and `out_dir` holds the absolute root once |
+| `truth.vcf` | caller-facing truth: one repeat record per locus, plus records for flank SNPs, flank deletions and background alleles (below) |
+| `catalogs/` | locus catalogs for repeat callers, the same loci and intervals as `truth.vcf` (below) |
+| `reads/` | FASTQ, `*.manifest.tsv` (origin of each read, [below](#read-manifest)), and BAM + `.bai` when a library aligns |
+| `provenance.json` | fingerprint, seed, tool versions, argv, input hashes and determinism. Paths are relative to `out_dir`, whose absolute path is stored once. Written last: a run without it is incomplete, so do not score it (`tools/cellguard.py` checks) |
 | `wildtype/` | the same run without variants, when `emit.wildtype_twin = true` |
-| `assay/` | written later by `tralala assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
+| `assay/` | written later by `tralala-sim assay <pack.json> <run_dir>`: one JSON per pack module ([assays.md](assays.md)) |
+
+## Read manifest
+
+`*.manifest.tsv` has one row per read:
+
+| Column | Meaning |
+|---|---|
+| `read_id`, `hap`, `orig_name` | read name, source haplotype, name given by the simulator |
+| `hap_start`, `hap_end`, `strand` | template span; for a pair, the whole fragment |
+| `first_unit`, `last_unit`, `variants` | from the sequenced bases only; for a pair, the R1 and R2 ends, not the gap between them |
+| `spans_repeat` | one read or one mate covers every unit plus a flanking base on each side. For packs without outer `reference` segments this is the `truth.vcf` locus interval |
+| `molecule` | `.`, unless the read comes from a stutter, length-bias or chimera molecule, a cas9 off-target molecule or an adaptive-sampling reject. Added after 0.2.0 |
 
 ## Sweeps (`[sweep]`)
 
@@ -30,7 +42,7 @@ replicates). Each child config is re-validated, so a wrong type or an unknown ke
 fingerprint and its directory. A child is byte-identical to a plain run of its own config (apart
 from absolute paths in `provenance.json`).
 
-Limits (`ponytail`): children run one after another; values are explicit lists (no `a-b:step`
+Limits: children run one after another; values are explicit lists (no `a-b:step`
 ranges like MucOneUp's `--simulate-series`).
 
 ## SNPs (`[emit.snps]`)
@@ -55,22 +67,23 @@ snps = { file = "snps.tsv", random_per_kb = 1.0, region = "flanks" }  # flanks |
   SNPs. SNPs never fall in a variant-edited unit: a file SNP there is an error, random SNPs skip it.
 - Truth: each `truth.json` row lists its `snps` (target, ref, alt, `source` file/random, 1-based
   `pos`). In `truth.vcf`, flank SNPs are phased SNV records (`GT` only); SNPs inside the pack
-  interval (in the repeat or in a `reference` segment) are part of the locus record's alleles. Mosaic components of one copy draw independent SNPs
-  (ponytail; upgrade: one draw per copy).
+  interval (in the repeat or in a `reference` segment) are part of the locus record's alleles.
+  Mosaic components of one copy draw independent SNPs (a known simplification; one draw per copy
+  would be better).
 
 ## truth.vcf
 
 VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carries `source`,
 `tralala_fingerprint` and `tralala_build`; the sample is `sample.name` (else `sample`).
 
-- One record per locus, sorted by contig and position. `ID` and `INFO/TRID` are the pack id (the
+- One repeat record per locus, sorted by contig and position. `ID` and `INFO/TRID` are the pack id (the
   STRchive id). `POS` is the padding base, so it equals the 0-based start of the pack interval;
   `INFO/END` is the interval end. `REF` is the padding base + the reference interval, and each
   `ALT` is the padding base + a haplotype's allele (a flank SNP of that haplotype on the padding
-  base replaces it there, so it gets no SNV record of its own). Records are not left-normalised
+  base replaces it there, so it gets no SNV record of its own). Records are not left-normalized
   (like TRGT).
 - `INFO/MOTIFS`: the locus motifs in reference orientation. The first is the primary motif (see
-  catalogues).
+  catalogs).
 - `GT` is phased, copy 1 first; a haploid copy (X in XY) gives `1` or `0`. Allele-level fields
   follow GT order:
   - `AL`: allele length in bp without the padding base;
@@ -92,7 +105,7 @@ VCF 4.2, TRGT-style records with an ExpansionHunter-style count. The header carr
 
 ## catalogs/
 
-Column layouts follow STRchive's catalogues (`data/catalogs/` at commit 84a798a), with tralala's
+Column layouts follow STRchive's catalogs (`data/catalogs/` at commit 84a798a), with `tralala-sim`'s
 interval and motifs:
 
 | File | Caller | Line |
@@ -102,20 +115,23 @@ interval and motifs:
 | `longtr.bed` | LongTR | `chrom start+1 end <all> <id>` |
 | `straglr.bed` | straglr | `chrom start end <primary> <id> <id>` |
 | `strkit.bed` | strkit | `chrom start-1 end ID=<id>;MOTIF=<primary>` (starts at the VCF padding base, below) |
-| `skipped.tsv` | — | `id reason`: loci left out of every catalogue; `patched_build` when the build has `patches` (it lacks sequence every allele carries, so a caller over the short interval reports nonsense); `truth.vcf` still has them |
+| `skipped.tsv` | — | `id reason`: loci left out of every catalog; `patched_build` when the build has `patches` (it lacks sequence every allele carries, so a caller over the short interval reports nonsense); `truth.vcf` still has them |
 
 The primary motif is the most likely first unit of the first repeat segment of the first
 `pathogenic` allele class, else of the base segments; both restricted to
 `ranges.counted_segments` when the pack sets them.
 
-ExpansionHunter gets one entry per repeat segment when tralala can tile the build's reference
-bases into the pack's segments: the pack has two or more repeat segments or a repeat with more
-than one unit, every repeat's units (also in allele classes) have one length, no `choice`
-segment or empty `fixed` placeholder, and the reference splits exactly. A repeat takes every
-unit of its chain it can, cut back to its last end-state unit (at least one unit). Fixed and
-`reference` segments between repeats become literals; those before the first or after the last
-repeat are left to EH's flanks. A repeat's motif is the IUPAC code of its units (EH matches
-IUPAC codes in the reference graph; Illumina's own catalogue has PHOX2B `(GCN)*`): CAA/CAG gives
+ExpansionHunter gets one entry per repeat segment when the build's reference splits exactly into the
+pack's segments. That needs:
+
+- two or more repeat segments, or a repeat with more than one unit;
+- one unit length per repeat, also in allele classes;
+- no `choice` segment and no empty `fixed` placeholder.
+
+Each repeat takes every unit it can, then is cut back to its last end-state unit (at least one unit).
+Fixed and `reference` segments between repeats become literals; those before the first or after the
+last repeat are left to EH's flanks. A repeat's motif is the IUPAC code of its units (EH matches
+IUPAC codes in the reference graph; Illumina's own catalog has PHOX2B `(GCN)*`): CAA/CAG gives
 `(CAR)*`, GCG/GCA/GCT `(GCD)*`, GGC/CGC/TGC `(BGC)*`. If that code also matches a unit of an
 adjacent repeat, the segment gets its top start unit instead (DM2_CNBP `(CAGG)*`, not `(CAGV)*`
 next to `(CAGA)*`). HD_HTT and CCD_RUNX2 on hg38:
@@ -131,21 +147,20 @@ next to `(CAGA)*`). HD_HTT and CCD_RUNX2 on hg38:
 
 Every other locus (single pure STRs, mixed unit lengths, replacement loci, references that do
 not tile) keeps the single `(<primary>)*` entry. EH writes one VCF record per `VariantId`
-(`<LocusId>_<segment id>`); join
-it to `truth.vcf` on the locus (`TRID`) and to the per-segment truth in `truth.json`: EH `REPCN`
-of `HD_HTT_ccg` is `segments[id = "ccg"].units` of each copy's haplotype. `truth.vcf` keeps one
-record per locus (its `MC` counts per motif, which equals the per-segment count only when no two
-segments share a motif). EH `REPCN` and `segments[].units` are the same count: an IUPAC motif matches every unit of its
-segment, so EH `REPCN` counts units as `truth.json` does; a segment that kept its top start unit
-(adjacent-repeat clash) is counted by EH with its other units as mismatches, same unit length,
-so the count still matches unless EH moves the boundary between the two tracts.
+(`<LocusId>_<segment id>`). Join it to `truth.vcf` on the locus (`TRID`) and to the per-segment
+truth in `truth.json`: EH `REPCN` of `HD_HTT_ccg` is `segments[id = "ccg"].units` of each copy's
+haplotype. `truth.vcf` keeps one record per locus (its `MC` counts per motif, which equals the
+per-segment count only when no two segments share a motif). EH `REPCN` and `segments[].units` count
+the same units, because an IUPAC motif matches every unit of its segment. Where a segment kept its
+top start unit, EH counts the other units as mismatches of the same length, so the count still
+matches unless EH moves the boundary between the two tracts.
 
 `trgt.bed` spells the structure out (TRGT v0.5.0 syntax, `(<motif>)n` with literals between
 repeats): v0.5.0 panics on `STRUC=<TR>`, current TRGT ignores `STRUC`. A locus that tiles for
-ExpansionHunter gets the same structure, IUPAC motifs included (TRGT's own catalogues use
+ExpansionHunter gets the same structure, IUPAC motifs included (TRGT's own catalogs use
 `(GCN)n` for RUNX2), and `MOTIFS` lists every motif in it (the primary-matching one first, as
 TRGT requires each `STRUC` motif in `MOTIFS`). Every other locus gets `MOTIFS=<all>` and
-`(m1)n(m2)n...` in that order (`ponytail`: not reference order, which only `MC`/`MS` labels
+`(m1)n(m2)n...` in that order (not reference order, which only `MC`/`MS` labels
 follow). On hg38:
 
 ```
@@ -154,23 +169,22 @@ chr6  45422678  45422801  ID=CCD_RUNX2;MOTIFS=GCD,CAR;STRUC=(CAR)nGAG(GCD)n
 ```
 
 All BEDs are 0-based half-open (strkit documents this; LongTR's is 1-based, hence `start+1`).
-`strkit.bed` alone starts one base early, at the VCF padding base: strkit counts only the bases
-inside its interval, and minimap2 left-aligns a repeat insertion onto or before the tract's first
-base, so with the pack start strkit read expanded alleles as the reference (SCA7 12/60 called
-10/59; `docs/benchmark.md`). STRchive's own strkit catalogue does the same for most loci (SCA7
-`chr3:63912684-63912715`, one base before the codon-aligned tract). LongTR, straglr and TRGT add
-flanks themselves and keep the pack interval; `truth.vcf` is unchanged (its `POS` already is the
-padding base).
+`strkit.bed` starts one base early, at the VCF padding base. strkit counts only bases inside its
+interval, and minimap2 places a repeat insertion at or before the tract's first base. With the pack
+start, strkit read expanded alleles as the reference (SCA7 12/60 called 10/59;
+[benchmark.md](benchmark.md)). STRchive's strkit catalog does the same for most loci (SCA7
+`chr3:63912684-63912715`). LongTR, straglr and TRGT add flanks themselves, so they keep the pack
+interval.
 
 Read names (`tll:<fp>:<hap>:<n>`) contain `:`. straglr 1.5.6 splits read names on `:`
 (`tre.py rescue_missed_clipped`) and crashes on loci with clipped reads; `tools/bench.py` hands
 straglr a copy of the BAM with `:` replaced by `_`. Read names are unchanged.
 
-Limits (`ponytail`):
-- Intervals are the pack's `builds.<b>` interval, the region tralala varies. STRchive's own
+Limits:
+- Intervals are the pack's `builds.<b>` interval, the region `tralala-sim` varies. STRchive's own
   interval differs by a few bp for some loci (bodies are trimmed to whole units; the original is
-  in the pack provenance). Join tralala truth to a STRchive-catalogue call on the id; compare bp
-  lengths only on tralala's catalogues.
+  in the pack provenance). Join `tralala-sim` truth to a STRchive-catalog call on the id; compare bp
+  lengths only on `tralala-sim`'s catalogs.
 - Other loci get a single ExpansionHunter `(primary)*` over the whole interval: exact for pure
   STRs, approximate for mixed-length and replacement loci. Tiling is greedy, so a repeat followed
   by a literal that starts with one of its units falls back, and one followed by a repeat that
@@ -186,8 +200,8 @@ exactly, and `bcftools norm --check-ref e` accepts every `REF`. The pack-wide be
 (`tools/bench.py`, `make bench`) and its results are in [benchmark.md](benchmark.md).
 
 ExpansionHunter is PolyForm Strict 1.0.0 (noncommercial use permitted) and is installed, never
-shipped. Current TRGT's licence limits it to PacBio-instrument data (issue #4); the benchmark runs only
-TRGT v0.5.0, the last BSD-style release (see [benchmark.md](benchmark.md)).
+shipped. Current TRGT's license limits it to PacBio-instrument data (issue #4); the benchmark runs
+only TRGT v0.5.0, the last BSD-style release (see [benchmark.md](benchmark.md)).
 
 ## Capture, GC, stutter and paralog reads (`wgs` libraries)
 
@@ -204,19 +218,19 @@ stutter  = "pcr"                                # or "pcr_free", or { per_unit =
 paralogs = true                                 # background reads from the packs' paralogs[]
 ```
 
-- **Stutter.** The amplicon stutter model (see [Molecule artefacts](#molecule-artefacts-amplicon-libraries))
+- **Stutter.** The amplicon stutter model (see [Molecule artifacts](#molecule-artifacts-amplicon-libraries))
   on whole haplotypes: a component with `n` units of `repeat`/`array` segments puts
   `p = 1 − (1 − per_unit)^n` of its coverage on ±1-unit variants (a share `expand_fraction` on +1),
   split by largest remainder over 10^6 shares, each variant one extra job right after its parent
   (molecules `{hap}.stutter_minus` / `{hap}.stutter_plus`, streams `artefact/{lib}/{hap}/...`).
   Variants are thinned and adaptively sampled like their parent; paralog jobs never stutter.
   Manifest rows carry `hap` = the parent and `molecule` = `stutter:±1:{segment}:{unit index}`.
-  `haplotypes.fa`, `truth.*` and the catalogues stay byte-identical to a run without stutter.
-  Limits (`ponytail`) as for amplicon stutter: one slipped unit per haplotype and direction,
+  `haplotypes.fa`, `truth.*` and the catalogs stay byte-identical to a run without stutter.
+  Limits as for amplicon stutter: one slipped unit per haplotype and direction,
   ±1-unit slips only, one rate for every motif (no per-period or per-locus stutter).
 - **Length bias** (`length_bias`, optional, absent = output unchanged): per-read multi-unit
-  repeat-length shifts, see [Molecule artefacts](#molecule-artefacts-amplicon-libraries). Same
-  option and behaviour in `wgs`, `cas9` and `amplicon` libraries.
+  repeat-length shifts, see [Molecule artifacts](#molecule-artifacts-amplicon-libraries). Same
+  option and behavior in `wgs`, `cas9` and `amplicon` libraries.
 - **Presets.** A preset is its values: the fingerprint and reads equal those of the explicit
   form. An unknown name is an error.
 
@@ -231,69 +245,85 @@ paralogs = true                                 # background reads from the pack
   chr1-22 per 0.025 GC bin over the genome median (133,887 windows; bins with >= 50 windows). Real HiFi depth
   halves by GC 0.64, so GC-rich loci (VWA1, CACNA1A, RILPL1, THAP11) sit at about half the median depth while ONT
   there is normal. A template's GC is read over the simulated haplotype only: give HiFi cells flanks near the read
-  length (`flank_bp` about 10 kb) so the template GC is regional, as in the fit. Limit (`ponytail`): window depth
+  length (`flank_bp` about 10 kb) so the template GC is regional, as in the fit. Limit: window depth
   against window GC, one sample.
 
-  Sources: HipSTR (Willems et al. 2017, Nat Methods) learns in-frame stutter of a few percent per
-  locus in PCR WGS, contraction-biased. `pcr_free` stutter is measured: HG002 NovaSeq PCR-free 30x
-  at GIAB TR v1.0.1 Tier1 loci where HG002 equals the reference (pure 2–6 bp STRs of 30–120 bp,
-  22.8k spanning reads). The MLE of `1 − (1 − p)^n` over per-read whole-unit length errors is
-  `p = 0.0025` with 34 % gains (+297/−575 reads); by motif 2-mers 0.0028, 3-mers 0.0016, 4–6-mers
-  0.0026; ±1-unit rates 1.6 % at 30–60 bp, 5.4 % at 60–90 bp, 6.1 % at 90–120 bp. The preset rounds
-  to 0.002 and 0.35. It includes sequencing and alignment whole-unit error, which a simulated
-  library should reproduce on top of a read simulator that adds almost none (ReSeq2: 0.03–0.16 %
-  ±1 unit). Limit (`ponytail`): one rate for every motif length.
-  ExpansionHunter (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC)
-  in only 1 of 12 PCR-amplified WGS samples while HTT (67 % GC) was unaffected and PCR-free
-  samples covered FMR1: `gc = "pcr"` is flat to GC 0.7 and steep above (a guess). `pcr_free` gc is
-  measured on the same HG002 NovaSeq PCR-free 30x BAM with `tools/gcband.py`: fragment-GC survival of 282M proper pairs
-  on chr1-22 against length-matched random placements, normalised to GC 0.40-0.50, 95 % CI from 1 Mb block
-  bootstraps. It rises to 1.13 at GC 0.6-0.7, then falls to 0.85 at 0.80-0.85, 0.83 at 0.85-0.875 (CI 0.80-0.87),
-  0.70 at 0.875-0.90 (CI 0.62-0.79) and 0.65 for 0.90-0.95 pooled (254 fragments); it is held flat above (the >= 0.95
-  bin, 228 fragments at O/E 1.24, is dominated by mapping artefacts). The method recovers a simulated cell's configured
-  curve within 0.01. CHM1/CHM13 HiSeq X (ERR1341796) falls further, to 0.60 at 0.80-0.85, and stays flat above (0.62-0.64
-  to 0.925; survival of 0.90-0.95 over 0.85-0.90 1.02, CI 0.76-1.37, vs HG002 0.81, CI 0.64-1.11), so libraries
-  differ: give an explicit curve for a library like that. Weights above 1 add depth (weight 1 keeps the configured coverage). Limit (`ponytail`): one sample.
+  **Where the presets come from**
 
-- **Thinning.** Each template gets a weight: the capture weights of the parts it overlaps,
-  averaged by bp (`flank` covers the flanks and `reference` segments), times the GC curve at its
-  GC fraction, times the `insert` curve at its length (`hap_end − hap_start`, the same span the GC
-  fraction is taken on), times the `span_weight` of everything it wholly contains:
-  weight = capture × gc × insert × span_weight. A template contains a segment when its span
-  `[hap_start, hap_end)` covers the segment from its first unit's start to its last unit's end on
-  that haplotype; a template that only partly overlaps it is unaffected, and a 0-unit segment is
-  never contained. The reserved key `tract` is the whole locus interval between the flanks on that
-  haplotype (the adaptive-sampling target, `reference` segments included); a template containing
-  it gets the `tract` weight. Segment weights multiply when a template contains several listed
-  segments (e.g. `{ cag = 0.5, ccg = 0.5 }` gives 0.25 to a template holding both), and ids are
-  shared across the run's packs like `capture` keys. Motivation: in hybrid-capture exomes, GC-rich
-  tracts (polyalanine GCN, CGG, GCC) get many reads overlapping the tract but almost no fragment
-  enclosing all of it, which bp-averaged `capture` weights cannot express; use `tract` for that
-  whole-repeat loss, since such tracts often span several segments (FMR1 `body`..`body7` around
-  the AGG interruptions, HTT `cag`/interruption/`ccg`). `span_weight` keys must be `tract` or
-  segment ids of the run's packs, weights finite and >= 0; a pack segment named `tract` is an
-  error while `span_weight` is set. Keys of either table naming only `reference` segments are
-  errors (those segments have no units, so their weight would be a no-op; use `flank` or
-  `tract`). It applies to locus haplotypes and their stutter molecules (paralog and background
-  jobs have no segments or locus interval). Both curves are clamped at their end
-  points; `insert` lengths must be finite, >= 1 and strictly increasing, weights finite and >= 0
-  with at least one > 0. No presets. For a single-end adapter without a fragment or length spread
-  the template length is the read length, so `insert` acts as a flat scale. The adapter simulates
-  `coverage × M` (`M` = the largest possible weight, 1 for pure dropout) and a template is kept with probability `weight / M`, so a part of weight 1 keeps the
-  library coverage. `M` is the product of the `capture`, `gc` and `insert` maxima and of every
-  `span_weight` above 1 (they can multiply), so keep their
-  peaks near 1: a large `M` only costs simulation time. Mates share the decision. Templates without an origin (ReSeq2 adapter dimers)
-  are always kept; an adapter with `origin.kind = "haplotype_only"` cannot be thinned (error).
-  Only kept reads get names and manifest rows, numbered densely. Same seed and config, same kept
-  reads, for any `--threads`.
-  Limit (`ponytail`): `insert` thins the adapter's own length distribution (e.g. the ReSeq2
-  PCR-free profile, median ~450 bp), so it can only remove length mass the adapter produced, not
-  add shorter fragments; upgrade: adapter-native insert parameters. Origins cut by the native ONT
-  `gc_run_stall` give the stalled read length, not the molecule length, to both the `insert` and
-  `gc` curves: do not combine `insert` with `gc_run_stall` cells (upgrade: weigh the pre-stall
-  molecule span). `span_weight` is one weight per key for every haplotype and locus, independent
-  of the contained tract's length or GC (upgrade: weight as a function of the contained tract's
-  GC and length).
+  - **`stutter = "pcr"`:** HipSTR (Willems et al. 2017, Nat Methods) finds in-frame stutter of a few
+    percent per locus in PCR WGS, mostly contractions.
+  - **`stutter = "pcr_free"`:** measured on HG002 NovaSeq PCR-free 30x, at GIAB TR v1.0.1 Tier1 loci where
+    HG002 equals the reference (pure 2–6 bp STRs of 30–120 bp, 22.8k spanning reads). The maximum-likelihood
+    fit of `1 − (1 − p)^n` to per-read whole-unit errors gives `p = 0.0025` with 34 % gains (+297/−575
+    reads), rounded to 0.002 and 0.35.
+    - By motif length: 0.0028 (2-mers), 0.0016 (3-mers), 0.0026 (4–6-mers).
+    - ±1-unit rates: 1.6 % at 30–60 bp, 5.4 % at 60–90 bp, 6.1 % at 90–120 bp.
+    - The fit includes sequencing and alignment errors, which read simulators barely add (ReSeq2:
+      0.03–0.16 % ±1 unit).
+    - Limit: one rate for every motif length.
+  - **`gc = "pcr"`:** a guess, flat to GC 0.7 and steep above. In PCR-amplified WGS, ExpansionHunter
+    (Dolzhenko et al. 2017, Genome Res 27:1895) could assess FMR1 (100 % GC) in only 1 of 12 samples, while
+    HTT (67 % GC) was unaffected. PCR-free samples covered FMR1.
+  - **`gc = "pcr_free"`:** measured on the same HG002 BAM with `tools/gcband.py`: 282M proper pairs on
+    chr1-22 against length-matched random placements, normalized to GC 0.40-0.50, with 95 % CIs from 1 Mb
+    block bootstraps. The method recovers a simulated cell's curve within 0.01.
+
+    | GC | HG002 survival | 95 % CI |
+    |---|---|---|
+    | 0.6-0.7 | rises to 1.13 | |
+    | 0.80-0.85 | 0.85 | |
+    | 0.85-0.875 | 0.83 | 0.80-0.87 |
+    | 0.875-0.90 | 0.70 | 0.62-0.79 |
+    | 0.90-0.95 | 0.65 (254 fragments) | |
+
+    It is held flat above that, because mapping artifacts dominate the >= 0.95 bin (228 fragments, O/E 1.24).
+
+    Libraries differ. CHM1/CHM13 HiSeq X (ERR1341796) falls to 0.60 at 0.80-0.85, then stays flat (0.62-0.64 to
+    0.925). Survival of 0.90-0.95 over 0.85-0.90 is 1.02 there (CI 0.76-1.37) and 0.81 in HG002 (CI 0.64-1.11).
+    Give an explicit curve for a library like that. Limit: one sample.
+
+  GC weights above 1 add depth; weight 1 keeps the configured coverage.
+
+- **Thinning.** Each template gets
+
+  `weight = capture × gc × insert × span_weight`
+
+  | Factor | Value |
+  |---|---|
+  | `capture` | weights of the parts the template overlaps, averaged by bp; `flank` covers the flanks and `reference` segments |
+  | `gc` | the GC curve at the template's GC fraction |
+  | `insert` | the length curve at `hap_end − hap_start`, the same span used for GC |
+  | `span_weight` | the product of the weights of every listed segment the template wholly contains |
+
+  The adapter simulates `coverage × M`, and each template is kept with probability `weight / M`, so a part of
+  weight 1 keeps the library coverage. `M` is the largest possible weight: the `capture`, `gc` and `insert`
+  maxima times every `span_weight` above 1 (1 for pure dropout). A large `M` only costs simulation time, so
+  keep the peaks near 1.
+
+  - **What is kept.** Mates share the decision. Templates without an origin (ReSeq2 adapter dimers) are always
+    kept. Only kept reads get names and manifest rows, numbered densely. The same seed and config keep the same
+    reads for any `--threads`.
+  - **`span_weight`.** A template contains a segment when it covers it from the first unit's start to the last
+    unit's end. Partial overlap does not count, and a 0-unit segment is never contained. The key `tract` means
+    the whole locus interval between the flanks, `reference` segments included. Weights multiply:
+    `{ cag = 0.5, ccg = 0.5 }` gives 0.25 to a template holding both.
+  - **When to use `tract`.** In hybrid-capture exomes, GC-rich tracts (polyalanine GCN, CGG, GCC) get many reads
+    that overlap the tract but almost none that enclose it. Averaged `capture` weights cannot express that.
+    `tract` can, even when the tract has several segments (FMR1 `body`..`body7`, HTT `cag`/interruption/`ccg`).
+  - **Scope.** `span_weight` applies to locus haplotypes and their stutter molecules, not to paralog or
+    background jobs. `capture` and `span_weight` ids are shared across the run's packs.
+  - **Values.** Both curves are clamped at their end points. `insert` lengths must be finite, >= 1 and strictly
+    increasing; its weights must be finite and >= 0, with at least one > 0. `span_weight` weights must be finite
+    and >= 0. `insert` and `span_weight` have no presets.
+  - **Errors.** An unknown `span_weight` key; a pack segment named `tract` while `span_weight` is set; a key
+    naming only `reference` segments (use `flank` or `tract`); an adapter with `origin.kind = "haplotype_only"`.
+  - **Limits.**
+    - `insert` only removes lengths the adapter produced (e.g. the ReSeq2 PCR-free profile, median ~450 bp); it
+      cannot add shorter fragments.
+    - For a single-end adapter without a length spread, `insert` is a flat scale.
+    - Do not combine `insert` with `gc_run_stall`: a stalled read reports its own length, not the molecule's,
+      to both curves.
+    - `span_weight` is one weight per key, whatever the tract's length or GC.
 - **Paralogs.** Each `paralogs[]` entry of the sample build ± the locus `flank_bp` becomes one
   background job at the library coverage. Its reads have `hap` = `{pack}.paralog{i}` in the
   manifest, a name that is not in `truth.json` (they carry no allele), and `hap_start`/`hap_end`
@@ -322,7 +352,7 @@ gc       = "pcr"                       # optional
   overlapping or touching intervals merge. Probe or target BEDs both work. Malformed lines,
   `start >= end` and contigs missing from the `.fai` are errors. The BED is a path, never copied
   into the output; its SHA-256 is `inputs["probes/{library}"]` in `provenance.json` and in the
-  fingerprint. Do not commit vendor BEDs whose licence forbids redistribution.
+  fingerprint. Do not commit vendor BEDs whose license forbids redistribution.
 - **Onto haplotypes.** Each haplotype's coordinate map carries the probes over: flank records and
   `reference` segments 1:1; a probe that overlaps the locus repeat interval on the reference
   (`[start0, end)` of the build) covers every unit of the haplotype, however long, since a bait
@@ -338,22 +368,21 @@ gc       = "pcr"                       # optional
   draw (no extra stream, no extra oversimulation since it is at most 1). A repeat-interior
   penalty is a `capture` segment weight, e.g. MucOneUp's 0.39 for the MUC1 VNTR in Twist v2
   exomes (1,043 samples).
-- **Background.** `background = "<bed>"` (any `wgs` library, with or without `probes`) adds
-  native genome reads at chosen off-target regions, e.g. GC-rich look-alike sinks where real
-  off-target reads land. The BED is read like the probe BED (merged; malformed lines,
-  `start >= end`, contigs missing from the `.fai` and more than 100 Mb in total are errors). Each
-  merged interval, sorted by contig and start, becomes a reference haplotype `background{k}`
-  (1-based) simulated as one job at the library coverage, like a paralog: thinned by
-  `capture`/`gc`/`probes`, never stuttered, always off-target for adaptive sampling. Reads have
-  `hap` = `background{k}` (not in `truth.json`); the reference position is
-  `inputs["background/{library}/background{k}"].start0` in `provenance.json` plus `hap_start`, on
-  its `chrom`. `inputs["background/{library}"]` is the BED's SHA-256. With `align`, the build's
-  reference must use `align = "genome"`. An interval overlapping a locus window (the repeat ±
-  its flanks) is an error, as are more than 10,000 merged intervals. Background ignores the sample
-  sex: an interval on a contig the sample lacks (chrY in an XX sample) still gets reads. Reads
-  never extend past an interval's ends, so for long reads pad each interval by well over the read
-  length (HiFi ~17 kb: ±30 kb); ±2 kb windows give ~4 kb HiFi reads centred on the target. Without
-  `background`, runs are unchanged.
+- **Background.** `background = "<bed>"` (any `wgs` library, with or without `probes`) adds native genome reads
+  at chosen off-target regions, e.g. GC-rich look-alike sinks where real off-target reads land. Without it, runs are
+  unchanged.
+  - **Jobs.** Each merged interval, sorted by contig and start, becomes a reference haplotype `background{k}`
+    (1-based), simulated as one job at the library coverage. Like a paralog, it is thinned by
+    `capture`/`gc`/`probes`, never stuttered, and always off-target for adaptive sampling.
+  - **Positions.** Reads have `hap` = `background{k}` (not in `truth.json`). The reference position is
+    `inputs["background/{library}/background{k}"].start0` in `provenance.json` plus `hap_start`, on its `chrom`.
+    `inputs["background/{library}"]` is the BED's SHA-256.
+  - **Errors.** The probe BED rules apply. More than 100 Mb in total, more than 10,000 merged intervals, or an
+    interval overlapping a locus window (the repeat ± its flanks) also stop the run. With `align`, the build's
+    reference must use `align = "genome"`.
+  - **Sex.** The sample sex is ignored: a chrY interval in an XX sample still gets reads.
+  - **Padding.** Reads never extend past an interval, so pad well beyond the read length (HiFi ~17 kb: ±30 kb).
+    Windows of ±2 kb give ~4 kb HiFi reads centered on the target.
 - **Background SNVs.** `background_snps = "<tsv>"` (needs `background`) applies SNVs to the
   background haplotypes: TSV `chrom  pos  ref  alt`, 1-based genomic positions, the same base
   rules as `[emit.snps]` files. Each interval is one haplotype at the library coverage, so an SNV
@@ -364,47 +393,49 @@ gc       = "pcr"                       # optional
   diploid genotype: TSV `chrom  start0  end  allele1  allele2` (0-based, half-open) replaces that span on copy 1 / copy 2
   (`.` keeps the reference; alleles are ACGT). With it every interval becomes two copies `background{k}.c1.1` and
   `.c2.1`, each at half the library coverage, so `haplotag` tags them by copy; without it runs are unchanged. E.g. a
-  catalogue-wide one-unit het: the tract on copy 1 with one more motif copy at its 3' end, copy 2 the reference. A
+  catalog-wide one-unit het: the tract on copy 1 with one more motif copy at its 3' end, copy 2 the reference. A
   span in no interval, overlapping rows or a bad allele are errors; the file's hash is in the inputs. Background SNVs
   apply first, to both copies. Optional columns 6 and 7 (`id`, `motif`) label the row. Each row is a `truth.vcf`
   record (not in `truth.json`): POS the padding base before the span, ID the `id` (else `chrom_start0`), INFO TRID / END
   (/ MOTIFS), FORMAT GT phased copy 1 first and AL in bp without the padding base. No REPCN: a caller counts impure or
-  partial-unit tracts by its catalogue convention, so score on allele bp, as an unordered pair. Libraries setting
+  partial-unit tracts by its catalog convention, so score on allele bp, as an unordered pair. Libraries setting
   different files are an error (one sample, one truth).
 - **Background slips.** `background_slips = { repeat_slip_2 = "...", ... }` (WGS libraries) gives the reads of
   background and paralog haplotypes whole-unit repeat slips. Library `stutter` only splits locus haplotypes, so these
   reads otherwise slip only if the adapter does, and the short-read adapters never do. The keys and values are the native
-  adapters' `repeat_slip_*` / `repeat_gain_*` params (docs/adapters.md), validated the same way. They act on each kept
+  adapters' `repeat_slip_*` / `repeat_gain_*` params ([adapters.md](adapters.md)), validated the same way. They act on each kept
   read after the adapter, on its bases and qualities together, from stream `bgslip/{lib}/{adapter}/{hap}`, so they work
-  with external simulators too. Mates slip independently. Real HG002 Illumina PCR-free at GIAB Tier1 hom-ref repeats
-  that are clean on both phased HiFi and ONT haplotypes (874 loci; about 7 % of the GIAB-derived hom-ref set carry real
-  HG002 alleles and were excluded) is ±1 unit in 0.003 / 0.013 / 0.014 of reads at period 2, 8-12 / 12-20 / 20-30 units,
-  0.003 / 0.007 at period 3 and 0.002 / 0.003 at period 4 (8-12 / 12-20), with no ±2. Unset: runs are unchanged. The
-  setting fitted to that sample, on an ~1100-locus sim at the same loci and counting (`native_illumina_pcrfree` +
-  `bwa_mem`), is:
+  with external simulators too. Mates slip independently. Unset, runs are unchanged. This setting is fitted to real HG002 Illumina PCR-free reads:
 
   ```toml
   background_slips = { repeat_slip_2 = "0.0008", repeat_gain_2 = "0.0008", repeat_slip_3 = "0.0006", repeat_gain_3 = "0.0006", repeat_slip_4plus = "0.0004", repeat_gain_4plus = "0.0004", repeat_slip_scale = "unit", repeat_slip_units_free = "6", repeat_slip_units_max = "14", repeat_slip_multi = "0", repeat_slip_locus_sd = "0.5" }
   ```
 
-  It gives ±1 shares of 0.004 / 0.012 / 0.014 (period 2), 0.003 / 0.013 (period 3) and 0.002 / 0.004 (period 4). The
-  earlier setting (0.008 / 0.014 / 0.034 per unit, 9 free units, multi 0.35) was fitted with the allele loci included and
-  is about 7x too strong. ponytail: one sample; period 3 at 12-20 units is 0.013 vs real 0.007; upgrade: a bp-based free
-  length and a second sample.
+  | Period | Units | Real ±1 share | Simulated |
+  |---|---|---|---|
+  | 2 | 8-12 / 12-20 / 20-30 | 0.003 / 0.013 / 0.014 | 0.004 / 0.012 / 0.014 |
+  | 3 | 8-12 / 12-20 | 0.003 / 0.007 | 0.003 / 0.013 |
+  | 4 | 8-12 / 12-20 | 0.002 / 0.003 | 0.002 / 0.004 |
+
+  Real reads show no ±2. The real values come from 874 GIAB Tier1 hom-ref repeats that are clean on both phased
+  HiFi and ONT haplotypes; about 7 % of the GIAB-derived hom-ref set carry real HG002 alleles and were excluded.
+  The simulated values come from ~1100 loci (`native_illumina_pcrfree` + `bwa_mem`), counted the same way.
+
+  Do not use the earlier setting (0.008 / 0.014 / 0.034 per unit, 9 free units, multi 0.35): it was fitted with
+  those allele loci included and is about 7x too strong. Limits: one sample, and period 3 at 12-20 units is too
+  high.
 - **Haplotags.** `haplotag = { untagged = 0.07, wrong = 0.015 }` (WGS libraries with `align`) puts `HP:i:1` / `HP:i:2`
   on the aligned records, as whatshap haplotag does on a phased long-read sample, so a caller's phased path runs on sim
   reads. A read gets the HP of its chromosome copy (`c1` = 1, `c2` = 2); an `untagged` share of reads gets no tag and a
   `wrong` share gets the other copy's. Background reads (one haplotype, no copy) get a random HP at the same rates;
   paralog and off-target reads get a random HP with half of them untagged. All records of a read (supplementary,
   mates) share its tag; unmapped records are never tagged. Draws come from stream `haplotag/{lib}/{adapter}/{read}`.
-  Reads and FASTQs do not change. No `PS` tag: one phase block per contig. Unset: no tags. ponytail: per-read draws,
-  not the het SNVs a read covers; upgrade: tags from the simulated SNVs, with phase-block switches.
-- ponytail: one fragment model for all baits (no probe affinity, GC-dependent hybridisation or
+  Reads and FASTQs do not change. No `PS` tag: one phase block per contig. Unset: no tags. Limit: per-read draws,
+  not the het SNVs a read covers (a better version would derive tags from the simulated SNVs, with phase-block switches).
+- Limits: one fragment model for all baits (no probe affinity, GC-dependent hybridization or
   probe density); off-target reads come from the simulated windows, paralogs and the
   `background` intervals only, at most 100 Mb per library; each background interval is one job
-  whose fragments stop at its ends, so very short islands lose edge coverage. Upgrade: per-probe
-  efficiency from a fitted twin, padding each interval by the fragment length, and a whole-genome
-  background (spike-in, `--background`).
+  whose fragments stop at its ends, so very short islands lose edge coverage.
 
 ## Adaptive sampling (`wgs` libraries)
 
@@ -416,29 +447,27 @@ adapters = ["pbsim3_ont"]
 adaptive = { buffer_bp = 5000, reject_len = { mean = 500, sd = 100 }, enrichment = 4.0 }
 ```
 
-ONT adaptive sampling (read-until). When `enrichment` > 1 (optional, default `1.0`, must be ≥ 1),
-haplotypes are simulated at `coverage × enrichment` and off-target reads are kept with probability
-`1 / enrichment` before ejection, so on-target windows receive `coverage × enrichment` while
-off-target pore initiations remain at `coverage` (omitting `enrichment` or setting `1.0` leaves the
-fingerprint and reads unchanged). The pore decides on the first bases sequenced, so a read is on
-target when its 5' end (`hap_start` on `+`, `hap_end` on `-`) lies in the locus interval of its
-haplotype (between the flanks) ± `buffer_bp`, whatever the rest of the read overlaps. A kept
-off-target read is ejected: it keeps only
-its first `k` bases in sequencing direction, `k` drawn from `reject_len` (normal, rounded, at
-least 1; stream `adaptive/{lib}/{adapter}/{hap}`), and its origin
-is cut to the same `k` bp from its start (`hap_start` on `+`, `hap_end` on `-`). Rejected reads
-have `molecule` = `adaptive_reject`; on-target reads, off-target reads no longer than `k` and
-reads without an origin are kept whole. Paralog background reads are always off-target. With
-`repeat_start_bp = n` (optional), a read whose first `n` basecalls are a tandem repeat of period 1-6 (at least 75 % of
-them equal the base one period back) cannot be placed by read-until and is handled as off-target, wherever it lies:
-real ONT panels have no read that starts inside an expanded C9orf72 tract (#162). Needs
-read origins (an adapter with `origin.kind = "haplotype_only"` is an error) and single-end reads
-(paired output is an error). Runs after capture/GC thinning.
+Models ONT adaptive sampling (read-until), after capture/GC thinning.
 
-- Limits (`ponytail`): constant `enrichment` multiplier without time-dependent pore decay, and
-  the read is cut by bases while its origin is cut by bp, ignoring simulated indels.
+- **On target.** The pore decides on the first bases, so only the read's 5' end counts (`hap_start` on `+`,
+  `hap_end` on `-`). It must lie in the haplotype's locus interval (between the flanks) ± `buffer_bp`. Paralog
+  background reads are always off-target.
+- **Ejection.** An off-target read keeps only its first `k` bases in sequencing direction, and its origin is cut
+  to match. `k` is drawn from `reject_len` (normal, rounded, at least 1; stream
+  `adaptive/{lib}/{adapter}/{hap}`). These reads have `molecule` = `adaptive_reject`. On-target reads, off-target
+  reads no longer than `k` and reads without an origin stay whole.
+- **`enrichment`** (optional, >= 1, default `1.0`). Above 1, haplotypes are simulated at `coverage × enrichment`
+  and off-target reads are kept with probability `1 / enrichment` before ejection. On-target windows get
+  `coverage × enrichment`; off-target read starts stay at `coverage`. At `1.0` the fingerprint and reads are
+  unchanged.
+- **`repeat_start_bp = n`** (optional). A read whose first `n` bases are a tandem repeat of period 1-6 (at least
+  75 % equal the base one period back) cannot be placed by read-until, so it counts as off-target wherever it lies
+  (#162).
+- **Errors.** Paired output, or an adapter with `origin.kind = "haplotype_only"`.
+- **Limits:** constant `enrichment` multiplier without time-dependent pore decay, and the read is
+  cut by bases while its origin is cut by bp, ignoring simulated indels.
 
-## Molecule artefacts (`amplicon` libraries)
+## Molecule artifacts (`amplicon` libraries)
 
 ```toml
 [[library]]
@@ -461,7 +490,7 @@ such as 101 reads over two equal alleles gives 51/50 here and 50/51 there; see
 
 `size_select` models post-PCR size selection (beads or gel): after the PCR weights are computed,
 every product (primer to primer) shorter than `min_bp` (> 0) keeps `below` (in (0, 1]) of its
-weight, and the reads are split by the renormalised weights; a product of exactly `min_bp` is kept
+weight, and the reads are split by the renormalized weights; a product of exactly `min_bp` is kept
 whole. Labs do this to enrich expanded alleles: Mangin et al. 2021 (DM1, HiFi; PMC7962047) removed
 the normal-allele product with AMPure beads. Without it, the PCR length bias with these PCR
 parameters (`e_max 0.95, alpha 5e-5, 25 cycles`) leaves a 6 kb allele at a few percent of reads.
@@ -474,10 +503,10 @@ SCA12_PPP2R2B, SCA17_TBP and DRPLA_ATN1 (`chen2015`), FRDA_FXN
 (`setI_long`) and SCA27B_FGF14 (`fgf14_F1_R1`). Primers sit up to about 1 kb from the repeat, so
 keep `flank_bp` at the pack default (1000).
 
-Artefacts are library-stage molecules: they never enter `haplotypes.fa`, `truth.json`,
-`truth.vcf` or the catalogues, which stay byte-identical to a run without them (apart from the
+Artifacts are library-stage molecules: they never enter `haplotypes.fa`, `truth.json`,
+`truth.vcf` or the catalogs, which stay byte-identical to a run without them (apart from the
 fingerprint header). Each parent haplotype's PCR read count is split by largest remainder into
-clean, −1-unit, +1-unit and chimera products, so the library total is unchanged; each artefact
+clean, −1-unit, +1-unit and chimera products, so the library total is unchanged; each artifact
 with reads is one extra simulator job right after its parent's.
 
 - **Stutter.** Whole-unit PCR slippage. A parent with `n` units of `repeat` or `array` segments
@@ -489,23 +518,25 @@ with reads is one extra simulator job right after its parent's.
   `{hap}.stutter_minus` / `{hap}.stutter_plus`. A −1 slip that would leave an empty molecule (a
   one-unit haplotype with no flanks) is not made; its reads stay on the clean template.
 - **Length bias** (`length_bias = { mean_per_unit, sd_per_unit, max_sd }`, also in `wgs` and
-  `cas9` libraries). A stress option for long-read callers: per-read whole-unit length shifts of
-  more than one unit. For a parent with `n` units of `repeat`/`array` segments inside its span,
-  a read's shift `k` follows Normal(`mean_per_unit·n`, `sd_per_unit·n`), discretised to the
-  integers in `[μ − max_sd·σ, μ + max_sd·σ]` with the normal density as weight (`σ = 0`: all at
-  the nearest integer). The parent's clean reads (after stutter and chimeras) split over these
-  bins by largest remainder, so counts sum exactly and nothing is drawn at random; `k = 0` stays
-  clean. Each other bin is one molecule `{hap}.bias_minus{|k|}` / `{hap}.bias_plus{k}` with `|k|`
-  adjacent units deleted or duplicated from a start unit drawn uniformly (stream
-  `artefact/{lib}/{hap}/bias{k}`), manifest `molecule` = `bias:{k:+}:{segment}:{start unit index}`.
-  Clamped: a deletion keeps at least one unit (`|k| ≤ n − 1`) and no shift is longer than the
-  longest run of adjacent units (spacers never move); a clamped bin's reads join the bin at the
-  limit, and a shift clamped to 0 stays clean. Ranges (hard errors otherwise): `mean_per_unit` in
-  [−1, 1], `sd_per_unit` in [0, 1], `max_sd` in (0, 38] (default 4, chosen, not fitted: it keeps
-  all but ~6e-5 of the mass; beyond ~38.6 σ the density underflows to 0). The example
-  `{ mean_per_unit = -0.002, sd_per_unit = 0.004 }` is an ONT-like stress (a 1000-unit tract is
-  read ~2 units short, ±4 units); the values are chosen, not fitted (`ponytail`; upgrade: fit them
-  to pooled real long-read spanning-read length spreads at reference-equal loci).
+  `cas9` libraries). A stress option for long-read callers: whole-unit length shifts of more than
+  one unit.
+  - **Model.** For a parent with `n` units of `repeat`/`array` segments in its span, the shift `k`
+    follows Normal(μ = `mean_per_unit·n`, σ = `sd_per_unit·n`), discretized to the integers within
+    `max_sd·σ` of μ. With `σ = 0`, all reads take the nearest integer.
+  - **Split.** Clean reads (after stutter and chimeras) are split over the shifts by largest
+    remainder, so counts sum exactly. `k = 0` stays clean.
+  - **Molecules.** Each other shift is one molecule, `{hap}.bias_minus{|k|}` or `{hap}.bias_plus{k}`,
+    with `|k|` adjacent units deleted or duplicated from a uniformly drawn start unit (stream
+    `artefact/{lib}/{hap}/bias{k}`). Manifest `molecule` = `bias:{k:+}:{segment}:{start unit index}`.
+  - **Clamping.** A deletion keeps at least one unit, and no shift is longer than the longest run of
+    adjacent units (spacers never move). Reads beyond a limit join the shift at the limit; a shift
+    clamped to 0 stays clean.
+  - **Ranges** (errors otherwise). `mean_per_unit` in [−1, 1], `sd_per_unit` in [0, 1], `max_sd` in
+    (0, 38], default 4. The default is chosen, not fitted; it keeps all but ~6e-5 of the mass.
+  - **Example.** `{ mean_per_unit = -0.002, sd_per_unit = 0.004 }` is an ONT-like stress: a
+    1000-unit tract reads ~2 units short, ±4. These values are also chosen, not fitted (a better
+    version would fit them to pooled real long-read spanning-read length spreads at reference-equal
+    loci).
 - **Chimera.** A fraction `chimera_rate` of each parent's reads come from a template switch: the
   parent's amplicon up to a junction, then a partner's from the matching position. The partner is
   another template of the locus drawn by read count (the parent itself when it is the only one).
@@ -515,14 +546,14 @@ with reads is one extra simulator job right after its parent's.
   `chimera_rate` is the rate of molecules that differ from both parents; no junction left is a
   hard error. Molecule `{hap}.chimera`, stream `artefact/{lib}/{hap}/chimera`.
 - **Manifest.** Reads are named `tll:{run8}:{molecule}:{n}`; `hap` is the parent haplotype and the
-  new last column `molecule` says what the template was (`.` for a clean template):
+  last column, `molecule`, says what the template was (`.` for a clean template):
   `stutter:-1:{segment}:{unit index}`, `stutter:+1:{segment}:{unit index}`,
   `bias:{k:+}:{segment}:{start unit index}` or `chimera:{partner}:{junction on parent}:{junction on partner}` (0-based haplotype positions).
-  For artefact reads `hap_start`/`hap_end` and the unit columns are on the molecule, which equals
+  For artifact reads `hap_start`/`hap_end` and the unit columns are on the molecule, which equals
   the parent haplotype up to the junction (the slipped unit or the switch point).
-- Limits (`ponytail`): one slipped unit per parent and direction, one chimera junction per
+- Limits: one slipped unit per parent and direction, one chimera junction per
   parent, ±1-unit slips only, no per-cycle model; smear, concatemer and off-target products are
-  not modelled.
+  not modeled.
 
 ## Cas9-targeted reads (`cas9` libraries)
 
@@ -555,6 +586,8 @@ Set either `cuts` or `guides` (setting both or neither is an error):
   naming the guide and haplotype. Cas9 cuts 3 bp before the PAM (between protospacer positions 17
   and 18).
 
+Then choose a `mode`:
+
 - **`both_ends`** (PureTarget, No-Amp): one molecule per haplotype, the haplotype between the two
   cuts.
 - **`one_end`** (nCATS): Cas9 stays bound on the PAM-distal side, so a molecule starts at a cut and
@@ -577,27 +610,32 @@ molecules) go to the adapter as one multi-record template FASTA (`>t0`, `>t1`, .
 be `native` or declare `[template]` with truth origins (`pbsim3_hifi`, `pbsim3_clr`, `pbsim3_ont`),
 else the run stops with an error. Output is byte-identical for any `--threads`. On-target
 molecules are slices of the haplotype: `hap_start`/`hap_end` are haplotype positions, there are no
-PCR artefacts, and the truth files and catalogues do not change.
+PCR artifacts, and the truth files and catalogs do not change.
 
 - **Stutter** (optional, absent = none, output unchanged). Not PCR: it stands in for the repeat-length
   noise of the reads, like a `wgs` library's `stutter` (same model, presets and ±1-unit limits as
-  [amplicon stutter](#molecule-artefacts-amplicon-libraries)). Each haplotype's on-target reads are
+  [amplicon stutter](#molecule-artifacts-amplicon-libraries)). Each haplotype's on-target reads are
   carved into clean, −1 and +1 molecules (streams `artefact/{lib}/{hap}/...`); a variant is cut at
   the same `cuts` / `guides` sites mapped onto its own sequence (stream `cas9/{lib}/{hap}.stutter_*`).
   Its manifest rows carry `hap` = the parent and `molecule` = `stutter:±1:{segment}:{unit index}`.
 - **Length bias** (optional, absent = output unchanged): as in
-  [amplicon libraries](#molecule-artefacts-amplicon-libraries); each `bias` molecule is cut like a
+  [amplicon libraries](#molecule-artifacts-amplicon-libraries); each `bias` molecule is cut like a
   stutter molecule (stream `cas9/{lib}/{hap}.bias_*`).
 
-- Limits (`ponytail`): `guides` gives one guide pair for all loci of a run (use `cuts` for panels);
-  off-target windows are drawn uniformly by length without modelling Cas9 sequence-similarity
+- Limits: `guides` gives one guide pair for all loci of a run (use `cuts` for panels);
+  off-target windows are drawn uniformly by length without modeling Cas9 sequence-similarity
   hotspots.
 
 ## Methylation and somatic distributions
 
 `methylation` on a `[[locus.haplotype]]` (or an allele class's `methylation` in the pack) is an
 allele attribute in [0, 1], independent of length. It appears as `methylation` on each
-`truth.json` row and as `METH` in `truth.vcf`. Reads carry no MM/ML tags (that needs BAM output).
+`truth.json` row and as `METH` in `truth.vcf`. Since `v0.8.0`, native ONT simulation stamps
+post-error CpG base-modification tags (`MM:Z:C+m?`, `ML:B:C`, and `MN:i`) onto FASTQ headers from
+deterministic per-read streams (using the haplotype's `methylation` inside the locus ± 500 bp
+promoter window and `0.75` genomic background methylation outside). `minimap2_ont` propagates these
+tags into aligned BAM records (`-y`), and hard-clipped supplementary alignments (`0x800`) have them
+stripped.
 
 `somatic` expands one spec into equal-fraction components drawn around a base length (see
 `.planning/design/config-schema.md`). Each component is an ordinary `truth.json` row
@@ -609,7 +647,7 @@ allele attribute in [0, 1], independent of length. It appears as `methylation` o
 `[[locus.haplotype]]` removes `length` (1-200) reference bases from that flank, `distance` (>= 1)
 bases away from the pack interval; the deletion must fit inside `flank_bp` (the left side keeps one
 more base, the VCF padding base). It models a flank indel that knocks out a caller's anchor next to
-the repeat. `side` is in reference orientation (left = lower coordinate), whatever the pack strand.
+the repeat. `side` follows the reference (left = lower coordinate), whatever the pack strand.
 The haplotype's `truth.json` row lists the `flank_deletion`, and its map splits that flank into two records whose
 `flank_ref_start0` jumps over the deleted bases, so reads still map back to the genome. `truth.vcf`
 gets the deletion as its own left-padded record (GT `0|1` when one copy carries it); the repeat

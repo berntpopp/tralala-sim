@@ -1,92 +1,84 @@
-# tralala
+# tralala-sim
 
-**Truth-tracked diploid tandem-repeat haplotype and read simulator.**
+<p align="center">
+  <a href="https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml"><img src="https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <a href="https://github.com/berntpopp/tralala-sim/releases/tag/v0.8.0"><img src="https://img.shields.io/badge/version-v0.8.0-informational" alt="Version v0.8.0"></a>
+</p>
 
-tralala builds diploid haplotypes for tandem-repeat loci (STRs and VNTRs) from a run config, hands
-each haplotype to a read simulator, and records exact truth for every read: which haplotype, which
-repeat units and which variants it covers. It generalises
-[MucOneUp](https://github.com/berntpopp/MucOneUp), which simulates only the MUC1 VNTR
-(preprint: [doi:10.64898/2026.05.08.723876](https://doi.org/10.64898/2026.05.08.723876)), to any
-locus described by a data-only locus pack.
+**tralala-sim** is a pure-Rust tandem repeat simulator. It builds diploid haplotypes and sequencing
+reads with known truth for short tandem repeats (STRs), interrupted repeats, motif switches,
+degenerate coding repeats, and coding variable number tandem repeat (VNTR) frameshifts. It writes
+per-read truth, `truth.vcf`, and caller catalogs.
 
-> Status: v0.8.0 (pre-1.0). Simulated data only; not for clinical use.
+> **Research use only.** tralala-sim is research software, not a medical device, and is not certified
+> for clinical diagnostic use. It generates synthetic data for method development and benchmarking.
+> See [SECURITY.md](SECURITY.md#intended-use).
 
-## Install
+## What it does
 
-From source (Rust toolchain pinned in `rust-toolchain.toml`):
+- **Known truth:** builds diploid haplotypes by Markov sampling conditioned on an exact length.
+  Writes each read's origin (`manifest.tsv`), `truth.json`, `truth.vcf`, caller catalogs, and
+  optional wildtype twins.
+- **Curated packs:** ships 78 data-only clinical locus packs in [`packs/`](packs/) for pure and
+  interrupted STRs, motif switches, degenerate coding repeats (`GCN`), and coding VNTR frameshifts
+  on hg19, hg38, and T2T-CHM13.
+- **Native and external adapters:** simulates PacBio HiFi, ONT, and Illumina (PCR-free or capture)
+  reads, streamed in bounded chunks. ONT reads carry CpG methylation tags (`MM`/`ML`/`MN`) stamped
+  after sequencing errors. Templates cover ReSeq2, PBSIM3, NanoSim, `bwa mem`, and `minimap2`.
+- **Libraries and assays:** models WGS, hybrid capture, PCR amplicons, Cas9 targeting, somatic
+  mosaicism, stutter, and paralogs. Also runs parameter sweeps and downstream scoring
+  (`tralala-sim assay`).
+- **Benchmark gates:** ships paired tests in [`tools/gate/`](tools/gate/) that check repeat callers
+  against synthetic and real truth sets. Invalid input never counts as a pass.
+- **Pure Rust and deterministic:** compiles with `#![forbid(unsafe_code)]` and uses SHA-256-seeded
+  random streams, so output is byte-identical at any thread count.
+
+## Quick start
+
+Pull the GHCR container image, download a static Linux musl binary from
+[GitHub Releases](https://github.com/berntpopp/tralala-sim/releases), or build from source.
 
 ```bash
-cargo build --release --locked        # target/release/tralala-sim
-make musl                             # static x86_64 musl binary
+# Container image
+docker pull ghcr.io/berntpopp/tralala-sim:0.8.0
+
+# Or build from source (binary at target/release/tralala-sim)
+cargo build --release --locked
 ```
 
-Release binaries (static musl, with `SHA256SUMS`) are attached to each GitHub Release, and a
-container image is published to `ghcr.io/berntpopp/tralala-sim`. A bioconda recipe is in preparation
-(`conda/recipe/`).
-
-## Smoke test (no external tools)
+From a clone of this repository, with `tralala-sim` on your `PATH`, validate the toy pack and
+simulate reads with the built-in `native_basic` adapter (no external tools required):
 
 ```bash
-make smoke
+tralala-sim validate fixtures/toy/toy.pack.json
+tralala-sim simulate fixtures/toy/toy.run.toml
 ```
 
-This builds the release binary and runs:
+`make smoke` builds the binary and runs the toy workflow. Run `tralala-sim --help` for all
+subcommands and options.
 
-```bash
-target/release/tralala-sim validate fixtures/toy/toy.pack.json
-target/release/tralala-sim simulate fixtures/toy/toy.run.toml
-```
+## Documentation
 
-The toy run uses the built-in `native_basic` simulator, so it needs no NanoSim, PBSIM3 or ReSeq.
+| Guide | Purpose |
+| --- | --- |
+| [Documentation index](docs/README.md) | Full map of guides, outputs, benchmarks, and architecture records |
+| [Adapters, outputs, and assays](docs/adapters.md) | Read simulators, alignment, [run outputs](docs/outputs.md), and [assays](docs/assays.md) |
+| [Locus packs](docs/locus-pack.md) | Pack JSON schema, segments, allele classes, and fitting transition chains |
+| [Benchmarks](docs/benchmark.md) | Overview, [short-read](docs/benchmark-short.md) and [long-read](docs/benchmark-long.md) results, and [release gate results](docs/referee.md) |
+| [Dependency decisions](docs/adr/) | Dependency ADRs, [proposals](docs/proposals/), and the [`tools/` index](tools/README.md) |
 
-## Concepts
+## Contributing and citing
 
-- **Locus packs** (`packs/<STRchive_ID>/pack.json`): JSON data that describes one region. No locus
-  has code of its own. See [docs/locus-pack.md](docs/locus-pack.md).
-- **Segments:** a region is an ordered list of `fixed`, `choice`, `repeat`, `array` and `reference`
-  (a reference interval copied per build, for region packs) segments. A repeat is
-  a Markov chain over repeat units, sampled conditioned on exact length and end state; a pure STR
-  is a one-state self-loop.
-- **Adapters:** read simulators. Built-in native simulators (`native_basic`, `native_illumina_pcrfree`,
-  `native_illumina_capture`, `native_hifi`, `native_ont`, `native_ont_panel`) need no external tools;
-  external simulators (`reseq2`, `pbsim3_*`, `nanosim`) and aligners (`bwa_mem*`, `minimap2_*`) are
-  TOML command templates under `adapters/`. Each sees one haploid FASTA; tralala owns ploidy,
-  coverage, seeds and truth. See [docs/adapters.md](docs/adapters.md).
-- **Builds:** hg19, hg38 and T2T-CHM13 (or any other) are data: a reference FASTA in the run config
-  and a coordinate block per pack. Flanks always come from the reference.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for build checks and pull request guidelines,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards, and [SECURITY.md](SECURITY.md) for
+private vulnerability reporting.
 
-## Capabilities (v0.8.0)
+If you use tralala-sim in your work, cite the software and the MucOneUp preprint, both listed in
+[`CITATION.cff`](CITATION.cff).
 
-| # | Area | Shipped |
-|---|---|---|
-| 1 | Validation | `tralala validate` checks locus packs, run configs (including sweep expansion), adapters (including native parameters) and aligners |
-| 2 | Conditioned sampler | Exact-length conditioned Markov chain sampling, motif replacements (`allele_classes`), segmented and `array` loci, somatic mosaicism, and MucOneUp golden parity (G1–G5, G8–G9, G13–G16, G18) |
-| 3 | Locus packs | 78 curated pathogenic STR/VNTR packs in `packs/` (plus `packs-region/` and `packs-stress/`) across hg19, hg38 and T2T-CHM13 |
-| 4 | Libraries & artefacts | WGS, amplicon (PCR length bias + size selection), hybrid capture (`probes`), Cas9 targeted/off-target (`guides`/`cuts`), genome `background` / `background_snps` / `background_alleles`, stutter, chimeras, adaptive sampling, paralogs, haplotags and parameter sweeps |
-| 5 | Adapters & alignment | Built-in calibrated native Illumina PCR-free/capture, PacBio HiFi and ONT R10.4.1 adapters; external ReSeq2, PBSIM3 and NanoSim templates; region- and genome-mode alignment (`bwa mem`, `minimap2`) with SAM lifting |
-| 6 | Truth & catalogues | Per-read `manifest.tsv`, `truth.json`, `truth.vcf`, wildtype twins, and caller catalogues (ExpansionHunter, TRGT, LongTR, straglr, strkit); see [docs/outputs.md](docs/outputs.md) |
-| 7 | Assays & fitting | `tralala assay` (ORF/toxic-protein score, PCR–digest–SNaPshot; [docs/assays.md](docs/assays.md)) and `tralala fit-transitions` ([docs/locus-pack.md](docs/locus-pack.md#fitting-a-chain-from-observed-alleles)) |
-| 8 | Determinism & packaging | Thread-count-invariant byte-identical output, static musl binary, distroless container image, `CITATION.cff`, and bioconda staging recipe (`conda/recipe/`) |
+## License
 
-Full design notes and roadmap: [.planning/design/roadmap.md](.planning/design/roadmap.md).
-
-## Development
-
-`make help` lists every target; `make check` is the fast gate. Rules for contributors and agents
-are in [AGENTS.md](AGENTS.md).
-
-## Citation
-
-See [CITATION.cff](CITATION.cff). Until a tralala paper exists, please cite the MucOneUp preprint
-(doi:10.64898/2026.05.08.723876).
-
-## Licence
-
-- **Code:** MIT ([LICENSE](LICENSE)).
-- **Pack data** (`packs/`): CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)).
-
-Locus data derived from STRchive (https://strchive.org, https://github.com/dashnowlab/STRchive,
-version 2.28.0, commit 84a798a) by Harriet Dashnow et al., licensed under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/). Modified by tralala: fields remapped to the
-tralala locus-pack schema and supplemented with other sources. Cite: Hiatt L. et al.,
-Genome Medicine 2025, doi:10.1186/s13073-025-01454-4.
+- **Code:** licensed under the [MIT License](LICENSE).
+- **Locus packs:** curated packs in [`packs/`](packs/) are licensed under CC BY 4.0 with upstream
+  attributions in [`LICENSE-DATA`](LICENSE-DATA).

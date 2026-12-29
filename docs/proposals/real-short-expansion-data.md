@@ -4,19 +4,18 @@ Status: accession inventory verified via ENA Portal API (2026-12-29); no reads d
 
 ## Problem
 
-Real short-read evaluation currently covers only normal/polymorphic genomes (HG002 NovaSeq PCR-free 30x, CHM1+CHM13
-SynDip HiSeq X PCR-free ~40x), whose validated repeats do not reach pathogenic expansion lengths. Meanwhile, the
-staged PacBio PureTarget #1 (`Coriell`, Sequel IIe) and #2 (`Coriell24`, Revio SPRQ / Vega) datasets in
-`docs/proposals/real-long-expansion-data.md` have been repeatedly inspected during long-read development and therefore
-serve as the **real-expansion regression set (not held out)** — never as a sealed holdout.
+Our real short-read tests cover only normal genomes: HG002 (NovaSeq PCR-free 30x) and CHM1+CHM13 SynDip
+(HiSeq X PCR-free ~40x). Their validated repeats do not reach pathogenic lengths. The PacBio PureTarget
+sets #1 and #2 in `docs/proposals/real-long-expansion-data.md` do include expansions, but they have been
+inspected repeatedly during long-read development, so they cannot serve as a holdout.
 
-We need a **sealed Tier-C short-read holdout (`#64`)** spanning real pathogenic repeat-expansion carriers and high-depth
-PCR-free negative controls across all pack loci, scored strictly against orthogonal Coriell / molecular clinical truth
-via `tools/gate/realexp.py`.
+We need a **sealed Tier-C short-read holdout (`#64`)** with real expansion carriers and high-depth
+PCR-free negative controls across all pack loci. `tools/gate/realexp.py` scores it against independent
+Coriell or molecular truth only.
 
-**Rule 5 (hard guard):** zero `.bam`/`.cram` files, zero per-person truth TSVs (`sample`, `locus`, repeat counts), and
-zero cluster hostnames, usernames, or private paths may enter git. Truth tables live strictly next to staged reads on
-scratch storage (mode `600`) and are scored only in aggregate-only mode under the Tier-C seal.
+**Rule 5 (hard guard):** never commit `.bam`/`.cram` files, per-person truth TSVs (`sample`, `locus`,
+repeat counts), cluster hostnames, usernames or private paths. Truth tables stay next to the staged reads
+on scratch storage (mode `600`) and are scored only in aggregate, under the Tier-C seal.
 
 ## Holdout Role Split
 
@@ -56,12 +55,13 @@ WGS runs from low-passage (<3 passages) Coriell 1000 Genomes cell lines (the Pol
 `https://www.ebi.ac.uk/ena/browser/view/PRJEB20654`). These provide an immediate, open, large-N specificity control
 across all 70+ pack loci per sample (over 10,000 negative-control locus calls across the cohort).
 
-**Important accession verification:** querying `PRJEB20654` (and `PRJEB23074` / `PRJEB25009`) against the Coriell
-repeat-expansion carrier IDs from `real-long-expansion-data.md` (`NA09237`, `NA04026`, `NA03697`, `NA13509`, `NA15850`,
-`NA13536`, `NA06153`, `ND11494`, `ND14442`, `HG01175`, `HG04228`, `NA20752`) returned **zero carrier matches inside
-`PRJEB20654`**. The Illumina PCR-free 30x HiSeq X Coriell repeat-expansion validation cohort covering *FMR1*, *HTT*,
-*DMPK*, *ATXN1*, *ATXN3*, *FXN*, and *C9orf72* (Dolzhenko et al., *Genome Res* 2017; ~120 Coriell lines) is archived
-at EGA under **`EGAD00001003562`** (study `EGAS00001002462`, DAC `EGAC00001000686`, controlled-access DUA).
+**`PRJEB20654` contains none of the known carriers.** We searched it (and `PRJEB23074` / `PRJEB25009`)
+for the Coriell carrier IDs from `real-long-expansion-data.md`: `NA09237`, `NA04026`, `NA03697`,
+`NA13509`, `NA15850`, `NA13536`, `NA06153`, `ND11494`, `ND14442`, `HG01175`, `HG04228`, `NA20752`. The
+Illumina cohort that does contain expansion carriers is under controlled access at EGA:
+**`EGAD00001003562`** (study `EGAS00001002462`, DAC `EGAC00001000686`). It has ~120 Coriell lines
+covering *FMR1*, *HTT*, *DMPK*, *ATXN1*, *ATXN3*, *FXN* and *C9orf72*, sequenced PCR-free at 30x on HiSeq X
+(Dolzhenko et al., *Genome Res* 2017).
 
 Consequently:
 - **Immediately open (no DUA):** NYGC 1000G CRAMs (`HG01175`, `HG04228`, `NA20752` for *RFC1* `AAGGG`) + Illumina
@@ -114,8 +114,8 @@ every Polaris/1000G genome, while expanded `(GCN)n` accuracy continues to be gat
   GRCh37/hg19 BAMs; realign to GRCh38 no-alt before calling).
 - Exact per-sample Coriell catalog PCR / Southern blot ranges for each `EGAD00001003562` carrier; pull directly from
   Coriell catalog entries when building the off-git truth TSV.
-- Incidental expanded alleles in the 150 `PRJEB20654` controls: treat any unexpected non-normal call at a Polaris
-  control locus via orthogonal inspection before assuming a false positive, while still enforcing the Tier-C seal.
+- Whether any of the 150 `PRJEB20654` controls carries an expanded allele. Check an unexpected non-normal
+  call with an independent method before counting it as a false positive, and keep the Tier-C seal in place.
 
 ## Suggested Next Step
 
@@ -123,5 +123,5 @@ every Polaris/1000G genome, while expanded `(GCN)n` accuracy continues to be gat
    genomes) of open Polaris `PRJEB20654` PCR-free 30x controls in off-git benchmark storage.
 2. Submit the EGA DAC (`EGAC00001000686`) request for `EGAD00001003562` to add the 7-locus Coriell SR positive carriers
    (*FMR1*, *HTT*, *DMPK*, *ATXN1*, *ATXN3*, *FXN*, *C9orf72*).
-3. Archive a frozen `v0.7.0` baseline (alongside ExpansionHunter) before unlocking Tier C for the `v0.8.0` release
+3. Archive a frozen `v0.8.0` baseline (alongside ExpansionHunter) before unlocking Tier C for the next release
    candidate via `tools/gate/realexp.py`.

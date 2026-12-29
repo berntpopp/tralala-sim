@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/berntpopp/tralala-sim/blob/main/docs/README.md
+    about: Read the guides, run outputs, adapter docs, and referee notes before opening an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/berntpopp/tralala-sim/security/advisories/new
+    about: Open a private vulnerability report on GitHub. Please do not file a public issue.
