@@ -28,6 +28,8 @@ for cell in cells:
         p = pair(sw, a, b, "calls.vcf", __file__)
         if p is None: continue
         seen += 1; ra, rb = recs(p[0]), recs(p[1])
+        if not ra or not rb:
+            die(f"filtdiff.py: 0 call records in {sw}")
         if ra.keys() != rb.keys():
             die(f"filtdiff.py: locus mismatch in {sw}: only_in_{a}={len(ra.keys() - rb.keys())} only_in_{b}={len(rb.keys() - ra.keys())}")
         for k in ra.keys():

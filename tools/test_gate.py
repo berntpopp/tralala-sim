@@ -133,11 +133,21 @@ class Gates(unittest.TestCase):
         dropped = self.d / "dropped"
         packcell(dropped)
         b_vcf = dropped / "runs/ont15/cfg/sweep-0000/bench/L0.native_ont.B.tralala_pack/calls.vcf"
+        b_tsv = dropped / "runs/ont15/cfg/sweep-0000/bench/L0.native_ont.B.tralala_pack/calls.tsv"
         b_vcf.write_text(HEAD)  # valid header, but locus L1 dropped from B
-        for tool in ("filtdiff.py", "gqdiff.py"):
+        b_tsv.write_text("locus\trepcn\tgt\n")
+        for tool in ("filtdiff.py", "gqdiff.py", "chgtruth.py"):
             r = run(tool, "A", "B", dropped)
             self.assertEqual(r.returncode, 2, (tool, r.stdout, r.stderr))
-            self.assertIn("locus mismatch", r.stderr, tool)
+        empty_both = self.d / "empty_both"
+        packcell(empty_both)
+        for sw in empty_both.glob("runs/ont15/cfg/sweep-*"):
+            for tag in ("A", "B"):
+                (sw / "bench" / f"L0.native_ont.{tag}.tralala_pack" / "calls.vcf").write_text(HEAD)
+                (sw / "bench" / f"L0.native_ont.{tag}.tralala_pack" / "calls.tsv").write_text("locus\trepcn\tgt\n")
+        for tool in ("filtdiff.py", "gqdiff.py", "chgtruth.py"):
+            r = run(tool, "A", "B", empty_both)
+            self.assertEqual(r.returncode, 2, (tool, r.stdout, r.stderr))
 
     def test_ident_hashes_common_py(self):
         copy = self.d / "gate"
@@ -230,6 +240,35 @@ class Gates(unittest.TestCase):
         self.assertIn("WGSDIFF IDENTICAL", r.stdout)
         self.assertNotIn("chr19", (out_ok / "base" / "calls.vcf").read_text())
         self.assertIn("chr1\t100", (out_ok / "base" / "calls.vcf").read_text())
+        # 5. Header-only split catalog (0 matching train loci) fails closed with exit 2 before calling caller
+        hdr_only_cat = self.d / "hdr_only.bed"
+        hdr_only_cat.write_text("#chrom\tstart\tend\tinfo\nchr19\t100\t120\tID=L19;MOTIFS=AC;STRUC=(AC)n\n")
+        out_hdr = self.d / "hdr_empty"
+        r = subprocess.run(["bash", str(sbatch)], env={**env, "OUT": str(out_hdr), "CATALOG": str(hdr_only_cat)},
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertFalse((out_hdr / "base" / "calls.vcf").exists())
+        # 6. Unlocked holdout split filters to chr19, creates audit_log parent dir, and appends holdout_audit.log
+        out_ho = self.d / "ok_ho"
+        audit = self.d / "nested" / "logs" / "holdout_audit.log"
+        r = subprocess.run(
+            ["bash", str(sbatch)],
+            env={**env, "OUT": str(out_ho), "SPLIT": "holdout", "UNLOCK_TIER_C_RELEASE_SCORE": "1", "AUDIT_LOG": str(audit)},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("chr19\t100", (out_ho / "base" / "calls.vcf").read_text())
+        self.assertNotIn("chr1\t100", (out_ho / "base" / "calls.vcf").read_text())
+        self.assertTrue(audit.is_file())
+        self.assertIn("split=holdout", audit.read_text())
+        # 7. Failing caller exits 2
+        bad = self.d / "bad_caller.sh"
+        bad.write_text("#!/usr/bin/env bash\nif [[ \"${1:-}\" == \"--version\" ]]; then echo bad; exit 0; fi\nexit 1\n")
+        bad.chmod(0o755)
+        r = subprocess.run(["bash", str(sbatch)], env={**env, "OUT": str(self.d / "fail_call"), "CAND_BIN": str(bad),
+                                                       "CAND_SHA": "bad1234"}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
 
 
 if __name__ == "__main__":
