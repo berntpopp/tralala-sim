@@ -1,0 +1,177 @@
+"""Sealed Tier-C real short-read expansion holdout gate (#64): aggregate-only clinical status, bounds & Wilson CIs.
+    python3 -I tools/gate/realexp.py TRUTH.tsv --unlock-tier-c --tag-sha SHA [--audit-log PATH]
+Exit codes: 0 = PASS (0 wrong-status PASS), 1 = FAIL, 2 = sealed / invalid / missing / 0 rows."""
+import argparse
+import collections
+import csv
+import datetime
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
+from _common import die, ident, read_calls  # noqa: E402
+
+ZYG = {"unaffected", "carrier", "affected", "at_risk"}
+NEG = {"unaffected", "normal"}
+LB_FLTS = {"LowerBound", "LOWER_BOUND_SIZE"}
+REQ_COLS = {"sample", "locus", "truth_status", "vcf"}
+
+
+def wilson95(k, n):
+    if n <= 0:
+        return (0.0, 1.0)
+    z2 = 1.959963984540054 ** 2
+    p, den = k / n, 1.0 + z2 / n
+    mid = (p + z2 / (2.0 * n)) / den
+    half = math.sqrt(z2 * (p * (1.0 - p) + z2 / (4.0 * n)) / n) / den
+    return (max(0.0, mid - half), min(1.0, mid + half))
+
+
+def fmt_ci(label, k, n):
+    lo, hi = wilson95(k, n)
+    return f"{label} {k}/{n} {k / n:.4f} CI95 [{lo:.4f}, {hi:.4f}]"
+
+
+def opt_float(tok):
+    if tok in ("", "."):
+        return None
+    try:
+        return float(tok)
+    except ValueError:
+        return None
+
+
+def parse_bounds(s_min, s_max):
+    a, b = (s_min or "").strip(), (s_max or "").strip()
+    a, b = (None if a in ("", ".") else a), (None if b in ("", ".") else b)
+    if a is None and b is None:
+        return None
+    if a is not None and a.startswith(">"):
+        return (float(a[1:]), None, True)
+    lo = float(a) if a is not None else None
+    hi = None if b in (None, ">", "inf", "+inf") else float(b)
+    if lo is not None and hi is not None and lo > hi:
+        raise ValueError("min > max")
+    return (lo, hi, False)
+
+
+def parse_vcf(path):
+    recs = {}
+    for ln in read_calls(path, __file__).splitlines():
+        if not ln or ln[0] == "#":
+            continue
+        f = ln.split("\t")
+        if len(f) < 10:
+            die(f"realexp.py: malformed VCF record in {path}")
+        info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
+        fmt = dict(zip(f[8].split(":"), f[9].split(":")))
+        key = info.get("TRID") or (f[2] if f[2] != "." else f"{f[0]}:{f[1]}")
+        vals = [v for v in (opt_float(x) for x in fmt.get("REPCN", ".").split("/")) if v is not None]
+        ci_tok = fmt.get("REPCI", ".").split("/")[-1]
+        ci_lo, ci_hi = (map(opt_float, ci_tok.split("-", 1)) if "-" in ci_tok else (None, None))
+        bands = [x.strip().lower() for x in info.get("STR_BAND", "").split(",") if x.strip() not in ("", ".")]
+        zyg = info.get("STR_ZYG", "").strip().lower()
+        recs[key] = (set(f[6].split(";")), f[6] == "PASS", max(vals) if vals else None, ci_lo, ci_hi,
+                     None if zyg in ("", ".") else zyg, bands[-1] if bands else None)
+    return recs
+
+
+def score_row(rec, ts, bounds):
+    if rec is None or (rec[2] is None and rec[5] is None and rec[6] is None):
+        cs = "no_call"
+    elif ts in ZYG:
+        cs = rec[5] or "no_call"
+    else:
+        got = rec[6] or "no_call"
+        cs = "pathogenic" if ts == "pathogenic" and got.startswith("pathogenic") else got
+    in_b = False
+    if bounds is not None and rec is not None and rec[2] is not None:
+        lo, hi, gt = bounds
+        cn, ci_lo, ci_hi, lo_v = rec[2], rec[3], rec[4], (-math.inf if lo is None else lo)
+        if hi is None:
+            above = (lambda x: x > lo_v) if gt else (lambda x: x >= lo_v)
+            in_b = above(cn) or (ci_lo is not None and (ci_hi is None or above(ci_hi)))
+        else:
+            in_b = (lo_v <= cn <= hi) or (ci_lo is not None and ci_lo <= hi and (ci_hi is None or ci_hi >= lo_v))
+    return cs, in_b
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("truth", type=Path)
+    ap.add_argument("--unlock-tier-c", action="store_true")
+    ap.add_argument("--tag-sha", default="")
+    ap.add_argument("--audit-log", type=Path, default=None)
+    args = ap.parse_args(argv)
+    if not (args.unlock_tier_c or os.environ.get("UNLOCK_TIER_C_RELEASE_SCORE") == "1"):
+        die("realexp.py: Tier-C holdout is sealed; pass --unlock-tier-c or set UNLOCK_TIER_C_RELEASE_SCORE=1")
+    tag = args.tag_sha.strip()
+    if not tag:
+        die("realexp.py: --tag-sha is required for Tier-C holdout audit provenance")
+    if not args.truth.is_file():
+        die(f"realexp.py: missing truth table {args.truth}")
+    with args.truth.open(newline="") as fh:
+        rd = csv.DictReader(fh, delimiter="\t")
+        if not rd.fieldnames or not REQ_COLS.issubset(rd.fieldnames):
+            die(f"realexp.py: truth TSV missing required columns {sorted(REQ_COLS)}")
+        rows = list(rd)
+    if not rows:
+        die(f"realexp.py: 0 rows in truth table {args.truth}")
+    vcfs, c = {}, collections.Counter()
+    for row in rows:
+        ts = row["truth_status"].strip().lower()
+        if not ts:
+            die("realexp.py: empty truth_status in truth table")
+        try:
+            bounds = parse_bounds(row.get("truth_min"), row.get("truth_max"))
+        except ValueError:
+            die("realexp.py: invalid numeric bound in truth table")
+        vp = Path(row["vcf"].strip())
+        if vp not in vcfs:
+            vcfs[vp] = parse_vcf(vp)
+        rec = vcfs[vp].get(row["locus"].strip())
+        cs, in_b = score_row(rec, ts, bounds)
+        ok = cs == ts
+        grp = "neg" if ts in NEG else "pos"
+        c["n"] += 1
+        c["nocall"] += cs == "no_call"
+        c["ok"] += ok
+        c[f"{grp}_n"] += 1
+        c[f"{grp}_ok"] += ok
+        c["wrong_pass"] += bool(rec is not None and rec[1] and not ok)
+        if bounds is not None:
+            c["b_n"] += 1
+            c["b_ok"] += in_b
+        if rec is not None and (rec[0] & LB_FLTS):
+            c["lb_n"] += 1
+            lbv = rec[3] if rec[3] is not None else rec[2]
+            c["lb_ok" if (lbv is not None and (bounds is None or bounds[1] is None or lbv <= bounds[1])) else "lb_bad"] += 1
+        for col, pref in (("eh_status", "eh"), ("trgt_status", "trgt")):
+            v = (row.get(col) or "").strip().lower()
+            if v not in ("", "."):
+                c[f"{pref}_n"] += 1
+                c[f"{pref}_ok"] += v == ts
+    verdict, rc = ("FAIL", 1) if c["wrong_pass"] else ("PASS", 0)
+    print(ident(__file__))
+    print(f"#### realexp tag={tag} rows={c['n']} nocall={c['nocall']} wrong_pass={c['wrong_pass']}")
+    print(fmt_ci("status", c["ok"], c["n"]))
+    for lbl, p in (("sensitivity", "pos"), ("specificity", "neg"), ("bounds", "b")):
+        if c[f"{p}_n"]:
+            print(fmt_ci(lbl, c[f"{p}_ok"], c[f"{p}_n"]))
+    print(f"lowerbound total={c['lb_n']} consistent={c['lb_ok']} overshoot={c['lb_bad']}")
+    for lbl, p in (("compare_eh", "eh"), ("compare_trgt", "trgt")):
+        if c[f"{p}_n"]:
+            print(fmt_ci(lbl, c[f"{p}_ok"], c[f"{p}_n"]))
+    print(f"REALEXP {verdict}")
+    audit = args.audit_log or (args.truth.parent / "holdout_audit.log")
+    audit.parent.mkdir(parents=True, exist_ok=True)
+    utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with audit.open("a") as afh:
+        afh.write(f"{utc}\ttag={tag}\trows={c['n']}\tstatus_ok={c['ok']}\twrong_pass={c['wrong_pass']}\trc={rc}\tREALEXP {verdict}\n")
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()
