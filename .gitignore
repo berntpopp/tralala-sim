@@ -6,3 +6,4 @@ junit.xml
 .claude/
 __pycache__/
 /bench.tsv
+dist/
