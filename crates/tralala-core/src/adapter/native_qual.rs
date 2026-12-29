@@ -14,9 +14,6 @@ use crate::rng::Stream;
 /// tandem repeats of period 2, 3 and 4-6, whether `qual_bins_scale` is enabled, and the per-read scale (1.0 when off).
 pub(crate) type QualBins = (Vec<(u8, f64, f64)>, f64, [f64; 3], bool, f64);
 
-/// Shortest run a tandem repeat needs, as `native_context::tandem_repeats`.
-const REPEAT_MIN_BP: usize = 12;
-
 /// `qual_bins = "37:0.92:0.00014,25:0.049:0.0035,11:0.029:0.1"` (Phred 2-60 : share : substitution probability, shares
 /// summing to 1, the first bin taking what the ramp leaves) and `qual_ramp` (in [0, 2): the shares of every bin after the
 /// first scale by `1 + ramp (x - 0.5)` at read fraction x) and `qual_repeat_mult` (three values in [1, 4], periods 2, 3 and
@@ -118,24 +115,11 @@ fn repeat_mult(rep: Option<&String>, p: &mut Vec<String>) -> [f64; 3] {
     mult
 }
 
-/// Per base: the shortest period (2-6) of an exact tandem run of >= `REPEAT_MIN_BP` covering it, 0 for none.
+/// Per base: the shortest period (2-6) of an exact tandem run of >= 12 bp covering it, 0 for none.
+#[cfg(test)]
 fn periods(seq: &[u8]) -> Vec<u8> {
     let mut per = vec![0_u8; seq.len()];
-    for p in (2..=6_u8).rev() {
-        let w = usize::from(p);
-        let mut i = w;
-        while i < seq.len() {
-            let j = i + seq[i..]
-                .iter()
-                .zip(&seq[i - w..])
-                .take_while(|(a, b)| a == b)
-                .count();
-            if j - (i - w) >= REPEAT_MIN_BP {
-                per[i - w..j].iter_mut().for_each(|x| *x = p);
-            }
-            i = j + 1;
-        }
-    }
+    let _ = super::super::precomp::fill_periods_direct(seq, &mut per);
     per
 }
 
@@ -154,18 +138,49 @@ fn scale_mult(base_m: f64, rest: f64, read_scale: f64, reg: Option<f64>) -> (f64
     }
 }
 
+/// Precomputed per-read inputs for [`apply_with_per`].
+pub(super) struct QualApplyCtx<'a> {
+    pub(super) read_scale: f64,
+    pub(super) reg: Option<&'a [f64]>,
+    pub(super) per: Option<&'a [u8]>,
+    pub(super) sub_len: &'a [f64],
+}
+
 /// Draw each base's bin (two draws: bin, then substitution), substitute with the bin's error and write its Phred+33.
 /// When `read_scale` or `reg` scales the lower-bin share above 1.0, the lower bins keep their relative shares and the
 /// overflow scales their error probability (monotone, no shadowing of lower bins; byte-identical when scale == 1 and
 /// `sub_len` is empty).
+#[cfg(test)]
 pub(super) fn apply(
-    (bins, ramp, mult, _, _): &QualBins,
+    qb: &QualBins,
     (read_scale, reg, sub_len): (f64, Option<&[f64]>, &[f64]),
     seq: &mut [u8],
     qual: &mut [u8],
     rng: &mut Stream,
 ) {
-    let per = mult.iter().any(|&m| m > 1.0).then(|| periods(seq));
+    let mut per_buf = Vec::new();
+    let per = (qb.2.iter().any(|&m| m > 1.0)
+        && super::super::precomp::fill_periods_direct(seq, &mut per_buf))
+    .then_some(per_buf.as_slice());
+    let ctx = QualApplyCtx {
+        read_scale,
+        reg,
+        per,
+        sub_len,
+    };
+    apply_with_per(qb, &ctx, seq, qual, rng);
+}
+
+/// Same as [`apply`], reusing precomputed shortest-period mask `per` (`None` when no repeat or all
+/// `qual_repeat_mult == 1.0`).
+pub(super) fn apply_with_per(
+    (bins, ramp, mult, _, _): &QualBins,
+    ctx: &QualApplyCtx<'_>,
+    seq: &mut [u8],
+    qual: &mut [u8],
+    rng: &mut Stream,
+) {
+    let (read_scale, reg, per, sub_len) = (ctx.read_scale, ctx.reg, ctx.per, ctx.sub_len);
     #[expect(
         clippy::cast_precision_loss,
         reason = "read positions are far below 2^53"
@@ -179,7 +194,7 @@ pub(super) fn apply(
             reason = "read positions are far below 2^53"
         )]
         let base_m = (1.0 + ramp * (i as f64 / n - 0.5))
-            * [1.0, mult[0], mult[1], mult[2]][usize::from(per.as_ref().map_or(0, |p| p[i]))
+            * [1.0, mult[0], mult[1], mult[2]][usize::from(per.map_or(0, |p| p[i]))
                 .saturating_sub(1)
                 .min(3)];
         let (m, err_ovf) = scale_mult(base_m, rest, read_scale, reg.map(|r| r[i]));

@@ -2,6 +2,8 @@
 
 use std::borrow::Cow;
 use std::collections::BTreeSet;
+use std::ops::Deref;
+use std::sync::Arc;
 
 use serde_json::{Value, json};
 use tralala_core::adapter::Quantity;
@@ -154,9 +156,26 @@ fn check_one_library(
     Ok(())
 }
 
+/// Borrowed locus haplotype or refcounted stutter molecule shared across Cas9 template reads.
+pub(super) enum AsmRef<'a> {
+    Borrowed(&'a Assembled),
+    Shared(Arc<Assembled>),
+}
+
+impl Deref for AsmRef<'_> {
+    type Target = Assembled;
+
+    fn deref(&self) -> &Assembled {
+        match self {
+            Self::Borrowed(a) => a,
+            Self::Shared(a) => a,
+        }
+    }
+}
+
 /// One excised molecule in a multi-record template job (`cas9`).
 pub(super) struct Template<'a> {
-    pub(super) asm: Cow<'a, Assembled>,
+    pub(super) asm: AsmRef<'a>,
     pub(super) offset: usize,
     pub(super) len: usize,
     pub(super) ref_offset: u64,
@@ -503,16 +522,18 @@ fn cas9_jobs<'a>(
                 cas9::molecules(mol.asm.sequence.len(), cuts, &design, mol.reads, &mut rng)
                     .map_err(ctx(&mol.asm.name))?;
             let artefact = Some((mol.parent, mol.label));
-            // ponytail: one Assembled clone per stutter read; upgrade: Rc-shared molecule in Template
-            templates.extend(
-                pieces_to_templates(&mol.asm, pieces)
-                    .into_iter()
-                    .map(|t| Template {
-                        asm: Cow::Owned(t.asm.into_owned()),
-                        artefact: artefact.clone(),
-                        ..t
-                    }),
-            );
+            let shared = Arc::new(mol.asm);
+            templates.extend(pieces.into_iter().flat_map(|p| {
+                let shared = Arc::clone(&shared);
+                let artefact = artefact.clone();
+                (0..p.reads).map(move |_| Template {
+                    asm: AsmRef::Shared(Arc::clone(&shared)),
+                    offset: p.start,
+                    len: p.end - p.start,
+                    ref_offset: 0,
+                    artefact: artefact.clone(),
+                })
+            }));
         }
         if !templates.is_empty() {
             jobs.push(template_job(Cow::Borrowed(a), templates));
@@ -529,7 +550,7 @@ fn pieces_to_templates(a: &Assembled, pieces: Vec<cas9::Piece>) -> Vec<Template<
         .into_iter()
         .flat_map(|p| {
             (0..p.reads).map(move |_| Template {
-                asm: Cow::Borrowed(a),
+                asm: AsmRef::Borrowed(a),
                 offset: p.start,
                 len: p.end - p.start,
                 ref_offset: 0,
@@ -548,7 +569,7 @@ fn off_target_jobs(off: &[super::offtarget::OffWindow]) -> Vec<Job<'_>> {
         .iter()
         .flat_map(|w| {
             (0..w.reads).map(move |_| Template {
-                asm: Cow::Borrowed(&w.asm),
+                asm: AsmRef::Borrowed(&w.asm),
                 offset: 0,
                 len: w.asm.sequence.len(),
                 ref_offset: w.start0,
