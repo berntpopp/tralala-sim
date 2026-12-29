@@ -117,7 +117,7 @@ jobs:
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: make musl
-      - run: file target/x86_64-unknown-linux-musl/release/tralala | grep -E 'static(-pie)? linked'
+      - run: file target/x86_64-unknown-linux-musl/release/tralala-sim | grep -E 'static(-pie)? linked'
 
   external:
     # Real PBSIM3 (CLR, HiFi via ccs, ONT) + ReSeq2 through `tralala simulate` (issues #21, #22): the

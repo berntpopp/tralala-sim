@@ -34,7 +34,7 @@ fn run(tag: &str, extra: &str) -> PathBuf {
         + extra;
     assert!(text.contains("toy_region.pack.json") && text.contains("aag = 10"));
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", dir.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()

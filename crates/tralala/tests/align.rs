@@ -47,7 +47,7 @@ fn config(tag: &str, threads: u32, edit: impl Fn(String) -> String) -> (PathBuf,
 }
 
 fn simulate(cfg: &Path) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_tralala"))
+    Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", cfg.to_str().unwrap()])
         .current_dir(root())
         .output()
@@ -180,7 +180,7 @@ fn bams_are_identical_across_reruns_threads_and_output_dirs() {
         );
     }
     // --force reruns into the same directory (work/align is cleared).
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", "--force", a_cfg.to_str().unwrap()])
         .current_dir(root())
         .output()
@@ -304,7 +304,7 @@ fn with_fake_flag(tag: &str, flag: &str) -> String {
         .replace("\"{r2}\"]", &format!("\"{{r2}}\", \"{flag}\"]"));
     fs::write(dir.join("aligners/fake_align.toml"), aligner).unwrap();
     let (cfg, _) = config(tag, 1, |t| t);
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", cfg.to_str().unwrap(), "--adapters"])
         .arg(&dir)
         .current_dir(root())

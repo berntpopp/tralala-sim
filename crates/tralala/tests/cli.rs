@@ -16,7 +16,7 @@ fn root() -> PathBuf {
 }
 
 fn tralala(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_tralala"))
+    Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(args)
         .current_dir(root())
         .output()
@@ -560,7 +560,7 @@ fn run_cwd_sim(base: &Path, tag: &str, cwd: &Path, adapters: &Path) -> PathBuf {
         ),
     )
     .expect("cfg");
-    let run = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let run = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args([
             "simulate",
             cfg.to_str().unwrap(),
@@ -655,4 +655,22 @@ fn zero_job_paired_library_writes_empty_r2_and_tool_version() {
     let ver = prov["reads"][0]["tool_version"].as_str().unwrap_or("");
     assert!(ver.starts_with("tralala-native/"), "tool_version={ver:?}");
     let _ = fs::remove_dir_all(dir);
+}
+
+#[test]
+fn binary_is_named_tralala_sim_and_reports_version() {
+    let bin = Path::new(env!("CARGO_BIN_EXE_tralala-sim"));
+    assert_eq!(
+        bin.file_stem().and_then(|s| s.to_str()),
+        Some("tralala-sim")
+    );
+    let out = Command::new(bin)
+        .arg("--version")
+        .output()
+        .expect("run tralala-sim --version");
+    assert!(out.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout),
+        concat!("tralala ", env!("CARGO_PKG_VERSION"), "\n")
+    );
 }

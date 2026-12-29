@@ -62,7 +62,7 @@ fn run_with(
     if let Some(a) = adapters {
         args.extend(["--adapters".into(), a.display().to_string()]);
     }
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(&args)
         .current_dir(root())
         .output()
@@ -411,7 +411,7 @@ fn bad_thinning_and_paralog_configs_are_errors() {
     let dir = std::env::temp_dir().join(format!("tralala-thin-amp-{}", std::process::id()));
     fs::create_dir_all(&dir).unwrap();
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["validate", dir.join("run.toml").to_str().unwrap()])
         .output()
         .unwrap();

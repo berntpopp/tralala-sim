@@ -5,7 +5,7 @@ SHELL := /bin/bash
 MUSL_TARGET := x86_64-unknown-linux-musl
 IMAGE ?= ghcr.io/berntpopp/tralala-sim
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
-BIN := target/release/tralala
+BIN := target/release/tralala-sim
 
 .PHONY: help check check-full test test-external lint fmt deny cov schemas musl smoke packs packs-check smoke-packs bench image image-scan \
 	release-verify release-patch release-minor release-major
@@ -43,7 +43,7 @@ schemas: ## Validate packs and fixtures against the locus-pack schema (python3 +
 musl: ## Static x86_64 musl release binary
 	rustup target add $(MUSL_TARGET)
 	cargo build --release --locked --target $(MUSL_TARGET)
-	@echo "built target/$(MUSL_TARGET)/release/tralala"
+	@echo "built target/$(MUSL_TARGET)/release/tralala-sim"
 
 smoke: ## End-to-end run on the toy fixture, no external tools
 	cargo build --release --locked

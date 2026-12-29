@@ -31,7 +31,7 @@ fn run(tag: &str, copy2: &str) -> (Output, PathBuf) {
         )
         .replace("lengths = { aag = 18 }", copy2);
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", dir.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()
