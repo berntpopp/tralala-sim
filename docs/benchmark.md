@@ -106,7 +106,7 @@ Cluster: BIH HPC, `short` partition, 4 CPUs and 16 GB per task (genome-mode bwa 
 index; MaxRSS was about 10 GB). Each task (one pack, 3 to 10 sweep points) took under a minute.
 Tools: tralala 0.1.0 (static musl build), ExpansionHunter 5.0.0, bwa 0.7.18, samtools 1.23 (bioconda).
 Reference: GRCh38 no-alt analysis set, genome-mode alignment. Raw outputs stay on the cluster, under
-`<CLUSTER_PATH>>/users/<CLUSTER_USER>/tralala-bench/hg38/` (`summary.tsv`, `all.tsv`,
+`<BENCH_ROOT>/tralala-bench/hg38/` (`summary.tsv`, `all.tsv`,
 `<pack>/calls.tsv`, `<pack>/out/sweep-*/bench/`).
 
 Overall, 205 of 373 genotypes were exact (0.55). Grouped by the longer truth allele:
@@ -258,7 +258,7 @@ regions, CCD_RUNX2 `(CAR)*GAG(GCD)*`, REGION_ARX `(BGC)*<gap>(BGC)*`, DM2_CNBP
 Built on a compute node (`srun -p short`, tralala 0.2.0 at 4d8f3a0); same packs, seeds and
 settings as above. Outputs in `tralala-bench/{hg38,hg19,t2t}-4d8f3a0/` and `tralala-bench/hg38-lr/`.
 References: hg19 is the UCSC `hg19.fa` with its bwa 0.7.17 index from BIH CUBI static data
-(`<CLUSTER_PATH>`), T2T is UCSC `hs1.fa.gz`
+(`<BENCH_ROOT>/static_data`), T2T is UCSC `hs1.fa.gz`
 (T2T-CHM13v2.0, `chr*` names), indexed with `samtools faidx` and `bwa index` in a SLURM job.
 Every `truth.vcf` `REF` (62 loci per build, including the reversed ALS_NIPA1 on hg19 and the
 patched DBQD2_XYLT1) equals the build's FASTA (pysam fetch).
