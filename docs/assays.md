@@ -1,7 +1,7 @@
-# Assays (`tralala assay`)
+# Assays (`tralala-sim assay`)
 
 ```sh
-tralala assay <pack.json> <run_dir> [module]
+tralala-sim assay <pack.json> <run_dir> [module]
 ```
 
 Runs the pack's `modules` (or the one named by its key) on a finished run. It reads
@@ -12,15 +12,14 @@ build from the `##tralala_build` line of `truth.vcf`, and writes `run_dir/assay/
 {"module": "orf-motif-score/0", "pack": "ADTKD_MUC1", "build": "hg38", "haplotypes": {"<name>": {...}}}
 ```
 
-It also prints one summary line per haplotype. Module ids and params are checked when the pack
-is loaded (`tralala validate` too): an unknown id, an unknown key or a bad value is an error.
+It also prints one summary line per haplotype. Loading a pack (also with `tralala-sim validate`)
+checks module ids and params: an unknown id, unknown key, or bad value is an error.
 
-**Orientation.** Each haplotype is read in gene orientation: reverse-complemented when
-`identity.strand` is `-` (flipped once more on a build with `reverse: true`). MUC1 is on the minus
-strand of hg38, so its haplotypes (written in reference orientation) are reverse-complemented,
-which gives MucOneUp's orientation. Every coordinate in the output is 0-based half-open on the
-haplotype as written in `haplotypes.fa`. Bases other than ACGT (soft-masked ones are upper-cased)
-become `N`, which no primer or site matches.
+**Orientation.** Haplotypes are read in gene orientation. That means reverse-complementing them when
+`identity.strand` is `-`, and flipping once more on a build with `reverse: true`. MUC1 is on the minus
+strand of hg38, so its haplotypes are reverse-complemented, which matches MucOneUp. Output coordinates
+are 0-based half-open on the haplotype as written in `haplotypes.fa`. Soft-masked bases are
+upper-cased; anything other than ACGT becomes `N`, which no primer or site matches.
 
 ## `orf-motif-score/0`
 
@@ -65,18 +64,19 @@ mutant/normal/unknown, `sites`, `extension {binds, next_base, fluorophore}` for 
 
 ## Differences from MucOneUp
 
-- **A20 fixed.** MucOneUp sorts products mutant first, then normal, then cuts the list at
-  `max_products`, so with more products than the cap the mutant ones always survive the cut and
-  detection is biased. tralala keeps products in template order (forward site, then reverse
-  site), caps there, and reports `products_total` and `truncated`.
+- **No bias at the product cap.** MucOneUp sorts mutant products first, then cuts the list at
+  `max_products`, so mutants always survive the cut and detection is biased. `tralala-sim` keeps
+  template order (forward site, then reverse site), caps there, and reports `products_total` and
+  `truncated`.
 - **Variable region by coordinates.** MucOneUp finds it by translating its DNA flank constants in
-  three frames and stripping matching peptide prefixes and suffixes. tralala uses the repeat span
-  from `truth.json`. Both keep the codons that overlap the repeat; G15 checks they agree.
+  three frames and stripping matching peptide prefixes and suffixes. `tralala-sim` uses the repeat
+  span from `truth.json`. Both keep the codons that overlap the repeat; parity test G15 checks that
+  they agree.
 - **Gene strand only.** MucOneUp scores ORFs on both strands, including ones that never touch the
-  VNTR; tralala scores gene-strand ORFs that overlap the repeat.
-- **Digest by site, not by enzyme name.** MucOneUp looks the enzyme up in Biopython; tralala
-  searches `recognition_site` (G16 checks the counts against Biopython's MwoI) and reports site
-  counts, not cut positions.
+  VNTR; `tralala-sim` scores gene-strand ORFs that overlap the repeat.
+- **Digest by site, not by enzyme name.** MucOneUp looks the enzyme up in Biopython; `tralala-sim`
+  searches `recognition_site` (parity test G16 checks the counts against Biopython's MwoI) and
+  reports site counts, not cut positions.
 - **No defaults.** `min_orf_aa` and `primary_primer` are explicit params (MucOneUp: a CLI default
   of 100, and the primer named `primer_7c` if present). A base without a `fluorophore_map` entry
   gives `fluorophore: null` (MucOneUp: `"Unknown"`).

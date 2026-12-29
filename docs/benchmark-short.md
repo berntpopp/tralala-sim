@@ -1,6 +1,8 @@
-# Short-read callers on the `diverse` set
+# Short-read benchmarks
 
-Summary and headline table: [benchmark.md](benchmark.md#short-read-callers-on-the-diverse-set-2026-11-13).
+This page covers the `diverse` caller comparison, the CHM1–CHM13 real-data twin, the v5 sets and the
+targeted acceptance cells. The headline table for `diverse` is in
+[benchmark.md](benchmark.md#short-read-callers-on-the-diverse-set-2026-11-13).
 Only aggregate numbers are here; raw outputs stay on the cluster.
 
 ## The set
@@ -35,7 +37,7 @@ this branch. Simulation: 202 tasks, 4 CPUs / 16 GB, ≤ 1 min each. All callers 
 
 ## Callers
 
-| Caller | Version | Licence | Install | Notes |
+| Caller | Version | License | Install | Notes |
 |---|---|---|---|---|
 | GangSTR | 2.5.0 | GPL-2.0 | bioconda (`env-sr`) | |
 | HipSTR | 0.7 | GPL-2.0 | bioconda (`env-sr`) | |
@@ -43,12 +45,12 @@ this branch. Simulation: 202 tasks, 4 CPUs / 16 GB, ≤ 1 min each. All callers 
 | ExpansionHunter Denovo | 0.9.0 | PolyForm Strict 1.0.0 | bioconda (`env-ehdn`, py 3.9) | needs Python < 3.10 deps |
 | ScatTR | 0.2.2 | MIT or Apache-2.0 | `cargo install --git github.com/g2lab/scattr --tag 0.2.2` | the release binary needs glibc 2.38 |
 | adVNTR | 1.5.0 | BSD-3-Clause | bioconda (`env-advntr`) | + biopython 1.81, muscle 3.8.1551, networkx 1.11 (`fractions.gcd` → `math.gcd`); cascadelake nodes only (TensorFlow SIGILL on haswell/broadwell) |
-| danbing-tk | 1.3.2.5 | BSD-3-Clause | bioconda (`env-danbing`) | installed, not run: it genotypes against a pangenome graph built from assemblies, not a catalogue |
+| danbing-tk | 1.3.2.5 | BSD-3-Clause | bioconda (`env-danbing`) | installed, not run: it genotypes against a pangenome graph built from assemblies, not a catalog |
 | ExpansionHunter | 5.0.0 | PolyForm Strict 1.0.0 | bioconda | baseline, as above |
 
 ## Conventions (`tools/callers_short.py`)
 
-Every catalogue is rewritten from the run's `catalogs/straglr.bed` (pack interval, primary motif, patched loci
+Every catalog is rewritten from the run's `catalogs/straglr.bed` (pack interval, primary motif, patched loci
 already left out):
 
 - **GangSTR**: `chrom start0+1 end period motif` (1-based, closed; GangSTR has no id column, so calls are joined on
@@ -59,7 +61,7 @@ already left out):
 - **HipSTR**: `chrom start0+1 end period copies id`, periods ≤ 9 only (HipSTR's limit; MUC1, PRNP, CSTB, EIF4A3,
   VWA1 are no-calls), `--min-reads 5 --def-stutter-model --max-str-len 2000`, `--haploid-chrs chrX` for XY. Units =
   (`END` − `START` + 1 + `GB`) / period, as for LongTR.
-- **STRling** (discovery, no catalogue): `extract -g <fasta>.str`, `call`; a call is joined to a locus when it
+- **STRling** (discovery, no catalog): `extract -g <fasta>.str`, `call`; a call is joined to a locus when it
   overlaps the interval ± 100 bp on the same chromosome and its repeat unit equals the primary motif up to phase,
   strand and multiples (`AGC` ~ `CAG`); units = `allele*_est` × len(unit) / len(primary).
 - **ExpansionHunter Denovo** (discovery): `profile`, joined like STRling. Its `het_str_size` is
@@ -112,10 +114,10 @@ explained here.
 **XY** (ten X packs, one copy): EH 11/11 normal and 8/8 exp_in_read exact (native), 7/8 (ReSeq2); GangSTR 7/10 and
 5/8; ScatTR overestimates every haploid allele (+15 to +52 units): it has no ploidy option and models two copies.
 
-**adVNTR** (hg38, 24 genotypes per arm on CJD_PRNP, EPM1_CSTB, RCPS_EIF4A3, HMNR7_VWA1; ADTKD_MUC1 model still
-building): exact 4/24 native, 2/24 ReSeq2. Short alleles are right when the model's unit matches the pack's
+**adVNTR** (hg38, 24 genotypes per arm on CJD_PRNP, EPM1_CSTB, RCPS_EIF4A3, HMNR7_VWA1; ADTKD_MUC1 was run
+later, see [twin60](#twin60-truth-checked-multi-segment-interruptions-in-place)): exact 4/24 native, 2/24 ReSeq2. Short alleles are right when the model's unit matches the pack's
 (CSTB 2/3 and 2/4, PRNP 5/5 for 5/6); every allele beyond a read is a lower bound (CSTB 2/2 for 2/125, PRNP 5/7 for
-5/65), RCPS_EIF4A3 is 8/8 for every genotype (10/15 to 10/87, degenerate 20 bp units the model does not recognise)
+5/65), RCPS_EIF4A3 is 8/8 for every genotype (10/15 to 10/87, degenerate 20 bp units the model does not recognize)
 and HMNR7_VWA1 6/6 for 2/2 (the model's repeat extends past the 20 bp pack interval into similar sequence).
 
 ## Short alleles: HipSTR and GangSTR
@@ -151,7 +153,7 @@ every `normal`, `intermediate` and `exp_in_read` row was checked per locus and p
 ExpansionHunter's 0.86 on `normal` is the same length effect: every ≤ 100 bp locus row is exact (21/21) and 33/35
 per-segment rows; the misses are alleles of 117–597 bp (JBS_CBL 156 bp −1, OPDM_FAM193B −4, SCA10 −2, SCA37 −2,
 SCA27B 597 bp, SCA8 `ctg` and EP400 at 150 and 117 bp, −1), the 60 bp MUC1 and 20 bp EIF4A3 VNTRs, the
-patched DBQD2_XYLT1 (no catalogue entry) and OPDM_TBC1D7 (198 bp complex tract). The r58 result (1.00 at
+patched DBQD2_XYLT1 (no catalog entry) and OPDM_TBC1D7 (198 bp complex tract). The r58 result (1.00 at
 ≤ 100 bp) holds.
 
 ## Discrepancies
@@ -175,13 +177,13 @@ genome-wide statistic a caller derives is wrong. EHdn's depth is ~1e-6 (sizes re
 aborts ("Median of an empty array is undefined", 5 of 10 sweeps: loci on chr3, 4, 6, 9 and X): it takes depth
 from the first 23 `@SQ` contigs, which in UCSC hg19 order (chr1, chr10–chr19 with randoms, chr2, chr20, chr21)
 hold none of those loci's reads.
-GangSTR and ScatTR cannot learn insert size or depth. Spike-in into a genome-wide background (`call --background`
-with a full merge, the ponytail in `spike.py`) or genome-wide background reads (#60) would remove the workarounds.
+GangSTR and ScatTR cannot learn insert size or depth. A spike-in with a full background merge (not yet in
+`spike.py`) or genome-wide background reads (#60) would remove the need for these workarounds.
 Two loci in segmental duplications (NIID_NOTCH2NLC, OPML1_NUTM2B-AS1) have almost no proper pairs in their flanks
 (mates align to the paralogs, MAPQ 0–5), as on real data; the flank stats therefore use every local pair.
 
-Catalogue limit found (tralala, not truth): **allele classes that delete a literal of a per-segment EH region.**
-SCA17_TBP `mid_lost` (copy 2: x = 8, mid = 0, y = 9) leaves CAG×17 where the catalogue has
+Catalog limit found (tralala-sim, not truth): **allele classes that delete a literal of a per-segment EH region.**
+SCA17_TBP `mid_lost` (copy 2: x = 8, mid = 0, y = 9) leaves CAG×17 where the catalog has
 `(CAG)*CAACAGCAA(CAG)*`; EH calls x 11/15 and y 14/32 against truth 8/11 and 9/32 on both arms. `truth.json` is
 right; per-segment truth is not observable for such an allele. Reproducer: `tools/diverse.py` hg38
 SCA17_TBP XX sweep index 5 (`[{copy = 1, lengths = { y = 32 }}, {copy = 2, class = "mid_lost"}]`), then
@@ -200,7 +202,7 @@ SCA17 class above.
 truth delta). Of 71 hg38 packs, 19 single-repeat packs have a truth row in the first run (twin59). 18 multi-segment packs were not
 mapped then (see twin60 below), and 34 have no row (the truth set lists variant loci and a sample of hom-ref loci, not every locus).
 Three replicates per pack, ReSeq2 HG002 4c profile, 40x, XX; the real reads are ERR1341796 (PCR-free 2×151,
-bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own catalogue (`bench.py call --real`).
+bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own catalog (`bench.py call --real`).
 
 | | ExpansionHunter | GangSTR | HipSTR |
 |---|---|---|---|
@@ -209,9 +211,9 @@ bwa-mem on GRCh38 no-alt, duplicates marked), genotyped with each run's own cata
 
 All three callers disagree with the truth on the real reads by one unit at the same four loci (FECD3_TCF4 16/18
 vs 15/18, OPDM1_LRP12 3/8 vs 3/9, SCA10_ATXN10 15/16 vs 16/16, SCA1_ATXN1 29/30 vs 29/31). When every caller
-agrees, an error in the truth set (built partly on the CHM1 CLR assembly) or in the mapping is more likely than
-a caller error. It is the truth set. Counting units between exact hg38 flanks in spanning real reads (and
-reading T2T-CHM13, one of the two haplotypes) gives the callers' genotype at every locus:
+agrees, a truth-set or mapping error is more likely than a caller error. Here the truth set, built partly on the
+CHM1 CLR assembly, is wrong. Counting units between exact hg38 flanks in spanning real reads, and reading T2T-CHM13
+(one of the two haplotypes), gives the callers' genotype at every locus:
 
 | Locus | Truth (pack units) | Spanning reads, inner bp vs hg38 | Reads | T2T (CHM13) | Wrong haplotype |
 |---|---|---|---|---|---|
@@ -288,15 +290,16 @@ both segments, so probably the truth set again), SCA37_DAB1 (truth 7/17; callers
 three simulated replicates (23/23 for 23/28).
 
 adVNTR on ADTKD_MUC1 (diverse set): `RU count lower bounds: 3/3` with no spanning reads. A 150 bp read
-cannot span a VNTR of about 4 kb with 60 bp units, so adVNTR reports a lower bound, not a genotype. This is a
-limit of short reads, not a setup error.
+cannot span a VNTR of about 4 kb, so adVNTR reports a lower bound, not a genotype. This is a short-read limit, not a
+setup error.
 
 ## tralala caller (2026-11-15)
 
 The Rust genotyper `tralala` (berntpopp/tralala at ea1372e, 0.1.0) as `--caller tralala_caller`
 (`catalogs/trgt.bed`, `--sex`, tech/assay/PCR auto; CRAM cut to the loci first, it reads BAM only).
 
-Diverse set, ReSeq2 arm, hg38, exact / within 10 % (per allele row of `callers_short.py table`):
+Diverse set, ReSeq2 arm, hg38, exact / within 10 % (per allele row of `callers_short.py table`, so `normal`
+exact shares differ slightly from the per-genotype figures above):
 
 | Stratum | ExpansionHunter | GangSTR | HipSTR | STRling | ScatTR | tralala |
 |---|---|---|---|---|---|---|
@@ -320,19 +323,29 @@ normal loci should approach ExpansionHunter's. Not verified.
 
 ## Clinical status and gate 5 (expanded alleles, 2026-11-17)
 
-`tools/status.py SET CALLER:TAG ...` reports, on the reseq2 arm, clinical-band accuracy of the long allele (the
-pack's `ranges.bands`), missed and false pathogenic counts, and on the expanded strata (`exp_in_read`, `beyond_2x`,
-`beyond_5x`, `very_long`, `hom_expanded`) within 10 % and CI-contains-truth. tralala intervals come from the
-sweep VCF `REPCI`. Sealed sets print one pooled line. A benign allele class (pack `allele_classes` label `benign`, e.g. FRDA's
-interrupted GAAGGA allele) is judged by its label, not its count (user decision 2026-11-18): the row is right unless the
-call lands in the pathogenic band, which also counts as a false pathogenic. Only pack-mode calls (`tralala_pack`) are scored on these rows; catalogue-mode callers
-cannot see allele classes, so their rows are counted apart. Loci a run's own catalogue skipped (`catalogs/skipped.tsv`, e.g. XYLT1 on a patched
-build) are likewise counted apart for catalogue-mode callers and named in the output.
+`tools/status.py SET CALLER:TAG ...` reports on the reseq2 arm:
 
-Gate 5 (user decision 2026-11-17): an expanded call is ok when it is within 10 % of truth or its CI contains truth,
-and its clinical band is right. `status.py --gate SET BASE NEW` prints FAIL (exit code 0, like `score.py gates`) when an expanded stratum with n >= 20 drops
-by more than 0.02 and the baseline lies outside the new 95 % bootstrap CI (gate 2's rule); sealed sets print the
-verdict only. An empty new run, or no stratum shared with the baseline, is a FAIL. Exact size stays the measure elsewhere: long expansions are almost never sized exactly from short reads.
+- clinical-band accuracy of the long allele (the pack's `ranges.bands`);
+- missed and false pathogenic counts;
+- within 10 % and CI-contains-truth on the expanded strata (`exp_in_read`, `beyond_2x`, `beyond_5x`, `very_long`,
+  `hom_expanded`). tralala intervals come from the sweep VCF `REPCI`.
+
+Sealed sets print one pooled line. Two kinds of row are handled separately:
+
+- **Benign allele classes** (pack `allele_classes` label `benign`, e.g. FRDA's interrupted GAAGGA allele) are judged by
+  label, not count (user decision 2026-11-18). A row is right unless the call lands in the pathogenic band, which also
+  counts as a false pathogenic. Only pack-mode calls (`tralala_pack`) are scored here. Catalog-mode callers cannot
+  see allele classes, so their rows are counted apart.
+- **Skipped loci** (`catalogs/skipped.tsv`, e.g. XYLT1 on a patched build) are counted apart for catalog-mode
+  callers and named in the output.
+
+**Gate 5** (user decision 2026-11-17): an expanded call is ok when its clinical band is right and it is either within
+10 % of truth or has a CI that contains truth. Exact size is not required, because short reads almost never size long
+expansions exactly; it stays the measure elsewhere.
+
+`status.py --gate SET BASE NEW` prints FAIL when an expanded stratum with n >= 20 drops by more than 0.02 and the
+baseline lies outside the new 95 % bootstrap CI (gate 2's rule). An empty new run, or no stratum shared with the
+baseline, is also a FAIL. The exit code is 0 even on FAIL, like `score.py gates`. Sealed sets print the verdict only.
 
 v4 at caller rung R93 (tralala `c96916b`), ok share of expanded calls:
 
@@ -345,7 +358,8 @@ ExpansionHunter has more rows because it reports some compound loci once per cat
 
 ## v5: GC heal by default (2026-11-18)
 
-v5 is the benchmark of record for caller rungs from R99 on. v4 and every existing cell stay frozen. It is the v4 design
+A "rung" (R99, R103, ...) is a numbered caller build. v5.0 is the reference from R99, v5.1 from R103
+and v5.2 from R108. v4 and every existing cell stay frozen. It is the v4 design
 (v3 genotypes, `bwa_mem_markdup`, flank SNPs at 1.5/kb) on fresh seeds: tune base 20261801, and a sealed held-out
 seed. It adds one step per reseq2 sweep: `tools/gcheal.py --gc-run` (issue #129, route B of
 `docs/proposals/gc-run-damage.md`; user decision), then the cell's own aligner rerun on the healed
@@ -409,18 +423,21 @@ rungs from R108 on.
   reads the GC-healed FASTQs, and the cell's aligner reruns on the thinned ones. `HEAL.txt` records both tools' shas.
 - **Multi-locus sweeps:** both tools take `--reads DIR`, so heal and thin chain one locus after another (each step
   reads the previous step's FASTQs; the manifest is always the sweep's own), then the aligner runs once.
-- **Referee audits:** `tools/collapse.py SET BASE NEW` lists het -> hom call changes between two caller tags (LOST = a
-  true het collapsed, LOST_EXP = an expansion collapsed to normal, FIXED = a false het removed; sealed sets: counts only).
-  `tools/irrtruth.py LOCUS SWEEP...` counts the truth in-repeat fragments (paired, anchored) of the locus's longest
-  haplotype, stutter molecules included, to set against a caller's IRR counts. `tools/poolsrc.py SWEEP CAG,GCA,...`
-  attributes read pairs whose mates are both repeat of a motif family to their source locus: the check for pool leaks
-  in multi-locus BAMs (an expanded GCN tract feeding the CAG pool of an expanded HTT, 2026-11-19).
-  `tools/mccheck.py BASE NEW SET...` scores a caller's MC (per-motif unit counts) at compound loci against the truth
-  chains and lists the rows whose MC changes between two tags; short-read scoring ignores MC, which the VCF still ships.
-  `tools/expcard.py TAG SET...` is the expansion-only scorecard against ExpansionHunter (band, missed/false
-  pathogenic, median abs/signed error, within 10 %, REPCI, PASS) per set and motif class. `tools/colid.py BASE NEW
-  IGNORE SET...` lists which calls.tsv columns differ between two tags (an identity check). `tools/thinchk.py BASE NEW
-  SET...` audits a GQ cap: every gq/str_flags change must be a THIN_PM1 +-1 het, capped to 15 or only flagged.
+- **Referee audits:**
+  - `tools/collapse.py SET BASE NEW` lists het -> hom call changes between two caller tags. LOST = a true het collapsed,
+    LOST_EXP = an expansion collapsed to normal, FIXED = a false het removed. Sealed sets print counts only.
+  - `tools/irrtruth.py LOCUS SWEEP...` counts the true in-repeat fragments (paired, anchored) of the locus's longest
+    haplotype, stutter molecules included, for comparison with a caller's IRR counts.
+  - `tools/poolsrc.py SWEEP CAG,GCA,...` traces read pairs with both mates in repeats of a motif family to their source
+    locus. It checks for pool leaks in multi-locus BAMs, such as an expanded GCN tract feeding the CAG pool of an
+    expanded HTT (2026-11-19).
+  - `tools/mccheck.py BASE NEW SET...` scores a caller's MC (per-motif unit counts) at compound loci against the truth
+    chains and lists rows whose MC changes between two tags. Short-read scoring ignores MC, but the VCF still ships it.
+  - `tools/expcard.py TAG SET...` compares expansions only against ExpansionHunter, per set and motif class: band,
+    missed/false pathogenic, median abs/signed error, within 10 %, REPCI, PASS.
+  - `tools/colid.py BASE NEW IGNORE SET...` lists the calls.tsv columns that differ between two tags.
+  - `tools/thinchk.py BASE NEW SET...` audits a GQ cap: every gq/str_flags change must be a THIN_PM1 ±1 het, capped to
+    15 or only flagged.
 - **Check:** after thinning, the GC >= 0.85 ratio is 0.96, within the pooled-bin noise (about ±10 %) of the real
   0.91-0.94.
 - **Effect (R103, v5.1 -> v5.2 tune):** GC-rich expansions get fewer in-repeat pairs and are sized lower (e.g. the
@@ -469,10 +486,10 @@ ReSeq2 reads are 2 x 151 bp, so a read with 12 bp of flank on each side encloses
 
 Findings that shaped the caller work:
 
-- deepedge: almost no long allele there is enclosed (at most 127 bp fits; only the hexamer loci's -4 point, 126 bp, does),
-  so it measures flanking/IRR sizing. Truth-placement checks found the simulator's anchored in-repeat fragments
-  geometric (no GC-specific dropout) and 97-100 % of their in-repeat mates mapped to off-target tracts, nearly all inside the caller's sink list
-  (those scripts took 150 bp reads, a 1 bp shift at the read edge that does not change the result).
+- deepedge: this cell measures flanking/IRR sizing, because almost no long allele is enclosed. At most 127 bp fits, and
+  only the hexamer loci's -4 point (126 bp) does. Truth-placement checks found that the simulator's anchored in-repeat
+  fragments follow geometry, with no GC-specific dropout. Of their in-repeat mates, 97-100 % map to off-target tracts,
+  nearly all in the caller's sink list. Those scripts assumed 150 bp reads; the 1 bp shift does not change the result.
 - mosfrac: at 30x a 25 % clone is not separable from a germline het (the caller's mosaic-vs-het log-likelihood gap,
   summed over all fragment classes, is about 3 nats, inside the germline-het range); at 100x it is. ExpansionHunter
   reports the 25 % clone as a het in 10-13 of 15 cases.

@@ -20,7 +20,7 @@ python3 -I tools/bench.py call WORK/<case>/out --caller C --reference hg38.fa --
 python3 -I tools/sweep_long.py summary WORK --caller C --by kind,stratum,reads
 ```
 
-Callers (`tools/callers_long.py` has the catalogue conversions): LongTR 1.2, TRGT 0.5.0 (HiFi only), STRdust
+Callers (`tools/callers_long.py` has the catalog conversions): LongTR 1.2, TRGT 0.5.0 (HiFi only), STRdust
 1.3.1, TREAT (holstegelab, git), vamos 3.1.1, tandem-genotypes 1.9.2, STRkit 0.25.0, straglr 1.5.6, NanoRepeat
 1.8.3. XY runs pass `--haploid-chrs chrX,chrY` to LongTR. One SLURM task per case, 4 CPUs, 24 GB, 4 h; reruns at
 48 GB and a 90 min per-caller cap.
@@ -63,21 +63,25 @@ Cas9 (PureTarget-like, HiFi):
 | expanded | 19 | 0.74 / 1.00 | 0.53 / 0.95 | 0.74 / 1.00 | 0.63 / 1.00 | 0.42 / 0.89 | 0.21 / 0.63 | 0.16 / 0.79 | 0.11 / 0.68 | timeout |
 | very_long | 6 | 0.00 / 0.83 | 0.00 / 1.00 | 0.17 / 0.83 | 0.00 / 1.00 | 0.00 / 0.67 | 0.00 / 0.67 | 0.00 / 0.50 | 0.00 / 0.50 | timeout |
 
-Amplicon (HiFi, 38 runs): the first run failed on most cases (TREAT no call on any, TRGT, tandem-genotypes,
-STRkit and straglr none on 10–13 of 14 `normal`). The cause was in the harness and the aligner, not in the
-products (#84). The packs' primers are diagnostic PCR primers, so reads end 25–120 bp past the repeat, under
-the callers' flank defaults: TRGT `--flank-len` 250, STRkit `--flank-size` 70, tandem-genotypes `--far` 100.
-`bench.py call` now measures the reads' aligned flank and lowers these to it. TREAT's otter skips loci over 200
-reads, so `-omc` is now raised above the read depth. Rerun on the same 38 BAMs, the no-calls drop from 35 to 0
-(TRGT), 33 to 5 (tandem-genotypes), 38 to 4 (TREAT) and 30 to 8 (STRkit). TRGT is now within 2 % on 13 of 14
-`normal` and 9 of 14 `expanded`. straglr (50 bp flank, hard-coded) and NanoRepeat (minimap2 anchor mapping)
-cannot be tuned, and they still miss the cases with flanks under about 50 bp. Second, map-ont soft-clips the
-short far flank behind a repeat insertion. In DM1 `expanded`, 466 of 467 reads end inside the repeat, so callers
-see only the short allele. The `minimap2_amplicon` aligner (map-ont `--end-bonus 1000 -z 100000,100000 -r
-20000,100000`) is now used for amplicon runs in `lr-diverse.toml`. On 8 re-simulated cases it recovers the long
-allele for LongTR (DM1 expanded 4/4 → 5/74, SCA1 27/28 → 28/58, SCA3 29/30 → 30/50, FGF14 no call → 103/104),
-STRdust, TREAT and STRkit. FMR1 302 CGG (100 bp CGG-rich flank) stays clipped for LongTR. RFC1 5 kb AAGGG
-(15 bp flanks) maps to chrX, and MUC1 (6 bp flank) stays uncalled.
+Amplicon (HiFi, 38 runs): the first run failed on most cases. TREAT made no calls, and TRGT, tandem-genotypes,
+STRkit and straglr made none on 10–13 of 14 `normal`. The harness and the aligner were at fault, not the
+amplicons (#84):
+
+1. **Flank settings.** The packs use diagnostic PCR primers, so reads end 25–120 bp past the repeat. That is
+   shorter than the callers' defaults: TRGT `--flank-len` 250, STRkit `--flank-size` 70, tandem-genotypes
+   `--far` 100. `bench.py call` now measures the aligned flank and lowers these settings to match. It also
+   raises TREAT's `-omc` above the read depth, because otter skips loci over 200 reads.
+   - On the same 38 BAMs, no-calls drop from 35 to 0 (TRGT), 33 to 5 (tandem-genotypes), 38 to 4 (TREAT) and
+     30 to 8 (STRkit). TRGT is within 2 % on 13 of 14 `normal` and 9 of 14 `expanded`.
+   - straglr (50 bp flank, hard-coded) and NanoRepeat (minimap2 anchor mapping) cannot be tuned. They still
+     miss cases with flanks under about 50 bp.
+2. **Soft clipping.** map-ont clips the short far flank behind a repeat insertion. In DM1 `expanded`, 466 of
+   467 reads end inside the repeat, so callers see only the short allele. Amplicon runs in `lr-diverse.toml`
+   now use the `minimap2_amplicon` aligner (map-ont `--end-bonus 1000 -z 100000,100000 -r 20000,100000`).
+   - On 8 re-simulated cases it recovers the long allele for LongTR (DM1 expanded 4/4 → 5/74, SCA1
+     27/28 → 28/58, SCA3 29/30 → 30/50, FGF14 no call → 103/104), STRdust, TREAT and STRkit.
+   - Still failing: FMR1 302 CGG (100 bp CGG-rich flank) stays clipped for LongTR, RFC1 5 kb AAGGG (15 bp
+     flanks) maps to chrX, and MUC1 (6 bp flank) stays uncalled.
 
 Full 38-run set re-simulated with `minimap2_amplicon` and the flank-aware settings (exact / within 2 %):
 
@@ -95,26 +99,29 @@ of a 5 kb expansion yields more is the #83 calibration question.
 
 ## Findings
 
-- **Exact vs ±2 %.** At 5 kb, exact counts are rare for every caller (HiFi ≤ 0.13), but most are within
+- **Exact vs ±2 %.** On 5 kb HiFi, exact counts are rare for every caller (≤ 0.13), but most calls are within
   2 % (100 bp). ONT beats HiFi on exact calls at every stratum for LongTR, TREAT and tandem-genotypes. The
   HiFi model (PBSIM3 10 passes + ccs) carries more in-repeat stutter than real Revio data (#65), so the HiFi
   numbers are probably pessimistic.
-- **TRGT's n** is half the other callers' because it only takes HiFi; per HiFi case it matches LongTR and TREAT.
+- **TRGT** takes HiFi only, so it has no ONT results. On WGS HiFi it is close to LongTR and TREAT within 2 %,
+  but lower on exact calls in most strata.
 - **NanoRepeat** does not finish on most `very_long` cases: no result within 90 min at 48 GB (42 of 52 WGS
   cases, both Cas9 expanded and very_long). It also leaves about a third of `normal` alleles uncalled. Treat its
   `very_long` row as a runtime limit, not an accuracy number.
-- **straglr**: the columns above are the rerun with both harness fixes (all 500 WGS cases). Two harness problems caused most of its
-  "uncalled" rows. First, on X in XY, straglr's single allele was doubled into two, so 67 of 500 d30 rows
-  failed the allele count. Second, the loci BED gave only the primary motif. straglr only keeps reads whose TRF
-  motif is in that list, so it dropped GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1. Both
-  are fixed: the BED now lists every catalogue motif. On a 92-case d30 sample (every case with a straglr miss,
-  plus every fifth other case), the 184 rows went from 53/45 to 4/4 misses (HiFi/ONT). Exact calls rose from
-  15/19 to 44/57, and the mean signed error moved from −46/−72 to −2/−1 units. The 8 rows still missed are
-  XYLT1, which has no straglr catalogue entry. The other settings (`--min_support 2`, `--min_cluster_size 0.1`,
-  `--flank_size 80`; `--max_str_len` is ignored for `--loci`) match the straglr 1.5.6 defaults and were not
-  changed. Over all 500 WGS cases it now leaves 2 rows uncalled per stratum (XYLT1) and is within 2 % on
-  70–90 % of cases, up from 31–69 %; exact calls stay below LongTR and TREAT, and HiFi 5 kb alleles are
-  undercalled (mean −42 units).
+- **straglr**: the columns above are a rerun of all 500 WGS cases after two harness fixes.
+  - **Haploid X:** on X in XY, its single allele was doubled into two, so 67 of 500 d30 rows failed the allele
+    count.
+  - **Motif list:** the loci BED gave only the primary motif. straglr keeps only reads whose TRF motif is
+    listed, so it dropped GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1. The BED now
+    lists every catalog motif.
+  - **Effect on a 92-case d30 sample** (every case with a straglr miss, plus every fifth other case; 184 rows,
+    HiFi/ONT): misses fell from 53/45 to 4/4, exact calls rose from 15/19 to 44/57, and mean signed error moved
+    from −46/−72 to −2/−1 units. The 8 remaining misses are XYLT1, which has no straglr catalog entry.
+  - **Effect on all 500 cases:** 2 rows per stratum stay uncalled (XYLT1), and 70–90 % of cases are within 2 %,
+    up from 31–69 %. Exact calls stay below LongTR and TREAT, and HiFi 5 kb alleles are undercalled (mean −42
+    units).
+  - **Unchanged settings:** `--min_support 2`, `--min_cluster_size 0.1` and `--flank_size 80` match the straglr
+    1.5.6 defaults. `--max_str_len` is ignored for `--loci`.
 - **Mosaic** (somatic spread, 8 cases): no caller gets more than 3/8 exact.
 - **vamos** reports per-unit composition. Mean composition accuracy is 0.93–0.96 at normal to expanded, 0.77/0.86
   (HiFi/ONT) at 5 kb, 0.63–0.66 on mosaic cases.
@@ -141,26 +148,45 @@ signed error of +38 units. On amplicons it is the best on `normal` exact (0.79, 
 
 ## ONT adaptive-sampling panels (#162, 2026-11-19)
 
-Real ONT R10.4.1 adaptive-sampling panel reads (pooled aggregates over 7 samples at C9orf72, RFC1, FMR1, HTT and DMPK)
-are far shorter and noisier than `native_ont` (HG002 sup WGS): read length q50 about 6 kb against 25-31 kb, and about
-1 % each of mismatches, insertions and deletions against 0.3 / 0.1 / 0.1 %. Short reads matter at expansions: they end
-inside the repeat (censored reads), the main evidence on real data, which `native_ont` WGS cells almost never produce.
-`adapters/native_ont_panel.toml` carries the panel read length and error rates; combine it with the wgs library's
-existing `adaptive = { buffer_bp, reject_len, enrichment, repeat_start_bp }` block. Panel recipe (C9orf72, coverage 6):
-`adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0, repeat_start_bp = 200 }`;
-`repeat_start_bp` ejects reads that start inside a repeat, which real panels never keep (#162). First validation (before
-the #162 tail refit): read length q10/50/90
-2.2-2.7 / 6.3-6.4 / 10.1-10.3 kb, mismatches and deletions 1.0 %, 16-25 reads at the tract (real 18-38), and at a
-1600-unit allele 6 spanning (the normal allele) : 19 censored reads. Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read length alone gives:
-the native param `gc_run_stall` (per-bp stop probability inside G/C runs >= 12 bp, single-end reads only) models pore
-stalls (the panel adapter's current values and their fit are in its TOML comments; this paragraph used 0.002). With it, a 144-unit allele keeps 8 spanning (both alleles) : 12 censored and
-a 400-unit allele no spanning read of its own (7 spanning, all the normal allele : 16 censored). Soft-clipped ends: `end_junk` (now 0.015: 3' clips > 10 % on reads
-clear of the tract 7.5 %, real 6.8 %).
+Real ONT R10.4.1 adaptive-sampling panel reads (pooled aggregates over 7 samples at C9orf72, RFC1, FMR1,
+HTT and DMPK) are much shorter and noisier than `native_ont` (HG002 sup WGS):
+
+| | Panel | `native_ont` |
+|---|---|---|
+| read length, q50 | about 6 kb | 25-31 kb |
+| mismatches / insertions / deletions | about 1 % each | 0.3 / 0.1 / 0.1 % |
+
+Short reads matter at expansions because many end inside the repeat. These *censored* reads are the main
+evidence on real data, but `native_ont` WGS cells almost never produce them.
+
+**Setup.** `adapters/native_ont_panel.toml` sets the panel read length and error rates. Combine it with the
+wgs library's `adaptive = { buffer_bp, reject_len, enrichment, repeat_start_bp }` block. For C9orf72 at
+coverage 6:
+`adaptive = { buffer_bp = 10000, reject_len = { mean = 600, sd = 200 }, enrichment = 5.0, repeat_start_bp = 200 }`.
+`repeat_start_bp` ejects reads that start inside a repeat, which real panels never keep (#162).
+
+**First validation** (before the #162 tail refit):
+
+- Read length q10/50/90 is 2.2-2.7 / 6.3-6.4 / 10.1-10.3 kb; mismatches and deletions are 1.0 %.
+- The tract gets 16-25 reads (real 18-38). A 1600-unit allele gives 6 spanning reads (the normal allele) and
+  19 censored.
+
+**Pore stalls.** Real expanded alleles keep about one spanning read against 8-9 censored, fewer than read
+length alone predicts. The native parameter `gc_run_stall` models this as a per-bp stop probability inside
+G/C runs >= 12 bp (single-end reads only). The results below used 0.002; current values and their fit are in
+the adapter's TOML comments.
+
+- 144-unit allele: 8 spanning (both alleles), 12 censored.
+- 400-unit allele: 7 spanning (all from the normal allele), 16 censored.
+
+**Soft-clipped ends.** `end_junk` is now 0.015. Among reads clear of the tract, 7.5 % have 3' clips > 10 %
+(real 6.8 %).
 
 ## Repeat slips by length, three platforms (2026-11-29)
 
-Superseded by the clean-locus table below: about 7 % of these loci carry real HG002 alleles, which inflated every
-column. These are the read-level whole-unit changes at GIAB HG002 TR v1.0.1 Tier1 hom-ref pure repeats. Loci come from the
+**Superseded by [Clean loci](#clean-loci-2026-11-29-refit) below.** About 7 % of these loci carry real HG002
+alleles, which inflated many of the real-data values. The table shows read-level whole-unit changes at pure
+repeats listed as hom-ref in GIAB HG002 TR v1.0.1 Tier1. Loci come from the
 longest exact run in each Tier1 region with deltas 0/0. Every read spanning the interval ±20 bp contributes its net
 CIGAR length change inside the interval, in units, with ±3-unit outliers trimmed. The table gives the share of reads
 ±1 unit off. The sim column is measured with the same loci and counting, on a sim over the same regions where every
@@ -190,10 +216,11 @@ Real ONT at exact lengths is 0.198 / 0.264 / 0.316 / 0.306 / 0.310 at 12–13 / 
 
 ### Clean loci (2026-11-29 refit)
 
-Deltas 0/0 do not make a locus hom-ref: at 77 of 1107 loci the reads of one or both phased haplotypes (HP tags) sit at
-one nonzero offset on both HiFi and ONT, and 33 of them have a length record in the GIAB TR VCF itself. The correct
-selection also needs every caller TN (Tier1 BED column 5 `TN_TN_TN`). Below, only the 874 loci whose HiFi and ONT
-haplotypes both read the reference (same counting, minimap2 for real and sim). The sim columns are the refit params.
+Deltas of 0/0 do not prove a locus is hom-ref. At 77 of 1107 loci, the reads of one or both phased haplotypes
+(HP tags) sit at one nonzero offset on both HiFi and ONT; 33 of these have a length record in the GIAB TR VCF
+itself. A correct selection also needs every caller to be TN (Tier1 BED column 5 `TN_TN_TN`). The table uses
+only the 874 loci where both HiFi and ONT haplotypes read the reference. Counting is as above, with minimap2
+for real and sim reads. The sim columns use the refit parameters.
 
 | period, units | loci | ONT | sim native_ont | HiFi | sim native_hifi | Illumina | sim background_slips |
 |---|---|---|---|---|---|---|---|
@@ -204,7 +231,7 @@ haplotypes both read the reference (same counting, minimap2 for real and sim). T
 | 4, 8–12 / 12–20 | 129 / 108 | 0.012 / 0.031 | 0.019 / 0.023 | 0.009 / 0.027 | 0.011 / 0.029 | 0.002 / 0.003 | 0.002 / 0.004 |
 
 ±2 units: ONT 0.022 / 0.031 / 0.052 (period 2; sim 0.019 / 0.037 / 0.053), HiFi <= 0.008 (sim <= 0.005), Illumina
-<= 0.007. Illumina is now near zero, so the HiFi and ONT slips are platform error. The earlier fits ran 2-4x high at
-periods 3-4 and about 10x high in the HiFi ±2 tail; the old `background_slips` setting was about 7x too strong.
-A read-level critic separates real from sim HiFi at the clean loci with locus-bag AUC 0.854 before and 0.753 after
-(bin2 e1bag.py).
+<= 0.007. Illumina is now near zero, so the HiFi and ONT slips are platform error. The earlier fits were 2-4x
+too high at periods 3-4 and about 10x too high in the HiFi ±2 tail; the old `background_slips` setting was
+about 7x too strong. A classifier that separates real from simulated HiFi reads at the clean loci dropped from
+a locus-bag AUC of 0.854 to 0.753 after the refit (lower is more realistic; bin2 e1bag.py).

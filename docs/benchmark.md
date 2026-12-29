@@ -1,9 +1,12 @@
-# Benchmark: ExpansionHunter against truth.vcf
+# Benchmarks: repeat callers against truth.vcf
 
-`tools/bench.py` checks tralala end to end with a real STR caller. It runs ExpansionHunter on a run's
-aligned BAMs with the run's own `catalogs/expansionhunter.json`, joins the calls to `truth.vcf` on the
-locus id and compares repeat counts as unphased multisets. TRGT runs only as v0.5.0, the last
-release under its BSD-style licence (issue #4, [below](#trgt-v050-hg38-hifi)).
+On this page, `tralala-sim` (or `tralala` in older historical notes) is the simulator. The Rust caller
+is called `tralala-caller`.
+
+`tools/bench.py` tests the simulator end to end with real STR callers. By default it runs
+ExpansionHunter on a run's aligned BAMs with the run's own `catalogs/expansionhunter.json`, joins the
+calls to `truth.vcf` on the locus id and compares repeat counts as unphased multisets. TRGT runs only
+as v0.5.0, the last release under its BSD-style license (issue #4, [below](#trgt-v050-hg38-hifi)).
 
 ```sh
 # local: run dirs or sweep dirs (sweep.tsv) whose library aligns (align = { native_basic = "bwa_mem" })
@@ -53,12 +56,12 @@ against a no-alt simulation). If the background depth in 5 kb next to a window d
 
 Only the background within 10 kb of each window is copied (with mates elsewhere, `samtools view
 -P`), not the whole 40 GB genome. That is equivalent for ExpansionHunter 5 in its default seeking
-mode: it reads the catalogue region ± `--region-extension-length` (1000 bp) and the catalogue's
-`OfftargetRegions` (used only by `RareRepeat` entries), plus mates. tralala's catalogues hold `Repeat`
-entries without off-target regions, so EH sees the same reads as on a full merge; a catalogue with
+mode: it reads the catalog region ± `--region-extension-length` (1000 bp) and the catalog's
+`OfftargetRegions` (used only by `RareRepeat` entries), plus mates. `tralala-sim`'s catalogs hold `Repeat`
+entries without off-target regions, so EH sees the same reads as on a full merge; a catalog with
 `OfftargetRegions` is a hard error. It stops being equivalent for streaming mode, genome-wide tools
-(ExpansionHunter Denovo, which collects IRRs anywhere) or a region extension beyond 10 kb; those
-need the full merge (the ponytail in `spike.py`).
+(ExpansionHunter Denovo, which collects in-repeat reads anywhere) or a region extension beyond 10 kb.
+Those need a full merge, which `spike.py` notes as a possible upgrade.
 
 `--background-extra BED` widens the subset for callers that rescue mates and sweep sink tracts
 (tralala-caller): the BED regions are copied whole (for example the caller's sink BED, chrM and known
@@ -68,26 +71,37 @@ expansion's in-repeat reads then align, and their mates land, where bwa puts the
 next to real pileups and unrelated pure repeats of the same motif. Without it, a mate-rescue guard or
 a sink sweep never meets a pileup on simulated data.
 
-A consequence: with `flank_bp` (2000) larger than EH's extension plus a read, every read EH looks at
-comes from the simulation, so EH calls cannot change. Real reads only reach EH when the flank is
-shorter than ~1.2 kb or a caller looks further. The real-background effects that remain are reads
-from elsewhere mismapped into the window, which the method removes along with the window's own
-reads (an EHdn-style limit), and a coverage step at the window edges.
+With `flank_bp` = 2000, every read EH looks at is simulated, so a spike-in cannot change its calls.
+Real reads matter only when the flank is shorter than ~1.2 kb or a caller looks further out. Two
+limits remain: the method also removes reads mismapped into the window from elsewhere (as in EHdn),
+and coverage can step at the window edges.
 
-`--reads short-wide` keeps the native simulator but draws real-library template lengths (`native_illumina_pcrfree`:
-lognormal, mean 411, sd 177, the HG002 NovaSeq PCR-free profile). Use it, or ReSeq2, whenever a caller sizes alleles
-longer than a read from paired inserts: `native_basic`'s 400 ± 50 hides that bias (caller ws-29: EIF4A3 10/10 called
-8/8 only under wide fragments). `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem_markdup" }`: ReSeq2's
-duplicate families flagged 0x400, as in a real pipeline; sets frozen before 2026-11-16, v1-v3, used `bwa_mem`). It needs
-`--reseq-profile P.reseq` with `P.reseq.ipf` next to it; `config` copies `adapters/` to
-`<config dir>/adapters/` with `reseq2.toml`'s `params` set to both, and that copy is what `simulate
---adapters` takes (`scripts/bench-slurm.sh` picks it up when present). `--snps-per-kb X`
-adds `[emit] snps = { random_per_kb = X, region = "flanks" }`; the default 0 writes the same config as
-before. Besides the columns below, `call` writes tolerant metrics against truth `REPCN`, per sorted
-allele: `within1` (|call - truth| <= 1), `within5pct` and `within10pct` (<= max(1, 5 % or 10 % of
-truth)), `signed_err` (sum of call - truth), `ci_contains` (ExpansionHunter only: both truth alleles
-inside `REPCI`; empty for the long-read callers) and `stratum`, the locus's longer truth allele in bp
-(`<=100`, `101-150`, `151-300`, `301-1000`, `>1000`; per-segment rows take their locus's stratum).
+### Read options (`config`)
+
+- `--reads short-wide` keeps the native simulator but draws template lengths from a real library
+  (`native_illumina_pcrfree`: lognormal, mean 411, sd 177, the HG002 NovaSeq PCR-free profile). Use it,
+  or ReSeq2, when a caller sizes alleles longer than a read from paired inserts. `native_basic`'s
+  400 ± 50 hides that bias: EIF4A3 10/10 is called 8/8 only with wide fragments.
+- `--reads short-reseq` replaces `native_basic` with ReSeq2 (`align = { reseq2 = "bwa_mem_markdup" }`).
+  Duplicate families are flagged 0x400, as in a real pipeline. Sets frozen before 2026-11-16 (v1-v3)
+  used `bwa_mem`.
+- `--reseq-profile P.reseq` is required with `short-reseq` and needs `P.reseq.ipf` next to it. `config`
+  copies `adapters/` to `<config dir>/adapters/` and sets both paths in `reseq2.toml`'s `params`. Pass
+  that copy to `simulate --adapters`; `scripts/bench-slurm.sh` picks it up when present.
+- `--snps-per-kb X` adds `[emit] snps = { random_per_kb = X, region = "flanks" }`. The default 0 adds
+  nothing.
+
+### Tolerant metrics (`call`)
+
+Besides the columns below, `call` compares each sorted allele with truth `REPCN`:
+
+- `within1`: |call - truth| <= 1.
+- `within5pct`, `within10pct`: error <= max(1, 5 % or 10 % of truth).
+- `signed_err`: sum of call - truth.
+- `ci_contains`: both truth alleles lie inside `REPCI` (ExpansionHunter only; empty for the long-read callers).
+- `stratum`: the locus's longer truth allele in bp (`<=100`, `101-150`, `151-300`, `301-1000`, `>1000`).
+  Per-segment rows take their locus's stratum.
+
 `summary` adds `within1_rate` and `within10pct_rate` (`NA` for TSVs from an older `bench.py`).
 
 `config` writes an XX sample with copy 1 sampled from the pack and copy 2 swept over the pack's
@@ -118,9 +132,9 @@ Overall, 205 of 373 genotypes were exact (0.55). Grouped by the longer truth all
 | single repeat segment | > 140 bp (longer than a 150 bp read) | 121 | 8 (0.07) |
 | multi-segment or mixed motif (RUNX2, XYLT1, CNBP, HTT, TBP, EIF4A3, PRNP, ATXN8OS) | any | 50 | 1 |
 
-When both alleles fit inside a read, ExpansionHunter recovered every truth genotype exactly. That
-covers truth.vcf coordinates, `REPCN`, the catalogue interval and the haplotype assembly on every
-single-segment hg38 pack. Errors at more than 140 bp are the caller's limit: no read spans the allele,
+At single-segment loci with both alleles ≤ 100 bp, ExpansionHunter recovered every truth genotype
+exactly. This checks the `truth.vcf` coordinates, `REPCN`, the catalog interval and the haplotype
+assembly. Errors at more than 140 bp are the caller's limit: no read spans the allele,
 and EH's estimate from flanking and in-repeat reads comes with a wide `REPCI`, which usually holds the
 truth.
 
@@ -196,7 +210,7 @@ repeat units):
 
 Caller limitations (no tralala bug):
 - **Alleles longer than the read** (FRA*, GDPAG, SCA10, SCA27B, SCA36, NME, OPDM*, JBS ...): EH
-  underestimates. With 150 bp reads this is expected.
+  underestimates, as expected with 150 bp reads.
 - **101–140 bp alleles** (6 genotypes: EIEE1_ARX 34, FRAXE_AFF2 39, HFG_HOXA13-I/III 44, SBMA_AR
   27/38, SCA4_ZFHX3 46): only a few reads span the allele with flank on both sides. In SBMA_AR
   sweep-0005 (27/38), one read from the 27-CAG haplotype spans the repeat (Poisson mean about 5; read
@@ -205,25 +219,25 @@ Caller limitations (no tralala bug):
   codon is a mismatch to EH. Short alleles are still called exactly, but EH's call at 100+ bp
   becomes a lower bound.
 
-Catalogue limitations: the EH structure is a single `(primary)*` over the whole interval (a ponytail
-in [outputs.md](outputs.md)). With mixed segments it cannot match truth `REPCN`. For CNBP, HTT, TBP and
+Catalog limitations: in this run the EH structure is a single `(primary)*` over the whole interval
+(see [outputs.md](outputs.md)). With mixed segments it cannot match truth `REPCN`. For CNBP, HTT, TBP and
 PRNP, `al_units` often matches and `REPCN` (counted segments only) does not. HTT 26/26 was called 28/37,
 because the CCG tail is read as impure CAG.
 
-Tralala defects found by this run (catalogue emission, not truth); status after the run:
+Tralala defects found by this run (catalog emission, not truth); status after the run:
 1. **Primary motif ignores `counted_segments`.** `emit::motifs` takes the first repeat segment
-   (or the first `pathogenic` class). CCD_RUNX2 counts `polyA` (GCN), but the catalogue says
+   (or the first `pathogenic` class). CCD_RUNX2 counts `polyA` (GCN), but the catalog says
    `(CAA)*`, the first unit of the fixed polyQ segment. EH calls are meaningless there, e.g. truth
    13/4, EH 1/28. RCPS_EIF4A3 takes its motif from the weight-0 pathogenic class (unit C), which no
    default allele contains. Fix: take the primary motif from the counted segments, or emit
-   per-segment EH regions (the ponytail's upgrade path).
+   per-segment EH regions.
    **Fixed (726ba1b):** the primary motif comes from `counted_segments` when set (CCD_RUNX2 →
-   `(GCG)*`). RCPS_EIF4A3 is unchanged: its 20 bp VNTR units fit a single-motif catalogue poorly.
-2. **Patched builds yield an unusable catalogue.** DBQD2_XYLT1 on hg38 patches a 15 bp reference
+   `(GCG)*`). RCPS_EIF4A3 is unchanged: its 20 bp VNTR units fit a single-motif catalog poorly.
+2. **Patched builds yield an unusable catalog.** DBQD2_XYLT1 on hg38 patches a 15 bp reference
    interval with 256 bp from T2T, so every simulated allele is a 235–270 bp insertion. EH gets a 15 bp
-   `(GCC)*` region and calls one allele as 1 unit. truth.vcf is correct (REF = hg38). The catalogue
+   `(GCC)*` region and calls one allele as 1 unit. truth.vcf is correct (REF = hg38). The catalog
    should flag or skip patched loci.
-   **Fixed (726ba1b):** patched loci are left out of every catalogue and listed in
+   **Fixed (726ba1b):** patched loci are left out of every catalog and listed in
    `catalogs/skipped.tsv`.
 3. **Symlinked FASTA (usability).** tralala canonicalizes the FASTA path, so in genome mode it looks
    for the bwa index next to the symlink's target, not next to the link. A cluster symlink farm
@@ -248,7 +262,7 @@ Every per-segment miss is an allele at or beyond the read length. CCD_RUNX2 stil
 its tracts are multi-state chains, so EH gets one `(GCG)*` over polyQ + spacer + polyA and its
 count is the whole interval (error ≈ polyQ length, 41–48). The fix is the ledger's upgrade path,
 per-run EH regions for multi-state chains.
-**Fixed after this run (not yet re-benchmarked):** multi-unit tracts get IUPAC-motif segment
+**Fixed after this run (CCD_RUNX2 and DM2_CNBP re-measured at 4d8f3a0, below):** multi-unit tracts get IUPAC-motif segment
 regions, CCD_RUNX2 `(CAR)*GAG(GCD)*`, REGION_ARX `(BGC)*<gap>(BGC)*`, DM2_CNBP
 `(CAGG)*(CAGA)*(CA)*` (see [outputs.md](outputs.md)).
 
@@ -266,7 +280,7 @@ patched DBQD2_XYLT1) equals the build's FASTA (pysam fetch).
 ### ExpansionHunter per build
 
 `Longer allele` groups locus rows by the longer truth allele; per-segment rows (`<locus>_<segment>`,
-now emitted for most packs) are counted on their own. DBQD2_XYLT1 (patched, no catalogue entry)
+now emitted for most packs) are counted on their own. DBQD2_XYLT1 (patched, no catalog entry)
 is a no-call on hg19 and hg38.
 
 | Longer allele | hg38 | hg19 | T2T |
@@ -297,7 +311,8 @@ hg19, 4/4) or patched-locus error on hg19 or T2T.
 | CCHS_PHOX2B, EIEE1_ARX, HFG_HOXA13-I/III | 5/6, 3/4, 4/5, 5/6 | all exact |
 | HD_HTT, SCA17_TBP, SCA8_ATXN8OS | 13/14, 8/12, 7/12 | unchanged |
 
-Every remaining per-segment miss (26 of 191 rows) is a tract of 45+ units, longer than a read.
+Every remaining per-segment miss (26 of 191 rows) is a long tract, near or beyond the read length:
+45+ units, or the 264 bp CJD_PRNP allele.
 
 ### Long reads (hg38): LongTR, straglr, strkit
 
@@ -308,7 +323,7 @@ strkit 0.25.0 (pip; `--respect-ref`). SLURM array, 2 CPUs and 6 GB per pack; a p
 MaxRSS 1.7 GB. Delivered depth is lower than 30x: reads are clipped to the ~4 kb haplotype and ccs
 drops ZMWs under rq 0.99 (SCA7: 27 HiFi and 35 ONT reads for two haplotypes).
 
-Long-read callers report allele length over the catalogue interval, so they are scored on
+Long-read callers report allele length over the catalog interval, so they are scored on
 `al_units` (allele bp / primary motif length), not `REPCN`. For multi-segment loci (HD_HTT,
 CCD_RUNX2, DM2_CNBP, CJD_PRNP ...) `REPCN` counts only `counted_segments` and is never matched (exact
 0 everywhere), while LongTR's calls equal `al_units` (CCD_RUNX2: truth `REPCN` 13/4, interval units
@@ -338,46 +353,45 @@ Findings (tralala or its interfaces):
    `$TMPDIR/thread.0_0.sim.hifi.bam` and one fails (`BAM merge: Cannot open file
    .../thread.0_0.sim.hifi.bam`, SCA7, copy 2). `threads = 1` works. **Fixed:** every command
    runs with `TMPDIR` = `tralala.tmp/` in its own job directory (docs/adapters.md).
-2. **strkit misses insertions at the catalogue start.** minimap2 left-aligns a CAG insertion onto
+2. **strkit misses insertions at the catalog start.** minimap2 left-aligns a CAG insertion onto
    or before the padding base, outside the BED interval (SCA7 12/60: 5 of 6 inspected 60-unit HiFi reads
    carry their 145–150 bp insertion just before 1-based 63912685, the padding base; the BED starts at
-   0-based 63912685). With tralala's `strkit.bed`,
+   0-based 63912685). With `tralala-sim`'s `strkit.bed`,
    strkit counts those reads as the 10-unit reference and calls 10/59; with the start moved 1 bp left
    it calls 12/59. LongTR and straglr add flanks themselves and are unaffected. The interval follows
-   STRchive, so this is a catalogue/caller interaction. **Fixed:** `strkit.bed` now starts at the
-   padding base (start − 1), as STRchive's own strkit catalogue does for most loci; the
-   "BED start − 1" rows above are what that catalogue gives. Other catalogues and `truth.vcf`
+   STRchive, so this is a catalog/caller interaction. **Fixed:** `strkit.bed` now starts at the
+   padding base (start − 1), as STRchive's own strkit catalog does for most loci; the
+   "BED start − 1" rows above are what that catalog gives. Other catalogs and `truth.vcf`
    are unchanged (docs/outputs.md).
 3. **straglr cannot parse tralala read names.** straglr 1.5.6 splits read names on `:`
    (`tre.py rescue_missed_clipped`), so `tll:<fp>:<hap>:<n>` crashes it on loci with clipped reads
    (FRA12A, FRA2A, FRAXE, C9orf72, FMR1). `bench.py` hands straglr a copy with `_` instead. Upstream
-   bug; tralala keeps its read names (documented in docs/outputs.md).
+   bug; `tralala-sim` keeps its read names (documented in docs/outputs.md).
 
 Caller limits (no tralala bug): straglr merges alleles closer than `--min_cluster_d` (10 bp) and
 reports one allele, and on mixed-motif loci it measures only the primary-motif run (0 on HD_HTT,
 CCD_RUNX2, DM2_CNBP). strkit crashes (`ZeroDivisionError`) when no locus has reads (SCA8_ATXN8OS
-sweep-0005 HiFi; the empty DBQD2 catalogue is skipped by `bench.py`).
+sweep-0005 HiFi; the empty DBQD2 catalog is skipped by `bench.py`).
 
-Not covered: ReSeq2 error profiles, long reads on hg19/T2T, genome-mode minimap2, and the seven
+This run did not cover ReSeq2 error profiles, long reads on hg19/T2T, genome-mode minimap2, or the seven
 packs without length bands.
 
 ## TRGT v0.5.0 (hg38 HiFi)
 
-**Licence and version.** Only TRGT **v0.5.0** is run. It is the last release published under the
-repository's `LICENSE.txt`, a BSD-3-Clause-Clear-style licence ("Copyright (c) 2020-2021, Pacific
-Biosciences of California, Inc. ... Redistribution and use in source and binary forms, with or without
-modification, are permitted (subject to the limitations in the disclaimer below) ... NO EXPRESS OR
-IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE GRANTED BY THIS LICENSE"), with no restriction on
-the kind of input data. Checked on GitHub: tag `v0.5.0` (2023-09-18) is commit eb42ed26, which has
-`LICENSE.txt` (sha256 `49c67a3e...2899`). Commit 2b523103 ("Code release", 2023-11-02) replaced it with
-the Pacific Biosciences Software License Agreement (`LICENSE.md`), which limits use to data from a PacBio
-instrument; v0.7.0 (2023-12-11) and every later release come under that licence and are not run here
-(see `.planning/research/07-decisions/licensing-parity-release.md` #4). There is no v0.6.0 release.
-Installed from the GitHub release asset `trgt-v0.5.0-linux_x86_64.gz` (sha256 `d16deb99...923a`, a
-static binary reporting `trgt 0.5.0-a70fa16`) into its own directory on the cluster
-(`tralala-bench/env-trgt/`, with the `LICENSE.txt` from eb42ed26 next to it), not from bioconda and
-not into the long-read env. The binary's `--help` says "Research Use Only and not for use in
-diagnostic procedures"; v0.5.0's README calls it pre-release software for research use.
+**License and version.** Only TRGT **v0.5.0** is run, because its license does not restrict the kind
+of input data.
+
+- **v0.5.0** (tag of 2023-09-18, commit eb42ed26) is the last release under `LICENSE.txt` (sha256
+  `49c67a3e...2899`), a BSD-3-Clause-Clear-style license. It permits use and redistribution and
+  grants no patent rights.
+- **Later releases** use the Pacific Biosciences Software License Agreement (`LICENSE.md`, added in
+  commit 2b523103, 2023-11-02), which limits use to data from a PacBio instrument. This covers
+  v0.7.0 (2023-12-11) and everything after it, so none of them is run here. There is no v0.6.0.
+- **Install:** the GitHub release asset `trgt-v0.5.0-linux_x86_64.gz` (sha256 `d16deb99...923a`, a
+  static binary reporting `trgt 0.5.0-a70fa16`), not bioconda. It has its own directory,
+  `tralala-bench/env-trgt/`, with the `LICENSE.txt` from eb42ed26 next to it.
+- **Intended use:** `--help` says "Research Use Only and not for use in diagnostic procedures". The
+  v0.5.0 README calls it pre-release software for research use.
 
 **Setup.** `bench.py call --caller trgt` on the existing hg38 long-read runs (`hg38-lr`, same
 simulations as the LongTR/straglr/strkit table above; HiFi BAMs only, TRGT is a HiFi caller),
@@ -395,7 +409,7 @@ MaxRSS 160 MB. Outputs in `tralala-bench/hg38-trgt/` (`agg.md`, `<pack>/calls.tr
   ccs FASTQ, so they carry none. For these results `bench.py` added `rq:f:0.99`, the pbccs `--min-rq`
   every read passed; it still does for BAMs without `rq` (finding 2).
 
-TRGT reports allele length `AL` (bp over the catalogue interval), scored as `AL` / primary motif length
+TRGT reports allele length `AL` (bp over the catalog interval), scored as `AL` / primary motif length
 against `al_units`, like LongTR. LongTR columns repeat the HiFi rows above.
 
 | Longer allele | LongTR al_units | LongTR ±1u/2% | TRGT al_units | TRGT ±1u/2% |
@@ -406,7 +420,7 @@ against `al_units`, like LongTR. LongTR columns repeat the HiFi rows above.
 | > 1000 bp | 2/22 | 22/22 | 0/22 | 22/22 |
 | all | **271/373** | **363/373** | 235/373 | 360/373 |
 
-Both no-call the six DBQD2_XYLT1 genotypes (patched build, no catalogue entry). Every other genotype
+Both no-call the six DBQD2_XYLT1 genotypes (patched build, no catalog entry). Every other genotype
 gets a call. TRGT is within 2 % as often as LongTR but exact less often: of its wrong alleles 142 are
 under the truth and 2 over (LongTR HiFi: 85 under, 19 over), mostly by one unit (all 9 TRGT misses at
 ≤ 100 bp are a single allele 1–2 units short, e.g. SCA7 12/27 called 12/26). This is the same
@@ -420,7 +434,7 @@ Multi-segment loci (CCD_RUNX2, HD_HTT, DM2_CNBP ...) never match `REPCN` (counte
 every long-read caller; CCD_RUNX2 matches `al_units` 6/6.
 
 Findings (tralala or its interfaces):
-1. **`trgt.bed` was TRGT ≥ 0.7.0 syntax.** With v0.5.0, the only release whose licence allows
+1. **`trgt.bed` was TRGT ≥ 0.7.0 syntax.** With v0.5.0, the only release whose license allows
    simulated data, `STRUC=<TR>` crashed per locus without failing the run. Fixed: `trgt.bed` now
    carries the explicit `(motif)n...` structure from the pack segments (docs/outputs.md), which
    v0.5.0 parses and current TRGT ignores. Checked at 5cfb408 (`trgt-check-5cfb408/`): v0.5.0
@@ -437,7 +451,7 @@ No truth or coordinate issue: for SCA7 23/33 TRGT's `AL` (69,99) equals truth `A
 
 ## Read realism: ReSeq2 vs native_basic (2026-11-13, issue #58)
 
-Same 64 hg38 packs and sweeps as above, ExpansionHunter 5.0.0, tralala 0.3.0 (11eedbe), three seeds
+64 hg38 packs (the runs above used 62) with the same sweep design, ExpansionHunter 5.0.0, tralala 0.3.0 (11eedbe), three seeds
 (`--seed 1/2/3`), so 1,287 genotypes per arm. Arms: `native_basic` (uniform fragments, substitutions
 only, Q30), and `reseq2` 2.0.3 with the `Hs-Nova-TruSeq` profile (errors, qualities, GC and fragment
 bias learned from a real NovaSeq run). A third arm, ReSeq2 plus 1 random flank SNP per kb (seed 1
@@ -456,9 +470,8 @@ only), changed nothing for EH, which does not phase. Outputs: `tralala-bench/r58
   (alleles > 100 bp), ±10 % got worse in 11 GC-only loci and better in 1 (20 unchanged), vs 12 worse
   and 9 better for the other motifs. That is the learned GC coverage bias, the effect EH's authors saw
   for FMR1 in real PCR WGS. Use ReSeq2 (`--reads short-reseq`) for short-read benchmarks.
-- Not modelled yet: genome-wide background reads (#60); PCR/PCR-free stutter and GC presets (#61)
-  exist but are provisional and were not used here; the
-  sim-vs-real twin comparison (#59) will say how much of the real gap remains.
+- Not used here: genome-wide background reads (#60) and the PCR/PCR-free stutter and GC presets (#61),
+  which are provisional. The spike-in (#60) and sim-vs-real (#59) results are below.
 
 ## Spike-in smoke into HG002 (2026-11-13, issue #60)
 
@@ -485,8 +498,9 @@ were removed and 761–1,021 simulated ones added.
   supplementary piece in the padded region pulls its primary's mate in, but not the other primary).
   EH never looks there.
 
-Spike-in is therefore a no-op for EH at the bench defaults; it matters for callers or settings that read
-outside the simulated window, and is the base for the genome-wide variant (streaming EH, EHdn).
+At the bench defaults, spike-in therefore does not change EH calls. It matters for callers or settings
+that read outside the simulated window, and is the starting point for a genome-wide version (streaming
+EH, EHdn).
 
 ## Sim-vs-real read realism (`tools/realism.py`, 2026-11-13, issue #59)
 
@@ -527,8 +541,7 @@ Ranked genotype-independent gaps (ReSeq2 arm):
 
 1. **Insert size.** The `Hs-Nova-TruSeq` profile gives fragments ~135 bp longer than this NovaSeq PCR-free
    library (median 514 vs 377); per locus the same. This is the largest gap by far and matters for EH (more
-   spanning pairs and IRR mates); fit a fragment-length profile to the target library or expose a
-   fragment-length override for ReSeq2.
+   spanning pairs and IRR mates). The HG002-trained profile below closes it.
 2. **Missing germline variation in the flanks.** Real flank reads carry more single mismatches (15 % vs 11 %):
    HG002's SNPs (~1 per kb) are absent from the simulated haplotypes. The `r58-reseq-snp` arm adds them.
 3. **Soft clips and MAPQ 0.** Real data have twice the soft-clipped and MAPQ-0 reads: genome-wide reads
@@ -622,7 +635,7 @@ Revio chemistry.
 GangSTR 2.5.0, HipSTR 0.7, STRling 0.6.0, ExpansionHunter Denovo 0.9.0, ScatTR 0.2.2 and adVNTR 1.5.0 next to
 ExpansionHunter 5.0.0 (`bench.py call --caller ...`, conversions in `tools/callers_short.py`), on the `diverse` set
 (`tools/diverse.py`: 71 packs, genotype strata, allele classes, XY, somatic, 15/30/60x, hg19/T2T subset; 1,048
-genotypes). Set, installs, licences, conventions, the other arms and the full discussion:
+genotypes). Set, installs, licenses, conventions, the other arms and the full discussion:
 [benchmark-short.md](benchmark-short.md). ReSeq2 HG002 profile, hg38, XX, 30x; each cell is exact / within
 max(1 unit, 10 %) / mean signed error in units (no-calls), against `al_units` (EH: truth `REPCN`, per segment). ScatTR, STRling
 and EHdn are sized on the longer allele only; adVNTR runs on the four VNTR packs with a model (24 genotypes).
@@ -639,24 +652,18 @@ and EHdn are sized on the longer allele only; adVNTR runs on the four VNTR packs
 | class | 26 | 0.31 / 0.31 / −203.1 (0) | 0.04 / 0.17 / −251.2 (1) | 0.04 / 0.04 / −159.9 (16) | 0.00 / 0.00 / −9.0 | 0.00 / 0.12 / −61.9 (0) | 0.00 / 0.00 / −234.2 (15) | 0.00 / 0.04 / −403.7 (14) |
 | somatic | 5 | 0.20 / 0.20 / −20.8 (0) | 0.00 / 0.00 / −52.3 (0) | 0.00 / 0.00 / −38.0 (3) | | 0.00 / 0.75 / −0.3 (1) | 0.00 / 0.00 / −31.5 (0) | 0.25 / 0.25 / −12.5 (0) |
 
-The `normal` stratum puts copy 2 at the top of the normal band, which is above 100 bp for 41 of 78 packs (FRA2A
+The `normal` stratum puts copy 2 at the top of the normal band, which is above 100 bp in 41 of 78 rows (FRA2A
 38 × 3 = 114 bp, SCA27B 199 × 3 = 597 bp), so the three short strata are pooled and split by the longer truth
 allele. At ≤ 100 bp every caller that counts the interval agrees with truth whenever it calls: ExpansionHunter
 83/83, GangSTR's misses are 93–105 bp alleles (SCA2 31 → 28, SCA4 31 → 24, FRDA 33 → 23; it finds no enclosing
 read for them, its search grid stops at the longest enclosed allele) and impure 5-mer loci (FAME1/FAME8 ±1);
 HipSTR's 23 misses are 22 no-calls (4 period > 9 by design, 2 in the NUTM2B-AS1 segmental duplication, the rest
 `FLANK_INDEL_FRAC`/`FLANK_ASSEMBLY_CYCLIC` at 66–99 bp alleles) and one 99 bp allele called short. No signed
-offset (catalogue start/end, motif phase, HipSTR's GB convention) shows up: every called ≤ 100 bp genotype except
-those is exact. (`exact` for EH beyond the read comes from fixed per-segment rows.) Detection of expanded alleles (calls at
-truth-expanded loci): EHdn 45/63, 44/64, 45/62 at 300 bp / 750 bp / 1.5 kb with 4/59 calls on `normal`; STRling
-42/63, 43/64, 44/62 with 10/59; ScatTR calls nearly everything (58/63, 51/59 on `normal`). Every miss beyond the
-read is a caller limit: window-bound callers (GangSTR, HipSTR, adVNTR) never see the fully repetitive pairs, which
-bwa places on other long tracts (chr18 TCF4 for CAG/CTG); pure catalogue motifs undercount GCN polyalanine tracts.
-No truth or coordinate error (every `haplotypes.fa` length = 2 × flank + `AL`; EH exact on 46/50 alleles that fit a
-read). Tralala-side findings: genome-wide caller statistics (EHdn depth, GangSTR insert size, ScatTR stats) are
-undefined on window-only BAMs and are computed from the flanks by the harness, EHdn aborts on hg19 sweeps whose
-locus is not on the first 23 contigs, and per-segment EH regions cannot describe allele classes that delete a
-literal (SCA17_TBP `mid_lost`); details and reproducer in [benchmark-short.md](benchmark-short.md#discrepancies).
+offset (catalog start/end, motif phase, HipSTR's GB convention) shows up: every called ≤ 100 bp genotype except
+those is exact. (`exact` for EH beyond the read comes from fixed per-segment rows.) No truth or coordinate
+error was found; misses beyond the read length are caller limits. For detection of expanded alleles, see
+[Results by arm](benchmark-short.md#results-by-arm). For caller limits, window-only BAM effects and the
+SCA17_TBP `mid_lost` catalog limit, see [Discrepancies](benchmark-short.md#discrepancies).
 
 ## Long-read callers on the diverse long-read set (2026-11-14)
 
@@ -665,7 +672,8 @@ LongTR, TRGT, STRdust, TREAT, vamos, tandem-genotypes, STRkit, straglr and NanoR
 amplicon, Cas9). Tables and discussion: [benchmark-long.md](benchmark-long.md). Headline (WGS ONT, exact /
 within max(1 unit, 2 %)): at `expanded`, LongTR 0.94 / 0.98, TREAT 0.96 / 0.98, STRdust 0.79 / 0.98; at 5 kb,
 TREAT 0.81 / 0.94, LongTR 0.67 / 0.92. HiFi is lower on exact calls (more in-repeat stutter in the PBSIM3
-model, #65). NanoRepeat does not finish 5 kb alleles within 90 min. Most callers fail on amplicon reads (open, #84).
+model, #65). NanoRepeat does not finish most 5 kb cases within 90 min. After the #84 fixes, most callers are
+usable on `normal` amplicons, but 5 kb amplicon alleles are still mostly missed.
 
 ## HiFi length realism and the real-data check (2026-11-15, issue #65)
 
@@ -687,7 +695,7 @@ Revio read lengths, plus WGS stutter per_unit 0.002, expand_fraction 0.65) match
 0.002 / 0.019 / 0.043 / 0.857 / 0.043 / 0.028 / 0.009 (JSD 0.0007 against real, gate 0.02). Simulated ONT reads
 repeats 1-2 bp short too often (JSD 0.025, a fail); the native ONT model (`adapters/native_ont.toml`: substitutions
 0.003, indels 0.0010/0.0010, 28 kb median reads, WGS stutter per_unit 0.002, expand_fraction 0.6) gives
-0.004 / 0.026 / 0.065 / 0.795 / 0.069 / 0.032 / 0.009 (JSD 0.006; 2026-11-15, 12 grid arms). Until then, long-read caller changes are also judged on
-real HG002 with `tools/hg002_truth.py` (exact, within-1 and false hets per locus against the GIAB truth). Both the
-read span and the truth count variants within 5 bp of the interval: aligners and assemblies left-align an expansion
-onto the base before the repeat.
+0.004 / 0.026 / 0.065 / 0.795 / 0.069 / 0.032 / 0.009 (JSD 0.006; 2026-11-15, 12 grid arms). Long-read
+caller changes are also judged on real HG002 with `tools/hg002_truth.py` (exact, within-1 and false hets per
+locus against the GIAB truth). Both the read span and the truth include variants within 5 bp of the interval,
+because aligners and assemblies left-align an expansion onto the base before the repeat.

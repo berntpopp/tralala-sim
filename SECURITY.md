@@ -38,7 +38,7 @@ patched; upgrade to the latest release.
 ## Scope
 
 tralala-sim reads locus packs, run configs, adapter and aligner templates,
-FASTA, BED, and TSV files that may come from untrusted sources, and invokes
+FASTA, BED, and TSV files that may come from untrusted sources. It also runs
 configured external tools. A crash, hang, unbounded memory use, command
 injection, or wrong truth output on a crafted input is in scope.
 

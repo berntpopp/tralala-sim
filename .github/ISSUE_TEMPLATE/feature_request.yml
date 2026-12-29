@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed behaviour
+      label: Proposed behavior
       description: "Optional. What the change would look like: config keys, flags, output fields, or an example."
   - type: checkboxes
     id: contribute

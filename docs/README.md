@@ -20,11 +20,11 @@ Find the guide or reference page for your task. See also the project [README](..
 | [Run outputs](outputs.md) | `haplotypes.fa`, `truth.json`, `truth.vcf`, `catalogs/`, `manifest.tsv`, sweeps, SNPs, methylation, and libraries |
 | [Tools index](../tools/README.md) | Paired release gates (`tools/gate/`), benchmark scorers, calibration scripts, and pack builders |
 
-## Benchmarks and refereeing
+## Benchmarks
 
 | Page | Purpose |
 | --- | --- |
-| [Referee state](referee.md) | Pinned benchmark cells and paired gate verdicts across releases |
+| [Referee state](referee.md) | Fixed benchmark conditions ("cells") and paired gate results for each release |
 | [Benchmark overview](benchmark.md) | End-to-end caller benchmarks, realism checks, and spike-in runs |
 | [Short-read benchmark](benchmark-short.md) | Short-read caller results, GC healing, and acceptance cells |
 | [Long-read benchmark](benchmark-long.md) | Long-read caller results, ONT adaptive sampling, and repeat slip calibration |
@@ -34,8 +34,8 @@ Find the guide or reference page for your task. See also the project [README](..
 | Page | Purpose |
 | --- | --- |
 | [Dependency ADRs](adr/) | Accepted dependency decisions ([0001](adr/0001-serde-serde-json.md)–[0008](adr/0008-flate2.md)) and [template](adr/0000-template.md) |
-| [Proposals](proposals/) | Design notes for [gate 2 long-read sets](proposals/gate2-long-read-sets.md), [GC run damage](proposals/gc-run-damage.md), [real long-read](proposals/real-long-expansion-data.md), and [real short-read](proposals/real-short-expansion-data.md) holdouts |
+| [Proposals](proposals/) | Design notes on [gate 2 long-read sets](proposals/gate2-long-read-sets.md), [GC run damage](proposals/gc-run-damage.md), [real long-read holdouts](proposals/real-long-expansion-data.md), and [real short-read holdouts](proposals/real-short-expansion-data.md) |
 
-Design proposals reflect planning-time decisions. Where a proposal differs from the code, the code
-and guides take precedence. Every code change must follow [`CONTRIBUTING.md`](../CONTRIBUTING.md)
+Proposals record what was planned at the time. If a proposal differs from the code, trust the code and
+guides. Every code change must follow [`CONTRIBUTING.md`](../CONTRIBUTING.md)
 and [`AGENTS.md`](../AGENTS.md).

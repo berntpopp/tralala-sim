@@ -36,8 +36,8 @@ cargo nextest run -p tralala
 
 All library, CLI, and tool changes follow the rules in [AGENTS.md](AGENTS.md):
 
-- **Pure Rust, zero C:** only approved workspace dependencies in `Cargo.toml` (adding one requires an
-  ADR in `docs/adr/`; `cargo deny check` and `cargo shear` enforced).
+- **Pure Rust, zero C:** use only approved workspace dependencies in `Cargo.toml`. Adding one requires
+  an ADR in `docs/adr/`. `cargo deny check` and `cargo shear` must pass.
 - **No `unsafe`:** `unsafe_code = "forbid"` workspace-wide.
 - **No `HashMap` or `HashSet`:** use `BTreeMap` or `BTreeSet` so iteration order is deterministic.
 - **Size and complexity:** at most 60 lines per function, 700 lines per `.rs` file, and cognitive
@@ -45,10 +45,9 @@ All library, CLI, and tool changes follow the rules in [AGENTS.md](AGENTS.md):
 - **No panics in production code:** zero `unwrap`, `expect`, `panic!`, `todo!`, `println!`,
   `eprintln!`, or float `==` outside tests.
 - **Strict TDD:** write a failing test before implementing a fix or feature.
-- **Determinism:** all randomness comes from SHA-256-seeded `rng::Stream` (ChaCha8), producing
-  thread-count-invariant, byte-identical output.
-- **Python tools:** standard library only under `tools/`, passing
-  `python3 -W error -I -m unittest discover -s tools`.
+- **Determinism:** draw all randomness from `rng::Stream` (ChaCha8, seeded with SHA-256), so output is
+  byte-identical at any thread count.
+- **Python tools:** use only the standard library under `tools/`.
 
 ## Adding a locus pack
 
@@ -65,9 +64,9 @@ other identifiable sequencing data in code, tests, issues, or pull requests.
 ## Branch, commit, and changelog conventions
 
 - Create feature branches off `main`.
-- Format commit subjects and pull request titles using Conventional Commits
-  (`feat(scope): summary`, `fix(scope): summary`, `docs: summary`), enforced by CI.
-- End the subject with `(OUTPUT-CHANGING)` whenever simulated reads, truth files, or catalogues can
+- Use Conventional Commits for commit subjects and pull request titles (`feat(scope): summary`,
+  `fix(scope): summary`, `docs: summary`). CI enforces this.
+- End the subject with `(OUTPUT-CHANGING)` whenever simulated reads, truth files, or catalogs can
   change, and note validation results in the commit body.
 - For user-visible changes, add one line under `## [Unreleased]` in `CHANGELOG.md`.
 
@@ -78,7 +77,7 @@ Use the GitHub issue forms for bug reports, feature requests, and locus pack req
 Before opening a pull request:
 
 1. `./scripts/check.sh full` passes with zero warnings.
-2. `python3 -W error -I -m unittest discover -s tools` passes cleanly.
+2. `python3 -W error -I -m unittest discover -s tools` passes.
 3. Tests cover the change, written before the implementation.
 4. Output-changing commits are tagged `(OUTPUT-CHANGING)` with validation results in the description.
 5. Affected documentation in `docs/` and `README.md` is updated.

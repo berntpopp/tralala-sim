@@ -18,7 +18,7 @@ Removing only the excess in-tract damage changes caller conclusions. In an A/B c
 - **Mechanism:** a per-read burst-damage term. A read that crosses a GC run (G+C >= 0.8 over >= 30 bp) becomes a heavily damaged read with a probability that rises with the run length. Every other read keeps the adapter's current per-base model.
 - **Calibration:** reads crossing a TBX1- or PRTS_ARX-class tract should be damaged about 3 % of the time, as in HG002. Flank, pure-CAG and AT-rich rates must stay unchanged, within the measurement noise.
 - **Where it lives:**
-  - ReSeq2 is external, so this is either a native short-read adapter calibrated to ReSeq2 outside GC runs plus the burst term, or a deterministic post-processing step on ReSeq2 output.
+  - ReSeq2 is external, so there are two routes: (A) a native short-read adapter with the burst term, calibrated to ReSeq2 outside GC runs, or (B) a deterministic post-processing step on ReSeq2 output.
   - Either way it is pure core logic with all randomness from `rng::Stream`, and needs no new dependency.
 
 ## Constraints
@@ -35,7 +35,7 @@ Removing only the excess in-tract damage changes caller conclusions. In an A/B c
 
 The prototype scripts (`hapedits.py`, `tractdmg.py`, `badreads.py`, `gcheal.py`, `gcab.sh`) are benchmark-cluster scripts, outside this repo; route B ports `gcheal.py`.
 
-## Specification (to settle before implementation)
+## Specification
 
 - **Metric:** a read is *damaged* when it has >= 10 edits against its true haplotype window (banded edit distance), the same metric as the measurement above. The target is that GCN-crossing reads are damaged at the flank rate of the same sweep, within 2 points. In-repo tests use this metric only. HG002 checks are a sanity check outside the repo.
 - **GC run:** maximal runs on the *haplotype* sequence, never on read bases, so the model cannot feed back on its own errors. A run is a window of at least 30 bp with G+C >= 0.8, found by a sliding window. A read *crosses* a run when its haplotype window overlaps at least 1 bp of it. The decision is per read; mates are decided independently.
