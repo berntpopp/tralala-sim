@@ -667,10 +667,33 @@ fn binary_is_named_tralala_sim_and_reports_version() {
     let out = Command::new(bin)
         .arg("--version")
         .output()
-        .expect("run tralala-sim --version");
+        .expect("version");
     assert!(out.status.success());
     assert_eq!(
         String::from_utf8_lossy(&out.stdout),
         concat!("tralala ", env!("CARGO_PKG_VERSION"), "\n")
     );
+}
+
+#[test]
+fn sweep_and_gzip_outputs_match_across_thread_counts() {
+    let run = |t: u32| -> Vec<(String, Vec<u8>)> {
+        let (cfg, out) = toy_config(&format!("sw{t}"), t);
+        let s = fs::read_to_string(&cfg).unwrap();
+        let s = s.replacen("[run]\n", "[run]\ngzip = true\n", 1);
+        let s = s.replace("native_basic\", \"fake", "native_illumina_pcrfree")
+            + "\n[sweep]\n\"locus.0.haplotype.1.lengths.aag\" = [5, 7, 9, 11]\n";
+        fs::write(&cfg, s).unwrap();
+        let o = tralala(&["simulate", cfg.to_str().unwrap()]);
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        let mut v = vec![("tsv".into(), fs::read(out.join("sweep.tsv")).unwrap())];
+        for i in 0..4 {
+            v.extend(content_hashes(&out.join(format!("sweep-{i:04}"))));
+        }
+        v
+    };
+    let base = run(1);
+    for t in [2, 7, 16] {
+        assert_eq!(base, run(t), "threads={t}");
+    }
 }

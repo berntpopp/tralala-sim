@@ -8,6 +8,8 @@ use crate::rng::Stream;
 
 #[path = "native_context.rs"]
 mod context;
+#[path = "native_precomp.rs"]
+mod precomp;
 /// In-repeat deletion / insertion rates, homopolymer (rates by run length from the min run, min run), the whole-unit
 /// slip model, the per-read rate multiplier (`read_rate_sd`, `read_rate_mix`, `read_rate_weights`), per-run flag.
 pub(crate) type RepeatRates = (
@@ -21,6 +23,7 @@ pub(crate) type RepeatRates = (
 #[path = "native_params.rs"]
 mod params;
 use context::gc_runs;
+use precomp::{HapPrecomp, NativeScratch, SliceRef, prepare_mates};
 
 pub use context::{Homopolymer, IndelLen, SlipModel, slip_read};
 pub use params::slip_model;
@@ -176,30 +179,35 @@ impl NativeBasic {
         })
     }
 
-    /// A molecule's `copy`-th read pair: copies after the first may start one read with `duplicate_clip_bp` random
-    /// (soft-clippable) bases, with probability `duplicate_clip`; no draw when it is 0.
-    fn dup_copy(
+    /// Whether this adapter scans period 2..=6 repeats (slips, in-repeat indels, or `qual_repeat_mult`).
+    fn needs_repeat_runs(&self) -> bool {
+        let &(rep_del, rep_ins, _, ref slip, _, _) = &self.repeat_rates;
+        rep_del.is_some() || rep_ins.is_some() || slip.is_some() || self.qual_needs_periods()
+    }
+
+    /// Possibly clip the start of one read on a duplicate copy (`copy > 0`) into `dup_buf`,
+    /// returning which read was replaced (`Some(true)` = R2, `Some(false)` = R1, `None` = no clip).
+    fn dup_clip_into(
         &self,
-        copy: u32,
+        (copy, paired): (u32, bool),
         (r1, r2): (&[u8], &[u8]),
-        paired: bool,
+        dup_buf: &mut Vec<u8>,
         rng: &mut Stream,
-    ) -> (Vec<u8>, Vec<u8>) {
-        let (mut one, mut two) = (r1.to_vec(), r2.to_vec());
-        if copy > 0 && self.duplicate_clip > 0.0 && rng.unit_f64() < self.duplicate_clip {
-            let read = if paired && rng.below(2) == 1 {
-                &mut two
-            } else {
-                &mut one
-            };
-            let clip = usize::try_from(draw(self.duplicate_clip_bp, rng))
-                .unwrap_or(usize::MAX)
-                .min(read.len());
-            for base in &mut read[..clip] {
-                *base = b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)];
-            }
+    ) -> Option<bool> {
+        if copy == 0 || self.duplicate_clip == 0.0 || rng.unit_f64() >= self.duplicate_clip {
+            return None;
         }
-        (one, two)
+        let clip_r2 = paired && rng.below(2) == 1;
+        let src = if clip_r2 { r2 } else { r1 };
+        dup_buf.clear();
+        dup_buf.extend_from_slice(src);
+        let clip = usize::try_from(draw(self.duplicate_clip_bp, rng))
+            .unwrap_or(usize::MAX)
+            .min(dup_buf.len());
+        for base in &mut dup_buf[..clip] {
+            *base = b"ACGT"[usize::try_from(rng.below(4)).unwrap_or(0)];
+        }
+        Some(clip_r2)
     }
 
     fn sim_err(&self, reason: String) -> crate::Error {
@@ -232,9 +240,21 @@ impl NativeBasic {
     }
 
     /// `whole`: the read reached its molecule's end (a stalled read cannot fold back).
+    #[cfg(test)]
     fn record(&self, n: u64, bases: &[u8], whole: bool, rng: &mut Stream) -> FastqRecord {
+        let mut scratch = NativeScratch::default();
+        self.record_with_scratch((n, whole), (bases, None), &mut scratch, rng)
+    }
+
+    fn record_with_scratch(
+        &self,
+        (n, whole): (u64, bool),
+        (bases, sr): (&[u8], Option<SliceRef<'_>>),
+        scratch: &mut NativeScratch,
+        rng: &mut Stream,
+    ) -> FastqRecord {
         let folded;
-        let bases = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
+        let (bases, active_sr) = if whole && self.foldback > 0.0 && rng.unit_f64() < self.foldback {
             // ponytail: uniform extra substitutions after the turn (fold_error); upgrade: fitted fold length and an
             // error profile that decays along the return
             let pct = usize::try_from(draw(self.foldback_pct, rng)).unwrap_or(100);
@@ -248,19 +268,21 @@ impl NativeBasic {
                 }
             }
             folded = [bases, &back].concat();
-            &folded[..]
+            (&folded[..], None)
         } else {
-            bases
+            (bases, sr)
         };
         let sc = self.per_read(rng); // repeat_rates.4: per-read rate multiplier (None: off, no draw)
-        let (mut seq, mut cached_reg) = self.with_errors_scaled(bases, sc, rng);
+        let (mut seq, mut reused_reg, mut reused_per) =
+            self.with_errors_scaled_scratch(bases, (sc, active_sr), scratch, rng);
         if self.end_junk > 0.0 && rng.unit_f64() < self.end_junk {
             // ponytail: uniform random junk at the 3' end; upgrade: real adapter / chimera sequence, 5' ends
             // (3' only: an adaptive-sampling cut keeps a read's first bases, which must stay template)
             let pct = usize::try_from(draw(self.end_junk_pct, rng)).unwrap_or(0);
             let junk_len = (seq.len() * pct).div_euclid(100);
             if junk_len > 0 {
-                cached_reg = None;
+                reused_reg = false;
+                reused_per = None;
             }
             seq.extend((0..junk_len).map(|_| match self.junk_gc {
                 // GC-rich junk: G/C with probability junk_gc, then one of the pair
@@ -273,7 +295,7 @@ impl NativeBasic {
         }
         FastqRecord {
             name: format!("nb{n}"),
-            qual: self.context_quals(&mut seq, sc, cached_reg.as_deref(), rng),
+            qual: self.context_quals_scratch(&mut seq, (sc, reused_reg, reused_per), scratch, rng),
             seq,
             tags: self.tags.clone(),
         }
@@ -429,13 +451,6 @@ impl Budget {
     }
 }
 
-/// The read pair of a fragment: `rl` bases from each end, the second reverse-complemented; R1
-/// is the 5' end of the sequenced strand.
-fn mates(frag: &[u8], rl: usize, plus: bool) -> (Vec<u8>, Vec<u8>) {
-    let (head, tail) = (frag[..rl].to_vec(), revcomp(&frag[frag.len() - rl..]));
-    if plus { (head, tail) } else { (tail, head) }
-}
-
 /// A uniform integer in the inclusive range: `a + below(b - a + 1)`, one draw.
 fn draw((a, b): (u64, u64), rng: &mut Stream) -> u64 {
     a + rng.below(b - a + 1)
@@ -470,18 +485,24 @@ fn stall_len(frag: &[u8], plus: bool, (p, run_bp): (f64, usize), rng: &mut Strea
     frag.len()
 }
 
+/// Write reverse complement of uppercase ACGT (anything else becomes `N`) into `out`.
+pub(super) fn revcomp_into(s: &[u8], out: &mut Vec<u8>) {
+    out.clear();
+    out.reserve(s.len());
+    out.extend(s.iter().rev().map(|b| match b {
+        b'A' => b'T',
+        b'C' => b'G',
+        b'G' => b'C',
+        b'T' => b'A',
+        _ => b'N',
+    }));
+}
+
 /// Reverse complement of uppercase ACGT (anything else becomes `N`).
 pub(super) fn revcomp(s: &[u8]) -> Vec<u8> {
-    s.iter()
-        .rev()
-        .map(|b| match b {
-            b'A' => b'T',
-            b'C' => b'G',
-            b'G' => b'C',
-            b'T' => b'A',
-            _ => b'N',
-        })
-        .collect()
+    let mut out = Vec::new();
+    revcomp_into(s, &mut out);
+    out
 }
 
 impl ReadSimulator for NativeBasic {
@@ -489,6 +510,10 @@ impl ReadSimulator for NativeBasic {
         &self.id
     }
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "main simulation loop holding precomp, scratch, and reusable mate buffers"
+    )]
     fn simulate(&self, job: &HaploidJob<'_>) -> crate::Result<SimReads> {
         let seq = job.sequence;
         if seq.is_empty() {
@@ -501,6 +526,13 @@ impl ReadSimulator for NativeBasic {
         let paired = self.fragment_mean.is_some();
         let mut rng = Stream::new(job.seed, "native");
         let (mut r1, mut r2, mut origins) = (Vec::new(), Vec::new(), Vec::new());
+        let precomp = HapPrecomp::build(
+            seq,
+            self.needs_repeat_runs(),
+            self.repeat_rates.4.reg_sd > 0.0,
+        );
+        let (mut scratch, mut rc_buf, mut dup_buf) =
+            (NativeScratch::default(), Vec::new(), Vec::new());
         let to_usize = |x: u64| usize::try_from(x).unwrap_or(usize::MAX);
         let cov = matches!(job.quantity, Quantity::Coverage(_));
         let (mut i, mut m) = (0, 0u64);
@@ -522,18 +554,44 @@ impl ReadSimulator for NativeBasic {
             // Each molecule's read draws (length, stall, errors, duplicates) have their own stream, so a param
             // that only changes those (error or G/C-run rates) leaves every molecule's placement in place.
             let mut rng = Stream::new(job.seed, &format!("native/read/{m}"));
-            let (frag, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
+            let (_, rl) = self.read_part(frag, plus, (&mut start, &mut end), &mut rng);
             // a clipped read stops at the window cut, not its molecule end (no fold-back there)
             let whole = end - start == flen && !draw.clipped;
-            let (a, b) = mates(frag, rl, plus);
+            let (a, b, sr1, sr2) = prepare_mates(
+                seq,
+                (to_usize(start), to_usize(end), rl),
+                (paired, plus),
+                precomp.as_ref(),
+                &mut rc_buf,
+            );
             let mut copy = 0;
             loop {
                 i += 1;
-                let (a, b) = self.dup_copy(copy, (&a, &b), paired, &mut rng);
+                let clipped = self.dup_clip_into((copy, paired), (a, b), &mut dup_buf, &mut rng);
                 copy += 1;
-                r1.push(self.record(i, &a, whole, &mut rng));
+                let (r1_seq, r1_sr) = if clipped == Some(false) {
+                    (dup_buf.as_slice(), None)
+                } else {
+                    (a, sr1)
+                };
+                r1.push(self.record_with_scratch(
+                    (i, whole),
+                    (r1_seq, r1_sr),
+                    &mut scratch,
+                    &mut rng,
+                ));
                 if paired {
-                    r2.push(self.record(i, &b, whole, &mut rng));
+                    let (r2_seq, r2_sr) = if clipped == Some(true) {
+                        (dup_buf.as_slice(), None)
+                    } else {
+                        (b, sr2)
+                    };
+                    r2.push(self.record_with_scratch(
+                        (i, whole),
+                        (r2_seq, r2_sr),
+                        &mut scratch,
+                        &mut rng,
+                    ));
                 }
                 origins.push(Some((start, end, if plus { '+' } else { '-' })));
                 // A PCR duplicate reads the same molecule again and spends its budget too; no
@@ -562,6 +620,7 @@ impl ReadSimulator for NativeBasic {
         let paired = self.fragment_mean.is_some();
         let (mut r1, mut r2, mut origins, mut templates) =
             (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        let (mut scratch, mut rc_buf) = (NativeScratch::default(), Vec::new());
         for (idx, &seq) in job.templates.iter().enumerate() {
             if seq.is_empty() {
                 return Err(self.sim_err(format!("template t{idx} in {} is empty", job.record)));
@@ -582,17 +641,13 @@ impl ReadSimulator for NativeBasic {
             if !paired && rl < seq.len() {
                 (s0, e0) = stalled_origin(s0, e0, rl, plus);
             }
-            let (head, tail) = (&seq[..rl], revcomp(&seq[seq.len() - rl..]));
-            let (a, b) = if plus {
-                (head.to_vec(), tail)
-            } else {
-                (tail, head.to_vec())
-            };
+            let (a, b, _, _) =
+                prepare_mates(seq, (0, seq.len(), rl), (paired, plus), None, &mut rc_buf);
             let n = (idx + 1) as u64;
             let whole = rl == seq.len();
-            r1.push(self.record(n, &a, whole, &mut rng));
+            r1.push(self.record_with_scratch((n, whole), (a, None), &mut scratch, &mut rng));
             if paired {
-                r2.push(self.record(n, &b, whole, &mut rng));
+                r2.push(self.record_with_scratch((n, whole), (b, None), &mut scratch, &mut rng));
             }
             origins.push(Some((s0, e0, if plus { '+' } else { '-' })));
             templates.push(idx);
