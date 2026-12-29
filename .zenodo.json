@@ -1,0 +1,35 @@
+{
+  "title": "tralala-sim",
+  "description": "tralala-sim is a clean-room, pure-Rust tandem repeat simulator. It builds diploid haplotypes and short-read and long-read sequencing data with known truth. It covers short tandem repeats (STRs), interrupted repeats, motif switches, degenerate coding repeats, and frameshifts in coding variable number tandem repeats (VNTRs).",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Popp, Bernt",
+      "orcid": "0000-0002-3679-1081"
+    }
+  ],
+  "keywords": [
+    "tandem repeats",
+    "short tandem repeats",
+    "VNTR",
+    "read simulation",
+    "benchmarking",
+    "Rust",
+    "genomics",
+    "bioinformatics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/berntpopp/tralala-sim",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.64898/2026.05.08.723876",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

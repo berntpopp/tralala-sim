@@ -16,6 +16,8 @@ build:
 
 requirements:
   build:
+    # MSRV audit: Cargo.toml requires rust-version = "1.99" (Edition 2024); verify Bioconda's
+    # conda-forge rust_compiler_version pin is >= 1.99 before submitting the recipe PR.
     - {{ compiler('rust') }}
     - {{ stdlib('c') }}
     - cargo-bundle-licenses

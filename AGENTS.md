@@ -60,5 +60,6 @@ Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:` .
 | `fixtures/` | small synthetic test fixtures (< 200 KB), including `fixtures/toy/` |
 | `docs/` | user docs and `docs/adr/` (one ADR per dependency) |
 | `scripts/check.sh` | every quality gate |
+| `tools/` | pack validator (`validate_pack.py`), benchmark/gate scripts, and Python unit tests |
 | `conda/recipe/` | staging copy of the bioconda recipe |
-| `.planning/` | design records (`design/`) and research (`research/`, incl. `tools/validate_pack.py`) |
+| `.planning/` | design records (`design/`) and research (`research/`; excluded from release archives via `.gitattributes`) |
