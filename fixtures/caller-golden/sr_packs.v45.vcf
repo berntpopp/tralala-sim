@@ -1,0 +1,89 @@
+##fileformat=VCFv4.5
+##tralala_sinks=none:unknown-build
+##tralala_sex=<Value=XY,Source=user>
+##tralala_low_gq_below=<ShortRead=15,LongRead=10>
+##contig=<ID=chr1,length=6090>
+##contig=<ID=chr2,length=6090>
+##contig=<ID=chr3,length=6018>
+##contig=<ID=chr4,length=6018>
+##contig=<ID=chrX,length=6060>
+##ALT=<ID=CNV:TR,Description="Tandem repeat determined based on DNA abundance">
+##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the longest variant described in this record">
+##INFO=<ID=SVLEN,Number=A,Type=Integer,Description="Length of structural variant">
+##INFO=<ID=CN,Number=A,Type=Float,Description="Copy number of allele">
+##INFO=<ID=RN,Number=A,Type=Integer,Description="Total number of repeat sequences in this allele">
+##INFO=<ID=RUS,Number=.,Type=String,Description="Repeat unit sequence of the corresponding repeat sequence">
+##INFO=<ID=RUL,Number=.,Type=Integer,Description="Repeat unit length of the corresponding repeat sequence">
+##INFO=<ID=RUC,Number=.,Type=Float,Description="Repeat unit count of corresponding repeat sequence">
+##INFO=<ID=RB,Number=.,Type=Integer,Description="Total number of bases in the corresponding repeat sequence">
+##INFO=<ID=RUB,Number=.,Type=Integer,Description="Number of bases in each individual repeat unit">
+##INFO=<ID=CIRUC,Number=.,Type=Float,Description="Confidence interval around RUC">
+##INFO=<ID=CIRB,Number=.,Type=Integer,Description="Confidence interval around RB">
+##INFO=<ID=TRID,Number=1,Type=String,Description="Tandem repeat locus identifier">
+##INFO=<ID=MOTIFS,Number=.,Type=String,Description="Reference-oriented repeat motifs">
+##INFO=<ID=STRUC,Number=1,Type=String,Description="Repeat structure summary">
+##INFO=<ID=SUMMED_MOTIFS,Number=0,Type=Flag,Description="Multi-motif catalog line without a pack; REPCN sums all motifs">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=CN,Number=1,Type=Float,Description="Copy number genotype for imprecise events">
+##FORMAT=<ID=AL,Number=.,Type=Integer,Description="Allele repeat lengths in bp">
+##FORMAT=<ID=MC,Number=.,Type=String,Description="Per-motif unit counts per allele">
+##FORMAT=<ID=REPCN,Number=1,Type=String,Description="Clinical repeat copy counts">
+##FORMAT=<ID=REPCI,Number=1,Type=String,Description="95% HPD repeat copy intervals that set STR_BAND and STR_ZYG (FILTER=PoolShared: widened after the band was set); an upper end '.' is open and its lower end is taken from the reads (FILTER=LowerBound marks alleles longer than the reads)">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+##FORMAT=<ID=FT,Number=1,Type=String,Description="Sample genotype filter indicating if this genotype was called">
+##FORMAT=<ID=AP,Number=.,Type=Float,Description="Allele sequence purity">
+##FORMAT=<ID=SOM_SD,Number=.,Type=Float,Description="Somatic mosaicism SD in units">
+##FORMAT=<ID=METH,Number=.,Type=Float,Description="Mean haplotype CpG methylation">
+##FORMAT=<ID=FS,Number=1,Type=String,Description="Frameshift variant|mut|wt counts">
+##FORMAT=<ID=ALLR,Number=.,Type=String,Description="Per-allele min-max unit count over supporting long reads">
+##FORMAT=<ID=ALIQR,Number=.,Type=String,Description="Per-allele interquartile unit-count range over supporting long reads">
+##FORMAT=<ID=SD,Number=.,Type=Integer,Description="Per-allele supporting long-read count">
+##FORMAT=<ID=CLASS,Number=.,Type=String,Description="Structural branch ID per allele (':' escaped to '_')">
+##FORMAT=<ID=STR_BAND,Number=.,Type=String,Description="Clinical band per allele in CLASS order (pack loci only)">
+##FORMAT=<ID=STR_ZYG,Number=1,Type=String,Description="Clinical status: affected, at_risk (rule met only with reduced-penetrance alleles), carrier, unaffected or inconclusive (pack loci only)">
+##FORMAT=<ID=STR_FLAGS,Number=.,Type=String,Description="Clinical flags (CLASS_UNRESOLVED, SINGLE_READ_ALLELE, LOWER_BOUND_SIZE, MOSAIC_<BAND>, LongGq*, SizeUncertain, THIN_EVIDENCE, CAPTURE_POOL_EMPTY, UNENCLOSABLE)">
+##FORMAT=<ID=BIALLELIC_RIDGE,Number=1,Type=Integer,Description="Supra-fragment sum ridge indicator (1 when present, . otherwise)">
+##FORMAT=<ID=SUMCN,Number=1,Type=Integer,Description="Sum of diploid repeat copy numbers on ridge">
+##FORMAT=<ID=SUMCI,Number=1,Type=String,Description="95% HPD interval of diploid repeat copy sum">
+##FORMAT=<ID=BOTH_GE,Number=1,Type=Integer,Description="95% credible lower bound on both alleles">
+##FORMAT=<ID=CAPTURE_LB,Number=1,Type=Integer,Description="Supra-fragment capture lower-bound indicator (1 when present, . otherwise)">
+##FORMAT=<ID=MOSAIC_REPCN,Number=.,Type=Integer,Description="Counted repeat units (REPCN convention) of each minority (mosaic) component; on clinical loci GT is never rewritten, so it may also be a GT allele">
+##FORMAT=<ID=MOSAIC_FRAC,Number=.,Type=Float,Description="Estimated share of the sample's molecules at the locus per MOSAIC_REPCN component">
+##FORMAT=<ID=HEMI_RATIO,Number=1,Type=Float,Description="Observed/expected depth ratio for hemizygous long-read homozygote check">
+##FORMAT=<ID=HEMI_P,Number=1,Type=Float,Description="Two-sided p-value for hemizygous long-read homozygote depth check">
+##FORMAT=<ID=FS_VAR,Number=1,Type=String,Description="Detected VNTR frameshift variant">
+##FILTER=<ID=LowDepth,Description="Insufficient repeat or haplotype read depth">
+##FILTER=<ID=LowGQ,Description="GQ below the read type's floor (##tralala_low_gq_below; not on band-certain long-read calls, pass_gq.long_band_pass)">
+##FILTER=<ID=LowSupport,Description="Second allele at GQ <= 5 with no enclosing/IRR support or a het minor allele from at most pass_gq.thin_het_max_minor_reads reads (short), or a single spanning long read, or reads of a possible second allele that would change STR_ZYG (long)">
+##FILTER=<ID=NoReads,Description="No informative reads at the locus">
+##FILTER=<ID=NotAssessable,Description="Reads present but the locus cannot be assessed (see STR_FLAGS: THIN_EVIDENCE, CAPTURE_POOL_EMPTY)">
+##FILTER=<ID=SumRidge,Description="Supra-fragment biallelic expansion ridge">
+##FILTER=<ID=MosaicSwitch,Description="GT is a majority homozygote replacing a het whose longer allele fits as a minority share (MOSAIC_REPCN); allelic bias can mimic it">
+##FILTER=<ID=LowerBound,Description="An allele longer than the reads is a lower bound (its REPCI stays the HPD that set STR_BAND): the motif GC lies outside the flank GC the sample was fitted on, and too few pure in-repeat pairs show it keeps such reads; or, in amplicon and Cas9 data, no read encloses it">
+##FILTER=<ID=PoolOnly,Description="A supra-fragment allele sized by pooled in-repeat pairs with too few locus-anchored IRRs (STR_FLAGS=POOL_ONLY)">
+##FILTER=<ID=SatelliteFlank,Description="Locus flank is a satellite of its motif: in-repeat pairs unusable, an allele longer than a read is a flanking lower bound (STR_FLAGS=SATELLITE_FLANK)">
+##FILTER=<ID=WideCI,Description="An allele 95% CI spans >= 6 repeat units (imprecise length; not on band-certain long-read calls, pass_gq.long_band_pass)">
+##FILTER=<ID=AlleleDropout,Description="Suspected allele dropout: under 5 reads on one allele of a heterozygous amplicon or phased long-read het">
+##FILTER=<ID=StrandBias,Description="Mutant support confined to a single sequencing strand">
+##FILTER=<ID=NovelReview,Description="Uncataloged frame-rule mutation candidate requiring review">
+##FILTER=<ID=HpNoise,Description="Long-read homopolymer slips in this sample too frequent to rule out a het frameshift in that run">
+##ALT=<ID=VNTRMUT,Description="Intra-repeat mutation evaluation">
+##INFO=<ID=VMUT_TRID,Number=1,Type=String,Description="Parent tandem repeat locus ID for VNTRMUT">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Effective diagnostic read depth">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Wild-type and mutant supporting read counts">
+##FORMAT=<ID=VMUT_STATUS,Number=1,Type=String,Description="Intra-repeat mutation evaluation status">
+##FORMAT=<ID=VMUT,Number=.,Type=String,Description="Canonical 3'-normalized intra-unit mutation (':' escaped to '_')">
+##FORMAT=<ID=VMUT_ID,Number=.,Type=String,Description="Matched catalog variant ID or . for novel">
+##FORMAT=<ID=VMUT_TIER,Number=.,Type=String,Description="Mutation discovery tier (catalog|novel)">
+##FORMAT=<ID=VMUT_UNIT,Number=.,Type=String,Description="Wild-type repeat unit symbol">
+##FORMAT=<ID=VMUT_POS,Number=.,Type=Integer,Description="1-based canonical edit offset in unit">
+##FORMAT=<ID=VMUT_FRAME,Number=.,Type=Integer,Description="Net base-pair length delta in unit">
+##FORMAT=<ID=VMUT_HAP,Number=.,Type=String,Description="Phased carrier haplotype (1, 2, or .)">
+##FORMAT=<ID=VMUT_IDX5,Number=.,Type=String,Description="1-based 5'-to-3' mutant unit index or .">
+##FORMAT=<ID=VMUT_IDX3,Number=.,Type=String,Description="0-based 3'-distance unit index or .">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	GOLDEN
+chr1	3000	HTT_TRUE_17_19	A	<CNV:TR>	.	PASS	END=3090;SVLEN=90;CN=0.9333;RN=2;RUS=CAG,CCG;RUC=17,7;RB=51,21;CIRUC=0,0,.,.;CIRB=0,0,.,.;TRID=HTT_TRUE_17_19;MOTIFS=CAG,CCG;STRUC=(CAG)nCAACAGCCGCCA(CCG)n	GT:CN:AL:MC:REPCN:REPCI:GQ:FT:AP:SOM_SD:METH:FS:ALLR:ALIQR:SD:CLASS:STR_BAND:STR_ZYG:STR_FLAGS:BIALLELIC_RIDGE:SUMCN:SUMCI:BOTH_GE:CAPTURE_LB:MOSAIC_REPCN:MOSAIC_FRAC:HEMI_RATIO:HEMI_P:FS_VAR	1/0:1.9333:84,90:17_7,19_7:17/19:17-17/19-19:99:PASS:1.000,1.000:.:.:.:.:.:.:default,default:normal,normal:unaffected:.:.:.:.:.:.:.:.:.:.:.
+chr2	3000	HTT_TRUE_17_45	G	<CNV:TR>,<CNV:TR>	.	LowGQ;WideCI	END=3090;SVLEN=90,90;CN=0.9333,1.9333;RN=2,2;RUS=CAG,CCG,CAG,CCG;RUC=17,7,47,7;RB=51,21,141,21;CIRUC=0,0,.,.,-6,5,.,.;CIRB=0,0,.,.,-18,15,.,.;TRID=HTT_TRUE_17_45;MOTIFS=CAG,CCG;STRUC=(CAG)nCAACAGCCGCCA(CCG)n	GT:CN:AL:MC:REPCN:REPCI:GQ:FT:AP:SOM_SD:METH:FS:ALLR:ALIQR:SD:CLASS:STR_BAND:STR_ZYG:STR_FLAGS:BIALLELIC_RIDGE:SUMCN:SUMCI:BOTH_GE:CAPTURE_LB:MOSAIC_REPCN:MOSAIC_FRAC:HEMI_RATIO:HEMI_P:FS_VAR	1/2:2.8667:84,174:17_7,47_7:17/47:17-17/41-52:9:LowGQ;WideCI:1.000,.:.:.:.:.:.:.:default,default:normal,pathogenic:affected:.:.:.:.:.:.:.:.:.:.:.
+chr3	3000	C9ORF72_TRUE_2_8	A	<CNV:TR>,<CNV:TR>	.	PASS	END=3018;SVLEN=18,18;CN=0.6667,2.6667;RN=1,1;RUS=GGCCCC,GGCCCC;RUC=2,8;RB=12,48;CIRUC=0,0,0,0;CIRB=0,0,0,0;TRID=C9ORF72_TRUE_2_8;MOTIFS=GGCCCC;STRUC=(GGCCCC)n	GT:CN:AL:MC:REPCN:REPCI:GQ:FT:AP:SOM_SD:METH:FS:ALLR:ALIQR:SD:CLASS:STR_BAND:STR_ZYG:STR_FLAGS:BIALLELIC_RIDGE:SUMCN:SUMCI:BOTH_GE:CAPTURE_LB:MOSAIC_REPCN:MOSAIC_FRAC:HEMI_RATIO:HEMI_P:FS_VAR	1/2:3.3333:12,48:2,8:2/8:2-2/8-8:30:PASS:1.000,1.000:.:.:.:.:.:.:default,default:normal,normal:unaffected:.:.:.:.:.:.:.:.:.:.:.
+chr4	3000	C9ORF72_TRUE_2_300	C	<CNV:TR>,<CNV:TR>	.	LowGQ;LowerBound;WideCI	END=3018;SVLEN=18,18;CN=0.6667,129.0;RN=1,1;RUS=GGCCCC,GGCCCC;RUC=2,387;RB=12,2322;CIRUC=0,0,-122,216;CIRB=0,0,-732,1296;TRID=C9ORF72_TRUE_2_300;MOTIFS=GGCCCC;STRUC=(GGCCCC)n	GT:CN:AL:MC:REPCN:REPCI:GQ:FT:AP:SOM_SD:METH:FS:ALLR:ALIQR:SD:CLASS:STR_BAND:STR_ZYG:STR_FLAGS:BIALLELIC_RIDGE:SUMCN:SUMCI:BOTH_GE:CAPTURE_LB:MOSAIC_REPCN:MOSAIC_FRAC:HEMI_RATIO:HEMI_P:FS_VAR	1/2:129.6667:12,2322:2,387:2/387:2-2/265-603:2:LowGQ;LowerBound;WideCI:1.000,.:.:.:.:.:.:.:default,default:normal,pathogenic:affected:.:.:.:.:.:.:.:.:.:.:.
+chrX	3000	FMR1_ONE_COPY_TRUE_30	G	<CNV:TR>	.	PASS	END=3060;SVLEN=60;CN=1.5;RN=2;RUS=CGG,AGG;RUC=28,2;RB=84,6;CIRUC=.,.,.,.;CIRB=.,.,.,.;TRID=FMR1_ONE_COPY_TRUE_30;MOTIFS=CGG,AGG;STRUC=<TR>	GT:CN:AL:MC:REPCN:REPCI:GQ:FT:AP:SOM_SD:METH:FS:ALLR:ALIQR:SD:CLASS:STR_BAND:STR_ZYG:STR_FLAGS:BIALLELIC_RIDGE:SUMCN:SUMCI:BOTH_GE:CAPTURE_LB:MOSAIC_REPCN:MOSAIC_FRAC:HEMI_RATIO:HEMI_P:FS_VAR	1:1.5:90:28_2:30:30-30:65:PASS:1.000:.:.:.:.:.:.:hprc_10A10A9:normal:unaffected:.:.:.:.:.:.:.:.:.:.:.

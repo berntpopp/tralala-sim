@@ -11,6 +11,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "gate"))
+import _common as gate_common  # noqa: E402
+import bench  # noqa: E402
 import callers_long as cl  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +33,10 @@ class CallerGoldenContract(unittest.TestCase):
         lines = (GOLDEN / "SOURCE").read_text().splitlines()
         self.assertGreaterEqual(len(lines), 2)
         self.assertRegex(lines[1].strip(), r"^[0-9a-f]{40}$")
-        for name in ("sr_packs.tsv", "sr_packs.vcf", "muc1_hifi.tsv", "muc1_hifi.vcf"):
+        for name in (
+            "sr_packs.tsv", "sr_packs.vcf", "sr_packs.v45.vcf",
+            "muc1_hifi.tsv", "muc1_hifi.vcf", "muc1_hifi.v45.vcf",
+        ):
             p = GOLDEN / name
             self.assertTrue(p.is_file(), f"missing fixture {p}")
             if name.endswith(".tsv"):
@@ -127,6 +133,48 @@ class CallerGoldenContract(unittest.TestCase):
             self.assertEqual(r_v2.returncode, 0, r_v2.stderr)
             self.assertIn("PAIRED_GATE PASS", r_v2.stdout)
             self.assertIn("skipped 0 cases", r_v2.stdout)
+
+    def test_v45_goldens_and_format_to_info_fallback(self):
+        for stem in ("sr_packs", "muc1_hifi"):
+            v42 = bench.records(GOLDEN / f"{stem}.vcf")
+            v45 = bench.records(GOLDEN / f"{stem}.v45.vcf")
+            text = (GOLDEN / f"{stem}.v45.vcf").read_text()
+            self.assertTrue(text.startswith("##fileformat=VCFv4.5\n"))
+            self.assertEqual(set(v42), set(v45))
+            for k in v42:
+                _, _, i42, f42 = v42[k]
+                _, _, i45, f45 = v45[k]
+                for per_sample in ("CLASS", "STR_BAND", "STR_ZYG", "STR_FLAGS", "FS_VAR"):
+                    self.assertNotIn(per_sample, i45, f"{stem} {k} leaked {per_sample} in INFO")
+                    self.assertEqual(
+                        gate_common.vcf_field(f45, i45, per_sample),
+                        gate_common.vcf_field(f42, i42, per_sample),
+                    )
+                    self.assertEqual(
+                        bench.field(f45, i45, per_sample),
+                        bench.field(f42, i42, per_sample),
+                    )
+                self.assertEqual(f45["REPCN"], f42["REPCN"])
+                self.assertEqual(f45["REPCI"], f42["REPCI"])
+                self.assertEqual(f45["AL"], f42["AL"])
+                self.assertEqual(f45["FILTER"], f42["FILTER"])
+                self.assertEqual(gate_common.vcf_filter(f45, "PASS"), f42["FILTER"])
+
+        self.assertTrue(gate_common.vcf_flag({"BIALLELIC_RIDGE": "1"}, {}, "BIALLELIC_RIDGE"))
+        self.assertFalse(gate_common.vcf_flag({"BIALLELIC_RIDGE": "."}, {}, "BIALLELIC_RIDGE"))
+        self.assertTrue(gate_common.vcf_flag({}, {"BIALLELIC_RIDGE": ""}, "BIALLELIC_RIDGE"))
+        vmut_lines = [
+            ln for ln in (GOLDEN / "muc1_hifi.v45.vcf").read_text().splitlines()
+            if not ln.startswith("#") and ":VNTRMUT\t" in ln
+        ]
+        self.assertEqual(len(vmut_lines), 3)
+        by_id = {ln.split("\t")[2]: ln.split("\t") for ln in vmut_lines}
+        dup_cols = by_id["MUC1_TRUE_DUPC_CARRIER:VNTRMUT"]
+        dup_fmt = dict(zip(dup_cols[8].split(":"), dup_cols[9].split(":")))
+        self.assertEqual(dup_fmt["VMUT_STATUS"], "detected")
+        self.assertEqual(dup_fmt["VMUT"], "X_59dupC")
+        self.assertEqual(dup_fmt["FT"], "PASS")
+        self.assertNotIn("VMUT=", dup_cols[7])
 
 
 if __name__ == "__main__":
