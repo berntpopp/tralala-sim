@@ -392,4 +392,17 @@ pub(crate) mod tests {
         assert!(read_fastq(&b"@r1\nACGT\n+\n"[..]).is_err());
         assert!(read_fastq(&b"r1\nACGT\n+\nIIII\n"[..]).is_err());
     }
+
+    #[test]
+    fn fastq_mm_ml_mn_tags_roundtrip() {
+        // MM/ML/MN methylation tags (populated and empty-CpG ML:B:C) round-trip verbatim.
+        let meth_fq = b"@m1\tMM:Z:C+m?,0,1;\tML:B:C,255,0\tMN:i:8\nACGTCGCG\n+\nIIIIIIII\n\
+                        @m2\tMM:Z:C+m?;\tML:B:C\tMN:i:4\nAAAA\n+\nIIII\n";
+        let meth_recs = read_fastq(&meth_fq[..]).unwrap();
+        assert_eq!(meth_recs[0].tags, "MM:Z:C+m?,0,1;\tML:B:C,255,0\tMN:i:8");
+        assert_eq!(meth_recs[1].tags, "MM:Z:C+m?;\tML:B:C\tMN:i:4");
+        let mut meth_out = Vec::new();
+        write_fastq(&mut meth_out, &meth_recs).unwrap();
+        assert_eq!(meth_out, meth_fq);
+    }
 }
