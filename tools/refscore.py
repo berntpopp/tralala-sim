@@ -36,12 +36,20 @@ def score(cell, tag):
 
 
 def main(cell, tags):
+    missing = False
     for tag in tags:
         c, big_by_motif = score(cell, tag)
+        if c["rows"] == 0:
+            print(f"refscore: 0 rows for tag {tag} in {cell}", file=sys.stderr)
+            missing = True
+            continue
         print(tag, dict(c), "long+100bp by motif len", dict(sorted(big_by_motif.items())))
+    if missing:
+        sys.exit(2)
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        raise SystemExit(__doc__)
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
     main(sys.argv[1], sys.argv[2:])

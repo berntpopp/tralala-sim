@@ -6,22 +6,30 @@ reproduced. Cluster paths are relative to the group work tree; `W` = `tralala-be
 
 ## Gate scripts (`tools/gate/`)
 
-The paired release gates are versioned here and tested on tiny synthetic cells (`tools/test_gate.py`: a PASS, a FAIL, a
-no-call record and a missing calls file each). Every gate prints `# <script> sha256:<file hash> git:<commit>` as its
-first line, so a verdict names the code that made it, and stops (exit 2) on a missing or empty calls VCF instead of
-scoring it as "no change".
+The paired release gates are versioned here and tested on tiny synthetic cells (`tools/test_gate.py`: PASS, FAIL,
+no-call, missing/empty VCF, dropped locus, `_common.py` provenance mutation, `wgsdiff.py`, and `gate.sbatch` guards).
+Every gate prints `# <script> sha256:<script_hash> common:<common_hash> git:<commit>` as its first line (both the entry
+script and `_common.py` are hashed, 12 hex chars each), so a verdict names the full code that made it. Exit codes are
+fail-closed across `tools/gate/`: `0` = PASS / identical, `1` = FAIL / changed, `2` = invalid input, missing/empty/headerless
+calls file, 0 compared rows, or locus mismatch between `BASE` and `CAND`.
 
 - `v2paired.py BASE CAND CELL...`: the one-het v2 / lock cells. Exact one-sided McNemar per cell x metric (Holm), per
-  cell x period (Holm) and a per-row catastrophe veto. Those cells hold only 3 loci, so they are an extra veto.
+  cell x period (Holm) and a per-row catastrophe veto. Exits `0` on `PASS`, `1` on `FAIL`, `2` on invalid/missing input.
 - `ldgate.py BASE CAND CELL [CANDCELL] [--flip]`: the locus-diverse ld250 cell (252 catalogue loci, `background_alleles`).
   One vote per locus: net newly wrong minus newly right over its cases, a one-sided sign test over the changed loci, Holm
   0.05 over arm x metric (het2hom, falsehet, len), and a locus-cluster bootstrap of the error-rate change. CANDCELL is an
-  A/A run on a SEEDSALT copy.
+  A/A run on a SEEDSALT copy. Exits `0` on `PASS`, `1` on `FAIL`, `2` on invalid/missing input.
 - `ldcall.sh`: catalogue-mode calls of one ld250 config (env `X CALLER REF TAG`, Slurm array index), written atomically.
 - Identity checks between two caller tags over cells (`A B CELL...`): `filtdiff.py` (GT/REPCN changes and FILTER
   transitions), `gqdiff.py` (GQ moves at unchanged calls) and `chgtruth.py` (changed calls judged against `truth.json`:
-  closer / further / same). A sweep called by one tag only, an empty calls file or a run with no sweep called by both
-  stops them (exit 2), so a missing call set never reads as "0 changed".
+  closer / further / same). A sweep called by one tag only, an empty calls file, a dropped locus in either tag, or a run
+  with no sweep called by both stops them (exit 2), so a missing call set or locus never reads as "0 changed".
+- `wgsdiff.py BASE.vcf CAND.vcf`: real/synthetic WGS VCF identity check comparing `GT`, `REPCN`, `FILTER`, `GQ`, and
+  locus membership (`only_in_BASE` / `only_in_CAND`). Exits `0` identical, `1` changed, `2` invalid/missing/empty.
+- `gate.sbatch`: fail-closed Slurm runner for `BASE_BIN` vs `CAND_BIN` on a split-filtered catalog (`SPLIT=train` `chr1–18`
+  by default; `SPLIT=holdout` `chr19–22,X` locked behind `UNLOCK_TIER_C_RELEASE_SCORE=1` with `holdout_audit.log`). Refuses
+  an existing `OUT`, hashes both binaries, aborts (exit `2`) if distinct SHAs yield identical binary hashes, and invokes
+  `wgsdiff.py`.
 
 ## v0.6.0 — judged caller v0.5.0
 

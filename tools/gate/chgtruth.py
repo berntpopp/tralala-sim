@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from _common import done, ident, pair  # noqa: E402
+from _common import die, done, ident, pair  # noqa: E402
 
 
 def dist(c, t):
@@ -56,9 +56,11 @@ def main(a, b, cells):
         for sw in glob.glob(f"{cell}/runs/*/*/sweep-*"):
             p = pair(sw, a, b, "calls.tsv", __file__)
             if p is None: continue
-            if not os.path.exists(f"{sw}/truth.json"): sys.exit(f"chgtruth.py: no truth.json in {sw}")
+            if not os.path.exists(f"{sw}/truth.json"): die(f"chgtruth.py: no truth.json in {sw}")
             seen += 1; ra, rb, tt = calls(p[0]), calls(p[1]), truth(cell, sw)
-            for lc in ra.keys() & rb.keys() & tt.keys():
+            if ra.keys() != rb.keys():
+                die(f"chgtruth.py: locus mismatch in {sw}: only_in_{a}={len(ra.keys() - rb.keys())} only_in_{b}={len(rb.keys() - ra.keys())}")
+            for lc in ra.keys() & tt.keys():
                 x, y = ra[lc], rb[lc]
                 p = lambda r: [int(v) for v in r["repcn"].split("/")] if r["repcn"] not in (".", "") else None  # noqa: E731
                 ca, cb, t = p(x), p(y), tt[lc]
@@ -86,5 +88,5 @@ def selftest():
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or (sys.argv[1] != "--selftest" and len(sys.argv) < 4):
-        sys.exit(__doc__)
+        die(__doc__)
     selftest() if sys.argv[1] == "--selftest" else main(sys.argv[1], sys.argv[2], sys.argv[3:])
