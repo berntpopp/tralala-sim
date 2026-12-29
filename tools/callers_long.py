@@ -63,8 +63,7 @@ def add_args(k):
     k.add_argument("--tralala-cram", action="store_true",
                    help="tralala: pass a CRAM input as is (a caller built with CRAM support), not cut to a BAM")
     k.add_argument("--packs", help="tralala_pack: the pack dir(s) the runs were simulated from, colon-separated (<id>/pack.json)")
-    k.add_argument("--tralala-caller", default="tralala-caller", help="the tralala repeat caller (its binary is also "
-                   "named tralala; install it under another name)")
+    k.add_argument("--tralala-caller", default="tralala", help="the tralala repeat caller binary")
     k.add_argument("--tool-path", default="", help="dirs prepended to PATH for these callers (LAST, otter, ...)")
     k.add_argument("--tg-margin", type=int, default=26000, help="tandem-genotypes window: interval +- this many bp")
 
@@ -371,7 +370,7 @@ def tralala_caller(a, bam, d, out, ls):
 
 def with_filter(calls, vcf):
     """Copy each record's FILTER and INFO MOSAIC_REPCN (by ID, or INFO TRID) from the caller's VCF into its call."""
-    for ln in vcf.read_text().splitlines() if vcf.exists() else []:
+    for ln in Path(vcf).read_text().splitlines():
         if ln.startswith("#"):
             continue
         f = ln.split("\t")
@@ -407,14 +406,22 @@ def tralala_pack(a, bam, d, out, ls):
                                     lambda c: haploid(a, c), repcn=True), out / "calls.vcf")
 
 
+TRALALA_REQUIRED_COLS = ("locus", "motifs", "repcn", "repci", "al_bp", "mc", "gq")
+
+
 def tralala_rows(text, prim, hap, repcn=False):
     """tralala caller TSV -> records: al_bp per allele / primary motif length, or with repcn its REPCN (pack
     count_convention); '.' (no call) -> no alleles. GQ, MC and motifs are kept for extra()."""
     lines = text.splitlines()
-    head = lines[0].split("\t") if lines else []
+    if not lines:
+        raise ValueError("tralala TSV is empty (missing header)")
+    head = lines[0].split("\t")
+    missing = [col for col in TRALALA_REQUIRED_COLS if col not in head]
+    if missing:
+        raise KeyError(f"tralala TSV missing required columns: {', '.join(missing)}")
     calls = {}
     for ln in lines[1:]:
-        r = dict(zip(head, ln.split("\t")))
+        r = dict(zip(head, ln.split("\t"), strict=True))
         if r["locus"] in prim:
             c, s, p = prim[r["locus"]]
             if repcn:
@@ -423,7 +430,7 @@ def tralala_rows(text, prim, hap, repcn=False):
                 units = [int(x) / len(p) for x in r["al_bp"].split(",") if x not in (".", "")]
             calls[r["locus"]] = rec(c, s, units, hap(c))
             calls[r["locus"]][3].update(
-                GQ=r.get("gq", "NA"), MC=r.get("mc", "."), MOTIFS=r.get("motifs", ""), REPCI=r.get("repci", "."))
+                GQ=r["gq"], MC=r["mc"], MOTIFS=r["motifs"], REPCI=r["repci"])
     return calls
 
 
