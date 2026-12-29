@@ -72,14 +72,39 @@ class Phase(unittest.TestCase):
         self.assertEqual(cl.rec("chr1", 5, [34, 34])[3]["REPCN"], "34/34")
 
     def test_tralala_rows(self):
-        head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp"
-        text = "\n".join([head, "s\tA\tchr4\t11\t70\tCAG\t2\t1/2\t.\t.\t60,93",
-                          "s\tB\tchrX\t11\t40\tGCC\t1\t1\t.\t.\t.", "s\tZ\tchr1\t1\t9\tA\t2\t.\t.\t.\t5,5"])
+        head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp\tmc\tclass\tgq"
+        text = "\n".join([head, "s\tA\tchr4\t11\t70\tCAG\t2\t1/2\t.\t.\t60,93\t20,31\tdefault,default\t50",
+                          "s\tB\tchrX\t11\t40\tGCC\t1\t1\t.\t.\t.\t.\tdefault\t0",
+                          "s\tZ\tchr1\t1\t9\tA\t2\t.\t.\t.\t5,5\t5,5\tdefault,default\t10"])
         prim = {"A": ("chr4", 10, "CAG"), "B": ("chrX", 10, "GCC")}
         calls = cl.tralala_rows(text, prim, lambda c: c == "chrX")
         self.assertEqual(calls["A"][3]["REPCN"], "20/31")
         self.assertEqual(calls["B"][3]["REPCN"], ".")
         self.assertNotIn("Z", calls)  # loci outside the run's catalogue are ignored
+
+    def test_tralala_rows_missing_required_columns_fail_loudly(self):
+        cols = ["sample", "locus", "chrom", "pos", "end", "motifs", "ploidy", "gt",
+                "repcn", "repci", "al_bp", "mc", "class", "gq"]
+        row = ["s", "A", "chr4", "11", "70", "CAG", "2", "1/2", "20/31", "20-20/31-31", "60,93", "20,31", "default", "50"]
+        prim = {"A": ("chr4", 10, "CAG")}
+        for col in ("locus", "motifs", "repcn", "repci", "al_bp", "mc", "gq"):
+            renamed = [f"{c}_renamed" if c == col else c for c in cols]
+            text = "\t".join(renamed) + "\n" + "\t".join(row)
+            with self.assertRaises(KeyError, msg=f"renaming {col} should fail"):
+                cl.tralala_rows(text, prim, lambda c: False)
+        with self.assertRaises(ValueError):
+            cl.tralala_rows("", prim, lambda c: False)
+
+    def test_with_filter_missing_vcf_fails_loudly(self):
+        with tempfile.TemporaryDirectory() as t:
+            with self.assertRaises(FileNotFoundError):
+                cl.with_filter({}, Path(t) / "missing.vcf")
+
+    def test_tralala_caller_arg_defaults_to_tralala(self):
+        import argparse
+        p = argparse.ArgumentParser()
+        cl.add_args(p)
+        self.assertEqual(p.parse_args([]).tralala_caller, "tralala")
 
     def test_tralala_pack_rows_and_mc(self):
         head = "sample\tlocus\tchrom\tpos\tend\tmotifs\tploidy\tgt\trepcn\trepci\tal_bp\tmc\tclass\tgq"
