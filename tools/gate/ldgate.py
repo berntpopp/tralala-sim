@@ -15,12 +15,12 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from _common import ident, read_calls  # noqa: E402
+from _common import die, ident, read_calls  # noqa: E402
 
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if len(args) < 3:
-    sys.exit(__doc__)
+    die(__doc__)
 FLIP, BOOT = "--flip" in sys.argv, 2000
 base, cand, cell = args[0], args[1], Path(args[2])
 cell2 = Path(args[3]) if len(args) > 3 else cell
@@ -55,6 +55,8 @@ for ln in (cell / "expect.tsv").read_text().splitlines()[1:]:
         got.append(errs(a, case, locus, int(d1), int(d2)))
     for m in got[0]:
         rows.append((arm, m, locus, got[0][m], got[1][m]))
+if not rows:
+    die(f"ldgate.py: no cases scored in {cell}")
 def p_sign(k, m): return 1.0 if m == 0 else sum(math.comb(m, i) for i in range(k, m + 1)) / 2 ** m
 def nets(sel):
     per = defaultdict(int)
@@ -97,3 +99,4 @@ if FLIP:  # sign-flip null of the whole gate: share of draws with any Holm rejec
         hits += bool(holm(ps))
     print(f"A/A sign-flip false-alarm rate {hits / 1000:.3f} (nominal <= 0.05)")
 print("LDGATE", "FAIL" if veto else "PASS")
+sys.exit(1 if veto else 0)
