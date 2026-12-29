@@ -22,6 +22,7 @@ pub(super) fn run_fingerprint(
         "adapters": sims.iter().map(|(id, (d, _))| serde_json::to_value(d).map(|v| (id.clone(), v)))
             .collect::<Result<BTreeMap<_, _>, _>>().map_err(ctx("adapter"))?,
         "inputs": inputs,
+        // Keep the "tralala" key (not "tralala-sim") so existing run caches/fingerprints stay valid.
         "tralala": env!("CARGO_PKG_VERSION"),
     })))
 }

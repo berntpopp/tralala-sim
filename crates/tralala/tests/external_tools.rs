@@ -72,7 +72,7 @@ fn run(tag: &str, adapters: &Path, adapter: &str, threads: u32) -> PathBuf {
     assert!(text.contains(&format!("[\"{adapter}\"]")) && text.contains("1900"));
     let cfg = dir.join("run.toml");
     fs::write(&cfg, text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", cfg.to_str().unwrap(), "--adapters"])
         .arg(adapters)
         .current_dir(root())

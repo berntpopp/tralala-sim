@@ -81,7 +81,7 @@ fn run(tag: &str, lib: &str, threads: u32) -> (Output, PathBuf) {
         + &format!("background = {:?}\n", bed.display().to_string())
         + lib;
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", &dir.join("run.toml").display().to_string()])
         .current_dir(root())
         .output()
