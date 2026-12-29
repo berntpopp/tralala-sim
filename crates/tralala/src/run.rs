@@ -32,6 +32,7 @@ mod jobs;
 mod libjobs;
 mod meth;
 mod offtarget;
+mod pedigree;
 mod probes;
 mod reads;
 mod snps;
@@ -51,6 +52,7 @@ fn ctx<E: std::fmt::Display>(what: impl std::fmt::Display) -> impl FnOnce(E) -> 
 }
 
 /// One locus after resolution and assembly.
+#[derive(Clone)]
 struct Locus {
     pack: Pack,
     build: String,
@@ -87,6 +89,9 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
     let cfg = RunConfig::from_toml(&text).map_err(ctx(opts.config.display()))?;
     let kids = tralala_core::sweep::expand(&cfg).map_err(ctx(opts.config.display()))?;
     check_haplotypes(&cfg, &kids)?;
+    if cfg.pedigree.is_some() {
+        return pedigree::run(&cfg, opts);
+    }
     if kids.is_empty() {
         return simulate_one(&cfg, opts).map(|(out, warnings, _)| (out, warnings));
     }
@@ -97,6 +102,9 @@ pub(crate) fn simulate(opts: &Opts) -> Res<(PathBuf, Vec<String>)> {
 /// sweep point fails before any child runs, and `validate` catches it. Same seeds as the run;
 /// packs only, no reference.
 pub(crate) fn check_haplotypes(cfg: &RunConfig, kids: &[Child]) -> Res<()> {
+    if cfg.pedigree.is_some() {
+        return pedigree::check_haplotypes(cfg);
+    }
     let runs: Vec<(String, &RunConfig)> = if kids.is_empty() {
         vec![(String::new(), cfg)]
     } else {
@@ -149,6 +157,17 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
         loci.iter()
             .flat_map(|l| l.haps.iter().map(|h| h.name.as_str())),
     )?;
+    let fp = simulate_loaded(cfg, loci, inputs, opts)?;
+    Ok((out, warnings, fp))
+}
+
+fn simulate_loaded(
+    cfg: &RunConfig,
+    loci: Vec<Locus>,
+    mut inputs: BTreeMap<String, Value>,
+    opts: &Opts,
+) -> Res<String> {
+    let out = PathBuf::from(&cfg.run.out_dir);
     // Tools run inside their job directory, so every path handed to them must be absolute.
     let abs = |p: &Path| fs::canonicalize(p).map_err(ctx(p.display()));
     let work_root = abs(&out)?.join("work");
@@ -192,7 +211,7 @@ fn simulate_one(cfg: &RunConfig, opts: &Opts) -> Res<(PathBuf, Vec<String>, Stri
         let reads = write_run(dir, cfg, loci, sims, &fp, align, &beds)?;
         write_provenance(dir, cfg, &fp, &inputs, &reads)?;
     }
-    Ok((out, warnings, fp))
+    Ok(fp)
 }
 
 fn prepare_out_dir(out: &Path, force: bool) -> Res<()> {

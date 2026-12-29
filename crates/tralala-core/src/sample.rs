@@ -291,11 +291,16 @@ fn pick_class<'a>(
         .iter()
         .find(|c| c.id == class)
         .ok_or_else(|| config_err(format!("{}: unknown allele class {class:?}", pack.id)))?;
-    let segs = pack
+    let mut segs: Vec<&'a Segment> = pack
         .segments
         .iter()
         .map(|s| ac.segments.iter().find(|r| r.id() == s.id()).unwrap_or(s))
         .collect();
+    segs.extend(
+        ac.segments
+            .iter()
+            .filter(|r| !pack.segments.iter().any(|s| s.id() == r.id())),
+    );
     Ok((class, segs))
 }
 

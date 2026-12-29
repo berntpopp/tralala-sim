@@ -12,6 +12,7 @@ use tralala_core::truth::ManifestRow;
 use super::{Res, ctx};
 
 const MANIFEST_HEADER: &[u8] = b"read_id\thap\torig_name\thap_start\thap_end\tstrand\tfirst_unit\tlast_unit\tvariants\tspans_repeat\tmolecule\n";
+const CHUNK_BYTES: usize = 256 * 1024;
 
 enum FastqSink {
     Plain(BufWriter<File>),
@@ -28,10 +29,13 @@ impl FastqSink {
         })
     }
 
-    fn write_record(&mut self, name: &str, rec: &FastqRecord) -> io::Result<()> {
+    fn write_bytes(&mut self, bytes: &[u8]) -> io::Result<()> {
+        if bytes.is_empty() {
+            return Ok(());
+        }
         match self {
-            Self::Plain(w) => write_named_fastq(w, name, rec),
-            Self::Gz(enc) => write_named_fastq(enc, name, rec),
+            Self::Plain(w) => w.write_all(bytes),
+            Self::Gz(enc) => enc.write_all(bytes),
         }
     }
 
@@ -106,6 +110,9 @@ struct OpenWriters {
 /// on [`Self::finish`]. Dropping without `finish` removes all temporary files.
 pub(super) struct ReadStream {
     writers: Option<OpenWriters>,
+    r1_buf: Vec<u8>,
+    r2_buf: Vec<u8>,
+    man_buf: Vec<u8>,
     renames: Vec<(PathBuf, PathBuf)>,
     fastq_names: Vec<String>,
     base: String,
@@ -122,6 +129,13 @@ impl ReadStream {
 
         let mut stream = Self {
             writers: None,
+            r1_buf: Vec::with_capacity(CHUNK_BYTES),
+            r2_buf: if paired {
+                Vec::with_capacity(CHUNK_BYTES)
+            } else {
+                Vec::new()
+            },
+            man_buf: Vec::with_capacity(64 * 1024),
             renames: vec![(r1_tmp.clone(), r1_dst)],
             fastq_names: vec![r1_name.clone()],
             base: base.to_owned(),
@@ -155,26 +169,72 @@ impl ReadStream {
         r2: Option<&FastqRecord>,
         row: &ManifestRow,
     ) -> Res<()> {
+        let Some(w) = self.writers.as_ref() else {
+            return Err(format!("{}: stream already closed", self.base));
+        };
+        write_named_fastq(&mut self.r1_buf, name, r1).map_err(ctx(&self.base))?;
+        if let Some(mate) = r2 {
+            if w.r2.is_none() {
+                return Err(format!("{}: unexpected R2 record", self.base));
+            }
+            write_named_fastq(&mut self.r2_buf, name, mate).map_err(ctx(&self.base))?;
+        }
+        write_manifest_row(&mut self.man_buf, row).map_err(ctx(&self.base))?;
+        if self.r1_buf.len() >= CHUNK_BYTES {
+            self.flush_chunk()?;
+        }
+        Ok(())
+    }
+
+    fn flush_chunk(&mut self) -> Res<()> {
+        if self.r1_buf.is_empty() && self.r2_buf.is_empty() && self.man_buf.is_empty() {
+            return Ok(());
+        }
         let Some(w) = self.writers.as_mut() else {
             return Err(format!("{}: stream already closed", self.base));
         };
-        w.r1.write_record(name, r1).map_err(ctx(&self.base))?;
-        if let Some(mate) = r2 {
-            let Some(r2_sink) = w.r2.as_mut() else {
-                return Err(format!("{}: unexpected R2 record", self.base));
-            };
-            r2_sink.write_record(name, mate).map_err(ctx(&self.base))?;
-        }
-        write_manifest_row(&mut w.manifest, row).map_err(ctx(&self.base))
+        let (r1_bytes, r2_bytes, man_bytes) = (
+            self.r1_buf.as_slice(),
+            self.r2_buf.as_slice(),
+            self.man_buf.as_slice(),
+        );
+        let (first, second, manifest) = std::thread::scope(|s| {
+            let h2 =
+                w.r2.as_mut()
+                    .map(|sink| s.spawn(|| sink.write_bytes(r2_bytes)));
+            let hm = s.spawn(|| w.manifest.write_all(man_bytes));
+            let r1 = w.r1.write_bytes(r1_bytes);
+            let r2 = h2
+                .map(|h| h.join().unwrap_or_else(|p| std::panic::resume_unwind(p)))
+                .transpose();
+            let rm = hm.join().unwrap_or_else(|p| std::panic::resume_unwind(p));
+            (r1, r2, rm)
+        });
+        first.map_err(ctx(&self.base))?;
+        second.map_err(ctx(&self.base))?;
+        manifest.map_err(ctx(&self.base))?;
+        self.r1_buf.clear();
+        self.r2_buf.clear();
+        self.man_buf.clear();
+        Ok(())
     }
 
     pub(super) fn finish(mut self) -> Res<Vec<String>> {
+        self.flush_chunk()?;
         if let Some(mut w) = self.writers.take() {
-            w.r1.finish().map_err(ctx(&self.base))?;
-            if let Some(r2) = w.r2 {
-                r2.finish().map_err(ctx(&self.base))?;
-            }
-            w.manifest.flush().map_err(ctx(&self.base))?;
+            let (first, second, manifest) = std::thread::scope(|s| {
+                let h2 = w.r2.map(|sink| s.spawn(|| sink.finish()));
+                let hm = s.spawn(|| w.manifest.flush());
+                let r1 = w.r1.finish();
+                let r2 = h2
+                    .map(|h| h.join().unwrap_or_else(|p| std::panic::resume_unwind(p)))
+                    .transpose();
+                let rm = hm.join().unwrap_or_else(|p| std::panic::resume_unwind(p));
+                (r1, r2, rm)
+            });
+            first.map_err(ctx(&self.base))?;
+            second.map_err(ctx(&self.base))?;
+            manifest.map_err(ctx(&self.base))?;
         }
         for (tmp, dst) in &self.renames {
             fs::rename(tmp, dst).map_err(ctx(dst.display()))?;
