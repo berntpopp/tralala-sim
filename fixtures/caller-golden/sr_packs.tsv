@@ -2,5 +2,5 @@ sample	locus	chrom	pos	end	motifs	ploidy	gt	repcn	repci	al_bp	mc	class	gq	ridge	
 GOLDEN	HTT_TRUE_17_19	chr1	3000	3090	CAG,CCG	2	1/0	17/19	17-17/19-19	84,90	17_7,19_7	default,default	99	0	.	9	22	0	0	0	not_evaluated	.	normal,normal	unaffected	.
 GOLDEN	HTT_TRUE_17_45	chr2	3000	3090	CAG,CCG	2	1/2	17/47	17-17/41-52	84,174	17_7,47_7	default,default	9	0	.	6	22	5	0	0	not_evaluated	.	normal,pathogenic	affected	.
 GOLDEN	C9ORF72_TRUE_2_8	chr3	3000	3018	GGCCCC	2	1/2	2/8	2-2/8-8	12,48	2,8	default,default	30	0	.	28	12	0	0	0	not_evaluated	.	normal,normal	unaffected	.
-GOLDEN	C9ORF72_TRUE_2_300	chr4	3000	3018	GGCCCC	2	1/2	2/387	2-2/283-555	12,2322	2,387	default,default	2	0	.	15	6	29	71	0	not_evaluated	.	normal,pathogenic	affected	.
+GOLDEN	C9ORF72_TRUE_2_300	chr4	3000	3018	GGCCCC	2	1/2	2/387	2-2/265-603	12,2322	2,387	default,default	2	0	.	15	6	29	71	0	not_evaluated	.	normal,pathogenic	affected	.
 GOLDEN	FMR1_ONE_COPY_TRUE_30	chrX	3000	3060	CGG,AGG	1	1	30	30-30	90	28_2	hprc_10A10A9	65	0	.	4	11	0	0	0	not_evaluated	.	normal	unaffected	.
