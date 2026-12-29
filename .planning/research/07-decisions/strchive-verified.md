@@ -6,7 +6,7 @@ Coordinates are 0-based half-open (STRchive JSON == its BED catalogs; UCSC `getD
 
 Method: raw `data/STRchive-loci.json`, `data/STRchive-citations.json`, `scripts/check-loci.py`, `scripts/run-manubot.py`, `data/catalogs/*hg38*` at that commit;
 UCSC REST windows (locus +/-60 bp, hg38/hg19/hs1) and UCSC `getData/track` (ncbiRefSeq); NCBI E-utilities esummary/efetch.
-Scripts (stdlib only): `/tmp/claude-1000/-home-bernt-popp-development-tralala-sim/0d4f7437-2be9-4090-b9a2-b921151833a9/scratchpad/strchive-verify/{seq,frame,codons,shift,cit}.py`.
+Scripts (stdlib only): `<SCRATCHPAD>/strchive-verify/{seq,frame,codons,shift,cit}.py`.
 GeneFoundry MCP was not connected, so GeneReviews range checks were not possible (claims that needed them were dropped).
 
 Status keys: CONFIRMED, REFUTED, DUPLICATE (already upstream), DROPPED (true but a convention/editorial choice, or not verifiable here), CORRECTED (the issue is real but the draft stated it wrong; the filed text uses the verified version).
@@ -115,4 +115,4 @@ Status keys: CONFIRMED, REFUTED, DUPLICATE (already upstream), DROPPED (true but
 - Motifs/interruptions/ranges: https://github.com/dashnowlab/STRchive/issues/539
 - Citations + PR #535 titles: https://github.com/dashnowlab/STRchive/issues/540
 
-Issue bodies: `/tmp/claude-1000/-home-bernt-popp-development-tralala-sim/0d4f7437-2be9-4090-b9a2-b921151833a9/scratchpad/strchive-verify/post/`.
+Issue bodies: `<SCRATCHPAD>/strchive-verify/post/`.
