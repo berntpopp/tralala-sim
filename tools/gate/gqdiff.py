@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from _common import done, ident, pair  # noqa: E402
+from _common import die, done, ident, pair  # noqa: E402
 
 if len(sys.argv) < 4:
-    sys.exit(__doc__)
+    die(__doc__)
 a, b, cells = sys.argv[1], sys.argv[2], sys.argv[3:]
 print(ident(__file__))
 seen = 0
@@ -30,7 +30,11 @@ for cell in cells:
         p = pair(sw, a, b, "calls.vcf", __file__)
         if p is None: continue
         seen += 1; ra, rb = recs(p[0]), recs(p[1])
-        for k in ra.keys() & rb.keys():
+        if not ra or not rb:
+            die(f"gqdiff.py: 0 call records in {sw}")
+        if ra.keys() != rb.keys():
+            die(f"gqdiff.py: locus mismatch in {sw}: only_in_{a}={len(ra.keys() - rb.keys())} only_in_{b}={len(rb.keys() - ra.keys())}")
+        for k in ra.keys():
             n += 1; x, y = ra[k], rb[k]
             if x[:2] != y[:2]: gtc += 1; continue
             if x[3] is None or y[3] is None or x[3] == y[3]: continue

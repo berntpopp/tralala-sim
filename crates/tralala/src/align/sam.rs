@@ -109,11 +109,43 @@ fn shift(pos: &str, off: u64, signed: bool) -> Result<String, String> {
     Ok(format!("{sign}{p}"))
 }
 
+fn is_mod_tag(tag: &str) -> bool {
+    matches!(
+        tag.get(..5),
+        Some("MM:Z:" | "Mm:Z:" | "ML:B:" | "Ml:B:" | "MN:i:")
+    )
+}
+
+/// Hard-clipped `0x800` supplementaries (or any `0x800` whose `MN:i` disagrees with `SEQ.len()`)
+/// cannot carry FASTQ-length `MM`/`ML`/`MN` tags verbatim: strip them so SAM/BAM stays valid.
+fn strip_invalid_supplementary_mod_tags(f: &mut Vec<String>) -> Result<(), String> {
+    let flag: u16 = f[1].parse().map_err(|_| format!("bad FLAG {:?}", f[1]))?;
+    if flag & 0x800 == 0 {
+        return Ok(());
+    }
+    let seq_len = (f[9] != "*").then_some(f[9].len());
+    let hard_clipped = f[5].contains('H') || seq_len.is_none();
+    let bad_mn = f[11..].iter().any(|t| {
+        t.strip_prefix("MN:i:")
+            .is_some_and(|v| v.parse::<usize>().ok() != seq_len)
+    });
+    if hard_clipped || bad_mn {
+        let mut idx = 0_usize;
+        f.retain(|t| {
+            let keep = idx < 11 || !is_mod_tag(t);
+            idx += 1;
+            keep
+        });
+    }
+    Ok(())
+}
+
 fn lift_record(line: &str, map: &LiftMap) -> Result<String, String> {
     let mut f: Vec<String> = line.split('\t').map(String::from).collect();
     if f.len() < 11 {
         return Err(format!("{} fields, need 11", f.len()));
     }
+    strip_invalid_supplementary_mod_tags(&mut f)?;
     let own = if f[2] == "*" {
         None
     } else {
@@ -254,5 +286,25 @@ mod tests {
         assert!(run("r\t0\ttll_region0\tx\t60\t1M\t*\t0\t0\tA\tI\n").is_err());
         // A header-only SAM (no reads) still gets the genome header.
         assert_eq!(run("").unwrap().lines().count(), 2);
+    }
+
+    #[test]
+    fn hard_clipped_supplementary_strips_mod_tags_while_valid_keeps_them() {
+        let sam = "@SQ\tSN:tll_region0\tLN:500\n\
+            p\t0\ttll_region0\t10\t60\t8M\t*\t0\t0\tACGTCGCG\tIIIIIIII\tNM:i:0\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8\n\
+            h\t2048\ttll_region0\t20\t60\t4H4M\t*\t0\t0\tCGCG\tIIII\tNM:i:0\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8\n\
+            s\t2048\ttll_region0\t20\t60\t4S4M\t*\t0\t0\tACGTCGCG\tIIIIIIII\tNM:i:0\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8\n\
+            m\t2048\ttll_region0\t20\t60\t4M\t*\t0\t0\tCGCG\tIIII\tNM:i:0\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8\n";
+        let out = run(sam).unwrap();
+        let recs: Vec<&str> = out.lines().filter(|l| !l.starts_with('@')).collect();
+        assert!(recs[0].contains("\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8"));
+        assert!(
+            !recs[1].contains("MM:Z:") && !recs[1].contains("ML:B:") && !recs[1].contains("MN:i:")
+        );
+        assert!(recs[1].contains("\tNM:i:0"));
+        assert!(recs[2].contains("\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8"));
+        assert!(
+            !recs[3].contains("MM:Z:") && !recs[3].contains("ML:B:") && !recs[3].contains("MN:i:")
+        );
     }
 }

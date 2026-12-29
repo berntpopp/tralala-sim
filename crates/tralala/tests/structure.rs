@@ -55,7 +55,7 @@ snps = {{ random_per_kb = 200.0, region = "repeat" }}
         out.display().to_string()
     );
     fs::write(dir.join("run.toml"), text).unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(["simulate", dir.join("run.toml").to_str().unwrap()])
         .current_dir(root())
         .output()

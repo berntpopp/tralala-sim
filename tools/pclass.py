@@ -10,19 +10,28 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+from flagaudit import sealed  # noqa: E402
+
 DEFAULT = {"default", "hprc"}
 TOKEN = re.compile(r"PARTIAL_CLASS_([A-Za-z0-9_]+)")
+
+
+def _die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(2)
 
 
 def records(vcf):
     """-> {TRID: record line} for a calls.vcf."""
     out = {}
-    for ln in open(vcf):
-        if ln.startswith("#"):
-            continue
-        f = ln.rstrip("\n").split("\t")
-        info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
-        out[info.get("TRID", f[2])] = ln.rstrip("\n")
+    with open(vcf) as fh:
+        for ln in fh:
+            if ln.startswith("#"):
+                continue
+            f = ln.rstrip("\n").split("\t")
+            info = dict(kv.split("=", 1) for kv in f[7].split(";") if "=" in kv)
+            out[info.get("TRID", f[2])] = ln.rstrip("\n")
     return out
 
 
@@ -57,22 +66,30 @@ def ci(hits, n, rng):
 
 def main(base, new, cells):
     rng = random.Random(1)
+    failed = False
     for cell in cells:
-        if any("_ho" in p or "heldout" in p for p in Path(cell).resolve().parts):
-            sys.exit("pclass: sealed set refused")
+        if sealed(cell):
+            _die("pclass: sealed set refused")
         same = diff = 0
         nondef = nondef_hit = dflt = dflt_flag = 0
         for sw in sorted(glob.glob(f"{cell}/runs/*/*/sweep-*")):
             a = sorted(glob.glob(f"{sw}/bench/*.{base}.tralala_pack/calls.vcf"))
             b = sorted(glob.glob(f"{sw}/bench/*.{new}.tralala_pack/calls.vcf"))
-            if not a or not b or not Path(f"{sw}/truth.json").is_file():
+            if not a and not b:
                 continue
+            if not a or not b:
+                _die(f"pclass: missing tag {base if not a else new} in {sw}")
+            if not Path(f"{sw}/truth.json").is_file():
+                _die(f"pclass: missing truth.json in {sw}")
             ra, rb = records(a[0]), records(b[0])
+            if ra.keys() != rb.keys():
+                _die(f"pclass: locus mismatch in {sw}")
             classes = {}
-            for h in json.load(open(f"{sw}/truth.json")):
-                if ".stutter_" not in h["haplotype"]:
-                    classes.setdefault(h["locus"], set()).add(h.get("class", "default"))
-            for loc in ra.keys() & rb.keys():
+            with open(f"{sw}/truth.json") as tfh:
+                for h in json.load(tfh):
+                    if ".stutter_" not in h["haplotype"]:
+                        classes.setdefault(h["locus"], set()).add(h.get("class", "default"))
+            for loc in ra.keys():
                 if strip(rb[loc]) == strip(ra[loc]):
                     same += 1
                 else:
@@ -85,12 +102,18 @@ def main(base, new, cells):
                 else:
                     dflt += 1
                     dflt_flag += bool(flags)
+        if same + diff == 0:
+            _die(f"pclass: 0 compared rows in {cell}")
+        if diff > 0:
+            failed = True
         print(f"{Path(cell).name}: identical-after-strip {same}, differ {diff} | non-default truth n {nondef} "
               f"flag recall {nondef_hit}/{nondef} CI {ci(nondef_hit, nondef, rng)} | default truth n {dflt} "
               f"false flags {dflt_flag}/{dflt} CI {ci(dflt_flag, dflt, rng)}")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 4:
-        raise SystemExit(__doc__)
+        _die(__doc__)
     main(sys.argv[1], sys.argv[2], sys.argv[3:])

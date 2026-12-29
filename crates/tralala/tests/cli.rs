@@ -16,7 +16,7 @@ fn root() -> PathBuf {
 }
 
 fn tralala(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_tralala"))
+    Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args(args)
         .current_dir(root())
         .output()
@@ -560,7 +560,7 @@ fn run_cwd_sim(base: &Path, tag: &str, cwd: &Path, adapters: &Path) -> PathBuf {
         ),
     )
     .expect("cfg");
-    let run = Command::new(env!("CARGO_BIN_EXE_tralala"))
+    let run = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
         .args([
             "simulate",
             cfg.to_str().unwrap(),
@@ -655,4 +655,45 @@ fn zero_job_paired_library_writes_empty_r2_and_tool_version() {
     let ver = prov["reads"][0]["tool_version"].as_str().unwrap_or("");
     assert!(ver.starts_with("tralala-native/"), "tool_version={ver:?}");
     let _ = fs::remove_dir_all(dir);
+}
+
+#[test]
+fn binary_is_named_tralala_sim_and_reports_version() {
+    let bin = Path::new(env!("CARGO_BIN_EXE_tralala-sim"));
+    assert_eq!(
+        bin.file_stem().and_then(|s| s.to_str()),
+        Some("tralala-sim")
+    );
+    let out = Command::new(bin)
+        .arg("--version")
+        .output()
+        .expect("version");
+    assert!(out.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout),
+        concat!("tralala ", env!("CARGO_PKG_VERSION"), "\n")
+    );
+}
+
+#[test]
+fn sweep_and_gzip_outputs_match_across_thread_counts() {
+    let run = |t: u32| -> Vec<(String, Vec<u8>)> {
+        let (cfg, out) = toy_config(&format!("sw{t}"), t);
+        let s = fs::read_to_string(&cfg).unwrap();
+        let s = s.replacen("[run]\n", "[run]\ngzip = true\n", 1);
+        let s = s.replace("native_basic\", \"fake", "native_illumina_pcrfree")
+            + "\n[sweep]\n\"locus.0.haplotype.1.lengths.aag\" = [5, 7, 9, 11]\n";
+        fs::write(&cfg, s).unwrap();
+        let o = tralala(&["simulate", cfg.to_str().unwrap()]);
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        let mut v = vec![("tsv".into(), fs::read(out.join("sweep.tsv")).unwrap())];
+        for i in 0..4 {
+            v.extend(content_hashes(&out.join(format!("sweep-{i:04}"))));
+        }
+        v
+    };
+    let base = run(1);
+    for t in [2, 7, 16] {
+        assert_eq!(base, run(t), "threads={t}");
+    }
 }

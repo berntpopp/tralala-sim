@@ -33,13 +33,13 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           make release-verify
-          "target/$TARGET/release/tralala" --version | grep -Fx "tralala ${TAG#v}"
+          "target/$TARGET/release/tralala-sim" --version | grep -Fx "tralala ${TAG#v}"
       - name: Package
         env:
           TAG: ${{ github.ref_name }}
         run: |
           mkdir dist
-          cp "target/$TARGET/release/tralala" "dist/tralala-$TAG-$TARGET"
+          cp "target/$TARGET/release/tralala-sim" "dist/tralala-sim-$TAG-$TARGET"
           cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
       - name: Create GitHub Release
         env:

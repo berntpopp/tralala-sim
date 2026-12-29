@@ -95,11 +95,17 @@ class Audits(unittest.TestCase):
                         b.mkdir(parents=True)
                         (b / "calls.tsv").write_text(head + "".join(f"bench\t{r}\tz\n" for r in rs))
                 p = run("tagdiff.py", "A", "B", c)
-                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertEqual(p.returncode, 2, p.stderr)  # missing sweep s1 for B must fail closed
                 self.assertIn(f"{name}: rows 2, changed 2, missing 1", p.stdout)
                 self.assertEqual("CLASS_UNRESOLVED" in p.stdout, name == "cell")  # sealed sets print counts only
+                b_s1 = c / "runs" / "native" / "x" / "sweep-s1" / "bench" / "x.B.tralala_pack"
+                b_s1.mkdir(parents=True)
+                (b_s1 / "calls.tsv").write_text(head + "bench\tL1\t20/40\t20-20/40-40\taffected\t.\tz\n")
+                p = run("tagdiff.py", "A", "B", c)
+                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertIn(f"{name}: rows 3, changed 2, missing 0", p.stdout)
                 p = run("tagdiff.py", "C", "B", c)  # no tag-C calls: never "0 changes"
-                self.assertEqual(p.returncode, 1)
+                self.assertEqual(p.returncode, 2)
                 self.assertIn(f"{name}: NO DATA for tag C", p.stdout)
 
     def test_somscore_prints_truth_and_each_tag(self):
@@ -248,6 +254,22 @@ class RepciGateInside(unittest.TestCase):
         self.assertIn("repcigate:", r.stdout + r.stderr)  # usage text, not an import error
         self.assertNotIn("ModuleNotFoundError", r.stderr)
 
+    def test_fail_closed_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            row = lambda rc, ci: {"locus": "L1", "gt": "0/1", "repcn": rc, "repci": ci, "str_band": "normal", "str_zyg": "unaffected"}
+            _cell(tmp, "A", [({"L1": "10/11"}, [row("10/11", "10-10/11-11")], {"L1": "PASS"})])
+            _cell(tmp, "B", [({"L1": "10/11"}, [row("10/11", "10-10/11-12")], {"L1": "PASS"})])
+            _cell(tmp, "H", [({"L1": "10/11"}, [row("10/12", "10-10/12-12")], {"L1": "PASS"})])
+            self.assertEqual(run("repcigate.py", "A", "B", tmp).returncode, 0)
+            r = run("repcigate.py", "A", "H", tmp)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("HARD change 1", r.stdout)
+            self.assertEqual(run("repcigate.py", "A", "MISSING", tmp).returncode, 2)
+            ho = Path(tmp) / "heldout"
+            _cell(ho, "A", [({"L1": "10/11"}, [row("10/11", "10-10/11-11")], {"L1": "PASS"})])
+            _cell(ho, "B", [({"L1": "10/11"}, [row("10/11", "10-10/11-11")], {"L1": "PASS"})])
+            self.assertEqual(run("repcigate.py", "A", "B", ho).returncode, 2)
+
 
 def _cell(root, tag, sweeps):
     """A synthetic cell: sweeps = [(truth_repcn, calls_rows, vcf_rows)]; calls_rows are dicts of calls.tsv columns."""
@@ -281,6 +303,8 @@ class RefscoreAndCapstep(unittest.TestCase):
         self.assertEqual((c["rows"], c["off>=1u"], c["off>=1u PASS"], c["long+100bp"], c["long+100bp PASS"]), (3, 2, 1, 1, 0))
         self.assertEqual((c["stray IRR"], c["loci with stray IRR"]), (3, 1))
         self.assertEqual(dict(big), {2: 1})
+        self.assertEqual(run("refscore.py", self.tmp, "T").returncode, 0)
+        self.assertEqual(run("refscore.py", self.tmp, "MISSING").returncode, 2)
 
     def test_capstep_flags_a_step_larger_than_the_noise(self):
         from capstep import main
@@ -306,6 +330,22 @@ class PclassStrip(unittest.TestCase):
         self.assertEqual(strip(row + "MOSAIC"), row + "MOSAIC")
         info = "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X;STR_FLAGS=PARTIAL_CLASS_PURE\tGT\t0/1"
         self.assertEqual(strip(info), "chr1\t1\tX\tA\t.\t.\tPASS\tTRID=X\tGT\t0/1")
+
+    def test_pclass_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sw = Path(tmp) / "runs/native/cfg/sweep-0000"
+            sw.mkdir(parents=True)
+            (sw / "truth.json").write_text(json.dumps([{"locus": "X", "haplotype": "X.c1.1", "class": "pure"}]))
+            for tag, flags in (("A", "."), ("B", "PARTIAL_CLASS_PURE"), ("BAD", "MOSAIC")):
+                b = sw / "bench" / f"L0.reseq2.{tag}.tralala_pack"
+                b.mkdir(parents=True)
+                (b / "calls.vcf").write_text(f"##fileformat=VCFv4.2\n#CHROM\nchr1\t1\tX\tA\t.\t.\tPASS\tTRID=X\tGT:STR_FLAGS\t0/1:{flags}\n")
+            self.assertEqual(run("pclass.py", "A", "B", tmp).returncode, 0)
+            self.assertEqual(run("pclass.py", "A", "BAD", tmp).returncode, 1)
+            self.assertEqual(run("pclass.py", "A", "MISSING", tmp).returncode, 2)
+            ho = Path(tmp) / "mos_ho"
+            ho.mkdir()
+            self.assertEqual(run("pclass.py", "A", "B", ho).returncode, 2)
 
 
 class Ghostaff(unittest.TestCase):

@@ -25,7 +25,7 @@ PBSIM3 long reads are biased in exactly what gate 2 measures (repeat length):
 - Since R10, the gate-2 failures have been in PBSIM3 HiFi `lr2` cells (7 at R9/R10, per `LEDGER.md`). The one
   exception is a short beyond_5x within1 cell (n = 4 genotypes vs it0), which the n ≥ 20 rule drops. No ONT cell
   failed.
-- R13 example (bih-hpc: `~/work/tralala-bench/iter004/score/it4R13/lr2.tralala_caller.tsv` vs
+- R13 example (<GATE_HPC>: `<BENCH_ROOT>/tralala-bench/iter004/score/it4R13/lr2.tralala_caller.tsv` vs
   `it4R11/lr2.tralala_caller.tsv`): the caller change dropped lr2 HiFi wgs normal .881 → .825 and expanded
   .589 → .476 (n = 126 and 124). On lr2n the same change was neutral (`iter004/score/lr2n/`). It changed 5 of 1004
   genotypes (+3 / −2); very_long went .48 → .50, and normal .992 and expanded .968 did not change. Real HG002 was
