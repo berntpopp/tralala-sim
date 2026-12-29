@@ -453,7 +453,7 @@ Baselines on v5.2 (reseq2 arm):
 
 ## Targeted acceptance cells (2026-11-17/18)
 
-Small cells that each test one failure mode. The generators are cluster scripts (<HPC_HOST> `bin2/`); each takes the v4 tune
+Small cells that each test one failure mode. The generators are cluster scripts (<GATE_HPC> `bin2/`); each takes the v4 tune
 30x config of a locus as its template (v4 library, reseq2) and rewrites only the seed, coverage and `locus.0.haplotype`
 sweep; seeds are the base plus the config index. Calls are ExpansionHunter plus the caller builds under test. The v4
 ReSeq2 reads are 2 x 151 bp, so a read with 12 bp of flank on each side encloses at most 127 bp; the cell designs use

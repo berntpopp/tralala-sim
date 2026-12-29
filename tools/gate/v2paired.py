@@ -11,11 +11,11 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
-from _common import ident, read_calls  # noqa: E402
+from _common import die, ident, read_calls  # noqa: E402
 
 
 if len(sys.argv) < 4:
-    sys.exit(__doc__)
+    die(__doc__)
 base, cand, *cells = sys.argv[1:]
 def call(vcf):
     for ln in read_calls(vcf, __file__).splitlines():
@@ -28,10 +28,11 @@ def call(vcf):
 def p_reg(r, i):  # one-sided exact McNemar: P(X >= r | X ~ Bin(r + i, 0.5))
     d = r + i
     return 1.0 if d == 0 else sum(math.comb(d, k) for k in range(r, d + 1)) / 2 ** d
-rows, skipped = defaultdict(lambda: [0, 0]), 0
+rows, skipped, cases = defaultdict(lambda: [0, 0]), 0, 0
 for cell in cells:
     c = Path(cell)
     for ln in (c / "expect.tsv").read_text().splitlines()[1:]:
+        cases += 1
         cfg, sw, case, _loc, per, *_ = ln.split("\t")
         arm = cfg.split("-o66")[1].split("-oh")[0]; cls, units = case[:3], int(case[3:])
         b = c / "runs" / arm / cfg / f"sweep-{int(sw):04d}" / "bench"
@@ -44,6 +45,8 @@ for cell in cells:
         if err[0] == err[1]: continue
         k = (c.name, "het2hom" if cls == "het" else "falsehet", arm, int(per), units, cls)
         rows[k][0 if err[1] else 1] += 1
+if cases == 0:
+    die(f"v2paired.py: no cases scored in {' '.join(cells)}")
 def agg(keyf):
     a = defaultdict(lambda: [0, 0])
     for k, (r, i) in rows.items(): a[keyf(k)][0] += r; a[keyf(k)][1] += i
@@ -64,3 +67,4 @@ for k, p in v1: print("VETO pooled", *k, f"p {p:.3g}")
 for k, p in v2: print("VETO stratum", *k, f"p {p:.3g}")
 for k, r, i in v3: print("VETO row", *k, f"reg {r} imp {i}")
 print("PAIRED_GATE", "FAIL" if v1 or v2 or v3 else "PASS")
+sys.exit(1 if v1 or v2 or v3 else 0)

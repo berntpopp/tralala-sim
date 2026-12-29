@@ -15,8 +15,8 @@ Regenerate (from the tralala repo root):
 
 ```sh
 mkdir -p /tmp/mou
-git -C <LOCAL_PATH> archive e85ccdf | tar -x -C /tmp/mou
-<LOCAL_PATH> -I fixtures/parity/generate.py \
+git -C <REPO_ROOT>/MucOneUp archive e85ccdf | tar -x -C /tmp/mou
+<REPO_ROOT>/MucOneUp/.venv/bin/python -I fixtures/parity/generate.py \
   --muconeup /tmp/mou --pack packs/ADTKD_MUC1/pack.json --out fixtures/parity
 ```
 
