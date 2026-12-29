@@ -1,6 +1,6 @@
 """Cross-repo contract tests against real 26-col tralala caller golden TSV/VCF fixtures.
 
-    python3 -W error -I -m unittest tools/test_caller_golden.py
+    python3 -W error -I -m unittest discover -s tools -p test_caller_golden.py
 """
 import json
 import shutil
@@ -10,7 +10,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import callers_long as cl
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import callers_long as cl  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "fixtures" / "caller-golden"
@@ -79,9 +80,12 @@ class CallerGoldenContract(unittest.TestCase):
         )
         self.assertEqual(calls["MUC1_TRUE_WILD_TYPE"][3]["REPCN"], "22/26")
         self.assertEqual(calls["MUC1_TRUE_WILD_TYPE"][3]["FILTER"], "PASS")
+        self.assertEqual(calls["MUC1_TRUE_WILD_TYPE"][3]["GQ"], "30")
         self.assertEqual(calls["MUC1_TRUE_DUPC_CARRIER"][3]["FILTER"], "PASS")
-        # Sibling :VNTRMUT record has FILTER=LowDepth; TR record must keep LowGQ;WideCI.
-        self.assertEqual(calls["MUC1_NO_SPANNING_READ_TRUE_DUPC"][3]["FILTER"], "LowGQ;WideCI")
+        self.assertEqual(calls["MUC1_TRUE_DUPC_CARRIER"][3]["GQ"], "30")
+        # Sibling :VNTRMUT record has FILTER=LowDepth; TR record must keep WideCI.
+        self.assertEqual(calls["MUC1_NO_SPANNING_READ_TRUE_DUPC"][3]["FILTER"], "WideCI")
+        self.assertEqual(calls["MUC1_NO_SPANNING_READ_TRUE_DUPC"][3]["GQ"], "12")
         self.assertEqual(calls["MUC1_NO_SPANNING_READ_TRUE_DUPC"][3]["MC"], ".,.")
 
     def test_gate_scripts_handle_real_golden_outputs(self):
