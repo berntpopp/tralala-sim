@@ -1,27 +1,38 @@
+# Citation metadata in Citation File Format 1.2.0
+# (https://citation-file-format.github.io). GitHub renders this file as the
+# repository's "Cite this repository" entry.
 cff-version: 1.2.0
-message: "If you use tralala, please cite it as below."
+message: >-
+  If you use tralala-sim in your work, please cite the software (this file).
 type: software
-title: "tralala"
+title: tralala-sim
 abstract: >-
-  A config-driven, truth-tracked diploid tandem-repeat haplotype and read
-  simulator. It generalises MucOneUp from the MUC1 VNTR to any tandem-repeat
-  locus described by a data-only locus pack.
-version: 0.8.0
-date-released: "2026-12-29"
-repository-code: "https://github.com/berntpopp/tralala-sim"
-license: MIT
-identifiers:
-  - type: doi
-    value: "10.64898/2026.05.08.723876"
-    description: "MucOneUp preprint (tralala generalises MucOneUp); cite it until a tralala paper exists"
-keywords:
-  - tandem repeats
-  - VNTR
-  - STR
-  - read simulation
-  - bioinformatics
-  - genomics
+  tralala-sim is a clean-room, pure-Rust, truth-tracked diploid tandem-repeat
+  haplotype and read simulator. It models short tandem repeats (STRs),
+  interrupted repeats, motif switches, degenerate coding repeats, and coding
+  variable number tandem repeat (VNTR) frameshifts across short-read and
+  long-read sequencing assays.
 authors:
   - family-names: Popp
     given-names: Bernt
-    orcid: "https://orcid.org/0000-0002-3679-1081"
+    orcid: https://orcid.org/0000-0002-3679-1081
+license: MIT
+repository-code: https://github.com/berntpopp/tralala-sim
+url: https://github.com/berntpopp/tralala-sim
+version: 0.8.0
+date-released: 2026-12-29
+identifiers:
+  - type: doi
+    value: 10.64898/2026.05.08.723876
+    description: >-
+      MucOneUp preprint (tralala-sim generalises MucOneUp); cite it until a
+      tralala-sim paper exists
+keywords:
+  - tandem repeats
+  - short tandem repeats
+  - VNTR
+  - read simulation
+  - benchmarking
+  - Rust
+  - genomics
+  - bioinformatics

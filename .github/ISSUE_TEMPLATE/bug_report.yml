@@ -1,0 +1,75 @@
+name: Bug report
+description: A crash, a wrong error, a hang, excessive memory use, or wrong truth output
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report security vulnerabilities privately per [SECURITY.md](https://github.com/berntpopp/tralala-sim/blob/main/SECURITY.md), not here.
+
+        **Do not attach patient data** or any other identifiable sequencing data, not even a small slice. Use public reference snippets or synthetic data only.
+  - type: input
+    id: version
+    attributes:
+      label: tralala-sim version
+      description: Output of `tralala-sim --version`, or the commit you built from.
+      placeholder: tralala-sim 0.8.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: OS, CPU, and how you built or installed tralala-sim (musl binary, container, or `cargo build --release`).
+      placeholder: Ubuntu 24.04, x86_64, release build
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      options:
+        - Native Illumina (`native_illumina_pcrfree`, `native_illumina_capture`, `native_basic`)
+        - Native PacBio HiFi (`native_hifi`)
+        - Native ONT (`native_ont`, `native_ont_panel`)
+        - External adapter (ReSeq2, PBSIM3, NanoSim)
+        - None / validation or assay command
+    validations:
+      required: true
+  - type: input
+    id: library
+    attributes:
+      label: Library and alignment
+      description: WGS, capture, amplicon, or Cas9; unaligned FASTQ or aligned BAM (`bwa mem` / `minimap2`).
+      placeholder: 30x WGS, aligned BAM
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The full command line you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: config-pack
+    attributes:
+      label: Run config and locus pack
+      description: The locus pack(s), genome build, and key run config settings (seed, sweep, library options).
+      placeholder: packs/HD_HTT/pack.json, hg38, seed = 42
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead. Paste errors and log output as text.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Input that reproduces it
+      description: The smallest synthetic run config or toy pack that reproduces the issue. No patient data.
+      render: text

@@ -1,0 +1,56 @@
+name: Locus pack request
+description: Propose a new curated clinical locus pack or update an existing pack
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a new locus pack or update thresholds, motifs, or coordinates in an existing pack. See [docs/locus-pack.md](https://github.com/berntpopp/tralala-sim/blob/main/docs/locus-pack.md) for the schema and validation steps.
+
+        **Do not attach patient data** or any other identifiable sequencing data. Cite published literature or public databases only.
+  - type: input
+    id: gene-disease
+    attributes:
+      label: Gene and disease
+      description: HGNC gene symbol and associated disorder or phenotype.
+      placeholder: HTT / Huntington disease (OMIM 143100)
+    validations:
+      required: true
+  - type: input
+    id: locus-id
+    attributes:
+      label: Locus ID
+      description: Proposed pack directory and locus identifier (for example `HD_HTT`).
+      placeholder: HD_HTT
+    validations:
+      required: true
+  - type: textarea
+    id: coordinates
+    attributes:
+      label: Genome build and coordinates
+      description: Reference build(s) (hg38, hg19, T2T-CHM13) and 0-based or 1-based genomic coordinates (state which).
+      placeholder: "hg38: chr4:3074876-3074933 (0-based BED)"
+    validations:
+      required: true
+  - type: textarea
+    id: motif-structure
+    attributes:
+      label: Repeat motif and structure
+      description: Reference motif(s), pathogenic motif switches, interruptions, or intra-unit frameshift variants.
+      placeholder: "(CAG)n with CAA interruption; plus downstream (CCG)n"
+    validations:
+      required: true
+  - type: textarea
+    id: thresholds-citations
+    attributes:
+      label: Clinical thresholds and citations
+      description: Allele size bands (normal, intermediate, reduced penetrance, pathogenic), inheritance mode, and primary citations (PMIDs, STRchive, ClinVar, or GeneReviews).
+      placeholder: "Normal <=26, intermediate 27-35, reduced penetrance 36-39, full penetrance >=40 (PMID:...; STRchive ...)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I am willing to open a pull request with the pack JSON.

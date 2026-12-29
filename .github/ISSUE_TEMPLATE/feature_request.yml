@@ -1,0 +1,22 @@
+name: Feature request
+description: A new adapter option, library model, output field, flag, or other change
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: What you are trying to simulate or benchmark and what stops you.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: "Optional. What the change would look like: config keys, flags, output fields, or an example."
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'm willing to open a pull request for this.
