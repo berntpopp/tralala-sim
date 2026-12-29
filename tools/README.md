@@ -21,7 +21,7 @@ Run the tests with `python3 -W error -I -m unittest discover -s tools`.
 ## Simulation calibration and realism
 
 - **GC and coverage shaping:** `gcband.py` (fragment-GC survival measurement), `gcbias.py` (fragment-GC reweighting), `gcheal.py` (in-tract GC-run damage healing), `gcthin.py` (GC-rich fragment-end thinning).
-- **Real-data grounding and sweeps:** `hg002_truth.py` (GIAB HG002 truth scoring), `realism.py` (sim-vs-real BAM comparison), `diverse.py` / `sweep_long.py` (diverse short/long benchmark generators), `spike.py` (real-background spike-in), `twin.py` (CHM1–CHM13 real-genotype twins), `prime3.py` (3'-degradation regression set), `fit_slip_kernel.py` (offline chr1–18 slip-kernel fitter), `train-reseq-profile.sh` (ReSeq2 profile trainer).
+- **Real-data grounding and sweeps:** `hg002_truth.py` (GIAB HG002 truth scoring), `realism.py` (sim-vs-real BAM comparison), `critic.py` (stdlib-only 12-feature locus-bag realism critic ported from `e1bag2.py`: chromosome-grouped CV, locus bootstrap 95% CI, paired sign-flip tests, `--split sealed_holdout` locked behind `--unlock-sealed-holdout`; `critic-v1` reproduces Refit-4 train-split baselines within `±0.009`), `diverse.py` / `sweep_long.py` (diverse short/long benchmark generators), `spike.py` (real-background spike-in), `twin.py` (CHM1–CHM13 real-genotype twins), `prime3.py` (3'-degradation regression set), `fit_slip_kernel.py` (offline chr1–18 slip-kernel fitter), `train-reseq-profile.sh` (ReSeq2 profile trainer).
 
 ## Pack authoring and validation
 
