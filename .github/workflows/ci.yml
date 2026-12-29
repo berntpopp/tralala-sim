@@ -12,8 +12,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Never cancel an in-flight push to main: a follow-up docs push could otherwise cancel
+  # the code CI run for the commit before it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -22,7 +24,76 @@ env:
 # Each job installs the toolchain pinned in rust-toolchain.toml (`rustup toolchain install` reads it)
 # and runs the same scripts/check.sh step a developer runs locally.
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detect code changes
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          code=true
+
+          is_prose_only() {
+            case "$1" in
+              docs/examples/*|docs/*.toml) return 1 ;;
+              README.md|CITATION.cff|CHANGELOG.md|LICENSE*|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|docs/*)
+                return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          files=""
+          case "$EVENT_NAME" in
+            pull_request)
+              if [[ -n "$PR_BASE" && -n "$PR_HEAD" ]] \
+                && git cat-file -e "${PR_BASE}^{commit}" 2>/dev/null \
+                && git cat-file -e "${PR_HEAD}^{commit}" 2>/dev/null; then
+                files="$(git -c core.quotepath=false diff --no-renames --name-only "${PR_BASE}...${PR_HEAD}" 2>/dev/null || true)"
+              fi
+              ;;
+            push)
+              zero_sha="0000000000000000000000000000000000000000"
+              if [[ -n "$PUSH_BEFORE" && "$PUSH_BEFORE" != "$zero_sha" ]] \
+                && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null \
+                && git cat-file -e "${GITHUB_SHA}^{commit}" 2>/dev/null \
+                && git merge-base --is-ancestor "$PUSH_BEFORE" "$GITHUB_SHA" 2>/dev/null; then
+                files="$(git -c core.quotepath=false diff --no-renames --name-only "$PUSH_BEFORE" "$GITHUB_SHA" 2>/dev/null || true)"
+              fi
+              ;;
+            workflow_call|schedule|workflow_dispatch|*)
+              files=""
+              ;;
+          esac
+
+          if [[ -n "$files" ]]; then
+            code=false
+            while IFS= read -r path; do
+              [[ -z "$path" ]] && continue
+              if ! is_prose_only "$path"; then
+                code=true
+                break
+              fi
+            done <<< "$files"
+          fi
+
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Path filter ($EVENT_NAME): code=$code"
+
   fmt:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,6 +104,8 @@ jobs:
       - run: scripts/check.sh fmt loc
 
   clippy:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -41,12 +114,14 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-shear@1.14.0
       - run: scripts/check.sh lint docs shear
 
   nextest:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -55,13 +130,15 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151
       - run: cargo nextest run --workspace --all-features --locked --profile ci
       - run: scripts/check.sh doctest
 
   deny:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -69,12 +146,14 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-deny@0.20.2
       - run: scripts/check.sh deny
 
   schemas:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -89,6 +168,8 @@ jobs:
 
   coverage:
     # Report only; the floor is enforced locally by `make cov`.
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -97,7 +178,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151,cargo-llvm-cov@0.9.1
       - run: cargo llvm-cov nextest --workspace --all-features --locked --lcov --output-path lcov.info
@@ -108,6 +189,8 @@ jobs:
           path: lcov.info
 
   musl:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -124,6 +207,8 @@ jobs:
     # #[ignore]d tests in crates/tralala/tests/external_tools.rs, where a missing tool or model is a
     # failure, and bwa mem / minimap2 + samtools alignment in tests/align_tools.rs (region mode on the
     # committed 40 kb HTT snippet, fixtures/htt/; no genome download).
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -168,7 +253,7 @@ jobs:
           echo "TRALALA_RESEQ2_IPF=$PROFILE_DIR/Hs-Nova-TruSeq.reseq.ipf" >> "$GITHUB_ENV"
       - run: rustup toolchain install --no-self-update
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-nextest@0.9.151
       - run: scripts/check.sh external
@@ -181,7 +266,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # gitleaks scans the history
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: typos@1.52.1,zizmor@1.31.1
       - name: Install actionlint 1.7.12 and gitleaks 8.30.1 (release binaries, pinned sha256)
@@ -212,7 +297,7 @@ jobs:
   ci-ok:
     # The single required check: fails if any job failed or was cancelled.
     if: always()
-    needs: [fmt, clippy, nextest, deny, schemas, coverage, musl, external, hygiene]
+    needs: [changes, fmt, clippy, nextest, deny, schemas, coverage, musl, external, hygiene]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -72,6 +72,12 @@ jobs:
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
           docker build -t "$IMAGE:${TAG#v}" -t "$IMAGE:latest" .
           echo "REF=$IMAGE:${TAG#v}" >> "$GITHUB_ENV"
+      - name: Smoke-test container
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          docker run --rm --read-only "$REF" --version | grep -Fx "tralala ${TAG#v}"
+          docker run --rm --read-only -v "$PWD/fixtures/toy:/toy:ro" "$REF" validate /toy/toy.pack.json
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           version: v0.76.2
