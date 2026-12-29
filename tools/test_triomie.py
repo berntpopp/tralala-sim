@@ -98,6 +98,18 @@ class TrioMieGateTests(unittest.TestCase):
             self.assertEqual(rb.returncode, 2, (bad, rb.stdout, rb.stderr))
             self.assertFalse(audit.exists())
 
+        # Empty ##tralala_sha= must NEVER prefix-match an unverified hex SHA
+        pe = self.d / "empty_sha_p.vcf"
+        me = self.d / "empty_sha_m.vcf"
+        fe = self.d / "empty_sha_f.vcf"
+        hdr_es = "##fileformat=VCFv4.2\n##tralala_sha=\n##tralala_sex=<Value=XY,Source=user>\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n"
+        pe.write_text(hdr_es + rec("chr1", 1000, "L1", "10/12", "10-10/12-12"))
+        me.write_text(hdr_es + rec("chr1", 1000, "L1", "10/15", "10-10/15-15"))
+        fe.write_text(hdr_es + rec("chr1", 1000, "L1", "12/18", "12-12/18-18"))
+        r_es = run_triomie("--proband", pe, "--mother", me, "--father", fe,
+                           "--unlock-tier-c", "--tag-sha", "deadbeef", "--audit-log", audit)
+        self.assertEqual(r_es.returncode, 2, r_es.stdout + r_es.stderr)
+
     def test_overlapping_ci_concordance_and_zero_leakage(self):
         p, m, f = self._write_trio(
             "ci",
@@ -149,6 +161,10 @@ class TrioMieGateTests(unittest.TestCase):
                 rec("chr1", 5000, "L_RIDGE_FMT", "180/220", "170-190/210-230", flt="PASS", gq="60", fmt_ridge=True),
                 # Open CI upper bound -> unresolvable (non-MIE)
                 rec("chr1", 6000, "L_OPEN_CI", "10/250", "10-10/200-.", flt="PASS", gq="60"),
+                # SumRidge FILTER without BIALLELIC_RIDGE INFO -> unresolvable (non-MIE)
+                rec("chr1", 7000, "L_SUMRIDGE", "180/220", "170-190/210-230", flt="SumRidge", gq="60"),
+                # Sibling <VNTRMUT> row (no REPCN/REPCI) must be skipped, NOT counted as nocall!
+                "chr1\t8000\tMUC1:VNTRMUT\tA\t<VNTRMUT>\t.\tPASS\tVMUT_TRID=MUC1;VMUT_STATUS=not_detected\tGT\t0/0\n",
             ],
             [
                 rec("chr1", 1000, "L_OK", "10/15", "10-10/15-15", gq="65"),
@@ -157,6 +173,8 @@ class TrioMieGateTests(unittest.TestCase):
                 rec("chr1", 4000, "L_RIDGE_INFO", "10/12", "10-10/12-12", gq="65"),
                 rec("chr1", 5000, "L_RIDGE_FMT", "10/12", "10-10/12-12", gq="65"),
                 rec("chr1", 6000, "L_OPEN_CI", "10/12", "10-10/12-12", gq="65"),
+                rec("chr1", 7000, "L_SUMRIDGE", "10/12", "10-10/12-12", gq="65"),
+                "chr1\t8000\tMUC1:VNTRMUT\tA\t<VNTRMUT>\t.\tPASS\tVMUT_TRID=MUC1;VMUT_STATUS=not_detected\tGT\t0/0\n",
             ],
             [
                 rec("chr1", 1000, "L_OK", "12/18", "12-12/18-18", gq="65"),
@@ -165,12 +183,14 @@ class TrioMieGateTests(unittest.TestCase):
                 rec("chr1", 4000, "L_RIDGE_INFO", "10/12", "10-10/12-12", gq="65"),
                 rec("chr1", 5000, "L_RIDGE_FMT", "10/12", "10-10/12-12", gq="65"),
                 rec("chr1", 6000, "L_OPEN_CI", "10/12", "10-10/12-12", gq="65"),
+                rec("chr1", 7000, "L_SUMRIDGE", "10/12", "10-10/12-12", gq="65"),
+                "chr1\t8000\tMUC1:VNTRMUT\tA\t<VNTRMUT>\t.\tPASS\tVMUT_TRID=MUC1;VMUT_STATUS=not_detected\tGT\t0/0\n",
             ],
         )
         r = run_triomie("--proband", p, "--mother", m, "--father", f,
                         "--unlock-tier-c", "--tag-sha", "v0.9.0-rc1", "--audit-log", self.d / "a.log")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("evaluated=1 mie=0 denovo=0 unresolvable=5", r.stdout)
+        self.assertIn("evaluated=1 mie=0 denovo=0 unresolvable=6 filtered=0 nocall=0", r.stdout)
         self.assertEqual(r.stdout.splitlines()[-1], "TRIOMIE PASS")
 
     def test_sex_chromosomes_male_chrx_chry_and_par_diploid(self):
@@ -463,6 +483,20 @@ class TrioMieGateTests(unittest.TestCase):
                           "--unlock-tier-c", "--tag-sha", "v0.9.0-rc1", "--audit-log", self.d / "a.log")
         self.assertEqual(rfb.returncode, 2)
         self.assertIn("fallback", rfb.stderr.lower())
+
+        # Missing or unsupported ##tralala_sex= without explicit --sex -> exit 2 (no silent XY fallback!)
+        for label, sex_line in (("missing", ""), ("xxy", "##tralala_sex=<Value=XXY,Source=user>\n")):
+            p_ns = self.d / f"nosex_{label}.vcf"
+            p_ns.write_text(
+                "##fileformat=VCFv4.2\n##source=tralala-v0.9.0-rc1\n"
+                + sex_line
+                + "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tP\n"
+                + rec("chr1", 1000, "L1", "10/12", "10-10/12-12")
+            )
+            rns = run_triomie("--proband", p_ns, "--mother", m, "--father", f,
+                              "--unlock-tier-c", "--tag-sha", "v0.9.0-rc1", "--audit-log", self.d / "a.log")
+            self.assertEqual(rns.returncode, 2, (label, rns.stdout, rns.stderr))
+            self.assertIn("--sex", rns.stderr)
 
 
 if __name__ == "__main__":

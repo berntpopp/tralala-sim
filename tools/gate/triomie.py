@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not add the script dir
 from _common import die, ident, read_calls  # noqa: E402
 
-UNRES_FLTS = {"LowerBound", "LOWER_BOUND_SIZE", "BIALLELIC_RIDGE"}
+UNRES_FLTS = {"LowerBound", "LOWER_BOUND_SIZE", "BIALLELIC_RIDGE", "SumRidge"}
 TAG_RE = re.compile(r"^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z._-]+)?$")
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 SRC_VER_RE = re.compile(r"(?:^|[^0-9A-Za-z])(v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z._-]+)?)")
@@ -117,9 +117,13 @@ def parse_vcf(path):
                 meta["versions"].update(SRC_VER_RE.findall(val))
                 meta["shas"].update(t for t in re.split(r"[^0-9A-Za-z]+", val) if SHA_RE.match(t))
             elif ln.startswith(("##tralala_sha=", "##tralala_git=")):
-                meta["shas"].add(ln.split("=", 1)[1].strip())
+                val = ln.split("=", 1)[1].strip()
+                if SHA_RE.match(val):
+                    meta["shas"].add(val)
             elif ln.startswith("##tralala_tag="):
-                meta["tags"].add(ln.split("=", 1)[1].strip())
+                val = ln.split("=", 1)[1].strip()
+                if val:
+                    meta["tags"].add(val)
             elif ln.startswith("##contig="):
                 cm = CONTIG_RE.search(ln)
                 if cm:
@@ -134,6 +138,8 @@ def parse_vcf(path):
             die("triomie.py: malformed VCF record")
         info_toks = [x.strip() for x in f[7].split(";") if x.strip() not in ("", ".")]
         info = dict(kv.split("=", 1) for kv in info_toks if "=" in kv)
+        if "VMUT_TRID" in info or f[2].endswith(":VNTRMUT"):
+            continue
         info_flags = {kv for kv in info_toks if "=" not in kv}
         fmt = dict(zip(f[8].split(":"), f[9].split(":")))
         key = info.get("TRID") or (f[2] if f[2] != "." else f"{f[0]}:{f[1]}")
@@ -255,7 +261,7 @@ def main(argv=None):
         elif p_meta["sex_src"] == "fallback":
             die("triomie.py: refusing fallback proband sex; pass --sex XY|XX explicitly")
         else:
-            sex = "XY"
+            die("triomie.py: missing or unsupported ##tralala_sex= header; pass --sex XY|XX explicitly")
     contigs = {**f_meta["contigs"], **m_meta["contigs"], **p_meta["contigs"]}
     req_dn = args.denovo_min_platforms or (min(3, 1 + len(peers)) if peers else 0)
     c = collections.Counter()

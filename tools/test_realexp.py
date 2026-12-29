@@ -141,6 +141,19 @@ class RealExpGateTests(unittest.TestCase):
         r_mix = run_realexp(mixed, "--unlock-tier-c", "--tag-sha", "v0.8.0", "--audit-log", audit)
         self.assertEqual(r_mix.returncode, 2, r_mix.stdout + r_mix.stderr)
 
+        # Empty ##tralala_sha= must NEVER prefix-match an unverified hex SHA
+        v_empty_sha = self.d / "empty_sha.vcf"
+        v_empty_sha.write_text(
+            "##fileformat=VCFv4.2\n##tralala_sha=\n"
+            "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tsample\n"
+            + vcf_rec("L1", flt="PASS", zyg="affected", band="normal,pathogenic", cn="17/47", ci="17-17/41-52")
+        )
+        t_es = self.d / "empty_sha.tsv"
+        write_truth(t_es, [{"sample": "S1", "locus": "L1", "truth_status": "affected",
+                            "truth_min": "40", "truth_max": "55", "vcf": v_empty_sha}])
+        r_es = run_realexp(t_es, "--unlock-tier-c", "--tag-sha", "deadbeef", "--audit-log", audit)
+        self.assertEqual(r_es.returncode, 2, r_es.stdout + r_es.stderr)
+
         # Actual git tag (v0.8.0) on headerless-source VCF passes verification
         truth_git = self._make_passing_cohort(head=HEAD_NO_SRC)
         r_git = run_realexp(truth_git, "--unlock-tier-c", "--tag-sha", "v0.8.0", "--audit-log", audit)

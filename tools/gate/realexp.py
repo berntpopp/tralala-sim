@@ -112,9 +112,13 @@ def parse_vcf(path):
                     if SHA_RE.match(tok):
                         meta["shas"].add(tok)
             elif ln.startswith(("##tralala_sha=", "##tralala_git=")):
-                meta["shas"].add(ln.split("=", 1)[1].strip())
+                val = ln.split("=", 1)[1].strip()
+                if SHA_RE.match(val):
+                    meta["shas"].add(val)
             elif ln.startswith("##tralala_tag="):
-                meta["tags"].add(ln.split("=", 1)[1].strip())
+                val = ln.split("=", 1)[1].strip()
+                if val:
+                    meta["tags"].add(val)
             continue
         f = ln.split("\t")
         if len(f) < 10:
