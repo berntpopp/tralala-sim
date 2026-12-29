@@ -53,7 +53,8 @@ fi
 mkdir -p "${OUT}/base" "${OUT}/cand"
 split_cat="${OUT}/catalog.${SPLIT}.bed"
 awk -v re="${CHRM_RE}" '/^#/ || $0 ~ re' "${CATALOG}" > "${split_cat}"
-[[ -s "${split_cat}" ]] || die "split=${SPLIT} produced an empty catalog from ${CATALOG}"
+split_loci="$(grep -cv '^#' "${split_cat}" || true)"
+(( split_loci > 0 )) || die "split=${SPLIT} produced 0 loci from ${CATALOG}"
 
 base_ver="$("${BASE_BIN}" --version 2>&1 || true)"
 cand_ver="$("${CAND_BIN}" --version 2>&1 || true)"
@@ -62,7 +63,7 @@ cand_ver="$("${CAND_BIN}" --version 2>&1 || true)"
     echo "base_sha=${BASE_SHA} base_hash=${base_hash} base_ver=${base_ver}"
     echo "cand_sha=${CAND_SHA} cand_hash=${cand_hash} cand_ver=${cand_ver}"
     echo "bam=${BAM}"
-    echo "catalog=${CATALOG} split_loci=$(grep -cv '^#' "${split_cat}")"
+    echo "catalog=${CATALOG} split_loci=${split_loci}"
 } | tee "${OUT}/provenance.txt"
 
 run_one() {
@@ -93,6 +94,7 @@ printf '%d\n' "${diff_rc}" > "${OUT}/exit_code"
 
 if [[ "${SPLIT}" == "holdout" ]]; then
     audit_log="${AUDIT_LOG:-$(dirname "${OUT}")/holdout_audit.log}"
+    mkdir -p "$(dirname "${audit_log}")"
     verdict="$(printf '%s\n' "${diff_out}" | tail -n 1)"
     printf '%s\tsplit=%s\tbase=%s\tcand=%s\tout=%s\trc=%d\t%s\n' \
         "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SPLIT}" "${BASE_SHA}" "${CAND_SHA}" "${OUT}" "${diff_rc}" "${verdict}" \

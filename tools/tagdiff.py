@@ -1,7 +1,7 @@
 """tagdiff: every tralala_pack calls.tsv row that differs between two caller tags, per cell (all loci, all sweeps).
 A row is (repcn, repci, str_zyg, str_flags), keyed by locus, columns found by header name. Counts: rows (loci in A),
 changed (differs, or only in A or only in B), missing (sweeps with a tag-A file and no tag-B file). A cell with no
-tag-A rows is NO DATA and the exit code is 1, so an empty cell is never read as "0 changes". Sealed sets (heldout):
+tag-A rows is NO DATA and missing sweeps fail closed with exit code 2, so an empty or incomplete cell is never read as "0 changes". Sealed sets (heldout):
 counts only.
     python3 -I tools/tagdiff.py TAG_A TAG_B CELLDIR..."""
 import csv

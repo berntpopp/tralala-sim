@@ -50,7 +50,7 @@ def truth(cell, sw):
 
 def main(a, b, cells):
     print(ident(__file__))
-    tot = collections.Counter(); loc = collections.Counter(); seen = 0
+    tot = collections.Counter(); loc = collections.Counter(); seen = 0; compared = 0
     for cell in cells:
         q = collections.Counter(); name = os.path.basename(cell.rstrip("/"))
         for sw in glob.glob(f"{cell}/runs/*/*/sweep-*"):
@@ -58,9 +58,12 @@ def main(a, b, cells):
             if p is None: continue
             if not os.path.exists(f"{sw}/truth.json"): die(f"chgtruth.py: no truth.json in {sw}")
             seen += 1; ra, rb, tt = calls(p[0]), calls(p[1]), truth(cell, sw)
+            if not ra or not rb:
+                die(f"chgtruth.py: 0 call records in {sw}")
             if ra.keys() != rb.keys():
                 die(f"chgtruth.py: locus mismatch in {sw}: only_in_{a}={len(ra.keys() - rb.keys())} only_in_{b}={len(rb.keys() - ra.keys())}")
             for lc in ra.keys() & tt.keys():
+                compared += 1
                 x, y = ra[lc], rb[lc]
                 p = lambda r: [int(v) for v in r["repcn"].split("/")] if r["repcn"] not in (".", "") else None  # noqa: E731
                 ca, cb, t = p(x), p(y), tt[lc]
@@ -77,6 +80,8 @@ def main(a, b, cells):
         if q: print(name, dict(q))
         tot.update(q)
     done(cells, seen, __file__)
+    if compared == 0:
+        die(f"chgtruth.py: 0 compared rows in {' '.join(cells)}")
     print("TOTAL", dict(tot))
     for (c, lc, k), n in sorted(loc.items()): print(f"  {c}\t{lc}\t{k}\t{n}")
 

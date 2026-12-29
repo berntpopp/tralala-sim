@@ -35,12 +35,10 @@ def pair(sw, a, b, name, script):
         return None
     prog = Path(script).name
     for t, f in ((a, fa), (b, fb)):
-        if f:
-            with open(f[0]) as fh:
-                head = fh.readline()
-        else:
-            head = ""
-        if not head or (name.endswith(".vcf") and not head.startswith("##")):
+        text = Path(f[0]).read_text() if f and Path(f[0]).is_file() else ""
+        head = text.splitlines()[0] if text else ""
+        bad_vcf = name.endswith(".vcf") and (not head.startswith("##") or "\n#CHROM" not in "\n" + text)
+        if not head or bad_vcf:
             die(f"{prog}: missing or empty {name} for tag {t} in {sw}")
     return fa[0], fb[0]
 
