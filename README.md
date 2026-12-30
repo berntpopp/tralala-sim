@@ -6,9 +6,8 @@
 [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-orange)](#build-from-source)
 [![Research use only](https://img.shields.io/badge/use-research%20only-lightgrey)](#disclaimer)
 
-tralala-sim simulates tandem repeat haplotypes and sequencing reads, and records the true origin of
-each simulated read. Use it to test repeat callers against a known answer. It is a clean-room,
-pure-Rust program that forbids `unsafe` code. It generalizes
+tralala-sim simulates tandem repeat haplotypes and sequencing reads, recording the true origin of
+each simulated read to benchmark repeat callers against a known answer. It generalizes
 [MucOneUp](https://doi.org/10.64898/2026.05.08.723876), a simulator for the *MUC1* VNTR, to:
 
 - short tandem repeats (STRs), pure or interrupted
@@ -16,7 +15,7 @@ pure-Rust program that forbids `unsafe` code. It generalizes
 - degenerate coding repeats, such as `GCN` polyalanine tracts
 - frameshifts in coding variable number tandem repeats (VNTRs)
 
-## Capabilities in v0.9.1
+## Capabilities
 
 | Area | What you get |
 | --- | --- |
