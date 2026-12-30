@@ -335,6 +335,8 @@ fn somatic(sd: f64, components: u32, shift: f64) -> HaplotypeSpec {
         sd,
         components,
         shift,
+        skew: 0.0,
+        interruption_attenuation: 0.0,
     });
     s
 }

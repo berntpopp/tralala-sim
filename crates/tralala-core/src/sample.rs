@@ -128,7 +128,7 @@ pub fn resolve(
     master_seed: u64,
 ) -> crate::Result<Vec<Haplotype>> {
     let copies = copy_number(pack, sample)?;
-    let specs = expand_somatic(pack, specs, master_seed)?;
+    let specs = crate::somatic::expand(pack, specs, master_seed)?;
     let mut by_copy: BTreeMap<u32, Vec<&HaplotypeSpec>> = BTreeMap::new();
     for s in &specs {
         if s.copy == 0 || s.copy > copies {
@@ -181,64 +181,6 @@ pub fn resolve(
                 flank_deletion: None,
             };
             out.push(resolve_one(pack, &spec, master_seed, copy, 1)?);
-        }
-    }
-    Ok(out)
-}
-
-/// Upper bound on `somatic.components`.
-const MAX_SOMATIC: u32 = 1000;
-
-/// Expand each `somatic` spec into `components` equal-fraction components of its copy, with
-/// lengths drawn from the stream `somatic/{copy}/{spec index}`; other specs pass through.
-fn expand_somatic(
-    pack: &Pack,
-    specs: &[HaplotypeSpec],
-    master: u64,
-) -> crate::Result<Vec<HaplotypeSpec>> {
-    let mut out = Vec::with_capacity(specs.len());
-    for (i, spec) in specs.iter().enumerate() {
-        let Some(so) = &spec.somatic else {
-            out.push(spec.clone());
-            continue;
-        };
-        let bad = |m: String| config_err(format!("{}: copy {} somatic: {m}", pack.id, spec.copy));
-        // Each component is a full simulated haplotype, so the count is capped.
-        let ok = (1..=MAX_SOMATIC).contains(&so.components)
-            && so.sd.is_finite()
-            && so.sd >= 0.0
-            && so.shift.is_finite();
-        if !ok {
-            return Err(bad(format!(
-                "need 1..={MAX_SOMATIC} components, finite sd >= 0 and finite shift, got {so:?}"
-            )));
-        }
-        if spec.chain.contains_key(&so.segment) {
-            return Err(bad(format!("chain.{} fixes the length", so.segment)));
-        }
-        let base = *spec.lengths.get(&so.segment).ok_or_else(|| {
-            bad(format!(
-                "lengths.{} (the base length) is required",
-                so.segment
-            ))
-        })?;
-        // ponytail: one segment, a rounded normal, every component a full simulated haplotype;
-        // upgrade: a length pmf per spec (skewed instability shapes), shared simulation of components.
-        let mut rng = Stream::new(master, &format!("somatic/{}/{i}", spec.copy));
-        for _ in 0..so.components {
-            let draw = rng
-                .normal(f64::from(base) + so.shift, so.sd)
-                .round()
-                .max(1.0);
-            let mut c = spec.clone();
-            #[expect(
-                clippy::cast_possible_truncation,
-                clippy::cast_sign_loss,
-                reason = "draw >= 1; `as` saturates at u32::MAX"
-            )]
-            c.lengths.insert(so.segment.clone(), draw as u32);
-            c.fraction = spec.fraction / f64::from(so.components);
-            out.push(c);
         }
     }
     Ok(out)

@@ -230,6 +230,8 @@ fn somatic_copy_reports_median_and_meth_field() {
         sd: 1.0,
         components: 3,
         shift: 0.0,
+        skew: 0.0,
+        interruption_attenuation: 0.0,
     };
     let mut h1 = hap(1, 1.0, &["CAG"]);
     h1.methylation = Some(0.9);
