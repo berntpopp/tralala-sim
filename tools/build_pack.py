@@ -656,7 +656,7 @@ def main():
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--genome", action="append", default=[], metavar="BUILD=FASTA")
     ap.add_argument("--builds", default="hg19,hg38,t2t")
-    ap.add_argument("--drafts", default=ROOT / ".planning/research/04-loci/merged", type=Path)
+    ap.add_argument("--drafts", default=ROOT / "drafts", type=Path)
     ap.add_argument("--lookups", default=ROOT / "tools/genefoundry-lookups.json", type=Path)
     ap.add_argument("--out", default=ROOT / "packs", type=Path)
     ap.add_argument("--check", action="store_true", help="compare with existing packs, write nothing")

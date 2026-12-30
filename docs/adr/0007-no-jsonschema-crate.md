@@ -13,7 +13,7 @@ string `pattern`s, ported by hand as std char-class checks with ECMA semantics (
 `$`). The schema spells digits `[0-9]` so Python agrees; only `$` differs (Python's `re` also
 matches before a final newline), and Rust is the stricter side. The committed
 `schemas/*.schema.json` serve external users and are checked in CI and `make schemas` with Python
-`jsonschema==4.26.0` (`.planning/research/tools/validate_pack.py`), which is also the executable
+`jsonschema==4.26.0` (`tools/validate_pack.py`), which is also the executable
 specification the Rust port follows.
 
 ## Alternative rejected
@@ -23,4 +23,4 @@ more. Too heavy for a 33-crate static binary. Revisit if users need schema-exact
 the binary itself.
 
 ## Source
-`.planning/research/05-rust-practice.md` §7 and §11 (crates.io dependencies API, 2026-11-10).
+crates.io dependencies API audit (2026-11-10).

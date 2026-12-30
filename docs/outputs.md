@@ -638,7 +638,7 @@ tags into aligned BAM records (`-y`), and hard-clipped supplementary alignments 
 stripped.
 
 `somatic` expands one spec into equal-fraction components drawn around a base length (see
-`.planning/design/config-schema.md`). Each component is an ordinary `truth.json` row
+`crates/tralala-core/src/somatic.rs`). Each component is an ordinary `truth.json` row
 (`{pack}.c{copy}.{k}`) and also lists the `somatic` parameters it was drawn from.
 
 ## Flank deletions

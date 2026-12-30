@@ -27,8 +27,8 @@ madritsch2025_r10 slopes (ln(n_long/n_short) per 60 bp at 10⁶ reads): −0.059
 
 ## Intentional divergences from MucOneUp
 
-The pack is ported by `.planning/research/tools/port_muconeup.py`, which applies documented
-corrections (`.planning/research/07-decisions/muc1.md`). Two change what parity means; the
+The pack is ported from MucOneUp with documented
+corrections. Two change what parity means; the
 fixtures are MucOneUp's output and stay unchanged:
 
 - **Unit L** follows Wenzel 2018 Fig. 5 (A at position 49); MucOneUp has G there. G1 applies the

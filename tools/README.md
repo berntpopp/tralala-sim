@@ -10,6 +10,7 @@ Run the tests with `python3 -W error -I -m unittest discover -s tools`.
 - `filtdiff.py`, `gqdiff.py`, `chgtruth.py`: compare paired VCF/TSV files and check distance to truth. Missing tags or dropped loci never pass.
 - `wgsdiff.py`: checks whether two real or synthetic WGS VCFs are identical. Exit codes: `0` identical, `1` changed, `2` invalid.
 - `realexp.py`: sealed Tier-C real short-read expansion holdout gate (`#64`), reporting aggregate clinical status, bounds, and Wilson CIs.
+- `triomie.py`: sealed Tier-C trio Mendelian concordance gate (`HG002/3/4`) with overlapping-CI checks, `chrX`/`chrY`/PAR rules, `LowerBound`/`SumRidge` non-MIE handling, 3-platform *de novo* arbitration, and Phred GQ reliability binning.
 - `ldcall.sh`, `gate.sbatch`: Slurm runners for atomic calling and the paired real-WGS gate.
 
 ## Benchmark scoring and audits
@@ -25,5 +26,5 @@ Run the tests with `python3 -W error -I -m unittest discover -s tools`.
 
 ## Pack authoring and validation
 
-- **Builders and helpers:** `build_pack.py` (pack generator from drafts), `pack_classes.py`, `pack_codon.py`, `pack_draft.py`, `pack_segments.py`, `pack_seq.py` (segment/class/sequence modules).
+- **Builders and helpers:** `validate_pack.py` (JSON Schema + semantic pack validator), `band_mass.py` (gnomAD normal-band mass overlay helper), `build_pack.py` (pack generator from drafts), `pack_classes.py`, `pack_codon.py`, `pack_draft.py`, `pack_segments.py`, `pack_seq.py` (segment/class/sequence modules).
 - **Smoke checks:** `smoke_packs.py` (multi-build reference smoke simulation).

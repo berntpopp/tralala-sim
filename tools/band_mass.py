@@ -147,7 +147,7 @@ def main(ids):
         out[path] = text
     for path, text in out.items():  # all or nothing
         path.write_text(text)
-    print(f"{len(jobs)} overlays written; now: cd .planning/research/tools && python3 -I pack_merge.py")
+    print(f"{len(jobs)} overlays written; now: merge overlays into packs/*/pack.json")
 
 
 if __name__ == "__main__":

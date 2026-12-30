@@ -13,4 +13,4 @@ Use serde + serde_json. Packs, configs, truth and provenance are nested JSON/TOM
 A hand-rolled JSON mapper: far more code for nested packs, and no unknown-field checking.
 
 ## Source
-`.planning/research/05-rust-practice.md` §11 (crates.io API, 2026-11-10).
+crates.io API audit (2026-11-10).

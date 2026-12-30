@@ -98,7 +98,7 @@ region as **data**. To add a locus, add a pack; no code changes.
 
   Values are in [0, 1], to 6 decimals, and are never sampled. If any is given, the builder needs all
   three and the weights note's `(K/N alleles kept)`, and checks that they add up to 1 with K/N
-  (within 2e-6). `.planning/research/07-decisions/tools/band_mass.py` regenerates them from the
+  (within 2e-6). `tools/band_mass.py` regenerates them from the
   gnomAD API.
 
   `above_band_artefact: true` (needs `above_band_mass`) means curation judged most of the above-band
@@ -177,5 +177,5 @@ not committed). MucOneUp removes duplicate raw strings, so one structure written
 dash counts twice. `--unique` compares unit chains instead, giving 35 alleles and a slightly
 different table.
 
-Full specification: [`.planning/design/locus-pack-schema.md`](../.planning/design/locus-pack-schema.md).
-Architecture: [`.planning/design/architecture.md`](../.planning/design/architecture.md).
+Schema: [`schemas/locus-pack.schema.json`](../schemas/locus-pack.schema.json).
+Validator: [`tools/validate_pack.py`](../tools/validate_pack.py).

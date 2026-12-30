@@ -13,4 +13,4 @@ Use lexopt. Zero dependencies; the CLI surface is tiny (`validate`, `simulate`, 
 clap 4.6.7 derive (richer help, ~10 more crates). Switch when there are more than 5 subcommands or completions are requested.
 
 ## Source
-`.planning/research/05-rust-practice.md` §11 (crates.io API, 2026-11-10).
+crates.io API audit (2026-11-10).

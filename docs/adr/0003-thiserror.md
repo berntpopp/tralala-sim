@@ -13,4 +13,4 @@ Use thiserror. Typed library errors in `tralala-core` with near-zero cost next t
 anyhow (erases types in the library; deferred for the bin until `map_err` glue passes ~20 sites); hand-written `Display` impls.
 
 ## Source
-`.planning/research/05-rust-practice.md` §11 (crates.io API, 2026-11-10).
+crates.io API audit (2026-11-10).

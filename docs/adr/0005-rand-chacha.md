@@ -13,4 +13,4 @@ Use rand_chacha. ChaCha8 is the house RNG with a fully specified output stream; 
 rand_pcg 0.10.2 or a hand-rolled xoshiro256++ (smaller, but leaves the house pattern for no gain); `rand` distributions (outputs not guaranteed stable across major versions).
 
 ## Source
-`.planning/research/05-rust-practice.md` §11 (crates.io API, 2026-11-10).
+crates.io API audit (2026-11-10).
