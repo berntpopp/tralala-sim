@@ -222,3 +222,223 @@ fn methylation_stamps_valid_mm_ml_mn_and_is_thread_invariant() {
     let _ = fs::remove_dir_all(out8.parent().unwrap());
     let _ = fs::remove_dir_all(out_plain.parent().unwrap());
 }
+
+fn sha256_file(path: &Path) -> String {
+    tralala_core::fingerprint::sha256_hex(&fs::read(path).unwrap())
+}
+
+fn to_f64(n: usize) -> f64 {
+    f64::from(u32::try_from(n).unwrap())
+}
+
+fn sample_skewness(vals: &[f64]) -> f64 {
+    let n = to_f64(vals.len());
+    let mean = vals.iter().sum::<f64>() / n;
+    let m2 = vals.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / n;
+    let m3 = vals.iter().map(|v| (v - mean).powi(3)).sum::<f64>() / n;
+    m3 / m2.powf(1.5)
+}
+
+fn run_toy_threads(tag: &str, threads: u32, copy2: &str) -> PathBuf {
+    let dir =
+        std::env::temp_dir().join(format!("tralala-somatic-det-{tag}-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    let out = dir.join("out");
+    let text = fs::read_to_string(root().join("fixtures/toy/toy.run.toml"))
+        .unwrap()
+        .replace("threads = 1", &format!("threads = {threads}"))
+        .replace(
+            "out_dir = \"out/toy\"",
+            &format!("out_dir = {:?}", out.display().to_string()),
+        )
+        .replace("lengths = { aag = 18 }", copy2);
+    fs::write(dir.join("run.toml"), text).unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_tralala-sim"))
+        .args(["simulate", dir.join("run.toml").to_str().unwrap()])
+        .current_dir(root())
+        .output()
+        .unwrap();
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    out
+}
+
+#[test]
+fn skewed_somatic_produces_right_expansion_tail_and_validates() {
+    let (o, out) = run(
+        "skew",
+        "lengths = { aag = 40 }\n  somatic = { segment = \"aag\", sd = 1.0, components = 200, shift = 0.0, skew = 12.0 }",
+    );
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let rows: Vec<Value> =
+        serde_json::from_str(&fs::read_to_string(out.join("truth.json")).unwrap()).unwrap();
+    let lens: Vec<f64> = rows[1..]
+        .iter()
+        .map(|r| f64::from(u32::try_from(r["segments"][0]["units"].as_u64().unwrap()).unwrap()))
+        .collect();
+    assert_eq!(lens.len(), 200);
+    let mean = lens.iter().sum::<f64>() / to_f64(lens.len());
+    let max = lens.iter().copied().fold(0.0_f64, f64::max);
+    let min = lens.iter().copied().fold(f64::INFINITY, f64::min);
+    let skew = sample_skewness(&lens);
+    assert!(mean > 48.0, "expected right-shifted mean > 48, got {mean}");
+    assert!(
+        max - 40.0 > (40.0 - min) * 3.0,
+        "expected heavy right tail: min={min}, max={max}"
+    );
+    assert!(skew > 0.8, "expected positive skewness > 0.8, got {skew}");
+    assert_eq!(rows[1]["somatic"]["skew"], 12.0);
+    assert!(rows[1]["somatic"].get("interruption_attenuation").is_none());
+
+    for (tag, bad) in [
+        (
+            "negskew",
+            "lengths = { aag = 18 }\n  somatic = { segment = \"aag\", sd = 1.0, components = 5, skew = -1.0 }",
+        ),
+        (
+            "badatt",
+            "lengths = { aag = 18 }\n  somatic = { segment = \"aag\", sd = 1.0, components = 5, skew = 5.0, interruption_attenuation = 1.5 }",
+        ),
+    ] {
+        let (res, dir) = run(tag, bad);
+        assert!(!res.status.success(), "{tag} must fail");
+        let _ = fs::remove_dir_all(dir.parent().unwrap());
+    }
+    let _ = fs::remove_dir_all(out.parent().unwrap());
+}
+
+#[test]
+fn skewed_somatic_is_thread_invariant_and_omitted_is_bit_identical() {
+    let skew_spec = "lengths = { aag = 25 }\n  somatic = { segment = \"aag\", sd = 1.0, components = 20, skew = 8.0 }";
+    let (out1, out8) = (
+        run_toy_threads("t1", 1, skew_spec),
+        run_toy_threads("t8", 8, skew_spec),
+    );
+    let files = [
+        "truth.json",
+        "truth.vcf",
+        "reads/L0.native_basic.R1.fastq",
+        "reads/L0.native_basic.manifest.tsv",
+    ];
+    for rel in files {
+        assert_eq!(sha256_file(&out1.join(rel)), sha256_file(&out8.join(rel)));
+    }
+
+    // Omitting skew/interruption_attenuation vs explicit 0.0 is 100% SHA-256 bit-identical.
+    let v080 = run_toy_threads(
+        "v080",
+        1,
+        "lengths = { aag = 18 }\n  somatic = { segment = \"aag\", sd = 2.0, components = 5, shift = 1.0 }",
+    );
+    let zero = run_toy_threads(
+        "zero",
+        1,
+        "lengths = { aag = 18 }\n  somatic = { segment = \"aag\", sd = 2.0, components = 5, shift = 1.0, skew = 0.0, interruption_attenuation = 0.0 }",
+    );
+    for rel in files {
+        assert_eq!(sha256_file(&v080.join(rel)), sha256_file(&zero.join(rel)));
+    }
+    let fp = |p: &Path| -> Value {
+        serde_json::from_str::<Value>(&fs::read_to_string(p.join("provenance.json")).unwrap())
+            .unwrap()["fingerprint"]
+            .clone()
+    };
+    assert_eq!(fp(&v080), fp(&zero));
+    assert_ne!(fp(&out1), fp(&v080));
+
+    for d in [out1, out8, v080, zero] {
+        let _ = fs::remove_dir_all(d.parent().unwrap());
+    }
+}
+
+fn mean_somatic_units(pack_rel: &str, class: Option<&str>, seg: &str, base: u32, att: f64) -> f64 {
+    use std::collections::BTreeMap;
+    use tralala_core::config::{HaplotypeSpec, Sample, Somatic};
+    use tralala_core::pack::Pack;
+    use tralala_core::sample::resolve;
+
+    let pack: Pack =
+        serde_json::from_str(&fs::read_to_string(root().join(pack_rel)).unwrap()).unwrap();
+    let sample = Sample {
+        build: "hg38".into(),
+        sex: "XX".into(),
+        name: None,
+    };
+    let spec = HaplotypeSpec {
+        copy: 1,
+        class: class.map(str::to_owned),
+        lengths: [(seg.into(), base)].into(),
+        chain: BTreeMap::new(),
+        variants: Vec::new(),
+        fraction: 1.0,
+        methylation: None,
+        somatic: Some(Somatic {
+            segment: seg.into(),
+            sd: 0.5,
+            components: 200,
+            shift: 0.0,
+            skew: 20.0,
+            interruption_attenuation: att,
+        }),
+        flank_deletion: None,
+    };
+    let haps = resolve(&pack, &sample, &[spec], 42).expect("resolve");
+    let c1: Vec<f64> = haps
+        .iter()
+        .filter(|h| h.copy == 1)
+        .map(|h| to_f64(h.segments.iter().find(|s| s.id == seg).unwrap().units.len()))
+        .collect();
+    c1.iter().sum::<f64>() / to_f64(c1.len())
+}
+
+#[test]
+fn interruptions_attenuate_somatic_skew_across_pack_structures() {
+    // 1. Sibling repeat segments (FXS_FMR1): 2 AGG (hprc_10A10A9) < 1 AGG (hprc_10A9) < unattenuated.
+    let pure_mean = mean_somatic_units(
+        "packs/FXS_FMR1/pack.json",
+        Some("hprc_10A9"),
+        "body3",
+        50,
+        0.0,
+    );
+    let one_agg = mean_somatic_units(
+        "packs/FXS_FMR1/pack.json",
+        Some("hprc_10A9"),
+        "body3",
+        50,
+        0.6,
+    );
+    let two_agg = mean_somatic_units(
+        "packs/FXS_FMR1/pack.json",
+        Some("hprc_10A10A9"),
+        "body5",
+        50,
+        0.6,
+    );
+    assert!(
+        pure_mean > one_agg + 5.0 && one_agg > two_agg + 2.0,
+        "expected pure ({pure_mean}) > 1-AGG ({one_agg}) > 2-AGG ({two_agg})"
+    );
+
+    // 2. Adjacent fixed interruption (HD_HTT): loss_of_interruption (no CAA) > default (with CAA).
+    let htt_int = mean_somatic_units("packs/HD_HTT/pack.json", None, "cag", 40, 0.5);
+    let htt_loi = mean_somatic_units(
+        "packs/HD_HTT/pack.json",
+        Some("loss_of_interruption"),
+        "cag",
+        40,
+        0.5,
+    );
+    assert!(
+        htt_loi > htt_int + 1.5,
+        "expected HTT LOI ({htt_loi}) > interrupted ({htt_int})"
+    );
+
+    // 3. Within-segment Markov chain interruption (SCA1_ATXN1): pure > default (ATG-interrupted).
+    let sca1_pure = mean_somatic_units("packs/SCA1_ATXN1/pack.json", Some("pure"), "body", 45, 0.5);
+    let sca1_int = mean_somatic_units("packs/SCA1_ATXN1/pack.json", None, "body", 45, 0.5);
+    assert!(
+        sca1_pure > sca1_int + 5.0,
+        "expected SCA1 pure ({sca1_pure}) > ATG-interrupted ({sca1_int})"
+    );
+}

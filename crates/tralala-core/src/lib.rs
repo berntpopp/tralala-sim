@@ -29,6 +29,7 @@ pub mod pedigree;
 pub mod rng;
 pub mod sample;
 pub mod snp;
+pub mod somatic;
 pub mod sweep;
 pub mod truth;
 

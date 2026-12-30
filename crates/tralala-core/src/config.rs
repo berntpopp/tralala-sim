@@ -191,18 +191,7 @@ impl FlankDeletion {
     }
 }
 
-/// `somatic = { segment, sd, components, shift }`: `components` equal-fraction components whose
-/// `segment` lengths are `max(1, round(normal(lengths[segment] + shift, sd)))`.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Somatic {
-    pub segment: String,
-    pub sd: f64,
-    pub components: u32,
-    /// Mean expansion bias in units.
-    #[serde(default)]
-    pub shift: f64,
-}
+pub use crate::somatic::Somatic;
 
 const fn full() -> f64 {
     1.0
