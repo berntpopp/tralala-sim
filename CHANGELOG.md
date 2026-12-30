@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-30
+
+### Maintenance & Security
+- Update Rust lockfile minor/patch dependencies (`flate2 1.2.0`, `thiserror 2.0.27`, `crc32fast 1.5.6`, `hashbrown 0.17.2`, `indexmap 2.15.0`, `zerocopy 0.8.66`; 200-stream RNG digests byte-identical) and GitHub Actions `dtolnay/rust-toolchain` pin.
+- Enable GitHub Dependabot vulnerability alerts, automated security updates, secret scanning, and push protection.
+
 ## [0.9.0] - 2026-12-30
 
 ### Features

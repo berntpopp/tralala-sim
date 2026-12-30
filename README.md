@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/berntpopp/tralala-sim/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Version v0.9.0](https://img.shields.io/badge/version-v0.9.0-informational)](https://github.com/berntpopp/tralala-sim/releases/tag/v0.9.0)
+[![Version v0.9.1](https://img.shields.io/badge/version-v0.9.1-informational)](https://github.com/berntpopp/tralala-sim/releases/tag/v0.9.1)
 [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-orange)](#build-from-source)
 [![Research use only](https://img.shields.io/badge/use-research%20only-lightgrey)](#disclaimer)
 
@@ -16,7 +16,7 @@ pure-Rust program that forbids `unsafe` code. It generalizes
 - degenerate coding repeats, such as `GCN` polyalanine tracts
 - frameshifts in coding variable number tandem repeats (VNTRs)
 
-## Capabilities in v0.9.0
+## Capabilities in v0.9.1
 
 | Area | What you get |
 | --- | --- |
@@ -35,8 +35,8 @@ pure-Rust program that forbids `unsafe` code. It generalizes
 ### Container
 
 ```bash
-docker pull ghcr.io/berntpopp/tralala-sim:0.9.0
-docker run --rm ghcr.io/berntpopp/tralala-sim:0.9.0 --help
+docker pull ghcr.io/berntpopp/tralala-sim:0.9.1
+docker run --rm ghcr.io/berntpopp/tralala-sim:0.9.1 --help
 ```
 
 The image contains tralala-sim only, without external simulators or aligners.
@@ -47,10 +47,10 @@ Each [release](https://github.com/berntpopp/tralala-sim/releases) provides a sta
 x86_64 Linux:
 
 ```bash
-curl -fLO https://github.com/berntpopp/tralala-sim/releases/download/v0.9.0/tralala-sim-v0.9.0-x86_64-unknown-linux-musl
-curl -fLO https://github.com/berntpopp/tralala-sim/releases/download/v0.9.0/SHA256SUMS
+curl -fLO https://github.com/berntpopp/tralala-sim/releases/download/v0.9.1/tralala-sim-v0.9.1-x86_64-unknown-linux-musl
+curl -fLO https://github.com/berntpopp/tralala-sim/releases/download/v0.9.1/SHA256SUMS
 sha256sum -c SHA256SUMS
-install -Dm755 tralala-sim-v0.9.0-x86_64-unknown-linux-musl ~/.local/bin/tralala-sim
+install -Dm755 tralala-sim-v0.9.1-x86_64-unknown-linux-musl ~/.local/bin/tralala-sim
 ```
 
 ### Build from source
