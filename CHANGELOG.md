@@ -4,6 +4,22 @@ All notable changes to this project are documented here. Generated with git-clif
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-30
+
+### Features
+- **pedigree (`[pedigree]`):** deterministic multi-member pedigree generator (`pedigree.rs`, `meiosis.rs`, `run/pedigree.rs`) emitting `pedigree_truth.tsv` and per-member directories with IBD flank SNP transmission, distinct per-member read seeds, in-place `SegVal` mutation preserving `FMR1` `AGG` interruptions, post-meiotic full-mutation methylation reprogramming, and `chrX`/`chrY`/autosomal null-allele support (100% SHA-256 bit-identical when `[pedigree]` is omitted).
+- **somatic (`sim#88`):** opt-in right-skewed EMG somatic repeat instability (`skew`, `interruption_attenuation`) with data-driven interruption counting across Markov chains, sibling repeat segments, and adjacent linkers (zero extra RNG draws and 100% SHA-256 bit-identical when omitted).
+- **gates & critic:** sealed Tier-C trio Mendelian concordance gate (`tools/gate/triomie.py` with 3-platform *de novo* arbitration, `chrX`/`chrY`/PAR rules, `LowerBound`/`SumRidge` non-MIE, and Phred GQ binning), stdlib chromosome-grouped locus-bag critic (`tools/critic.py`, `critic-v1`), and `chr1–18` ONT quality slip-kernel fitter (`tools/fit_slip_kernel.py`).
+- **VCFv4.5 interop:** `FORMAT`-first fallback parsing in `tools/bench.py` and `tools/gate/_common.py`, plus `.v45.vcf` caller goldens refreshed alongside `v0.8.0` goldens.
+
+### Bug Fixes & Hardening
+- **`realexp.py`:** fail closed (`exit 1`) on zero callable positives (all no-call / all filtered) or sensitivity below floor, and verify `--tag-sha` against git refs / VCF provenance headers (`exit 2` on mismatch).
+- **`sample.rs`:** fix `pick_class` silently dropping a 3rd `allele_class` segment absent from base `pack.segments`.
+- **Release & privacy hygiene:** add `.planning/ export-ignore` to `.gitattributes`, move `validate_pack.py` to `tools/validate_pack.py` with unit tests, add `.zenodo.json`, distroless container smoke tests, and path-aware docs CI.
+
+### Performance (Bit-Exact)
+- **SAM lifting & gzip (`P8`):** borrowed-field zero-alloc `sam::lift` (**2.59×** faster) and chunk-barrier 3-way parallel R1‖R2‖manifest gzip compression (**3.67×** faster) with 100% SHA-256 bit-identity.
+
 ## [0.8.0] - 2026-12-29
 
 Minor release renaming the simulator binary to `tralala-sim`, adding bit-exact sparse precomputation and chunked streaming, post-error CpG `MM`/`ML`/`MN` tagging, fail-closed referee gates and real caller golden fixtures, offline slip-kernel fitting, and manuscript bundle export.
