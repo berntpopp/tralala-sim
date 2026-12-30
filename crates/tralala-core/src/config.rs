@@ -24,6 +24,8 @@ pub struct RunConfig {
     /// Dotted config path → values; expanded as a Cartesian product of child runs.
     #[serde(default)]
     pub sweep: BTreeMap<String, Vec<serde_json::Value>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pedigree: Option<crate::pedigree::Pedigree>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -636,6 +638,7 @@ impl RunConfig {
                 "emit.snps.random_per_kb {r} must be finite and >= 0"
             ));
         }
+        p.extend(self.pedigree.iter().flat_map(|ped| ped.problems(self)));
         p
     }
 

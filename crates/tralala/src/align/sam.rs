@@ -19,25 +19,33 @@ pub(crate) type LiftMap = BTreeMap<String, (String, u64)>;
 
 /// Copy `input` to `out` lifted to the genome; returns the number of records.
 pub(crate) fn lift(
-    input: impl BufRead,
+    mut input: impl BufRead,
     mut out: impl Write,
     contigs: &[(String, u64)],
     map: &LiftMap,
     hp: &BTreeMap<String, u8>,
 ) -> Result<u64, String> {
     let io = |e: std::io::Error| e.to_string();
-    let (mut hd, mut other, mut header_done, mut n) = (None, Vec::new(), false, 0);
-    for (i, line) in input.lines().enumerate() {
-        let line = line.map_err(io)?;
-        let at = |e: String| format!("SAM line {}: {e}", i + 1);
+    let (mut hd, mut other, mut header_done, mut n) = (None, Vec::new(), false, 0_u64);
+    let mut raw = String::with_capacity(1024);
+    let mut rec_buf = String::with_capacity(1024);
+    let mut line_no = 0_usize;
+    loop {
+        raw.clear();
+        if input.read_line(&mut raw).map_err(io)? == 0 {
+            break;
+        }
+        line_no += 1;
+        let line = raw.trim_end_matches(['\n', '\r']);
+        let at = |e: String| format!("SAM line {line_no}: {e}");
         if line.starts_with('@') {
             if header_done {
                 return Err(at("header line after the first record".into()));
             }
             match line.get(..3) {
-                Some("@HD") => hd = Some(line),
+                Some("@HD") => hd = Some(line.to_owned()),
                 Some("@SQ" | "@PG") => {}
-                _ => other.push(line),
+                _ => other.push(line.to_owned()),
             }
             continue;
         }
@@ -48,12 +56,10 @@ pub(crate) fn lift(
             write_header(&mut out, hd.as_deref(), contigs, &other).map_err(io)?;
             header_done = true;
         }
-        let rec = lift_record(&line, map).map_err(at)?;
-        out.write_all(rec.as_bytes()).map_err(io)?;
-        if let Some(h) = mapped_hp(&rec, hp) {
-            write!(out, "\tHP:i:{h}").map_err(io)?;
-        }
-        out.write_all(b"\n").map_err(io)?;
+        rec_buf.clear();
+        lift_record_into(line, map, hp, &mut rec_buf).map_err(at)?;
+        rec_buf.push('\n');
+        out.write_all(rec_buf.as_bytes()).map_err(io)?;
         n += 1;
     }
     if !header_done {
@@ -84,20 +90,13 @@ fn write_header(
     out.write_all(h.as_bytes())
 }
 
-/// The `HP` of a mapped record (FLAG bit 4 clear) whose read is tagged.
-fn mapped_hp(rec: &str, hp: &BTreeMap<String, u8>) -> Option<u8> {
-    let mut f = rec.splitn(3, '\t');
-    let (name, flag) = (f.next()?, f.next()?.parse::<u16>().ok()?);
-    (flag & 4 == 0).then(|| hp.get(name).copied()).flatten()
-}
-
 fn lookup<'m>(map: &'m LiftMap, name: &str) -> Result<&'m (String, u64), String> {
     map.get(name)
         .ok_or_else(|| format!("reference {name:?} is not a region tralala wrote"))
 }
 
 /// `pos` (1-based, 0 = none) moved by `off`; `signed` keeps a leading `+`/`-` (XA).
-fn shift(pos: &str, off: u64, signed: bool) -> Result<String, String> {
+fn shift_into(pos: &str, off: u64, signed: bool, out: &mut String) -> Result<(), String> {
     let (sign, digits) = match pos.as_bytes().first() {
         Some(b'+' | b'-') if signed => pos.split_at(1),
         _ => ("", pos),
@@ -106,7 +105,8 @@ fn shift(pos: &str, off: u64, signed: bool) -> Result<String, String> {
         .parse()
         .map_err(|_| format!("bad position {pos:?}"))?;
     let p = if p == 0 { 0 } else { p + off };
-    Ok(format!("{sign}{p}"))
+    let _ = write!(out, "{sign}{p}");
+    Ok(())
 }
 
 fn is_mod_tag(tag: &str) -> bool {
@@ -118,79 +118,134 @@ fn is_mod_tag(tag: &str) -> bool {
 
 /// Hard-clipped `0x800` supplementaries (or any `0x800` whose `MN:i` disagrees with `SEQ.len()`)
 /// cannot carry FASTQ-length `MM`/`ML`/`MN` tags verbatim: strip them so SAM/BAM stays valid.
-fn strip_invalid_supplementary_mod_tags(f: &mut Vec<String>) -> Result<(), String> {
-    let flag: u16 = f[1].parse().map_err(|_| format!("bad FLAG {:?}", f[1]))?;
+fn should_strip_mod_tags<'a>(
+    flag: u16,
+    fixed: &[&str; 11],
+    mut tags: impl Iterator<Item = &'a str>,
+) -> bool {
     if flag & 0x800 == 0 {
-        return Ok(());
+        return false;
     }
-    let seq_len = (f[9] != "*").then_some(f[9].len());
-    let hard_clipped = f[5].contains('H') || seq_len.is_none();
-    let bad_mn = f[11..].iter().any(|t| {
+    let seq_len = (fixed[9] != "*").then_some(fixed[9].len());
+    let hard_clipped = fixed[5].contains('H') || seq_len.is_none();
+    let bad_mn = tags.any(|t| {
         t.strip_prefix("MN:i:")
             .is_some_and(|v| v.parse::<usize>().ok() != seq_len)
     });
-    if hard_clipped || bad_mn {
-        let mut idx = 0_usize;
-        f.retain(|t| {
-            let keep = idx < 11 || !is_mod_tag(t);
-            idx += 1;
-            keep
-        });
+    hard_clipped || bad_mn
+}
+
+fn write_lifted_tag(t: &str, map: &LiftMap, out: &mut String) -> Result<(), String> {
+    let signed = match t.get(..5) {
+        Some("SA:Z:") => false,
+        Some("XA:Z:") => true,
+        _ => {
+            out.push_str(t);
+            return Ok(());
+        }
+    };
+    out.push_str(&t[..5]);
+    for entry in t[5..].split(';').filter(|e| !e.is_empty()) {
+        let mut parts = entry.splitn(3, ',');
+        let (Some(rname), Some(pos)) = (parts.next(), parts.next()) else {
+            return Err(format!("malformed {} entry {entry:?}", &t[..2]));
+        };
+        let (chrom, off) = lookup(map, rname)?;
+        out.push_str(chrom);
+        out.push(',');
+        shift_into(pos, *off, signed, out)?;
+        if let Some(rest) = parts.next() {
+            out.push(',');
+            out.push_str(rest);
+        }
+        out.push(';');
     }
     Ok(())
 }
 
-fn lift_record(line: &str, map: &LiftMap) -> Result<String, String> {
-    let mut f: Vec<String> = line.split('\t').map(String::from).collect();
-    if f.len() < 11 {
-        return Err(format!("{} fields, need 11", f.len()));
-    }
-    strip_invalid_supplementary_mod_tags(&mut f)?;
-    let own = if f[2] == "*" {
-        None
-    } else {
-        let (chrom, off) = lookup(map, &f[2])?;
-        f[3] = shift(&f[3], *off, false)?;
-        f[2].clone_from(chrom);
-        Some(*off)
-    };
-    match f[6].as_str() {
-        "*" => {}
+fn write_rnext(
+    (rnext, pnext): (&str, &str),
+    rname: &str,
+    own: Option<u64>,
+    map: &LiftMap,
+    out: &mut String,
+) -> Result<(), String> {
+    match rnext {
+        "*" => {
+            out.push_str("*\t");
+            out.push_str(pnext);
+        }
         "=" => {
             let off = own.ok_or("RNEXT '=' with RNAME '*'")?;
-            f[7] = shift(&f[7], off, false)?;
+            out.push_str("=\t");
+            shift_into(pnext, off, false, out)?;
         }
         name => {
             let (chrom, off) = lookup(map, name)?;
-            f[7] = shift(&f[7], *off, false)?;
-            f[6] = if *chrom == f[2] {
-                "=".into()
-            } else {
-                chrom.clone()
-            };
+            out.push_str(if chrom.as_str() == rname { "=" } else { chrom });
+            out.push('\t');
+            shift_into(pnext, *off, false, out)?;
         }
     }
-    for t in &mut f[11..] {
-        let signed = match t.get(..5) {
-            Some("SA:Z:") => false,
-            Some("XA:Z:") => true,
-            _ => continue,
+    Ok(())
+}
+
+fn lift_record_into(
+    line: &str,
+    map: &LiftMap,
+    hp: &BTreeMap<String, u8>,
+    out: &mut String,
+) -> Result<(), String> {
+    let mut it = line.split('\t');
+    let mut fixed = [""; 11];
+    for (idx, slot) in fixed.iter_mut().enumerate() {
+        let Some(f) = it.next() else {
+            return Err(format!("{idx} fields, need 11"));
         };
-        let mut lifted = t[..5].to_string();
-        for entry in t[5..].split(';').filter(|e| !e.is_empty()) {
-            let mut parts: Vec<String> = entry.split(',').map(String::from).collect();
-            if parts.len() < 2 {
-                return Err(format!("malformed {} entry {entry:?}", &t[..2]));
-            }
-            let (chrom, off) = lookup(map, &parts[0])?;
-            parts[1] = shift(&parts[1], *off, signed)?;
-            parts[0].clone_from(chrom);
-            lifted.push_str(&parts.join(","));
-            lifted.push(';');
-        }
-        *t = lifted;
+        *slot = f;
     }
-    Ok(f.join("\t"))
+    let flag: u16 = fixed[1]
+        .parse()
+        .map_err(|_| format!("bad FLAG {:?}", fixed[1]))?;
+    let strip_mods = should_strip_mod_tags(flag, &fixed, it.clone());
+    out.push_str(fixed[0]);
+    out.push('\t');
+    out.push_str(fixed[1]);
+    out.push('\t');
+    let (rname, own) = if fixed[2] == "*" {
+        out.push_str("*\t");
+        out.push_str(fixed[3]);
+        ("*", None)
+    } else {
+        let (chrom, off) = lookup(map, fixed[2])?;
+        out.push_str(chrom);
+        out.push('\t');
+        shift_into(fixed[3], *off, false, out)?;
+        (chrom.as_str(), Some(*off))
+    };
+    out.push('\t');
+    out.push_str(fixed[4]);
+    out.push('\t');
+    out.push_str(fixed[5]);
+    out.push('\t');
+    write_rnext((fixed[6], fixed[7]), rname, own, map, out)?;
+    for f in &fixed[8..11] {
+        out.push('\t');
+        out.push_str(f);
+    }
+    for t in it {
+        if strip_mods && is_mod_tag(t) {
+            continue;
+        }
+        out.push('\t');
+        write_lifted_tag(t, map, out)?;
+    }
+    if flag & 4 == 0
+        && let Some(&h) = hp.get(fixed[0])
+    {
+        let _ = write!(out, "\tHP:i:{h}");
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -305,6 +360,17 @@ mod tests {
         assert!(recs[2].contains("\tMM:Z:C+m?,0,0;\tML:B:C,255,0\tMN:i:8"));
         assert!(
             !recs[3].contains("MM:Z:") && !recs[3].contains("ML:B:") && !recs[3].contains("MN:i:")
+        );
+    }
+
+    #[test]
+    fn crlf_lines_are_trimmed_cleanly() {
+        let sam = "@HD\tVN:1.6\tSO:unsorted\r\n@SQ\tSN:tll_region0\tLN:500\r\n\r\n\
+                   r1\t99\ttll_region0\t11\t60\t5M\t=\t41\t35\tACGTA\tIIIII\tNM:i:0\r\n";
+        let out = run(sam).unwrap();
+        assert!(!out.contains('\r'), "CRLF leaked into output: {out:?}");
+        assert!(
+            out.contains("r1\t99\tchr4\t3000011\t60\t5M\t=\t3000041\t35\tACGTA\tIIIII\tNM:i:0\n")
         );
     }
 }
