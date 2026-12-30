@@ -108,19 +108,14 @@ of a 5 kb expansion yields more is the #83 calibration question.
 - **NanoRepeat** does not finish on most `very_long` cases: no result within 90 min at 48 GB (42 of 52 WGS
   cases, both Cas9 expanded and very_long). It also leaves about a third of `normal` alleles uncalled. Treat its
   `very_long` row as a runtime limit, not an accuracy number.
-- **straglr**: the columns above are a rerun of all 500 WGS cases after two harness fixes.
-  - **Haploid X:** on X in XY, its single allele was doubled into two, so 67 of 500 d30 rows failed the allele
-    count.
-  - **Motif list:** the loci BED gave only the primary motif. straglr keeps only reads whose TRF motif is
-    listed, so it dropped GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1. The BED now
-    lists every catalog motif.
-  - **Effect on a 92-case d30 sample** (every case with a straglr miss, plus every fifth other case; 184 rows,
-    HiFi/ONT): misses fell from 53/45 to 4/4, exact calls rose from 15/19 to 44/57, and mean signed error moved
-    from −46/−72 to −2/−1 units. The 8 remaining misses are XYLT1, which has no straglr catalog entry.
-  - **Effect on all 500 cases:** 2 rows per stratum stay uncalled (XYLT1), and 70–90 % of cases are within 2 %,
-    up from 31–69 %. Exact calls stay below LongTR and TREAT, and HiFi 5 kb alleles are undercalled (mean −42
-    units).
-  - **Unchanged settings:** `--min_support 2`, `--min_cluster_size 0.1` and `--flank_size 80` match the straglr
+- **straglr**:
+  - **Haploid X:** on X in XY, the harness scores its single allele once.
+  - **Motif list:** straglr keeps only reads whose TRF motif is listed, so the loci BED lists every catalog
+    motif. This matters for GCN polyalanine (PHOX2B, ARX, HOXA13), RFC1 classes, FAME1 and MUC1.
+  - **Accuracy on all 500 WGS cases:** 2 rows per stratum are uncalled (XYLT1, which has no straglr catalog
+    entry), and 70–90 % of cases are within 2 %. Exact calls are below LongTR and TREAT, and HiFi 5 kb alleles
+    are undercalled (mean −42 units).
+  - **Settings:** `--min_support 2`, `--min_cluster_size 0.1` and `--flank_size 80` match the straglr
     1.5.6 defaults. `--max_str_len` is ignored for `--loci`.
 - **Mosaic** (somatic spread, 8 cases): no caller gets more than 3/8 exact.
 - **vamos** reports per-unit composition. Mean composition accuracy is 0.93–0.96 at normal to expanded, 0.77/0.86
@@ -179,7 +174,7 @@ the adapter's TOML comments.
 - 144-unit allele: 8 spanning (both alleles), 12 censored.
 - 400-unit allele: 7 spanning (all from the normal allele), 16 censored.
 
-**Soft-clipped ends.** `end_junk` is now 0.015. Among reads clear of the tract, 7.5 % have 3' clips > 10 %
+**Soft-clipped ends.** `end_junk` is 0.015. Among reads clear of the tract, 7.5 % have 3' clips > 10 %
 (real 6.8 %).
 
 ## Repeat slips by length, three platforms (2026-11-29)
@@ -231,7 +226,5 @@ for real and sim reads. The sim columns use the refit parameters.
 | 4, 8–12 / 12–20 | 129 / 108 | 0.012 / 0.031 | 0.019 / 0.023 | 0.009 / 0.027 | 0.011 / 0.029 | 0.002 / 0.003 | 0.002 / 0.004 |
 
 ±2 units: ONT 0.022 / 0.031 / 0.052 (period 2; sim 0.019 / 0.037 / 0.053), HiFi <= 0.008 (sim <= 0.005), Illumina
-<= 0.007. Illumina is now near zero, so the HiFi and ONT slips are platform error. The earlier fits were 2-4x
-too high at periods 3-4 and about 10x too high in the HiFi ±2 tail; the old `background_slips` setting was
-about 7x too strong. A classifier that separates real from simulated HiFi reads at the clean loci dropped from
-a locus-bag AUC of 0.854 to 0.753 after the refit (lower is more realistic; bin2 e1bag.py).
+<= 0.007. Illumina is near zero, so the HiFi and ONT slips are platform error. A classifier that separates real
+from simulated HiFi reads at the clean loci reaches a locus-bag AUC of 0.753 (0.5 = indistinguishable).

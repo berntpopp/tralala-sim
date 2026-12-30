@@ -22,15 +22,14 @@ the reads and records where each came from.
     |---|---|---|
     | `native_illumina_pcrfree` | HG002 NovaSeq PCR-free fragments | |
     | `native_illumina_capture` | exome fragments and duplicates (`duplicate_rate` 0.16) | |
-    | `native_hifi` | HG002 Revio | no `stutter`: since 2026-11-29 the adapter has its own slips |
-    | `native_ont` | HG002 ONT R10.4.1 sup | `stutter = { per_unit = 0.002, expand_fraction = 0.6 }` |
+    | `native_hifi` | HG002 Revio | no `stutter`: the adapter has its own repeat slips |
+    | `native_ont` | HG002 ONT R10.4.1 sup | no `stutter`: the adapter has its own repeat slips |
     | `native_ont_panel` | R10.4.1 adaptive-sampling panels ([benchmark-long.md](benchmark-long.md)) | an `adaptive` block |
 
     `native_hifi` slips (`repeat_slip_units_free = 7`) are fitted on HG002 Revio at phase-clean GIAB
-    Tier1 hom-ref repeats, also outside packs. Before that,
-    `stutter = { per_unit = 0.002, expand_fraction = 0.65 }` matched Revio length errors at the pack
-    loci (#65, [benchmark.md](benchmark.md)). PBSIM3 + ccs cannot match them, and PBSIM3 ONT reads
-    repeats 1-2 bp short too often.
+    Tier1 hom-ref repeats, also outside packs. Adding a library `stutter` to an adapter with its own
+    slips would count them twice. PBSIM3 + ccs does not reproduce Revio repeat-length errors (#65,
+    [benchmark.md](benchmark.md)), and PBSIM3 ONT reads repeats 1-2 bp short too often.
 - **Command adapters:** one TOML file per simulator under `adapters/` (ReSeq2, PBSIM3, ...).
   The file declares the argv template, the outputs to collect, how read origins are recovered and
   the tool's determinism class (`exact`, `sorted_exact`, `none`). Adding a simulator means adding a
@@ -77,8 +76,8 @@ the reads and records where each came from.
 
 ## `native_basic` parameters
 
-All are optional and off by default, so older configs give the same reads. A malformed range, or a
-parameter without the feature it needs, is an error.
+All are optional and off by default. A malformed range, or a parameter without the feature it needs,
+is an error.
 
 ### Reads and fragments
 
@@ -174,7 +173,7 @@ These act on exact tandem runs of period 2-6 and >= 12 bp, counted at their prim
 - **Whole-unit repeat slips:** real HG002 ONT at HiFi-confirmed reference-length STRs loses 1 unit in
   6.1-6.4 % of reads at period 2, 1.0-1.4 % at period 3 and 0.3-0.4 % at period 4-6 (#258), and
   gains a unit at dinucleotides about as often as it loses one (+1 7.6 % / -1 6.8 % vs HiFi
-  1.1 / 1.2 %). Because a slipped read that takes another in-repeat error no longer counts as -1,
+  1.1 / 1.2 %). Because a slipped read that takes another in-repeat error does not count as -1,
   the fitted `repeat_slip_2` sits about 10 % above the target share. Real ONT dinucleotide slips
   grow with length and level off near 20 units (`repeat_slip_units_max`); HiFi dinucleotide slips
   start near 8 units (`repeat_slip_units_free`). `repeat_slip_locus_sd` and `repeat_slip_bias_sd`
@@ -232,8 +231,8 @@ benchmark cluster, not CI):
 - *Unflagged PCR duplicates.* ReSeq2 draws a negative-binomial copy count per fragment site and writes the copies
   in a row: 15–19 % of fragments are in an exact-geometry family (8–10 % excess copies), none flagged. Real PCR-free
   WGS (CHM1/CHM13, ERR1341796) has 2.6 % duplicates, all flagged by markdup. Align with `bwa_mem_markdup` so callers
-  see flagged duplicates as in a real BAM. `tools/bench.py --reads short-reseq` and prime3 do so from 2026-11-16; sets
-  frozen before that (v1, v2, v3) use `bwa_mem`, and v3m is v3 with its ReSeq2 BAMs marked the same way. Coordinate
+  see flagged duplicates as in a real BAM; `tools/bench.py --reads short-reseq` does so. Benchmark sets v1, v2 and v3
+  use `bwa_mem`; v3m is v3 with its ReSeq2 BAMs marked by `bwa_mem_markdup`'s method. Coordinate
   markdup also flags distinct pure-repeat pairs that align to one position (sink-parked in-repeat reads); that happens
   in real BAMs too.
 - *GC ramp near repeats.* ReSeq2's GC-bias model raises fragment-start density toward GC-rich repeat neighborhoods

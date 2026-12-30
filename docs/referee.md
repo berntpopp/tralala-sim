@@ -58,11 +58,11 @@ Cells and gates added since v0.5.0:
 - **Gate policy** (`rbasegate.sh` header): ABSOLUTE (|median err| <= max(2u, 5 %) or CI contains 0,
   plus capstep and LB) on `gcfam` gcchm rows, `gcfamc2`, `lowdepthd10/15` (flat CHM top); RELATIVE
   (no significant worsening vs BASE) on `gcfam` gchg2 rows and `lowdepthh10/15` (sloped HG002 top,
-  expected ~-10u bias: `c9pow` gchg2 - gcnone -7.5 [-11, -3]); report-only `lowdepthc10/15` (old
-  steep top), `gcreal219` medians (LB >= 0.95 stays a gate), `lowdepthg`.
+  expected ~-10u bias: `c9pow` gchg2 - gcnone -7.5 [-11, -3]); report-only `lowdepthc10/15`
+  (steep top), `gcreal219` medians (LB >= 0.95 stays a gate), `lowdepthg`.
 - **GC curve**: `pcr_free` preset measured on whole-genome HG002 (`tools/gcband.py`, chr1-22; capped
   survival ratio 0.9:0.85:0.95 HG002 0.810 [0.642, 1.105], CHM 1.016 [0.763, 1.368]; the >= 0.95 bin
-  is artifact). The caller's `top_slope_ratio` default 1.0 (user decision) assumes the flat CHM top.
+  is artifact). The caller's `top_slope_ratio` default 1.0 assumes the flat CHM top.
 - **New cells**: `fmr1pow`, `c9pow` (power cells for long-cap undercall, `c9pow-truth.tsv`),
   `gcfamc2`, `gcchm2`, `lowdepthd10/15`, `lowdepthh10/15`, `lowdepthc10/15`, `straypool2` (FXN
   mosaic on the full `gaarep` background; replaces `straypool` once its BASE read is clean).
@@ -89,23 +89,20 @@ any cell.
 
 ### Sets of record
 
-- **v5.4 tune is the tune set of record** (user decision, 2026-11-19), replacing v5.3, which stays
-  as a continuity row. v5.3 dropped gcthin and put ~17 % too many fragment ends inside GC >= 0.85
-  tracts (read-start density tract/flank 1.11 vs 0.91 in real HG002, real three-sample mean 0.95;
-  #142). v5.4 = v5.3 + gcthin (p 0.14) after gcbias (`C/bin2/multi53.sh` with `THIN_P=0.14`; gcthin
-  chaining fix #179), at `C/tralala-v5.4/tune` (GC >= 0.85 tract/flank now 0.98, real mean 0.95;
-  tune only, heldout not reprocessed — the fresh sealed v6 set uses the v5.3 processing). Baseline
-  caller 7d8875f (`it4P21a`): caller band 370/389, missed 9, false 0, PASS wrong 0; ExpansionHunter
-  band 322, missed 50. GC-polyAla median |err| is 0.15 (0.10 on v5.3): realistic in-tract evidence
-  is scarcer.
-- **v5.3 tune** (user decision, 2026-11-19; replaced by v5.4 above, kept as a continuity row): the
-  raw v5 tune processed with `gcheal --gc-run` per locus, then `gcbias --curve hg002 --ref` (issue
-  #154; PRs #160, #167), at `C/tralala-v5.3/tune`; built by `C/bin2/multi53.sh` (one array task per
-  config). v5.2 tune/heldout stay as continuity rows; heldout is not yet reprocessed. Baseline R120
-  (`it4P14a`) on v5.3 tune, `expcard.py` (band = expanded alleles called in the truth's clinical
-  band): caller band 367/389, missed 11, false 1, median |err| 0.13, PASS wrong 0; ExpansionHunter
-  band 324, missed 48, median |err| 0.36 (v5.2: 372/8/0/0.12 vs EH 325/47/0.37). The extra misses
-  are in the `other` motif class.
+In the scores below, "band" counts expanded alleles called in the truth's clinical band.
+
+- **v5.4 tune is the tune set of record** (set 2026-11-19), at `C/tralala-v5.4/tune`. It is the v5.3
+  tune plus gcthin (p 0.14) after gcbias (`C/bin2/multi53.sh` with `THIN_P=0.14`; #142, #179).
+  Read-start density tract/flank at GC >= 0.85 is 0.98 (real: 0.91 in HG002, three-sample mean
+  0.95). Tune only: heldout is not reprocessed, and the sealed v6 set uses the v5.3 processing.
+  Baseline caller 7d8875f (`it4P21a`): caller band 370/389, missed 9, false 0, PASS wrong 0;
+  ExpansionHunter band 322, missed 50. GC-polyAla median |err| is 0.15.
+- **v5.3 tune** (continuity row), at `C/tralala-v5.3/tune`: the raw v5 tune processed with
+  `gcheal --gc-run` per locus, then `gcbias --curve hg002 --ref` (issue #154; PRs #160, #167); built
+  by `C/bin2/multi53.sh` (one array task per config). It has no gcthin step, so its tract/flank
+  density at GC >= 0.85 is 1.11, above real data. Baseline R120 (`it4P14a`, `expcard.py`): caller
+  band 367/389, missed 11, false 1, median |err| 0.13, PASS wrong 0; ExpansionHunter band 324, missed 48, median
+  |err| 0.36. v5.2 tune/heldout are also continuity rows.
 - **Fresh sealed held-out set v6** `C/tralala-v6.3/heldout` (issue #159; created 2026-11-19): the v3
   heldout design (all strata) on fresh read seeds, with every repeat length of 5 or more units
   jittered by a secret seed (±2 units below 50, ±15 % at 50 or more), so no tuned caller has seen
@@ -119,7 +116,7 @@ any cell.
 
 ### Scoring policies
 
-- **EIF4A3 policy** (user decision): tune expansions built from unit A (default class, not a
+- **EIF4A3 policy:** tune expansions built from unit A (default class, not a
   biological RCPS allele; the real one is class `c_expanded`, #168) are scored as accepted abstains
   when called inconclusive.
 - **Censored long-read sizes are lower bounds** (caller ws-19, agreed contract). With
@@ -168,7 +165,7 @@ any cell.
   (not in git). `background` (#166) adds native reads at ExpansionHunter's four main C9orf72
   off-target sinks (chr5:177.37 Mb, chrX:53.63 Mb, chrX:154.34 and 154.39 Mb, ±1 kb). Scored by
   `tools/exscore.py CELL TAG --packs DIR` (per locus: controls wrong / inconclusive / no_call;
-  expansions flagged or not). Acceptance (user): wrong + inconclusive <= 2 % of covered controls per
+  expansions flagged or not). Acceptance: wrong + inconclusive <= 2 % of covered controls per
   locus; every capture-detectable carrier flagged; a no-call at an uncovered locus is correct.
 - **FAME cell** `C/tralala-fame` (referee set for caller ws-15, motif-gated class detection):
   FAME1_SAMD12, FAME3_MARCHF6, FAME8_RAI1 at 30x ReSeq2 WGS; per locus 4 pack-drawn normals, 4
@@ -237,7 +234,7 @@ Referee tools. In git: `tools/collapse.py`, `irrtruth.py`, `poolsrc.py`, `mcchec
 | `cramid.sh` | 8f08d85b0439 | BAM / CRAM 3.0 / CRAM 3.1 byte identity between two caller builds |
 | `readerr.py`, `offone.py`, `spantruth.py` | e6d283c52a8b, d99f19819a52, bcce6f1a3608 | read-level realism audits (±1-unit errors, read classes) |
 
-Verdicts against this state: R113–R120 accepted; multi-locus caller wrong PASS 7 → 3, expanded-allele band right
+Verdicts against this state: R113–R120 accepted; multi-locus caller wrong PASS 3, expanded-allele band right
 1471/1680 vs ExpansionHunter 1210/1638 (median |err| 0.12 vs 0.45).
 
 ### Realism caveats

@@ -23,7 +23,7 @@ A `tralala-sim simulate` run writes into `run.out_dir`:
 | `hap_start`, `hap_end`, `strand` | template span; for a pair, the whole fragment |
 | `first_unit`, `last_unit`, `variants` | from the sequenced bases only; for a pair, the R1 and R2 ends, not the gap between them |
 | `spans_repeat` | one read or one mate covers every unit plus a flanking base on each side. For packs without outer `reference` segments this is the `truth.vcf` locus interval |
-| `molecule` | `.`, unless the read comes from a stutter, length-bias or chimera molecule, a cas9 off-target molecule or an adaptive-sampling reject. Added after 0.2.0 |
+| `molecule` | `.`, unless the read comes from a stutter, length-bias or chimera molecule, a cas9 off-target molecule or an adaptive-sampling reject |
 
 ## Sweeps (`[sweep]`)
 
@@ -421,9 +421,7 @@ gc       = "pcr"                       # optional
   HiFi and ONT haplotypes; about 7 % of the GIAB-derived hom-ref set carry real HG002 alleles and were excluded.
   The simulated values come from ~1100 loci (`native_illumina_pcrfree` + `bwa_mem`), counted the same way.
 
-  Do not use the earlier setting (0.008 / 0.014 / 0.034 per unit, 9 free units, multi 0.35): it was fitted with
-  those allele loci included and is about 7x too strong. Limits: one sample, and period 3 at 12-20 units is too
-  high.
+  Limits: one sample, and the simulated ±1 share at period 3, 12-20 units is about twice the real one.
 - **Haplotags.** `haplotag = { untagged = 0.07, wrong = 0.015 }` (WGS libraries with `align`) puts `HP:i:1` / `HP:i:2`
   on the aligned records, as whatshap haplotag does on a phased long-read sample, so a caller's phased path runs on sim
   reads. A read gets the HP of its chromosome copy (`c1` = 1, `c2` = 2); an `untagged` share of reads gets no tag and a
@@ -630,8 +628,8 @@ PCR artifacts, and the truth files and catalogs do not change.
 
 `methylation` on a `[[locus.haplotype]]` (or an allele class's `methylation` in the pack) is an
 allele attribute in [0, 1], independent of length. It appears as `methylation` on each
-`truth.json` row and as `METH` in `truth.vcf`. Since `v0.8.0`, native ONT simulation stamps
-post-error CpG base-modification tags (`MM:Z:C+m?`, `ML:B:C`, and `MN:i`) onto FASTQ headers from
+`truth.json` row and as `METH` in `truth.vcf`. Native ONT simulation writes post-error CpG
+base-modification tags (`MM:Z:C+m?`, `ML:B:C`, and `MN:i`) onto FASTQ headers from
 deterministic per-read streams (using the haplotype's `methylation` inside the locus ± 500 bp
 promoter window and `0.75` genomic background methylation outside). `minimap2_ont` propagates these
 tags into aligned BAM records (`-y`), and hard-clipped supplementary alignments (`0x800`) have them

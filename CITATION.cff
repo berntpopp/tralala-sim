@@ -8,7 +8,7 @@ message: >-
 type: software
 title: tralala-sim
 abstract: >-
-  tralala-sim is a clean-room, pure-Rust tandem repeat simulator. It builds
+  tralala-sim is a tandem repeat simulator in Rust. It builds
   diploid haplotypes and short-read and long-read sequencing data with known
   truth. It covers short tandem repeats (STRs), interrupted repeats, motif
   switches, degenerate coding repeats, and frameshifts in coding variable

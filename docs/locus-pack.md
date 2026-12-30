@@ -83,7 +83,7 @@ region as **data**. To add a locus, add a pack; no code changes.
   `reference_allele.structure` is written in unit orientation.
 - **Population lengths:** where gnomAD v3.1 short-read STR calls exist, a repeat's `length` is
   `empirical`: pooled across ancestries and sexes, cut to the normal band, bins under 5 alleles
-  dropped. Elsewhere it is still a uniform placeholder over the normal band (issue #10). Packs with
+  dropped. Elsewhere it is a uniform placeholder over the normal band (issue #10). Packs with
   gnomAD lengths carry a gnomAD `attribution` line. The builder reads overlay
   `length_model.kind`/`weights` for the segment in `length_model.target_segment` (default `body`).
 
