@@ -384,8 +384,8 @@ def fit_ont_qual_phi(
             ll = 0.0
             for o0, sl, rv in zip(offs, slips, raw):
                 ph = rv / mr
-                ot = ph * o0 / (1.0 - o0 + ph * o0)
-                ll += math.log(max(ot, FLOOR)) if sl else math.log(max(1.0 - ot, FLOOR))
+                p_slip = ph * o0 / (1.0 - o0 + ph * o0)
+                ll += math.log(max(p_slip, FLOOR)) if sl else math.log(max(1.0 - p_slip, FLOOR))
             if ll > best_ll:
                 best_ll = ll
                 best_params = (1.0 / mr, amp / mr, k)
