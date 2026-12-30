@@ -1,4 +1,4 @@
-//! Pack parsing and semantic validation (spec: `.planning/research/tools/validate_pack.py`).
+//! Pack parsing and semantic validation (spec: `tools/validate_pack.py`).
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -20,7 +20,7 @@ impl Pack {
         }
     }
 
-    /// Semantic rules of `.planning/design/locus-pack-schema.md` §3 (schema shape is enforced by serde).
+    /// Semantic rules of `docs/locus-pack.md` (schema shape is enforced by serde).
     #[must_use]
     pub fn validate(&self) -> Report {
         let mut r = Report::default();

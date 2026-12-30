@@ -2,7 +2,6 @@
 /out
 *.profraw
 junit.xml
-.planning/research/tools/.cache/
 .claude/
 __pycache__/
 /bench.tsv

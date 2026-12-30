@@ -1,10 +1,10 @@
-"""Offline tests of .planning/research/07-decisions/tools/band_mass.py (pooling, shift, cut, splice); no network."""
+"""Offline tests of tools/band_mass.py (pooling, shift, cut, splice); no network."""
 import importlib.util
 import json
 import unittest
 from pathlib import Path
 
-_SRC = Path(__file__).resolve().parent.parent / ".planning/research/07-decisions/tools/band_mass.py"
+_SRC = Path(__file__).resolve().parent.parent / "tools/band_mass.py"
 _spec = importlib.util.spec_from_file_location("band_mass", _SRC)
 bm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bm)

@@ -1,6 +1,6 @@
 [files]
-# Pack data, fixtures and locus research hold DNA strings and unit labels, not prose.
-extend-exclude = ["packs/", "fixtures/", "tools/genefoundry-lookups.json", ".planning/research/04-loci/", "Cargo.lock"]
+# Pack data and fixtures hold DNA strings and unit labels, not prose.
+extend-exclude = ["packs/", "fixtures/", "tools/genefoundry-lookups.json", "Cargo.lock"]
 
 [default]
 # DNA/RNA strings of 6+ bases (ACGT, IUPAC N) are sequence, not typos.

@@ -1,6 +1,6 @@
 //! Caller-facing truth: a truth VCF (TRGT-style `TRID`/`AL`/`MC`, EH-style `REPCN`) and locus
 //! catalogues for ExpansionHunter, TRGT, `LongTR`, `straglr` and `strkit`. Formats follow
-//! `.planning/research/02-locus-sources.md` §3; column layouts mirror STRchive's catalogues.
+//! `docs/outputs.md`; column layouts mirror STRchive's catalogues.
 //!
 //! ponytail: every record uses the pack interval `[start0, end)` (the region tralala varies; strkit
 //! from the padding base),

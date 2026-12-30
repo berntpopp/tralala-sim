@@ -221,7 +221,7 @@ Set the model or profile paths in the adapter's `params` (or a copy of `adapters
 | Adapter | Tool | Model / profile | Determinism (checked) | Notes |
 |---|---|---|---|---|
 | `pbsim3_clr` | PBSIM3 3.0.5, single pass | `ERRHMM-SEQUEL.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `a37433…297a`) | `exact`: two runs give identical bytes | qualities are all `!` (Phred 0; ERRHMM writes none); reads are clipped to the haplotype; no version flag; needs `gzip` on PATH |
-| `pbsim3_ont` | PBSIM3 3.0.5 QSHMM, single pass | `QSHMM-ONT-HQ.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `8300ad…2c7f`) | `exact`: two runs give identical bytes | real Phred qualities; calibrated on HG002 R10.4.1 sup (length 18.2 ± 16.2 kb, difference ratio 90:4:6). Flank indels and repeat-length errors are near real, but substitutions are ~8x real: the model tops out at accuracy 0.99 (realized median ~0.978 vs real 0.993; `.planning/research/08-realism.md` §6). Reads are clipped to the haplotype; no version flag |
+| `pbsim3_ont` | PBSIM3 3.0.5 QSHMM, single pass | `QSHMM-ONT-HQ.model`, shipped by the package in `$CONDA_PREFIX/data/` (GPL-2.0, sha256 `8300ad…2c7f`) | `exact`: two runs give identical bytes | real Phred qualities; calibrated on HG002 R10.4.1 sup (length 18.2 ± 16.2 kb, difference ratio 90:4:6). Flank indels and repeat-length errors are near real, but substitutions are ~8x real: the model tops out at accuracy 0.99 (realized median ~0.978 vs real 0.993). Reads are clipped to the haplotype; no version flag |
 | `pbsim3_hifi` | PBSIM3 3.0.5 multi-pass (20 passes, calibrated on HG002 Revio) + ccs 6.4.0 (`post`) | same `ERRHMM-SEQUEL.model` | `exact`: PBSIM3 is seeded; ccs has no seed but two runs and `-j 1/2/4` gave identical bytes | HiFi FASTQ with real qualities and ccs's read quality as `rq:f:<rq>` (ccs writes BAM, `samtools fastq -T rq` converts it); origins via `maf_zmw` (ccs `S1/<zmw>/ccs` takes its subreads' MAF span); PBSIM3 needs `samtools` on PATH (it pipes multi-pass SAM to BAM itself); coverage counts templates, so ccs's `--min-rq 0.99` filter delivers less; ccs's version is not recorded |
 | `reseq2` | ReSeq2 2.0.3 `illuminaPE` | a `.reseq` profile plus its `.ipf`, e.g. `Hs-Nova-TruSeq` from [schmeing/ReSeq-profiles](https://github.com/schmeing/ReSeq-profiles) | `sorted_exact`: -j 1, 4 and 8 differ in order only | `ipf` is required: without it ReSeq2 would write `<stats>.ipf` next to the profile, outside the job directory (#46) |
 | `nanosim` | NanoSim | trained model | `none` (reseeds from the OS) | not run in CI; origins via `nanosim`: aligned and perfect reads take `[pos, pos + middle)` from their name (`middle` is the reference span; parsed right to left, so the record name may hold `_`; clamped to the haplotype), unaligned reads have no origin; chimeric reads (`--chimeric`) are an error |
@@ -290,7 +290,7 @@ no read removed, as a real short-read pipeline does), `minimap2_sr`, `minimap2_h
 test-only. The minimap2 aligners run with `--secondary=no`, so a BAM holds primary and supplementary
 records only, as pbmm2 and the real HG002 HiFi and ONT BAMs do (0 secondary records; minimap2's default
 adds MAPQ-0 secondaries, e.g. every GOLGA8B paralog read again at GOLGA8A). A new
-aligner is a TOML file (config-schema.md §3a).
+aligner is a TOML file in the same directory.
 
 - **Region mode (default).** All reads come from the locus ± `flank_bp`, so `tralala-sim` aligns
   against the locus ± `align_pad_bp` (default `flank_bp + 10000`), extracted from the run's
@@ -354,5 +354,6 @@ rerun with `-t 4` into another directory is byte-identical. Needs `bwa`, `minima
 `tests/callers.rs` runs ExpansionHunter on a simulated SCA7 BAM with the emitted catalog and
 requires the truth `REPCN`; see [outputs.md](outputs.md). Needs `ExpansionHunter`, `bwa` and `samtools`.
 
-Full specification: [`.planning/design/config-schema.md`](../.planning/design/config-schema.md) §3 and
-[`.planning/design/architecture.md`](../.planning/design/architecture.md) §5.
+The template fields are defined by `AdapterDef` in
+[`adapter.rs`](../crates/tralala-core/src/adapter.rs) and `AlignerDef` in
+[`aligner.rs`](../crates/tralala-core/src/aligner.rs). Unknown fields are errors.

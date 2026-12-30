@@ -1,41 +1,48 @@
 # Documentation
 
-Find the guide or reference page for your task. See also the project [README](../README.md),
-[contributing guide](../CONTRIBUTING.md), [security policy](../SECURITY.md), and
-[`tools/` index](../tools/README.md).
+New to tralala-sim? Start with the [installation and quick start](../README.md#installation).
 
 ## Guides
 
-| Page | Purpose |
+| Page | Read it to |
 | --- | --- |
-| [Locus packs](locus-pack.md) | Pack JSON schema, segments, allele classes, coordinates, and `fit-transitions` |
-| [Adapters](adapters.md) | Built-in Illumina, HiFi, and ONT simulators, external templates, alignment, and threads |
-| [Assays](assays.md) | Downstream `tralala-sim assay` modules (`orf-motif-score`, `pcr-digest-snapshot`) |
-| [Examples](examples/) | Example Cas9 run config ([`puretarget_cas9.toml`](examples/puretarget_cas9.toml)) and cut sites |
+| [Locus packs](locus-pack.md) | Understand, write, and validate a pack, or fit a repeat model to observed alleles |
+| [Adapters](adapters.md) | Choose a built-in or external read simulator, align reads, and set threads |
+| [Assays](assays.md) | Score simulated downstream assays with `tralala-sim assay` |
+| [Cas9 example](examples/puretarget_cas9.toml) | Adapt a Cas9-targeted run config and its [cut sites](examples/puretarget_cuts_hg38.bed) |
 
-## Reference and outputs
+## Reference
 
-| Page | Purpose |
+| Page | Contents |
 | --- | --- |
-| [Run outputs](outputs.md) | `haplotypes.fa`, `truth.json`, `truth.vcf`, `catalogs/`, `manifest.tsv`, sweeps, SNPs, methylation, and libraries |
-| [Tools index](../tools/README.md) | Paired release gates (`tools/gate/`), benchmark scorers, calibration scripts, and pack builders |
+| [Run outputs](outputs.md) | Output files, plus settings for sweeps, SNPs, libraries, methylation, and somatic mosaicism |
+| [Locus pack schema](../schemas/locus-pack.schema.json) | JSON Schema for `pack.json` |
+| [Tools](../tools/README.md) | Benchmark gates, scorers, calibration scripts, and pack builders |
+| [Changelog](../CHANGELOG.md) | Changes in each release |
 
 ## Benchmarks
 
-| Page | Purpose |
+| Page | Contents |
 | --- | --- |
-| [Referee state](referee.md) | Fixed benchmark conditions ("cells") and paired gate results for each release |
-| [Benchmark overview](benchmark.md) | End-to-end caller benchmarks, realism checks, and spike-in runs |
-| [Short-read benchmark](benchmark-short.md) | Short-read caller results, GC healing, and acceptance cells |
-| [Long-read benchmark](benchmark-long.md) | Long-read caller results, ONT adaptive sampling, and repeat slip calibration |
+| [Overview](benchmark.md) | How to run the benchmarks, caller results, and read realism checks |
+| [Short reads](benchmark-short.md) | Short-read caller results |
+| [Long reads](benchmark-long.md) | Long-read caller results, ONT adaptive sampling, and repeat slips |
+| [Release gates](referee.md) | Gate scripts, exit codes, and the simulated test sets used for each release |
 
-## Architecture and proposals
+## Design records
 
-| Page | Purpose |
+| Page | Contents |
 | --- | --- |
-| [Dependency ADRs](adr/) | Accepted dependency decisions ([0001](adr/0001-serde-serde-json.md)–[0008](adr/0008-flate2.md)) and [template](adr/0000-template.md) |
-| [Proposals](proposals/) | Design notes on [gate 2 long-read sets](proposals/gate2-long-read-sets.md), [GC run damage](proposals/gc-run-damage.md), [real long-read holdouts](proposals/real-long-expansion-data.md), and [real short-read holdouts](proposals/real-short-expansion-data.md) |
+| [Dependency decisions](adr/) | One record per dependency decision, and a [template](adr/0000-template.md) |
+| [Long-read gate sets](proposals/gate2-long-read-sets.md) | Proposal: judge long reads on the built-in read models |
+| [GC-run damage](proposals/gc-run-damage.md) | Proposal: model read damage in GC-rich repeats |
+| [Real long-read expansions](proposals/real-long-expansion-data.md) | Proposal: public long-read data with validated expansions |
+| [Real short-read expansions](proposals/real-short-expansion-data.md) | Proposal: public short-read data for a sealed test set |
 
-Proposals record what was planned at the time. If a proposal differs from the code, trust the code and
-guides. Every code change must follow [`CONTRIBUTING.md`](../CONTRIBUTING.md)
-and [`AGENTS.md`](../AGENTS.md).
+Proposals record plans at the time of writing. Where a proposal and the code differ, trust the code.
+
+## Project
+
+- [Contributing](../CONTRIBUTING.md)
+- [Workspace rules and repository map](../AGENTS.md)
+- [Security policy](../SECURITY.md)

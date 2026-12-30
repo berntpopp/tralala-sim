@@ -1,4 +1,4 @@
-//! Run configuration (`run.toml`), specified in `.planning/design/config-schema.md`.
+//! Run configuration (`run.toml`), described in `docs/adapters.md` and `docs/outputs.md`.
 //!
 //! Unknown keys are errors. There is exactly one seed; every stream derives from it.
 

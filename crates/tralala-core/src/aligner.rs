@@ -28,7 +28,7 @@ pub struct VersionProbe {
     pub line: Option<String>,
 }
 
-/// `adapters/aligners/<id>.toml`, specified in `.planning/design/config-schema.md` §3a.
+/// `adapters/aligners/<id>.toml`, described in `docs/adapters.md`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AlignerDef {

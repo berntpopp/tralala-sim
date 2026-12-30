@@ -1,7 +1,7 @@
 //! Locus pack types (`tralala-locus-pack/1`), mirroring `schemas/locus-pack.schema.json`.
 //!
 //! Coordinates are 0-based half-open. Semantic validation lives in [`Pack::validate`]; its
-//! executable specification is `.planning/research/tools/validate_pack.py`.
+//! executable specification is `tools/validate_pack.py`.
 
 use std::collections::BTreeMap;
 

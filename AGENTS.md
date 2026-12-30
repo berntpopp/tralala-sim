@@ -62,4 +62,3 @@ Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:` .
 | `scripts/check.sh` | every quality gate |
 | `tools/` | pack validator (`validate_pack.py`), benchmark/gate scripts, and Python unit tests |
 | `conda/recipe/` | staging copy of the bioconda recipe |
-| `.planning/` | design records (`design/`) and research (`research/`; excluded from release archives via `.gitattributes`) |

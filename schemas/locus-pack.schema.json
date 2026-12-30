@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/berntpopp/tralala-sim/schemas/locus-pack.schema.json",
   "title": "tralala locus pack",
-  "description": "Everything locus-specific, as data. Coordinates are 0-based half-open. See .planning/design/locus-pack-schema.md.",
+  "description": "Everything locus-specific, as data. Coordinates are 0-based half-open. See docs/locus-pack.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "id", "version", "licence", "attribution", "identity", "chrom_class",

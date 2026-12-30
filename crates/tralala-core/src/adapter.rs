@@ -96,7 +96,7 @@ pub trait ReadSimulator: Sync {
     }
 }
 
-/// `adapters/<id>.toml`, specified in `.planning/design/config-schema.md` §3.
+/// `adapters/<id>.toml`, described in `docs/adapters.md`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AdapterDef {
