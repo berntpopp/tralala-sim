@@ -319,6 +319,99 @@ def fit_theta_prior(
     return pi
 
 
+def eval_qual_phi(params: tuple[float, float, float], mean_err: float | None) -> float:
+    """Per-read ONT slip-odds multiplier phi(mean_err); missing qual (*) returns 1.0."""
+    if mean_err is None or mean_err < 0.0:
+        return 1.0
+    base, amp, half_err = params
+    if amp <= 0.0:
+        return 1.0
+    return base + amp * mean_err / (mean_err + half_err)
+
+
+def fit_ont_qual_phi(
+    records: list[tuple[str, int, str, int, int, float | None]],
+    rows: list[dict],
+) -> tuple[tuple[float, float, float], float, int]:
+    """Fit ONT per-read quality multiplier phi(e) = base + amp * e / (e + k) strictly on chr1-18.
+
+    Records are (chrom, period, motif_class, ref_units, obs_units, mean_err_or_None).
+    Returns ((base, amp, half_err), empirical_E_phi, skipped_non_train).
+    """
+    by_cls: dict[tuple[int, str], list[dict]] = defaultdict(list)
+    for r in rows:
+        by_cls[(r["period"], r["motif"])].append(r)
+
+    def off0_for(p: int, mc: str, ru: int) -> float | None:
+        tp = 4 if p in (5, 6) else p
+        rs = by_cls.get((tp, mc))
+        if not rs:
+            return None
+        probs = rs[-1]["probs"]
+        for r in rs:
+            if ru <= r["max_units"]:
+                probs = r["probs"]
+                break
+        return max(1.0 - probs[4], FLOOR)
+
+    errs: list[float] = []
+    offs: list[float] = []
+    slips: list[int] = []
+    skipped = 0
+    for chrom, p, mc, ru, ou, merr in records:
+        if not TRAIN_CHR_RE.match(chrom):
+            skipped += 1
+            continue
+        if merr is None or merr < 0.0:
+            continue
+        o0 = off0_for(p, mc, ru)
+        if o0 is None:
+            continue
+        errs.append(merr)
+        offs.append(o0)
+        slips.append(1 if ou != ru else 0)
+
+    if not errs:
+        return (1.0, 0.0, 0.001), 1.0, skipped
+
+    n = float(len(errs))
+    best_ll = float("-inf")
+    best_params = (1.0, 0.0, 0.001)
+    for amp in (2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0):
+        for k in (0.0002, 0.0004, 0.0007, 0.001, 0.0015, 0.002, 0.003, 0.005):
+            raw = [1.0 + amp * e / (e + k) for e in errs]
+            mr = sum(raw) / n
+            ll = 0.0
+            for o0, sl, rv in zip(offs, slips, raw):
+                ph = rv / mr
+                ot = ph * o0 / (1.0 - o0 + ph * o0)
+                ll += math.log(max(ot, FLOOR)) if sl else math.log(max(1.0 - ot, FLOOR))
+            if ll > best_ll:
+                best_ll = ll
+                best_params = (1.0 / mr, amp / mr, k)
+    e_phi = sum(eval_qual_phi(best_params, e) for e in errs) / n
+    return best_params, e_phi, skipped
+
+
+def read_ont_qual_tsv(tsv_path: Path) -> list[tuple[str, int, str, int, int, float | None]]:
+    """Read per-read ONT quality TSV (chrom, locus, period, motif, ref_units, obs_units, mean_err)."""
+    out: list[tuple[str, int, str, int, int, float | None]] = []
+    opener = gzip.open if str(tsv_path).endswith(".gz") else open
+    with opener(tsv_path, "rt") as fh:
+        header = fh.readline().rstrip("\n").split("\t")
+        ic = header.index("chrom")
+        ip = header.index("period")
+        im = header.index("motif")
+        ir = header.index("ref_units")
+        io = header.index("obs_units")
+        ie = header.index("mean_err")
+        for ln in fh:
+            f = ln.rstrip("\n").split("\t")
+            merr = None if f[ie] in ("", "*", "None") else float(f[ie])
+            out.append((f[ic], int(f[ip]), f[im], int(f[ir]), int(f[io]), merr))
+    return out
+
+
 def format_rust_table(name: str, rows: list[dict]) -> str:
     """Format Rust SlipRow array snippet matching long_slip_kernel_table.rs."""
     motif_enum = {"any": "SlipMotif::Any", "ac": "SlipMotif::Ac", "ag": "SlipMotif::Ag", "at": "SlipMotif::At"}
@@ -363,6 +456,13 @@ def run_fit(args: argparse.Namespace) -> int:
                 f"  p={p} {mc:3s} u={info['range'][0]}..={info['range'][1]}: "
                 f"reads={info['reads']} clears_5k={info['clears_5k']} off_rate={info['off_rate']:.4f}"
             )
+        if tech == "ont" and args.ont_qual_tsv:
+            qrecs = read_ont_qual_tsv(Path(args.ont_qual_tsv))
+            qphi, e_phi, qskip = fit_ont_qual_phi(qrecs, rows)
+            print(
+                f"ont_qual_phi (chr1-18 ONLY, skipped_non_train={qskip}): "
+                f"{[round(x, 4) for x in qphi]} E[phi]={e_phi:.6f}"
+            )
         if args.emit_rust:
             print("\n" + format_rust_table(tech.upper(), rows))
     return 0
@@ -393,6 +493,24 @@ def selftest() -> int:
     by_loc = {f"chr1_{i}": (2, "ac", 10, [0, 0, 0, 2, 36, 2, 0, 0, 0]) for i in range(50)}
     pi = fit_theta_prior(by_loc, syn_rows)
     assert abs(sum(pi) - 1.0) < 1e-9 and pi[2] > 0.5, pi
+    # ONT qual phi sanity: chr1-18 leakage guard, E[phi] ~= 1.0, qual=* -> 1.0, low-Q > high-Q
+    q_recs: list[tuple[str, int, str, int, int, float | None]] = []
+    for i in range(400):
+        # High-Q (Q35, e=3.16e-4): 10% slip; Low-Q (Q11, e=7.94e-2): 50% slip
+        if i < 300:
+            q_recs.append(("chr1", 2, "ac", 10, 11 if i % 10 == 0 else 10, 10.0 ** -3.5))
+        else:
+            q_recs.append(("chr18", 2, "ac", 10, 11 if i % 2 == 0 else 10, 10.0 ** -1.1))
+    # Inject chr19/chrX holdout rows with inverted signal to verify strict chr1-18 filtering
+    for bad_chr in ("chr19", "chr22", "chrX"):
+        for _ in range(500):
+            q_recs.append((bad_chr, 2, "ac", 10, 11, 10.0 ** -4.0))
+    q_recs.append(("chr2", 2, "ac", 10, 10, None))
+    qphi, e_phi, qskip = fit_ont_qual_phi(q_recs, syn_rows)
+    assert qskip == 1500, f"expected 1500 skipped non-train rows, got {qskip}"
+    assert abs(e_phi - 1.0) < 1e-6, f"expected E[phi]~=1, got {e_phi}"
+    assert eval_qual_phi(qphi, None) == 1.0
+    assert eval_qual_phi(qphi, 10.0 ** -1.1) > eval_qual_phi(qphi, 10.0 ** -3.5) * 1.5, qphi
     print("fit_slip_kernel.py selftest ok")
     return 0
 
@@ -404,6 +522,7 @@ def main() -> int:
     f = sub.add_parser("fit", help="Fit slip kernels strictly on chr1-18 inputs")
     f.add_argument("--catalog", required=True, help="TRGT BED catalog for TSV loci")
     f.add_argument("--ont-tsv", help="Gzipped per-read ONT slip TSV (m5ext.py format)")
+    f.add_argument("--ont-qual-tsv", help="Gzipped per-read ONT quality TSV for phi(mean_err) fit")
     f.add_argument("--hifi-tsv", help="Gzipped per-read HiFi slip TSV (m5ext.py format)")
     f.add_argument(
         "--extra-json",
