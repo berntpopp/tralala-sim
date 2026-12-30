@@ -176,6 +176,15 @@ def config(a):
     print(f"{out}: {pack['id']} {seg} = {vals}")
 
 
+def field(fmt, info, key, default="."):
+    """Read a per-sample VCF field from FORMAT first (VCFv4.5), falling back to INFO (VCFv4.2)."""
+    val = fmt.get(key)
+    if val not in (None, "", "."):
+        return val
+    val = info.get(key)
+    return default if val in (None, "", ".") else val
+
+
 def records(vcf):
     """VCF records with an ID-like key (INFO TRID or REPID) -> {id: (chrom, pos, info dict, format dict + FILTER)}."""
     out = {}
@@ -186,7 +195,9 @@ def records(vcf):
         info = dict(kv.partition("=")[::2] for kv in f[7].split(";"))
         key = info.get("TRID") or info.get("REPID")
         if key:  # flank SNP records have none
-            out[key] = (f[0], f[1], info, {**dict(zip(f[8].split(":"), f[9].split(":"))), "FILTER": f[6]})
+            fmt = dict(zip(f[8].split(":"), f[9].split(":")))
+            flt = fmt.get("FT") if fmt.get("FT") not in (None, "", ".") else f[6]
+            out[key] = (f[0], f[1], info, {**fmt, "FILTER": flt})
     return out
 
 
@@ -378,7 +389,7 @@ def compare(truth, called, segments=None, ci=True, repcn=True):
                      "abs_err": sum(abs(x - y) for x, y in zip(ref, c)) if ok else "NA",
                      **tolerant(ref, c, rci(key)), "stratum": band,
                      "truth_mc": fmt.get("MC", "."), "truth_motifs": info["MOTIFS"],
-                     "truth_mosaic": info.get("MOSAIC_REPCN", ".")})
+                     "truth_mosaic": field(fmt, info, "MOSAIC_REPCN", ".")})
     return rows
 
 

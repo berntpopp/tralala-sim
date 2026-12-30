@@ -55,3 +55,26 @@ def read_calls(vcf, script):
     if "\n#CHROM" not in "\n" + text:
         die(f"{Path(script).name}: missing or empty calls {vcf}")
     return text
+
+
+def vcf_field(fmt, info, key, default="."):
+    """Read a per-sample VCF field from FORMAT first (VCFv4.5), falling back to INFO (VCFv4.2)."""
+    val = fmt.get(key)
+    if val not in (None, "", "."):
+        return val
+    val = info.get(key)
+    return default if val in (None, "", ".") else val
+
+
+def vcf_flag(fmt, info, key):
+    """Boolean VCF flag check: FORMAT '1'/'true'/'yes' (VCFv4.5) or INFO flag presence (VCFv4.2)."""
+    val = fmt.get(key)
+    if val not in (None, "", "."):
+        return val.strip().lower() in ("1", "true", "yes")
+    return key in info
+
+
+def vcf_filter(fmt, filt_col):
+    """Per-sample filter: FORMAT/FT (VCFv4.5) falling back to record FILTER (VCFv4.2)."""
+    ft = fmt.get("FT")
+    return ft if ft not in (None, "", ".") else filt_col
