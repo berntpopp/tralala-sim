@@ -154,10 +154,15 @@ class RealExpGateTests(unittest.TestCase):
         r_es = run_realexp(t_es, "--unlock-tier-c", "--tag-sha", "deadbeef", "--audit-log", audit)
         self.assertEqual(r_es.returncode, 2, r_es.stdout + r_es.stderr)
 
-        # Actual git tag (v0.8.0) on headerless-source VCF passes verification
+        # Actual git tag (when tags are fetched, e.g. non-shallow clone) passes verification
         truth_git = self._make_passing_cohort(head=HEAD_NO_SRC)
-        r_git = run_realexp(truth_git, "--unlock-tier-c", "--tag-sha", "v0.8.0", "--audit-log", audit)
-        self.assertEqual(r_git.returncode, 0, r_git.stdout + r_git.stderr)
+        tags = subprocess.run(
+            ["git", "-C", str(GATE), "tag", "-l", "v*"],
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines()
+        if tags:
+            r_git = run_realexp(truth_git, "--unlock-tier-c", "--tag-sha", tags[-1], "--audit-log", audit)
+            self.assertEqual(r_git.returncode, 0, r_git.stdout + r_git.stderr)
 
         # Actual git HEAD commit SHA passes verification
         head_sha = subprocess.run(
